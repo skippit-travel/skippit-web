@@ -1,12 +1,64 @@
-import React from 'react';
-import axios from 'axios';
+import 'scss/auth/register-form.scss';
+import React, { PureComponent } from 'react';
+import { connect } from 'react-redux';
+import { register } from 'actions/auth';
 import { Formik, FastField } from 'formik';
 
-const onSubmit = (values, { setSubmitting }) => {
-	axios.post("/oauth/register/", values)
-		.then(res => setSubmitting(false))
-		.catch(err => setSubmitting(false));
-};
+class RegisterForm extends PureComponent {
+
+	state = {};
+
+	onSubmit = (values, { setSubmitting }) => {
+		this.props.register(values,
+			() => {
+				this.setState({response: 'success'});
+				setSubmitting(false);
+			},
+			() => {
+				this.setState({response: 'failure'});
+				setSubmitting(false);
+			});
+	};
+
+	render() {
+		if ( this.state.response === 'success' ) {
+			return <div className="register-form">
+				<span className="success">A confirmation email has been sent to you!</span>
+			</div>;
+		}
+		if ( this.state.response === 'failure' ) {
+			return <div className="register-form">
+				<span className="failure">An error occured on registration.</span>
+			</div>
+		}
+		return (
+			<Formik
+				initialValues={{email: '', password: '', passwordRepeat: '', acceptTerms: true}}
+				validate={validate}
+				onSubmit={this.onSubmit.bind(this)}>
+				{
+					({handleSubmit, handleChange, handleBlur, values, errors, touched}) => (
+						<form className="register-form" onSubmit={handleSubmit}>
+							<div>
+								<FastField type="email" name="email" placeholder="Email"/>
+								{errors.email && touched.email && errors.email}
+							</div>
+							<div>
+								<FastField type="password" name="password" placeholder="Password"/>
+								{errors.password && touched.password && errors.password}
+							</div>
+							<div>
+								<FastField type="password" name="passwordRepeat" placeholder="Repeat password"/>
+								{errors.passwordRepeat && touched.passwordRepeat && errors.passwordRepeat}
+							</div>
+							<button type="submit">Register</button>
+						</form>
+					)
+				}
+			</Formik>
+		);
+	}
+}
 
 const validate = values => {
 	let errors = {};
@@ -17,30 +69,4 @@ const validate = values => {
 	return errors;
 };
 
-const RegisterForm = props =>
-	<Formik
-		initialValues={{ email: '', password: '', passwordRepeat: '', acceptTerms: true }}
-		validate={validate}
-		onSubmit={onSubmit}>
-		{
-			({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
-				<form onSubmit={handleSubmit}>
-					<div>
-						<FastField type="email" name="email" placeholder="Email" />
-						{errors.email && touched.email && errors.email}
-					</div>
-					<div>
-						<FastField type="password" name="password" placeholder="Password" />
-						{errors.password && touched.password && errors.password}
-					</div>
-					<div>
-						<FastField type="password" name="passwordRepeat" placeholder="Repeat password" />
-						{errors.passwordRepeat && touched.passwordRepeat && errors.passwordRepeat}
-					</div>
-					<button type="submit">Register</button>
-				</form>
-			)
-		}
-	</Formik>
-
-export default RegisterForm;
+export default connect(null, { register })(RegisterForm);

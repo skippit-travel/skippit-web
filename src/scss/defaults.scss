@@ -1,0 +1,14 @@
+a {
+  font-size: 16px;
+  color: #1e90ff;
+  text-decoration: none;
+}
+button {
+  &[type="button"] {
+    font-size: 16px;
+    color: #1e90ff;
+    border: none;
+    background: none;
+    cursor: pointer;
+  }
+}

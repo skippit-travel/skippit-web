@@ -1,14 +1,28 @@
+import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom';
+import thunk from 'redux-thunk';
+import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
-import './index.css';
-import App from './App';
+import { createStore, applyMiddleware, compose } from 'redux';
+import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
+import rootReducer from 'reducers';
+import App from './App';
+
+const store = createStore(
+	rootReducer,
+	compose(applyMiddleware(thunk))
+);
+
+setContentTypeHeader('application/json');
 
 ReactDOM.render(
-	<BrowserRouter>
-		<App />
-	</BrowserRouter>,
+	<Provider store={store}>
+		<BrowserRouter>
+			<App />
+		</BrowserRouter>
+	</Provider>,
 	document.getElementById('root')
 );
 
