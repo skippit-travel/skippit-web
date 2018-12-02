@@ -6,11 +6,6 @@ import { Formik, FastField } from 'formik';
 
 class LoginForm extends PureComponent {
 
-	constructor(props) {
-		super(props);
-		this.onSubmit = this.onSubmit.bind(this);
-	}
-
 	onSubmit(values, { setSubmitting }) {
 		this.props.login(values.username, values.password, () => this.props.history.push('/'));
 	};
@@ -20,7 +15,7 @@ class LoginForm extends PureComponent {
 			<Formik
 				initialValues={{ username: '', password: '' }}
 				validate={validate}
-				onSubmit={this.onSubmit}>
+				onSubmit={this.onSubmit.bind(this)}>
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<form className="login-form" onSubmit={handleSubmit}>

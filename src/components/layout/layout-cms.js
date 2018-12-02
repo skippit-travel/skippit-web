@@ -1,10 +1,14 @@
 import 'scss/layout/layout-default.scss';
 import React, { Component, Fragment } from 'react';
+import Header from 'components/header';
 
 class LayoutCms extends Component {
 	render() {
 		return <Fragment>
-			<h1>CMS</h1>
+			<Header {...this.props} />
+			<main>
+				<h1>CMS</h1>
+			</main>
 		</Fragment>
 	}
 }

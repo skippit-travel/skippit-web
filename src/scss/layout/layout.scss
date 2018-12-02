@@ -1,4 +1,10 @@
+@import "../globals";
+
 main {
-  width: 992px;
-  margin: 0 auto;
+  width: 100%;
+  padding: 10px 15px;
+  @media #{$large} {
+    width: 992px;
+    margin: 0 auto;
+  }
 }

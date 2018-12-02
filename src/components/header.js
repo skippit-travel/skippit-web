@@ -2,8 +2,8 @@ import 'scss/header.scss';
 import React, {Fragment, PureComponent} from 'react';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
+import { AuthUtils } from 'utils';
 import { logout } from 'actions/auth';
-import AuthUtils from 'utils/auth-utils';
 
 class Header extends PureComponent {
 

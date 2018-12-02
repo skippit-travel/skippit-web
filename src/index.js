@@ -1,3 +1,4 @@
+import 'typeface-roboto';
 import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom';
@@ -8,6 +9,8 @@ import { createStore, applyMiddleware, compose } from 'redux';
 import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
 import rootReducer from 'reducers';
+import { MuiThemeProvider } from "@material-ui/core/styles";
+import Theme from 'theme';
 import App from './App';
 
 const store = createStore(
@@ -20,7 +23,9 @@ setContentTypeHeader('application/json');
 ReactDOM.render(
 	<Provider store={store}>
 		<BrowserRouter>
-			<App />
+			<MuiThemeProvider theme={Theme}>
+				<App />
+			</MuiThemeProvider>
 		</BrowserRouter>
 	</Provider>,
 	document.getElementById('root')

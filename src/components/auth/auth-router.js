@@ -1,6 +1,6 @@
 import React from 'react';
 import { Switch, Route } from 'react-router-dom';
-import AuthUtils from 'utils/auth-utils';
+import { AuthUtils } from 'utils';
 import LoginForm from './login-form';
 import RegisterForm from './register-form';
 import RegisterConfirm from './register-confirm';

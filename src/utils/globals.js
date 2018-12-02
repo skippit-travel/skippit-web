@@ -1,4 +1,4 @@
-export const consts = {
+const Globals = {
 
 	// IDs
 	CLIENT_ID: 'web-client',
@@ -15,3 +15,5 @@ export const consts = {
 	GRANT_TYPE_PASSWORD: 'password',
 	GRANT_TYPE_REFRESH_TOKEN: 'refresh_token'
 };
+
+export default Globals;

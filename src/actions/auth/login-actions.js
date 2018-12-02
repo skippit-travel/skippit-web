@@ -1,5 +1,5 @@
 import qs from 'query-string';
-import { consts } from 'actions/consts';
+import { Globals } from 'utils';
 import { axiosPost } from 'actions/axios';
 
 export function loginActions({access_token, refresh_token}) {
@@ -12,11 +12,11 @@ export function loginActions({access_token, refresh_token}) {
 
 export function login(username, password, success) {
 	return dispatch => {
-		return axiosPost(`${consts.OAUTH_URL}/token`,
+		return axiosPost(`${Globals.OAUTH_URL}/token`,
 			{
 				params: qs.stringify({
-					grant_type: consts.GRANT_TYPE_PASSWORD,
-					client_id: consts.CLIENT_ID,
+					grant_type: Globals.GRANT_TYPE_PASSWORD,
+					client_id: Globals.CLIENT_ID,
 					username: username,
 					password: password
 				}),
