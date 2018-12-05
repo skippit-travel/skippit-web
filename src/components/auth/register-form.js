@@ -9,6 +9,7 @@ class RegisterForm extends PureComponent {
 	state = {};
 
 	onSubmit = (values, { setSubmitting }) => {
+		values.role = 'role.business.account';
 		this.props.register(values,
 			() => {
 				this.setState({response: 'success'});
