@@ -1,12 +1,10 @@
 import 'scss/auth/login-form.scss';
 import isEmpty from 'lodash/isEmpty';
 import React, { PureComponent } from 'react';
-import { connect } from 'react-redux';
-import { fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas } from 'actions/commons'
 import { Formik, Field, FastField } from 'formik';
-import { InputField, SelectField } from 'components/fields';
+import { InputField, SelectField, DatePickerField } from 'components/fields';
 
-const initialValues = {
+const initialValuesDefaults = {
 	id: undefined,
 	status: '',
 	bio: '',
@@ -19,39 +17,32 @@ const initialValues = {
 	characters: []
 };
 
-const types = [
-	{ label: 'Skipper', value: 'SKIPPER' },
-	{ label: 'Deckhand', value: 'DECKHAND' },
-	{ label: 'Hostess', value: 'HOSTESS' }
-];
-
 class BusinessAccountForm extends PureComponent {
 
-	componentDidMount() {
-		this.props.fetchCommonsLicences();
-		this.props.fetchCommonsLanguages();
-		this.props.fetchCommonsCharacters();
-		this.props.fetchCommonsWorkingAreas();
-	}
-
-	onSubmit(values, { setSubmitting }) {
-		this.props.login(values.username, values.password, () => this.props.history.push('/'));
-	};
-
 	render() {
-		const { licences, languages, characters, workingAreas } = this.props;
+		const { businessAccountTypes, licences, languages, characters, workingAreas, initialValues, onSubmit } = this.props;
 		return (
 			<Formik
-				initialValues={initialValues}
+				initialValues={initialValues || initialValuesDefaults}
 				validate={validate}
-				onSubmit={this.onSubmit.bind(this)}>
+				onSubmit={onSubmit}>
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<form className="login-form" onSubmit={handleSubmit}>
 							<FastField name="bio" label="Bio" placeholder="Bio" component={InputField} />
 							<FastField name="phone" label="Phone" placeholder="Phone" component={InputField} />
-							{/*<FastField name="birthday" placeholder="Email" component={TextField} />*/}
-							<FastField name="types" label="Type" placeholder="Type" options={types} multiple={true} component={SelectField} />
+							<FastField name="birthday" label="Birthday" placeholder="Birthday" component={DatePickerField} />
+							{
+								businessAccountTypes &&
+								<Field
+									name="types"
+									label="Type"
+									options={businessAccountTypes}
+									labelProp="descr"
+									valueProp="code"
+									multiple={true}
+									component={SelectField} />
+							}
 							{
 								licences &&
 								<Field
@@ -118,8 +109,4 @@ function validate(values) {
 	return errors;
 }
 
-function mapStateToProps({ licences, languages, characters, workingAreas }) {
-	return { licences, languages, characters, workingAreas };
-}
-
-export default connect(mapStateToProps, { fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas })(BusinessAccountForm);
+export default BusinessAccountForm;

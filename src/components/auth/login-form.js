@@ -7,7 +7,7 @@ import { Formik, FastField } from 'formik';
 class LoginForm extends PureComponent {
 
 	onSubmit(values, { setSubmitting }) {
-		this.props.login(values.username, values.password, () => this.props.history.push('/'));
+		this.props.login(values.username, values.password, path => this.props.history.push(path));
 	};
 
 	render() {

@@ -15,16 +15,22 @@ class SelectField extends PureComponent {
 			<FormControl error={hasErrors}>
 				<InputLabel htmlFor={field.name}>{label}</InputLabel>
 				<Select
+					{...field} {...props}
 					multiple={multiple}
 					input={<Input id={field.name} />}
 					inputProps={{id:field.name, name: field.name}}
 					MenuProps={{PaperProps:{style:{maxHeight: 400}}}}
 					renderValue={
 						multiple
-							? (selected => <div>{selected.map(value => <Chip key={value} label={options.filter(opt => opt[valueProp] === value)[0][labelProp]}/>)}</div>)
+							? (
+								selected => <div>
+									{
+										selected.map(value => <Chip key={value} label={options.filter(opt => opt[valueProp] === value)[0][labelProp]}/>)
+									}
+								</div>
+							)
 							: undefined
-					}
-					{...field} {...props} >
+					} >
 					{
 						options.map(option => <MenuItem key={option[valueProp]} value={option[valueProp]}>{option[labelProp]}</MenuItem>)
 					}

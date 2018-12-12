@@ -2,6 +2,7 @@ const Globals = {
 
 	// IDs
 	CLIENT_ID: 'web-client',
+	CLIENT_SECRET: 'eiA0HlUYMxVo',
 
 	//
 	// URLs

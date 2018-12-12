@@ -16,7 +16,7 @@ class InputField extends PureComponent {
 		return (
 			<FormControl error={hasErrors}>
 				<InputLabel htmlFor={field.name}>{label}</InputLabel>
-				<Input id={field.name} {...field} {...props} />
+				<Input {...field} {...props} id={field.name} />
 				{ hasErrors && <FormHelperText id="component-error-text">{errors[field.name]}</FormHelperText> }
 			</FormControl>
 		);

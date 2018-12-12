@@ -9,7 +9,9 @@ import { createStore, applyMiddleware, compose } from 'redux';
 import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
 import rootReducer from 'reducers';
+import DateFnsUtils from '@date-io/date-fns';
 import { MuiThemeProvider } from "@material-ui/core/styles";
+import { MuiPickersUtilsProvider } from 'material-ui-pickers';
 import Theme from 'theme';
 import App from './App';
 
@@ -24,7 +26,9 @@ ReactDOM.render(
 	<Provider store={store}>
 		<BrowserRouter>
 			<MuiThemeProvider theme={Theme}>
-				<App />
+				<MuiPickersUtilsProvider utils={DateFnsUtils}>
+					<App />
+				</MuiPickersUtilsProvider>
 			</MuiThemeProvider>
 		</BrowserRouter>
 	</Provider>,

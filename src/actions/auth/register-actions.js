@@ -13,8 +13,8 @@ export function registerConfirm(token, success, failure) {
 	return dispatch => axiosPut(`${Globals.OAUTH_URL}/confirm`, {
 		params: token,
 		success: res => {
-			dispatch(loginActions(res.data));
-			if ( success ) success();
+			const path = loginActions(res.data);
+			if ( success ) success(path);
 		},
 		failure
 	});

@@ -10,7 +10,7 @@ class RegisterConfirm extends PureComponent {
 	componentDidMount() {
 		this.props.registerConfirm(
 			this.props.match.params.token,
-			() => this.props.history.push('/'),
+			path => this.props.history.push(path),
 			() => this.setState({hasErrors: true}));
 	}
 
