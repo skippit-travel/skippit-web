@@ -6,10 +6,12 @@ import { InputField, SelectField, DatePickerField } from 'components/fields';
 
 const initialValuesDefaults = {
 	id: undefined,
-	status: '',
+	status: undefined,
+	firstName: '',
+	lastName: '',
 	bio: '',
 	phone: '',
-	birthday: undefined,
+	birthday: '',
 	types: [],
 	licences: [],
 	languages: [],
@@ -29,6 +31,8 @@ class BusinessAccountForm extends PureComponent {
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<form className="login-form" onSubmit={handleSubmit}>
+							<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField} />
+							<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField} />
 							<FastField name="bio" label="Bio" placeholder="Bio" component={InputField} />
 							<FastField name="phone" label="Phone" placeholder="Phone" component={InputField} />
 							<FastField name="birthday" label="Birthday" placeholder="Birthday" component={DatePickerField} />
@@ -99,6 +103,8 @@ class BusinessAccountForm extends PureComponent {
 
 function validate(values) {
 	let errors = {};
+	if ( !values.firstName ) errors.firstName = 'First name is required!';
+	if ( !values.lastName ) errors.lastName = 'Last is required!';
 	if ( !values.bio ) errors.bio = 'Bio is required!';
 	if ( !values.phone ) errors.phone = 'Phone is required!';
 	if ( !values.types || isEmpty(values.types) ) errors.types = 'Type is required!';
