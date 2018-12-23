@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { searchBusinessAccounts } from 'actions/search/search-business-account-actions';
-import BusinessAccountThumbnail from 'components/home/business-account-thumbnail';
+import BusinessAccountThumbnail from 'components/business/account/public/business-account-thumbnail';
 
 class BusinessAccounts extends Component {
 

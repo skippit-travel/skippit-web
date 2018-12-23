@@ -1,20 +1,10 @@
 import React, { PureComponent } from 'react';
-import { connect } from 'react-redux';
-import { searchBusinessAccountActions } from 'actions/search';
 
-class BusinessAccountPublic extends PureComponent {
-
-	state = {};
-
-	componentDidMount() {
-		const { id } = this.props.match.params;
-		this.props.searchBusinessAccount({id , success: res => this.setState({account: res.data})});
-	}
+export default class BusinessAccountPublic extends PureComponent {
 
 	render() {
-		if ( !this.state.account ) return null;
-
-		const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, workingAreas } = this.state.account;
+		if ( !this.props.account ) return null;
+		const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, workingAreas } = this.props.account;
 		return (
 			<div>
 				{firstName && lastName && <label>{firstName}&nbsp;{lastName}</label>}
@@ -30,5 +20,3 @@ class BusinessAccountPublic extends PureComponent {
 		);
 	}
 }
-
-export default connect(null, { searchBusinessAccount: searchBusinessAccountActions })(BusinessAccountPublic);

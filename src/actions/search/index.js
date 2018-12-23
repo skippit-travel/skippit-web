@@ -1,3 +1,3 @@
-import { searchBusinessAccountActions } from 'actions/search/search-business-account-actions';
+import { searchBusinessAccount } from 'actions/search/search-business-account-actions';
 
-export { searchBusinessAccountActions };
+export { searchBusinessAccount };

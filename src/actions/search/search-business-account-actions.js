@@ -9,9 +9,9 @@ export function searchBusinessAccounts({success, page}) {
 	});
 }
 
-export function searchBusinessAccountActions({id, success}) {
+export function searchBusinessAccount({id, success}) {
 	return () => axiosGet(`${Globals.API_URL}/search/business-accounts/${id}`, {
-		config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+		// config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
 		success
 	});
 }
