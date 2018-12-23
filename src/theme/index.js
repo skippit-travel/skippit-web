@@ -9,6 +9,9 @@ const Theme = createMuiTheme({
 	// 		main: '#4DA1FF',
 	// 	},
 	// },
+	typography: {
+		useNextVariants: true
+	},
 	overrides: {
 
 		MuiFormControl:{
