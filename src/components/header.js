@@ -25,8 +25,9 @@ class Header extends PureComponent {
 					{
 						!AuthUtils.isLoggedIn() &&
 						<Fragment>
+							<Link to="/auth/register/business">Become a Skipper</Link>
+							<Link to="/auth/register/user">Register</Link>
 							<Link to="/auth/login">Login</Link>
-							<Link to="/auth/register">Register</Link>
 						</Fragment>
 					}
 				</div>

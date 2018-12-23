@@ -3,13 +3,14 @@ import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
 import { register } from 'actions/auth';
 import { Formik, FastField } from 'formik';
+import { InputField } from 'components/fields';
 
 class RegisterForm extends PureComponent {
 
 	state = {};
 
 	onSubmit = (values, { setSubmitting }) => {
-		values.role = 'role.business.account';
+		values.role = this.props.role;
 		this.props.register(values,
 			() => {
 				this.setState({response: 'success'});
@@ -34,7 +35,7 @@ class RegisterForm extends PureComponent {
 		}
 		return (
 			<Formik
-				initialValues={{email: '', password: '', passwordRepeat: '', acceptTerms: true}}
+				initialValues={{email: '', firstName: '', lastName: '', password: '', passwordRepeat: '', acceptTerms: true}}
 				validate={validate}
 				onSubmit={this.onSubmit.bind(this)}>
 				{
@@ -42,6 +43,14 @@ class RegisterForm extends PureComponent {
 						<form className="register-form" onSubmit={handleSubmit}>
 							<div>
 								<FastField type="email" name="email" placeholder="Email"/>
+								{errors.email && touched.email && errors.email}
+							</div>
+							<div>
+								<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField}/>
+								{errors.email && touched.email && errors.email}
+							</div>
+							<div>
+								<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField}/>
 								{errors.email && touched.email && errors.email}
 							</div>
 							<div>
@@ -64,6 +73,8 @@ class RegisterForm extends PureComponent {
 const validate = values => {
 	let errors = {};
 	if ( !values.email ) errors.email = 'Please type your email!';
+	if ( !values.firstName ) errors.firstName = 'Please type your first name!';
+	if ( !values.lastName ) errors.lastName = 'Please type your last name!';
 	else if ( !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email) ) errors.email = 'Invalide email address!';
 	if ( !values.password ) errors.password = 'Please choose a password!';
 	if ( !values.passwordRepeat ) errors.passwordRepeat = 'Please enter your password again!';
