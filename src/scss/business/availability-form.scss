@@ -1,0 +1,27 @@
+.availabilities {
+  &__header {
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  &__actions {
+    text-align: right;
+  }
+  .availability {
+    &--item {
+      display:flex;
+      justify-content:space-between;
+      &__col {
+
+      }
+    }
+    &__remove {
+      width: 18px;
+      height: 18px;
+      fill: transparent;
+      stroke: black;
+      stroke-linecap: round;
+      stroke-width: 3;
+    }
+  }
+}

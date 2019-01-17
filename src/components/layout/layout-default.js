@@ -7,6 +7,7 @@ import AuthRouter from 'components/auth/auth-router';
 import CompleteProfile from 'components/business/account/form/complete-profile';
 import EditProfile from 'components/business/account/form/edit-profile';
 import BusinessAccountPage from 'components/business/account/public/business-account-page';
+import AvailabilityForm from 'components/business/availability/availability-form';
 
 class LayoutDefault extends Component {
 	render() {
@@ -14,11 +15,12 @@ class LayoutDefault extends Component {
 			<Header {...this.props} />
 			<main>
 				<Switch>
-					<Route exact path="/" component={Home} />
 					<Route path="/auth" component={AuthRouter} />
 					<Route path="/complete-profile" component={CompleteProfile} />
 					<Route path="/edit-profile" component={EditProfile} />
+					<Route path="/availabilities" component={AvailabilityForm} />
 					<Route path="/a/:id" component={BusinessAccountPage} />
+					<Route exact path="/" component={Home} />
 				</Switch>
 			</main>
 		</Fragment>
