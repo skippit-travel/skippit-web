@@ -9,10 +9,6 @@ import { createStore, applyMiddleware, compose } from 'redux';
 import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
 import rootReducer from 'reducers';
-import DateFnsUtils from '@date-io/date-fns';
-import { MuiThemeProvider } from "@material-ui/core/styles";
-import { MuiPickersUtilsProvider } from 'material-ui-pickers';
-import Theme from 'theme';
 import App from './App';
 
 const store = createStore(
@@ -25,11 +21,7 @@ setContentTypeHeader('application/json');
 ReactDOM.render(
 	<Provider store={store}>
 		<BrowserRouter>
-			<MuiThemeProvider theme={Theme}>
-				<MuiPickersUtilsProvider utils={DateFnsUtils}>
-					<App />
-				</MuiPickersUtilsProvider>
-			</MuiThemeProvider>
+			<App />
 		</BrowserRouter>
 	</Provider>,
 	document.getElementById('root')

@@ -2,6 +2,8 @@ import 'scss/header.scss';
 import React, {Fragment, PureComponent} from 'react';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
+import withI18n from 'hoc/with-i18n';
+import Globals from 'utils/globals';
 import { AuthUtils } from 'utils';
 import { logout } from 'actions/auth';
 
@@ -16,6 +18,10 @@ class Header extends PureComponent {
 			<header>
 				<div className="logo">
 					<Link to="/">Logo</Link>
+				</div>
+				<div className="language-links">
+					<button type="button" onClick={() => this.props.setLocale(Globals.LOCALES.en)}>En</button>
+					<button type="button" onClick={() => this.props.setLocale(Globals.LOCALES.el)}>El</button>
 				</div>
 				<div className="auth-links">
 					{
@@ -36,4 +42,4 @@ class Header extends PureComponent {
 	}
 }
 
-export default connect(null, { logout })(Header);
+export default connect(null, { logout })(withI18n(Header));

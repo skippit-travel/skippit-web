@@ -2,6 +2,7 @@ import 'scss/auth/login-form.scss';
 import isEmpty from 'lodash/isEmpty';
 import React, { PureComponent } from 'react';
 import { Formik, Field, FastField } from 'formik';
+import withI18n from 'hoc/with-i18n';
 import { InputField, SelectField, DatePickerField } from 'components/fields';
 
 const initialValuesDefaults = {
@@ -31,8 +32,8 @@ class BusinessAccountForm extends PureComponent {
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<form className="login-form" onSubmit={handleSubmit}>
-							<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField} />
-							<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField} />
+							<Field name="firstName" label={this.props.t('user.firstName')} placeholder={this.props.t('user.firstName')} component={InputField} />
+							<Field name="lastName" label={this.props.t('user.lastName')} placeholder={this.props.t('user.lastName')} component={InputField} />
 							<FastField name="bio" label="Bio" placeholder="Bio" component={InputField} />
 							<FastField name="phone" label="Phone" placeholder="Phone" component={InputField} />
 							<FastField name="birthday" label="Birthday" placeholder="Birthday" component={DatePickerField} />
@@ -115,4 +116,4 @@ function validate(values) {
 	return errors;
 }
 
-export default BusinessAccountForm;
+export default withI18n(BusinessAccountForm);
