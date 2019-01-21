@@ -19,7 +19,7 @@ class App extends Component {
 		this.state = {
 			i18nLoaded: false
 		};
-		this.loadLocale(Globals.LOCALES.el);
+		this.loadLocale(Globals.LOCALES.en);
 	}
 
 	loadLocale = locale => {
