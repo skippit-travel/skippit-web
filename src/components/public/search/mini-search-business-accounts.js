@@ -1,9 +1,9 @@
 import React, { Component } from 'react';
 import qs from 'query-string';
-import { Formik, Form, Field, FastField } from 'formik';
+import { Formik, Form, Field } from 'formik';
 import { connect } from 'react-redux';
 import { fetchCommonsBusinessAccountTypes } from 'actions/commons';
-import { DatePickerField, InputField, SelectField } from 'components/fields';
+import { SelectField } from 'components/fields';
 
 const initialValues = {
 	types: [],
