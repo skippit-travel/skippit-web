@@ -1,16 +1,16 @@
-import { Globals, Types } from 'utils';
+import { Globals, AuthUtils, ActionTypes } from 'utils';
 import { axiosGet } from 'actions/axios';
 
-const setBusinessAccountTypes = types => ({ type: Types.SET_BUSINESS_ACCOUNT_TYPES, payload: types });
-const setLicences = licences => ({ type: Types.SET_LICENCES, payload: licences });
-const setLanguages = languages => ({ type: Types.SET_LANGUAGES, payload: languages });
-const setCharacters = characters => ({ type: Types.SET_CHARACTERS, payload: characters });
-const setWorkingAreas = workingAreas => ({ type: Types.SET_WORKING_AREAS, payload: workingAreas });
+const setBusinessAccountTypes = types => ({ type: ActionTypes.SET_BUSINESS_ACCOUNT_TYPES, payload: types });
+const setLicences = licences => ({ type: ActionTypes.SET_LICENCES, payload: licences });
+const setLanguages = languages => ({ type: ActionTypes.SET_LANGUAGES, payload: languages });
+const setCharacters = characters => ({ type: ActionTypes.SET_CHARACTERS, payload: characters });
+const setWorkingAreas = workingAreas => ({ type: ActionTypes.SET_WORKING_AREAS, payload: workingAreas });
 
 export function fetchCommonsBusinessAccountTypes() {
 	return dispatch => {
 		axiosGet(`${Globals.API_URL}/commons/business-account-types`, {
-			config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+			config: AuthUtils.getAxiosAuthConfig(),
 			success: res => dispatch(setBusinessAccountTypes(res.data))
 		});
 	}
@@ -19,7 +19,7 @@ export function fetchCommonsBusinessAccountTypes() {
 export function fetchCommonsLicences() {
 	return dispatch => {
 		axiosGet(`${Globals.API_URL}/commons/licences`, {
-			config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+			config: AuthUtils.getAxiosAuthConfig(),
 			success: res => dispatch(setLicences(res.data))
 		});
 	}
@@ -28,7 +28,7 @@ export function fetchCommonsLicences() {
 export function fetchCommonsLanguages() {
 	return dispatch => {
 		axiosGet(`${Globals.API_URL}/commons/languages`, {
-			config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+			config: AuthUtils.getAxiosAuthConfig(),
 			success: res => dispatch(setLanguages(res.data))
 		});
 	}
@@ -37,7 +37,7 @@ export function fetchCommonsLanguages() {
 export function fetchCommonsCharacters() {
 	return dispatch => {
 		axiosGet(`${Globals.API_URL}/commons/characters`, {
-			config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+			config: AuthUtils.getAxiosAuthConfig(),
 			success: res => dispatch(setCharacters(res.data))
 		});
 	}
@@ -46,7 +46,7 @@ export function fetchCommonsCharacters() {
 export function fetchCommonsWorkingAreas() {
 	return dispatch => {
 		axiosGet(`${Globals.API_URL}/commons/working-areas`, {
-			config: {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}},
+			config: AuthUtils.getAxiosAuthConfig(),
 			success: res => dispatch(setWorkingAreas(res.data))
 		});
 	}

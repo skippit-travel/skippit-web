@@ -1,6 +1,7 @@
 import Globals from 'utils/globals';
 import AuthUtils from 'utils/auth-utils';
-import Types from 'utils/types';
+import DateUtils from 'utils/date-utils';
+import ActionTypes from 'utils/action-types';
 
 
-export { Globals, AuthUtils, Types };
+export { Globals, AuthUtils, DateUtils, ActionTypes };

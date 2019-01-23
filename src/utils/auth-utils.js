@@ -19,6 +19,10 @@ class AuthUtils {
 		const { accountComplete } = jwtDecode.decode(jwt);
 		return accountComplete;
 	}
+	static getAxiosAuthConfig() {
+		const jwt = AuthUtils.isLoggedIn() && localStorage.getItem('jwt');
+		return (jwt && {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}}) || {};
+	}
 }
 
 export default AuthUtils;

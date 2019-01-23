@@ -1,12 +1,12 @@
 import 'scss/home.scss';
 import React, { PureComponent, Fragment } from 'react';
-import BusinessAccounts from 'components/business/account/public/business-accounts';
+import MiniSearchBusinessAccounts from 'components/public/search/mini-search-business-accounts';
 
 export default class Home extends PureComponent {
 	render() {
 		return (
 			<Fragment>
-				<BusinessAccounts />
+				<MiniSearchBusinessAccounts history={this.props.history} />
 			</Fragment>
 		);
 	}

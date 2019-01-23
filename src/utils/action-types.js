@@ -1,4 +1,4 @@
-const Types = {
+const ActionTypes = {
 	SET_BUSINESS_ACCOUNT_TYPES: 'SET_BUSINESS_ACCOUNT_TYPES',
 	SET_LICENCES: 'SET_LICENCES',
 	SET_LANGUAGES: 'SET_LANGUAGES',
@@ -6,4 +6,4 @@ const Types = {
 	SET_CHARACTERS: 'SET_CHARACTERS'
 };
 
-export default Types;
+export default ActionTypes;

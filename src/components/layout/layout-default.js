@@ -8,6 +8,7 @@ import CompleteProfile from 'components/business/account/form/complete-profile';
 import EditProfile from 'components/business/account/form/edit-profile';
 import BusinessAccountPage from 'components/business/account/public/business-account-page';
 import AvailabilityForm from 'components/business/availability/availability-form';
+import SearchBusinessAccounts from 'components/public/search/search-business-accounts';
 
 class LayoutDefault extends Component {
 	render() {
@@ -20,6 +21,7 @@ class LayoutDefault extends Component {
 					<Route path="/edit-profile" component={EditProfile} />
 					<Route path="/availabilities" component={AvailabilityForm} />
 					<Route path="/a/:id" component={BusinessAccountPage} />
+					<Route path="/search" component={SearchBusinessAccounts} />
 					<Route exact path="/" component={Home} />
 				</Switch>
 			</main>
