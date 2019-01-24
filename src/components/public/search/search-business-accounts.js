@@ -2,12 +2,12 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import qs from 'query-string';
 import { searchBusinessAccounts } from 'actions/search/search-business-account-actions';
+import MiniSearchBusinessAccounts from 'components/public/search/mini-search-business-accounts';
 import BusinessAccounts from 'components/business/account/public/business-accounts';
 
 class SearchBusinessAccounts extends Component {
 
 	state = {
-		filters: qs.parse(this.props.location.search),
 		search: []
 	};
 
@@ -15,10 +15,16 @@ class SearchBusinessAccounts extends Component {
 		this.loadPage();
 	}
 
+	componentDidUpdate(prevProps, prevState, snapshot) {
+		if ( prevProps.location.search !== this.props.location.search ) {
+			this.loadPage()
+		}
+	}
+
 	loadPage(page) {
 		this.props.searchBusinessAccounts({
 			page,
-			filters: this.state.filters,
+			filters: qs.parse(this.props.location.search),
 			success: res => this.setState({
 				search: res.data.content,
 				currentPage: res.data.pageable.pageNumber,
@@ -30,11 +36,14 @@ class SearchBusinessAccounts extends Component {
 	render() {
 		const { search, currentPage, totalPages } = this.state;
 		return (
-			<BusinessAccounts
-				accounts={search}
-				currentPage={currentPage}
-				totalPages={totalPages}
-				loadPage={this.loadPage.bind(this)}/>
+			<>
+				<MiniSearchBusinessAccounts history={this.props.history} />
+				<BusinessAccounts
+					accounts={search}
+					currentPage={currentPage}
+					totalPages={totalPages}
+					loadPage={this.loadPage.bind(this)}/>
+			</>
 		);
 	}
 }

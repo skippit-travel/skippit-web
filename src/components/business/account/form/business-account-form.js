@@ -36,7 +36,7 @@ class BusinessAccountForm extends PureComponent {
 							<Field name="lastName" label={this.props.t('user.lastName')} placeholder={this.props.t('user.lastName')} component={InputField} />
 							<FastField name="bio" label="Bio" placeholder="Bio" component={InputField} />
 							<FastField name="phone" label="Phone" placeholder="Phone" component={InputField} />
-							<FastField name="birthday" label="Birthday" placeholder="Birthday" component={DatePickerField} />
+							<FastField name="birthday" label="Birthday" placeholder="Birthday" autoOk clearable component={DatePickerField} />
 							{
 								businessAccountTypes &&
 								<Field
@@ -108,6 +108,7 @@ function validate(values) {
 	if ( !values.lastName ) errors.lastName = 'Last is required!';
 	if ( !values.bio ) errors.bio = 'Bio is required!';
 	if ( !values.phone ) errors.phone = 'Phone is required!';
+	if ( !values.birthday ) errors.birthday = "Birthday is required!";
 	if ( !values.types || isEmpty(values.types) ) errors.types = 'Type is required!';
 	if ( !values.licences || isEmpty(values.licences) ) errors.licences= 'Licences is required!';
 	if ( !values.languages || isEmpty(values.languages) ) errors.languages = 'Languages is required!';

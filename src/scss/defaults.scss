@@ -3,8 +3,8 @@ a {
   color: #1e90ff;
   text-decoration: none;
 }
-button {
-  &[type="button"] {
+.button {
+  &--link {
     font-size: 16px;
     color: #1e90ff;
     border: none;

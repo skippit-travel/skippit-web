@@ -6,7 +6,7 @@ export default class Home extends PureComponent {
 	render() {
 		return (
 			<Fragment>
-				<MiniSearchBusinessAccounts history={this.props.history} />
+				<MiniSearchBusinessAccounts {...this.props} />
 			</Fragment>
 		);
 	}
