@@ -7,12 +7,12 @@ class SelectDay extends PureComponent {
 
 	onDayClick = () => (day, modifiers = {}) => {
 		if ( modifiers.disabled ) return;
-		const values = [...this.props.value];
+		const values = (this.props.value && [...this.props.value]) || [];
 		if ( modifiers.selected ) {
-			const selectedIndex = values.findIndex(val => DateUtils.equalDate(val, day));
+			const selectedIndex = values.findIndex(val => DateUtils.equalDate(val.date, day));
 			values.splice(selectedIndex, 1);
 		} else {
-			values.push(day);
+			values.push({date: day});
 		}
 		this.props.onDayChange(values);
 	};
@@ -21,7 +21,8 @@ class SelectDay extends PureComponent {
 		return (
 			<DayPicker
 				modifiers={{today:''}}
-				selectedDays={this.props.value}
+				month={(this.props.value && this.props.value.length > 0 && new Date(this.props.value[0].date)) || new Date()}
+				selectedDays={(this.props.value && this.props.value.map(v => new Date(v.date))) || []}
 				disabledDays={[
 					{
 						before: new Date(),

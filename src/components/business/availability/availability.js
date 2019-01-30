@@ -12,9 +12,11 @@ class Availability extends PureComponent {
 					<FastField name={`${name}.price`} label="Price" component={NumberField} />
 				</div>
 				<div className="availabilities--item__col">
-					<SelectDay
-						value={items}
-						onDayChange={setItems} />
+					{
+						<SelectDay
+							value={items}
+							onDayChange={setItems} />
+					}
 				</div>
 				<div className="availabilities--item__col">
 					<button type="button" onClick={remove}>
