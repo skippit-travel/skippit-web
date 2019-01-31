@@ -4,7 +4,7 @@ export default class BusinessAccountPublic extends PureComponent {
 	render() {
 		if ( !this.props.account ) return null;
 		const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, workingAreas } = this.props.account;
-		// TODO: licences, languages, characters, workingAreas are not being properly fetched
+		// TODO: licences, languages, characters, workingAreas are not being properly fetched (only the ids are being fetched)
 		return (
 			<div>
 				{firstName && lastName && <label>{firstName}&nbsp;{lastName}</label>}

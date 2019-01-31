@@ -9,19 +9,20 @@ import FormHelperText from "@material-ui/core/FormHelperText/FormHelperText";
 
 class SelectField extends PureComponent {
 	render() {
-		const { label, options, labelProp = 'label', valueProp = 'value', multiple, field, form: { touched, errors }, ...props } = this.props;
-		const hasErrors = touched[field.name] && !!errors[field.name];
+		const { className, label, options, labelProp = 'label', valueProp = 'value', field, form: { touched, errors }, ...other } = this.props;
+		const { name } = field;
+		const hasErrors = touched[name] && !!errors[name];
 		return (
 			<FormControl error={hasErrors}>
-				<InputLabel htmlFor={field.name}>{label}</InputLabel>
+				<InputLabel htmlFor={name}>{label}</InputLabel>
 				<Select
-					{...field} {...props}
-					multiple={multiple}
-					input={<Input id={field.name} />}
-					inputProps={{id:field.name, name: field.name}}
+					{...field}
+					{...other}
+					input={<Input id={name} />}
+					inputProps={{id:name, name}}
 					MenuProps={{PaperProps:{style:{maxHeight: 400}}}}
 					renderValue={
-						multiple
+						other.multiple
 							? (
 								selected => <div>
 									{
@@ -35,7 +36,7 @@ class SelectField extends PureComponent {
 						options.map(option => <MenuItem key={option[valueProp]} value={option[valueProp]}>{option[labelProp]}</MenuItem>)
 					}
 				</Select>
-				{ hasErrors && <FormHelperText id="component-error-text">{errors[field.name]}</FormHelperText> }
+				{ hasErrors && <FormHelperText id="component-error-text">{errors[name]}</FormHelperText> }
 			</FormControl>
 		);
 	}

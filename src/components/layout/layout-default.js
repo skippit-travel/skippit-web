@@ -6,7 +6,7 @@ import Home from 'components/home';
 import AuthRouter from 'components/auth/auth-router';
 import CompleteProfile from 'components/business/account/form/complete-profile';
 import EditProfile from 'components/business/account/form/edit-profile';
-import BusinessAccountPage from 'components/business/account/public/business-account-page';
+import BusinessAccountPage from 'components/public/profile/business-account-page';
 import AvailabilityForm from 'components/business/availability/availability-form';
 import SearchBusinessAccounts from 'components/public/search/search-business-accounts';
 

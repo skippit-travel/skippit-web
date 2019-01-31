@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { searchBusinessAccount } from 'actions/search';
 import { fetchReviews } from 'actions/review/review-actions';
-import BusinessAccountPublic from 'components/business/account/public/business-account-public';
+import BusinessAccountPublic from 'components/public/profile/business-account-public';
 import { Reviews } from 'components/review';
 
 class BusinessAccountPage extends Component {

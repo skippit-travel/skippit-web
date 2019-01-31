@@ -1,0 +1,9 @@
+.data-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit,minmax(400px,1fr));
+	grid-gap: 20px;
+	&__item {
+		box-shadow: 0 2px 7px rgba(0,0,0,.15);
+		transition: all .3s cubic-bezier(0,0,.2,1);
+	}
+}

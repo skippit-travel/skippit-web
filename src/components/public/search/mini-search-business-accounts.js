@@ -4,8 +4,10 @@ import qs from 'query-string';
 import { Formik, Form, Field, FastField } from 'formik';
 import { connect } from 'react-redux';
 import { fetchCommonsBusinessAccountTypes } from 'actions/commons';
-import { SelectField, DatePickerField } from 'components/fields';
-import Button from 'components/general/button';
+import { SelectOutlinedField, DatePickerOutlinedField } from 'components/fields';
+import { SearchButton } from 'components/general/button';
+
+import "scss/public/search/mini-search-business-accounts.scss";
 
 class MiniSearchBusinessAccounts extends Component {
 
@@ -39,7 +41,10 @@ class MiniSearchBusinessAccounts extends Component {
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<Form className="mini-search" >
-							<FastField name="date" label="Date" placeholder="date" autoOk clearable component={DatePickerField} />
+							<div className="mini-search__item">
+								<FastField name="date" label="Date" placeholder="date" autoOk clearable component={DatePickerOutlinedField} />
+							</div>
+							<div className="mini-search__item">
 							{
 								businessAccountTypes && businessAccountTypes.length > 0 &&
 								<Field
@@ -49,9 +54,10 @@ class MiniSearchBusinessAccounts extends Component {
 									labelProp="descr"
 									valueProp="code"
 									multiple={true}
-									component={SelectField} />
+									component={SelectOutlinedField} />
 							}
-							<Button type="submit">Search</Button>
+							</div>
+							<SearchButton type="submit">Search</SearchButton>
 						</Form>
 					)
 				}
