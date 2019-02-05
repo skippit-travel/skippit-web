@@ -3,6 +3,7 @@ import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
 import { login } from 'actions/auth';
 import { Formik, FastField } from 'formik';
+import Button from 'components/general/button';
 
 class LoginForm extends PureComponent {
 
@@ -27,7 +28,7 @@ class LoginForm extends PureComponent {
 								<FastField type="password" name="password" placeholder="Password" />
 								{errors.password && touched.password && errors.password}
 							</div>
-							<button type="submit">Login</button>
+							<Button type="submit">Login</Button>
 						</form>
 					)
 				}

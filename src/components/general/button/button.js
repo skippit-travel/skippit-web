@@ -1,8 +1,9 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import React from 'react';
+import MuiButton from '@material-ui/core/Button';
 
-const Button = ({type, className, onClick, children}) => (
-	<button type={type || "button"} className={`button ${className || ''}`} onClick={onClick}>{children}</button>
+const Button = ({type = "button", className, onClick, children}) => (
+	<MuiButton variant="outlined" type={type} className={`button ${className || ''}`} onClick={onClick}>{children}</MuiButton>
 );
 
 Button.propTypes = {

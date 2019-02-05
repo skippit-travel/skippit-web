@@ -42,7 +42,6 @@ class AvailabilityForm extends PureComponent {
 	);
 
 	render() {
-		console.log(this.state.availabilities)
 		return (
 			<Formik
 				initialValues={this.state}

@@ -1,0 +1,35 @@
+.profile-public {
+  display:grid;
+  grid-gap:1rem;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas:
+    "image info book"
+    "bio bio empty";
+  &__photo {
+    grid-area: image;
+    img {
+      width: 100%;
+    }
+  }
+  &__info {
+    grid-area: info;
+    display:flex;
+    flex-direction:column;
+    &--item {
+      margin: 0.4rem 0;
+    }
+    ul {
+      display:flex;
+      li:not(:last-child) {
+        margin-right:1rem;
+      }
+    }
+  }
+  &__book {
+    grid-area: book;
+    justify-self:self-end;
+  }
+  &__bio {
+    grid-area: bio;
+  }
+}
