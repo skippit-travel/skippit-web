@@ -24,10 +24,10 @@ class AuthRouter extends React.PureComponent {
 				<Route path="/auth/login" component={LoginForm} />
 				<Route path="/auth/register/business" render={props =>
 					// eslint-disable-next-line
-					<RegisterForm role="role.business.account" {...props}/>} />
+					<RegisterForm title="auth.register.business.title" role="role.business.account" {...props}/>} />
 				<Route path="/auth/register/user" render={props =>
 					// eslint-disable-next-line
-					<RegisterForm role="role.user" {...props}/>} />
+					<RegisterForm title="auth.register.user.title" role="role.user" {...props}/>} />
 				<Route path="/auth/confirm/:token" component={RegisterConfirm} />
 			</Switch>
 		);

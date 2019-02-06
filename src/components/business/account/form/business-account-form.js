@@ -1,4 +1,3 @@
-import 'scss/auth/login-form.scss';
 import isEmpty from 'lodash/isEmpty';
 import React, { PureComponent } from 'react';
 import { Formik, Field, FastField } from 'formik';

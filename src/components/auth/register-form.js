@@ -1,9 +1,12 @@
-import 'scss/auth/register-form.scss';
 import React, { PureComponent } from 'react';
+import withI18n from 'hoc/with-i18n';
 import { connect } from 'react-redux';
 import { register } from 'actions/auth';
 import { Formik, FastField } from 'formik';
 import { InputField } from 'components/fields';
+import Button from 'components/general/button';
+
+import 'scss/auth/auth.scss';
 
 class RegisterForm extends PureComponent {
 
@@ -23,6 +26,7 @@ class RegisterForm extends PureComponent {
 	};
 
 	render() {
+		const { t, title } = this.props;
 		if ( this.state.response === 'success' ) {
 			return <div className="register-form">
 				<span className="success">A confirmation email has been sent to you!</span>
@@ -40,28 +44,16 @@ class RegisterForm extends PureComponent {
 				onSubmit={this.onSubmit.bind(this)}>
 				{
 					({handleSubmit, handleChange, handleBlur, values, errors, touched}) => (
-						<form className="register-form" onSubmit={handleSubmit}>
-							<div>
-								<FastField type="email" name="email" placeholder="Email"/>
-								{errors.email && touched.email && errors.email}
+						<form className="auth" onSubmit={handleSubmit}>
+							<h2>{t(title)}</h2>
+							<FastField type="email" name="email" label="Email" placeholder="Email" component={InputField}/>
+							<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField}/>
+							<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField}/>
+							<FastField type="password" name="password" label="Password" placeholder="Password" component={InputField}/>
+							<FastField type="password" name="passwordRepeat" label="Repeat password" placeholder="Repeat password" component={InputField}/>
+							<div className="auth__actions">
+								<Button type="submit">Register</Button>
 							</div>
-							<div>
-								<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField}/>
-								{errors.email && touched.email && errors.email}
-							</div>
-							<div>
-								<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField}/>
-								{errors.email && touched.email && errors.email}
-							</div>
-							<div>
-								<FastField type="password" name="password" placeholder="Password"/>
-								{errors.password && touched.password && errors.password}
-							</div>
-							<div>
-								<FastField type="password" name="passwordRepeat" placeholder="Repeat password"/>
-								{errors.passwordRepeat && touched.passwordRepeat && errors.passwordRepeat}
-							</div>
-							<button type="submit">Register</button>
 						</form>
 					)
 				}
@@ -81,4 +73,4 @@ const validate = values => {
 	return errors;
 };
 
-export default connect(null, { register })(RegisterForm);
+export default connect(null, { register })(withI18n(RegisterForm));

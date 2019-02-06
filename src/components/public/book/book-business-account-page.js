@@ -24,15 +24,12 @@ class BookBusinessAccountPage extends Component {
 		}
 	}
 
-	onSubmit = values => {
-		console.log(values);
-		this.props.createOrder({order:values});
-	};
+	onSubmit = values => this.props.createOrder({order:values});
 
 	render() {
 		const { availabilities } = this.state;
 		return (
-			<div>
+			<>
 				{
 					availabilities && availabilities.length > 0 &&
 					<Formik
@@ -55,7 +52,7 @@ class BookBusinessAccountPage extends Component {
 							)
 						}/>
 				}
-			</div>
+			</>
 		);
 	}
 }
