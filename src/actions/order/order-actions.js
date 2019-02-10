@@ -1,5 +1,5 @@
 import { Globals } from 'utils';
-import { axiosGet, axiosPost } from 'actions/axios';
+import { axiosPost } from 'actions/axios';
 
 export function createOrder({order, success}) {
 	return () => axiosPost(`${Globals.API_URL}/orders`, {
