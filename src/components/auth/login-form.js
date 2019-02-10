@@ -1,7 +1,8 @@
 import React, { PureComponent } from 'react';
+import withI18n from 'hoc/with-i18n';
 import { connect } from 'react-redux';
 import { login } from 'actions/auth';
-import { Formik, FastField } from 'formik';
+import { Formik, Field } from 'formik';
 import Button from 'components/general/button';
 import InputField from 'components/fields/input';
 
@@ -11,6 +12,7 @@ class LoginForm extends PureComponent {
 
 	onSubmit = (values, { setSubmitting }) => this.props.login(values.username, values.password, path => this.props.history.push(path));
 	render() {
+		const { t } = this.props;
 		return (
 			<Formik
 				initialValues={{ username: '', password: '' }}
@@ -19,21 +21,21 @@ class LoginForm extends PureComponent {
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
 						<form className="auth" onSubmit={handleSubmit}>
-							<h2>Sign In</h2>
-							<FastField
+							<h2>{t("auth.login.title")}</h2>
+							<Field
 								type="email"
 								name="username"
-								label="Email"
-								placeholder="Email"
+								label={t("auth.login.email")}
+								placeholder={t("auth.login.email")}
 								component={InputField}/>
-							<FastField
+							<Field
 								type="password"
 								name="password"
-								label="Password"
-								placeholder="Password"
+								label={t("auth.login.password")}
+								placeholder={t("auth.login.password")}
 								component={InputField}/>
 							<div className="auth__actions">
-								<Button type="submit">Login</Button>
+								<Button type="submit">{t("auth.login.login")}</Button>
 							</div>
 						</form>
 					)
@@ -50,4 +52,4 @@ function validate(values) {
 	return errors;
 }
 
-export default connect(null, {login})(LoginForm);
+export default connect(null, {login})(withI18n(LoginForm));

@@ -2,7 +2,7 @@ import React, { PureComponent } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { connect } from 'react-redux';
 import { register } from 'actions/auth';
-import { Formik, FastField } from 'formik';
+import { Formik, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button from 'components/general/button';
 
@@ -46,13 +46,13 @@ class RegisterForm extends PureComponent {
 					({handleSubmit, handleChange, handleBlur, values, errors, touched}) => (
 						<form className="auth" onSubmit={handleSubmit}>
 							<h2>{t(title)}</h2>
-							<FastField type="email" name="email" label="Email" placeholder="Email" component={InputField}/>
-							<FastField name="firstName" label="First Name" placeholder="First Name" component={InputField}/>
-							<FastField name="lastName" label="Last Name" placeholder="Last Name" component={InputField}/>
-							<FastField type="password" name="password" label="Password" placeholder="Password" component={InputField}/>
-							<FastField type="password" name="passwordRepeat" label="Repeat password" placeholder="Repeat password" component={InputField}/>
+							<Field type="email" name="email" label={t("auth.register.email")} placeholder={t("auth.register.email")} component={InputField}/>
+							<Field name="firstName" label={t("auth.register.firstName")} placeholder={t("auth.register.firstName")} component={InputField}/>
+							<Field name="lastName" label={t("auth.register.lastName")} placeholder={t("auth.register.lastName")} component={InputField}/>
+							<Field type="password" name="password" label={t("auth.register.password")} placeholder={t("auth.register.password")} component={InputField}/>
+							<Field type="password" name="passwordRepeat" label={t("auth.register.passwordRepeat")} placeholder={t("auth.register.passwordRepeat")} component={InputField}/>
 							<div className="auth__actions">
-								<Button type="submit">Register</Button>
+								<Button type="submit">{t("auth.register.register")}</Button>
 							</div>
 						</form>
 					)
