@@ -2,6 +2,7 @@ import qs from 'query-string';
 import jwtDecode from 'jsonwebtoken';
 import { Globals } from 'utils';
 import { axiosPost } from 'actions/axios';
+import { setLoading } from 'actions/loading-actions';
 
 export function loginActions({access_token, refresh_token}) {
 
@@ -15,6 +16,7 @@ export function loginActions({access_token, refresh_token}) {
 
 export function login(username, password, success) {
 	return dispatch => {
+		dispatch(setLoading(true));
 		return axiosPost(`${Globals.OAUTH_URL}/token`,
 			{
 				params: qs.stringify({
@@ -28,6 +30,7 @@ export function login(username, password, success) {
 				success: res => {
 					const path = loginActions(res.data);
 					if ( success ) success(path);
+					dispatch(setLoading(false));
 				}
 			});
 	};
