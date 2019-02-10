@@ -9,6 +9,7 @@ import { MuiPickersUtilsProvider } from 'material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
 import Globals from 'utils/globals';
 import Theme from './theme';
+import Loading from 'components/general/loading';
 import LayoutCms from 'components/layout/layout-cms';
 import LayoutDefault from 'components/layout/layout-default';
 
@@ -50,6 +51,7 @@ class App extends Component {
 								<Route path="/cms" component={LayoutCms}/>
 								<Route path="/" component={LayoutDefault}/>
 							</Switch>
+							<Loading />
 						</div>
 					</MuiPickersUtilsProvider>
 				</MuiThemeProvider>
