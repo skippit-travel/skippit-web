@@ -1,0 +1,8 @@
+.header-user {
+  &__menu {
+    display:none;
+    &.is-open {
+      display:block;
+    }
+  }
+}

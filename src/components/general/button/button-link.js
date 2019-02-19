@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 
 const ButtonLink = ({type = "button", className, onClick, children}) => (
-	<button type={type} className={`button-link ${className || ''}`} onClick={onClick}>{children}</button>
+	<button type={type} className={`button--link ${className || ''}`} onClick={onClick}>{children}</button>
 );
 
 ButtonLink.propTypes = {

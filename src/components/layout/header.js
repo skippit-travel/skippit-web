@@ -1,4 +1,3 @@
-import 'scss/header.scss';
 import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -6,7 +5,10 @@ import withI18n from 'hoc/with-i18n';
 import Globals from 'utils/globals';
 import { AuthUtils } from 'utils';
 import { logout } from 'actions/auth';
-import { Button, ButtonLink } from 'components/general/button';
+import { Button } from 'components/general/button';
+import HeaderUserMenu from 'components/layout/header-user-menu';
+
+import 'scss/layout/header.scss';
 
 class Header extends PureComponent {
 
@@ -15,9 +17,18 @@ class Header extends PureComponent {
 	render() {
 		const { t, setLocale } = this.props;
 		return (
-			<header>
-				<div className="logo">
+			<header className="header">
+				<div className="header__logo">
 					<Link to="/">Logo</Link>
+				</div>
+				<div className="header__menu">
+					{
+						AuthUtils.isLoggedIn() &&
+						<ul>
+							<li><Link to="/bookings">Bookings</Link></li>
+							<li><Link to="/availabilities">Availabilities</Link></li>
+						</ul>
+					}
 				</div>
 				<div className="language-links">
 					<Button className="button--link" onClick={() => setLocale(Globals.LOCALES.en)}>En</Button>
@@ -26,7 +37,7 @@ class Header extends PureComponent {
 				<div className="auth-links">
 					{
 						AuthUtils.isLoggedIn() &&
-						<ButtonLink className="button--link" onClick={this.onLogout}>{t("header.logout")}</ButtonLink>
+						<HeaderUserMenu onLogout={this.onLogout}/>
 					}
 					{
 						!AuthUtils.isLoggedIn() &&

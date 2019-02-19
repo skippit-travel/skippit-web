@@ -12,7 +12,7 @@ export class BusinessAccountPublic extends PureComponent {
 		return (
 			<div className="profile-public">
 				<div className="profile-public__photo">
-					<img src="https://picsum.photos/300?random" />
+					<img alt="profile" src="https://picsum.photos/300?random" />
 				</div>
 				<div className="profile-public__info">
 					<label className="profile-public__info--item">{firstName && lastName && `${firstName} ${lastName}`}</label>
