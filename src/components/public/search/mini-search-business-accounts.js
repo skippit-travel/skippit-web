@@ -2,18 +2,14 @@ import React, { Component } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import qs from 'query-string';
 import { Formik, Form, Field, FastField } from 'formik';
-import { connect } from 'react-redux';
-import { fetchCommonsBusinessAccountTypes } from 'actions/commons';
+import { BusinessAccountTypes } from 'utils';
 import { SelectOutlinedField, DatePickerOutlinedField } from 'components/fields';
 import { SearchButton } from 'components/general/button';
+
 
 import "scss/public/search/mini-search-business-accounts.scss";
 
 class MiniSearchBusinessAccounts extends Component {
-
-	componentDidMount() {
-		this.props.fetchCommonsBusinessAccountTypes();
-	}
 
 	onSubmit(values) {
 		const valuesNormalized = cloneDeep(values);
@@ -31,7 +27,6 @@ class MiniSearchBusinessAccounts extends Component {
 	}
 
 	render() {
-		const { businessAccountTypes } = this.props;
 		return (
 			<Formik
 				initialValues={this.getFilters()}
@@ -45,17 +40,14 @@ class MiniSearchBusinessAccounts extends Component {
 								<FastField name="date" label="Date" placeholder="date" autoOk clearable component={DatePickerOutlinedField} />
 							</div>
 							<div className="mini-search__item">
-							{
-								businessAccountTypes && businessAccountTypes.length > 0 &&
 								<Field
 									name="types"
 									label="Type"
-									options={businessAccountTypes}
+									options={BusinessAccountTypes}
 									labelProp="descr"
 									valueProp="code"
 									multiple={true}
 									component={SelectOutlinedField} />
-							}
 							</div>
 							<SearchButton type="submit">Search</SearchButton>
 						</Form>
@@ -66,8 +58,4 @@ class MiniSearchBusinessAccounts extends Component {
 	}
 }
 
-function mapStateToProps({ businessAccountTypes }) {
-	return { businessAccountTypes };
-}
-
-export default connect(mapStateToProps, { fetchCommonsBusinessAccountTypes })(MiniSearchBusinessAccounts);
+export default MiniSearchBusinessAccounts;

@@ -1,5 +1,3 @@
-import 'scss/defaults.scss';
-import 'scss/layout/layout.scss';
 import React, { Component } from 'react';
 import { Switch, Route } from 'react-router-dom';
 import Polyglot from 'node-polyglot';
@@ -12,6 +10,10 @@ import Theme from './theme';
 import Loading from 'components/general/loading';
 import LayoutCms from 'components/layout/layout-cms';
 import LayoutDefault from 'components/layout/layout-default';
+
+
+import 'scss/defaults.scss';
+import 'scss/layout/layout.scss';
 
 class App extends Component {
 

@@ -1,6 +1,7 @@
 import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
-import { fetchCommonsBusinessAccountTypes, fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas } from 'actions/commons';
+import { BusinessAccountTypes } from 'utils';
+import { fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas } from 'actions/commons';
 import { fetchBusinessAccount, putBusinessAccount } from 'actions/business/business-account-actions';
 import BusinessAccountForm from 'components/business/account/form/business-account-form';
 
@@ -9,7 +10,6 @@ class EditProfile extends PureComponent {
 	state = {};
 
 	componentDidMount() {
-		this.props.fetchCommonsBusinessAccountTypes();
 		this.props.fetchCommonsLicences();
 		this.props.fetchCommonsLanguages();
 		this.props.fetchCommonsCharacters();
@@ -23,9 +23,9 @@ class EditProfile extends PureComponent {
 
 	render() {
 		if ( !this.state.account ) return null;
-		const { businessAccountTypes, licences, languages, characters, workingAreas } = this.props;
+		const { licences, languages, characters, workingAreas } = this.props;
 		return <BusinessAccountForm
-			businessAccountTypes={businessAccountTypes}
+			businessAccountTypes={BusinessAccountTypes}
 			licences={licences}
 			languages={languages}
 			characters={characters}
@@ -35,8 +35,8 @@ class EditProfile extends PureComponent {
 	}
 }
 
-function mapStateToProps({ businessAccountTypes, licences, languages, characters, workingAreas }) {
-	return { businessAccountTypes, licences, languages, characters, workingAreas };
+function mapStateToProps({ licences, languages, characters, workingAreas }) {
+	return { licences, languages, characters, workingAreas };
 }
 
-export default connect(mapStateToProps, { fetchCommonsBusinessAccountTypes, fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas, fetchBusinessAccount, putBusinessAccount })(EditProfile);
+export default connect(mapStateToProps, { fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas, fetchBusinessAccount, putBusinessAccount })(EditProfile);
