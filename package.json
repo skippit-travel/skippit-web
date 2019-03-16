@@ -31,10 +31,14 @@
 		"uuid": "^3.3.2"
 	},
 	"devDependencies": {
-	  "webpack-bundle-analyzer": "^3.1.0"
+		"cross-env": "^5.2.0",
+		"http-proxy-middleware": "^0.19.1",
+		"webpack-bundle-analyzer": "^3.1.0"
 	},
 	"scripts": {
 		"start": "react-scripts start",
+		"start-local": "cross-env PROXY=local npm start",
+		"start-heroku": "cross-env PROXY=heroku npm start",
 		"build": "react-scripts build --stats && webpack-bundle-analyzer build/bundle-stats.json -m static -r build/bundle-stats.html -O",
 		"test": "react-scripts test",
 		"eject": "react-scripts eject"
@@ -47,6 +51,5 @@
 		"not dead",
 		"not ie <= 11",
 		"not op_mini all"
-	],
-	"proxy": "http://localhost:8080"
+	]
 }
