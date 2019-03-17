@@ -33,9 +33,10 @@ class AjaxService {
 		return this.ajax({url, method:'delete', data, ...config});
 	}
 
-	async batch(calls, {showLoading = true}) {
+	async batch(calls, config  = {}) {
+		const { showLoading = true } = config;
 		showLoading && loadingService.show();
-		const promises = calls.map(call => () => this.ajax({...call, showLoading:false}));
+		const promises = calls.map(async call => await this.ajax({...call, showLoading:false}));
 		const res = await Promise.all(promises);
 		showLoading && loadingService.hide();
 		return res;
