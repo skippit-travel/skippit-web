@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import withI18n from 'hoc/with-i18n';
-import { connect } from 'react-redux';
-import { login } from 'actions/auth';
+import { loginConfig, loginActions } from 'actions/auth';
+import { ajaxService, Backend } from 'actions';
 import { Formik, Field } from 'formik';
 import Button from 'components/general/button';
 import InputField from 'components/fields/input';
@@ -10,7 +10,16 @@ import 'scss/auth/auth.scss';
 
 class LoginForm extends PureComponent {
 
-	onSubmit = (values, { setSubmitting }) => this.props.login(values.username, values.password, path => this.props.history.push(path));
+	onSubmit = async (values, { setSubmitting }) => {
+		// this.props.login(values.username, values.password, path => this.props.history.push(path));
+		const { data, config } = loginConfig(values.username, values.password);
+		const res = await ajaxService.post(Backend.LOGIN, data, config);
+		if ( res ) {
+			const path = loginActions(res);
+			this.props.history.push(path)
+		}
+	};
+
 	render() {
 		const { t } = this.props;
 		return (
@@ -52,4 +61,4 @@ function validate(values) {
 	return errors;
 }
 
-export default connect(null, {login})(withI18n(LoginForm));
+export default withI18n(LoginForm);

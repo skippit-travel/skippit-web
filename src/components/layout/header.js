@@ -1,5 +1,4 @@
 import React, { PureComponent } from 'react';
-import { connect } from 'react-redux';
 import { Link } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
 import Globals from 'utils/globals';
@@ -12,7 +11,10 @@ import 'scss/layout/header.scss';
 
 class Header extends PureComponent {
 
-	onLogout = () => this.props.logout(() => this.props.history.push("/"));
+	onLogout = () => {
+		logout();
+		this.props.history.push("/");
+	};
 
 	render() {
 		const { t, setLocale } = this.props;
@@ -53,4 +55,4 @@ class Header extends PureComponent {
 	}
 }
 
-export default connect(null, { logout })(withI18n(Header));
+export default withI18n(Header);
