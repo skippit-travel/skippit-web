@@ -1,0 +1,18 @@
+.settings-section {
+  padding:10px 0;
+  display:grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  &--editing {
+    grid-template-columns: 1fr 2fr;
+  }
+  &__label {
+    font-weight:bold;
+  }
+  &__edit {
+    text-align:right;
+  }
+  &__buttons {
+    margin-top:20px;
+    text-align:right;
+  }
+}
