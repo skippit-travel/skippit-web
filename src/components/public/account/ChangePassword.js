@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
@@ -16,7 +16,7 @@ const ChangePassword = ({lastChange = '', t}) => {
 	}
 
 	return (
-		<section className={`settings-section ${editing && 'settings-section--editing' || ''}`}>
+		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
 			<label className="settings-section__label">Change Password</label>
 			{
 				!editing &&

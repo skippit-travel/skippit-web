@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
@@ -16,7 +16,7 @@ const EditName = ({firstName = '', lastName = '', t}) => {
 	}
 
 	return (
-		<section className={`settings-section ${editing && 'settings-section--editing' || ''}`}>
+		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
 			<label className="settings-section__label">Name</label>
 			{
 				!editing &&
@@ -46,8 +46,8 @@ const EditName = ({firstName = '', lastName = '', t}) => {
 								placeholder={t('user.lastName')}
 								component={InputField} />
 							<div className="settings-section__buttons">
-								<Button type="submit" className="button button--primary">Save</Button>
-								<Button type="reset" className="button button--warning">Cancel</Button>
+								<Button type="submit">Save</Button>
+								<Button type="reset">Cancel</Button>
 							</div>
 						</Form>
 					)}
