@@ -7,6 +7,10 @@ export default {
 	"header.register": "Register",
 	"header.login": "Login",
 	"header.logout": "Logout",
+	// User Menu
+	"header.user.menu.profile": "Profile",
+	"header.user.menu.settings": "Settings",
+	"header.user.menu.logout": "Logout",
 
 	//
 	// Footer
@@ -34,5 +38,11 @@ export default {
 	// User
 	//
 	"user.firstName": "First name",
-	"user.lastName": "Last name"
+	"user.lastName": "Last name",
+
+	//
+	// Business Account Form
+	//
+	"business.account.form.back": "Back",
+	"business.account.form.next": "Continue",
 };

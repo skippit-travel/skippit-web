@@ -1,0 +1,10 @@
+.profile-edit {
+  &__buttons {
+    display:flex;
+    justify-content:space-between;
+  }
+  &__next {
+    // TODO: fix !important
+    margin-left:auto !important;
+  }
+}

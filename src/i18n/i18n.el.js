@@ -7,6 +7,10 @@ export default {
 	"header.register": "Εγγραφή",
 	"header.login": "Σύνδεση",
 	"header.logout": "Αποσύνδεση",
+	// User Menu
+	"header.user.menu.profile": "Προφίλ",
+	"header.user.menu.settings": "Ρυθμίσεις",
+	"header.user.menu.logout": "Αποσύνδεση",
 
 	//
 	// Footer
@@ -34,5 +38,11 @@ export default {
 	// User
 	//
 	"user.firstName": "Όνομα",
-	"user.lastName": "Επώνυμο"
+	"user.lastName": "Επώνυμο",
+
+	//
+	// Business Account Form
+	//
+	"business.account.form.back": "ΠΙΣΩ",
+	"business.account.form.next": "ΣΥΝΕΧΕΙΑ",
 };

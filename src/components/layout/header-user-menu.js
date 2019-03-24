@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
+import withI18n from 'hoc/with-i18n';
 import { Link } from 'react-router-dom';
 import onClickOutside from 'react-onclickoutside';
 import { ButtonLink } from 'components/general/button';
 
 import "scss/layout/header-user-menu.scss";
 
-const HeaderUserMenu = ({onLogout}) => {
+const HeaderUserMenu = ({t, onLogout}) => {
 	const [isOpen, setIsOpen] = useState(false);
-	const toggle = () => setIsOpen(!isOpen);
+	const toggle = () => setIsOpen(io => !io);
+	const close = () => setIsOpen(false);
 	HeaderUserMenu.handleClickOutside = () => setIsOpen(false);
 	const isOpenClass = isOpen ? 'is-open' : '';
 	return (
@@ -15,8 +17,9 @@ const HeaderUserMenu = ({onLogout}) => {
 			<ButtonLink type="button" onClick={toggle}>User name</ButtonLink>
 			<div className={`header-user__menu ${isOpenClass}`}>
 				<ul>
-					<li><Link to="/settings" onClick={() => setIsOpen(false)}>Settings</Link></li>
-					<li><ButtonLink onClick={onLogout}>Logout</ButtonLink></li>
+					<li className="header-user__menu__item"><Link to="/profile/basics" onClick={close}>{t("header.user.menu.profile")}</Link></li>
+					<li className="header-user__menu__item"><Link to="/settings" onClick={close}>{t("header.user.menu.settings")}</Link></li>
+					<li className="header-user__menu__item"><ButtonLink onClick={onLogout}>{t("header.user.menu.logout")}</ButtonLink></li>
 				</ul>
 			</div>
 		</div>
@@ -27,4 +30,4 @@ const clickOutsideConfig = {
 	handleClickOutside: () => HeaderUserMenu.handleClickOutside
 };
 
-export default React.memo(onClickOutside(HeaderUserMenu, clickOutsideConfig));
+export default React.memo(onClickOutside(withI18n(HeaderUserMenu), clickOutsideConfig));

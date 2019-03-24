@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
 import Globals from 'utils/globals';
 import { AuthUtils } from 'utils';
@@ -26,9 +26,9 @@ class Header extends PureComponent {
 				<div className="header__menu">
 					{
 						AuthUtils.isLoggedIn() &&
-						<ul>
-							<li><Link to="/bookings">Bookings</Link></li>
-							<li><Link to="/availabilities">Availabilities</Link></li>
+						<ul className="header__menu__ul">
+							<li className="header__menu__item"><NavLink to="/bookings">Bookings</NavLink></li>
+							<li className="header__menu__item"><NavLink to="/availabilities">Availabilities</NavLink></li>
 						</ul>
 					}
 				</div>
