@@ -1,7 +1,7 @@
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
-import { InputField } from 'components/fields';
+import { DatePickerField, InputField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
 const BusinessAccountFormBasics = ({t, history}) => {
@@ -21,7 +21,28 @@ const BusinessAccountFormBasics = ({t, history}) => {
 							name="firstName"
 							label={t('user.firstName')}
 							placeholder={t('user.firstName')}
-							component={InputField}/>
+							component={InputField} />
+						<Field
+							name="lastName"
+							label={t('user.lastName')}
+							placeholder={t('user.lastName')}
+							component={InputField} />
+						<Field
+							name="bio"
+							label={t("user.bio")}
+							placeholder={t("user.bio")}
+							component={InputField} />
+						<Field
+							name="phone"
+							label={t("user.phone")}
+							placeholder={t("user.phone")}
+							component={InputField} />
+						<Field
+							name="birthday"
+							label={t("user.birthday")}
+							placeholder={t("user.birthday")}
+							component={DatePickerField}
+							autoOk clearable/>
 						<BusinessAccountFormButtons showNext={true} />
 					</Form>
 				)

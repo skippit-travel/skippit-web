@@ -39,6 +39,9 @@ export default {
 	//
 	"user.firstName": "First name",
 	"user.lastName": "Last name",
+	"user.bio": "Bio",
+	"user.phone": "Phone",
+	"user.birthday": "Birthday",
 
 	//
 	// Business Account Form
