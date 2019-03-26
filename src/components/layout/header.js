@@ -36,18 +36,18 @@ class Header extends PureComponent {
 					<Button className="button--link" onClick={() => setLocale(Globals.LOCALES.en)}>En</Button>
 					<Button className="button--link" onClick={() => setLocale(Globals.LOCALES.el)}>El</Button>
 				</div>
-				<div className="auth-links">
+				<div className="header__menu">
 					{
 						AuthUtils.isLoggedIn() &&
 						<HeaderUserMenu onLogout={this.onLogout}/>
 					}
 					{
 						!AuthUtils.isLoggedIn() &&
-						<>
-							<Link to="/auth/register/business">{t("header.become.skipper")}</Link>
-							<Link to="/auth/register/user">{t("header.register")}</Link>
-							<Link to="/auth/login">{t("header.login")}</Link>
-						</>
+						<ul className="header__menu__ul">
+							<li className="header__menu__item"><Link to="/auth/register/business">{t("header.become.skipper")}</Link></li>
+							<li className="header__menu__item"><Link to="/auth/register/user">{t("header.register")}</Link></li>
+							<li className="header__menu__item"><Link to="/auth/login">{t("header.login")}</Link></li>
+						</ul>
 					}
 				</div>
 			</header>
