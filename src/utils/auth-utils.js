@@ -1,4 +1,5 @@
 import jwtDecode from 'jsonwebtoken';
+import cloneDeep from 'lodash/cloneDeep';
 
 class AuthUtils {
 	static isLoggedIn() {
@@ -22,6 +23,21 @@ class AuthUtils {
 	static getAxiosAuthConfig() {
 		const jwt = AuthUtils.isLoggedIn() && localStorage.getItem('jwt');
 		return (jwt && {headers: {'Authorization': `Bearer ${localStorage.getItem('jwt')}`}}) || {};
+	}
+	static setAxiosAuthHeader(config) {
+		const configNew = cloneDeep(config);
+		const jwt = AuthUtils.isLoggedIn() && localStorage.getItem('jwt');
+		if ( jwt ) {
+			if ( configNew && configNew.headers ) {
+				configNew.headers['Authorization'] = `Bearer ${localStorage.getItem('jwt')}`;
+			}
+			else {
+				configNew.headers = {
+					'Authorization': `Bearer ${localStorage.getItem('jwt')}`
+				};
+			}
+		}
+		return configNew;
 	}
 }
 

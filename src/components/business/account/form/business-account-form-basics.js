@@ -1,18 +1,29 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
+import { ajaxService, Backend } from 'actions';
 import { DatePickerField, InputField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
-const BusinessAccountFormBasics = ({t, history}) => {
+const BusinessAccountFormBasics = ({initialValues, updateAccount, history, t}) => {
 
-	function onSubmit(values) {
-		history.push("/profile/photo")
+	function onSkip() {
+		history.push("/profile/photo");
+	}
+
+	async function onSubmit(values) {
+		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_BASICS, values);
+		updateAccount(values);
+		history.push("/profile/photo");
 	}
 
 	return (
 		<Formik
-			onSubmit={onSubmit}>
+			initialValues={initialValues}
+			validate={validate}
+			onSubmit={onSubmit}
+			enableReinitialize={true}>
 			{
 				() => (
 					<Form>
@@ -43,12 +54,28 @@ const BusinessAccountFormBasics = ({t, history}) => {
 							placeholder={t("user.birthday")}
 							component={DatePickerField}
 							autoOk clearable/>
-						<BusinessAccountFormButtons showNext={true} />
+						<BusinessAccountFormButtons onSkip={onSkip} />
 					</Form>
 				)
 			}
 		</Formik>
 	)
+};
+
+function validate(values) {
+	let errors = {};
+	if ( !values.firstName ) errors.firstName = 'First name is required!';
+	if ( !values.lastName ) errors.lastName = 'Last is required!';
+	if ( !values.bio ) errors.bio = 'Bio is required!';
+	if ( !values.phone ) errors.phone = 'Phone is required!';
+	if ( !values.birthday ) errors.birthday = "Birthday is required!";
+	return errors;
+}
+
+BusinessAccountFormBasics.propTypes = {
+	initialValues: PropTypes.object.isRequired,
+	updateAccount: PropTypes.func.isRequired,
+	history: PropTypes.object.isRequired
 };
 
 export default React.memo(withI18n(BusinessAccountFormBasics));

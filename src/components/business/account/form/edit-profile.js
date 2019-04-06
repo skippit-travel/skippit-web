@@ -1,6 +1,7 @@
 import React, { PureComponent } from 'react';
 import { connect } from 'react-redux';
 import { BusinessAccountTypes } from 'utils';
+import { ajaxService, Backend } from 'actions';
 import { fetchCommonsLicences, fetchCommonsLanguages, fetchCommonsCharacters, fetchCommonsWorkingAreas } from 'actions/commons';
 import { fetchBusinessAccount, putBusinessAccount } from 'actions/business/business-account-actions';
 import BusinessAccountForm from 'components/business/account/form/business-account-form';
@@ -9,12 +10,21 @@ class EditProfile extends PureComponent {
 
 	state = {};
 
-	componentDidMount() {
+	async componentDidMount() {
 		this.props.fetchCommonsLicences();
 		this.props.fetchCommonsLanguages();
 		this.props.fetchCommonsCharacters();
 		this.props.fetchCommonsWorkingAreas();
 		this.props.fetchBusinessAccount(res => this.setState({account: res.data}));
+
+
+		const res = await ajaxService.batch([
+			{call: Backend.LICENCES, method:'get'},
+			{call: Backend.LANGUAGES, method:'get'},
+			{call: Backend.CHARACTERS, method:'get'},
+			{call: Backend.WORKING_AREAS, method:'get'}
+		]);
+		console.log(res);
 	}
 
 	onSubmit(values, { setSubmitting }) {

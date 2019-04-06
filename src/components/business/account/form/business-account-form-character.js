@@ -1,32 +1,28 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field } from 'formik';
 import { SelectField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
+import PropTypes from "prop-types";
 
-const initialValuesDefaults = {
-	characters: []
-};
+const BusinessAccountFormCharacter = ({initialValues, characters, updateAccount, history, t}) => {
 
-const BusinessAccountFormCharacter = ({t, history}) => {
-	const [characters, setCharacters] = useState([]);
-	useEffect(() => {
-		async function fetchCharacters() {
-			const res = await ajaxService.get(Backend.CHARACTERS);
-			setCharacters(res);
-		}
-		fetchCharacters();
-	}, []);
+	function onBack() {
+		history.push("/profile/licence");
+	}
 
-	function onSubmit(values) {
-
+	async function onSubmit(values) {
+		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTER, values);
+		updateAccount(values);
 	}
 
 	return (
 		<Formik
-			initialValues={initialValuesDefaults}
-			onSubmit={onSubmit}>
+			initialValues={initialValues}
+			validate={validate}
+			onSubmit={onSubmit}
+			enableReinitialize={true}>
 			{
 				() => (
 					<Form>
@@ -35,19 +31,32 @@ const BusinessAccountFormCharacter = ({t, history}) => {
 							characters &&
 							<Field
 								name="characters"
-								label="Character"
+								label={t("business.account.character")}
 								options={characters}
 								labelProp="descr"
 								valueProp="id"
 								multiple={true}
 								component={SelectField} />
 						}
-						<BusinessAccountFormButtons onBack={() => history.push("/profile/licence")} />
+						<BusinessAccountFormButtons onBack={onBack} />
 					</Form>
 				)
 			}
 		</Formik>
 	)
+};
+
+function validate(values) {
+	let errors = {};
+	if ( values.characters.length === 0 ) errors.characters = 'Select at least one character!';
+	return errors;
+}
+
+BusinessAccountFormCharacter.propTypes = {
+	initialValues: PropTypes.object.isRequired,
+	characters: PropTypes.array,
+	updateAccount: PropTypes.func.isRequired,
+	history: PropTypes.object.isRequired
 };
 
 export default React.memo(withI18n(BusinessAccountFormCharacter));

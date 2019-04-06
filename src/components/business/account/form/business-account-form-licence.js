@@ -1,32 +1,33 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field } from 'formik';
 import { SelectField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
+import PropTypes from "prop-types";
 
-const initialValuesDefaults = {
-	licences: []
-};
+const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, history, t}) => {
 
-const BusinessAccountFormLicence = ({t, history}) => {
-	const [licences, setLicences] = useState([]);
-	useEffect(() => {
-		async function fetchLicences() {
-			const res = await ajaxService.get(Backend.LICENCES);
-			setLicences(res);
-		}
-		fetchLicences();
-	}, []);
+	function onBack() {
+		history.push("/profile/characteristics");
+	}
 
-	function onSubmit(values) {
+	function onSkip() {
+		history.push("/profile/character");
+	}
+
+	async function onSubmit(values) {
+		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_LICENCE, values);
+		updateAccount(values);
 		history.push("/profile/character");
 	}
 
 	return (
 		<Formik
-			initialValues={initialValuesDefaults}
-			onSubmit={onSubmit}>
+			initialValues={initialValues}
+			validate={validate}
+			onSubmit={onSubmit}
+			enableReinitialize={true}>
 			{
 				() => (
 					<Form>
@@ -35,19 +36,32 @@ const BusinessAccountFormLicence = ({t, history}) => {
 							licences &&
 							<Field
 								name="licences"
-								label="Licence"
+								label={t("business.account.licence")}
 								options={licences}
 								labelProp="descr"
 								valueProp="id"
 								multiple={true}
-								component={SelectField} />
+								component={SelectField}/>
 						}
-						<BusinessAccountFormButtons onBack={() => history.push("/profile/characteristics")} showNext={true} />
+						<BusinessAccountFormButtons onBack={onBack} onSkip={onSkip}/>
 					</Form>
 				)
 			}
 		</Formik>
 	)
+};
+
+function validate(values) {
+	let errors = {};
+	if ( values.licences.length === 0 ) errors.licences = 'Select at least one licence!';
+	return errors;
+}
+
+BusinessAccountFormLicence.propTypes = {
+	initialValues: PropTypes.object.isRequired,
+	licences: PropTypes.array,
+	updateAccount: PropTypes.func.isRequired,
+	history: PropTypes.object.isRequired
 };
 
 export default React.memo(withI18n(BusinessAccountFormLicence));

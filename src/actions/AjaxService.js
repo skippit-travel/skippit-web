@@ -1,13 +1,15 @@
 import axios from 'axios';
+import { AuthUtils } from 'utils';
 import { loadingService } from 'components/general/loading';
 
 class AjaxService {
 
 	async ajax({showLoading = true, ...config}) {
 		showLoading && loadingService.show();
+		const configNew = AuthUtils.setAxiosAuthHeader(config);
 		let json;
 		try {
-			const res = await axios(config);
+			const res = await axios(configNew);
 			json = await res.data;
 		}
 		catch(error) {

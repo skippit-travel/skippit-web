@@ -44,8 +44,18 @@ export default {
 	"user.birthday": "Birthday",
 
 	//
+	// Business Account
+	//
+	"business.account.type": "Type",
+	"business.account.language": "Languages",
+	"business.account.working.area": "Working Areas",
+	"business.account.licence": "Licence",
+	"business.account.character": "Character",
+
+	//
 	// Business Account Form
 	//
 	"business.account.form.back": "Back",
+	"business.account.form.skip": "Skip",
 	"business.account.form.next": "Continue",
 };

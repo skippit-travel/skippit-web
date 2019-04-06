@@ -1,33 +1,42 @@
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
+import { ajaxService, Backend } from 'actions';
 import { SelectField } from 'components/fields';
 import { CommonsUtils } from 'utils';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
+import PropTypes from "prop-types";
 
-const initialValuesDefaults = {
-	types: [],
-	languages: [],
-	workingAreas: []
-};
+const BusinessAccountFormCharacteristics = ({initialValues, languages = [], workingAreas = [], updateAccount, history, t}) => {
 
-const BusinessAccountFormCharacteristics = ({t, history}) => {
+	function onBack() {
+		history.push("/profile/photo");
+	}
 
-	function onSubmit(values) {
+	function onSkip() {
 		history.push("/profile/licence");
+	}
+
+	async function onSubmit(values) {
+		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, values);
+		updateAccount(values);
+		history.push("/profile/licence");
+
 	}
 
 	return (
 		<Formik
-			initialValues={initialValuesDefaults}
-			onSubmit={onSubmit}>
+			initialValues={initialValues}
+			validate={validate}
+			onSubmit={onSubmit}
+			enableReinitialize={true}>
 			{
 				() => (
 					<Form>
 						<h1>Characteristics</h1>
 						<Field
 							name="types"
-							label="Type"
+							label={t("business.account.type")}
 							options={CommonsUtils.BUSINESS_ACCOUNT_TYPES}
 							labelProp="descr"
 							valueProp="code"
@@ -35,26 +44,42 @@ const BusinessAccountFormCharacteristics = ({t, history}) => {
 							component={SelectField} />
 						<Field
 							name="languages"
-							label="Language"
-							options={CommonsUtils.LANGUAGES}
+							label={t("business.account.language")}
+							options={languages}
 							labelProp="descr"
-							valueProp="code"
+							valueProp="id"
 							multiple={true}
 							component={SelectField} />
 						<Field
 							name="workingAreas"
-							label="Working Area"
-							options={CommonsUtils.WORKING_AREAS}
+							label={t("business.account.working.area")}
+							options={workingAreas}
 							labelProp="descr"
-							valueProp="code"
+							valueProp="id"
 							multiple={true}
 							component={SelectField} />
-						<BusinessAccountFormButtons onBack={() => history.push("/profile/photo")} showNext={true} />
+						<BusinessAccountFormButtons onBack={onBack} onSkip={onSkip} />
 					</Form>
 				)
 			}
 		</Formik>
 	)
+};
+
+function validate(values) {
+	let errors = {};
+	if ( values.types.length === 0 ) errors.types = 'Select at least one type!';
+	if ( values.languages.length === 0 ) errors.languages = 'Select at least one language!';
+	if ( values.workingAreas.length === 0 ) errors.workingAreas = 'Select at least one working area!';
+	return errors;
+}
+
+BusinessAccountFormCharacteristics.propTypes = {
+	initialValues: PropTypes.object.isRequired,
+	languages: PropTypes.array,
+	workingAreas: PropTypes.array,
+	updateAccount: PropTypes.func.isRequired,
+	history: PropTypes.object.isRequired
 };
 
 export default React.memo(withI18n(BusinessAccountFormCharacteristics));

@@ -39,10 +39,23 @@ export default {
 	//
 	"user.firstName": "Όνομα",
 	"user.lastName": "Επώνυμο",
+	"user.bio": "Βιογραφικό",
+	"user.phone": "Τηλέφωνο",
+	"user.birthday": "Ημερομηνία γέννησης",
+
+	//
+	// Business Account
+	//
+	"business.account.type": "Τύπος προφίλ",
+	"business.account.language": "Γλώσσες",
+	"business.account.working.area": "Περιοχές δραστηριοποίησης",
+	"business.account.licence": "Δίπλωμα",
+	"business.account.character": "Χαρακτήρας",
 
 	//
 	// Business Account Form
 	//
 	"business.account.form.back": "ΠΙΣΩ",
+	"business.account.form.skip": "ΑΡΓΟΤΕΡΑ",
 	"business.account.form.next": "ΣΥΝΕΧΕΙΑ",
 };
