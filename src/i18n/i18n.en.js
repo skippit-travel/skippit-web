@@ -58,4 +58,10 @@ export default {
 	"business.account.form.back": "Back",
 	"business.account.form.skip": "Skip",
 	"business.account.form.next": "Continue",
+
+	//
+	// Availabilities Form
+	//
+	"availabilities.form.minDays": "Minimum days",
+	"availabilities.form.maxDays": "Maximum days"
 };

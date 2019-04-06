@@ -10,7 +10,7 @@ import CompleteProfile from 'components/business/account/form/complete-profile';
 import EditProfile from 'components/business/account/form/edit-profile';
 import BusinessAccountPage from 'components/public/profile/business-account-page';
 import Bookings from 'components/business/bookings/bookings';
-import AvailabilityForm from 'components/business/availability/availability-form';
+import AvailabilityForm from 'components/business/availability/AvailabilityForm';
 import SearchBusinessAccounts from 'components/public/search/search-business-accounts';
 import BookBusinessAccountPage from 'components/public/book/book-business-account-page';
 

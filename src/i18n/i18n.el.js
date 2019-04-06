@@ -58,4 +58,10 @@ export default {
 	"business.account.form.back": "ΠΙΣΩ",
 	"business.account.form.skip": "ΑΡΓΟΤΕΡΑ",
 	"business.account.form.next": "ΣΥΝΕΧΕΙΑ",
+
+	//
+	// Availabilities Form
+	//
+	"availabilities.form.minDays": "Ελάχιστος αριθμός ημερών",
+	"availabilities.form.maxDays": "Μέγιστος αριθμός ημερών"
 };
