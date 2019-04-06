@@ -17,7 +17,7 @@ const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, his
 	}
 
 	async function onSubmit(values) {
-		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_LICENCE, values);
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_LICENCE, values);
 		updateAccount(values);
 		history.push("/profile/character");
 	}

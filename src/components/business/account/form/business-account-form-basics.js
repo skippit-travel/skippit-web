@@ -13,7 +13,7 @@ const BusinessAccountFormBasics = ({initialValues, updateAccount, history, t}) =
 	}
 
 	async function onSubmit(values) {
-		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_BASICS, values);
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_BASICS, values);
 		updateAccount(values);
 		history.push("/profile/photo");
 	}

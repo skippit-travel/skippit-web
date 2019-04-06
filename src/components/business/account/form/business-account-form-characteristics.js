@@ -18,7 +18,7 @@ const BusinessAccountFormCharacteristics = ({initialValues, languages = [], work
 	}
 
 	async function onSubmit(values) {
-		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, values);
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, values);
 		updateAccount(values);
 		history.push("/profile/licence");
 

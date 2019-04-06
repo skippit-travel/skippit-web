@@ -1,6 +1,6 @@
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
-import { Formik, Form, Field } from 'formik';
+import { Formik, Form } from 'formik';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
 const BusinessAccountFormProfilePhoto = ({t, history}) => {

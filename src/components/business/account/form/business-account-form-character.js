@@ -13,7 +13,7 @@ const BusinessAccountFormCharacter = ({initialValues, characters, updateAccount,
 	}
 
 	async function onSubmit(values) {
-		const res = await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTER, values);
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTER, values);
 		updateAccount(values);
 	}
 
