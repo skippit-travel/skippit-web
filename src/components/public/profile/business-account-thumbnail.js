@@ -21,7 +21,7 @@ export default class BusinessAccountThumbnail extends PureComponent {
 					}
 					<div className="profile-thumbnail__info--chips">
 						{
-							types.map(t => <Chip key={t} label={t} className="profile-thumbnail__info--chip" style={{cursor:'pointer'}}/>)
+							types && types.map(t => <Chip key={t} label={t} className="profile-thumbnail__info--chip" style={{cursor:'pointer'}}/>)
 						}
 					</div>
 				</div>
