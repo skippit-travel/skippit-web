@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 import cloneDeep from 'lodash/cloneDeep';
 import { ajaxService, Backend } from 'actions';
-import BusinessAccountFormBasics from 'components/business/account/form/business-account-form-basics';
-import BusinessAccountFormProfilePhoto from 'components/business/account/form/business-account-form-profile-photo';
-import BusinessAccountFormCharacteristics from 'components/business/account/form/business-account-form-characteristics';
-import BusinessAccountFormLicence from 'components/business/account/form/business-account-form-licence';
-import BusinessAccountFormCharacter from 'components/business/account/form/business-account-form-character';
+import BusinessAccountFormBasics from './BusinessAccountFormBasics';
+import BusinessAccountFormProfilePhoto from './BusinessAccountFormProfilePhoto';
+import BusinessAccountFormCharacteristics from './BusinessAccountFormCharacteristics';
+import BusinessAccountFormLicence from './BusinessAccountFormLicence';
+import BusinessAccountFormCharacter from './BusinessAccountFormCharacter';
 
 import "scss/business/account/form/business-account-form.scss";
 

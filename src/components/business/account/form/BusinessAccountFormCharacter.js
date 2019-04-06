@@ -12,9 +12,14 @@ const BusinessAccountFormCharacter = ({initialValues, characters, updateAccount,
 		history.push("/profile/licence");
 	}
 
+	function onSkip() {
+		history.push("/availabilities");
+	}
+
 	async function onSubmit(values) {
 		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTER, values);
 		updateAccount(values);
+		history.push("/availabilities");
 	}
 
 	return (
@@ -38,7 +43,7 @@ const BusinessAccountFormCharacter = ({initialValues, characters, updateAccount,
 								multiple={true}
 								component={SelectField} />
 						}
-						<BusinessAccountFormButtons onBack={onBack} />
+						<BusinessAccountFormButtons onBack={onBack} onSkip={onSkip} />
 					</Form>
 				)
 			}

@@ -5,7 +5,7 @@ import Header from 'components/layout/header';
 import Home from 'components/home';
 import AuthRouter from 'components/auth/auth-router';
 import Settings from 'components/public/account/settings';
-import BusinessAccountFormRouter from 'components/business/account/form/business-account-form-router'
+import BusinessAccountFormRouter from 'components/business/account/form/BusinessAccountFormRouter'
 import CompleteProfile from 'components/business/account/form/complete-profile';
 import EditProfile from 'components/business/account/form/edit-profile';
 import BusinessAccountPage from 'components/public/profile/business-account-page';
