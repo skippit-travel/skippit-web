@@ -24,10 +24,7 @@ const AvailabilityForm = ({t}) => {
 
 	async function fetchData() {
 		const res = await ajaxService.get(Backend.AVAILABILITIES);
-		setAvailabilities(a => ({
-			...cloneDeep(a),
-			availabilities: res
-		}));
+		setAvailabilities(res);
 	}
 
 	async function onSubmit(values) {
@@ -38,6 +35,7 @@ const AvailabilityForm = ({t}) => {
 	const renderAvailabilities = (values, setFieldValue) => ({remove, push}) => (
 		<>
 			{
+				values.availabilities &&
 				values.availabilities.map((availability, i) => (
 					<Availability
 						key={i}
