@@ -2,6 +2,10 @@ import { Globals } from 'utils';
 
 export default class Backend {
 	static LOGIN = {code: "login", url: `${Globals.OAUTH_URL}/token`};
+	static ME_SETTINGS = {code: "settings", url: `${Globals.API_URL}/me/settings`};
+	static ME_NAME = {code: "name", url: `${Globals.API_URL}/me/name`};
+	static ME_EMAIL = {code: "email", url: `${Globals.API_URL}/me/email`};
+	static ME_PASSWORD = {code: "password", url: `${Globals.API_URL}/me/password`};
 	static COMMONS = {code: "commons", url: `${Globals.API_URL}/commons`};
 	static LICENCES = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
 	static LANGUAGES = {code: "languages", url:`${Globals.API_URL}/commons/languages`};

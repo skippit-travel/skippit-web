@@ -37,11 +37,23 @@ export default {
 	//
 	// User
 	//
+	"user.email": "Email",
 	"user.firstName": "First name",
 	"user.lastName": "Last name",
 	"user.bio": "Bio",
 	"user.phone": "Phone",
 	"user.birthday": "Birthday",
+
+	//
+	// Settings
+	//
+	"settings.title": "Settings",
+	"settings.name": "Name",
+	"settings.email": "Email",
+	"settings.change.password": "Change password",
+	"settings.change.password.old": "Current password",
+	"settings.change.password.new": "New password",
+	"settings.change.password.repeat": "Repeat password",
 
 	//
 	// Business Account

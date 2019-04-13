@@ -37,11 +37,23 @@ export default {
 	//
 	// User
 	//
+	"user.email": "Email",
 	"user.firstName": "Όνομα",
 	"user.lastName": "Επώνυμο",
 	"user.bio": "Βιογραφικό",
 	"user.phone": "Τηλέφωνο",
 	"user.birthday": "Ημερομηνία γέννησης",
+
+	//
+	// Settings
+	//
+	"settings.title": "Ρυθμίσεις",
+	"settings.name": "Όνομα",
+	"settings.email": "Email",
+	"settings.change.password": "Άλλαξε κωδικό",
+	"settings.change.password.old": "Κωδικός",
+	"settings.change.password.new": "Καινούριος κωδικός",
+	"settings.change.password.repeat": "Επανάλαβε κωδικό",
 
 	//
 	// Business Account

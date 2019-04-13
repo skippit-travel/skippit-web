@@ -4,11 +4,12 @@ import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button, { ButtonLink } from 'components/general/button';
 
-const EditEmail = ({email = '', t}) => {
+const EditEmail = ({email = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
 
-	function onSubmit(values) {
-		// TODO: send change name request
+	function handleSubmit(values) {
+		onSubmit(values)
+			.then(() => setEditing(false));
 	}
 
 	function onReset() {
@@ -17,7 +18,7 @@ const EditEmail = ({email = '', t}) => {
 
 	return (
 		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
-			<label className="settings-section__label">Email</label>
+			<label className="settings-section__label">{t('settings.email')}</label>
 			{
 				!editing &&
 				<>
@@ -31,7 +32,7 @@ const EditEmail = ({email = '', t}) => {
 				editing &&
 				<Formik
 					initialValues={{email}}
-					onSubmit={onSubmit}
+					onSubmit={handleSubmit}
 					onReset={onReset}>
 					{() => (
 						<Form>

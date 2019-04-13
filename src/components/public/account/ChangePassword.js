@@ -4,12 +4,14 @@ import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button, { ButtonLink } from 'components/general/button';
 
-const ChangePassword = ({lastChange = '', t}) => {
+const ChangePassword = ({lastChange = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
 
-	function onSubmit(values) {
-		// TODO: send change name request
+	function handleSubmit(values) {
+		onSubmit(values)
+			.then(() => setEditing(false));
 	}
+
 
 	function onReset() {
 		setEditing(false);
@@ -17,7 +19,7 @@ const ChangePassword = ({lastChange = '', t}) => {
 
 	return (
 		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
-			<label className="settings-section__label">Change Password</label>
+			<label className="settings-section__label">{t('settings.change.password')}</label>
 			{
 				!editing &&
 				<>
@@ -30,21 +32,24 @@ const ChangePassword = ({lastChange = '', t}) => {
 			{
 				editing &&
 				<Formik
-					onSubmit={onSubmit}
+					onSubmit={handleSubmit}
 					onReset={onReset}>
 					{() => (
 						<Form>
 							<Field
+								type="password"
 								name="passwordPrev"
 								label={t('settings.change.password.old')}
 								placeholder={t('settings.change.password.old')}
 								component={InputField} />
 							<Field
+								type="password"
 								name="passwordNew"
 								label={t('settings.change.password.new')}
 								placeholder={t('settings.change.password.new')}
 								component={InputField} />
 							<Field
+								type="password"
 								name="passwordRepeat"
 								label={t('settings.change.password.repeat')}
 								placeholder={t('settings.change.password.repeat')}
