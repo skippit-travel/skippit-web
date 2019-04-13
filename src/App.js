@@ -27,19 +27,18 @@ class App extends Component {
 
 	loadLocale = locale => {
 		console.log("Loading locale: " + locale);
-		import("./i18n/i18n." + locale + ".js").then(i18n => {
-
-			const polyglot = new Polyglot({locale: locale, phrases: i18n.default});
-			const t = polyglot.t.bind(polyglot);
-
-			this.setState( {
-				i18n: {
-					locale: locale, t: t,
-					setLocale: this.loadLocale
-				},
-				i18nLoaded: true
+		import("./i18n/i18n." + locale + ".js")
+			.then(i18n => {
+				const polyglot = new Polyglot({locale: locale, phrases: i18n.default});
+				const t = polyglot.t.bind(polyglot);
+				this.setState( {
+					i18n: {
+						locale: locale, t: t,
+						setLocale: this.loadLocale
+					},
+					i18nLoaded: true
+				});
 			});
-		});
 	};
 
 	render() {
