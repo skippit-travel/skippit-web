@@ -11,8 +11,6 @@ import BookBusinessAccountPage from 'components/public/book/book-business-accoun
 import 'scss/layout/layout-default.scss';
 
 const BusinessAccountFormRouter = React.lazy(() => import('components/business/account/form/BusinessAccountFormRouter'));
-const CompleteProfile = React.lazy(() => import('components/business/account/form/complete-profile'));
-const EditProfile = React.lazy(() => import('components/business/account/form/edit-profile'));
 const Bookings = React.lazy(() => import('components/business/bookings/bookings'));
 const AvailabilityForm = React.lazy(() => import('components/business/availability/AvailabilityForm'));
 
@@ -27,8 +25,6 @@ const LayoutDefault = props => (
 
 					{/* Business account related */}
 					<Route path="/profile" component={BusinessAccountFormRouter} />
-					<Route path="/complete-profile" component={CompleteProfile} />
-					<Route path="/edit-profile" component={EditProfile} />
 					<Route path="/bookings" component={Bookings} />
 					<Route path="/availabilities" component={AvailabilityForm} />
 

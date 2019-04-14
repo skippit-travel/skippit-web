@@ -1,7 +1,5 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
-import { fetchBusinessAccountAvailabilities } from 'actions/business/availability-actions';
-import { createOrder } from 'actions/order/order-actions';
+import { ajaxService, Backend } from 'actions';
 import { Formik, Form } from 'formik';
 import Button from 'components/general/button';
 import SelectDayRange from 'components/general/date/select-day-range';
@@ -14,9 +12,8 @@ class BookBusinessAccountPage extends Component {
 
 	componentDidMount() {
 		const { id } = this.props.match.params;
-		this.props.fetchBusinessAccountAvailabilities(id, res => {
-			this.setState({ availabilities: res.data.flatMap(a => a.items.map(i => new Date(i.date))) });
-		});
+		ajaxService.get(Backend.AVAILABILITIES, {accountId:id})
+			.then(res => this.setState({ availabilities: res.availabilities.flatMap(a => a.items.map(i => new Date(i.date))) }));
 		this.initialValues = {
 			account: { id },
 			from: null,
@@ -24,7 +21,7 @@ class BookBusinessAccountPage extends Component {
 		}
 	}
 
-	onSubmit = values => this.props.createOrder({order:values});
+	onSubmit = values => ajaxService.post(Backend.ORDERS, {order:values});
 
 	render() {
 		const { availabilities } = this.state;
@@ -63,4 +60,4 @@ function validate(values) {
 	return errors;
 }
 
-export default connect(null, { fetchBusinessAccountAvailabilities, createOrder })(BookBusinessAccountPage);
+export default BookBusinessAccountPage;
