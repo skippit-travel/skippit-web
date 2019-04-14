@@ -6,7 +6,6 @@ import { BusinessAccountTypes } from 'utils';
 import { SelectOutlinedField, DatePickerOutlinedField } from 'components/fields';
 import { SearchButton } from 'components/general/button';
 
-
 import "scss/public/search/mini-search-business-accounts.scss";
 
 class MiniSearchBusinessAccounts extends Component {
