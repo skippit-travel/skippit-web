@@ -1,29 +1,31 @@
+import React, { useState, useEffect } from 'react';
+import { useMe } from 'context/me-context';
+import { ajaxService, Backend } from 'actions';
+import { loginActions } from 'actions/auth';
+
 import 'scss/auth/register-confirm.scss';
-import React, { Fragment, PureComponent } from 'react';
-import { connect } from 'react-redux';
-import { registerConfirm } from 'actions/auth';
 
-class RegisterConfirm extends PureComponent {
+const RegisterConfirm = ({match, history}) => {
+	const dispatch = useMe()[1];
+	const [hasErrors, setHasErrors] = useState(false);
+	useEffect(() => {
+		ajaxService.put(Backend.REGISTER_CONFIRM, match.params.token)
+			.then(res => {
+				const path = loginActions(res);
+				dispatch({type:'load'});
+				history.push(path);
+			})
+			.catch(() => setHasErrors(true));
+	}, []);
 
-	state = {};
+	return (
+		<>
+			{
+				hasErrors &&
+				<div className="register-confirm"><span>An error has been occurred when trying to verify your account.</span></div>
+			}
+		</>
+	);
+};
 
-	componentDidMount() {
-		this.props.registerConfirm(
-			this.props.match.params.token,
-			path => this.props.history.push(path),
-			() => this.setState({hasErrors: true}));
-	}
-
-	render() {
-		return (
-			<Fragment>
-				{
-					this.state.hasErrors &&
-					<div className="register-confirm"><span>An error has been occured when trying to verify your account.</span></div>
-				}
-			</Fragment>
-		)
-	}
-}
-
-export default connect(null, { registerConfirm })(RegisterConfirm);
+export default RegisterConfirm;
