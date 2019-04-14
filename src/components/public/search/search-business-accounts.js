@@ -1,8 +1,7 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
 import uuid from 'uuid/v1';
 import qs from 'query-string';
-import { searchBusinessAccounts } from 'actions/search/search-business-account-actions';
+import { ajaxService, Backend } from 'actions';
 import DataGrid from 'components/general/data-grid';
 import MiniSearchBusinessAccounts from 'components/public/search/mini-search-business-accounts';
 import BusinessAccountThumbnail from 'components/public/profile/business-account-thumbnail';
@@ -27,17 +26,16 @@ class SearchBusinessAccounts extends Component {
 	}
 
 	loadPage = uuid => page => {
-		this.props.searchBusinessAccounts({
-			page,
-			filters: qs.parse(this.props.location.search),
-			success: res => this.setState(state => ({
+		const filters = qs.parse(this.props.location.search);
+		const params = {...filters, page: page || ''};
+		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, `?${qs.stringify(params)}`)
+			.then(res => this.setState(state => ({
 				uuid: uuid || state.uuid,
-				search: res.data.content,
-				currentPage: res.data.pageable.pageNumber,
-				totalPages: res.data.totalPages,
-				totalItems: res.data.totalElements
-			}))
-		});
+				search: res.content,
+				currentPage: res.pageable.pageNumber,
+				totalPages: res.totalPages,
+				totalItems: res.totalElements
+			})));
 	};
 
 	render() {
@@ -56,4 +54,4 @@ class SearchBusinessAccounts extends Component {
 	}
 }
 
-export default connect(null, { searchBusinessAccounts })(SearchBusinessAccounts);
+export default SearchBusinessAccounts;

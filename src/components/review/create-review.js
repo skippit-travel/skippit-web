@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
-import { createReview } from 'actions/review/review-actions';
+import { ajaxService, Backend} from 'actions';
 import { Formik, FastField } from 'formik';
 import { InputField, SelectField } from 'components/fields'
 
@@ -10,12 +9,13 @@ const stars = [
 	{id: 3, label:'3'},
 	{id: 4, label:'4'},
 	{id: 5, label:'5'}
-]
+];
 
 class CreateReview extends Component {
 
 	onSubmit = (values, { setSubmitting }) => {
-		this.props.createReview(values);
+		// TODO: refresh review list after creating a review
+		ajaxService.post(Backend.REVIEWS, values);
 	};
 
 	render() {
@@ -59,4 +59,4 @@ const validate = values => {
 	return errors;
 };
 
-export default connect(null, { createReview })(CreateReview);
+export default CreateReview;

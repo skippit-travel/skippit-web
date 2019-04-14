@@ -1,7 +1,5 @@
 import React, { Component } from 'react';
-import { connect } from 'react-redux';
-import { searchBusinessAccount } from 'actions/search';
-import { fetchReviews } from 'actions/review/review-actions';
+import { ajaxService, Backend } from 'actions';
 import BusinessAccountPublic from 'components/public/profile/business-account-public';
 import { Reviews } from 'components/review';
 
@@ -10,8 +8,10 @@ class BusinessAccountPage extends Component {
 
 	componentDidMount() {
 		const { id } = this.props.match.params;
-		this.props.searchBusinessAccount({id , success: res => this.setState({account: res.data})});
-		this.props.fetchReviews(id, res => this.setState({reviews: res.data}));
+		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
+			.then(res => this.setState({account: res}));
+		ajaxService.get(Backend.REVIEWS, {account:id})
+			.then(res => this.setState({reviews: res}));
 	}
 
 	render() {
@@ -31,4 +31,4 @@ class BusinessAccountPage extends Component {
 	}
 }
 
-export default connect(null, { searchBusinessAccount, fetchReviews })(BusinessAccountPage);
+export default BusinessAccountPage;

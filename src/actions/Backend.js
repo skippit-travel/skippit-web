@@ -19,6 +19,8 @@ export default class Backend {
 	static BUSINESS_ACCOUNT_CHARACTERISTICS = {code: "businessAccountCharacteristics", url:`${Globals.API_URL}/business-account/characteristics`};
 	static BUSINESS_ACCOUNT_LICENCE = {code: "businessAccountLicence", url:`${Globals.API_URL}/business-account/licence`};
 	static BUSINESS_ACCOUNT_CHARACTER = {code: "businessAccountCharacter", url:`${Globals.API_URL}/business-account/character`};
+	static REVIEWS = {code: "reviews", url:`${Globals.API_URL}/reviews`};
+	static SEARCH_BUSINESS_ACCOUNTS = {code: "searchBusinessAccounts", url:`${Globals.API_URL}/search/business-accounts`};
 	static AVAILABILITIES = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
 	static ORDERS = {code: "orders", url: `${Globals.API_URL}/orders`};
 }

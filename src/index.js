@@ -1,32 +1,22 @@
-import 'typeface-roboto';
-import './index.css';
 import React from 'react';
 import ReactDOM from 'react-dom';
-import thunk from 'redux-thunk';
-import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
-import { createStore, applyMiddleware, compose } from 'redux';
 import { MeProvider, initialState as meInitial, reducer as meReducer } from 'context/me-context';
 import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
-import rootReducer from 'reducers';
 import App from './App';
 
-const store = createStore(
-	rootReducer,
-	compose(applyMiddleware(thunk))
-);
+import 'typeface-roboto';
+import './index.css';
 
 setContentTypeHeader('application/json');
 
 ReactDOM.render(
-	<Provider store={store}>
-		<BrowserRouter>
-			<MeProvider initialState={meInitial} reducer={meReducer}>
-				<App />
-			</MeProvider>
-		</BrowserRouter>
-	</Provider>,
+	<BrowserRouter>
+		<MeProvider initialState={meInitial} reducer={meReducer}>
+			<App />
+		</MeProvider>
+	</BrowserRouter>,
 	document.getElementById('root')
 );
 

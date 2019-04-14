@@ -20,7 +20,9 @@ class AjaxService {
 	}
 
 	async get(call, params, config) {
-		return this.ajax({url: call.url, method:'get', params, ...config});
+		const url = typeof params !== 'object' ? `${call.url}/${params}` : call.url;
+		params = typeof params === 'object' ? params : {};
+		return this.ajax({url, method:'get', params, ...config});
 	}
 
 	async post(call, data, config) {
