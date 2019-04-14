@@ -51,6 +51,7 @@ export default {
 	"settings.name": "Name",
 	"settings.email": "Email",
 	"settings.change.password": "Change password",
+	"settings.change.password.last": "Last changed",
 	"settings.change.password.old": "Current password",
 	"settings.change.password.new": "New password",
 	"settings.change.password.repeat": "Repeat password",

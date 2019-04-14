@@ -29,9 +29,8 @@ const Settings = ({t}) => {
 	}
 
 	function putPassword(values) {
-		// TODO: on password change refresh the "Last changed" value, possibly return it from backend
 		return ajaxService.put(Backend.ME_PASSWORD, values)
-			.then(() => setMe(m => ({...m, passwordLastChanged: values.passwordLastChanged})));
+			.then(res => setMe(m => ({...m, passwordLastChanged: res.passwordLastChanged})));
 	}
 
 	return (
@@ -39,7 +38,7 @@ const Settings = ({t}) => {
 			<h1>{t('settings.title')}</h1>
 			<EditName firstName={me.firstName} lastName={me.lastName} onSubmit={putName}/>
 			<EditEmail email={me.email} onSubmit={putEmail}/>
-			<ChangePassword lastChange={me.passwordLastChanged} onSubmit={putPassword}/>
+			<ChangePassword lastChanged={me.passwordLastChanged} onSubmit={putPassword}/>
 		</>
 	);
 };

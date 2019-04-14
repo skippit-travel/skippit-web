@@ -51,6 +51,7 @@ export default {
 	"settings.name": "Όνομα",
 	"settings.email": "Email",
 	"settings.change.password": "Άλλαξε κωδικό",
+	"settings.change.password.last": "Τελευταία αλλαγή",
 	"settings.change.password.old": "Κωδικός",
 	"settings.change.password.new": "Καινούριος κωδικός",
 	"settings.change.password.repeat": "Επανάλαβε κωδικό",

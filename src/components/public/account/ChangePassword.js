@@ -4,14 +4,16 @@ import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button, { ButtonLink } from 'components/general/button';
 
-const ChangePassword = ({lastChange = '', onSubmit, t}) => {
+const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
 
 	function handleSubmit(values) {
 		onSubmit(values)
-			.then(() => setEditing(false));
+			.then(res => {
+				setEditing(false);
+				return res;
+			});
 	}
-
 
 	function onReset() {
 		setEditing(false);
@@ -23,7 +25,7 @@ const ChangePassword = ({lastChange = '', onSubmit, t}) => {
 			{
 				!editing &&
 				<>
-					<label className="text">Last changed: {lastChange}</label>
+					<label className="text">{`${t('settings.change.password.last')}: ${lastChanged}`}</label>
 					<div className="settings-section__edit">
 						<ButtonLink className="edit" type="button" onClick={() => setEditing(true)}>Edit</ButtonLink>
 					</div>
