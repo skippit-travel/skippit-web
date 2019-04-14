@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
@@ -6,16 +7,6 @@ import Button, { ButtonLink } from 'components/general/button';
 
 const EditEmail = ({email = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
-
-	function handleSubmit(values) {
-		onSubmit(values)
-			.then(() => setEditing(false));
-	}
-
-	function onReset() {
-		setEditing(false);
-	}
-
 	return (
 		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
 			<label className="settings-section__label">{t('settings.email')}</label>
@@ -32,8 +23,8 @@ const EditEmail = ({email = '', onSubmit, t}) => {
 				editing &&
 				<Formik
 					initialValues={{email}}
-					onSubmit={handleSubmit}
-					onReset={onReset}>
+					onSubmit={onSubmit(setEditing)}
+					onReset={() => setEditing(false)}>
 					{() => (
 						<Form>
 							<Field
@@ -51,6 +42,11 @@ const EditEmail = ({email = '', onSubmit, t}) => {
 			}
 		</section>
 	);
+};
+
+EditEmail.propTypes = {
+	email: PropTypes.string,
+	onSubmit: PropTypes.func.isRequired
 };
 
 export default withI18n(EditEmail);

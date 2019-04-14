@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import jwtDecode from 'jsonwebtoken';
 import withI18n from 'hoc/with-i18n';
+import { useMe } from 'context/me-context';
 import { ajaxService, Backend } from 'actions';
+import { loginActions } from 'actions/auth';
 import EditName from './EditName';
 import EditEmail from './EditEmail';
 import ChangePassword from './ChangePassword';
@@ -8,29 +11,28 @@ import ChangePassword from './ChangePassword';
 import "scss/public/account/settings.scss";
 
 const Settings = ({t}) => {
-	const [me, setMe] = useState({});
-	useEffect(() => {
-		async function getMe() {
-			const settings = await ajaxService.get(Backend.ME_SETTINGS);
-			setMe(settings);
-		}
-		getMe();
-	}, []);
+	const [me, dispatch] = useMe();
 
-	function putName(values) {
-		return ajaxService.put(Backend.ME_NAME, values)
-			.then(() => setMe(m => ({...m, firstName: values.firstName, lastName:values.lastName})));
+	function changeSuccess({access_token, refresh_token}, setEditing) {
+		const jwt = jwtDecode.decode(access_token);
+		loginActions({access_token, refresh_token});
+		dispatch({type:'set', user_name:jwt.user_name, firstName: jwt.firstName, lastName:jwt.lastName, passwordLastChanged: jwt.passwordLastChanged});
+		setEditing(false);
 	}
 
-	function putEmail(values) {
-		// TODO: on email change we should refresh jwt token cause all request to backend from this point on will be invalid
-		return ajaxService.put(Backend.ME_EMAIL, values)
-			.then(() => setMe(m => ({...m, email: values.email})));
+	function putName(setEditing) {
+		return values => ajaxService.put(Backend.ME_NAME, values)
+			.then(res => changeSuccess(res, setEditing));
 	}
 
-	function putPassword(values) {
-		return ajaxService.put(Backend.ME_PASSWORD, values)
-			.then(res => setMe(m => ({...m, passwordLastChanged: res.passwordLastChanged})));
+	function putEmail(setEditing) {
+		return values => ajaxService.put(Backend.ME_EMAIL, values)
+			.then(res => changeSuccess(res, setEditing));
+	}
+
+	function putPassword(setEditing) {
+		return values => ajaxService.put(Backend.ME_PASSWORD, values)
+			.then(res => changeSuccess(res, setEditing));
 	}
 
 	return (

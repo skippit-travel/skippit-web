@@ -6,6 +6,7 @@ import thunk from 'redux-thunk';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 import { createStore, applyMiddleware, compose } from 'redux';
+import { MeProvider, initialState as meInitial, reducer as meReducer } from 'context/me-context';
 import { setContentTypeHeader } from 'actions/axios';
 import * as serviceWorker from './serviceWorker';
 import rootReducer from 'reducers';
@@ -21,7 +22,9 @@ setContentTypeHeader('application/json');
 ReactDOM.render(
 	<Provider store={store}>
 		<BrowserRouter>
-			<App />
+			<MeProvider initialState={meInitial} reducer={meReducer}>
+				<App />
+			</MeProvider>
 		</BrowserRouter>
 	</Provider>,
 	document.getElementById('root')

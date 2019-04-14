@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import withI18n from 'hoc/with-i18n';
-import cloneDeep from 'lodash/cloneDeep';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field, FieldArray } from 'formik';
 import { NumberField } from 'components/fields';

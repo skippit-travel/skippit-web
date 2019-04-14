@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
@@ -6,19 +7,6 @@ import Button, { ButtonLink } from 'components/general/button';
 
 const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
-
-	function handleSubmit(values) {
-		onSubmit(values)
-			.then(res => {
-				setEditing(false);
-				return res;
-			});
-	}
-
-	function onReset() {
-		setEditing(false);
-	}
-
 	return (
 		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
 			<label className="settings-section__label">{t('settings.change.password')}</label>
@@ -34,8 +22,13 @@ const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 			{
 				editing &&
 				<Formik
-					onSubmit={handleSubmit}
-					onReset={onReset}>
+					initialValues={{
+						passwordPrev: '',
+						passwordNew: '',
+						passwordRepeat: ''
+					}}
+					onSubmit={onSubmit(setEditing)}
+					onReset={() => setEditing(false)}>
 					{() => (
 						<Form>
 							<Field
@@ -66,6 +59,11 @@ const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 			}
 		</section>
 	);
+};
+
+ChangePassword.propTypes = {
+	lastChanged: PropTypes.string,
+	onSubmit: PropTypes.func.isRequired
 };
 
 export default withI18n(ChangePassword);
