@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import cloneDeep from 'lodash/cloneDeep';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field, FieldArray } from 'formik';
@@ -8,8 +9,8 @@ import Availability from './Availability';
 import "scss/business/availability-form.scss";
 
 const InitialValuesDefaults = {
-	minDays:0,
-	maxDays:0,
+	minDays:'',
+	maxDays:'',
 	availabilities: [
 		{ price:'', items:[] }
 	]
@@ -21,9 +22,13 @@ const AvailabilityForm = ({t}) => {
 		fetchData();
 	}, []);
 
+
 	async function fetchData() {
 		const res = await ajaxService.get(Backend.AVAILABILITIES);
-		setAvailabilities(res);
+		setAvailabilities(a => ({
+			...cloneDeep(a),
+			...res
+		}));
 	}
 
 	async function onSubmit(values) {
@@ -32,23 +37,23 @@ const AvailabilityForm = ({t}) => {
 	}
 
 	const renderAvailabilities = (values, setFieldValue) => ({remove, push}) => (
-		<>
-			{
-				values.availabilities &&
-				values.availabilities.map((availability, i) => (
-					<Availability
-						key={i}
-						name={`availabilities[${i}]`}
-						items={availability.items}
-						remove={() => remove(i)}
-						setItems={items => setFieldValue(`availabilities[${i}].items`, items)}/>
-				))
-			}
-			<div className="availabilities__actions">
-				<button type="button" onClick={() => push({price: '', items: []})}>Add</button>
-			</div>
-		</>
-	);
+        <>
+            {
+                values.availabilities &&
+                values.availabilities.map((availability, i) => (
+                    <Availability
+                        key={i}
+                        name={`availabilities[${i}]`}
+                        items={availability.items}
+                        remove={() => remove(i)}
+                        setItems={items => setFieldValue(`availabilities[${i}].items`, items)}/>
+                ))
+            }
+            <div className="availabilities__actions">
+                <button type="button" onClick={() => push({price: '', items: []})}>Add</button>
+            </div>
+        </>
+    );
 
 	return (
 		<Formik
