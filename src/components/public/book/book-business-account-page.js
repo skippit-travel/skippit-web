@@ -21,7 +21,7 @@ class BookBusinessAccountPage extends Component {
 		}
 	}
 
-	onSubmit = values => ajaxService.post(Backend.ORDERS, {order:values});
+	onSubmit = values => ajaxService.post(Backend.ORDERS, {...values});
 
 	render() {
 		const { availabilities } = this.state;
