@@ -72,6 +72,7 @@ class SelectDayRange extends PureComponent {
 		return (
 			<DayPicker
 				className="Range"
+				firstDayOfWeek={6}
 				numberOfMonths={2}
 				modifiers={{ today:'', start: from, end: enteredTo }}
 				month={availableDays[0]}

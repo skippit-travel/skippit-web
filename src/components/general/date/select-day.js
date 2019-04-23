@@ -20,6 +20,7 @@ class SelectDay extends PureComponent {
 	render() {
 		return (
 			<DayPicker
+				firstDayOfWeek={6}
 				modifiers={{today:''}}
 				month={(this.props.value && this.props.value.length > 0 && new Date(this.props.value[0].date)) || new Date()}
 				selectedDays={(this.props.value && this.props.value.map(v => new Date(v.date))) || []}
