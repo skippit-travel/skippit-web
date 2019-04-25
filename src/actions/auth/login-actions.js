@@ -24,7 +24,7 @@ export function loginActions({access_token, refresh_token}) {
 	localStorage.setItem("jwtRefresh", refresh_token);
 
 	const { accountComplete } = jwtDecode.decode(access_token);
-	return !accountComplete ? '/complete-profile' : '/';
+	return !accountComplete ? '/profile/basics' : '/';
 }
 
 export function logout() {
