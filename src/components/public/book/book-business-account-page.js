@@ -10,14 +10,19 @@ class BookBusinessAccountPage extends Component {
 		availabilities: []
 	};
 
-	componentDidMount() {
+	async componentDidMount() {
 		const { id } = this.props.match.params;
-		ajaxService.get(Backend.AVAILABILITIES, {accountId:id})
-			.then(res => this.setState({ availabilities: res.availabilities.flatMap(a => a.items.map(i => new Date(i.date))) }));
 		this.initialValues = {
 			account: { id },
 			from: null,
 			to: null
+		};
+
+		const res = await ajaxService.get(Backend.AVAILABILITIES, {accountId:id});
+		if ( res && res.length > 0 ) {
+			this.setState({
+				availabilities: res.availabilities.flatMap(a => a.items.map(i => new Date(i.date)))
+			});
 		}
 	}
 
