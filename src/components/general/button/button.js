@@ -12,4 +12,4 @@ Button.propTypes = {
 	onClick: PropTypes.func
 };
 
-export default React.memo(Button);
+export default Button;
