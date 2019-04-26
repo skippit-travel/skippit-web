@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Switch, Route } from 'react-router-dom';
 import Polyglot from 'node-polyglot';
 import I18nContext from 'context/i18n-context';
@@ -19,12 +19,8 @@ const App = () => {
 	const dispatch = useMe()[1];
 	const [i18nLoaded, setI18nLoaded] = useState(false);
 	const [i18n, setI18n] = useState({});
-	useEffect(() => {
-		loadLocale(Globals.LOCALES.en);
-		dispatch({type:'load'});
-	}, []);
 
-	function loadLocale(locale) {
+	const loadLocale = useCallback(locale => {
 		console.log("Loading locale: " + locale);
 		import("./i18n/i18n." + locale + ".js")
 			.then(i18n => {
@@ -36,7 +32,12 @@ const App = () => {
 				});
 				setI18nLoaded(true);
 			});
-	}
+	}, []);
+
+	useEffect(() => {
+		loadLocale(Globals.LOCALES.en);
+		dispatch({type:'load'});
+	}, [dispatch, loadLocale]);
 
 	if ( !i18nLoaded ) return null;
 	return (

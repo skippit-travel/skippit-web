@@ -4,16 +4,15 @@ import { ajaxService, Backend } from 'actions';
 import BusinessAccountPublic from 'components/public/profile/business-account-public';
 import { Reviews } from 'components/review';
 
-const BusinessAccountPage = ({match}) => {
+const BusinessAccountPage = ({match: {id}}) => {
 	const [account, setAccount] = useState(undefined);
 	const [reviews, setReviews] = useState(undefined);
 	useEffect(() => {
-		const { id } = match.params;
 		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
 			.then(res => setAccount(res));
 		ajaxService.get(Backend.REVIEWS, {account:id})
 			.then(res => setReviews(res));
-	}, []);
+	}, [id]);
 
 	return (
 		<div>

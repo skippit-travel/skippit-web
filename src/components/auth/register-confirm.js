@@ -16,7 +16,7 @@ const RegisterConfirm = ({match, history}) => {
 				history.push(path);
 			})
 			.catch(() => setHasErrors(true));
-	}, []);
+	}, [dispatch, history, match.params.token]);
 
 	return (
 		<>
