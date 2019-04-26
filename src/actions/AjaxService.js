@@ -33,8 +33,11 @@ class AjaxService {
 		return this.ajax({url: call.url, method:'put', data, ...config});
 	}
 
-	async delete(call, data, config) {
-		return this.ajax({url: call.url, method:'delete', data, ...config});
+	async delete(call, params, config) {
+		const url = params && typeof params !== 'object' ? `${call.url}/${params}` : call.url;
+		params = params && typeof params === 'object' ? params : {};
+		return this.ajax({url, method:'delete', params, ...config});
+		// return this.ajax({url: call.url, method:'delete', data, ...config});
 	}
 
 	async batch(calls, config  = {}) {

@@ -22,7 +22,8 @@ const initialValuesDefaults = {
 	languages: [],
 	workingAreas: [],
 	licences: [],
-	characters: []
+	characters: [],
+	photos:[]
 };
 
 const BusinessAccountFormRouter = ({match}) => {
@@ -63,7 +64,14 @@ const BusinessAccountFormRouter = ({match}) => {
 						birthday: account.birthday}}
 					updateAccount={updateAccount}
 					{...props} />} />
-			<Route path={`${match.path}/photo`} component={BusinessAccountFormProfilePhoto} />
+			<Route path={`${match.path}/photo`} render={props =>
+				<BusinessAccountFormProfilePhoto
+					initialValues={{
+						photos: account.photos
+					}}
+					{...props}
+				/>
+			} />
 			<Route path={`${match.path}/characteristics`} render={props =>
 				<BusinessAccountFormCharacteristics
 					initialValues={{

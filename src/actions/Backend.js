@@ -15,7 +15,7 @@ export default class Backend {
 	static WORKING_AREAS = {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
 	static FETCH_BUSINESS_ACCOUNT = {code: "fetchBusinessAccount", url: `${Globals.API_URL}/business-account`};
 	static BUSINESS_ACCOUNT_BASICS = {code: "businessAccountBasics", url:`${Globals.API_URL}/business-account/basics`};
-	static BUSINESS_ACCOUNT_PHOTO = {code: "businessAccountPhoto", url:`${Globals.API_URL}/business-account/photo`};
+	static BUSINESS_ACCOUNT_PHOTOS = {code: "businessAccountPhoto", url:`${Globals.API_URL}/business-account/photos`};
 	static BUSINESS_ACCOUNT_CHARACTERISTICS = {code: "businessAccountCharacteristics", url:`${Globals.API_URL}/business-account/characteristics`};
 	static BUSINESS_ACCOUNT_LICENCE = {code: "businessAccountLicence", url:`${Globals.API_URL}/business-account/licence`};
 	static BUSINESS_ACCOUNT_CHARACTER = {code: "businessAccountCharacter", url:`${Globals.API_URL}/business-account/character`};
