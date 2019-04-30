@@ -19,7 +19,7 @@ class BookBusinessAccountPage extends Component {
 		};
 
 		const res = await ajaxService.get(Backend.AVAILABILITIES, {accountId:id});
-		if ( res && res.length > 0 ) {
+		if ( res ) {
 			this.setState({
 				availabilities: res.availabilities.flatMap(a => a.items.map(i => new Date(i.date)))
 			});
