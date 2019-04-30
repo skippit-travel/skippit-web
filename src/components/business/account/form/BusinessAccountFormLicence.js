@@ -17,8 +17,13 @@ const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, his
 	}
 
 	async function onSubmit(values) {
-		await ajaxService.put(Backend.BUSINESS_ACCOUNT_LICENCE, values);
-		updateAccount(values);
+		const valuesNew = {
+			...values,
+			licences: [...values.licences]
+		};
+		valuesNew.licences = valuesNew.licences.map(l => ({id:l}));
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_LICENCE, valuesNew);
+		updateAccount(valuesNew);
 		history.push("/profile/character");
 	}
 

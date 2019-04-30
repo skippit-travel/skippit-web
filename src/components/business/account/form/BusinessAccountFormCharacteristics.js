@@ -18,10 +18,16 @@ const BusinessAccountFormCharacteristics = ({initialValues, languages = [], work
 	}
 
 	async function onSubmit(values) {
-		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, values);
-		updateAccount(values);
+		const valuesNew = {
+			...values,
+			languages: [...values.languages],
+			workingAreas: [...values.workingAreas]
+		};
+		valuesNew.languages = valuesNew.languages.map(lang => ({id:lang}));
+		valuesNew.workingAreas = valuesNew.workingAreas.map(wa => ({id:wa}));
+		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, valuesNew);
+		updateAccount(valuesNew);
 		history.push("/profile/licence");
-
 	}
 
 	return (

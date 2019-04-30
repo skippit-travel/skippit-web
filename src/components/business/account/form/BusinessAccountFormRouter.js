@@ -77,25 +77,29 @@ const BusinessAccountFormRouter = ({match}) => {
 					initialValues={{
 						id: account.id,
 						types: account.types,
-						languages: account.languages,
-						workingAreas: account.workingAreas}}
+						languages: account.languages.map(lang => lang.id),
+						workingAreas: account.workingAreas.map(wa => wa.id)}}
 					languages={commons.languages}
 					workingAreas={commons.workingAreas}
 					updateAccount={updateAccount}
-					{...props} />} />
+					{...props}
+				/>
+			} />
 			<Route path={`${match.path}/licence`} render={props =>
 				<BusinessAccountFormLicence
 					initialValues={{
 						id: account.id,
-						licences: account.licences}}
+						licences: account.licences.map(l => l.id)}}
 					licences={commons.licences}
 					updateAccount={updateAccount}
-					{...props}/>} />
+					{...props}
+				/>
+			} />
 			<Route path={`${match.path}/character`} render={props =>
 				<BusinessAccountFormCharacter
 					initialValues={{
 						id: account.id,
-						characters: account.characters}}
+						characters: account.characters.map(c => c.id)}}
 					characters={commons.characters}
 					updateAccount={updateAccount}
 					{...props}/>} />
