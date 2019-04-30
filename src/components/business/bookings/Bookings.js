@@ -18,7 +18,7 @@ const Bookings = () => {
 			<ul className="orders">
 				{
 					orders.map(o => (
-						<li className="orders__item">
+						<li key={o.id} className="orders__item">
 							<div className="orders__item__col">
 								<label className="orders__item__label">Order</label>
 								<span className="orders__item__text">{o.id}</span>
