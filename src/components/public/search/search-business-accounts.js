@@ -28,7 +28,7 @@ class SearchBusinessAccounts extends Component {
 	loadPage = uuid => page => {
 		const filters = qs.parse(this.props.location.search);
 		const params = {...filters, page: page || ''};
-		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, `?${qs.stringify(params)}`)
+		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, params)
 			.then(res => this.setState(state => ({
 				uuid: uuid || state.uuid,
 				search: res.content,
