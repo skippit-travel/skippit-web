@@ -9,7 +9,7 @@ import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
 import "scss/business/account/form/business-account-form-photos.scss";
 
-const BusinessAccountFormProfilePhoto = ({initialValues, history, t}) => {
+const BusinessAccountFormProfilePhoto = ({initialValues, updateAccount, history, t}) => {
 
 	function onSubmit(values) {
 		history.push("/profile/characteristics")
@@ -22,13 +22,16 @@ const BusinessAccountFormProfilePhoto = ({initialValues, history, t}) => {
 			const res = await ajaxService.post(Backend.BUSINESS_ACCOUNT_PHOTOS, data);
 			const photos = [...values.photos, ...res];
 			setFieldValue('photos', photos);
+			updateAccount({photos});
 		};
 	}
 
 	function onDelete(values, id, setFieldValue) {
 		return async () => {
 			await ajaxService.delete(Backend.BUSINESS_ACCOUNT_PHOTOS, id);
-			setFieldValue('photos', [...values.photos.filter(photo => photo.id !== id)]);
+			const photos = [...values.photos.filter(photo => photo.id !== id)];
+			setFieldValue('photos', photos);
+			updateAccount({photos});
 		}
 	}
 

@@ -63,12 +63,15 @@ const BusinessAccountFormRouter = ({match}) => {
 						phone: account.phone,
 						birthday: account.birthday}}
 					updateAccount={updateAccount}
-					{...props} />} />
+					{...props}
+				/>
+			} />
 			<Route path={`${match.path}/photo`} render={props =>
 				<BusinessAccountFormProfilePhoto
 					initialValues={{
 						photos: account.photos
 					}}
+					updateAccount={updateAccount}
 					{...props}
 				/>
 			} />
@@ -102,7 +105,9 @@ const BusinessAccountFormRouter = ({match}) => {
 						characters: account.characters.map(c => c.id)}}
 					characters={commons.characters}
 					updateAccount={updateAccount}
-					{...props}/>} />
+					{...props}
+				/>
+			} />
 			<Route path={match.path} render={props => <Redirect to={`${match.path}/basics`}/>} />
 		</Switch>
 	);
