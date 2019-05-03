@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
-import Globals from 'utils/globals';
+import { Globals, AuthUtils } from 'utils';
 import { useMe } from 'context/me-context';
-import { AuthUtils } from 'utils';
 import { logout } from 'actions/auth';
 import { Button } from 'components/general/button';
 import HeaderUserMenu from 'components/layout/header-user-menu';

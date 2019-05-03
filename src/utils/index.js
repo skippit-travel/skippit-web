@@ -1,4 +1,4 @@
-import Globals from 'utils/globals';
+import Globals from 'utils/Globals';
 import AuthUtils from 'utils/auth-utils';
 import DateUtils from 'utils/DateUtils';
 import ActionTypes from 'utils/action-types';

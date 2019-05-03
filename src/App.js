@@ -6,7 +6,7 @@ import { useMe } from 'context/me-context';
 import { MuiThemeProvider } from "@material-ui/core/styles";
 import { MuiPickersUtilsProvider } from 'material-ui-pickers';
 import DateFnsUtils from '@date-io/date-fns';
-import Globals from 'utils/globals';
+import { Globals } from 'utils';
 import Theme from './theme';
 import Loading from 'components/general/loading';
 import LayoutCms from 'components/layout/layout-cms';
