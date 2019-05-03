@@ -28,16 +28,6 @@ const BusinessAccountFormBasics = ({initialValues, updateAccount, history, t}) =
 				() => (
 					<Form>
 						<h1>Basics</h1>
-						{/*<Field*/}
-						{/*	name="firstName"*/}
-						{/*	label={t('user.firstName')}*/}
-						{/*	placeholder={t('user.firstName')}*/}
-						{/*	component={InputField} />*/}
-						{/*<Field*/}
-						{/*	name="lastName"*/}
-						{/*	label={t('user.lastName')}*/}
-						{/*	placeholder={t('user.lastName')}*/}
-						{/*	component={InputField} />*/}
 						<Field
 							name="bio"
 							label={t("user.bio")}
