@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form } from 'formik';
 import Button from 'components/general/button';
-import SelectDayRange from 'components/general/date/select-day-range';
+import SelectDayRange from 'components/general/date/SelectDayRange';
 
 class BookBusinessAccountPage extends Component {
 
