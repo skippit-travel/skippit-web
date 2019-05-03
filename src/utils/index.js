@@ -1,5 +1,5 @@
 import Globals from 'utils/Globals';
-import AuthUtils from 'utils/auth-utils';
+import AuthUtils from 'utils/AuthUtils';
 import DateUtils from 'utils/DateUtils';
 import ActionTypes from 'utils/action-types';
 import CommonsUtils from './CommonsUtils';
