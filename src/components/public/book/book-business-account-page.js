@@ -7,7 +7,9 @@ import SelectDayRange from 'components/general/date/select-day-range';
 class BookBusinessAccountPage extends Component {
 
 	state = {
-		availabilities: []
+		availabilities: [],
+		min:0,
+		max:0
 	};
 
 	async componentDidMount() {
@@ -21,7 +23,11 @@ class BookBusinessAccountPage extends Component {
 		const res = await ajaxService.get(Backend.AVAILABILITIES, {accountId:id});
 		if ( res ) {
 			this.setState({
-				availabilities: res.availabilities.flatMap(a => a.items.map(i => new Date(i.date)))
+				min: res.minDays,
+				max: res.maxDays,
+				availabilities: res.availabilities
+					.flatMap(a => a.items.map(i => new Date(i.date)))
+					.sort((a, b) => new Date(a) - new Date(b))
 			});
 		}
 	}
@@ -29,7 +35,7 @@ class BookBusinessAccountPage extends Component {
 	onSubmit = values => ajaxService.post(Backend.ORDERS, {...values});
 
 	render() {
-		const { availabilities } = this.state;
+		const { min, max, availabilities } = this.state;
 		return (
 			<>
 				{
@@ -43,6 +49,8 @@ class BookBusinessAccountPage extends Component {
 							({ handleSubmit, handleChange, handleBlur, setFieldValue, values, errors, touched }) => (
 								<Form className="book">
 									<SelectDayRange
+										min={min}
+										max={max}
 										availableDays={availabilities}
 										onDayChange={period => {
 											setFieldValue("from", period.from);

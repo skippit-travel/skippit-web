@@ -25,4 +25,10 @@ export default class DateUtils {
 		}
 		return dateArray;
 	}
+
+	static addDays(date, days) {
+		const dateNew = new Date(date);
+		dateNew.setDate(dateNew.getDate() + days);
+		return dateNew;
+	}
 }

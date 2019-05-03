@@ -12,6 +12,26 @@ const InitialState = {
 	enteredTo: null, // Keep track of the last day for mouseEnter.
 };
 
+function isSelectingFirstDay(from, to, day) {
+	const isBeforeFirstDay = from && DateUtils.isDayBefore(day, from);
+	const isRangeSelected = from && to;
+	return !from || isBeforeFirstDay || isRangeSelected;
+}
+
+function containsNonAvailable(nonAvailableDays, from, to) {
+	return nonAvailableDays
+		.filter(na => compareAsc(na, from) === 1)
+		.filter(na => compareAsc(na, to) === -1)
+		.length > 0;
+}
+
+function validateMaxMin(day, from, min, max) {
+	return !(
+		day < DateUtilsCustom.addDays(from, min - 1) ||	// day clicked should be greater or equal to "from + (min - 1)"
+		day > DateUtilsCustom.addDays(from, max -1)		// day clicked should be less or equal to "from + (max - 1)"
+	);
+}
+
 class SelectDayRange extends PureComponent {
 	state = {
 		availableDays: [],
@@ -26,29 +46,24 @@ class SelectDayRange extends PureComponent {
 		this.setState({ availableDays, nonAvailableDays });
 	}
 
-	containsNonAvailable = (from, to) => this.state.nonAvailableDays.filter(na => compareAsc(na, from) === 1 && compareAsc(na, to) === -1).length > 0;
-
-	isSelectingFirstDay(from, to, day) {
-		const isBeforeFirstDay = from && DateUtils.isDayBefore(day, from);
-		const isRangeSelected = from && to;
-		return !from || isBeforeFirstDay || isRangeSelected;
-	}
 	handleResetClick = () => this.setState(InitialState);
 	handleDayClick = (day, modifiers = {}) => {
 		if ( modifiers.disabled ) return;
-		const { from, to } = this.state;
+		const { nonAvailableDays, from, to } = this.state;
+		const { min, max } = this.props;
 		if (from && to && day >= from && day <= to) {
 			this.handleResetClick();
 			return;
 		}
-		if (this.isSelectingFirstDay(from, to, day)) {
+		if (isSelectingFirstDay(from, to, day)) {
 			this.setState({
 				from: day,
 				to: null,
 				enteredTo: null,
 			});
 		} else {
-			if ( this.containsNonAvailable(this.state.from, day) ) return;
+			if ( containsNonAvailable(nonAvailableDays, from, day) ) return;
+			if ( !validateMaxMin(day, from, min, max) ) return;
 			this.setState({
 				to: day,
 				enteredTo: day,
@@ -57,7 +72,7 @@ class SelectDayRange extends PureComponent {
 	};
 	handleDayMouseEnter = day => {
 		const { from, to } = this.state;
-		if (!this.isSelectingFirstDay(from, to, day)) {
+		if (!isSelectingFirstDay(from, to, day)) {
 			this.setState({
 				enteredTo: day,
 			});
