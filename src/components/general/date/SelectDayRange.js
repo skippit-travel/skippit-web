@@ -1,7 +1,7 @@
 import React, { PureComponent } from 'react';
 import compareAsc from 'date-fns/compareAsc';
 import DayPicker, { DateUtils} from 'react-day-picker';
-import DateUtilsCustom from 'utils/date-utils';
+import DateUtilsCustom from 'utils/DateUtils';
 
 import 'react-day-picker/lib/style.css';
 import 'scss/general/date/select-day-range.scss';

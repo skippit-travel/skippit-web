@@ -1,6 +1,6 @@
 import Globals from 'utils/globals';
 import AuthUtils from 'utils/auth-utils';
-import DateUtils from 'utils/date-utils';
+import DateUtils from 'utils/DateUtils';
 import ActionTypes from 'utils/action-types';
 import CommonsUtils from './CommonsUtils';
 import BusinessAccountTypes from './BusinessAccountTypes';
