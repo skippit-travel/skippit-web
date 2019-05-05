@@ -1,4 +1,5 @@
 import axios from 'axios';
+import qs from 'query-string'
 import { AuthUtils } from 'utils';
 import { loadingService } from 'components/general/loading';
 
@@ -22,7 +23,13 @@ class AjaxService {
 	async get(call, params, config) {
 		const url = params && typeof params !== 'object' ? `${call.url}/${params}` : call.url;
 		params = params && typeof params === 'object' ? params : {};
-		return this.ajax({url, method:'get', params, ...config});
+		return this.ajax({
+			...config,
+			url,
+			method:'get',
+			params,
+			paramsSerializer: params => qs.stringify(params)
+		});
 	}
 
 	async post(call, data, config) {
@@ -36,7 +43,13 @@ class AjaxService {
 	async delete(call, params, config) {
 		const url = params && typeof params !== 'object' ? `${call.url}/${params}` : call.url;
 		params = params && typeof params === 'object' ? params : {};
-		return this.ajax({url, method:'delete', params, ...config});
+		return this.ajax({
+			...config,
+			url,
+			method:'delete',
+			params,
+			paramsSerializer: params => qs.stringify(params)
+		});
 		// return this.ajax({url: call.url, method:'delete', data, ...config});
 	}
 
