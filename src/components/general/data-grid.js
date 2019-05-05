@@ -22,7 +22,7 @@ class DataGrid extends PureComponent {
 				</section>
 				<div>
 					{
-						totalItems &&
+						!!totalItems &&
 						<Pagination
 							totalRecords={totalItems}
 							pageLimit={pageLimit || 6}
