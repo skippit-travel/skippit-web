@@ -39,16 +39,17 @@ class SearchBusinessAccounts extends Component {
 	};
 
 	render() {
-		const { search, totalItems } = this.state;
+		const { uuid, search, totalItems } = this.state;
+		const { history, location } = this.props;
 		return (
 			<>
-				<MiniSearchBusinessAccounts history={this.props.history} />
+				<MiniSearchBusinessAccounts history={history} />
 				<DataGrid
-					key={this.state.uuid}
+					key={uuid}
 					data={search}
 					totalItems={totalItems}
 					loadPage={this.loadPage()}
-					render={item => <BusinessAccountThumbnail account={item}/>}/>
+					render={item => <BusinessAccountThumbnail account={item} location={location}/>}/>
 			</>
 		);
 	}

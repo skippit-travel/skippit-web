@@ -1,14 +1,20 @@
 import React, { PureComponent } from 'react';
 import { Link } from 'react-router-dom';
+import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 
 import "scss/public/profile/business-account-thumbnail.scss";
 
 export default class BusinessAccountThumbnail extends PureComponent {
 	render() {
-		const { id, firstName, lastName, types } = this.props.account;
+		const { account, location } = this.props;
+		const { id, firstName, lastName, types } = account;
+
+		const params = qs.parse(location.search);
+		const search = qs.stringify({ date: params.date, days: params.days });
+
 		return (
-			<Link className="profile-thumbnail" to={`/a/${id}`}>
+			<Link className="profile-thumbnail" to={{pathname: `/a/${id}`, search}}>
 				<img alt="profile" src="https://picsum.photos/200?random" />
 				<div className="profile-thumbnail__info">
 					{
