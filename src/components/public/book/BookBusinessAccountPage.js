@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
-import { ajaxService, Backend } from 'actions';
+import qs from 'query-string';
+import { DateUtils } from 'utils';
 import { Formik, Form } from 'formik';
+import { ajaxService, Backend } from 'actions';
 import Button from 'components/general/button';
 import SelectDayRange from 'components/general/date/SelectDayRange';
 
@@ -14,10 +16,11 @@ class BookBusinessAccountPage extends Component {
 
 	async componentDidMount() {
 		const { id } = this.props.match.params;
+		const params = qs.parse(this.props.location.search);
 		this.initialValues = {
 			account: { id },
-			from: null,
-			to: null
+			from: new Date(params.date),
+			to: DateUtils.addDays(new Date(params.date), Number(params.days) - 1)
 		};
 
 		const res = await ajaxService.get(Backend.AVAILABILITIES, {accountId:id});
@@ -52,6 +55,7 @@ class BookBusinessAccountPage extends Component {
 										min={min}
 										max={max}
 										availableDays={availabilities}
+										initialValues={{from:this.initialValues.from, to:this.initialValues.to}}
 										onDayChange={period => {
 											setFieldValue("from", period.from);
 											setFieldValue("to", period.to);

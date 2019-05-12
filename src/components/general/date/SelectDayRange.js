@@ -33,11 +33,17 @@ function validateMaxMin(day, from, min, max) {
 }
 
 class SelectDayRange extends PureComponent {
-	state = {
-		availableDays: [],
-		nonAvailableDays: [],
-		...InitialState
-	};
+
+	constructor(props) {
+		super(props);
+		this.state = {
+			...InitialState,
+			...this.props.initialValues,
+			enteredTo: this.props.initialValues.to,
+			availableDays: [],
+			nonAvailableDays: []
+		};
+	}
 
 	componentDidMount() {
 		const { availableDays } = this.props;
