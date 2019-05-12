@@ -41,7 +41,7 @@ class MiniSearchBusinessAccounts extends Component {
 			<Formik
 				initialValues={this.getFilters()}
 				onSubmit={this.onSubmit.bind(this)}
-				// validate={validate}
+				validate={validate}
 			>
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
@@ -72,6 +72,20 @@ class MiniSearchBusinessAccounts extends Component {
 			</Formik>
 		);
 	}
+}
+
+function validate(values) {
+	const errors = {};
+	if ( !values.date ) {
+		errors.date = 'mini.search.error.date';
+	}
+	if ( !values.days ) {
+		errors.days = 'mini.search.error.days';
+	}
+	if ( !values.types || values.types.length < 1 ) {
+		errors.types = 'mini.search.error.types';
+	}
+	return errors;
 }
 
 export default MiniSearchBusinessAccounts;
