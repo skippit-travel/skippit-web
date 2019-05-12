@@ -3,7 +3,7 @@ import uuid from 'uuid/v1';
 import qs from 'query-string';
 import { ajaxService, Backend } from 'actions';
 import DataGrid from 'components/general/data-grid';
-import MiniSearchBusinessAccounts from 'components/public/search/mini-search-business-accounts';
+import MiniSearchBusinessAccounts from 'components/public/search/MiniSearchBusinessAccounts';
 import BusinessAccountThumbnail from 'components/public/profile/business-account-thumbnail';
 
 class SearchBusinessAccounts extends Component {
