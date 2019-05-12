@@ -1,21 +1,20 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
-import { Globals, AuthUtils } from 'utils';
+import { AuthUtils } from 'utils';
 import { useMe } from 'context/me-context';
 import { logout } from 'actions/auth';
-import { Button } from 'components/general/button';
 import HeaderUserMenu from 'components/layout/HeaderUserMenu';
 
 import 'scss/layout/header.scss';
 
-const Header = ({history, t, setLocale}) => {
+const Header = ({history, t}) => {
 	const [me, dispatch] = useMe();
-	function onLogout() {
+	const onLogout = useCallback(() => {
 		logout();
 		dispatch({type:'unload'});
 		history.push("/");
-	};
+	}, [history, dispatch]);
 
 	return (
 		<header className="header">
@@ -30,10 +29,6 @@ const Header = ({history, t, setLocale}) => {
 						<li className="header__menu__item"><NavLink to="/availabilities">Availabilities</NavLink></li>
 					</ul>
 				}
-			</div>
-			<div className="language-links">
-				<Button className="button--link" onClick={() => setLocale(Globals.LOCALES.en)}>En</Button>
-				<Button className="button--link" onClick={() => setLocale(Globals.LOCALES.el)}>El</Button>
 			</div>
 			<div className="header__menu">
 				{

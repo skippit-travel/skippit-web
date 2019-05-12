@@ -15,7 +15,9 @@ export default class BusinessAccountThumbnail extends PureComponent {
 
 		return (
 			<Link className="profile-thumbnail" to={{pathname: `/a/${id}`, search}}>
-				<img alt="profile" src="https://picsum.photos/200?random" />
+				<div className="profile-thumbnail__photo">
+					<img alt="profile" src="https://picsum.photos/200?random" />
+				</div>
 				<div className="profile-thumbnail__info">
 					{
 						firstName && lastName &&

@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { Route, Switch } from 'react-router-dom';
 import Header from 'components/layout/Header';
+import Footer from 'components/layout/Footer';
 import Home from 'components/home';
 import AuthRouter from 'components/auth/auth-router';
 import Settings from 'components/public/account/settings';
@@ -36,6 +37,7 @@ const LayoutDefault = props => (
 				</Switch>
 			</Suspense>
 		</main>
+        <Footer/>
 	</>
 );
 
