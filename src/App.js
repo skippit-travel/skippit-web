@@ -9,8 +9,8 @@ import DateFnsUtils from '@date-io/date-fns';
 import { Globals } from 'utils';
 import Theme from './theme';
 import Loading from 'components/general/loading';
-import LayoutCms from 'components/layout/layout-cms';
-import LayoutDefault from 'components/layout/layout-default';
+import LayoutCms from 'components/layout/LayoutCms';
+import LayoutDefault from 'components/layout/LayoutDefault';
 
 import 'scss/defaults.scss';
 import 'scss/layout/layout.scss';

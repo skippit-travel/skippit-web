@@ -1,6 +1,6 @@
 import React, { Suspense } from 'react';
 import { Route, Switch } from 'react-router-dom';
-import Header from 'components/layout/header';
+import Header from 'components/layout/Header';
 import Home from 'components/home';
 import AuthRouter from 'components/auth/auth-router';
 import Settings from 'components/public/account/settings';

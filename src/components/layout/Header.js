@@ -5,7 +5,7 @@ import { Globals, AuthUtils } from 'utils';
 import { useMe } from 'context/me-context';
 import { logout } from 'actions/auth';
 import { Button } from 'components/general/button';
-import HeaderUserMenu from 'components/layout/header-user-menu';
+import HeaderUserMenu from 'components/layout/HeaderUserMenu';
 
 import 'scss/layout/header.scss';
 

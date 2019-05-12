@@ -1,6 +1,6 @@
 import 'scss/layout/layout-default.scss';
 import React, { Component, Fragment } from 'react';
-import Header from 'components/layout/header';
+import Header from 'components/layout/Header';
 
 class LayoutCms extends Component {
 	render() {
