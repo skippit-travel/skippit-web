@@ -4,7 +4,7 @@ import qs from 'query-string';
 import { ajaxService, Backend } from 'actions';
 import DataGrid from 'components/general/DataGrid';
 import MiniSearchBusinessAccounts from 'components/public/search/MiniSearchBusinessAccounts';
-import BusinessAccountThumbnail from 'components/public/profile/business-account-thumbnail';
+import BusinessAccountThumbnail from 'components/public/profile/BusinessAccountThumbnail';
 
 class SearchBusinessAccounts extends Component {
 

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import { ajaxService, Backend } from 'actions';
-import BusinessAccountPublic from 'components/public/profile/business-account-public';
+import BusinessAccountPublic from 'components/public/profile/BusinessAccountPublic';
 import { Reviews } from 'components/review';
 
 const BusinessAccountPage = ({match: {params:{id}}}) => {

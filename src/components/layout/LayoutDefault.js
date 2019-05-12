@@ -5,7 +5,7 @@ import Footer from 'components/layout/Footer';
 import Home from 'components/home';
 import AuthRouter from 'components/auth/auth-router';
 import Settings from 'components/public/account/settings';
-import BusinessAccountPage from 'components/public/profile/business-account-page';
+import BusinessAccountPage from 'components/public/profile/BusinessAccountPage';
 import SearchBusinessAccounts from 'components/public/search/SearchBusinessAccounts';
 import BookBusinessAccountPage from 'components/public/book/BookBusinessAccountPage';
 
