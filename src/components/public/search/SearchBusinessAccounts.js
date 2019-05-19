@@ -1,58 +1,34 @@
-import React, { Component } from 'react';
-import uuid from 'uuid/v1';
+import React, { useState, useEffect, useCallback } from 'react';
 import qs from 'query-string';
 import { ajaxService, Backend } from 'actions';
 import DataGrid from 'components/general/DataGrid';
 import MiniSearchBusinessAccounts from 'components/public/search/MiniSearchBusinessAccounts';
 import BusinessAccountThumbnail from 'components/public/profile/BusinessAccountThumbnail';
 
-class SearchBusinessAccounts extends Component {
+const SearchBusinessAccounts = ({ history, location }) => {
+	const [search, setSearch] = useState([]);
+	const [totalItems, setTotalItems] = useState(undefined);
+	const loadPage = useCallback(async (page) => {
+		const filters = qs.parse(location.search);
+		const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, {...filters, page: page || ''});
+		setSearch(res.content);
+		setTotalItems(res.totalElements);
+	}, [location.search]);
 
-	state = {
-		uuid: uuid(), // change uuid to force remount of data grid when changing filters and re-searching
-		search: []
-	};
+	useEffect(() => {
+		loadPage()
+	}, [location.search]);
 
-	componentDidMount() {
-		const search = this.loadPage();
-		search();
-	}
-
-	componentDidUpdate(prevProps, prevState, snapshot) {
-		if ( prevProps.location.search !== this.props.location.search ) {
-			const search = this.loadPage(uuid());
-			search();
-		}
-	}
-
-	loadPage = uuid => page => {
-		const filters = qs.parse(this.props.location.search);
-		const params = {...filters, page: page || ''};
-		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, params)
-			.then(res => this.setState(state => ({
-				uuid: uuid || state.uuid,
-				search: res.content,
-				currentPage: res.pageable.pageNumber,
-				totalPages: res.totalPages,
-				totalItems: res.totalElements
-			})));
-	};
-
-	render() {
-		const { uuid, search, totalItems } = this.state;
-		const { history, location } = this.props;
-		return (
-			<>
-				<MiniSearchBusinessAccounts history={history} />
-				<DataGrid
-					key={uuid}
-					data={search}
-					totalItems={totalItems}
-					loadPage={this.loadPage()}
-					render={item => <BusinessAccountThumbnail account={item} location={location}/>}/>
-			</>
-		);
-	}
-}
+	return (
+		<>
+			<MiniSearchBusinessAccounts history={history} />
+			<DataGrid
+				data={search}
+				totalItems={totalItems}
+				loadPage={loadPage}
+				render={item => <BusinessAccountThumbnail account={item} location={location}/>}/>
+		</>
+	);
+};
 
 export default SearchBusinessAccounts;
