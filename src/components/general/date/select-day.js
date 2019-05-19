@@ -17,12 +17,22 @@ class SelectDay extends PureComponent {
 		this.props.onDayChange(values);
 	};
 
+
 	render() {
+		let month = DateUtils.now();
+		if ( this.props.value && this.props.value.length > 0 ) {
+			const firstDay = new Date(this.props.value[0].date);
+			if ( firstDay > month ) {
+				month = firstDay;
+			}
+		}
+
+
 		return (
 			<DayPicker
 				firstDayOfWeek={6}
 				modifiers={{today:''}}
-				month={(this.props.value && this.props.value.length > 0 && new Date(this.props.value[0].date)) || new Date()}
+				month={month}
 				selectedDays={(this.props.value && this.props.value.map(v => new Date(v.date))) || []}
 				disabledDays={[
 					{

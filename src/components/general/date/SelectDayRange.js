@@ -87,8 +87,16 @@ class SelectDayRange extends PureComponent {
 
 	render() {
 		const { availableDays, nonAvailableDays, from, enteredTo } = this.state;
+		const now = DateUtilsCustom.now();
+		let month = availableDays[0] > now ? availableDays[0] : now;
 		const selectedDays = [from, { from, to: enteredTo }];
-		const disabledDays = [{ before:availableDays[0], after:availableDays[availableDays.length - 1] }, ...nonAvailableDays];
+		const disabledDays = [
+			{
+				before:now > availableDays[0] ? now : availableDays[0],
+				after:availableDays[availableDays.length - 1]
+			},
+			...nonAvailableDays];
+
 		if ( availableDays.length === 0 ) return null;
 		return (
 			<DayPicker
@@ -96,8 +104,8 @@ class SelectDayRange extends PureComponent {
 				firstDayOfWeek={6}
 				numberOfMonths={2}
 				modifiers={{ today:'', start: from, end: enteredTo }}
-				month={availableDays[0]}
-				fromMonth={availableDays[0]}
+				month={month}
+				fromMonth={month}
 				toMonth={availableDays[availableDays.length - 1]}
 				selectedDays={selectedDays}
 				disabledDays={disabledDays}

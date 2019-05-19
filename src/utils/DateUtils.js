@@ -1,6 +1,13 @@
 import addDays from 'date-fns/addDays'
 
 export default class DateUtils {
+
+	static now() {
+		const now = new Date();
+		now.setHours(12,0,0,0);
+		return now;
+	}
+
 	static equalDate(date1, date2) {
 		if ( !date1 || !date2 ) return false;
 		const d1 = new Date(date1);
