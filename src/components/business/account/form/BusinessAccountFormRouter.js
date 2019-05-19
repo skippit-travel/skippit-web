@@ -70,7 +70,7 @@ const BusinessAccountFormRouter = ({match}) => {
 			<Route path={`${match.path}/photo`} render={props =>
 				<BusinessAccountFormProfilePhoto
 					initialValues={{
-						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.PROFILE)
+						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.PROFILE) || []
 					}}
 					updateAccount={updateAccount}
 					{...props}
@@ -94,7 +94,7 @@ const BusinessAccountFormRouter = ({match}) => {
 					initialValues={{
 						id: account.id,
 						licences: account.licences.map(l => l.id),
-						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.LICENCE)
+						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.LICENCE) || []
 					}}
 					licences={commons.licences}
 					updateAccount={updateAccount}
