@@ -1,50 +1,77 @@
-import React, { PureComponent } from 'react';
+import styled from 'styled-components';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { CommonsUtils, FileUtils } from 'utils';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
+import { H3 } from 'components/general';
 
-import "scss/public/profile/business-account-thumbnail.scss";
-
-export default class BusinessAccountThumbnail extends PureComponent {
-	render() {
-		const { account, location } = this.props;
-		const { id, firstName, lastName, types } = account;
-
-		const params = qs.parse(location.search);
-		const search = qs.stringify({ date: params.date, days: params.days });
-
-		const photo =
-                account &&
-                account.photos &&
-                account.photos.length > 0 &&
-                account.photos
-                    .filter(p => p.type === CommonsUtils.PhotoTypes.PROFILE);
-
-		return (
-			<Link className="profile-thumbnail" to={{pathname: `/a/${id}`, search}}>
-				<div className="profile-thumbnail__photo">
-                    {
-                        photo && photo.length > 0 &&
-                        <img alt="profile" src={FileUtils.getImageUrl(photo[0].filename, FileUtils.SIZE_THUMBNAIL)}/>
-                    }
-				</div>
-				<div className="profile-thumbnail__info">
-					{
-						firstName && lastName &&
-						<h3>{firstName}&nbsp;{lastName}</h3>
-					}
-					{
-						(!firstName || !lastName) &&
-						<h3>Unknown</h3>
-					}
-					<div className="profile-thumbnail__info--chips">
-						{
-							types && types.map(t => <Chip key={t} label={t} className="profile-thumbnail__info--chip" style={{cursor:'pointer'}}/>)
-						}
-					</div>
-				</div>
-			</Link>
-		);
+const Thumbnail = styled(Link)`
+	height:150px;
+	display:flex;
+	justify-content:flex-start;
+`;
+const ThumbnailPhoto = styled.div`
+	width:150px;
+`;
+const ThumbnailPhotoImg = styled.img`
+	height:100%;
+	width:100%;
+	object-fit:cover;
+`;
+const ThumbnailInfo = styled.div`
+	padding:1rem;
+`;
+const InfoHeading = styled(H3)`
+	margin:0;
+`;
+const ThumbnailChips = styled.div`
+	margin-top:1rem;
+`;
+const ThumbnailChip = styled(Chip)`
+	&:not(:last-child) {
+		margin-right:.5rem;
 	}
+`;
+
+const BusinessAccountThumbnail = ({ account, location }) => {
+	const { id, firstName, lastName, types } = account;
+
+	const params = qs.parse(location.search);
+	const search = qs.stringify({ date: params.date, days: params.days });
+
+	const photo =
+            account &&
+            account.photos &&
+            account.photos.length > 0 &&
+            account.photos
+                .filter(p => p.type === CommonsUtils.PhotoTypes.PROFILE);
+
+	return (
+		<Thumbnail to={{pathname: `/a/${id}`, search}}>
+			<ThumbnailPhoto>
+                {
+                    photo && photo.length > 0 &&
+                    <ThumbnailPhotoImg alt="profile" src={FileUtils.getImageUrl(photo[0].filename, FileUtils.SIZE_THUMBNAIL)}/>
+                }
+			</ThumbnailPhoto>
+			<ThumbnailInfo>
+				{
+					firstName && lastName &&
+					<InfoHeading>{firstName}&nbsp;{lastName}</InfoHeading>
+				}
+				{
+					(!firstName || !lastName) &&
+					<InfoHeading>Unknown</InfoHeading>
+				}
+				<ThumbnailChips>
+					{
+						types && types.map(t => <ThumbnailChip key={t} label={t} className="profile-thumbnail__info--chip" style={{cursor:'pointer'}}/>)
+					}
+				</ThumbnailChips>
+			</ThumbnailInfo>
+		</Thumbnail>
+	);
 }
+
+export default BusinessAccountThumbnail;
