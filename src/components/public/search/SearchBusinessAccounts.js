@@ -17,7 +17,7 @@ const SearchBusinessAccounts = ({ history, location }) => {
 
 	useEffect(() => {
 		loadPage()
-	}, [location.search]);
+	}, [location.search, loadPage]);
 
 	return (
 		<>
