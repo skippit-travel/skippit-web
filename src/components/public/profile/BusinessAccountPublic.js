@@ -1,5 +1,6 @@
 import React, { useCallback } from 'react';
 import { withRouter } from 'react-router-dom';
+import { FileUtils } from 'utils';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 import Button from 'components/general/button';
@@ -18,7 +19,10 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 	return (
 		<div className="profile-public">
 			<div className="profile-public__photo">
-				<img alt="profile" src="https://picsum.photos/300?random" />
+				{
+					account && account.photos && account.photos.length > 0 &&
+					<img alt="profile" src={FileUtils.getImageUrl(account.photos[0].filename, FileUtils.SIZE_SMALL)}/>
+				}
 			</div>
 			<div className="profile-public__info">
 				<label className="profile-public__info--item">{firstName && lastName && `${firstName} ${lastName}`}</label>
