@@ -1,6 +1,14 @@
 import { Globals } from 'utils';
 
 export default class Backend {
+	//
+	// CMS
+	//
+	static USERS = {code: "users", url: `${Globals.API_URL}/users`};
+
+	//
+	// PUBLIC
+	//
 	static REGISTER = {code: "register", url: `${Globals.OAUTH_URL}/register`};
 	static REGISTER_CONFIRM = {code: "confirm", url: `${Globals.OAUTH_URL}/confirm`};
 	static LOGIN = {code: "login", url: `${Globals.OAUTH_URL}/token`};

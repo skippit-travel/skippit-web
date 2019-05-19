@@ -1,7 +1,9 @@
 import styled from 'styled-components';
 import React from 'react';
+import { Switch, Route } from 'react-router-dom';
 import Header from 'components/layout/Header';
 import AsideCms from 'components/layout/AsideCms';
+import UsersTable from 'components/cms/UsersTable';
 
 const CmsLayout = styled.div`
 	height: 100vh;
@@ -30,7 +32,9 @@ const LayoutCms = props => {
 			<CmsHeader {...props} />
 			<CmsAside />
 			<CmsMain>
-				<h1>CMS</h1>
+				<Switch>
+					<Route path={`${props.match.path}/users`} component={UsersTable} />
+				</Switch>
 			</CmsMain>
 		</CmsLayout>
 	);

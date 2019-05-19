@@ -20,11 +20,11 @@ const MenuLink = styled(Link)`
 	}
 `;
 
-const AsideCms = () => (
-	<CmsAside>
+const AsideCms = ({className}) => (
+	<CmsAside className={className}>
 		<ul>
-			<MenuItem><MenuLink to="/users">Users</MenuLink></MenuItem>
-			<MenuItem><MenuLink to="/accounts">Accounts</MenuLink></MenuItem>
+			<MenuItem><MenuLink to="/cms/users">Users</MenuLink></MenuItem>
+			<MenuItem><MenuLink to="/cms/accounts">Accounts</MenuLink></MenuItem>
 		</ul>
 	</CmsAside>
 );
