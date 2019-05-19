@@ -29,6 +29,9 @@ const MiniSearch = styled.div`
 		grid-gap: 10px;
 	}
 `;
+const MiniSearchButton = styled(SearchButton)`
+	height:56px;
+`;
 
 class MiniSearchBusinessAccounts extends Component {
 
@@ -78,7 +81,7 @@ class MiniSearchBusinessAccounts extends Component {
 									valueProp="code"
 									multiple={true}
 									component={SelectOutlinedField} />
-								<SearchButton type="submit">Search</SearchButton>
+								<MiniSearchButton type="submit">Search</MiniSearchButton>
 							</MiniSearch>
 						</Form>
 					)
