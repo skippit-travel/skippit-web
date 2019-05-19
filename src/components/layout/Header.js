@@ -23,7 +23,7 @@ const Header = ({history, t}) => {
 			</div>
 			<div className="header__menu">
 				{
-					AuthUtils.isLoggedIn() &&
+					AuthUtils.isLoggedIn() && AuthUtils.isBusiness() &&
 					<ul className="header__menu__ul">
 						<li className="header__menu__item"><NavLink to="/bookings">Bookings</NavLink></li>
 						<li className="header__menu__item"><NavLink to="/availabilities">Availabilities</NavLink></li>

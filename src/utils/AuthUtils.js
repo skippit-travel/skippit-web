@@ -10,6 +10,11 @@ class AuthUtils {
 		const { exp } = jwtDecode.decode(jwt);
 		return Date.now() > new Date(exp * 1000);
 	}
+	static isAdmin() {
+		const jwt = localStorage.getItem('jwt');
+		const { authorities }  = jwtDecode.decode(jwt);
+		return authorities.filter(a => a === "role.admin").length > 0;
+	}
 	static isBusiness() {
 		const jwt = localStorage.getItem('jwt');
 		const { authorities }  = jwtDecode.decode(jwt);

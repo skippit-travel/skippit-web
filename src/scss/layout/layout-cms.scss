@@ -1,0 +1,6 @@
+.layout-cms {
+  display:grid;
+  grid-template-areas:
+          "header header"
+          "aside main";
+}
