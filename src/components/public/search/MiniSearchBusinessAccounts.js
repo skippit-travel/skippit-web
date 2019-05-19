@@ -1,3 +1,4 @@
+import styled from 'styled-components';
 import React, { Component } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import qs from 'query-string';
@@ -5,8 +6,6 @@ import { Formik, Form, FastField } from 'formik';
 import { BusinessAccountTypes } from 'utils';
 import { SelectOutlinedField, DatePickerOutlinedField } from 'components/fields';
 import { SearchButton } from 'components/general/button';
-
-import "scss/public/search/mini-search-business-accounts.scss";
 
 const DaysOptions = [
 	{label:1, value:1},
@@ -17,6 +16,19 @@ const DaysOptions = [
 	{label:6, value:6},
 	{label:7, value:7},
 ];
+
+const MiniSearch = styled.div`
+	margin: 2rem 0;
+	display: grid;
+	grid-gap: 10px;
+	justify-items: stretch;
+	
+	@media (min-width: 64em) {
+		display:grid;
+		grid-template-columns: 2fr 2fr 3fr 100px;
+		grid-gap: 10px;
+	}
+`;
 
 class MiniSearchBusinessAccounts extends Component {
 
@@ -45,27 +57,29 @@ class MiniSearchBusinessAccounts extends Component {
 			>
 				{
 					({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
-						<Form className="mini-search" >
-							<FastField
-								name="date"
-								label="Select the first day!"
-								placeholder="date"
-								autoOk clearable
-								component={DatePickerOutlinedField} />
-							<FastField
-								name="days"
-								label="How many days?"
-								options={DaysOptions}
-								component={SelectOutlinedField} />
-							<FastField
-								name="types"
-								label="What do you want to book?"
-								options={BusinessAccountTypes}
-								labelProp="descr"
-								valueProp="code"
-								multiple={true}
-								component={SelectOutlinedField} />
-							<SearchButton type="submit">Search</SearchButton>
+						<Form>
+							<MiniSearch>
+								<FastField
+									name="date"
+									label="Select the first day!"
+									placeholder="date"
+									autoOk clearable
+									component={DatePickerOutlinedField} />
+								<FastField
+									name="days"
+									label="How many days?"
+									options={DaysOptions}
+									component={SelectOutlinedField} />
+								<FastField
+									name="types"
+									label="What do you want to book?"
+									options={BusinessAccountTypes}
+									labelProp="descr"
+									valueProp="code"
+									multiple={true}
+									component={SelectOutlinedField} />
+								<SearchButton type="submit">Search</SearchButton>
+							</MiniSearch>
 						</Form>
 					)
 				}
