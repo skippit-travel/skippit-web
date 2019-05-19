@@ -23,8 +23,16 @@ export function loginActions({access_token, refresh_token}) {
 	localStorage.setItem("jwt", access_token);
 	localStorage.setItem("jwtRefresh", refresh_token);
 
-	const { accountComplete } = jwtDecode.decode(access_token);
-	return !accountComplete ? '/profile/basics' : '/';
+	const { authorities, accountComplete } = jwtDecode.decode(access_token);
+	if ( authorities ) {
+		if ( authorities.includes('role.admin') ) {
+			return '/cms';
+		}
+		else if ( authorities.includes('role.business.account') && !accountComplete ) {
+			return '/profile/basics';
+		}
+	}
+	return '/';
 }
 
 export function logout() {
