@@ -1,6 +1,6 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useMemo } from 'react';
 import { withRouter } from 'react-router-dom';
-import { FileUtils } from 'utils';
+import {CommonsUtils, FileUtils} from 'utils';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 import Button from 'components/general/button';
@@ -15,13 +15,21 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 		history.push({ pathname: `${match.url}/book`, search});
 	}, [history, match, location.search]);
 
+	const photo = useMemo(() =>
+		account &&
+		account.photos &&
+		account.photos.length > 0 &&
+		account.photos
+			.filter(p => p.type === CommonsUtils.PhotoTypes.PROFILE)
+	, [account]);
+
 	if ( !account ) return null;
 	return (
 		<div className="profile-public">
 			<div className="profile-public__photo">
 				{
-					account && account.photos && account.photos.length > 0 &&
-					<img alt="profile" src={FileUtils.getImageUrl(account.photos[0].filename, FileUtils.SIZE_SMALL)}/>
+					photo && photo.length > 0 &&
+					<img alt="profile" src={FileUtils.getImageUrl(photo[0].filename, FileUtils.SIZE_SMALL)}/>
 				}
 			</div>
 			<div className="profile-public__info">

@@ -1,6 +1,6 @@
 import React, { PureComponent } from 'react';
 import { Link } from 'react-router-dom';
-import { FileUtils } from 'utils';
+import { CommonsUtils, FileUtils } from 'utils';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 
@@ -14,12 +14,19 @@ export default class BusinessAccountThumbnail extends PureComponent {
 		const params = qs.parse(location.search);
 		const search = qs.stringify({ date: params.date, days: params.days });
 
+		const photo =
+                account &&
+                account.photos &&
+                account.photos.length > 0 &&
+                account.photos
+                    .filter(p => p.type === CommonsUtils.PhotoTypes.PROFILE);
+
 		return (
 			<Link className="profile-thumbnail" to={{pathname: `/a/${id}`, search}}>
 				<div className="profile-thumbnail__photo">
                     {
-                        account && account.photos && account.photos.length > 0 &&
-                        <img alt="profile" src={FileUtils.getImageUrl(account.photos[0].filename, FileUtils.SIZE_THUMBNAIL)}/>
+                        photo && photo.length > 0 &&
+                        <img alt="profile" src={FileUtils.getImageUrl(photo[0].filename, FileUtils.SIZE_THUMBNAIL)}/>
                     }
 				</div>
 				<div className="profile-thumbnail__info">

@@ -19,6 +19,11 @@ class CommonsUtils {
 		{ code: "area.saronic", descr: "Σαρωνικός" },
 		{ code: "area.sporades", descr: "Σποράδες" },
 	];
+
+	static PhotoTypes = {
+		PROFILE: 'PROFILE',
+		LICENCE: 'LICENCE'
+	}
 }
 
 export default CommonsUtils;

@@ -1,7 +1,7 @@
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
-import { FileUtils } from 'utils';
+import { CommonsUtils, FileUtils } from 'utils';
 import { Formik, Form } from 'formik';
 import Dropzone from 'react-dropzone'
 import { Button } from 'components/general/button';
@@ -19,6 +19,7 @@ const BusinessAccountFormProfilePhoto = ({initialValues, updateAccount, history,
 		return async acceptedFiles => {
 			const data = new FormData();
 			acceptedFiles.forEach(file => data.append('files', file));
+			data.append('type', CommonsUtils.PhotoTypes.PROFILE);
 			const res = await ajaxService.post(Backend.BUSINESS_ACCOUNT_PHOTOS, data);
 			const photos = [...values.photos, ...res];
 			setFieldValue('photos', photos);

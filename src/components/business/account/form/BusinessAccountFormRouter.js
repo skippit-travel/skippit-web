@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
 import cloneDeep from 'lodash/cloneDeep';
 import { ajaxService, Backend } from 'actions';
+import { CommonsUtils } from 'utils';
 import BusinessAccountFormBasics from './BusinessAccountFormBasics';
 import BusinessAccountFormProfilePhoto from './BusinessAccountFormProfilePhoto';
 import BusinessAccountFormCharacteristics from './BusinessAccountFormCharacteristics';
@@ -69,7 +70,7 @@ const BusinessAccountFormRouter = ({match}) => {
 			<Route path={`${match.path}/photo`} render={props =>
 				<BusinessAccountFormProfilePhoto
 					initialValues={{
-						photos: account.photos
+						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.PROFILE)
 					}}
 					updateAccount={updateAccount}
 					{...props}
@@ -92,7 +93,9 @@ const BusinessAccountFormRouter = ({match}) => {
 				<BusinessAccountFormLicence
 					initialValues={{
 						id: account.id,
-						licences: account.licences.map(l => l.id)}}
+						licences: account.licences.map(l => l.id),
+						photos: account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.LICENCE)
+					}}
 					licences={commons.licences}
 					updateAccount={updateAccount}
 					{...props}
