@@ -1,3 +1,4 @@
+import styled from 'styled-components';
 import React, { useCallback } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
@@ -6,9 +7,37 @@ import { useMe } from 'context/me-context';
 import { logout } from 'actions/auth';
 import HeaderUserMenu from 'components/layout/HeaderUserMenu';
 
-import 'scss/layout/header.scss';
+import { mediaQueries } from 'utils';
 
-const Header = ({history, t}) => {
+const HeaderCont = styled.header`
+	padding: 10px 15px;
+	display: flex;
+	flex-direction:column;
+	align-items: center;
+	box-sizing: border-box;
+	box-shadow: 0 0 3px rgba(200,200,200,1);
+	
+	${mediaQueries.desktop`
+		height: 50px;
+		flex-flow: row nowrap;
+		justify-content: space-between;
+	`}
+	
+	${mediaQueries.xldesktop`
+		padding:10px 25px;
+	`}
+`;
+const MenuUl = styled.ul`
+	display:flex;
+`;
+const MenuItem = styled.li`
+	padding:0 5px;
+	.active {
+		border-bottom:2px solid #1e90ff;
+	}
+`;
+
+const Header = ({history, t, className}) => {
 	const [me, dispatch] = useMe();
 	const onLogout = useCallback(() => {
 		logout();
@@ -17,17 +46,17 @@ const Header = ({history, t}) => {
 	}, [history, dispatch]);
 
 	return (
-		<header className="header">
+		<HeaderCont className={`header ${className}`}>
 			<div className="header__logo">
 				<Link to="/">Logo</Link>
 			</div>
 			<div className="header__menu">
 				{
 					AuthUtils.isLoggedIn() && AuthUtils.isBusiness() &&
-					<ul className="header__menu__ul">
-						<li className="header__menu__item"><NavLink to="/bookings">Bookings</NavLink></li>
-						<li className="header__menu__item"><NavLink to="/availabilities">Availabilities</NavLink></li>
-					</ul>
+					<MenuUl>
+						<MenuItem className="header__menu__item"><NavLink to="/bookings">Bookings</NavLink></MenuItem>
+						<MenuItem className="header__menu__item"><NavLink to="/availabilities">Availabilities</NavLink></MenuItem>
+					</MenuUl>
 				}
 			</div>
 			<div className="header__menu">
@@ -37,15 +66,15 @@ const Header = ({history, t}) => {
 				}
 				{
 					!AuthUtils.isLoggedIn() &&
-					<ul className="header__menu__ul">
-						<li className="header__menu__item"><Link to="/auth/register/business">{t("header.become.skipper")}</Link></li>
-						<li className="header__menu__item"><Link to="/auth/register/user">{t("header.register")}</Link></li>
-						<li className="header__menu__item"><Link to="/auth/login">{t("header.login")}</Link></li>
-					</ul>
+					<MenuUl>
+						<MenuItem><Link to="/auth/register/business">{t("header.become.skipper")}</Link></MenuItem>
+						<MenuItem><Link to="/auth/register/user">{t("header.register")}</Link></MenuItem>
+						<MenuItem><Link to="/auth/login">{t("header.login")}</Link></MenuItem>
+					</MenuUl>
 				}
 			</div>
-		</header>
+		</HeaderCont>
 	);
-}
+};
 
 export default React.memo(withI18n(Header));

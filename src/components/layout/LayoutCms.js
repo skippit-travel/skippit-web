@@ -1,23 +1,38 @@
+import styled from 'styled-components';
 import React from 'react';
-import { Link } from 'react-router-dom';
 import Header from 'components/layout/Header';
+import AsideCms from 'components/layout/AsideCms';
 
-import 'scss/layout/layout-cms.scss';
+const CmsLayout = styled.div`
+	height: 100vh;
+	display: grid;
+	grid-template-columns: 250px 1fr 250px;
+	grid-template-rows: 50px 1fr;
+`;
+const CmsHeader = styled(Header)`
+	grid-row:1;
+	grid-column:1/4;
+`;
+const CmsAside = styled(AsideCms)`
+	grid-row:2;
+	grid-column:1;
+`;
+const CmsMain = styled.main`
+	grid-row:2;
+	grid-column:2/4;
+	padding:20px 40px;
+	overflow-y:auto;
+`;
 
 const LayoutCms = props => {
 	return (
-		<div className="layout-cms">
-			<Header {...props} />
-			<aside>
-				<ul>
-					<li><Link to="/users">Users</Link></li>
-					<li><Link to="/accounts">Accounts</Link></li>
-				</ul>
-			</aside>
-			<main>
+		<CmsLayout>
+			<CmsHeader {...props} />
+			<CmsAside />
+			<CmsMain>
 				<h1>CMS</h1>
-			</main>
-		</div>
+			</CmsMain>
+		</CmsLayout>
 	);
 };
 

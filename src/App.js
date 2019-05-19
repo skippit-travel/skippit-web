@@ -13,7 +13,6 @@ import LayoutCms from 'components/layout/LayoutCms';
 import LayoutDefault from 'components/layout/LayoutDefault';
 
 import 'scss/defaults.scss';
-import 'scss/layout/layout.scss';
 
 const App = () => {
 	const dispatch = useMe()[1];
@@ -55,6 +54,6 @@ const App = () => {
 			</MuiThemeProvider>
 		</I18nContext.Provider>
 	);
-}
+};
 
 export default App;
