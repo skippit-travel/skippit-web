@@ -1,10 +1,10 @@
+import PropTypes from "prop-types";
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field } from 'formik';
 import { SelectField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
-import PropTypes from "prop-types";
 
 const BusinessAccountFormCharacter = ({initialValues, characters, updateAccount, history, t}) => {
 

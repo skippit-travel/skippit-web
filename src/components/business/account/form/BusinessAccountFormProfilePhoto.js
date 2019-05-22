@@ -1,3 +1,4 @@
+import styled from 'styled-components';
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
@@ -7,7 +8,36 @@ import Dropzone from 'react-dropzone'
 import { Button } from 'components/general/button';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
-import "scss/business/account/form/business-account-form-photos.scss";
+const PhotosDropzone = styled.div`
+	padding:5px 20px;
+	border:2px dashed rgba(0, 0, 0, 0.23);
+	border-radius:4px;
+	cursor:pointer;
+	&:focus {
+		outline:none;
+	}
+`;
+const Gallery = styled.div`
+	margin-top: 40px;
+	display: grid;
+	grid-gap: 10px;
+	grid-template-columns: repeat(4, 1fr);
+`;
+const GalleryPhoto = styled.div`
+	width:100%;
+	height:200px;
+	position:relative;
+`;
+const GalleryImg = styled.img`
+	width:100%;
+	height:100%;
+	object-fit:cover;
+`;
+const GalleryPhotoDelete = styled(Button)`
+	position:absolute !important;
+	top:5px !important;
+	right:5px !important;
+`;
 
 const BusinessAccountFormProfilePhoto = ({initialValues, updateAccount, history, t}) => {
 
@@ -43,32 +73,31 @@ const BusinessAccountFormProfilePhoto = ({initialValues, updateAccount, history,
 			enableReinitialize={true}>
 			{
 				({values, setFieldValue}) => (
-					<Form className="business-account-form-photos">
+					<Form>
 						<h1>Profile Photos</h1>
 
 						<Dropzone onDrop={onDrop(values, setFieldValue)}>
 							{({getRootProps, getInputProps}) => (
-								<div className="business-account-form-photos__dropzone" {...getRootProps()}>
+								<PhotosDropzone {...getRootProps()}>
 									<input {...getInputProps()} />
 									<p>Drag 'n' drop some files here, or click to select files</p>
-								</div>
+								</PhotosDropzone>
 							)}
 						</Dropzone>
 
-						<div className="business-account-form-photos__gallery">
+						<Gallery>
 							{
 								values.photos && values.photos.length > 0 &&
 								values.photos.map(photo => (
-									<div key={photo.id} className="business-account-form-photos__gallery__photo">
-										<img
-											className="business-account-form-photos__gallery__img"
+									<GalleryPhoto key={photo.id}>
+										<GalleryImg
 											alt={photo.alt}
 											src={FileUtils.getImageUrl(photo.filename, FileUtils.SIZE_SMALL)} />
-											<Button className="business-account-form-photos__gallery__photo-delete" onClick={onDelete(values, photo.id, setFieldValue)}>Delete</Button>
-									</div>
+											<GalleryPhotoDelete onClick={onDelete(values, photo.id, setFieldValue)}>Delete</GalleryPhotoDelete>
+									</GalleryPhoto>
 								))
 							}
-						</div>
+						</Gallery>
 
 						<BusinessAccountFormButtons onBack={() => history.push("/profile/basics")} showNext={true} />
 					</Form>

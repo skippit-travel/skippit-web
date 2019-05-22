@@ -9,8 +9,6 @@ import BusinessAccountFormCharacteristics from './BusinessAccountFormCharacteris
 import BusinessAccountFormLicence from './BusinessAccountFormLicence';
 import BusinessAccountFormCharacter from './BusinessAccountFormCharacter';
 
-import "scss/business/account/form/business-account-form.scss";
-
 const initialValuesDefaults = {
 	id: undefined,
 	status: undefined,
