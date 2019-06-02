@@ -12,14 +12,20 @@ module.exports = function (app) {
                 })
             );
         }
-        else if ( process.env.PROXY === 'heroku' ) {
+        else if ( process.env.PROXY === 'dev' ) {
             setTimeout(() => { // Timeout so that Create React App doesn't clear the message
-                console.log('🐻  💻  Heroku build detected, proxying requests to heroku');
+                console.log('🐻  💻  Dev build detected, proxying requests to hetzner');
             }, 500);
             app.use(
-                proxy(['/api', '/oauth'], {
-                    target: 'https://tnt-skipper.herokuapp.com/',
-                    changeOrigin: true
+                proxy(['/api', '/oauth', '/images', '/docs'], {
+                    target: 'http://95.216.216.20:8080',
+                    changeOrigin: true,
+                    router: {
+                        '/api'      : 'http://95.216.216.20:8080',
+                        '/oauth'    : 'http://95.216.216.20:8080',
+                        '/images'   : 'http://95.216.216.20',
+                        '/docs'     : 'http://95.216.216.20'
+                    }
                 })
             );
         }
