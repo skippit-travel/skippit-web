@@ -13,11 +13,13 @@ class AuthUtils {
 	static isAdmin() {
 		const jwt = localStorage.getItem('jwt');
 		const { authorities }  = jwtDecode.decode(jwt);
+		if ( !authorities ) return false;
 		return authorities.filter(a => a === "role.admin").length > 0;
 	}
 	static isBusiness() {
 		const jwt = localStorage.getItem('jwt');
 		const { authorities }  = jwtDecode.decode(jwt);
+		if ( !authorities ) return false;
 		return authorities.filter(a => a === "role.business.account").length > 0;
 	}
 	static isAccountComplete() {
