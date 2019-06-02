@@ -6,7 +6,7 @@ import Header from 'components/layout/Header';
 import Footer from 'components/layout/Footer';
 import Home from 'components/home';
 import AuthRouter from 'components/auth/AuthRouter';
-import Settings from 'components/public/account/settings';
+import Settings from 'components/public/account/Settings';
 import BusinessAccountPage from 'components/public/profile/BusinessAccountPage';
 import SearchBusinessAccounts from 'components/public/search/SearchBusinessAccounts';
 import BookBusinessAccountPage from 'components/public/book/BookBusinessAccountPage';
