@@ -1,4 +1,3 @@
-import 'scss/home.scss';
 import React, { PureComponent, Fragment } from 'react';
 import MiniSearchBusinessAccounts from 'components/public/search/MiniSearchBusinessAccounts';
 
