@@ -1,12 +1,27 @@
+import styled from 'styled-components';
 import React, { useState, useEffect } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field, FieldArray } from 'formik';
+import { Button } from 'components/general/button';
 import { NumberField } from 'components/fields';
 import Availability from './Availability';
 
-import "scss/business/availability-form.scss";
+const AvailabilitiesHeader = styled.div`
+	display:flex;
+	justify-content: space-between;
+	align-items: center;
+`;
+const AvailabilitiesGeneric = styled.div`
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-gap:50px;
+    margin-bottom:50px;
+`;
+const AvailabilitiesActions = styled.div`
+    text-align: right;
+`;
 
 const InitialValuesDefaults = {
 	minDays:'',
@@ -49,9 +64,9 @@ const AvailabilityForm = ({t}) => {
                         setItems={items => setFieldValue(`availabilities[${i}].items`, items)}/>
                 ))
             }
-            <div className="availabilities__actions">
-                <button type="button" onClick={() => push({price: '', items: []})}>Add</button>
-            </div>
+            <AvailabilitiesActions>
+                <Button type="button" onClick={() => push({price: '', items: []})}>Add</Button>
+            </AvailabilitiesActions>
         </>
     );
 
@@ -63,12 +78,12 @@ const AvailabilityForm = ({t}) => {
 			enableReinitialize={true}
 			render={
 				({ handleSubmit, handleChange, handleBlur, setFieldValue, values, errors, touched }) => (
-					<Form className="availabilities">
-						<div className="availabilities__header">
+					<Form>
+						<AvailabilitiesHeader>
 							<h2>Setup your availability</h2>
-							<button type="submit">Save</button>
-						</div>
-						<div className="availabilities__generic">
+							<Button type="submit">Save</Button>
+						</AvailabilitiesHeader>
+						<AvailabilitiesGeneric>
 							<Field
 								name="minDays"
 								label={t("availabilities.form.minDays")}
@@ -77,7 +92,7 @@ const AvailabilityForm = ({t}) => {
 								name="maxDays"
 								label={t("availabilities.form.maxDays")}
 								component={NumberField}/>
-						</div>
+						</AvailabilitiesGeneric>
 						<FieldArray
 							name="availabilities"
 							render={renderAvailabilities(values, setFieldValue)}/>
