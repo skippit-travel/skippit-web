@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import styled from 'styled-components';
 import React from 'react';
-import Pagination from 'components/general/pagination';
+import Pagination from 'components/general/Pagination';
 
 const DataGridSection = styled.section`
 	display:grid;
