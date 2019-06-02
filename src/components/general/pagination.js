@@ -1,7 +1,55 @@
-import PropTypes from "prop-types";
+import PropTypes from 'prop-types';
+import styled from 'styled-components';
 import React, { Component } from "react";
 
-import "scss/general/pagination.scss";
+const Nav = styled.nav`
+	display:flex;
+	justify-content:flex-end;
+	margin: 1rem 0;
+`;
+const NavUl = styled.ul`
+    margin:0;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    padding-left: 0;
+    list-style: none;
+    border-radius: .25rem;
+`;
+const PageLink = styled.button`
+	outline:0;
+	display: block;
+	min-width: 3.5rem;
+	padding: 0.75rem 1rem;
+	line-height: 1.25;
+	position: relative;
+	border: 1px solid #ced4da;
+	text-align: center;
+	font-weight: 900;
+	font-size: 1rem;
+	margin-left: ${props => props.isFirst ? '0' : '-1px' };
+	border-top-left-radius: ${props => props.isFirst ? '.25rem' : '0' };
+	border-bottom-left-radius: ${props => props.isFirst ? '.25rem' : '0' };
+	border-top-right-radius: ${props => props.isLast ? '.25rem' : '0' };
+	border-bottom-right-radius: ${props => props.isLast ? '.25rem' : '0' };
+	color: ${props => props.isActive ? '#445565' : '#6b88a4' };
+	background-color: ${props => props.isActive ? '#e3e7eb' : '#fff' };
+	&:not(:disabled) {
+		cursor: pointer;
+	}
+	&:hover:not(:disabled) {
+		background-color: #f4f4f4;
+	}
+	.sr-only {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0,0,0,0);
+		white-space: nowrap;
+		border: 0;
+	}
+`;
 
 const LEFT_PAGE = "LEFT";
 const RIGHT_PAGE = "RIGHT";
@@ -131,59 +179,51 @@ class Pagination extends Component {
 		const pages = this.fetchPageNumbers();
 
 		return (
-			<>
-				<nav className="pagination" aria-label="Pagination">
-					<ul>
-						{pages.map((page, index) => {
-							if (page === LEFT_PAGE)
-								return (
-									<li key={index} className="page-item">
-										<button
-											className="page-link"
-											aria-label="Previous"
-											onClick={this.handleMoveLeft}
-										>
-											<span aria-hidden="true">&laquo;</span>
-											<span className="sr-only">Previous</span>
-										</button>
-									</li>
-								);
-
-							if (page === RIGHT_PAGE)
-								return (
-									<li key={index} className="page-item">
-										<button
-											className="page-link"
-											aria-label="Next"
-											onClick={this.handleMoveRight}
-										>
-											<span aria-hidden="true">&raquo;</span>
-											<span className="sr-only">Next</span>
-										</button>
-									</li>
-								);
-
+			<Nav aria-label="Pagination">
+				<NavUl>
+					{pages.map((page, index) => {
+						if (page === LEFT_PAGE)
 							return (
-								<li
-									key={index}
-									className={`page-item${
-										currentPage === page ? " active" : ""
-										}`}
-								>
-									<button
-										type="button"
-										className="page-link"
-										disabled={currentPage === page}
-										onClick={e => this.handleClick(page, e)}
+								<li key={index}>
+									<PageLink
+										aria-label="Previous"
+										onClick={this.handleMoveLeft}
 									>
-										{page}
-									</button>
+										<span aria-hidden="true">&laquo;</span>
+										<span className="sr-only">Previous</span>
+									</PageLink>
 								</li>
 							);
-						})}
-					</ul>
-				</nav>
-			</>
+
+						if (page === RIGHT_PAGE)
+							return (
+								<li key={index}>
+									<PageLink
+										aria-label="Next"
+										onClick={this.handleMoveRight}
+									>
+										<span aria-hidden="true">&raquo;</span>
+										<span className="sr-only">Next</span>
+									</PageLink>
+								</li>
+							);
+
+						return (
+							<li key={index}>
+								<PageLink
+									isFirst={index === 0}
+									isLast={index === pages.length - 1 }
+									isActive={currentPage === page}
+									disabled={currentPage === page}
+									onClick={e => this.handleClick(page, e)}
+								>
+									{page}
+								</PageLink>
+							</li>
+						);
+					})}
+				</NavUl>
+			</Nav>
 		);
 	}
 }

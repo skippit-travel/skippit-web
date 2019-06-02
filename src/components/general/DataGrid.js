@@ -33,7 +33,7 @@ const DataGrid = ({ data, totalItems, pageLimit, pageNeighbours, loadPage, rende
 				!!totalItems &&
 				<Pagination
 					totalRecords={totalItems}
-					pageLimit={pageLimit || 6}
+					pageLimit={pageLimit || 2}
 					pageNeighbours={pageNeighbours || 1}
 					onPageChanged={data => loadPage(data.currentPage - 1)}/>
 			}
