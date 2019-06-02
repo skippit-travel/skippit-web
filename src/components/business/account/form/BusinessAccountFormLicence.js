@@ -3,10 +3,11 @@ import React from 'react';
 import withI18n from 'hoc/with-i18n';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field } from 'formik';
-import { CommonsUtils, FileUtils } from 'utils';
-import { Button } from 'components/general/button';
+import { CommonsUtils } from 'utils';
 import { SelectField } from 'components/fields';
 import Dropzone from 'react-dropzone';
+import UploadDropzone from './UploadDropzone';
+import UploadGallery from './UploadGallery';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
 const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, history, t}) => {
@@ -75,27 +76,17 @@ const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, his
 
 						<Dropzone onDrop={onDrop(values, setFieldValue)}>
 							{({getRootProps, getInputProps}) => (
-								<div className="business-account-form-photos__dropzone" {...getRootProps()}>
+								<UploadDropzone {...getRootProps()}>
 									<input {...getInputProps()} />
 									<p>Drag 'n' drop some files here, or click to select files</p>
-								</div>
+								</UploadDropzone>
 							)}
 						</Dropzone>
 
-						<div className="business-account-form-photos__gallery">
-							{
-								values.photos && values.photos.length > 0 &&
-								values.photos.map(photo => (
-									<div key={photo.id} className="business-account-form-photos__gallery__photo">
-										<img
-											className="business-account-form-photos__gallery__img"
-											alt={photo.alt}
-											src={FileUtils.getImageUrl(photo.filename, FileUtils.SIZE_SMALL)} />
-										<Button className="business-account-form-photos__gallery__photo-delete" onClick={onDelete(values, photo.id, setFieldValue)}>Delete</Button>
-									</div>
-								))
-							}
-						</div>
+						<UploadGallery
+							photos={values.photos}
+							onDelete={id => onDelete(values, id, setFieldValue)}
+						/>
 
 						<BusinessAccountFormButtons onBack={onBack} onSkip={onSkip}/>
 					</Form>
