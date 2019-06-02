@@ -4,7 +4,7 @@ import { Route, Switch } from 'react-router-dom';
 import { mediaQueries } from 'utils';
 import Header from 'components/layout/Header';
 import Footer from 'components/layout/Footer';
-import Home from 'components/home';
+import Home from 'components/Home';
 import AuthRouter from 'components/auth/AuthRouter';
 import Settings from 'components/public/account/Settings';
 import BusinessAccountPage from 'components/public/profile/BusinessAccountPage';
