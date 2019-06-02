@@ -8,8 +8,6 @@ import EditName from './EditName';
 import EditEmail from './EditEmail';
 import ChangePassword from './ChangePassword';
 
-import "scss/public/account/settings.scss";
-
 const Settings = ({t}) => {
 	const [me, dispatch] = useMe();
 

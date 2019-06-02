@@ -4,19 +4,20 @@ import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button, { ButtonLink } from 'components/general/button';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from './settings-styled';
 
 const EditName = ({firstName = '', lastName = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
 	return (
-		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
-			<label className="settings-section__label">{t('settings.name')}</label>
+		<SettingsSection isEditing={editing}>
+			<SettingsLabel>{t('settings.name')}</SettingsLabel>
 			{
 				!editing &&
 				<>
-					<label className="text">{firstName} {lastName}</label>
-					<div className="settings-section__edit">
+					<label>{firstName} {lastName}</label>
+					<SettingsEdit>
 						<ButtonLink className="edit" type="button" onClick={() => setEditing(true)}>Edit</ButtonLink>
-					</div>
+					</SettingsEdit>
 				</>
 			}
 			{
@@ -37,15 +38,15 @@ const EditName = ({firstName = '', lastName = '', onSubmit, t}) => {
 								label={t('user.lastName')}
 								placeholder={t('user.lastName')}
 								component={InputField} />
-							<div className="settings-section__buttons">
+							<SettingsButtons>
 								<Button type="submit">Save</Button>
 								<Button type="reset">Cancel</Button>
-							</div>
+							</SettingsButtons>
 						</Form>
 					)}
 				</Formik>
 			}
-		</section>
+		</SettingsSection>
 	);
 };
 

@@ -4,19 +4,20 @@ import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
 import { InputField } from 'components/fields';
 import Button, { ButtonLink } from 'components/general/button';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from './settings-styled';
 
 const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 	const [editing, setEditing] = useState(false);
 	return (
-		<section className={`settings-section ${editing ? 'settings-section--editing' : ''}`}>
-			<label className="settings-section__label">{t('settings.change.password')}</label>
+		<SettingsSection isEditing={editing}>
+			<SettingsLabel>{t('settings.change.password')}</SettingsLabel>
 			{
 				!editing &&
 				<>
-					<label className="text">{`${t('settings.change.password.last')}: ${lastChanged}`}</label>
-					<div className="settings-section__edit">
+					<label>{`${t('settings.change.password.last')}: ${lastChanged}`}</label>
+					<SettingsEdit>
 						<ButtonLink className="edit" type="button" onClick={() => setEditing(true)}>Edit</ButtonLink>
-					</div>
+					</SettingsEdit>
 				</>
 			}
 			{
@@ -49,15 +50,15 @@ const ChangePassword = ({lastChanged = '', onSubmit, t}) => {
 								label={t('settings.change.password.repeat')}
 								placeholder={t('settings.change.password.repeat')}
 								component={InputField} />
-							<div className="settings-section__buttons">
+							<SettingsButtons>
 								<Button type="submit" className="button button--primary">Save</Button>
 								<Button type="reset" className="button button--warning">Cancel</Button>
-							</div>
+							</SettingsButtons>
 						</Form>
 					)}
 				</Formik>
 			}
-		</section>
+		</SettingsSection>
 	);
 };
 
