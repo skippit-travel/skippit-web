@@ -7,8 +7,7 @@ import { ajaxService, Backend } from 'actions';
 import { Formik, Field } from 'formik';
 import Button from 'components/general/button';
 import InputField from 'components/fields/input';
-
-import 'scss/auth/auth.scss';
+import { AuthForm, AuthFormTitle, AuthFormActions } from './auth-components';
 
 const LoginForm = ({history, t}) => {
 	const dispatch = useMe()[1];
@@ -29,8 +28,8 @@ const LoginForm = ({history, t}) => {
 			onSubmit={onSubmit}>
 			{
 				({ handleSubmit, handleChange, handleBlur, values, errors, touched }) => (
-					<form className="auth" onSubmit={handleSubmit}>
-						<h2>{t("auth.login.title")}</h2>
+					<AuthForm onSubmit={handleSubmit}>
+						<AuthFormTitle>{t("auth.login.title")}</AuthFormTitle>
 						<Field
 							type="email"
 							name="username"
@@ -43,10 +42,10 @@ const LoginForm = ({history, t}) => {
 							label={t("auth.login.password")}
 							placeholder={t("auth.login.password")}
 							component={InputField}/>
-						<div className="auth__actions">
+						<AuthFormActions>
 							<Button type="submit">{t("auth.login.login")}</Button>
-						</div>
-					</form>
+						</AuthFormActions>
+					</AuthForm>
 				)
 			}
 		</Formik>

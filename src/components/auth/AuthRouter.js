@@ -1,9 +1,9 @@
 import React from 'react';
 import { Switch, Route } from 'react-router-dom';
 import { AuthUtils } from 'utils';
-import LoginForm from './login-form';
-import RegisterForm from './register-form';
-import RegisterConfirm from './register-confirm';
+import LoginForm from './LoginForm';
+import RegisterForm from './RegisterForm';
+import RegisterConfirm from './RegisterConfirm';
 
 class AuthRouter extends React.PureComponent {
 
@@ -28,7 +28,7 @@ class AuthRouter extends React.PureComponent {
 				<Route path="/auth/register/user" render={props =>
 					// eslint-disable-next-line
 					<RegisterForm title="auth.register.user.title" role="role.user" {...props}/>} />
-				<Route path="/auth/confirm/:token" component={RegisterConfirm} />
+				<Route path="/auth/confirm/:token" render={({match, history}) => <RegisterConfirm token={match.params.token} history={history}/>} />
 			</Switch>
 		);
 	}

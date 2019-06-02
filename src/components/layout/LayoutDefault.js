@@ -5,7 +5,7 @@ import { mediaQueries } from 'utils';
 import Header from 'components/layout/Header';
 import Footer from 'components/layout/Footer';
 import Home from 'components/home';
-import AuthRouter from 'components/auth/auth-router';
+import AuthRouter from 'components/auth/AuthRouter';
 import Settings from 'components/public/account/settings';
 import BusinessAccountPage from 'components/public/profile/BusinessAccountPage';
 import SearchBusinessAccounts from 'components/public/search/SearchBusinessAccounts';
