@@ -95,7 +95,7 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 				}
 			</ProfileInfo>
 			<ProfileBook>
-				<Button type="type" onClick={onBook}>Book</Button>
+				<Button type="button" onClick={onBook}>Book</Button>
 			</ProfileBook>
 			<ProfileBio>
 				{bio}
