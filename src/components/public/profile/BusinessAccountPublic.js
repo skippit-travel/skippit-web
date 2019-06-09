@@ -1,10 +1,10 @@
 import styled from 'styled-components';
 import React, { useCallback, useMemo } from 'react';
 import { withRouter } from 'react-router-dom';
-import {CommonsUtils, FileUtils} from 'utils';
+import { Paths, CommonsUtils, FileUtils } from 'utils';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
-import Button from 'components/general/button';
+import BusinessAccountPrices from './BusinessAccountPrices';
 
 const Profile = styled.div`
 	display:grid;
@@ -44,10 +44,12 @@ const ProfileBio = styled.p`
 
 const BusinessAccountPublic = ({account, history, location, match}) => {
 	const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, workingAreas } = account;
+	const { from, to } = qs.parse(location.search);
 	const onBook = useCallback(() => {
-		const params = qs.parse(location.search);
-		const search = qs.stringify({ date: params.date, days: params.days });
-		history.push({ pathname: `${match.url}/book`, search});
+		history.push({
+			pathname: `${Paths.BOOK}/${match.params.id}`,
+			search: location.search
+		});
 	}, [history, match, location.search]);
 
 	const photo = useMemo(() =>
@@ -95,7 +97,7 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 				}
 			</ProfileInfo>
 			<ProfileBook>
-				<Button type="button" onClick={onBook}>Book</Button>
+				<BusinessAccountPrices id={match.params.id} initialValues={{from, to}} onBook={onBook}/>
 			</ProfileBook>
 			<ProfileBio>
 				{bio}

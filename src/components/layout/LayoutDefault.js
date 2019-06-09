@@ -44,9 +44,9 @@ const LayoutDefault = props => (
 					<Route path="/availabilities" component={AvailabilityForm} />
 
 					{/* Public pages */}
-					<Route path="/a/:id/book" component={BookBusinessAccountPage} />
-					<Route path="/a/:id" component={BusinessAccountPage} />
 					<Route path="/search" component={SearchBusinessAccounts} />
+					<Route path="/accounts/:id" component={BusinessAccountPage} />
+					<Route path="/book/:id" component={BookBusinessAccountPage} />
 					<Route exact path="/" component={Home} />
 				</Switch>
 			</Suspense>

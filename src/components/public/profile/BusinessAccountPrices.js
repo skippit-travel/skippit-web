@@ -1,0 +1,63 @@
+import React, { useState, useEffect } from 'react';
+import { Backend, ajaxService } from 'actions';
+import Button from 'components/general/button';
+import SelectDayRange from 'components/general/date/SelectDayRange';
+
+const BusinessAccountPrices = ({ id, initialValues = {}, onBook }) => {
+	const [config, setConfig] = useState({});
+	const [from, setFrom] = useState(new Date(initialValues.from));
+	const [to, setTo] = useState(new Date(initialValues.to));
+	const [price, setPrice] = useState('loading');
+
+	useEffect(() => {
+		ajaxService.get(Backend.AVAILABILITIES, {accountId:id})
+			.then(res => setConfig({
+					min: res.minDays,
+					max: res.maxDays,
+					availabilities: res.availabilities
+						.flatMap(a => a.items.map(i => new Date(i.date)))
+						.sort((a, b) => new Date(a) - new Date(b))
+				})
+			);
+	}, [id]);
+
+	useEffect(() => {
+		if ( from && to ) {
+			const fromIso = new Date(from).toISOString();
+			const toIso = new Date(to).toISOString();
+			ajaxService.get(Backend.SEARCH_PRICE, {path:id, from:fromIso, to:toIso})
+				.then(res => setPrice(res));
+		}
+		else {
+			setPrice(undefined);
+		}
+	}, [id, from, to]);
+
+	return (
+		<>
+			{
+				price &&
+				<span>{price}&euro;</span>
+			}
+			{
+				!price &&
+				<span>Add dates for prices</span>
+			}
+			{
+				config.availabilities && config.availabilities.length > 0 &&
+				<SelectDayRange
+					min={config.min}
+					max={config.max}
+					availableDays={config.availabilities}
+					initialValues={{from,to}}
+					onDayChange={period => {
+						setFrom(period.from);
+						setTo(period.to);
+					}}/>
+			}
+			<Button type="button" onClick={onBook}>Book</Button>
+		</>
+	);
+};
+
+export default BusinessAccountPrices;

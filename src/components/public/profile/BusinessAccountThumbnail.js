@@ -1,7 +1,8 @@
 import styled from 'styled-components';
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { CommonsUtils, FileUtils } from 'utils';
+import { Paths, CommonsUtils, FileUtils } from 'utils';
+import addDays from 'date-fns/addDays';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 import { H3 } from 'components/general';
@@ -38,7 +39,9 @@ const BusinessAccountThumbnail = ({ account, location }) => {
 	const { id, firstName, lastName, types } = account;
 
 	const params = qs.parse(location.search);
-	const search = qs.stringify({ date: params.date, days: params.days });
+	const from = params.date;
+	const to = addDays(new Date(params.date), params.days - 1).toISOString();
+	const search = qs.stringify({ from, to });
 
 	const photo =
             account &&
@@ -48,7 +51,7 @@ const BusinessAccountThumbnail = ({ account, location }) => {
                 .filter(p => p.type === CommonsUtils.PhotoTypes.PROFILE);
 
 	return (
-		<Thumbnail to={{pathname: `/a/${id}`, search}}>
+		<Thumbnail to={{pathname: `${Paths.ACCOUNTS}/${id}`, search}}>
 			<ThumbnailPhoto>
                 {
                     photo && photo.length > 0 &&

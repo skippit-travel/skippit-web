@@ -3,6 +3,17 @@ import qs from 'query-string'
 import { AuthUtils } from 'utils';
 import { loadingService } from 'components/general/loading';
 
+function getParams(params) {
+	if ( !params ) return ['', {}];
+	if ( typeof params !== 'object' ) {
+		return [params, {}];
+	}
+	else {
+		const { path, ...other } = params;
+		return [path || '', other || {}];
+	}
+}
+
 class AjaxService {
 
 	async ajax({showLoading = true, ...config}) {
@@ -21,13 +32,12 @@ class AjaxService {
 	}
 
 	async get(call, params, config) {
-		const url = params && typeof params !== 'object' ? `${call.url}/${params}` : call.url;
-		params = params && typeof params === 'object' ? params : {};
+		const [ pathParam, queryParams ] = getParams(params);
 		return this.ajax({
 			...config,
-			url,
 			method:'get',
-			params,
+			url: `${call.url}/${pathParam}`,
+			params: queryParams,
 			paramsSerializer: params => qs.stringify(params)
 		});
 	}
@@ -41,13 +51,12 @@ class AjaxService {
 	}
 
 	async delete(call, params, config) {
-		const url = params && typeof params !== 'object' ? `${call.url}/${params}` : call.url;
-		params = params && typeof params === 'object' ? params : {};
+		const [ pathParam, queryParams ] = getParams(params);
 		return this.ajax({
 			...config,
-			url,
 			method:'delete',
-			params,
+			url: `${call.url}/${pathParam}`,
+			params: queryParams,
 			paramsSerializer: params => qs.stringify(params)
 		});
 		// return this.ajax({url: call.url, method:'delete', data, ...config});
