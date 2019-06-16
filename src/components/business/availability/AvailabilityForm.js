@@ -27,7 +27,7 @@ const InitialValuesDefaults = {
 	minDays:'',
 	maxDays:'',
 	availabilities: [
-		{ price:'', items:[] }
+		{ eurocents:'', items:[] }
 	]
 };
 
@@ -65,7 +65,7 @@ const AvailabilityForm = ({t}) => {
                 ))
             }
             <AvailabilitiesActions>
-                <Button type="button" onClick={() => push({price: '', items: []})}>Add</Button>
+                <Button type="button" onClick={() => push({eurocents: '', items: []})}>Add</Button>
             </AvailabilitiesActions>
         </>
     );

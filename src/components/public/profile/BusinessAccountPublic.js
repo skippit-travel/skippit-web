@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 import React, { useCallback, useMemo } from 'react';
 import { withRouter } from 'react-router-dom';
-import { Paths, CommonsUtils, FileUtils } from 'utils';
 import qs from 'query-string';
+import { Paths, CommonsUtils, FileUtils } from 'utils';
 import Chip from '@material-ui/core/Chip';
 import BusinessAccountPrices from './BusinessAccountPrices';
 
@@ -47,8 +47,8 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 	const { from, to } = qs.parse(location.search);
 	const onBook = useCallback(() => {
 		history.push({
-			pathname: `${Paths.BOOK}/${match.params.id}`,
-			search: location.search
+			pathname: Paths.PAYMENTS_BOOK_ACCOUNT,
+			search: qs.stringify({...qs.parse(location.search), account: match.params.id})
 		});
 	}, [history, match, location.search]);
 
@@ -97,7 +97,7 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 				}
 			</ProfileInfo>
 			<ProfileBook>
-				<BusinessAccountPrices id={match.params.id} initialValues={{from, to}} onBook={onBook}/>
+				<BusinessAccountPrices id={match.params.id} initialValues={{from, to}} onBook={onBook} history={history}/>
 			</ProfileBook>
 			<ProfileBio>
 				{bio}

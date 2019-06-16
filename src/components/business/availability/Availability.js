@@ -16,7 +16,7 @@ const Availability = ({ name, items, setItems, remove }) => {
 	return (
 		<AvailabilityItem>
 			<div>
-				<FastField name={`${name}.price`} label="Price" component={NumberField} type="currency" />
+				<FastField name={`${name}.eurocents`} label="Price" component={NumberField} type="currency" />
 			</div>
 			<div>
 				{

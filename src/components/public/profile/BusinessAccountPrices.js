@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import qs from 'query-string';
+import format from 'date-fns/format';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import SelectDayRange from 'components/general/date/SelectDayRange';
 
-const BusinessAccountPrices = ({ id, initialValues = {}, onBook }) => {
+const BusinessAccountPrices = ({ id, onBook, history }) => {
+	const params = qs.parse(history.location.search);
 	const [config, setConfig] = useState({});
-	const [from, setFrom] = useState(new Date(initialValues.from));
-	const [to, setTo] = useState(new Date(initialValues.to));
+	const [from, setFrom] = useState(new Date(params.from));
+	const [to, setTo] = useState(new Date(params.to));
 	const [price, setPrice] = useState('loading');
 
 	useEffect(() => {
@@ -23,9 +26,11 @@ const BusinessAccountPrices = ({ id, initialValues = {}, onBook }) => {
 
 	useEffect(() => {
 		if ( from && to ) {
-			const fromIso = new Date(from).toISOString();
-			const toIso = new Date(to).toISOString();
-			ajaxService.get(Backend.SEARCH_PRICE, {path:id, from:fromIso, to:toIso})
+			const fromFormatted = format(from, "YYYY-MM-dd", {awareOfUnicodeTokens:true});
+			const toFormatted = format(to, "YYYY-MM-dd", {awareOfUnicodeTokens:true});
+			const search = qs.stringify({from:fromFormatted, to:toFormatted});
+			history.push({search});
+			ajaxService.get(Backend.SEARCH_PRICE, {path:id, from:fromFormatted, to:toFormatted})
 				.then(res => setPrice(res));
 		}
 		else {

@@ -9,7 +9,7 @@ import AuthRouter from 'components/auth/AuthRouter';
 import Settings from 'components/public/account/Settings';
 import BusinessAccountPage from 'components/public/profile/BusinessAccountPage';
 import SearchBusinessAccounts from 'components/public/search/SearchBusinessAccounts';
-import BookBusinessAccountPage from 'components/public/book/BookBusinessAccountPage';
+import PaymentsBookPage from 'components/public/payments/PaymentsBookPage';
 
 const BusinessAccountFormRouter = React.lazy(() => import('components/business/account/form/BusinessAccountFormRouter'));
 const Bookings = React.lazy(() => import('components/business/bookings/Bookings'));
@@ -46,7 +46,7 @@ const LayoutDefault = props => (
 					{/* Public pages */}
 					<Route path="/search" component={SearchBusinessAccounts} />
 					<Route path="/accounts/:id" component={BusinessAccountPage} />
-					<Route path="/book/:id" component={BookBusinessAccountPage} />
+					<Route path="/payments" component={PaymentsBookPage} />
 					<Route exact path="/" component={Home} />
 				</Switch>
 			</Suspense>
