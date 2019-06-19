@@ -2,8 +2,8 @@ import React from 'react';
 import jwtDecode from 'jsonwebtoken';
 import withI18n from 'hoc/with-i18n';
 import { useMe } from 'context/me-context';
+import { AuthUtils } from 'utils';
 import { ajaxService, Backend } from 'actions';
-import { loginActions } from 'actions/auth';
 import EditName from './EditName';
 import EditEmail from './EditEmail';
 import ChangePassword from './ChangePassword';
@@ -13,7 +13,7 @@ const Settings = ({t}) => {
 
 	function changeSuccess({access_token, refresh_token}, setEditing) {
 		const jwt = jwtDecode.decode(access_token);
-		loginActions({access_token, refresh_token});
+		AuthUtils.login({access_token, refresh_token});
 		dispatch({type:'set', user_name:jwt.user_name, firstName: jwt.firstName, lastName:jwt.lastName, passwordLastChanged: jwt.passwordLastChanged});
 		setEditing(false);
 	}

@@ -12,7 +12,7 @@ import Loading from 'components/general/loading';
 import LayoutCms from 'components/layout/LayoutCms';
 import LayoutDefault from 'components/layout/LayoutDefault';
 
-import 'scss/defaults.scss';
+import "scss/defaults.scss";
 
 const App = () => {
 	const dispatch = useMe()[1];

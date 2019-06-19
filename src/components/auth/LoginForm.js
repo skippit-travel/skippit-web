@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import withI18n from 'hoc/with-i18n';
-import { useMe } from 'context/me-context';
-import { loginConfig, loginActions } from 'actions/auth';
-import { ajaxService, Backend } from 'actions';
 import { Formik, Field } from 'formik';
+import { useMe } from 'context/me-context';
+import { AuthUtils } from 'utils';
+import { ajaxService, Backend } from 'actions';
 import Button from 'components/general/button';
 import InputField from 'components/fields/input';
 import { AuthForm, AuthFormTitle, AuthFormActions } from './auth-components';
@@ -12,10 +12,10 @@ import { AuthForm, AuthFormTitle, AuthFormActions } from './auth-components';
 const LoginForm = ({history, t}) => {
 	const dispatch = useMe()[1];
 	async function onSubmit(values, { setSubmitting }) {
-		const { data, config } = loginConfig(values.username, values.password);
+		const { data, config } = AuthUtils.loginConfig(values.username, values.password);
 		const res = await ajaxService.post(Backend.LOGIN, data, config);
 		if ( res ) {
-			const path = loginActions(res);
+			const path = AuthUtils.login(res);
 			dispatch({type:'load'});
 			history.push({
 				pathname: (history.location.state && history.location.state.from) ? history.location.state.from : path,

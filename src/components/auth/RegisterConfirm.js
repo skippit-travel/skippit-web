@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import React, { useState, useEffect } from 'react';
 import { useMe } from 'context/me-context';
+import { AuthUtils } from 'utils';
 import { ajaxService, Backend } from 'actions';
-import { loginActions } from 'actions/auth';
 
 const ConfirmMessage = styled.span`
 	color: #FF0000;
@@ -15,7 +15,7 @@ const RegisterConfirm = ({token, history}) => {
 	useEffect(() => {
 		ajaxService.put(Backend.REGISTER_CONFIRM, token)
 			.then(res => {
-				const path = loginActions(res);
+				const path = AuthUtils.login(res);
 				dispatch({type:'load'});
 				history.push(path);
 			})
