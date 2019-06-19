@@ -5,10 +5,10 @@ import { ajaxService, Backend } from 'actions';
 import { withAuth } from 'hoc';
 import { CommonsUtils } from 'utils';
 
-const Orders = styled.ul`
+const Books = styled.ul`
 	width:100%;
 `;
-const OrderItem = styled.li`
+const BookItem = styled.li`
 	display:grid;
 	grid-template-columns: 1fr 3fr 2fr 2fr 2fr;
 	padding:10px 15px;
@@ -35,21 +35,21 @@ const Label = styled.label`
 `;
 
 const Bookings = () => {
-	const [orders, setOrders] = useState([]);
+	const [bookings, setBookings] = useState([]);
 	useEffect(() => {
 		async function getData() {
 			const res = await ajaxService.get(Backend.BOOKINGS);
-			setOrders(res);
+			setBookings(res);
 		}
 		getData();
 	}, []);
 	return (
 		<>
-			<h1>Orders</h1>
-			<Orders>
+			<h1>Bookings</h1>
+			<Books>
 				{
-					orders.map(o => (
-						<OrderItem key={o.id}>
+					bookings.map(o => (
+						<BookItem key={o.id}>
 							<Column>
 								<Label>Order</Label>
 								<span>{o.id}</span>
@@ -70,10 +70,10 @@ const Bookings = () => {
 								<Label>Created</Label>
 								<span>{format(new Date(o.insertedAt), 'MMM dd, yyyy H:mm:ss a')}</span>
 							</Column>
-						</OrderItem>
+						</BookItem>
 					))
 				}
-			</Orders>
+			</Books>
 		</>
 	);
 };
