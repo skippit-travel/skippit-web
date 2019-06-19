@@ -32,7 +32,7 @@ export default class Backend {
 	static SEARCH_BUSINESS_ACCOUNTS                     = {url: `${Globals.API_URL}/search/business-accounts`};
 	static SEARCH_PRICE                                 = {url: `${Globals.API_URL}/search/business-accounts/price`};
 	static AVAILABILITIES                               = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
-	static ORDERS                                       = {code: "orders", url: `${Globals.API_URL}/book`};
+	static BOOKINGS                                     = {url: `${Globals.API_URL}/bookings`};
 
 	static PAYMENTS_BOOK								= {url: `${Globals.API_URL}/payments/book`}
 }

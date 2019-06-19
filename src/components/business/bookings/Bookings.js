@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import React, { useState, useEffect } from 'react';
+import format from 'date-fns/format'
 import { ajaxService, Backend } from 'actions';
 import { withAuth } from 'hoc';
 import { CommonsUtils } from 'utils';
@@ -9,7 +10,7 @@ const Orders = styled.ul`
 `;
 const OrderItem = styled.li`
 	display:grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
+	grid-template-columns: 1fr 3fr 2fr 2fr 2fr;
 	padding:10px 15px;
 	justify-content:space-between;
 	&:not(:last-child) {
@@ -23,6 +24,9 @@ const OrderItem = styled.li`
 const Column = styled.div`
 	display:flex;
 	flex-direction:column;
+	&:last-child {
+		justify-self:end;
+	};
 `;
 const Label = styled.label`
 	font-style:italic;
@@ -34,7 +38,7 @@ const Bookings = () => {
 	const [orders, setOrders] = useState([]);
 	useEffect(() => {
 		async function getData() {
-			const res = await ajaxService.get(Backend.ORDERS);
+			const res = await ajaxService.get(Backend.BOOKINGS);
 			setOrders(res);
 		}
 		getData();
@@ -61,6 +65,10 @@ const Bookings = () => {
 							<Column>
 								<Label>To</Label>
 								<span>{o.to}</span>
+							</Column>
+							<Column>
+								<Label>Created</Label>
+								<span>{format(new Date(o.insertedAt), 'MMM dd, yyyy H:mm:ss a')}</span>
 							</Column>
 						</OrderItem>
 					))
