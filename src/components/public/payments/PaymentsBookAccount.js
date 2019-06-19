@@ -1,15 +1,14 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import qs from 'query-string';
-import { Paths } from 'utils';
+import { CommonsUtils, Paths } from 'utils';
 import { Backend, ajaxService } from 'actions';
+import { withAuth } from 'hoc';
 import Chip from '@material-ui/core/Chip';
 import { Button } from 'components/general/button';
 
 const PaymentsBookAccount = ({history, location}) => {
     const [account, setAccount] = useState({});
-
     const search = useMemo(() => qs.parse(location.search), [location.search]);
-
     useEffect(() => {
         ajaxService.get(Backend.PAYMENTS_BOOK, {
             account: search.account,
@@ -32,7 +31,7 @@ const PaymentsBookAccount = ({history, location}) => {
                 search: qs.stringify({order:res.id})
             });
         })
-    }, [search, account]);
+    }, [search, account, history]);
 
     return (
         <div>
@@ -47,4 +46,4 @@ const PaymentsBookAccount = ({history, location}) => {
     );
 };
 
-export default PaymentsBookAccount;
+export default withAuth([CommonsUtils.Roles.USER])(PaymentsBookAccount);
