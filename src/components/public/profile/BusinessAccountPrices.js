@@ -36,7 +36,7 @@ const BusinessAccountPrices = ({ id, onBook, history }) => {
 		else {
 			setPrice(undefined);
 		}
-	}, [id, from, to]);
+	}, [id, from, to, history]);
 
 	return (
 		<>
