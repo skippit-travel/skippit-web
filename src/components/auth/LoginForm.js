@@ -11,13 +11,16 @@ import { AuthForm, AuthFormTitle, AuthFormActions } from './auth-components';
 
 const LoginForm = ({history, t}) => {
 	const dispatch = useMe()[1];
-	async  function onSubmit(values, { setSubmitting }) {
+	async function onSubmit(values, { setSubmitting }) {
 		const { data, config } = loginConfig(values.username, values.password);
 		const res = await ajaxService.post(Backend.LOGIN, data, config);
 		if ( res ) {
 			const path = loginActions(res);
 			dispatch({type:'load'});
-			history.push(path)
+			history.push({
+				pathname: (history.location.state && history.location.state.from) ? history.location.state.from : path,
+				search: history.location.search
+			})
 		}
 	}
 

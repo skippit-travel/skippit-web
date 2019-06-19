@@ -1,5 +1,11 @@
 class CommonsUtils {
 
+	static Roles = {
+		ADMIN: 'role.admin',
+		BUSINESS: 'role.business.account',
+		USER: 'role.user'
+	};
+
 	static BUSINESS_ACCOUNT_TYPES = [
 		{ code: "SKIPPER", descr: "Skipper"},
 		{ code: "DECKHAND", descr: "Deckhand"},

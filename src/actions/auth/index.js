@@ -1,5 +1,5 @@
-import { loginConfig, loginActions, logout } from './login-actions';
+import { loginConfig, loginActions } from './login-actions';
 
 export {
-	loginConfig, loginActions, logout
+	loginConfig, loginActions
 };

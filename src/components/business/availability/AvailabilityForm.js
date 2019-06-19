@@ -1,7 +1,8 @@
 import styled from 'styled-components';
 import React, { useState, useEffect } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
-import withI18n from 'hoc/with-i18n';
+import { CommonsUtils } from 'utils';
+import { withI18n, withAuth }  from 'hoc';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field, FieldArray } from 'formik';
 import { Button } from 'components/general/button';
@@ -107,4 +108,4 @@ function validate(values) {
 	return errors;
 }
 
-export default withI18n(AvailabilityForm);
+export default withI18n(withAuth([CommonsUtils.Roles.BUSINESS])(AvailabilityForm));

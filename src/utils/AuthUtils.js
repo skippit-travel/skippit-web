@@ -2,6 +2,11 @@ import jwtDecode from 'jsonwebtoken';
 import cloneDeep from 'lodash/cloneDeep';
 
 class AuthUtils {
+	static logout() {
+		// Remove jwt token from localStorage
+		localStorage.removeItem("jwt");
+		localStorage.removeItem("jwtRefresh");
+	}
 	static isLoggedIn() {
 		const jwt = localStorage.getItem('jwt');
 		return !!jwt && !AuthUtils.isTokenExpired(jwt);
@@ -9,6 +14,13 @@ class AuthUtils {
 	static isTokenExpired(jwt) {
 		const { exp } = jwtDecode.decode(jwt);
 		return Date.now() > new Date(exp * 1000);
+	}
+	static checkRoles(roles) {
+		const jwt = localStorage.getItem('jwt');
+		if ( AuthUtils.isTokenExpired(jwt) ) return false;
+		const { authorities }  = jwtDecode.decode(jwt);
+		if ( !authorities ) return false;
+		return roles.filter(role => authorities.includes(role)).length > 0;
 	}
 	static isAdmin() {
 		const jwt = localStorage.getItem('jwt');

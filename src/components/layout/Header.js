@@ -4,7 +4,6 @@ import { Link, NavLink } from 'react-router-dom';
 import withI18n from 'hoc/with-i18n';
 import { AuthUtils } from 'utils';
 import { useMe } from 'context/me-context';
-import { logout } from 'actions/auth';
 import HeaderUserMenu from 'components/layout/HeaderUserMenu';
 
 import { mediaQueries } from 'utils';
@@ -40,7 +39,7 @@ const MenuItem = styled.li`
 const Header = ({history, t, className}) => {
 	const [me, dispatch] = useMe();
 	const onLogout = useCallback(() => {
-		logout();
+		AuthUtils.logout();
 		dispatch({type:'unload'});
 		history.push("/");
 	}, [history, dispatch]);

@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 import React, { useState, useEffect } from 'react';
 import { ajaxService, Backend } from 'actions';
+import { withAuth } from 'hoc';
+import { CommonsUtils } from 'utils';
 
 const Orders = styled.ul`
 	width:100%;
@@ -68,4 +70,4 @@ const Bookings = () => {
 	);
 };
 
-export default React.memo(Bookings);
+export default withAuth([CommonsUtils.Roles.BUSINESS])(Bookings);

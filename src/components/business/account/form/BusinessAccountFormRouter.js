@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Switch, Route, Redirect } from 'react-router-dom';
+import withAuth from 'hoc/with-auth';
 import cloneDeep from 'lodash/cloneDeep';
 import { ajaxService, Backend } from 'actions';
 import { CommonsUtils } from 'utils';
@@ -109,9 +110,9 @@ const BusinessAccountFormRouter = ({match}) => {
 					{...props}
 				/>
 			} />
-			<Route path={match.path} render={props => <Redirect to={`${match.path}/basics`}/>} />
+			<Route path={match.path} render={() => <Redirect to={`${match.path}/basics`}/>} />
 		</Switch>
 	);
 };
 
-export default React.memo(BusinessAccountFormRouter);
+export default withAuth([CommonsUtils.Roles.BUSINESS])(BusinessAccountFormRouter);

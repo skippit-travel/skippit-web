@@ -34,9 +34,3 @@ export function loginActions({access_token, refresh_token}) {
 	}
 	return '/';
 }
-
-export function logout() {
-	// Remove jwt token from localStorage
-	localStorage.removeItem("jwt");
-	localStorage.removeItem("jwtRefresh");
-}
