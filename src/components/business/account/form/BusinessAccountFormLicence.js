@@ -10,7 +10,7 @@ import UploadDropzone from './UploadDropzone';
 import UploadGallery from './UploadGallery';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
-const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, history, t}) => {
+const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, updatePhotos, history, t}) => {
 
 	function onBack() {
 		history.push("/profile/characteristics");
@@ -39,17 +39,15 @@ const BusinessAccountFormLicence = ({initialValues, licences, updateAccount, his
 			const res = await ajaxService.post(Backend.BUSINESS_ACCOUNT_PHOTOS, data);
 			const photos = [...values.photos, ...res];
 			setFieldValue('photos', photos);
-			updateAccount({photos});
+			updatePhotos(photos);
 		};
 	}
 
-	function onDelete(values, id, setFieldValue) {
-		return async () => {
-			await ajaxService.delete(Backend.BUSINESS_ACCOUNT_PHOTOS, id);
-			const photos = [...values.photos.filter(photo => photo.id !== id)];
-			setFieldValue('photos', photos);
-			updateAccount({photos});
-		}
+	async function onDelete(values, id, setFieldValue) {
+		await ajaxService.delete(Backend.BUSINESS_ACCOUNT_PHOTOS, id);
+		const photos = values.photos.filter(photo => photo.id !== id);
+		setFieldValue('photos', photos);
+		updatePhotos(photos);
 	}
 
 	return (
@@ -106,6 +104,7 @@ BusinessAccountFormLicence.propTypes = {
 	initialValues: PropTypes.object.isRequired,
 	licences: PropTypes.array,
 	updateAccount: PropTypes.func.isRequired,
+	updatePhotos: PropTypes.func.isRequired,
 	history: PropTypes.object.isRequired
 };
 

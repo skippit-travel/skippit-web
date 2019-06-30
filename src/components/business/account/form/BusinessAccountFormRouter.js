@@ -27,18 +27,19 @@ const initialValuesDefaults = {
 };
 
 const BusinessAccountFormRouter = ({match}) => {
-	const [ commons, setCommons ] = useState({});
-	const [ account, setAccount ] = useState(initialValuesDefaults);
+	const [commons, setCommons] = useState({});
+	const [account, setAccount] = useState(initialValuesDefaults);
 
 	useEffect(() => {
 		async function fetchData() {
 			const res = await ajaxService.batch([
-				{call: Backend.COMMONS, method:'get'},
-				{call: Backend.FETCH_BUSINESS_ACCOUNT, method:'get'}
+				{call: Backend.COMMONS, method: 'get'},
+				{call: Backend.FETCH_BUSINESS_ACCOUNT, method: 'get'}
 			]);
 			setCommons(res[Backend.COMMONS.code]);
 			updateAccount(res[Backend.FETCH_BUSINESS_ACCOUNT.code]);
 		}
+
 		fetchData();
 	}, []);
 
@@ -46,9 +47,21 @@ const BusinessAccountFormRouter = ({match}) => {
 		setAccount(acc => {
 			return {
 				...cloneDeep(acc),
-				...cloneDeep(values)
+				...cloneDeep(values),
 			};
 		});
+	}
+
+	function updatePhotos(type) {
+		return photos => {
+			setAccount(acc => {
+				const other = acc.photos.filter(p => p.type !== type);
+				return {
+					...acc,
+					photos: [...other, ...photos]
+				}
+			});
+		};
 	}
 
 	return (
@@ -71,7 +84,7 @@ const BusinessAccountFormRouter = ({match}) => {
 					initialValues={{
 						photos: (account.photos && account.photos.filter(photo => photo.type === CommonsUtils.PhotoTypes.PROFILE)) || []
 					}}
-					updateAccount={updateAccount}
+					updatePhotos={updatePhotos(CommonsUtils.PhotoTypes.PROFILE)}
 					{...props}
 				/>
 			} />
@@ -97,6 +110,7 @@ const BusinessAccountFormRouter = ({match}) => {
 					}}
 					licences={commons.licences}
 					updateAccount={updateAccount}
+					updatePhotos={updatePhotos(CommonsUtils.PhotoTypes.LICENCE)}
 					{...props}
 				/>
 			} />
