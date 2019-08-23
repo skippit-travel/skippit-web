@@ -3,6 +3,7 @@ import React from 'react';
 import { Switch, Route } from 'react-router-dom';
 import Header from 'components/layout/Header';
 import AsideCms from 'components/layout/AsideCms';
+import AreasTable from 'components/cms/AreasTable';
 import AreaGroupsTable from 'components/cms/AreaGroupsTable';
 import UsersTable from 'components/cms/UsersTable';
 
@@ -34,6 +35,7 @@ const LayoutCms = props => {
 			<CmsAside />
 			<CmsMain>
 				<Switch>
+					<Route path={`${props.match.path}/areas`} component={AreasTable} />
 					<Route path={`${props.match.path}/area-groups`} component={AreaGroupsTable} />
 					<Route path={`${props.match.path}/users`} component={UsersTable} />
 				</Switch>

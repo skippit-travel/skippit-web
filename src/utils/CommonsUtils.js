@@ -29,7 +29,12 @@ class CommonsUtils {
 	static PhotoTypes = {
 		PROFILE: 'PROFILE',
 		LICENCE: 'LICENCE'
-	}
+	};
+
+	static Statuses = [
+		{ code:'ACTIVE', label:'ACTIVE' },
+		{ code:'DISABLED', label:'DISABLED' }
+	];
 }
 
 export default CommonsUtils;

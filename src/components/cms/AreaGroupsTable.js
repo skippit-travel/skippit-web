@@ -5,6 +5,9 @@ import { Button } from 'components/general/button';
 import TableCellInput from './TableCellInput';
 
 import 'react-table/react-table.css';
+import {SelectInput} from "../general/input";
+import {CommonsUtils} from "../../utils";
+import cloneDeep from "lodash/cloneDeep";
 
 const AreaGroupsTable = () => {
 	const [areaGroups, setAreaGroups] = useState([]);
@@ -22,19 +25,43 @@ const AreaGroupsTable = () => {
 		ajaxService.put(Backend.AREA_GROUPS, areaGroups)
 	}, [areaGroups]);
 
-	function renderEditable(cellInfo) {
+	const renderEditable = useCallback(cellInfo => {
 		return (
 			<TableCellInput
 				cellInfo={cellInfo}
 				data={areaGroups}
 				setData={setAreaGroups} />
 		);
-	}
+	}, [areaGroups, setAreaGroups]);
+
+	const renderStatuses = useCallback(cellInfo => {
+		return (
+			<div>
+				<SelectInput
+					name="status"
+					label="Status"
+					valueProp="code"
+					options={CommonsUtils.Statuses}
+					value={cellInfo.original.status}
+					onChange={
+						e => setAreaGroups(state => {
+							const stateNew = cloneDeep(state);
+							stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
+							return stateNew;
+						})
+					}
+					showLabel={false}
+				/>
+			</div>
+		);
+	}, [setAreaGroups]);
 
 	const columns = [
 		{
 			Header: 'ID',
-			accessor: 'id'
+			accessor: 'id',
+			width:50,
+			style:{textAlign:'center'}
 		},
 		{
 			Header: 'Code',
@@ -44,7 +71,9 @@ const AreaGroupsTable = () => {
 		{
 			Header: 'Status',
 			accessor: 'status',
-			Cell: renderEditable
+			Cell: renderStatuses,
+			width:150,
+			style:{textAlign:'center'}
 		}
 	];
 

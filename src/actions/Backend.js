@@ -6,6 +6,7 @@ export default class Backend {
 	// CMS
 	//
 	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
+	static AREAS                                  		= {url: `${Globals.API_URL}/admin/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
 
 	//
