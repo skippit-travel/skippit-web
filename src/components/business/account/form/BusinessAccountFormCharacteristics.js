@@ -7,7 +7,7 @@ import { SelectField } from 'components/fields';
 import { CommonsUtils } from 'utils';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
-const BusinessAccountFormCharacteristics = ({initialValues, languages = [], workingAreas = [], updateAccount, history, t}) => {
+const BusinessAccountFormCharacteristics = ({initialValues, languages = [], areaGroups = [], workingAreas = [], updateAccount, history, t}) => {
 
 	function onBack() {
 		history.push("/profile/photo");
@@ -60,6 +60,15 @@ const BusinessAccountFormCharacteristics = ({initialValues, languages = [], work
 							name="workingAreas"
 							label={t("business.account.working.area")}
 							options={workingAreas}
+							labelProp="descr"
+							valueProp="id"
+							multiple={true}
+							component={SelectField} />
+
+						<Field
+							name="areaGroups"
+							label={t("business.account.working.area")}
+							options={areaGroups}
 							labelProp="descr"
 							valueProp="id"
 							multiple={true}
