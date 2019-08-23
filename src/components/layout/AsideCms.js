@@ -23,6 +23,7 @@ const MenuLink = styled(Link)`
 const AsideCms = ({className}) => (
 	<CmsAside className={className}>
 		<ul>
+			<MenuItem><MenuLink to="/cms/area-groups">Area Groups</MenuLink></MenuItem>
 			<MenuItem><MenuLink to="/cms/users">Users</MenuLink></MenuItem>
 			<MenuItem><MenuLink to="/cms/accounts">Accounts</MenuLink></MenuItem>
 		</ul>
