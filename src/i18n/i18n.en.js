@@ -75,8 +75,9 @@ export default {
 	//
 	// Availabilities Form
 	//
-	"availabilities.form.minDays": "Minimum days",
-	"availabilities.form.maxDays": "Maximum days",
+	"business.account.book.config.form.requireApproval": "Require approval",
+	"business.account.book.config.form.minDays": "Minimum days",
+	"business.account.book.config.form.maxDays": "Maximum days",
 
 	//
 	// Area Groups

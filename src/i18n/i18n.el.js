@@ -75,8 +75,9 @@ export default {
 	//
 	// Availabilities Form
 	//
-	"availabilities.form.minDays": "Ελάχιστος αριθμός ημερών",
-	"availabilities.form.maxDays": "Μέγιστος αριθμός ημερών",
+	"business.account.book.config.form.requireApproval": "Απαιτεί έγκριση",
+	"business.account.book.config.form.minDays": "Ελάχιστος αριθμός ημερών",
+	"business.account.book.config.form.maxDays": "Μέγιστος αριθμός ημερών",
 
 	//
 	// Area Groups

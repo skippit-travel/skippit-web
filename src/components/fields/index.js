@@ -4,5 +4,6 @@ import SelectField from './select';
 import SelectOutlinedField from './select-outlined';
 import DatePickerField from './datepicker';
 import DatePickerOutlinedField from './datepicker-outlined';
+import CheckboxField from './CheckboxField';
 
-export { InputField, NumberField, SelectField, SelectOutlinedField, DatePickerField, DatePickerOutlinedField };
+export { InputField, NumberField, SelectField, SelectOutlinedField, DatePickerField, DatePickerOutlinedField, CheckboxField };

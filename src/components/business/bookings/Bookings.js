@@ -10,7 +10,7 @@ const Books = styled.ul`
 `;
 const BookItem = styled.li`
 	display:grid;
-	grid-template-columns: 1fr 3fr 2fr 2fr 2fr;
+	grid-template-columns: 1fr 3fr 2fr 2fr 2.5fr;
 	padding:10px 15px;
 	justify-content:space-between;
 	&:not(:last-child) {

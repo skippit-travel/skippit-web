@@ -6,7 +6,7 @@ import { withI18n, withAuth }  from 'hoc';
 import { ajaxService, Backend } from 'actions';
 import { Formik, Form, Field, FieldArray } from 'formik';
 import { Button } from 'components/general/button';
-import { NumberField } from 'components/fields';
+import { NumberField, CheckboxField } from 'components/fields';
 import Availability from './Availability';
 
 const AvailabilitiesHeader = styled.div`
@@ -84,14 +84,19 @@ const AvailabilityForm = ({t}) => {
 							<h2>Setup your availability</h2>
 							<Button type="submit">Save</Button>
 						</AvailabilitiesHeader>
+						<Field
+							name="requireApproval"
+							label={t("business.account.book.config.form.requireApproval")}
+							component={CheckboxField}
+						/>
 						<AvailabilitiesGeneric>
 							<Field
 								name="minDays"
-								label={t("availabilities.form.minDays")}
+								label={t("business.account.book.config.form.minDays")}
 								component={NumberField}/>
 							<Field
 								name="maxDays"
-								label={t("availabilities.form.maxDays")}
+								label={t("business.account.book.config.form.maxDays")}
 								component={NumberField}/>
 						</AvailabilitiesGeneric>
 						<FieldArray

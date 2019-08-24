@@ -27,7 +27,7 @@ const PaymentsBookAccount = ({history, location}) => {
         })
         .then(res => {
             history.push({
-                pathname: Paths.PAYMENTS_BANK,
+                pathname: account.requireApproval ? Paths.REQUEST_BOOK_SUCCESS : Paths.PAYMENTS_BANK,
                 search: qs.stringify({order:res.id})
             });
         })
@@ -41,7 +41,14 @@ const PaymentsBookAccount = ({history, location}) => {
                 account.types.map(t => <Chip key={t} label={t} />)
             }
             <span>{account.eurocents}</span>
-            <Button type="button" onClick={onBook}>Book</Button>
+            {
+                !account.requireApproval &&
+                <Button type="button" onClick={onBook}>Book</Button>
+            }
+            {
+                account.requireApproval &&
+                <Button type="button" onClick={onBook}>Request to Book</Button>
+            }
         </div>
     );
 };

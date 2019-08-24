@@ -4,7 +4,7 @@ import { ajaxService, Backend } from 'actions';
 import BusinessAccountPublic from 'components/public/profile/BusinessAccountPublic';
 import { Reviews } from 'components/review';
 
-const BusinessAccountPage = ({location: {search}, match: {params:{id}}}) => {
+const BusinessAccountPage = ({match: {params:{id}}}) => {
 	const [account, setAccount] = useState(undefined);
 	const [reviews, setReviews] = useState(undefined);
 
@@ -13,7 +13,7 @@ const BusinessAccountPage = ({location: {search}, match: {params:{id}}}) => {
 			.then(res => setAccount(res));
 		ajaxService.get(Backend.REVIEWS, {account:id})
 			.then(res => setReviews(res));
-	}, [id, search]);
+	}, [id]);
 
 	return (
 		<div>

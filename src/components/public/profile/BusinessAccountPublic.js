@@ -3,6 +3,7 @@ import React, { useCallback, useMemo } from 'react';
 import { withRouter } from 'react-router-dom';
 import qs from 'query-string';
 import { Paths, CommonsUtils, FileUtils } from 'utils';
+import { withI18n }  from 'hoc';
 import Chip from '@material-ui/core/Chip';
 import BusinessAccountPrices from './BusinessAccountPrices';
 
@@ -42,8 +43,8 @@ const ProfileBio = styled.p`
 	grid-area: bio;
 `;
 
-const BusinessAccountPublic = ({account, history, location, match}) => {
-	const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, workingAreas } = account;
+const BusinessAccountPublic = ({account, history, location, match, t}) => {
+	const { firstName, lastName, bio, phone, birthday, types, licences, languages, characters, areaGroups, requireApproval } = account;
 	const { from, to } = qs.parse(location.search);
 	const onBook = useCallback(() => {
 		history.push({
@@ -92,12 +93,12 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 					<ProfileInfoItem as="ul">{characters.map(c => <li key={c.id}>{c.descr}</li>)}</ProfileInfoItem>
 				}
 				{
-					workingAreas &&
-					<ProfileInfoItem as="ul">{workingAreas.map(wa => <li key={wa.id}>{wa.descr}</li>)}</ProfileInfoItem>
+					areaGroups &&
+					<ProfileInfoItem as="ul">{areaGroups.map(ag => <li key={ag.id}>{t(ag.code)}</li>)}</ProfileInfoItem>
 				}
 			</ProfileInfo>
 			<ProfileBook>
-				<BusinessAccountPrices id={match.params.id} initialValues={{from, to}} onBook={onBook} history={history}/>
+				<BusinessAccountPrices id={match.params.id} requireApproval={requireApproval} initialValues={{from, to}} onBook={onBook} history={history}/>
 			</ProfileBook>
 			<ProfileBio>
 				{bio}
@@ -106,4 +107,4 @@ const BusinessAccountPublic = ({account, history, location, match}) => {
 	);
 };
 
-export default withRouter(BusinessAccountPublic)
+export default withI18n(withRouter(BusinessAccountPublic));

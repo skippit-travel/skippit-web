@@ -5,7 +5,7 @@ import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import SelectDayRange from 'components/general/date/SelectDayRange';
 
-const BusinessAccountPrices = ({ id, onBook, history }) => {
+const BusinessAccountPrices = ({ id, requireApproval, onBook, history }) => {
 	const params = qs.parse(history.location.search);
 	const [config, setConfig] = useState({});
 	const [from, setFrom] = useState(new Date(params.from));
@@ -26,8 +26,8 @@ const BusinessAccountPrices = ({ id, onBook, history }) => {
 
 	useEffect(() => {
 		if ( from && to ) {
-			const fromFormatted = format(from, "YYYY-MM-dd", {awareOfUnicodeTokens:true});
-			const toFormatted = format(to, "YYYY-MM-dd", {awareOfUnicodeTokens:true});
+			const fromFormatted = format(from, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
+			const toFormatted = format(to, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
 			const search = qs.stringify({from:fromFormatted, to:toFormatted});
 			history.push({search});
 			ajaxService.get(Backend.SEARCH_PRICE, {path:id, from:fromFormatted, to:toFormatted})
@@ -60,7 +60,14 @@ const BusinessAccountPrices = ({ id, onBook, history }) => {
 						setTo(period.to);
 					}}/>
 			}
-			<Button type="button" onClick={onBook}>Book</Button>
+			{
+				!requireApproval &&
+				<Button type="button" onClick={onBook}>Book</Button>
+			}
+			{
+				requireApproval &&
+				<Button type="button" onClick={onBook}>Request to Book</Button>
+			}
 		</>
 	);
 };
