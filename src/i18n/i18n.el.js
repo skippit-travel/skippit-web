@@ -76,5 +76,14 @@ export default {
 	// Availabilities Form
 	//
 	"availabilities.form.minDays": "Ελάχιστος αριθμός ημερών",
-	"availabilities.form.maxDays": "Μέγιστος αριθμός ημερών"
+	"availabilities.form.maxDays": "Μέγιστος αριθμός ημερών",
+
+	//
+	// Area Groups
+	//
+	"area.group.cyclades": "Κυκλάδες",
+	"area.group.ionian": "Ιόνιο",
+	"area.group.saronic": "Σαρωνικός",
+	"area.group.sporades": "Σποράδες",
+	"area.group.dodecanese": "Δωδεκάνησα",
 };

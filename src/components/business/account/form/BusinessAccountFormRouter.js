@@ -21,7 +21,6 @@ const initialValuesDefaults = {
 	types: [],
 	languages: [],
 	areaGroups: [],
-	workingAreas: [],
 	licences: [],
 	characters: [],
 	photos:[]
@@ -95,11 +94,10 @@ const BusinessAccountFormRouter = ({match}) => {
 						id: account.id,
 						types: account.types,
 						languages: account.languages.map(lang => lang.id),
-						areaGroups: account.areaGroups.map(ag => ag.id),
-						workingAreas: account.workingAreas.map(wa => wa.id)}}
+						areaGroups: account.areaGroups.map(ag => ag.id)
+					}}
 					languages={commons.languages}
 					areaGroups={commons.areaGroups}
-					workingAreas={commons.workingAreas}
 					updateAccount={updateAccount}
 					{...props}
 				/>

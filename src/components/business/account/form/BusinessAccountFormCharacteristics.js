@@ -1,30 +1,28 @@
 import PropTypes from "prop-types";
-import React from 'react';
+import React, { useMemo, useCallback } from 'react';
 import withI18n from 'hoc/with-i18n';
 import { Formik, Form, Field } from 'formik';
 import { ajaxService, Backend } from 'actions';
-import { SelectField } from 'components/fields';
 import { CommonsUtils } from 'utils';
+import { SelectField } from 'components/fields';
 import BusinessAccountFormButtons from './BusinessAccountFormButtons';
 
 const BusinessAccountFormCharacteristics = ({initialValues, languages = [], areaGroups = [], workingAreas = [], updateAccount, history, t}) => {
 
-	function onBack() {
-		history.push("/profile/photo");
-	}
+	const onBack = useCallback(() => history.push("/profile/photo"), [history]);
+	const onSkip = useCallback(() => history.push("/profile/licence"), [history]);
 
-	function onSkip() {
-		history.push("/profile/licence");
-	}
+	const areaGroupsOptions = useMemo(() => areaGroups.map(ag => ({value:ag.id, label:t(ag.code)})), [areaGroups, t]);
 
 	async function onSubmit(values) {
 		const valuesNew = {
 			...values,
 			languages: [...values.languages],
-			workingAreas: [...values.workingAreas]
+			areaGroups: [...values.areaGroups],
+			// workingAreas: [...values.workingAreas]
 		};
 		valuesNew.languages = valuesNew.languages.map(lang => ({id:lang}));
-		valuesNew.workingAreas = valuesNew.workingAreas.map(wa => ({id:wa}));
+		valuesNew.areaGroups = valuesNew.areaGroups.map(ag => ({id:ag}));
 		await ajaxService.put(Backend.BUSINESS_ACCOUNT_CHARACTERISTICS, valuesNew);
 		updateAccount(valuesNew);
 		history.push("/profile/licence");
@@ -56,21 +54,11 @@ const BusinessAccountFormCharacteristics = ({initialValues, languages = [], area
 							valueProp="id"
 							multiple={true}
 							component={SelectField} />
-						<Field
-							name="workingAreas"
-							label={t("business.account.working.area")}
-							options={workingAreas}
-							labelProp="descr"
-							valueProp="id"
-							multiple={true}
-							component={SelectField} />
 
 						<Field
 							name="areaGroups"
 							label={t("business.account.working.area")}
-							options={areaGroups}
-							labelProp="descr"
-							valueProp="id"
+							options={areaGroupsOptions}
 							multiple={true}
 							component={SelectField} />
 						<BusinessAccountFormButtons onBack={onBack} onSkip={onSkip} />
@@ -85,7 +73,7 @@ function validate(values) {
 	let errors = {};
 	if ( values.types.length === 0 ) errors.types = 'Select at least one type!';
 	if ( values.languages.length === 0 ) errors.languages = 'Select at least one language!';
-	if ( values.workingAreas.length === 0 ) errors.workingAreas = 'Select at least one working area!';
+	if ( values.areaGroups.length === 0 ) errors.areaGroups = 'Select at least one working area!';
 	return errors;
 }
 

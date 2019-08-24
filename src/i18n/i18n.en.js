@@ -76,5 +76,14 @@ export default {
 	// Availabilities Form
 	//
 	"availabilities.form.minDays": "Minimum days",
-	"availabilities.form.maxDays": "Maximum days"
+	"availabilities.form.maxDays": "Maximum days",
+
+	//
+	// Area Groups
+	//
+	"area.group.cyclades": "Cyclades",
+	"area.group.ionian": "Ionian",
+	"area.group.saronic": "Saronic",
+	"area.group.sporades": "Sporades",
+	"area.group.dodecanese": "Dodecanese",
 };

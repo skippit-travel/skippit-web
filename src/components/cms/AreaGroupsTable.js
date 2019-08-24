@@ -20,7 +20,7 @@ const AreaGroupsTable = () => {
 		getData();
 	}, []);
 
-	const addRow = useCallback(() => setAreaGroups(state => [{}, ...state]), [setAreaGroups]);
+	const addRow = useCallback(() => setAreaGroups(state => [{status:'ACTIVE'}, ...state]), [setAreaGroups]);
 	const onSave = useCallback(() => {
 		ajaxService.put(Backend.AREA_GROUPS, areaGroups)
 	}, [areaGroups]);
