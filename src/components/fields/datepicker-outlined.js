@@ -1,27 +1,29 @@
-import React, { PureComponent } from 'react';
-import { DatePicker } from 'material-ui-pickers';
+import React, { Component } from 'react';
+import { DatePicker } from '@material-ui/pickers';
 
-class DatePickerOutlinedField extends PureComponent {
+class DatePickerOutlinedField extends Component {
 
 	render() {
 		const {
-			field: { name, value }, // { name, value, onChange, onBlur }
-			form: { errors, setFieldValue, setFieldError }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
+			field, // { name, value, onChange, onBlur }
+			form: { touched, errors, setFieldValue, setFieldError, setFieldTouched }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
 			...other
 		} = this.props;
-
+		const { name, value } = field;
+		const error = touched[name] && errors[name];
 		return (
 			<DatePicker
+				{...field}
 				{...other}
-				variant="outlined"
+				inputVariant="outlined"
 				value={value}
 				placeholder="dd/MM/yyyy"
-				error={!!errors[name]}
-				helperText={errors[name]}
+				error={!!error}
+				helperText={error}
 				format="dd/MM/yyyy"
 				onError={(_, error) => setFieldError(name, error)}
 				onChange={date => setFieldValue(name, date, true)}
-				mask={value => (value ? [/\d/, /\d/, '/', /\d/, /\d/, '/', /\d/, /\d/, /\d/, /\d/] : [])}/>
+			/>
 		);
 	}
 }

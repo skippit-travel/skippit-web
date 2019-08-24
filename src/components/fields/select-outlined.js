@@ -57,7 +57,7 @@ class SelectOutlinedField extends PureComponent {
 						options.map(option => <MenuItem key={option[valueProp]} value={option[valueProp]}>{option[labelProp]}</MenuItem>)
 					}
 				</Select>
-				{ hasErrors && <FormHelperText id="component-error-text">{errors[name]}</FormHelperText> }
+				{ hasErrors && <FormHelperText id="component-error-text" className="Mui-error">{errors[name]}</FormHelperText> }
 			</FormControl>
 		);
 	}

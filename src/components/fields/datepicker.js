@@ -1,5 +1,5 @@
 import React, { PureComponent } from 'react';
-import { DatePicker } from 'material-ui-pickers';
+import { DatePicker } from '@material-ui/pickers';
 
 class DatePickerField extends PureComponent {
 
@@ -20,15 +20,9 @@ class DatePickerField extends PureComponent {
 				error={!!error}
 				helperText={error}
 				format="dd/MM/yyyy"
-				onError={(_, error) => {
-					setFieldError(name, error);
-					setFieldTouched(name, true, false);
-				}}
-				onChange={date => {
-					setFieldValue(name, date, true);
-					setFieldTouched(name, true, false);
-				}}
-				mask={value => (value ? [/\d/, /\d/, '/', /\d/, /\d/, '/', /\d/, /\d/, /\d/, /\d/] : [])}/>
+				onError={(_, error) => setFieldError(name, error)}
+				onChange={date => setFieldValue(name, date, true)}
+			/>
 		);
 	}
 }

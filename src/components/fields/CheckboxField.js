@@ -8,11 +8,9 @@ class CheckboxField extends PureComponent {
 
     render() {
         const {
-            classes,
             label,
             field, // { name, value, onChange, onBlur }
             form: { touched, errors }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
-            ...props
         } = this.props;
         const hasErrors = touched[field.name] && !!errors[field.name];
         return (
