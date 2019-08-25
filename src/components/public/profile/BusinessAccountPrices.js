@@ -8,9 +8,9 @@ import SelectDayRange from 'components/general/date/SelectDayRange';
 const BusinessAccountPrices = ({ id, requireApproval, onBook, history }) => {
 	const params = qs.parse(history.location.search);
 	const [config, setConfig] = useState({});
-	const [from, setFrom] = useState(new Date(params.from));
-	const [to, setTo] = useState(new Date(params.to));
-	const [price, setPrice] = useState('loading');
+	const [from, setFrom] = useState(params.from ? new Date(params.from) : undefined);
+	const [to, setTo] = useState(params.to ? new Date(params.to) : undefined);
+	const [offer, setOffer] = useState('loading');
 
 	useEffect(() => {
 		ajaxService.get(Backend.AVAILABILITIES, {accountId:id})
@@ -26,27 +26,32 @@ const BusinessAccountPrices = ({ id, requireApproval, onBook, history }) => {
 
 	useEffect(() => {
 		if ( from && to ) {
+			console.log(from, to)
 			const fromFormatted = format(from, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
 			const toFormatted = format(to, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
 			const search = qs.stringify({from:fromFormatted, to:toFormatted});
 			history.push({search});
-			ajaxService.get(Backend.SEARCH_PRICE, {path:id, from:fromFormatted, to:toFormatted})
-				.then(res => setPrice(res));
+			ajaxService.get(Backend.CHECK_AVAILABILITY, {path:id, from:fromFormatted, to:toFormatted})
+				.then(res => setOffer(res.offer));
 		}
 		else {
-			setPrice(undefined);
+			setOffer(undefined);
 		}
 	}, [id, from, to, history]);
 
 	return (
 		<>
 			{
-				price &&
-				<span>{price}&euro;</span>
+				!offer &&
+				<span>Add dates for prices</span>
 			}
 			{
-				!price &&
-				<span>Add dates for prices</span>
+				offer && offer.eurocents === 0 &&
+				<span>Nothing available</span>
+			}
+			{
+				offer && offer.eurocents !== 0 &&
+				<span>{offer.eurocents}&euro;</span>
 			}
 			{
 				config.availabilities && config.availabilities.length > 0 &&
