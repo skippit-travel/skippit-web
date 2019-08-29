@@ -26,7 +26,6 @@ const BusinessAccountPrices = ({ id, requireApproval, onBook, history }) => {
 
 	useEffect(() => {
 		if ( from && to ) {
-			console.log(from, to)
 			const fromFormatted = format(from, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
 			const toFormatted = format(to, "yyyy-MM-dd", {awareOfUnicodeTokens:true});
 			const search = qs.stringify({from:fromFormatted, to:toFormatted});
