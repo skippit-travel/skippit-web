@@ -78,7 +78,7 @@ const AreasTable = ({t}) => {
 		{
 			Header: 'ID',
 			accessor: 'id',
-			width:50,
+			width:70,
 			style:{textAlign:'center'}
 		},
 		{
@@ -90,7 +90,7 @@ const AreasTable = ({t}) => {
             Header: 'Area Group',
             accessor: 'areaGroup',
             Cell: renderAreaGroups,
-            width:150,
+            width:300,
             style:{textAlign:'center'}
         },
 		{
