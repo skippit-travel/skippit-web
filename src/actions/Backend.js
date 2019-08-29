@@ -20,6 +20,7 @@ export default class Backend {
 	static ME_EMAIL                                     = {code: "email", url: `${Globals.API_URL}/me/email`};
 	static ME_PASSWORD                                  = {code: "password", url: `${Globals.API_URL}/me/password`};
 	static COMMONS                                      = {code: "commons", url: `${Globals.API_URL}/commons`};
+	static COMMONS_AREA_GROUPS                          = {url: `${Globals.API_URL}/commons/area-groups`};
 	static LICENCES                                     = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
 	static LANGUAGES                                    = {code: "languages", url:`${Globals.API_URL}/commons/languages`};
 	static CHARACTERS                                   = {code: "characters", url:`${Globals.API_URL}/commons/characters`};

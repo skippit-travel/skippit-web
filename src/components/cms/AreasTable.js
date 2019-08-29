@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import ReactTable from 'react-table';
 import cloneDeep from 'lodash/cloneDeep';
+import withI18n from 'hoc/with-i18n';
 import { CommonsUtils } from 'utils';
 import { ajaxService, Backend } from 'actions';
 import { Button } from 'components/general/button';
@@ -9,16 +10,14 @@ import TableCellInput from './TableCellInput';
 
 import 'react-table/react-table.css';
 
-const AreasTable = () => {
+const AreasTable = ({t}) => {
+    const [areaGroups, setAreaGroups] = useState([]);
 	const [areas, setAreas] = useState([]);
 
 	useEffect(() => {
-		async function getData() {
-			const res = await ajaxService.get(Backend.AREAS);
-			setAreas(res);
-		}
-		getData();
-	}, []);
+		ajaxService.get(Backend.COMMONS_AREA_GROUPS).then(res => setAreaGroups(res.map(ag => ({value:ag.id, label:t(ag.code)}))));
+		ajaxService.get(Backend.AREAS).then(res => setAreas(res));
+	}, [setAreaGroups, setAreas, t]);
 
 	const addRow = useCallback(() => setAreas(state => [{status:'ACTIVE'}, ...state]), [setAreas]);
 	const onSave = useCallback(() => {
@@ -33,6 +32,25 @@ const AreasTable = () => {
 				setData={setAreas} />
 		);
 	}, [areas, setAreas]);
+
+	const renderAreaGroups = useCallback(({original, index, column}) => {
+	    return (
+	        <SelectInput
+                name="areaGroup"
+                label="Area Group"
+                options={areaGroups}
+                value={(original.areaGroup && original.areaGroup.id) || ''}
+                onChange={
+                    e => setAreas(state => {
+                        const stateNew = cloneDeep(state);
+                        stateNew[index][column.id] = { id: e.target.value };
+                        return stateNew;
+                    })
+                }
+                showLabel={false}
+            />
+        )
+    }, [areaGroups, setAreas]);
 
 	const renderStatuses = useCallback(cellInfo => {
 		return (
@@ -68,6 +86,13 @@ const AreasTable = () => {
 			accessor: 'code',
 			Cell: renderEditable
 		},
+        {
+            Header: 'Area Group',
+            accessor: 'areaGroup',
+            Cell: renderAreaGroups,
+            width:150,
+            style:{textAlign:'center'}
+        },
 		{
 			Header: 'Status',
 			accessor: 'status',
@@ -93,4 +118,4 @@ const AreasTable = () => {
 	);
 };
 
-export default AreasTable;
+export default withI18n(AreasTable);

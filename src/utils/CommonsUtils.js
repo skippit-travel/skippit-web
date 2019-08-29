@@ -18,12 +18,11 @@ class CommonsUtils {
 	];
 
 	static WORKING_AREAS = [
-		{ code: "area.ionian", descr: "Ιόνιο" },
-		{ code: "area.dodecanese", descr: "Δωδεκάνησα" },
-		{ code: "area.cyclades", descr: "Κυκλάδες" },
-		{ code: "area.all.greece", descr: "Όλη την Ελλάδα" },
-		{ code: "area.saronic", descr: "Σαρωνικός" },
-		{ code: "area.sporades", descr: "Σποράδες" },
+		{ code: "area.ionian", label: "Ιόνιο" },
+		{ code: "area.dodecanese", label: "Δωδεκάνησα" },
+		{ code: "area.cyclades", label: "Κυκλάδες" },
+		{ code: "area.saronic", label: "Σαρωνικός" },
+		{ code: "area.sporades", label: "Σποράδες" },
 	];
 
 	static PhotoTypes = {
