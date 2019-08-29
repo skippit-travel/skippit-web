@@ -6,7 +6,7 @@ class DatePickerField extends PureComponent {
 	render() {
 		const {
 			field, // { name, value, onChange, onBlur }
-			form: { touched, errors, setFieldValue, setFieldError, setFieldTouched }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
+			form: { touched, errors, setFieldValue, setFieldError }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
 			...other
 		} = this.props;
 		const { name, value } = field;
