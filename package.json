@@ -8,6 +8,8 @@
 		"@material-ui/icons": "^4.2.1",
 		"@material-ui/pickers": "^3.2.4",
 		"axios": "^0.19.0",
+		"braintree-web": "^3.50.1",
+		"braintree-web-drop-in-react": "^1.0.10",
 		"date-fns": "^2.0.1",
 		"formik": "^1.5.8",
 		"jsonwebtoken": "^8.5.1",

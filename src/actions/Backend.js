@@ -40,5 +40,10 @@ export default class Backend {
 	//
 	static AVAILABILITIES                               = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
 	static CHECK_AVAILABILITY							= {url: `${Globals.API_URL}/availability/check`};
-	static PAYMENTS_BOOK								= {url: `${Globals.API_URL}/payments/book`}
+	static PAYMENTS_BOOK								= {url: `${Globals.API_URL}/payments/book`};
+
+	//
+	// Braintree
+	//
+	static BRAINTREE_CLIENT_TOKEN						= {url: `${Globals.API_URL}/payments/braintree/client_token`};
 }
