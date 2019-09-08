@@ -26,8 +26,11 @@ class AjaxService {
 		}
 		catch(error) {
 			console.log(error);
+			throw error;
 		}
-		showLoading && loadingService.hide();
+		finally {
+			showLoading && loadingService.hide();
+		}
 		return json;
 	}
 
