@@ -46,4 +46,5 @@ export default class Backend {
 	// Braintree
 	//
 	static BRAINTREE_CLIENT_TOKEN						= {url: `${Globals.API_URL}/payments/braintree/client_token`};
+	static BRAINTREE_CHECKOUT							= {url: `${Globals.API_URL}/payments/braintree/checkout`};
 }

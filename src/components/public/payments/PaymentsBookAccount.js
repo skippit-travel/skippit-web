@@ -26,10 +26,11 @@ const PaymentsBookAccount = ({history, location}) => {
             eurocents:account.eurocents,
         })
         .then(res => {
-            history.push({
-                pathname: account.requireApproval ? Paths.REQUEST_BOOK_SUCCESS : Paths.PAYMENTS_BANK,
-                search: qs.stringify({order:res.id})
-            });
+            const q = {order:res.id};
+            if ( account.requireApproval ) {
+                q.requireApproval = true;
+            }
+            history.push({pathname: Paths.PAYMENTS_BANK, search:qs.stringify(q)});
         })
     }, [search, account, history]);
 

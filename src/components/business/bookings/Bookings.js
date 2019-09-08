@@ -10,7 +10,7 @@ const Books = styled.ul`
 `;
 const BookItem = styled.li`
 	display:grid;
-	grid-template-columns: 1fr 3fr 2fr 2fr 2.5fr;
+	grid-template-columns: .6fr 2fr 1.5fr 1.5fr 2fr 2.5fr;
 	padding:10px 15px;
 	justify-content:space-between;
 	&:not(:last-child) {
@@ -65,6 +65,10 @@ const Bookings = () => {
 							<Column>
 								<Label>To</Label>
 								<span>{o.to}</span>
+							</Column>
+							<Column>
+								<Label>Status</Label>
+								<span>{o.bookStatus}</span>
 							</Column>
 							<Column>
 								<Label>Created</Label>
