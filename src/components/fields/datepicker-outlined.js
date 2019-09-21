@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import { DatePicker } from '@material-ui/pickers';
 
+// TODO: fix helperText
 class DatePickerOutlinedField extends Component {
 
 	render() {
@@ -19,7 +20,7 @@ class DatePickerOutlinedField extends Component {
 				value={value}
 				placeholder="dd/MM/yyyy"
 				error={!!error}
-				helperText={error}
+				// helperText={error}
 				format="dd/MM/yyyy"
 				onError={(_, error) => setFieldError(name, error)}
 				onChange={date => setFieldValue(name, date, true)}

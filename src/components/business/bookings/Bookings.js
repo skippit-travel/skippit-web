@@ -1,16 +1,20 @@
+import React, { useState, useEffect, useCallback } from 'react';
 import styled from 'styled-components';
-import React, { useState, useEffect } from 'react';
-import format from 'date-fns/format'
+import format from 'date-fns/format';
+import cloneDeep from 'lodash/cloneDeep';
 import { ajaxService, Backend } from 'actions';
 import { withAuth } from 'hoc';
 import { CommonsUtils } from 'utils';
+import { BookStatus } from 'utils/vars';
+import BookingMenu from 'components/business/bookings/BookingMenu';
+import {Book} from "@material-ui/icons";
 
 const Books = styled.ul`
 	width:100%;
 `;
 const BookItem = styled.li`
 	display:grid;
-	grid-template-columns: .6fr 2fr 1.5fr 1.5fr 2fr 2.5fr;
+	grid-template-columns: .6fr 2fr 1.5fr 1.5fr 2fr 2.5fr 0.5fr;
 	padding:10px 15px;
 	justify-content:space-between;
 	&:not(:last-child) {
@@ -18,20 +22,22 @@ const BookItem = styled.li`
 	}
 	&:hover {
 		background:#f9f9f9;
-		cursor:pointer;
 	}
 `;
 const Column = styled.div`
 	display:flex;
 	flex-direction:column;
-	&:last-child {
+	&:nth-last-child(2) {
 		justify-self:end;
 	};
 `;
 const Label = styled.label`
 	font-style:italic;
 	font-size:10px;
-	cursor:pointer;
+`;
+const BookingMenuColumn = styled.div`
+	align-self:center;
+	justify-self:flex-end;
 `;
 
 const Bookings = () => {
@@ -43,6 +49,21 @@ const Bookings = () => {
 		}
 		getData();
 	}, []);
+
+	const onAccept = useCallback(id => () => {
+		ajaxService.post(Backend.BRAINTREE_CHECKOUT_SETTLE, null, { params:{order:id} })
+			.then(res => {
+				// TODO: Properly handle errors in payment settlement
+				setBookings(state => {
+					const bookings = cloneDeep(state);
+					return bookings.map(book => book.id === id
+						? { ...book, bookStatus:BookStatus.PAYMENT_CONFIRMED }
+						: book
+					);
+				});
+			})
+	}, []);
+
 	return (
 		<>
 			<h1>Bookings</h1>
@@ -74,6 +95,11 @@ const Bookings = () => {
 								<Label>Created</Label>
 								<span>{format(new Date(o.insertedAt), 'MMM dd, yyyy H:mm:ss a')}</span>
 							</Column>
+							<BookingMenuColumn>
+								<BookingMenu
+									onAccept={o.bookStatus === BookStatus.PAYMENT_PENDING && onAccept(o.id)}
+								/>
+							</BookingMenuColumn>
 						</BookItem>
 					))
 				}
