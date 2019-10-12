@@ -7,7 +7,6 @@ import { withAuth } from 'hoc';
 import { CommonsUtils } from 'utils';
 import { BookStatus } from 'utils/vars';
 import BookingMenu from 'components/business/bookings/BookingMenu';
-import {Book} from "@material-ui/icons";
 
 const Books = styled.ul`
 	width:100%;
