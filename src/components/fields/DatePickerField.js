@@ -6,7 +6,7 @@ class DatePickerField extends PureComponent {
 	render() {
 		const {
 			field, // { name, value, onChange, onBlur }
-			form: { touched, errors, setFieldValue, setFieldError }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
+			form: { touched, errors, setFieldValue }, // also values, setXXXX, handleXXXX, dirty, isValid, status, etc.
 			...other
 		} = this.props;
 		const { name, value } = field;
@@ -20,7 +20,6 @@ class DatePickerField extends PureComponent {
 				error={!!error}
 				helperText={error}
 				format="dd/MM/yyyy"
-				onError={(_, error) => setFieldError(name, error)}
 				onChange={date => setFieldValue(name, date, true)}
 			/>
 		);

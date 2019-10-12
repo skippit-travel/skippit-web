@@ -32,18 +32,21 @@ const BusinessAccountFormBasics = ({initialValues, updateAccount, history, t}) =
 							name="bio"
 							label={t("user.bio")}
 							placeholder={t("user.bio")}
-							component={InputField} />
+							component={InputField}
+						/>
 						<Field
 							name="phone"
 							label={t("user.phone")}
 							placeholder={t("user.phone")}
-							component={InputField} />
+							component={InputField}
+						/>
 						<Field
 							name="birthday"
 							label={t("user.birthday")}
 							placeholder={t("user.birthday")}
 							component={DatePickerField}
-							autoOk clearable/>
+							autoOk clearable
+						/>
 						<BusinessAccountFormButtons onSkip={onSkip} />
 					</Form>
 				)
