@@ -1,4 +1,4 @@
-const proxy = require('http-proxy-middleware');
+const { createProxyMiddleware } = require('http-proxy-middleware');
 module.exports = function (app) {
     if (process.env.NODE_ENV === 'development') {
         if ( process.env.PROXY === 'local' ) {
@@ -6,7 +6,7 @@ module.exports = function (app) {
                 console.log('🐻  💻  Local build detected, proxying requests to localhost');
             }, 500);
             app.use(
-                proxy(['/api', '/oauth'], {
+                createProxyMiddleware(['/api', '/oauth'], {
                     target: 'http://localhost:8080/',
                     changeOrigin: true
                 })
@@ -17,7 +17,7 @@ module.exports = function (app) {
                 console.log('🐻  💻  Dev build detected, proxying requests to hetzner');
             }, 500);
             app.use(
-                proxy(['/api', '/oauth', '/images', '/docs'], {
+                createProxyMiddleware(['/api', '/oauth', '/images', '/docs'], {
                     target: 'http://95.216.216.20:8080',
                     changeOrigin: true,
                     router: {
