@@ -1,14 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import ReactTable from 'react-table';
+import ReactTable from 'react-table-6';
 import cloneDeep from 'lodash/cloneDeep';
 import withI18n from 'hoc/with-i18n';
 import { CommonsUtils } from 'utils';
 import { ajaxService, Backend } from 'actions';
 import { Button } from 'components/general/button';
 import { SelectInput } from 'components/general/input';
-import TableCellInput from './TableCellInput';
-
-import 'react-table/react-table.css';
+import TableCellInput from 'components/cms/TableCellInput';
+import "react-table-6/react-table.css";
 
 const AreasTable = ({t}) => {
     const [areaGroups, setAreaGroups] = useState([]);

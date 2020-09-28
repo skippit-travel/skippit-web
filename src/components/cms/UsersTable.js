@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import ReactTable from 'react-table';
 import { ajaxService, Backend } from 'actions';
-
-import 'react-table/react-table.css';
+import ReactTable from 'react-table-6';
+import "react-table-6/react-table.css";
 
 const UsersTable = () => {
 	const [users, setUsers] = useState([]);
