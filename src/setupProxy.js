@@ -29,6 +29,23 @@ module.exports = function (app) {
                 })
             );
         }
+        else if ( process.env.PROXY === 'heroku' ) {
+            setTimeout(() => { // Timeout so that Create React App doesn't clear the message
+                console.log('🐻  💻  Heroku build detected, proxying requests to heroku');
+            }, 500);
+            app.use(
+                proxy(['/api', '/oauth', '/images', '/docs'], {
+                    target: 'https://skippit.herokuapp.com/',
+                    changeOrigin: true,
+                    router: {
+                        '/api'      : 'https://skippit.herokuapp.com/',
+                        '/oauth'    : 'https://skippit.herokuapp.com/',
+                        '/images'   : 'https://skippit.herokuapp.com/',
+                        '/docs'     : 'https://skippit.herokuapp.com/'
+                    }
+                })
+            );
+        }
         else {
             setTimeout(() => {
                 console.log('🖥  💻  No proxy build detected, not proxying!');
