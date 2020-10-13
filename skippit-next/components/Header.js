@@ -1,7 +1,7 @@
-import styled from "styled-components";
-import Link from "next/link";
+import styled from 'styled-components';
+import Link from 'next/link';
 // import withI18n from '../hoc/with-i18n';
-import { AuthUtils, mediaQueries } from "../utils";
+import { AuthUtils, mediaQueries } from '../utils';
 // import { useMe } from 'context/me-context';
 // import HeaderUserMenu from 'components/layout/HeaderUserMenu';
 
@@ -14,14 +14,14 @@ const HeaderCont = styled.header`
   box-shadow: 0 0 3px rgba(200, 200, 200, 1);
 
   ${mediaQueries.desktop`
-		height: 50px;
-		flex-flow: row nowrap;
-		justify-content: space-between;
-	`}
+    height: 50px;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+  `}
 
   ${mediaQueries.xldesktop`
-		padding:10px 25px;
-	`}
+    padding:10px 25px;
+  `}
 `;
 const MenuUl = styled.ul`
   display: flex;
@@ -34,7 +34,7 @@ const MenuItem = styled.li`
 `;
 
 const Header = () => (
-  <HeaderCont className={`header`}>
+  <HeaderCont className="header">
     <div className="header__logo">
       <Link href="/">Logo</Link>
     </div>
