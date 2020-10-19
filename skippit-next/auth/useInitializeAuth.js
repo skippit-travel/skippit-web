@@ -18,7 +18,7 @@ export default function useInitializeAuth() {
 		AuthUtils.service = new AuthService(setJwt, setMe);
 
 		// Try refresh token in case we have an active one
-		AuthUtils.refreshPromise = refreshToken("token idtoken")
+		AuthUtils.refreshPromise = refreshToken()
 			.finally(() => {
 				AuthUtils.refreshPromise = null;
 				setInitialized(true);

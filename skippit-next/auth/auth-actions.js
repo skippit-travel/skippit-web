@@ -21,7 +21,7 @@ export function accessToken(username, password) {
 		.then(res => AuthUtils.load(res.data));
 }
 
-export function refreshToken(scope) {
+export function refreshToken() {
 	const headers = {
 		'Content-Type': 'application/x-www-form-urlencoded'
 	};
@@ -29,7 +29,7 @@ export function refreshToken(scope) {
 		grant_type: GRANT_TYPE_REFRESH_TOKEN,
 		client_id: OAuthClientId,
 		client_secret: OAuthClientSecret,
-		scope
+		scope: "token idtoken"
 	});
 	return axios.post('/oauth/token', data, { headers })
 		.then(res => AuthUtils.load(res.data))
