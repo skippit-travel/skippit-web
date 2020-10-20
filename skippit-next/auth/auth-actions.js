@@ -21,7 +21,7 @@ export function accessToken(username, password) {
 		.then(res => AuthUtils.load(res.data));
 }
 
-export function refreshToken() {
+export function refreshToken(shouldLoadId) {
 	const headers = {
 		'Content-Type': 'application/x-www-form-urlencoded'
 	};
@@ -32,7 +32,7 @@ export function refreshToken() {
 		scope: "token idtoken"
 	});
 	return axios.post('/oauth/token', data, { headers })
-		.then(res => AuthUtils.load(res.data))
+		.then(res => AuthUtils.load(res.data, { shouldLoadId }))
 		.catch(err => {
 			console.log("refresh token not valid")
 			AuthUtils.logout();

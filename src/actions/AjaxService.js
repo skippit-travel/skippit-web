@@ -1,6 +1,6 @@
 import axios from 'axios';
 import qs from 'query-string'
-import { AuthUtils } from 'utils';
+import { AuthUtils } from 'auth';
 import { refreshToken } from 'auth/auth-actions';
 import { loadingService } from 'components/general/loading';
 
@@ -25,7 +25,7 @@ class AjaxService {
 
 		// If there is no pending refresh promise and there is an existing access token but is expired
 		if ( !AuthUtils.refreshPromise && !!AuthUtils.service?.accessToken && AuthUtils.isTokenExpired() ) {
-			AuthUtils.refreshPromise = refreshToken();
+			AuthUtils.refreshPromise = refreshToken(false);
 		}
 
 		// If there is a pending refresh promise wait for it to resolve

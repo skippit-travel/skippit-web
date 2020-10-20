@@ -1,25 +1,22 @@
 import { decodeJwt } from 'auth/JwtUtils';
 import { InitialJwt } from 'auth/JwtContext';
-import { InitialMe } from 'auth/MeContext';
+import { InitialIdToken } from 'auth/IdTokenContext';
 import { setAuthHeader } from 'utils/axios-utils';
 
 class AuthService {
 	accessToken = null;
 	expiration = null;
 	setJwt;
-	setMe;
+	setIdToken;
 
-	constructor(setJwt, setMe) {
+	constructor(setJwt, setIdToken) {
 		this.setJwt = setJwt;
-		this.setMe = setMe;
+		this.setIdToken = setIdToken;
 	}
 
-	load(jwt) {
-		if ( !jwt ) return undefined;
-
-		// If there is already set an accessToken that means,
-		// we have already loaded the idToken and there is no need to load it again when refreshing the token
-		const shouldRefreshId = !this.accessToken;
+	load(jwt, config) {
+		if ( !jwt ) return;
+		const { shouldLoadId = true } = config;
 
 		// Save in memory access_token and refresh_token
 		const accessDecoded = decodeJwt(jwt.access_token);
@@ -40,14 +37,14 @@ class AuthService {
 		// Make sure to call the context setters last because they will trigger re-renders
 		// Set jwt and id_token
 		this.setJwt(auth);
-		shouldRefreshId && jwt.id_token && this.setMe(jwt.id_token);
+		shouldLoadId && jwt.id_token && this.setIdToken(jwt.id_token);
 	}
 
 	logout(notifyStorage = true) {
 		this.accessToken = null;
 		this.expiration = null;
 		this.setJwt(InitialJwt);
-		this.setMe(InitialMe)
+		this.setIdToken(InitialIdToken)
 		if ( notifyStorage ) {
 			window.localStorage.setItem('logout', Date.now().toString());
 		}

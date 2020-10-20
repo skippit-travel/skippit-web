@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { RefreshTokenOnLand } from 'utils/env-vars';
 import { InitialJwt } from 'auth/JwtContext';
-import { InitialMe } from 'auth/MeContext';
+import { InitialIdToken } from 'auth/IdTokenContext';
 import AuthUtils from 'auth/AuthUtils';
 import AuthService from 'auth/AuthService';
 import { refreshToken } from 'auth/auth-actions';
@@ -8,21 +9,23 @@ import { refreshToken } from 'auth/auth-actions';
 export default function useInitializeAuth() {
 	const [initialized, setInitialized] = useState(false);
 	const [jwt, setJwt] = useState(InitialJwt);
-	const [me, setMe] = useState(InitialMe);
+	const [idToken, setIdToken] = useState(InitialIdToken);
 
 	//
 	// Initialize authentication in first land
 	//
 	useEffect(() => {
 		// Initialize AuthService
-		AuthUtils.service = new AuthService(setJwt, setMe);
+		AuthUtils.service = new AuthService(setJwt, setIdToken);
 
 		// Try refresh token in case we have an active one
-		AuthUtils.refreshPromise = refreshToken()
-			.finally(() => {
-				AuthUtils.refreshPromise = null;
-				setInitialized(true);
-			});
+		if ( RefreshTokenOnLand ) {
+			AuthUtils.refreshPromise = refreshToken()
+				.finally(() => {
+					AuthUtils.refreshPromise = null;
+					setInitialized(true);
+				});
+		}
 
 		// Add listener to localStorage to trigger logout in the non active tabs
 		const syncLogout = event => {
@@ -38,6 +41,6 @@ export default function useInitializeAuth() {
 
 	return {
 		jwt: { initialized, ...jwt },
-		me: { initialized, ...me }
+		idToken: { initialized, ...idToken }
 	};
 }
