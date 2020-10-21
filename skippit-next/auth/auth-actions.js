@@ -33,11 +33,7 @@ export function refreshToken(shouldLoadId) {
 	});
 	return axios.post('/oauth/token', data, { headers })
 		.then(res => AuthUtils.load(res.data, { shouldLoadId }))
-		.catch(err => {
-			console.log("refresh token not valid")
-			AuthUtils.logout();
-			throw err; // We need this to propagate the error
-		});
+		.catch(() => AuthUtils.logout());
 }
 
 export function logout() {

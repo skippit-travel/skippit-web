@@ -1,7 +1,6 @@
 import axios from 'axios';
 import qs from 'query-string'
 import { AuthUtils } from 'auth';
-import { refreshToken } from 'auth/auth-actions';
 import { loadingService } from 'components/general/loading';
 
 function getParams(params) {
@@ -19,20 +18,7 @@ class AjaxService {
 
 	async ajax({showLoading = true, ...config}) {
 		showLoading && loadingService.show();
-		// TODO: not sure if we need this here
-		// const configNew = AuthUtils.setAxiosAuthHeader(config);
-		const configNew = config;
-
-		// If there is no pending refresh promise and there is an existing access token but is expired
-		if ( !AuthUtils.refreshPromise && !!AuthUtils.service?.accessToken && AuthUtils.isTokenExpired() ) {
-			AuthUtils.refreshPromise = refreshToken(false);
-		}
-
-		// If there is a pending refresh promise wait for it to resolve
-		if ( AuthUtils.refreshPromise ) {
-			await AuthUtils.refreshPromise;
-			AuthUtils.refreshPromise = null;
-		}
+		const configNew = AuthUtils.setAxiosAuthHeader(config);
 
 		let json;
 		try {
@@ -77,7 +63,6 @@ class AjaxService {
 			params: queryParams,
 			paramsSerializer: params => qs.stringify(params)
 		});
-		// return this.ajax({url: call.url, method:'delete', data, ...config});
 	}
 
 	async batch(calls, config  = {}) {

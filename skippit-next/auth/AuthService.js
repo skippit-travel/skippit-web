@@ -44,7 +44,11 @@ class AuthService {
 		this.accessToken = null;
 		this.expiration = null;
 		this.setJwt(InitialJwt);
-		this.setIdToken(InitialIdToken)
+		this.setIdToken(InitialIdToken);
+
+		// Remove access_toke from axios headers
+		setAuthHeader(false);
+
 		if ( notifyStorage ) {
 			window.localStorage.setItem('logout', Date.now().toString());
 		}
