@@ -1,9 +1,6 @@
 import styled from 'styled-components';
 import Link from 'next/link';
-// import withI18n from '../hoc/with-i18n';
-import { AuthUtils, mediaQueries } from '../utils';
-// import { useMe } from 'context/me-context';
-// import HeaderUserMenu from 'components/layout/HeaderUserMenu';
+import { mediaQueries } from '../utils';
 
 const HeaderCont = styled.header`
   padding: 10px 15px;
