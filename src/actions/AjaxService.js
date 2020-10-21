@@ -1,6 +1,6 @@
 import axios from 'axios';
 import qs from 'query-string'
-import { AuthUtils } from 'utils';
+import { AuthUtils } from 'auth';
 import { loadingService } from 'components/general/loading';
 
 function getParams(params) {
@@ -19,6 +19,7 @@ class AjaxService {
 	async ajax({showLoading = true, ...config}) {
 		showLoading && loadingService.show();
 		const configNew = AuthUtils.setAxiosAuthHeader(config);
+
 		let json;
 		try {
 			const res = await axios(configNew);
@@ -62,7 +63,6 @@ class AjaxService {
 			params: queryParams,
 			paramsSerializer: params => qs.stringify(params)
 		});
-		// return this.ajax({url: call.url, method:'delete', data, ...config});
 	}
 
 	async batch(calls, config  = {}) {
