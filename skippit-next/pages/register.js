@@ -1,6 +1,6 @@
 import React from 'react';
 import Head from 'next/head';
-import styles from '../styles/Register.module.css';
+import styles from 'styles/Register.module.css';
 
 export default function Register() {
   return (
