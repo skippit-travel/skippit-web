@@ -6,6 +6,7 @@ const GlobalStyle = createGlobalStyle`
   }
 
   html {
+    font-size: 16px;
     font-family: Helvetica, Arial, sans-serif;
   }
 

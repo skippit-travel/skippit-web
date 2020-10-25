@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { mediaQueries } from '../../utils';
 
 const HeaderCont = styled.header`
-  padding: 10px 15px;
+  padding: 2em;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -38,6 +38,11 @@ const MenuItem = styled.li`
   padding: 0 5px;
   .active {
     border-bottom: 2px solid #1e90ff;
+  }
+  a {
+    :hover {
+      border-bottom: 2px solid #1e90ff;
+    }
   }
 `;
 
