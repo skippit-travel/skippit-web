@@ -1,10 +1,17 @@
 import { createGlobalStyle } from 'styled-components';
- 
+
 const GlobalStyle = createGlobalStyle`
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
   body {
     margin: 0;
     padding: 0;
-    font-family: Open-Sans, Helvetica, Sans-Serif;
   }
 
   ul, li {
@@ -18,5 +25,5 @@ const GlobalStyle = createGlobalStyle`
     text-decoration: none;
   }
 `;
- 
+
 export default GlobalStyle;

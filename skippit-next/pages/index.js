@@ -1,12 +1,11 @@
 import React from 'react';
 import Head from 'next/head';
-import styles from '../styles/Home.module.css';
 import Header from '../components/Header/Header';
 import Form from '../components/Form/Form';
 
 export default function Home() {
   return (
-    <div className={styles.container}>
+    <div>
       <Head>
         <title>Skippit</title>
         <link rel="icon" href="/favicon.ico" />
@@ -14,8 +13,8 @@ export default function Home() {
       <Header />
       <Form />
 
-      <main className={styles.main}>
-        <h1 className={styles.title}>
+      <main>
+        <h1>
           Welcome to Skippit
         </h1>
       </main>
