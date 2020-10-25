@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import Link from 'next/link';
-import { mediaQueries } from '../utils';
+import { mediaQueries } from '../../utils';
 
 const HeaderCont = styled.header`
   padding: 10px 15px;
