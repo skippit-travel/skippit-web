@@ -12,6 +12,11 @@ const GlobalStyle = createGlobalStyle`
     padding:0;
     list-style:none;
   }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 `;
  
 export default GlobalStyle;

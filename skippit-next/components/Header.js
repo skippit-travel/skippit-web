@@ -5,10 +5,10 @@ import { mediaQueries } from '../utils';
 const HeaderCont = styled.header`
   padding: 10px 15px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   box-sizing: border-box;
-  box-shadow: 0 0 3px rgba(200, 200, 200, 1);
+  width: 100%;
 
   ${mediaQueries.desktop`
     height: 50px;
@@ -19,6 +19,17 @@ const HeaderCont = styled.header`
   ${mediaQueries.xldesktop`
     padding:10px 25px;
   `}
+
+  .header {
+    &__menu { 
+      margin-left: auto;
+    }
+
+    &__logo {
+
+    }
+  }
+
 `;
 const MenuUl = styled.ul`
   display: flex;
@@ -38,13 +49,8 @@ const Header = () => (
     <div className="header__menu">
       <MenuUl>
         <MenuItem>
-          <Link href="/auth/register/business">
-            Business
-          </Link>
-        </MenuItem>
-        <MenuItem>
-          <Link href="/auth/register/user">
-            User
+          <Link href="/about">
+            About
           </Link>
         </MenuItem>
         <MenuItem>
