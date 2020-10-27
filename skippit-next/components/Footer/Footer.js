@@ -1,5 +1,8 @@
 import styled from 'styled-components';
 import Link from 'next/link';
+import Grid from '@material-ui/core/Grid';
+
+import { mediaQueries } from '../../utils';
 
 const FooterContainer = styled.footer`
   padding: 2em;
@@ -10,7 +13,10 @@ const FooterContainer = styled.footer`
 
   .footerLinks {
     flex: 1;
-    text-align: right;
+    text-align: center;
+    ${mediaQueries.tablet`
+      text-align: right;
+    `}
 
     a {
       padding: 1em 0;
@@ -19,24 +25,34 @@ const FooterContainer = styled.footer`
 
   .copyright {
     flex: 1;
+    text-align: center;
+    ${mediaQueries.tablet`
+      text-align: left;
+    `}
   }
 `;
 
 const Footer = () => (
   <FooterContainer className="footer">
-    <div className="copyright">© Skippit Ltd. 2020.</div>
-    <ul className="footerLinks">
-      <li>
-        <Link href="/privacy">Privacy Policy</Link>
-      </li>
-      <li>
-        <Link href="/legal">Legal</Link>
-      </li>
-      <li>
-        <Link href="/cookies">Cookie Policy</Link>
-      </li>
-    </ul>
-    {/* TODO: social links with their icons here */}
+    <Grid container spacing={3}>
+      <Grid item xs={12} sm={6}>
+        <div className="copyright">© Skippit Ltd. 2020.</div>
+      </Grid>
+      <Grid item xs={12} sm={6}>
+        <ul className="footerLinks">
+          <li>
+            <Link href="/privacy">Privacy Policy</Link>
+          </li>
+          <li>
+            <Link href="/legal">Legal</Link>
+          </li>
+          <li>
+            <Link href="/cookies">Cookie Policy</Link>
+          </li>
+        </ul>
+      </Grid>
+      {/* TODO: social links with their icons here */}
+    </Grid>
   </FooterContainer>
 );
 

@@ -1,10 +1,10 @@
 import { css } from 'styled-components';
 
 const sizes = {
-	tablet:640,
-	desktop:1024,
-	xldesktop:1200,
-	xxldesktop:1440
+	tablet:600,
+	desktop:960,
+	lgdesktop:1280,
+	xldesktop:1920
 };
 
 // Iterate through the sizes and create a media template
