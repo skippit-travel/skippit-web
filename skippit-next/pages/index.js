@@ -1,8 +1,10 @@
 import styled from 'styled-components';
 import Head from 'next/head';
+import Container from '@material-ui/core/Container';
+
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
-import Form from '../components/Form/Form';
+import Typography from '../components/Typography/Typography';
 
 const Main = styled.main`
   padding: 2em;
@@ -18,12 +20,12 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Header />
-      <Form />
-
       <Main>
-        <h1>
-          Welcome to Skippit
-        </h1>
+        <Container>
+          <Typography color="inherit" align="center" variant="h2" marked="center">
+            Welcome to Skippit
+          </Typography>
+        </Container>
       </Main>
       <Footer />
     </div>
