@@ -1,6 +1,7 @@
-import styled from 'styled-components';
+import React from 'react';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
+import styled from 'styled-components';
 
 import { mediaQueries } from 'utils';
 
@@ -31,7 +32,6 @@ const HeaderCont = styled.header`
 
     }
   }
-
 `;
 const MenuUl = styled.ul`
   display: flex;

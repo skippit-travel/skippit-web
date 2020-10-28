@@ -1,6 +1,7 @@
-import styled from 'styled-components';
+import React from 'react';
 import Link from 'next/link';
 import Grid from '@material-ui/core/Grid';
+import styled from 'styled-components';
 
 import { mediaQueries } from 'utils';
 
