@@ -1,10 +1,9 @@
 import styled from 'styled-components';
 import Head from 'next/head';
-import Container from '@material-ui/core/Container';
 
 import Header from '../components/Header/Header';
 import Footer from '../components/Footer/Footer';
-import Typography from '../components/Typography/Typography';
+import Hero from '../modules/Hero/Hero';
 
 const Main = styled.main`
   padding: 2em;
@@ -21,11 +20,7 @@ export default function Home() {
       </Head>
       <Header />
       <Main>
-        <Container>
-          <Typography color="inherit" align="center" variant="h2" marked="center">
-            Welcome to Skippit
-          </Typography>
-        </Container>
+        <Hero />
       </Main>
       <Footer />
     </div>
