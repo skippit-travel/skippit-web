@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import Grid from '@material-ui/core/Grid';
 
-import { mediaQueries } from '../../utils';
+import { mediaQueries } from 'utils';
 
 const FooterContainer = styled.footer`
   padding: 2em;

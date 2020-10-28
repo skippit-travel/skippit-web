@@ -4,25 +4,25 @@ import { InitialI18n } from 'i18n/i18n-context';
 import Polyglot from 'node-polyglot';
 
 export default function useInitializeI18n() {
-	const [i18n, setI18n] = useState(InitialI18n);
+  const [i18n, setI18n] = useState(InitialI18n);
 
-	const loadLocale = useCallback((locale) => {
-		console.log(`Loading locale: ${locale}`);
-		import(`i18n/lang/i18n.${locale}.js`)
-			.then((i18n) => {
-				const polyglot = new Polyglot({ locale, phrases: i18n.default });
-				const t = polyglot.t.bind(polyglot);
-				setI18n({
-					t,
-					locale,
-					setLocale: loadLocale,
-				});
-			});
-	}, []);
+  const loadLocale = useCallback((locale) => {
+    console.log(`Loading locale: ${locale}`);
+    import(`i18n/lang/i18n.${locale}.js`)
+      .then((i18n) => {
+        const polyglot = new Polyglot({ locale, phrases: i18n.default });
+        const t = polyglot.t.bind(polyglot);
+        setI18n({
+          t,
+          locale,
+          setLocale: loadLocale,
+        });
+      });
+  }, []);
 
-	useEffect(() => { // Load the default locale
-		loadLocale(Globals.LOCALES.en);
-	}, [loadLocale]);
+  useEffect(() => { // Load the default locale
+    loadLocale(Globals.LOCALES.en);
+  }, [loadLocale]);
 
-	return i18n;
+  return i18n;
 }
