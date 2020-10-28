@@ -1,6 +1,6 @@
 import Container from '@material-ui/core/Container';
 
-import Typography from '../../components/Typography/Typography';
+import Typography from 'components/general/typography/Typography';
 
 const Hero = () => (
   <section>
