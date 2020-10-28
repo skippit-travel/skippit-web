@@ -9,7 +9,7 @@ const FooterContainer = styled.footer`
   padding: 2em;
   display: flex;
   flex-direction: row;
-  align-items: top;
+  align-items: flex-start;
   width: 100%;
 
   .footerLinks {
