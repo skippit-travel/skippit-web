@@ -19,7 +19,8 @@ const FooterContainer = styled.footer`
     `}
 
     a {
-      padding: 1em 0;
+      padding: 0.15em 0;
+      display: inline-block;
     }
   }
 
