@@ -1,8 +1,8 @@
 import styled from 'styled-components';
 import Head from 'next/head';
 
-import Header from 'components/header/Header';
-import Footer from 'components/footer/Footer';
+import Header from 'components/layout/header/Header';
+import Footer from 'components/layout/footer/Footer';
 import Hero from 'modules/hero/Hero';
 
 const MainSC = styled.main`

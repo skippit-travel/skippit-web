@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 
-import { mediaQueries } from '../../utils';
+import { mediaQueries } from 'utils';
 
 const HeaderCont = styled.header`
   padding: 2em;
