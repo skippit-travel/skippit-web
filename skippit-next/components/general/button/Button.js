@@ -2,9 +2,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import MuiButton from '@material-ui/core/Button';
 
-const Button = ({
-  type = 'button', className, style = {}, onClick,
-}) => (
+const Button = ({ type = 'button', className, style = {}, onClick, children }) => (
   <MuiButton
     variant="outlined"
     type={type}
@@ -19,8 +17,16 @@ const Button = ({
 Button.propTypes = {
   type: PropTypes.string,
   className: PropTypes.string,
-  onClick: PropTypes.func,
   style: PropTypes.object,
+  onClick: PropTypes.func,
+  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
+};
+Button.defaultProps = {
+  type: 'button',
+  className: undefined,
+  style: {},
+  onClick: () => {},
+  children: '',
 };
 
 export default Button;

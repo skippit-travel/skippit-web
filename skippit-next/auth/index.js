@@ -1,8 +1,11 @@
 import AuthUtils from 'auth/AuthUtils';
+import AuthService from 'auth/AuthService';
+import Permission, { PermissionShape } from 'auth/Permission';
 import { accessToken, refreshToken, logout } from 'auth/auth-actions';
 import useInitializeAuth from 'auth/useInitializeAuth';
+import useAuthorized from 'auth/useAuthorized';
 import { useAuth, useMe } from 'auth/hooks';
 
-export { AuthUtils };
+export { AuthUtils, AuthService, Permission, PermissionShape };
 export { accessToken, refreshToken, logout };
-export { useInitializeAuth, useAuth, useMe };
+export { useInitializeAuth, useAuthorized, useAuth, useMe };
