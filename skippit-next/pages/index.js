@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 import Head from 'next/head';
 
-import Header from '../components/Header/Header';
-import Footer from '../components/Footer/Footer';
-import Hero from '../modules/Hero/Hero';
+import Header from 'components/header/Header';
+import Footer from 'components/footer/Footer';
+import Hero from 'modules/hero/Hero';
 
 const Main = styled.main`
   padding: 2em;
