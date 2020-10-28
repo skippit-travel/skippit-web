@@ -1,17 +1,16 @@
 import styled from 'styled-components';
 import Link from 'next/link';
-// import withI18n from '../hoc/with-i18n';
-import { AuthUtils, mediaQueries } from '../utils';
-// import { useMe } from 'context/me-context';
-// import HeaderUserMenu from 'components/layout/HeaderUserMenu';
+import MuiAppBar from '@material-ui/core/AppBar';
+
+import { mediaQueries } from 'utils';
 
 const HeaderCont = styled.header`
-  padding: 10px 15px;
+  padding: 2em;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   box-sizing: border-box;
-  box-shadow: 0 0 3px rgba(200, 200, 200, 1);
+  width: 100%;
 
   ${mediaQueries.desktop`
     height: 50px;
@@ -22,6 +21,17 @@ const HeaderCont = styled.header`
   ${mediaQueries.xldesktop`
     padding:10px 25px;
   `}
+
+  .header {
+    &__menu { 
+      margin-left: auto;
+    }
+
+    &__logo {
+
+    }
+  }
+
 `;
 const MenuUl = styled.ul`
   display: flex;
@@ -30,6 +40,11 @@ const MenuItem = styled.li`
   padding: 0 5px;
   .active {
     border-bottom: 2px solid #1e90ff;
+  }
+  a {
+    :hover {
+      border-bottom: 2px solid #1e90ff;
+    }
   }
 `;
 
@@ -41,13 +56,8 @@ const Header = () => (
     <div className="header__menu">
       <MenuUl>
         <MenuItem>
-          <Link href="/auth/register/business">
-            Business
-          </Link>
-        </MenuItem>
-        <MenuItem>
-          <Link href="/auth/register/user">
-            User
+          <Link href="/about">
+            About
           </Link>
         </MenuItem>
         <MenuItem>
@@ -56,6 +66,7 @@ const Header = () => (
           </Link>
         </MenuItem>
       </MenuUl>
+      <MuiAppBar />
     </div>
   </HeaderCont>
 );

@@ -1,0 +1,60 @@
+import styled from 'styled-components';
+import Link from 'next/link';
+import Grid from '@material-ui/core/Grid';
+
+import { mediaQueries } from 'utils';
+
+const FooterContainer = styled.footer`
+  padding: 2em;
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  width: 100%;
+
+  .footerLinks {
+    flex: 1;
+    text-align: center;
+    ${mediaQueries.tablet`
+      text-align: right;
+    `}
+
+    a {
+      padding: 0.15em 0;
+      display: inline-block;
+    }
+  }
+
+  .copyright {
+    flex: 1;
+    text-align: center;
+    ${mediaQueries.tablet`
+      text-align: left;
+    `}
+  }
+`;
+
+const Footer = () => (
+  <FooterContainer className="footer">
+    <Grid container spacing={3}>
+      <Grid item xs={12} sm={6}>
+        <div className="copyright">© Skippit Ltd. 2020.</div>
+      </Grid>
+      <Grid item xs={12} sm={6}>
+        <ul className="footerLinks">
+          <li>
+            <Link href="/privacy">Privacy Policy</Link>
+          </li>
+          <li>
+            <Link href="/legal">Legal</Link>
+          </li>
+          <li>
+            <Link href="/cookies">Cookie Policy</Link>
+          </li>
+        </ul>
+      </Grid>
+      {/* TODO: social links with their icons here */}
+    </Grid>
+  </FooterContainer>
+);
+
+export default Footer;
