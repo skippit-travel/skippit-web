@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { PermissionShape, useAuth, useAuthorized, logout } from 'auth';
+import { PermissionShape, useAuthenticated, useAuthorized, logout } from 'auth';
 import { mediaQueries } from 'utils';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
@@ -28,7 +28,7 @@ const MainSc = styled.main`
 `;
 
 const LayoutDefault = ({ title, permissions, children }) => {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated } = useAuthenticated();
   const isAuthorized = useAuthorized(permissions);
   return (
     <DefaultLayoutSC>

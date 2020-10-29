@@ -1,10 +1,10 @@
 import { useMemo, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { AuthUtils, useAuth } from 'auth';
+import { AuthUtils, useAuthenticated } from 'auth';
 
 export default function useAuthorized(permissions) {
   const router = useRouter();
-  const { initialized, isAuthenticated, authorities } = useAuth();
+  const { initialized, isAuthenticated, authorities } = useAuthenticated();
   const omitChecks = useMemo(() => permissions?.length === 0, [permissions]);
   const isAuthorized = useMemo(() => {
     if (permissions?.length === 0) return true;
