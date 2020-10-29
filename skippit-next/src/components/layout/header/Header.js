@@ -1,9 +1,9 @@
 import React from 'react';
+import PropTypes from 'prop-types';
+import { mediaQueries } from 'utils';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
-
-import { mediaQueries } from 'utils';
 
 const HeaderCont = styled.header`
   padding: 2em;
@@ -48,7 +48,7 @@ const MenuItem = styled.li`
   }
 `;
 
-const Header = () => (
+const Header = ({ isAuthenticated, onLogout }) => (
   <HeaderCont className="header">
     <div className="header__logo">
       <Link href="/">Logo</Link>
@@ -60,15 +60,41 @@ const Header = () => (
             About
           </Link>
         </MenuItem>
-        <MenuItem>
-          <Link href="/auth/login">
-            Login
-          </Link>
-        </MenuItem>
+        {
+          !isAuthenticated
+          && (
+            <MenuItem>
+              <Link href="/auth/login">
+                Login
+              </Link>
+            </MenuItem>
+          )
+        }
+        {
+          isAuthenticated
+          && (
+            <MenuItem>
+              <button
+                type="button"
+                onClick={onLogout}
+              >
+                Logout
+              </button>
+            </MenuItem>
+          )
+        }
       </MenuUl>
       <MuiAppBar />
     </div>
   </HeaderCont>
 );
+
+Header.propTypes = {
+  isAuthenticated: PropTypes.bool,
+  onLogout: PropTypes.func.isRequired,
+};
+Header.defaultProps = {
+  isAuthenticated: false,
+};
 
 export default Header;
