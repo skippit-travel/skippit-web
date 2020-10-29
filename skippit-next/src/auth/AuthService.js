@@ -14,7 +14,7 @@ class AuthService {
 		this.setIdToken = setIdToken;
 	}
 
-	load(jwt, config) {
+	load(jwt, config = {}) {
 		if ( !jwt ) return;
 		const { shouldLoadId = true } = config;
 
