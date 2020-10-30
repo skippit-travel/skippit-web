@@ -22,7 +22,7 @@ function withAuth(AuthComponent, permissions = []) {
           query: { from: router.pathname },
         });
       } else if (initialized && !isAuthorized && router.pathname !== '/') {
-        // If logged in but doesn't have valid roles, redirect to home page
+        // If logged in but doesn't have valid permissions, redirect to home page
         setRedirecting(true);
         router.push({ pathname: '/' });
       }
