@@ -7,6 +7,9 @@ export default function useRedirectAuthenticated() {
   const { isAuthenticated } = useAuthenticated();
 
   useEffect(() => {
-    if (isAuthenticated) router.push('/');
+    if (isAuthenticated) {
+      const { from } = router.query;
+      router.push(from ?? '/');
+    }
   }, [isAuthenticated]);
 }

@@ -1,12 +1,11 @@
 import React, { useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
-import { accessToken } from 'auth';
+import { accessToken, useRedirectAuthenticated } from 'auth';
 import { Field, Formik } from 'formik';
 import { Button } from 'components/general/button';
 import { InputField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { AuthForm, AuthFormTitle, AuthFormActions } from 'components/auth/auth-components';
-import useRedirectAuthenticated from 'components/auth/useRedirectAuthenticated';
 import styled from 'styled-components';
 
 const LoginSC = styled.div`
