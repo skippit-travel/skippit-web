@@ -1,8 +1,8 @@
 const Globals = {
 
 	// IDs
-	CLIENT_ID: 'web-client',
-	CLIENT_SECRET: 'eiA0HlUYMxVo',
+	CLIENT_ID: 'web-react',
+	CLIENT_SECRET: 'VtjZ8Q4F9L02npT5LgPlcv7n7KKpH6Ia',
 
 	//
 	// URLs

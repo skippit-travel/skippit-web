@@ -1,6 +1,6 @@
 import axios from 'axios';
 import qs from 'query-string'
-import { AuthUtils } from 'auth';
+import { AuthUtils } from 'utils';
 import { loadingService } from 'components/general/loading';
 
 function getParams(params) {
