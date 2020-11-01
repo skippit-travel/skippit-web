@@ -4,6 +4,7 @@ import { mediaQueries } from 'utils';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
+import Button from 'components/general/button/Button';
 
 const HeaderCont = styled.header`
   ${({ theme }) => `
@@ -32,7 +33,7 @@ const HeaderCont = styled.header`
       }
 
       &__logo {
-
+        font-size: 1.5em;
       }
     }
   `}
@@ -63,17 +64,14 @@ const Header = ({ isAuthenticated, onLogout }) => (
     </div>
     <div className="header__menu">
       <MenuUl>
-        <MenuItem>
-          <Link href="/about">
-            About
-          </Link>
-        </MenuItem>
         {
           !isAuthenticated
           && (
             <MenuItem>
-              <Link href="/auth/login">
-                Login
+              <Link href="/auth/login" passHref>
+                <Button color="inherit">
+                  Login
+                </Button>
               </Link>
             </MenuItem>
           )
