@@ -2,9 +2,9 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import MuiButton from '@material-ui/core/Button';
 
-const Button = ({
+const Button = React.forwardRef(({
   type = 'button', className, onClick, children, variant, style, color,
-}) => (
+}, ref) => (
   <MuiButton
     variant={variant}
     type={type}
@@ -12,10 +12,11 @@ const Button = ({
     style={style}
     onClick={onClick}
     color={color}
+    ref={ref}
   >
     {children}
   </MuiButton>
-);
+));
 
 Button.propTypes = {
   type: PropTypes.string,
