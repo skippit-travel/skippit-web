@@ -48,8 +48,8 @@ const MenuItem = styled.li`
   }
 `;
 
-const Header = ({ isAuthenticated, onLogout }) => (
-  <HeaderCont className="header">
+const Header = ({ isAuthenticated, onLogout, className }) => (
+  <HeaderCont className={`header ${className}`}>
     <div className="header__logo">
       <Link href="/">Logo</Link>
     </div>
@@ -92,9 +92,11 @@ const Header = ({ isAuthenticated, onLogout }) => (
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,
   onLogout: PropTypes.func.isRequired,
+  className: PropTypes.string,
 };
 Header.defaultProps = {
   isAuthenticated: false,
+  className: '',
 };
 
 export default Header;

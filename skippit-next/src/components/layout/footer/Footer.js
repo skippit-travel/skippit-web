@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import Link from 'next/link';
 import Grid from '@material-ui/core/Grid';
 import styled from 'styled-components';
@@ -34,8 +35,8 @@ const FooterContainer = styled.footer`
   }
 `;
 
-const Footer = () => (
-  <FooterContainer className="footer">
+const Footer = ({ className }) => (
+  <FooterContainer className={`footer ${className}`}>
     <Grid container spacing={3}>
       <Grid item xs={12} sm={6}>
         <div className="copyright">© Skippit Ltd. 2020.</div>
@@ -57,5 +58,12 @@ const Footer = () => (
     </Grid>
   </FooterContainer>
 );
+
+Footer.propTypes = {
+  className: PropTypes.string,
+};
+Footer.defaultProps = {
+  className: '',
+};
 
 export default Footer;
