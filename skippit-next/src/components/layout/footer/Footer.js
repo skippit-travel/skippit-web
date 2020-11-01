@@ -6,32 +6,36 @@ import styled from 'styled-components';
 import { mediaQueries } from 'utils';
 
 const FooterContainer = styled.footer`
-  padding: 2em;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  width: 100%;
+  ${({ theme, ...rest }) => `
+    padding: 2em;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    background-color: ${theme.palette.primary.main};
+    color: #fff;
 
-  .footerLinks {
-    flex: 1;
-    text-align: center;
-    ${mediaQueries.tablet`
-      text-align: right;
-    `}
+    .footerLinks {
+      flex: 1;
+      text-align: center;
+      ${theme.breakpoints.up('sm')} {
+        text-align: right;
+      }
 
-    a {
-      padding: 0.15em 0;
-      display: inline-block;
+      a {
+        padding: 0.15em 0;
+        display: inline-block;
+      }
     }
-  }
 
-  .copyright {
-    flex: 1;
-    text-align: center;
-    ${mediaQueries.tablet`
-      text-align: left;
-    `}
-  }
+    .copyright {
+      flex: 1;
+      text-align: center;
+      ${theme.breakpoints.up('sm')} {
+        text-align: left;
+      }
+    }
+  `}
 `;
 
 const Footer = () => (

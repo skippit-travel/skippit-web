@@ -3,4 +3,6 @@ import mediaQueries from './media-queries';
 import CommonUtils from './CommonUtils';
 import Globals from './Globals';
 
-export { AuthUtils, mediaQueries, CommonUtils, Globals };
+export {
+  AuthUtils, mediaQueries, CommonUtils, Globals,
+};
