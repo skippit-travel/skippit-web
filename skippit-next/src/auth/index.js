@@ -8,7 +8,11 @@ import useAuthorized from 'auth/useAuthorized';
 import useRedirectAuthenticated from 'auth/useRedirectAuthenticated';
 import { useAuthenticated, useIdToken } from 'auth/hooks';
 
-export { AuthUtils, AuthService, Permission, PermissionShape };
+export {
+  AuthUtils, AuthService, Permission, PermissionShape,
+};
 export { accessToken, refreshToken, logout };
 export { withAuth, useRedirectAuthenticated };
-export { useInitializeAuth, useAuthenticated, useAuthorized, useIdToken };
+export {
+  useInitializeAuth, useAuthenticated, useAuthorized, useIdToken,
+};

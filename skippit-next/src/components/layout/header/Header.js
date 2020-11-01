@@ -6,36 +6,42 @@ import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
 
 const HeaderCont = styled.header`
-  padding: 2em;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  box-sizing: border-box;
-  width: 100%;
+  ${({ theme }) => `
+    padding: 2em;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    background-color: ${theme.palette.primary.main};
+    color: #fff;
 
-  ${mediaQueries.desktop`
-    height: 50px;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-  `}
+    ${mediaQueries.desktop`
+      height: 50px;
+      flex-flow: row nowrap;
+      justify-content: space-between;
+    `}
 
-  ${mediaQueries.xldesktop`
-    padding:10px 25px;
-  `}
+    ${mediaQueries.xldesktop`
+      padding:10px 25px;
+    `}
 
-  .header {
-    &__menu { 
-      margin-left: auto;
+    .header {
+      &__menu { 
+        margin-left: auto;
+      }
+
+      &__logo {
+
+      }
     }
-
-    &__logo {
-
-    }
-  }
+  `}
 `;
+
 const MenuUl = styled.ul`
   display: flex;
 `;
+
 const MenuItem = styled.li`
   padding: 0 5px;
   .active {
@@ -51,7 +57,9 @@ const MenuItem = styled.li`
 const Header = ({ isAuthenticated, onLogout }) => (
   <HeaderCont className="header">
     <div className="header__logo">
-      <Link href="/">Logo</Link>
+      <Link href="/">
+        Skippit
+      </Link>
     </div>
     <div className="header__menu">
       <MenuUl>
