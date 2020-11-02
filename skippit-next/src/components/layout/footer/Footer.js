@@ -6,19 +6,18 @@ import FacebookIcon from '@material-ui/icons/Facebook';
 import InstagramIcon from '@material-ui/icons/Instagram';
 
 const FooterContainer = styled.footer`
-  ${({ theme }) => `
     padding: 2em;
     display: flex;
     flex-direction: row;
     align-items: flex-start;
     width: 100%;
-    background-color: ${theme.palette.primary.main};
+    background-color: ${(props) => props.theme.palette.primary.main};
     color: #fff;
 
     .footerLinks {
       flex: 1;
       text-align: center;
-      ${theme.breakpoints.up('sm')} {
+      ${(props) => props.theme.breakpoints.up('sm')} {
         text-align: right;
       }
 
@@ -31,7 +30,7 @@ const FooterContainer = styled.footer`
     .copyright {
       flex: 1;
       text-align: center;
-      ${theme.breakpoints.up('sm')} {
+      ${(props) => props.theme.breakpoints.up('sm')} {
         text-align: left;
       }
     }
@@ -40,14 +39,13 @@ const FooterContainer = styled.footer`
       padding: 1em 0;
       flex: 1;
       text-align: center;
-      ${theme.breakpoints.up('sm')} {
+      ${(props) => props.theme.breakpoints.up('sm')} {
         text-align: left;
       }
       a {
         font-size: 2em;
       }
     }
-  `}
 `;
 
 const Footer = () => (
