@@ -7,36 +7,34 @@ import styled from 'styled-components';
 import Button from 'components/general/button/Button';
 
 const HeaderCont = styled.header`
-  ${({ theme }) => `
-    padding: 2em;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    box-sizing: border-box;
-    width: 100%;
-    background-color: ${theme.palette.primary.main};
-    color: #fff;
+  padding: 2em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: ${(props) => props.theme.palette.primary.main};
+  color: #fff;
 
-    ${mediaQueries.desktop`
-      height: 50px;
-      flex-flow: row nowrap;
-      justify-content: space-between;
-    `}
-
-    ${mediaQueries.xldesktop`
-      padding:10px 25px;
-    `}
-
-    .header {
-      &__menu { 
-        margin-left: auto;
-      }
-
-      &__logo {
-        font-size: 1.5em;
-      }
-    }
+  ${mediaQueries.desktop`
+    height: 50px;
+    flex-flow: row nowrap;
+    justify-content: space-between;
   `}
+
+  ${mediaQueries.xldesktop`
+    padding:10px 25px;
+  `}
+
+  .header {
+    &__menu { 
+      margin-left: auto;
+    }
+
+    &__logo {
+      font-size: 1.5em;
+    }
+  }
 `;
 
 const MenuUl = styled.ul`
