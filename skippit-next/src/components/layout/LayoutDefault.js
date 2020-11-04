@@ -28,7 +28,7 @@ const MainSc = styled.main`
 `;
 
 const LayoutDefault = ({ title, children }) => {
-  const { isAuthenticated } = useAuthenticated();
+  const { initialized, isAuthenticated } = useAuthenticated();
   return (
     <DefaultLayoutSC>
       <Head>
@@ -42,7 +42,7 @@ const LayoutDefault = ({ title, children }) => {
         onLogout={logout}
       />
       <MainSc>
-        {children}
+        {initialized && children}
       </MainSc>
       <FooterSc />
     </DefaultLayoutSC>

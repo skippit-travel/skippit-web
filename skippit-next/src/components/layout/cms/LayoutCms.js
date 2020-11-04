@@ -1,6 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Permission, withAuth, useAuthenticated, logout } from 'auth';
+import { useAuthenticated, logout } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
@@ -10,14 +10,17 @@ import styled from 'styled-components';
 const LayoutCmsSC = styled.div`
   height: 100vh;
   display: grid;
-  grid-template-columns: 250px 1fr 250px;
+  grid-template-columns: 250px 1fr;
   grid-template-rows: 50px 1fr;
 `;
 const HeaderSC = styled(Header)`
   grid-row:1;
-  grid-column:1/4;
+  grid-column:1/3;
 `;
-const FooterSC = styled(Footer)``;
+const FooterSC = styled(Footer)`
+  grid-row:3;
+  grid-column:1/3;
+`;
 const AsideSC = styled(AsideCms)`
   grid-row:2;
   grid-column:1;
@@ -60,4 +63,4 @@ LayoutCms.defaultProps = {
   title: 'Skippit',
 };
 
-export default withAuth(LayoutCms, [Permission.ADMIN_AUTHORITY]);
+export default LayoutCms;

@@ -1,12 +1,24 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Permission, withAuth } from 'auth';
+import { ajaxService, Backend } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
+import UsersTable from 'components/cms/UsersTable';
 
-const Users = () => {
+const UsersPage = () => {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    ajaxService.get(Backend.USERS)
+      .then(res => setUsers(res.data));
+  }, []);
+
   return (
     <LayoutCms>
-      Cms Users
+      <UsersTable
+        users={users}
+      />
     </LayoutCms>
   );
 };
 
-export default Users;
+export default withAuth(UsersPage, [Permission.ADMIN_AUTHORITY]);
