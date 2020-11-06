@@ -2,7 +2,7 @@ import axios from 'axios';
 import qs from 'query-string'
 import { AuthUtils } from 'auth';
 import { refreshToken } from 'auth/auth-actions';
-import { loadingService } from 'components/general/loading';
+// import { loadingService } from 'components/general/loading';
 
 function getParams(params) {
 	if ( !params ) return ['', {}];
@@ -18,7 +18,7 @@ function getParams(params) {
 class AjaxService {
 
 	async ajax({showLoading = true, ...config}) {
-		showLoading && loadingService.show();
+		// showLoading && loadingService.show();
 		// TODO: not sure if we need this here
 		// const configNew = AuthUtils.setAxiosAuthHeader(config);
 		const configNew = config;
@@ -44,7 +44,7 @@ class AjaxService {
 			throw error;
 		}
 		finally {
-			showLoading && loadingService.hide();
+			// showLoading && loadingService.hide();
 		}
 		return json;
 	}
@@ -81,12 +81,12 @@ class AjaxService {
 
 	async batch(calls, config  = {}) {
 		const { showLoading = true } = config;
-		showLoading && loadingService.show();
+		// showLoading && loadingService.show();
 		const promises = calls.map(async call => await this.ajax({...call, url: call.call.url, showLoading:false}));
 		const res = await Promise.all(promises);
 		const resFormated = {};
 		res.forEach((r, index) => resFormated[calls[index].call.code] = r);
-		showLoading && loadingService.hide();
+		// showLoading && loadingService.hide();
 		return resFormated;
 	}
 }
