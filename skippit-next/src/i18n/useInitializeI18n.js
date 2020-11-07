@@ -9,8 +9,8 @@ export default function useInitializeI18n() {
   const loadLocale = useCallback((locale) => {
     console.log(`Loading locale: ${locale}`);
     import(`i18n/lang/i18n.${locale}.js`)
-      .then((i18n) => {
-        const polyglot = new Polyglot({ locale, phrases: i18n.default });
+      .then(translations => {
+        const polyglot = new Polyglot({ locale, phrases: translations.default });
         const t = polyglot.t.bind(polyglot);
         setI18n({
           t,
