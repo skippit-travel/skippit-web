@@ -7,6 +7,7 @@ import useInitializeI18n from 'i18n/useInitializeI18n';
 import { ThemeProvider } from '@material-ui/core/styles';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
+import Loading from 'components/general/loading';
 
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
@@ -26,6 +27,7 @@ export default function App({ Component, pageProps }) {
           <ThemeProvider theme={theme}>
             <GlobalStyle />
             <Component {...pageProps} />
+            <Loading />
           </ThemeProvider>
         </IdTokenContext.Provider>
       </JwtContext.Provider>
