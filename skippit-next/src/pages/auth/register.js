@@ -6,7 +6,7 @@ import { Button } from 'components/general/button';
 import { TextField, PasswordField } from 'components/form/fields';
 import { AuthForm, AuthFormActions, AuthFormTitle } from 'components/auth/auth-components';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import styled from "styled-components";
+import styled from 'styled-components';
 
 const RegisterPageSC = styled.div`
   display: flex;
