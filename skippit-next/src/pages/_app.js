@@ -4,7 +4,7 @@ import I18nContext from 'i18n/i18n-context';
 import IdTokenContext from 'auth/IdTokenContext';
 import { useInitializeAuth } from 'auth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
-import { ThemeProvider } from '@material-ui/core/styles';
+import { ThemeProvider } from 'styled-components';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 
