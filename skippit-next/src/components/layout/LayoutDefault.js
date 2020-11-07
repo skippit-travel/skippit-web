@@ -1,7 +1,6 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { useAuthenticated, logout } from 'auth';
-import { mediaQueries } from 'utils';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
@@ -20,7 +19,7 @@ const MainSc = styled.main`
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  ${mediaQueries.xldesktop`
+  ${(props) => props.theme.breakpoints.xldesktop`
     padding: 0;
     width: 1280px;
     margin: 0 auto;

@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { mediaQueries } from 'utils';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
@@ -16,13 +15,13 @@ const HeaderCont = styled.header`
   background-color: ${(props) => props.theme.palette.primary.main};
   color: #fff;
 
-  ${mediaQueries.desktop`
+  ${(props) => props.theme.breakpoints.desktop`
     height: 50px;
     flex-flow: row nowrap;
     justify-content: space-between;
   `}
 
-  ${mediaQueries.xldesktop`
+  ${(props) => props.theme.breakpoints.xldesktop`
     padding:10px 25px;
   `}
 
