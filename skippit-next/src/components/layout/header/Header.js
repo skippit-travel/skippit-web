@@ -1,9 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { mediaQueries } from 'utils';
 import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
+import Button from 'components/general/button/Button';
 
 const HeaderCont = styled.header`
   padding: 2em;
@@ -12,14 +12,16 @@ const HeaderCont = styled.header`
   align-items: center;
   box-sizing: border-box;
   width: 100%;
+  background-color: ${(props) => props.theme.palette.primary.main};
+  color: #fff;
 
-  ${mediaQueries.desktop`
+  ${(props) => props.theme.breakpoints.desktop`
     height: 50px;
     flex-flow: row nowrap;
     justify-content: space-between;
   `}
 
-  ${mediaQueries.xldesktop`
+  ${(props) => props.theme.breakpoints.xldesktop`
     padding:10px 25px;
   `}
 
@@ -29,13 +31,15 @@ const HeaderCont = styled.header`
     }
 
     &__logo {
-
+      font-size: 1.5em;
     }
   }
 `;
+
 const MenuUl = styled.ul`
   display: flex;
 `;
+
 const MenuItem = styled.li`
   padding: 0 5px;
   .active {
@@ -51,21 +55,20 @@ const MenuItem = styled.li`
 const Header = ({ isAuthenticated, onLogout }) => (
   <HeaderCont className="header">
     <div className="header__logo">
-      <Link href="/">Logo</Link>
+      <Link href="/">
+        Skippit
+      </Link>
     </div>
     <div className="header__menu">
       <MenuUl>
-        <MenuItem>
-          <Link href="/about">
-            About
-          </Link>
-        </MenuItem>
         {
           !isAuthenticated
           && (
             <MenuItem>
-              <Link href="/auth/login">
-                Login
+              <Link href="/auth/login" passHref>
+                <Button color="inherit">
+                  Login
+                </Button>
               </Link>
             </MenuItem>
           )

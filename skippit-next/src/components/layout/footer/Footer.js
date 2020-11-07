@@ -2,36 +2,50 @@ import React from 'react';
 import Link from 'next/link';
 import Grid from '@material-ui/core/Grid';
 import styled from 'styled-components';
-
-import { mediaQueries } from 'utils';
+import FacebookIcon from '@material-ui/icons/Facebook';
+import InstagramIcon from '@material-ui/icons/Instagram';
 
 const FooterContainer = styled.footer`
-  padding: 2em;
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  width: 100%;
+    padding: 2em;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    width: 100%;
+    background-color: ${(props) => props.theme.palette.primary.main};
+    color: #fff;
 
-  .footerLinks {
-    flex: 1;
-    text-align: center;
-    ${mediaQueries.tablet`
-      text-align: right;
-    `}
+    .footerLinks {
+      flex: 1;
+      text-align: center;
+      ${(props) => props.theme.breakpoints.tablet`
+        text-align: right;
+      `}
 
-    a {
-      padding: 0.15em 0;
-      display: inline-block;
+      a {
+        padding: 0.15em 0;
+        display: inline-block;
+      }
     }
-  }
 
-  .copyright {
-    flex: 1;
-    text-align: center;
-    ${mediaQueries.tablet`
-      text-align: left;
-    `}
-  }
+    .copyright {
+      flex: 1;
+      text-align: center;
+      ${(props) => props.theme.breakpoints.tablet`
+        text-align: left;
+      `}
+    }
+
+    .socials {
+      padding: 1em 0;
+      flex: 1;
+      text-align: center;
+      ${(props) => props.theme.breakpoints.tablet`
+        text-align: left;
+      `}
+      a {
+        font-size: 2em;
+      }
+    }
 `;
 
 const Footer = () => (
@@ -39,6 +53,14 @@ const Footer = () => (
     <Grid container spacing={3}>
       <Grid item xs={12} sm={6}>
         <div className="copyright">© Skippit Ltd. 2020.</div>
+        <div className="socials">
+          <a href="https://www.facebook.com">
+            <FacebookIcon fontSize="inherit" />
+          </a>
+          <a href="https://www.facebook.com">
+            <InstagramIcon fontSize="inherit" />
+          </a>
+        </div>
       </Grid>
       <Grid item xs={12} sm={6}>
         <ul className="footerLinks">
@@ -53,7 +75,6 @@ const Footer = () => (
           </li>
         </ul>
       </Grid>
-      {/* TODO: social links with their icons here */}
     </Grid>
   </FooterContainer>
 );
