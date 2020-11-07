@@ -7,12 +7,12 @@ import FormHelperText from '@material-ui/core/FormHelperText';
 const styles = {
   'input-container': {
     width: '100%',
-    height: 68,
+    height: 85,
   },
 };
 
 const SkippitPassword = ({
-  name, label, placeholder, value, error, className, onBlur, onChange, classes,
+  name, label, placeholder, value, error, className, onBlur, onChange, classes, variant,
 }) => (
   <div className={`ely-password ${className ?? ''}`}>
     <FormControl error={!!error} className={classes['input-container']}>
@@ -23,6 +23,7 @@ const SkippitPassword = ({
         placeholder={placeholder}
         value={value}
         error={!!error}
+        variant={variant}
         onChange={onChange}
         onBlur={onBlur}
       />
@@ -41,6 +42,7 @@ SkippitPassword.propTypes = {
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
   classes: PropTypes.object,
+  variant: PropTypes.string,
 };
 SkippitPassword.defaultProps = {
   label: '',
@@ -50,6 +52,7 @@ SkippitPassword.defaultProps = {
   onBlur: () => {},
   onChange: () => {},
   classes: {},
+  variant: undefined,
 };
 
 export default withStyles(styles)(SkippitPassword);

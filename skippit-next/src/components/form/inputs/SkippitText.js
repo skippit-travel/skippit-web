@@ -8,7 +8,7 @@ import FormHelperText from '@material-ui/core/FormHelperText';
 const styles = {
   'input-container': {
     width: '100%',
-    height: 68,
+    height: 85,
   },
 };
 
@@ -29,6 +29,7 @@ const SkippitText = ({
       variant={variant}
       label={label}
     />
+    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
 );
 
