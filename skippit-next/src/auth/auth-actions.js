@@ -1,6 +1,7 @@
 import axios from 'axios';
 import qs from 'query-string';
 import { AuthUtils } from 'auth';
+import { loadingService } from 'components/general/loading';
 import { OAuthClientId, OAuthClientSecret } from 'utils/env-vars';
 
 const GRANT_TYPE_PASSWORD = 'password';
@@ -18,8 +19,10 @@ export function accessToken(username, password) {
     password,
     scope: 'token idtoken',
   });
+  loadingService.show();
   return axios.post('/oauth/token', data, { headers })
-    .then(res => AuthUtils.load(res.data));
+    .then(res => AuthUtils.load(res.data))
+    .finally(() => loadingService.hide());
 }
 
 export function refreshToken(shouldLoadId) {
