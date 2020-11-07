@@ -23,7 +23,7 @@ Button.propTypes = {
   type: PropTypes.string,
   className: PropTypes.string,
   style: PropTypes.object,
-  variant: PropTypes.oneOfType([PropTypes.undefined, PropTypes.string]),
+  variant: PropTypes.string,
   onClick: PropTypes.func,
   color: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),

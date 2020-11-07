@@ -4,14 +4,14 @@ import useI18n from 'i18n/useI18n';
 import { Formik } from 'formik';
 import { Button } from 'components/general/button';
 import { TextField, PasswordField } from 'components/form/fields';
-import { AuthForm, AuthFormActions, AuthFormTitle } from 'components/auth/auth-components';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import styled from 'styled-components';
+import Typography from 'components/general/typography/Typography';
 
 const RegisterPageSC = styled.div`
-  display: flex;
-  align-items: center;
-  height: 100%;
+  width: 100%;
+  max-width: 500px;
 `;
 
 const InitialValues = {
@@ -23,7 +23,7 @@ const InitialValues = {
   acceptTerms: true,
 };
 
-const validate = values => {
+const validate = (values) => {
   const errors = {};
   if (!values.email) errors.email = 'Please type your email!';
   if (!values.firstName) errors.firstName = 'Please type your first name!';
@@ -66,8 +66,8 @@ const RegisterPage = () => {
   }
   return (
     <LayoutDefault>
-      <div>{t('auth.register.business.title')}</div>
       <RegisterPageSC>
+        <Typography color="inherit" align="center" variant="h3" marked="center">{t('auth.register.business.title')}</Typography>
         <Formik
           initialValues={InitialValues}
           validate={validate}
@@ -81,27 +81,32 @@ const RegisterPage = () => {
                   name="email"
                   label={t('auth.register.email')}
                   placeholder={t('auth.register.email')}
+                  variant="outlined"
                 />
                 <TextField
                   name="firstName"
                   label={t('auth.register.firstName')}
                   placeholder={t('auth.register.firstName')}
+                  variant="outlined"
                 />
                 <TextField
                   name="lastName"
                   label={t('auth.register.lastName')}
                   placeholder={t('auth.register.lastName')}
+                  variant="outlined"
                 />
                 <PasswordField
                   name="password"
                   label={t('auth.register.password')}
                   placeholder={t('auth.register.password')}
                   component={PasswordField}
+                  variant="outlined"
                 />
                 <PasswordField
                   name="passwordRepeat"
                   label={t('auth.register.passwordRepeat')}
                   placeholder={t('auth.register.passwordRepeat')}
+                  variant="outlined"
                 />
                 <AuthFormActions>
                   <Button type="submit">{t('auth.register.register')}</Button>
