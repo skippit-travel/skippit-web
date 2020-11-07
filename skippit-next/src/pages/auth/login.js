@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
-import { accessToken, useRedirectAuthenticated } from 'auth';
+import { accessToken, withAuthRedirect } from 'auth';
 import { Field, Formik } from 'formik';
 import { Button } from 'components/general/button';
 import { InputField } from 'components/general/fields';
@@ -21,8 +21,7 @@ function validate(values) {
   return errors;
 }
 
-export default function Login() {
-  useRedirectAuthenticated();
+function Login() {
   const { t } = useI18n();
 
   const onSubmit = useCallback((values) => {
@@ -66,3 +65,5 @@ export default function Login() {
     </LayoutDefault>
   );
 }
+
+export default withAuthRedirect(Login);
