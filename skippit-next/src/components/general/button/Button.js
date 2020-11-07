@@ -3,7 +3,7 @@ import React from 'react';
 import MuiButton from '@material-ui/core/Button';
 
 const Button = React.forwardRef(({
-  type = 'button', className, onClick, children, variant, style, color,
+  type = 'button', className, onClick, children, variant, style, color, ...props
 }, ref) => (
   <MuiButton
     variant={variant}
@@ -13,6 +13,7 @@ const Button = React.forwardRef(({
     onClick={onClick}
     color={color}
     ref={ref}
+    {...props}
   >
     {children}
   </MuiButton>
@@ -22,7 +23,7 @@ Button.propTypes = {
   type: PropTypes.string,
   className: PropTypes.string,
   style: PropTypes.object,
-  variant: PropTypes.string,
+  variant: PropTypes.oneOfType([PropTypes.undefined, PropTypes.string]),
   onClick: PropTypes.func,
   color: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
@@ -33,7 +34,7 @@ Button.defaultProps = {
   style: {},
   onClick: () => {},
   children: '',
-  variant: 'outlined',
+  variant: undefined,
   color: 'inherit',
 };
 

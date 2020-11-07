@@ -66,6 +66,7 @@ const RegisterPage = () => {
   }
   return (
     <LayoutDefault>
+      <div>{t('auth.register.business.title')}</div>
       <RegisterPageSC>
         <Formik
           initialValues={InitialValues}
@@ -75,7 +76,6 @@ const RegisterPage = () => {
           {
             ({ handleSubmit }) => (
               <AuthForm onSubmit={handleSubmit}>
-                <AuthFormTitle>{t('auth.register.business.title')}</AuthFormTitle>
                 <TextField
                   type="email"
                   name="email"

@@ -5,13 +5,14 @@ import { Field, Formik } from 'formik';
 import { Button } from 'components/general/button';
 import { InputField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import { AuthForm, AuthFormTitle, AuthFormActions } from 'components/auth/auth-components';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
+import Typography from 'components/general/typography/Typography';
+import { withStyles } from '@material-ui/core/styles';
 
 const LoginSC = styled.div`
-  display: flex;
-  align-items: center;
-  height: 100%;
+  width: 100%;
+  max-width: 500px;
 `;
 
 function validate(values) {
@@ -29,9 +30,14 @@ export default function Login() {
     accessToken(values.username, values.password);
   }, []);
 
+  console.log(withStyles());
+
   return (
     <LayoutDefault>
       <LoginSC>
+        <Typography color="inherit" align="center" variant="h3" marked="center">
+          {t('auth.login.title')}
+        </Typography>
         <Formik
           initialValues={{ username: '', password: '' }}
           validate={validate}
@@ -40,7 +46,6 @@ export default function Login() {
           {
             ({ handleSubmit }) => (
               <AuthForm onSubmit={handleSubmit}>
-                <AuthFormTitle>{t('auth.login.title')}</AuthFormTitle>
                 <Field
                   type="email"
                   name="username"
@@ -56,7 +61,7 @@ export default function Login() {
                   component={InputField}
                 />
                 <AuthFormActions>
-                  <Button type="submit">{t('auth.login.login')}</Button>
+                  <Button type="submit" variant="contained">{t('auth.login.login')}</Button>
                 </AuthFormActions>
               </AuthForm>
             )

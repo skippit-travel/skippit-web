@@ -4,6 +4,7 @@ import Link from 'next/link';
 import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
 import Button from 'components/general/button/Button';
+import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
 const HeaderCont = styled.header`
   padding: 2em;
@@ -42,14 +43,6 @@ const MenuUl = styled.ul`
 
 const MenuItem = styled.li`
   padding: 0 5px;
-  .active {
-    border-bottom: 2px solid #1e90ff;
-  }
-  a {
-    :hover {
-      border-bottom: 2px solid #1e90ff;
-    }
-  }
 `;
 
 const Header = ({ isAuthenticated, onLogout }) => (
@@ -64,13 +57,22 @@ const Header = ({ isAuthenticated, onLogout }) => (
         {
           !isAuthenticated
           && (
-            <MenuItem>
-              <Link href="/auth/login" passHref>
-                <Button color="inherit">
-                  Login
-                </Button>
-              </Link>
-            </MenuItem>
+            <>
+              <MenuItem>
+                <Link href="/auth/login" passHref>
+                  <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
+                    Login
+                  </Button>
+                </Link>
+              </MenuItem>
+              <MenuItem>
+                <Link href="/auth/register" passHref>
+                  <Button color="inherit" variant="outlined">
+                    Signup
+                  </Button>
+                </Link>
+              </MenuItem>
+            </>
           )
         }
         {
