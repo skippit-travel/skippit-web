@@ -18,7 +18,7 @@
     "axios": "^0.21.0",
     "formik": "^2.2.1",
     "jsonwebtoken": "^8.5.1",
-    "next": "9.5.5",
+    "next": "10.0.1",
     "node-polyglot": "^2.4.0",
     "prop-types": "^15.7.2",
     "query-string": "^6.13.6",

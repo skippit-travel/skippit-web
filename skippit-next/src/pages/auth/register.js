@@ -28,7 +28,7 @@ const validate = (values) => {
   if (!values.email) errors.email = 'Please type your email!';
   if (!values.firstName) errors.firstName = 'Please type your first name!';
   if (!values.lastName) errors.lastName = 'Please type your last name!';
-  else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) errors.email = 'Invalide email address!';
+  else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) errors.email = 'Invalid email address!';
   if (!values.password) errors.password = 'Please choose a password!';
   if (!values.passwordRepeat) errors.passwordRepeat = 'Please enter your password again!';
   return errors;
@@ -109,7 +109,7 @@ const RegisterPage = () => {
                   variant="outlined"
                 />
                 <AuthFormActions>
-                  <Button type="submit">{t('auth.register.register')}</Button>
+                  <Button type="submit" variant="contained">{t('auth.register.register')}</Button>
                 </AuthFormActions>
               </AuthForm>
             )

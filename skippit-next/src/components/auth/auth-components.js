@@ -5,11 +5,10 @@ const AuthForm = styled.form`
   margin: 2em 0 auto;
   padding: 1em;
   text-align: center;
-  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
 `;
 
 const AuthFormActions = styled.div`
-  margin-top: 1vw;
+  margin-top: 1em;
   text-align: right;
 `;
 

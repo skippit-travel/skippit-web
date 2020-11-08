@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import MuiButton from '@material-ui/core/Button';
+import styled from 'styled-components';
 
 const Button = React.forwardRef(({
   type = 'button', className, onClick, children, variant, style, color, ...props
@@ -18,6 +19,10 @@ const Button = React.forwardRef(({
     {children}
   </MuiButton>
 ));
+
+const TomatoButton = styled(Button)`
+  background-color: red;
+`;
 
 Button.propTypes = {
   type: PropTypes.string,
@@ -38,4 +43,4 @@ Button.defaultProps = {
   color: 'inherit',
 };
 
-export default Button;
+export default TomatoButton;
