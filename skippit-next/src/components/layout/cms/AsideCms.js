@@ -1,33 +1,36 @@
-import React from 'react';
 import PropTypes from 'prop-types';
 import { mediaQueries } from 'utils';
-import Link from 'next/link';
-import StyledLink from 'components/general/link/StyledLink';
+import NavLink from 'components/general/link/NavLink';
 import styled from 'styled-components';
 
 const AsideCmsSC = styled.aside`
-  border-right:1px solid rgba(240,240,240,.2);
   ${mediaQueries.desktop`padding:20px 0px;`}
   ${mediaQueries.xldesktop`padding:20px 0px;`}
 `;
 const MenuItemSC = styled.li`
   padding:2px 0;
+  &:not(:last-child) {
+    border-bottom: 1px solid #efefef;
+  }
 `;
-const MenuLinkSC = styled(StyledLink)`
+const NavLinkSC = styled(NavLink)`
   display:block;
-  ${mediaQueries.desktop`padding:10px 15px;`}
-  ${mediaQueries.xldesktop`padding:10px 25px;`}
+  ${mediaQueries.desktop`padding:15px 15px;`}
+  ${mediaQueries.xldesktop`padding:20px 25px;`}
   :hover {
     background: #f9f9f9;
+  }
+  &.active {
+    border-right: 6px solid lightblue;
   }
 `;
 
 const AsideCms = ({ className }) => (
   <AsideCmsSC className={className}>
     <ul>
-      <MenuItemSC><MenuLinkSC href="/cms/areas">Areas</MenuLinkSC></MenuItemSC>
-      <MenuItemSC><MenuLinkSC href="/cms/area-groups">Area Groups</MenuLinkSC></MenuItemSC>
-      <MenuItemSC><MenuLinkSC href="/cms/users">Users</MenuLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/areas">Areas</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/area-groups">Area Groups</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/users">Users</NavLinkSC></MenuItemSC>
     </ul>
   </AsideCmsSC>
 );
