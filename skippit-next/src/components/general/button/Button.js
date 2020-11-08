@@ -20,8 +20,9 @@ const Button = React.forwardRef(({
   </MuiButton>
 ));
 
-const TomatoButton = styled(Button)`
-  background-color: red;
+const StyledButton = styled(Button)`
+  background-color: ${(props) => props.color === 'primary' && props.theme.palette.primary.main};
+  width: ${(props) => props.fullWidth && '100%'};
 `;
 
 Button.propTypes = {
@@ -43,4 +44,4 @@ Button.defaultProps = {
   color: 'inherit',
 };
 
-export default TomatoButton;
+export default StyledButton;

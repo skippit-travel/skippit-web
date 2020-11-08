@@ -1,18 +1,19 @@
 import React, { useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { accessToken, useRedirectAuthenticated } from 'auth';
-import { Field, Formik } from 'formik';
+import { Formik } from 'formik';
+import { TextField, PasswordField } from 'components/form/fields';
 import { Button } from 'components/general/button';
-import { InputField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 import Typography from 'components/general/typography/Typography';
-import { withStyles } from '@material-ui/core/styles';
 
 const LoginSC = styled.div`
   width: 100%;
-  max-width: 500px;
+  ${(props) => props.theme.breakpoints.tablet`
+    width: 500px;
+  `}
 `;
 
 function validate(values) {
@@ -30,8 +31,6 @@ export default function Login() {
     accessToken(values.username, values.password);
   }, []);
 
-  console.log(withStyles());
-
   return (
     <LayoutDefault>
       <LoginSC>
@@ -46,22 +45,22 @@ export default function Login() {
           {
             ({ handleSubmit }) => (
               <AuthForm onSubmit={handleSubmit}>
-                <Field
+                <TextField
                   type="email"
                   name="username"
                   label={t('auth.login.email')}
                   placeholder={t('auth.login.email')}
-                  component={InputField}
+                  variant="outlined"
                 />
-                <Field
+                <PasswordField
                   type="password"
                   name="password"
                   label={t('auth.login.password')}
                   placeholder={t('auth.login.password')}
-                  component={InputField}
+                  variant="outlined"
                 />
                 <AuthFormActions>
-                  <Button type="submit" variant="contained">{t('auth.login.login')}</Button>
+                  <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
                 </AuthFormActions>
               </AuthForm>
             )

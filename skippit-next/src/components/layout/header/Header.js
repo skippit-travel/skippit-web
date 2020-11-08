@@ -1,9 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
 import Button from 'components/general/button/Button';
+import Modal from 'components/layout/modal/Modal';
 import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
 const HeaderCont = styled.header`
@@ -45,16 +45,27 @@ const MenuItem = styled.li`
   padding: 0 5px;
 `;
 
-const Header = ({ isAuthenticated, onLogout }) => (
-  <HeaderCont className="header">
-    <div className="header__logo">
-      <Link href="/">
-        Skippit
-      </Link>
-    </div>
-    <div className="header__menu">
-      <MenuUl>
-        {
+const Header = ({ isAuthenticated, onLogout }) => {
+  const [modalVisibility, setModalVisibility] = useState(false);
+
+  const handleSignupClick = () => {
+    setModalVisibility(true);
+  };
+
+  const handleClose = () => {
+    setModalVisibility(false);
+  };
+
+  return (
+    <HeaderCont className="header">
+      <div className="header__logo">
+        <Link href="/">
+          Skippit
+        </Link>
+      </div>
+      <div className="header__menu">
+        <MenuUl>
+          {
           !isAuthenticated
           && (
             <>
@@ -66,16 +77,14 @@ const Header = ({ isAuthenticated, onLogout }) => (
                 </Link>
               </MenuItem>
               <MenuItem>
-                <Link href="/auth/register" passHref>
-                  <Button color="inherit" variant="outlined">
-                    Signup
-                  </Button>
-                </Link>
+                <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
+                  Signup
+                </Button>
               </MenuItem>
             </>
           )
         }
-        {
+          {
           isAuthenticated
           && (
             <MenuItem>
@@ -88,11 +97,12 @@ const Header = ({ isAuthenticated, onLogout }) => (
             </MenuItem>
           )
         }
-      </MenuUl>
-      <MuiAppBar />
-    </div>
-  </HeaderCont>
-);
+        </MenuUl>
+      </div>
+      <Modal visible={modalVisibility} handleClose={handleClose} />
+    </HeaderCont>
+  );
+};
 
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,

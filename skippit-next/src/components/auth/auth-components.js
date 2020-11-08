@@ -8,7 +8,6 @@ const AuthForm = styled.form`
 `;
 
 const AuthFormActions = styled.div`
-  margin-top: 1em;
   text-align: right;
 `;
 

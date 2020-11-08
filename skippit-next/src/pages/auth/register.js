@@ -11,7 +11,9 @@ import Typography from 'components/general/typography/Typography';
 
 const RegisterPageSC = styled.div`
   width: 100%;
-  max-width: 500px;
+  ${(props) => props.theme.breakpoints.tablet`
+    width: 500px;
+  `}
 `;
 
 const InitialValues = {
@@ -109,7 +111,7 @@ const RegisterPage = () => {
                   variant="outlined"
                 />
                 <AuthFormActions>
-                  <Button type="submit" variant="contained">{t('auth.register.register')}</Button>
+                  <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.register.register')}</Button>
                 </AuthFormActions>
               </AuthForm>
             )
