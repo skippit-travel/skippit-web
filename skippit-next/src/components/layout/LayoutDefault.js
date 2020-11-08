@@ -19,11 +19,8 @@ const MainSc = styled.main`
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  ${(props) => props.theme.breakpoints.xldesktop`
-    padding: 0;
-    width: 1280px;
-    margin: 0 auto;
-  `}
+  max-width: 1280px;
+  margin: 0 auto;
 `;
 
 const LayoutDefault = ({ title, children }) => {
