@@ -1,13 +1,15 @@
-import React from 'react';
-
-import Button from 'components/general/button/Button';
+import { forwardRef } from 'react';
+import PropTypes from 'prop-types';
+import Button from 'components/general/button';
 import Dialog from '@material-ui/core/Dialog';
 import DialogActions from '@material-ui/core/DialogActions';
 import DialogTitle from '@material-ui/core/DialogTitle';
 import Slide from '@material-ui/core/Slide';
 import { useRouter } from 'next/router';
 
-const Transition = React.forwardRef((props, ref) => <Slide direction="up" ref={ref} {...props} />);
+const Transition = forwardRef((props, ref) => (
+  <Slide direction="up" ref={ref} {...props} />
+));
 
 const Modal = ({ visible, handleClose }) => {
   const router = useRouter();
@@ -36,6 +38,11 @@ const Modal = ({ visible, handleClose }) => {
       </DialogActions>
     </Dialog>
   );
+};
+
+Modal.propTypes = {
+  visible: PropTypes.bool.isRequired,
+  handleClose: PropTypes.func.isRequired,
 };
 
 export default Modal;
