@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
-import MuiAppBar from '@material-ui/core/AppBar';
 import styled from 'styled-components';
 import Button from 'components/general/button/Button';
+import Modal from 'components/layout/modal/Modal';
+import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
 const HeaderCont = styled.header`
   padding: 2em;
@@ -42,38 +43,48 @@ const MenuUl = styled.ul`
 
 const MenuItem = styled.li`
   padding: 0 5px;
-  .active {
-    border-bottom: 2px solid #1e90ff;
-  }
-  a {
-    :hover {
-      border-bottom: 2px solid #1e90ff;
-    }
-  }
 `;
 
-const Header = ({ isAuthenticated, onLogout }) => (
-  <HeaderCont className="header">
-    <div className="header__logo">
-      <Link href="/">
-        Skippit
-      </Link>
-    </div>
-    <div className="header__menu">
-      <MenuUl>
-        {
+const Header = ({ isAuthenticated, onLogout }) => {
+  const [modalVisibility, setModalVisibility] = useState(false);
+
+  const handleSignupClick = () => {
+    setModalVisibility(true);
+  };
+
+  const handleClose = () => {
+    setModalVisibility(false);
+  };
+
+  return (
+    <HeaderCont className="header">
+      <div className="header__logo">
+        <Link href="/">
+          Skippit
+        </Link>
+      </div>
+      <div className="header__menu">
+        <MenuUl>
+          {
           !isAuthenticated
           && (
-            <MenuItem>
-              <Link href="/auth/login" passHref>
-                <Button color="inherit">
-                  Login
+            <>
+              <MenuItem>
+                <Link href="/auth/login" passHref>
+                  <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
+                    Login
+                  </Button>
+                </Link>
+              </MenuItem>
+              <MenuItem>
+                <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
+                  Signup
                 </Button>
-              </Link>
-            </MenuItem>
+              </MenuItem>
+            </>
           )
         }
-        {
+          {
           isAuthenticated
           && (
             <MenuItem>
@@ -86,11 +97,12 @@ const Header = ({ isAuthenticated, onLogout }) => (
             </MenuItem>
           )
         }
-      </MenuUl>
-      <MuiAppBar />
-    </div>
-  </HeaderCont>
-);
+        </MenuUl>
+      </div>
+      <Modal visible={modalVisibility} handleClose={handleClose} />
+    </HeaderCont>
+  );
+};
 
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,

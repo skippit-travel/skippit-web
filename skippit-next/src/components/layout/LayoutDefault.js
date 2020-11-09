@@ -15,14 +15,15 @@ const HeaderSc = styled(Header)``;
 const FooterSc = styled(Footer)``;
 const MainSc = styled.main`
   flex: 1;
-  padding: 2em;
+  padding: 2em 1em;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  ${(props) => props.theme.breakpoints.xldesktop`
-    padding: 0;
-    width: 1280px;
-    margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  ${(props) => props.theme.breakpoints.tablet`
+    padding: 2em;
   `}
 `;
 

@@ -5,6 +5,7 @@ import IdTokenContext from 'auth/IdTokenContext';
 import { useInitializeAuth } from 'auth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
 import { ThemeProvider } from 'styled-components';
+import { StylesProvider } from '@material-ui/core/styles';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
@@ -24,11 +25,13 @@ export default function App({ Component, pageProps }) {
     <I18nContext.Provider value={i18n}>
       <JwtContext.Provider value={jwt}>
         <IdTokenContext.Provider value={idToken}>
-          <ThemeProvider theme={theme}>
-            <GlobalStyle />
-            <Component {...pageProps} />
-            <Loading />
-          </ThemeProvider>
+          <StylesProvider injectFirst>
+            <ThemeProvider theme={theme}>
+              <GlobalStyle />
+              <Component {...pageProps} />
+              <Loading />
+            </ThemeProvider>
+          </StylesProvider>
         </IdTokenContext.Provider>
       </JwtContext.Provider>
     </I18nContext.Provider>

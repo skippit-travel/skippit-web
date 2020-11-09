@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import MuiButton from '@material-ui/core/Button';
+import styled from 'styled-components';
 
 const Button = React.forwardRef(({
-  type = 'button', className, onClick, children, variant, style, color,
+  type = 'button', className, onClick, children, variant, style, color, ...props
 }, ref) => (
   <MuiButton
     variant={variant}
@@ -13,10 +14,16 @@ const Button = React.forwardRef(({
     onClick={onClick}
     color={color}
     ref={ref}
+    {...props}
   >
     {children}
   </MuiButton>
 ));
+
+const StyledButton = styled(Button)`
+  background-color: ${(props) => props.color === 'primary' && props.theme.palette.primary.main};
+  width: ${(props) => props.fullWidth && '100%'};
+`;
 
 Button.propTypes = {
   type: PropTypes.string,
@@ -33,8 +40,8 @@ Button.defaultProps = {
   style: {},
   onClick: () => {},
   children: '',
-  variant: 'outlined',
+  variant: undefined,
   color: 'inherit',
 };
 
-export default Button;
+export default StyledButton;

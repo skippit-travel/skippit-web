@@ -1,17 +1,19 @@
 import React, { useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { accessToken, withAuthRedirect } from 'auth';
-import { Field, Formik } from 'formik';
+import { Formik } from 'formik';
+import { TextField, PasswordField } from 'components/form/fields';
 import { Button } from 'components/general/button';
-import { InputField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import { AuthForm, AuthFormTitle, AuthFormActions } from 'components/auth/auth-components';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
+import Typography from 'components/general/typography/Typography';
 
 const LoginSC = styled.div`
-  display: flex;
-  align-items: center;
-  height: 100%;
+  width: 100%;
+  ${(props) => props.theme.breakpoints.tablet`
+    width: 500px;
+  `}
 `;
 
 function validate(values) {
@@ -31,6 +33,9 @@ function Login() {
   return (
     <LayoutDefault>
       <LoginSC>
+        <Typography color="inherit" align="center" variant="h3" marked="center">
+          {t('auth.login.title')}
+        </Typography>
         <Formik
           initialValues={{ username: '', password: '' }}
           validate={validate}
@@ -39,23 +44,22 @@ function Login() {
           {
             ({ handleSubmit }) => (
               <AuthForm onSubmit={handleSubmit}>
-                <AuthFormTitle>{t('auth.login.title')}</AuthFormTitle>
-                <Field
+                <TextField
                   type="email"
                   name="username"
                   label={t('auth.login.email')}
                   placeholder={t('auth.login.email')}
-                  component={InputField}
+                  variant="outlined"
                 />
-                <Field
+                <PasswordField
                   type="password"
                   name="password"
                   label={t('auth.login.password')}
                   placeholder={t('auth.login.password')}
-                  component={InputField}
+                  variant="outlined"
                 />
                 <AuthFormActions>
-                  <Button type="submit">{t('auth.login.login')}</Button>
+                  <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
                 </AuthFormActions>
               </AuthForm>
             )
