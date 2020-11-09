@@ -1,4 +1,3 @@
-import React from 'react';
 import PropTypes from 'prop-types';
 import ReactTable from 'react-table-6';
 import 'react-table-6/react-table.css';
