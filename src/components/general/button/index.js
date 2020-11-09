@@ -1,6 +1,5 @@
-import Button from './button';
-import ButtonLink from './button-link';
-import SearchButton from './search-button';
+import Button from 'components/general/button/Button';
+import ButtonLink from 'components/general/button/ButtonLink';
+import SearchButton from 'components/general/button/SearchButton';
 
-export default Button;
 export { Button, ButtonLink, SearchButton };

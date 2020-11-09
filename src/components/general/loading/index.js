@@ -1,5 +1,5 @@
-import { loadingService } from './loading-service';
-import Loading from './loading';
+import Loading from './Loading';
+import { loadingService } from './LoadingService';
 
 export default Loading;
-export { Loading, loadingService };
+export { loadingService };

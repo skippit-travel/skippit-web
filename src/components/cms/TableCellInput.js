@@ -1,6 +1,6 @@
+import React, { PureComponent } from 'react';
 import isEmpty from 'lodash/isEmpty';
 import cloneDeep from 'lodash/cloneDeep';
-import React, { PureComponent } from 'react';
 
 class TableCellInput extends PureComponent {
 
@@ -33,12 +33,14 @@ class TableCellInput extends PureComponent {
 		this.setState({cellValue: e.target.value});
 	}
 
-	onBlur(e) {
+	onBlurLocal(e) {
 		this.setState({ editing: false });
-		const { cellInfo, data, setData } = this.props;
-		const newData = cloneDeep(data);
-		newData[cellInfo.index][cellInfo.column.id] = e.target.value;
-		setData(newData);
+		const { cellInfo, onBlur } = this.props;
+		onBlur(data => {
+			const newData = cloneDeep(data);
+			newData[cellInfo.index][cellInfo.column.id] = e.target.value;
+			return newData
+		});
 	}
 
 	render() {
@@ -49,7 +51,7 @@ class TableCellInput extends PureComponent {
 				// value={this.state.cellValue}
 				defaultValue={this.state.cellValue}
 				onChange={e => this.onChange(e)}
-				onBlur={e => this.onBlur(e)}
+				onBlur={e => this.onBlurLocal(e)}
 				style={{width:'100%', height:'100%', border:'1px solid rgba(0,0,0,0.1)'}} />
 			: <div onClick={() => this.onFocus()} style={{width:'100%', height:'100%'}}>{value}</div>
 	}

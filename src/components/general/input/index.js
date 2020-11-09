@@ -1,3 +1,3 @@
-import SelectInput from './SelectInput';
+import SelectInput from 'components/general/input/SelectInput';
 
 export { SelectInput };

@@ -1,10 +1,6 @@
-import Globals from 'utils/Globals';
-import Paths from './Paths';
-import AuthUtils from 'utils/AuthUtils';
-import DateUtils from 'utils/DateUtils';
-import CommonsUtils from './CommonsUtils';
-import BusinessAccountTypes from './BusinessAccountTypes';
-import FileUtils from './FileUtils';
+import Globals from './Globals';
 import mediaQueries from './media-queries';
+import { STATUSES } from './common-utils';
 
-export { Globals, Paths, AuthUtils, DateUtils, CommonsUtils, BusinessAccountTypes, FileUtils, mediaQueries };
+export { Globals, mediaQueries };
+export { STATUSES };
