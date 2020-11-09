@@ -31,17 +31,16 @@ class AjaxService {
       AuthUtils.refreshPromise = null;
     }
 
-    let json;
+    let res;
     try {
-      const res = await axios(configNew);
-      json = await res.data;
+      res = await axios(configNew);
     } catch (error) {
       console.log(error);
       throw error;
     } finally {
       if (showLoading) loadingService.hide();
     }
-    return json;
+    return res;
   }
 
   async get(call, params, config) {
