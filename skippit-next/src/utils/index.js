@@ -1,8 +1,6 @@
-import AuthUtils from './AuthUtils';
-import mediaQueries from './media-queries';
-import CommonUtils from './CommonUtils';
 import Globals from './Globals';
+import mediaQueries from './media-queries';
+import { STATUSES } from './common-utils';
 
-export {
-  AuthUtils, mediaQueries, CommonUtils, Globals,
-};
+export { Globals, mediaQueries };
+export { STATUSES };

@@ -1,27 +1,31 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { Permission, withAuth, useAuthenticated, logout } from 'auth';
+import { useAuthenticated, logout } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
+import AsideCms from 'components/layout/cms/AsideCms';
 import styled from 'styled-components';
 
 const LayoutCmsSC = styled.div`
   height: 100vh;
   display: grid;
-  grid-template-columns: 250px 1fr 250px;
+  grid-template-columns: 250px 1fr;
   grid-template-rows: 50px 1fr;
 `;
-const HeaderSc = styled(Header)`
+const HeaderSC = styled(Header)`
   grid-row:1;
-  grid-column:1/4;
+  grid-column:1/3;
 `;
-const FooterSc = styled(Footer)``;
-// const AsideSc = styled(AsideCms)`
-//   grid-row:2;
-//   grid-column:1;
-// `;
-const MainSc = styled.main`
+const FooterSC = styled(Footer)`
+  grid-row:3;
+  grid-column:1/3;
+`;
+const AsideSC = styled(AsideCms)`
+  grid-row:2;
+  grid-column:1;
+`;
+const MainSC = styled.main`
   grid-row:2;
   grid-column:2/4;
   padding:20px 40px;
@@ -38,25 +42,25 @@ const LayoutCms = ({ title, children }) => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <HeaderSc
+      <HeaderSC
         isAuthenticated={isAuthenticated}
         onLogout={logout}
       />
-      {/*<CmsAside />*/}
-      <MainSc>
+      <AsideSC />
+      <MainSC>
         {children}
-      </MainSc>
-      <FooterSc />
+      </MainSC>
+      <FooterSC />
     </LayoutCmsSC>
   );
 };
 
 LayoutCms.propTypes = {
   title: PropTypes.string,
-  children: PropTypes.element.isRequired,
+  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
 };
 LayoutCms.defaultProps = {
   title: 'Skippit',
 };
 
-export default withAuth(LayoutCms, [Permission.ADMIN_AUTHORITY]);
+export default LayoutCms;

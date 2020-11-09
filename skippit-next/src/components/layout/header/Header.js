@@ -45,7 +45,7 @@ const MenuItem = styled.li`
   padding: 0 5px;
 `;
 
-const Header = ({ isAuthenticated, onLogout }) => {
+const Header = ({ isAuthenticated, onLogout, className }) => {
   const [modalVisibility, setModalVisibility] = useState(false);
 
   const handleSignupClick = () => {
@@ -57,7 +57,7 @@ const Header = ({ isAuthenticated, onLogout }) => {
   };
 
   return (
-    <HeaderCont className="header">
+    <HeaderCont className={className}>
       <div className="header__logo">
         <Link href="/">
           Skippit
@@ -84,7 +84,7 @@ const Header = ({ isAuthenticated, onLogout }) => {
             </>
           )
         }
-          {
+        {
           isAuthenticated
           && (
             <MenuItem>
@@ -107,9 +107,11 @@ const Header = ({ isAuthenticated, onLogout }) => {
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,
   onLogout: PropTypes.func.isRequired,
+  className: PropTypes.string,
 };
 Header.defaultProps = {
   isAuthenticated: false,
+  className: '',
 };
 
 export default Header;
