@@ -15,21 +15,21 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, onChange, sho
     <Select
       {...other}
       onChange={onChange}
-      input={<Input id={name}/>}
-      inputProps={{id: name, name}}
-      MenuProps={{PaperProps: {style: {maxHeight: 400}}}}
+      input={<Input id={name} />}
+      inputProps={{ id: name, name }}
+      MenuProps={{ PaperProps: { style: { maxHeight: 400 } } }}
       renderValue={
         other.multiple
           ? (
             selected => (
               <div>
                 {
-                  selected.map(value =>
+                  selected.map(value => (
                     <Chip
                       key={value}
                       label={options.filter(opt => opt[valueProp] === value)[0][labelProp]}
                     />
-                  )
+                  ))
                 }
               </div>
             )
@@ -38,14 +38,14 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, onChange, sho
       }
     >
       {
-        options.map(option =>
+        options.map(option => (
           <MenuItem
             key={option[valueProp]}
             value={option[valueProp]}
           >
             {option[labelProp]}
           </MenuItem>
-        )
+        ))
       }
     </Select>
   </FormControl>
