@@ -88,12 +88,12 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
           isAuthenticated
           && (
             <MenuItem>
-              <button
+              <Button
                 type="button"
                 onClick={onLogout}
               >
                 Logout
-              </button>
+              </Button>
             </MenuItem>
           )
         }
