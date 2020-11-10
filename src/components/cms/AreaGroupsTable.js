@@ -4,7 +4,7 @@ import cloneDeep from 'lodash/cloneDeep';
 import { STATUSES } from 'utils';
 import ReactTable from 'react-table-6';
 import Button from 'components/general/button';
-import { SelectInput } from 'components/general/input';
+import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/TableCellInput';
 import 'react-table-6/react-table.css';
 
