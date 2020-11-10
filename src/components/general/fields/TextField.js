@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import { SkippitText } from 'components/form/inputs';
+import { SkippitText } from 'components/general/inputs';
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
@@ -12,6 +12,7 @@ const FormikText = ({ field, form: { touched, errors }, ...props }) => {
     />
   );
 };
+
 FormikText.propTypes = {
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,

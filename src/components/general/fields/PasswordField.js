@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import { SkippitPassword } from 'components/form/inputs';
+import { SkippitPassword } from 'components/general/inputs';
 
 const FormikPassword = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
@@ -12,6 +12,7 @@ const FormikPassword = ({ field, form: { touched, errors }, ...props }) => {
     />
   );
 };
+
 FormikPassword.propTypes = {
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,

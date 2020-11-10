@@ -1,4 +1,4 @@
-import TextField from 'components/form/fields/TextField';
-import PasswordField from 'components/form/fields/PasswordField';
+import TextField from 'components/general/fields/TextField';
+import PasswordField from 'components/general/fields/PasswordField';
 
 export { TextField, PasswordField };
