@@ -35,6 +35,23 @@ export default {
   'auth.login.login': 'Login',
 
   //
+  // Skipper Profile Listing
+  //
+  'business.listing.profile.aside.basics': 'Basics',
+  'business.listing.profile.aside.photo': 'Photo',
+  'business.listing.profile.aside.details': 'Details',
+  'business.listing.profile.aside.licence': 'Licence',
+  'business.listing.profile.back': 'Back',
+  'business.listing.profile.next': 'Next',
+  'business.listing.profile.skip': 'Skip',
+  'business.listing.profile.bio': 'Bio',
+  'business.listing.profile.phone': 'Phone',
+  'business.listing.profile.birthday': 'Birthday',
+  'business.listing.profile.photo.dropzone': 'Drag &apos;n&apos; drop some files here, or click to select files',
+  'business.listing.profile.licence': 'Licence',
+  'business.listing.profile.licence.dropzone': 'Drag &apos;n&apos; drop some files here, or click to select files',
+
+  //
   // User
   //
   'user.email': 'Email',

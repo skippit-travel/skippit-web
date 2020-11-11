@@ -4,8 +4,10 @@ import I18nContext from 'i18n/i18n-context';
 import IdTokenContext from 'auth/IdTokenContext';
 import { useInitializeAuth } from 'auth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
-import { ThemeProvider } from 'styled-components';
+import DateFnsUtils from '@date-io/date-fns';
 import { StylesProvider } from '@material-ui/core/styles';
+import { ThemeProvider } from 'styled-components';
+import { MuiPickersUtilsProvider } from '@material-ui/pickers';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
@@ -27,9 +29,11 @@ export default function App({ Component, pageProps }) {
         <IdTokenContext.Provider value={idToken}>
           <StylesProvider injectFirst>
             <ThemeProvider theme={theme}>
-              <GlobalStyle />
-              <Component {...pageProps} />
-              <Loading />
+              <MuiPickersUtilsProvider utils={DateFnsUtils}>
+                <GlobalStyle />
+                <Component {...pageProps} />
+                <Loading />
+              </MuiPickersUtilsProvider>
             </ThemeProvider>
           </StylesProvider>
         </IdTokenContext.Provider>

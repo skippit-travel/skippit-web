@@ -6,28 +6,30 @@ import MenuItem from '@material-ui/core/MenuItem';
 import FormControl from '@material-ui/core/FormControl';
 import Select from '@material-ui/core/Select';
 import Chip from '@material-ui/core/Chip';
+import FormHelperText from '@material-ui/core/FormHelperText';
 
-const SelectInput = ({ name, label, options, labelProp, valueProp, onChange, showLabel, className, ...other }) => (
-  <FormControl>
+const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple }) => (
+  <FormControl error={!!error}>
     {
       showLabel && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
     <Select
-      {...other}
+      value={value}
+      onBlur={onBlur}
       onChange={onChange}
       input={<Input id={name} />}
       inputProps={{ id: name, name }}
       MenuProps={{ PaperProps: { style: { maxHeight: 400 } } }}
       renderValue={
-        other.multiple
+        multiple
           ? (
             selected => (
               <div>
                 {
-                  selected.map(value => (
+                  selected.map(selectValue => (
                     <Chip
-                      key={value}
-                      label={options.filter(opt => opt[valueProp] === value)[0][labelProp]}
+                      key={selectValue}
+                      label={options.filter(opt => opt[valueProp] === selectValue)[0][labelProp]}
                     />
                   ))
                 }
@@ -48,6 +50,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, onChange, sho
         ))
       }
     </Select>
+    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
 );
 
@@ -57,15 +60,21 @@ SelectInput.propTypes = {
   options: PropTypes.array.isRequired,
   labelProp: PropTypes.string,
   valueProp: PropTypes.string,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object]).isRequired,
+  error: PropTypes.string,
+  onBlur: PropTypes.func,
   onChange: PropTypes.func.isRequired,
   showLabel: PropTypes.bool,
-  className: PropTypes.string,
+  multiple: PropTypes.bool,
 };
+
 SelectInput.defaultProps = {
   labelProp: 'label',
   valueProp: 'value',
+  error: '',
+  onBlur: () => {},
   showLabel: true,
-  className: '',
+  multiple: false,
 };
 
 export default SelectInput;
