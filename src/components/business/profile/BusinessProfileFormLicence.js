@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import useI18n from 'i18n/useI18n';
+import { PhotoType } from 'utils/common-utils';
 import { Formik, Form } from 'formik';
 import { SelectField } from 'components/general/fields';
 import Dropzone from 'react-dropzone';
@@ -13,53 +13,54 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormLicence = ({ data, licences, onDrop, onDelete, onBack, onSkip, onSubmit }) => {
-  const { t } = useI18n();
-  return (
-    <Formik
-      initialValues={data}
-      validate={validate}
-      onSubmit={onSubmit}
-      enableReinitialize
-    >
-      {
-        ({ values, setFieldValue }) => (
-          <Form>
-            <h1>Licence</h1>
-            {
-              licences && (
-                <SelectField
-                  name="licences"
-                  label={t('business.listing.profile.licence')}
-                  options={licences}
-                  labelProp="descr"
-                  valueProp="id"
-                  multiple
-                />
-              )
-            }
+const BusinessProfileFormLicence = ({ data, licences, onDrop, onDelete, onBack, onSkip, onSubmit, t }) => (
+  <Formik
+    initialValues={data}
+    validate={validate}
+    onSubmit={onSubmit}
+    enableReinitialize
+  >
+    {
+      ({ values, setFieldValue }) => (
+        <Form>
+          <h1>Licence</h1>
+          {
+            licences && (
+              <SelectField
+                name="licences"
+                label={t('business.listing.profile.licence')}
+                options={licences}
+                labelProp="descr"
+                valueProp="id"
+                multiple
+              />
+            )
+          }
 
-            <Dropzone onDrop={onDrop(values, setFieldValue)}>
-              {({ getRootProps, getInputProps }) => (
-                <UploadDropzoneSC {...getRootProps()}>
-                  <input {...getInputProps()} />
-                  <p>{t('business.listing.profile.licence.dropzone')}</p>
-                </UploadDropzoneSC>
-              )}
-            </Dropzone>
+          <Dropzone onDrop={onDrop(PhotoType.LICENCE, values.licencePhotos, setFieldValue)}>
+            {({ getRootProps, getInputProps }) => (
+              <UploadDropzoneSC {...getRootProps()}>
+                <input {...getInputProps()} />
+                <p>{t('business.listing.profile.licence.dropzone')}</p>
+              </UploadDropzoneSC>
+            )}
+          </Dropzone>
 
-            <UploadGallery
-              photos={values.photos}
-              onDelete={id => onDelete(values, id, setFieldValue)}
-            />
+          <UploadGallery
+            photos={values.licencePhotos}
+            onDelete={id => onDelete(values, id, setFieldValue)}
+          />
 
-            <BusinessAccountFormButtons onBack={onBack} onSkip={onSkip} t={t} />
-          </Form>
-        )
-      }
-    </Formik>
-  );
-};
+          <BusinessAccountFormButtons
+            onBack={onBack}
+            onSkip={onSkip}
+            t={t}
+          />
+        </Form>
+      )
+    }
+  </Formik>
+);
 
 BusinessProfileFormLicence.propTypes = {
   data: PropTypes.object.isRequired,
@@ -69,6 +70,7 @@ BusinessProfileFormLicence.propTypes = {
   onBack: PropTypes.func.isRequired,
   onSkip: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 export default BusinessProfileFormLicence;

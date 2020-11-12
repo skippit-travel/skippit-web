@@ -13,16 +13,19 @@ const BusinessProfileListingWizardAside = ({ className }) => {
     <AsideSC className={className}>
       <AsideUlSC>
         <AsideLiSC>
-          <Link href="/business/profile/basics">{t('business.listing.profile.aside.basics')}</Link>
+          <Link href="/business/profile/listing/basics">{t('business.listing.profile.aside.basics')}</Link>
         </AsideLiSC>
         <AsideLiSC>
-          <Link href="/business/profile/photo">{t('business.listing.profile.aside.photo')}</Link>
+          <Link href="/business/profile/listing/photo">{t('business.listing.profile.aside.photo')}</Link>
         </AsideLiSC>
         <AsideLiSC>
-          <Link href="/business/profile/details">{t('business.listing.profile.aside.details')}</Link>
+          <Link href="/business/profile/listing/details">{t('business.listing.profile.aside.details')}</Link>
         </AsideLiSC>
         <AsideLiSC>
-          <Link href="/business/profile/licence">{t('business.listing.profile.aside.licence')}</Link>
+          <Link href="/business/profile/listing/licence">{t('business.listing.profile.aside.licence')}</Link>
+        </AsideLiSC>
+        <AsideLiSC>
+          <Link href="/business/profile/listing/availability">{t('business.listing.profile.aside.availability')}</Link>
         </AsideLiSC>
       </AsideUlSC>
     </AsideSC>

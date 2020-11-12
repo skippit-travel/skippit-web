@@ -49,7 +49,11 @@ const BusinessProfileFormDetails = ({ data, languages, areaGroupsOptions, onBack
             multiple
           />
 
-          <BusinessAccountFormButtons onBack={onBack} onSkip={onSkip} t={t} />
+          <BusinessAccountFormButtons
+            onBack={onBack}
+            onSkip={onSkip}
+            t={t}
+          />
         </Form>
       )
     }

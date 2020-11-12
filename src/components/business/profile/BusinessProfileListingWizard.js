@@ -18,7 +18,7 @@ const BusinessProfileListingWizard = ({ children }) => (
 );
 
 BusinessProfileListingWizard.propTypes = {
-  children: PropTypes.element.isRequired,
+  children: PropTypes.node.isRequired,
 };
 
 export default BusinessProfileListingWizard;
