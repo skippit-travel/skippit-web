@@ -24,6 +24,8 @@ export default function useInitializeAuth() {
           AuthUtils.refreshPromise = null;
           setInitialized(true);
         });
+    } else {
+      setInitialized(true);
     }
 
     // Add listener to localStorage to trigger logout in the non active tabs
