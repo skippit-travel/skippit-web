@@ -13,7 +13,7 @@ const styles = {
 };
 
 const SkippitText = ({
-  type, name, label, placeholder, value, error, onBlur, onChange, classes, variant,
+  type, name, label, placeholder, value, error, onBlur, onChange, classes, variant, autoComplete,
 }) => (
   <FormControl error={!!error} className={classes['input-container']}>
     <InputLabel htmlFor={name} variant={variant}>
@@ -28,6 +28,7 @@ const SkippitText = ({
       onChange={onChange}
       variant={variant}
       label={label}
+      autoComplete={autoComplete}
     />
     { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
@@ -44,6 +45,7 @@ SkippitText.propTypes = {
   onChange: PropTypes.func,
   classes: PropTypes.object,
   variant: PropTypes.string,
+  autoComplete: PropTypes.string,
 };
 
 SkippitText.defaultProps = {
@@ -56,6 +58,7 @@ SkippitText.defaultProps = {
   onChange: () => {},
   classes: {},
   variant: undefined,
+  autoComplete: null,
 };
 
 export default withStyles(styles)(SkippitText);

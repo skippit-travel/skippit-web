@@ -12,7 +12,7 @@ const styles = {
 };
 
 const SkippitPassword = ({
-  name, label, placeholder, value, error, className, onBlur, onChange, classes, variant,
+  name, label, placeholder, value, error, className, onBlur, onChange, classes, variant, autoComplete,
 }) => (
   <div className={`ely-password ${className ?? ''}`}>
     <FormControl error={!!error} className={classes['input-container']}>
@@ -26,6 +26,7 @@ const SkippitPassword = ({
         variant={variant}
         onChange={onChange}
         onBlur={onBlur}
+        autoComplete={autoComplete}
       />
       {error && <FormHelperText className="u-color-problem">{error}</FormHelperText>}
     </FormControl>
@@ -43,7 +44,9 @@ SkippitPassword.propTypes = {
   onChange: PropTypes.func,
   classes: PropTypes.object,
   variant: PropTypes.string,
+  autoComplete: PropTypes.string,
 };
+
 SkippitPassword.defaultProps = {
   label: '',
   placeholder: '',
@@ -53,6 +56,7 @@ SkippitPassword.defaultProps = {
   onChange: () => {},
   classes: {},
   variant: undefined,
+  autoComplete: null,
 };
 
 export default withStyles(styles)(SkippitPassword);
