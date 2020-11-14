@@ -101,7 +101,7 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
         </MenuUl>
       </div>
       <Modal visible={modalVisibility} handleClose={handleClose}>
-        <SignUpModal />
+        <SignUpModal handleClose={handleClose} />
       </Modal>
     </HeaderCont>
   );
