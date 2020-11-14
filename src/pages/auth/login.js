@@ -50,6 +50,7 @@ function Login() {
                   label={t('auth.login.email')}
                   placeholder={t('auth.login.email')}
                   variant="outlined"
+                  autoComplete="username"
                 />
                 <PasswordField
                   type="password"
@@ -57,6 +58,7 @@ function Login() {
                   label={t('auth.login.password')}
                   placeholder={t('auth.login.password')}
                   variant="outlined"
+                  autoComplete="current-password"
                 />
                 <AuthFormActions>
                   <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
