@@ -1,18 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { useRouter } from 'next/router';
 
-const Modal = ({ visible, handleClose, children }) => {
-  const router = useRouter();
-
-  const handleRegisterClick = () => {
-    router.push('/auth/register');
-  };
-
-  return (
-    React.cloneElement(children, { visible, handleClose, handleRegisterClick })
-  );
-};
+const Modal = ({ visible, handleClose, children }) => (
+  React.cloneElement(children, { visible, handleClose })
+);
 
 Modal.propTypes = {
   visible: PropTypes.bool.isRequired,
