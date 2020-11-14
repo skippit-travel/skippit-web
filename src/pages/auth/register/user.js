@@ -96,6 +96,7 @@ const RegisterPage = () => {
                   label={t('auth.register.lastName')}
                   placeholder={t('auth.register.lastName')}
                   variant="outlined"
+                  autoComplete="username"
                 />
                 <PasswordField
                   name="password"
@@ -103,12 +104,14 @@ const RegisterPage = () => {
                   placeholder={t('auth.register.password')}
                   component={PasswordField}
                   variant="outlined"
+                  autoComplete="new-password"
                 />
                 <PasswordField
                   name="passwordRepeat"
                   label={t('auth.register.passwordRepeat')}
                   placeholder={t('auth.register.passwordRepeat')}
                   variant="outlined"
+                  autoComplete="new-password"
                 />
                 <AuthFormActions>
                   <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.register.register')}</Button>
