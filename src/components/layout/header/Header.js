@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Link from 'next/link';
 import styled from 'styled-components';
 import Button from 'components/general/button';
-import SignUpModal from 'components/auth/signupmodal/SignUpModal';
+import SignUpModal from 'components/auth/register/SignUpModal';
 import Modal from 'components/layout/modal/Modal';
 import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
