@@ -5,8 +5,9 @@ import DialogTitle from '@material-ui/core/DialogTitle';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import authUtils from 'utils/auth';
+import Modal from 'components/layout/modal/Modal';
 
-const SignUpModal = ({ handleClose }) => {
+const SignUpModal = ({ visible, handleClose }) => {
   const router = useRouter();
 
   const handleRegisterClick = useCallback((registerType) => {
@@ -17,7 +18,7 @@ const SignUpModal = ({ handleClose }) => {
   }, [router, handleClose]);
 
   return (
-    <>
+    <Modal visible={visible} handleClose={handleClose}>
       <DialogTitle id="alert-dialog-slide-title">What kind of account do you want to create?</DialogTitle>
       <DialogActions>
         <Button onClick={() => handleRegisterClick('user')} color="primary" variant="contained">
@@ -27,12 +28,13 @@ const SignUpModal = ({ handleClose }) => {
           Skipper
         </Button>
       </DialogActions>
-    </>
+    </Modal>
   );
 };
 
 SignUpModal.propTypes = {
   handleClose: PropTypes.func.isRequired,
+  visible: PropTypes.bool.isRequired,
 };
 
 export default SignUpModal;

@@ -4,7 +4,6 @@ import Link from 'next/link';
 import styled from 'styled-components';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';
-import Modal from 'components/layout/modal/Modal';
 import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
 const HeaderCont = styled.header`
@@ -100,9 +99,7 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
         }
         </MenuUl>
       </div>
-      <Modal visible={modalVisibility} handleClose={handleClose}>
-        <SignUpModal handleClose={handleClose} />
-      </Modal>
+      <SignUpModal visible={modalVisibility} handleClose={handleClose} />
     </HeaderCont>
   );
 };
