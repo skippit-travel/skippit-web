@@ -1,0 +1,80 @@
+import { useState, useCallback } from 'react';
+import useI18n from 'i18n/useI18n';
+import { withAuthRedirect } from 'auth';
+import { Backend, ajaxService } from 'actions';
+import { Formik } from 'formik';
+import Button from 'components/general/button';
+import { TextField } from 'components/general/fields';
+import LayoutDefault from 'components/layout/LayoutDefault';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
+import styled from 'styled-components';
+import Typography from 'components/general/typography/Typography';
+
+const LoginSC = styled.div`
+  width: 100%;
+  ${(props) => props.theme.breakpoints.tablet`
+    width: 500px;
+  `}
+`;
+
+function validate(values) {
+  const errors = {};
+  if (!values.username) errors.username = 'Please type your email!';
+  return errors;
+}
+
+function ForgotPasswordPage() {
+  const { t } = useI18n();
+  const [success, setSuccess] = useState(false);
+
+  const onSubmit = useCallback((values) => {
+    ajaxService.post(Backend.FORGOT_PASSWORD, values.username)
+      .then(() => setSuccess(true));
+  }, []);
+
+  return (
+    <LayoutDefault>
+      <LoginSC>
+        <Typography color="inherit" align="center" variant="h3" marked="center">
+          {t('auth.forgot.title')}
+        </Typography>
+        {
+          !success && (
+            <Formik
+              initialValues={{ username: '' }}
+              validate={validate}
+              onSubmit={onSubmit}
+            >
+              {
+                ({ handleSubmit }) => (
+                  <AuthForm onSubmit={handleSubmit}>
+                    <TextField
+                      type="email"
+                      name="username"
+                      label={t('auth.forgot.email')}
+                      placeholder={t('auth.forgot.email')}
+                      variant="outlined"
+                      autoComplete="username"
+                    />
+                    <AuthFormActions>
+                      <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.forgot.submit')}</Button>
+                    </AuthFormActions>
+                  </AuthForm>
+                )
+              }
+            </Formik>
+          )
+        }
+        {
+          success && (
+            <div>
+              <p>{t('auth.forgot.success')}</p>
+            </div>
+          )
+        }
+      </LoginSC>
+    </LayoutDefault>
+  );
+}
+
+export default withAuthRedirect(ForgotPasswordPage);

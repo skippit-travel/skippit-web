@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { accessToken, withAuthRedirect } from 'auth';
 import { Formik } from 'formik';
+import Link from 'next/link';
 import Button from 'components/general/button';
 import { TextField, PasswordField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -62,6 +63,7 @@ function Login() {
                 />
                 <AuthFormActions>
                   <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
+                  <Link href="/auth/forgot">Forgot password</Link>
                 </AuthFormActions>
               </AuthForm>
             )
