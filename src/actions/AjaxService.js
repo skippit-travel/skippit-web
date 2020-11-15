@@ -10,15 +10,20 @@ function getParams(params) {
     return [params, {}];
   }
   const { path, ...other } = params;
-  return [path || '', other || {}];
+  return [path ? `/${path}` : '', other ?? {}];
 }
 
 class AjaxService {
-  async ajax({ showLoading = true, ...config }) {
+  async ajax({ url, params, showLoading = true, ...config }) {
     if (showLoading) loadingService.show();
-    // TODO: not sure if we need this here
-    // const configNew = AuthUtils.setAxiosAuthHeader(config);
-    const configNew = config;
+    const [pathParam, queryParams] = getParams(params);
+    const configLocal = {
+      ...config,
+      url: `${url}${pathParam}`,
+      params: queryParams,
+      paramsSerializer: p => qs.stringify(p),
+      headers: { 'Content-Type': config.contentType ?? 'application/json' },
+    };
 
     // If there is no pending refresh promise and there is an existing access token but is expired
     if (!AuthUtils.refreshPromise && !!AuthUtils.service?.accessToken && AuthUtils.isTokenExpired()) {
@@ -33,7 +38,7 @@ class AjaxService {
 
     let res;
     try {
-      res = await axios(configNew);
+      res = await axios(configLocal);
     } catch (error) {
       console.log(error);
       throw error;
@@ -44,52 +49,19 @@ class AjaxService {
   }
 
   async get(call, params, config) {
-    const [pathParam, queryParams] = getParams(params);
-    return this.ajax({
-      ...config,
-      method: 'get',
-      url: `${call.url}/${pathParam}`,
-      params: queryParams,
-      paramsSerializer: params => qs.stringify(params),
-    });
+    return this.ajax({ method: 'get', url: call.url, ...config });
   }
 
   async post(call, data, config) {
-    return this.ajax({
-      url: call.url, method: 'post', data, ...config
-    });
+    return this.ajax({ method: 'post', url: call.url, data, ...config });
   }
 
   async put(call, data, config) {
-    return this.ajax({
-      url: call.url, method: 'put', data, ...config
-    });
+    return this.ajax({ method: 'put', url: call.url, data, ...config });
   }
 
   async delete(call, params, config) {
-    const [pathParam, queryParams] = getParams(params);
-    return this.ajax({
-      ...config,
-      method: 'delete',
-      url: `${call.url}/${pathParam}`,
-      params: queryParams,
-      paramsSerializer: params => qs.stringify(params),
-    });
-  }
-
-  async batch(calls, config = {}) {
-    const { showLoading = true } = config;
-    if (showLoading) loadingService.show();
-    const promises = calls.map(call => this.ajax({
-      ...call, url: call.call.url, showLoading: false,
-    }));
-    const res = await Promise.all(promises);
-    const resFormatted = {};
-    res.forEach((r, index) => {
-      resFormatted[calls[index].call.code] = r;
-    });
-    if (showLoading) loadingService.hide();
-    return resFormatted;
+    return this.ajax({ method: 'delete', url: call.url, ...config });
   }
 }
 
