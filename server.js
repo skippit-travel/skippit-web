@@ -18,7 +18,7 @@ const localProxy = {
 };
 
 const herokuProxy = {
-  target: 'https://skippit.herokuapp.com/',
+  target: 'https://skippit-api.herokuapp.com/',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
