@@ -18,7 +18,7 @@ const localProxy = {
 };
 
 const herokuProxy = {
-  target: 'https://skippit.herokuapp.com/',
+  target: 'https://skippit-api.herokuapp.com/',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
@@ -56,7 +56,7 @@ app
     }
 
     // Set up the heroku proxy.
-    if (dev && proxy === 'heroku') {
+    if (proxy === 'heroku') {
       const { createProxyMiddleware } = require('http-proxy-middleware');
       server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(herokuProxy));
       // Object.keys(herokuProxy).forEach(function (context) {
