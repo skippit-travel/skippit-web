@@ -17,8 +17,11 @@
     "@material-ui/icons": "^4.9.1",
     "@material-ui/pickers": "^3.2.10",
     "axios": "^0.21.0",
+    "cross-env": "^7.0.2",
     "date-fns": "^2.16.1",
+    "express": "^4.17.1",
     "formik": "^2.2.3",
+    "http-proxy-middleware": "^1.0.6",
     "jsonwebtoken": "^8.5.1",
     "lodash": "^4.17.20",
     "next": "10.0.1",
@@ -26,13 +29,11 @@
     "prop-types": "^15.7.2",
     "query-string": "^6.13.7",
     "react": "17.0.1",
+    "react-day-picker": "^7.4.8",
     "react-dom": "17.0.1",
     "react-dropzone": "^11.2.4",
     "react-table-6": "^6.11.0",
-    "styled-components": "^5.2.1",
-    "cross-env": "^7.0.2",
-    "express": "^4.17.1",
-    "http-proxy-middleware": "^1.0.6"
+    "styled-components": "^5.2.1"
   },
   "devDependencies": {
     "@babel/core": "^7.12.3",
