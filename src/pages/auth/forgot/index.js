@@ -9,12 +9,17 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 import Typography from 'components/general/typography/Typography';
+import Alert from '@material-ui/lab/Alert';
 
 const LoginSC = styled.div`
   width: 100%;
   ${(props) => props.theme.breakpoints.tablet`
     width: 500px;
   `}
+`;
+
+const NotificationSC = styled.div`
+  margin: 2em 0;
 `;
 
 function validate(values) {
@@ -67,9 +72,9 @@ function ForgotPasswordPage() {
         }
         {
           success && (
-            <div>
-              <p>{t('auth.forgot.success')}</p>
-            </div>
+            <NotificationSC>
+              <Alert severity="info">{t('auth.forgot.success')}</Alert>
+            </NotificationSC>
           )
         }
       </LoginSC>
