@@ -26,6 +26,7 @@
     "lodash": "^4.17.20",
     "next": "10.0.1",
     "node-polyglot": "^2.4.0",
+    "polished": "^4.0.3",
     "prop-types": "^15.7.2",
     "query-string": "^6.13.7",
     "react": "17.0.1",

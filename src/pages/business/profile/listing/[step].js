@@ -5,8 +5,8 @@ import { PhotoType } from 'utils/common-utils';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import BusinessProfileListingWizard from 'components/business/profile/BusinessProfileListingWizard';
+import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
+import BusinessProfileListingWizardAside from 'components/business/profile/BusinessProfileListingWizardAside';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormPhoto from 'components/business/profile/BusinessProfileFormPhoto';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
@@ -36,6 +36,25 @@ const InitialValues = {
   licencePhotos: [],
 };
 
+const StepMappings = {
+  basics: {
+    back: undefined,
+    next: 'photo',
+  },
+  photo: {
+    back: 'basics',
+    next: 'details',
+  },
+  details: {
+    back: 'photo',
+    next: 'licence',
+  },
+  licence: {
+    back: 'details',
+    next: 'availability',
+  },
+};
+
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const router = useRouter();
@@ -47,7 +66,7 @@ const BusinessProfileListingPage = () => {
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
 
   const goToStep = useCallback(toStep => () => {
-    router.push('/business/profile/listing/[step]', `/business/profile/listing/${toStep}`);
+    router.push(`/business/profile/listing/${toStep}`);
   }, [router]);
 
   const onDrop = useCallback((type, currentPhotos, setFieldValue) => acceptedFiles => {
@@ -69,8 +88,8 @@ const BusinessProfileListingPage = () => {
 
   const onSubmit = useCallback(values => {
     ajaxService.put(Backend.BUSINESS_ACCOUNT_BASICS, values)
-      .then(() => router.push('/business/profile/photo'));
-  }, [router]);
+      .then(() => router.push('/business/profile/listing/[step]', `/business/profile/listing/${step}`));
+  }, [step, router]);
 
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
@@ -80,61 +99,62 @@ const BusinessProfileListingPage = () => {
   }, []);
 
   return (
-    <LayoutDefault>
-      <BusinessProfileListingWizard>
-        {
-          step === 'basics' && (
-            <BusinessProfileFormBasics
-              data={data}
-              onSubmit={onSubmit}
-              onSkip={goToStep('photo')}
-              t={t}
-            />
-          )
-        }
-        {
-          step === 'photo' && (
-            <BusinessProfileFormPhoto
-              data={data}
-              onBack={goToStep('basics')}
-              onSkip={goToStep('details')}
-              onSubmit={onSubmit}
-              onDrop={onDrop}
-              onDelete={onDelete}
-              router={router}
-              t={t}
-            />
-          )
-        }
-        {
-          step === 'details' && (
-            <BusinessProfileFormDetails
-              data={data}
-              languages={commons.languages}
-              areaGroupsOptions={areaGroupsOptions}
-              onBack={goToStep('photo')}
-              onSkip={goToStep('licence')}
-              onSubmit={onSubmit}
-              t={t}
-            />
-          )
-        }
-        {
-          step === 'licence' && (
-            <BusinessProfileFormLicence
-              data={data}
-              licences={commons.licences}
-              onDrop={onDrop}
-              onDelete={onDelete}
-              onBack={goToStep('details')}
-              onSkip={goToStep('availability')}
-              onSubmit={onSubmit}
-              t={t}
-            />
-          )
-        }
-      </BusinessProfileListingWizard>
-    </LayoutDefault>
+    <LayoutListingWizard
+      title={t(`business.listing.profile.title.${step}`)}
+      aside={BusinessProfileListingWizardAside}
+      showNext
+      onSkip={goToStep(StepMappings[step].next)}
+      onBack={StepMappings[step].back && goToStep(StepMappings[step].back)}
+    >
+      {
+        step === 'basics' && (
+          <BusinessProfileFormBasics
+            data={data}
+            onSubmit={onSubmit}
+            t={t}
+          />
+        )
+      }
+      {
+        step === 'photo' && (
+          <BusinessProfileFormPhoto
+            data={data}
+            onBack={goToStep('basics')}
+            onSkip={goToStep('details')}
+            onSubmit={onSubmit}
+            onDrop={onDrop}
+            onDelete={onDelete}
+            router={router}
+            t={t}
+          />
+        )
+      }
+      {
+        step === 'details' && (
+          <BusinessProfileFormDetails
+            data={data}
+            languages={commons.languages}
+            areaGroupsOptions={areaGroupsOptions}
+            onSubmit={onSubmit}
+            t={t}
+          />
+        )
+      }
+      {
+        step === 'licence' && (
+          <BusinessProfileFormLicence
+            data={data}
+            licences={commons.licences}
+            onDrop={onDrop}
+            onDelete={onDelete}
+            onBack={goToStep('details')}
+            onSkip={goToStep('availability')}
+            onSubmit={onSubmit}
+            t={t}
+          />
+        )
+      }
+    </LayoutListingWizard>
   );
 };
 

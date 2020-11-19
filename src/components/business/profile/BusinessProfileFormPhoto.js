@@ -4,9 +4,8 @@ import { Formik, Form } from 'formik';
 import Dropzone from 'react-dropzone';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
-import BusinessAccountFormButtons from 'components/business/profile/BusinessProfileFormButtons';
 
-const BusinessProfileFormPhoto = ({ data, onBack, onSkip, onSubmit, onDrop, onDelete, t }) => (
+const BusinessProfileFormPhoto = ({ data, onSubmit, onDrop, onDelete, t }) => (
   <Formik
     initialValues={data}
     onSubmit={onSubmit}
@@ -30,13 +29,6 @@ const BusinessProfileFormPhoto = ({ data, onBack, onSkip, onSubmit, onDrop, onDe
             photos={values.profilePhotos}
             onDelete={id => onDelete(values, id, setFieldValue)}
           />
-
-          <BusinessAccountFormButtons
-            showNext
-            onBack={onBack}
-            onSkip={onSkip}
-            t={t}
-          />
         </Form>
       )
     }
@@ -45,8 +37,6 @@ const BusinessProfileFormPhoto = ({ data, onBack, onSkip, onSubmit, onDrop, onDe
 
 BusinessProfileFormPhoto.propTypes = {
   data: PropTypes.object.isRequired,
-  onBack: PropTypes.func.isRequired,
-  onSkip: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onDrop: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,

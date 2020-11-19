@@ -5,7 +5,6 @@ import { SelectField } from 'components/general/fields';
 import Dropzone from 'react-dropzone';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
-import BusinessAccountFormButtons from 'components/business/profile/BusinessProfileFormButtons';
 
 function validate(values) {
   const errors = {};
@@ -13,7 +12,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormLicence = ({ data, licences, onDrop, onDelete, onBack, onSkip, onSubmit, t }) => (
+const BusinessProfileFormLicence = ({ data, licences, onDrop, onDelete, onSubmit, t }) => (
   <Formik
     initialValues={data}
     validate={validate}
@@ -50,12 +49,6 @@ const BusinessProfileFormLicence = ({ data, licences, onDrop, onDelete, onBack, 
             photos={values.licencePhotos}
             onDelete={id => onDelete(values, id, setFieldValue)}
           />
-
-          <BusinessAccountFormButtons
-            onBack={onBack}
-            onSkip={onSkip}
-            t={t}
-          />
         </Form>
       )
     }
@@ -67,8 +60,6 @@ BusinessProfileFormLicence.propTypes = {
   licences: PropTypes.array.isRequired,
   onDrop: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
-  onBack: PropTypes.func.isRequired,
-  onSkip: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

@@ -5,22 +5,22 @@ import { NumberField, CheckboxField } from 'components/general/fields';
 import Availability from 'components/business/profile/BusinessProfileAvailability';
 import styled from 'styled-components';
 
-const AvailabilitiesHeader = styled.div`
+const AvailabilityHeader = styled.div`
   display:flex;
   justify-content: space-between;
   align-items: center;
 `;
-const AvailabilitiesGeneric = styled.div`
+const AvailabilityGeneric = styled.div`
   display:grid;
   grid-template-columns:1fr 1fr;
   grid-gap:50px;
   margin-bottom:50px;
 `;
-const AvailabilitiesActions = styled.div`
+const AvailabilityActions = styled.div`
   text-align: right;
 `;
 
-const BusinessProfileFormAvailabilities = ({ availabilities, onSubmit, t }) => (
+const BusinessProfileFormAvailability = ({ availabilities, onSubmit, t }) => (
   <Formik
     initialValues={availabilities}
     onSubmit={onSubmit}
@@ -29,16 +29,16 @@ const BusinessProfileFormAvailabilities = ({ availabilities, onSubmit, t }) => (
     {
       ({ setFieldValue, values }) => (
         <Form>
-          <AvailabilitiesHeader>
+          <AvailabilityHeader>
             <h2>Setup your availability</h2>
             <Button type="submit">Save</Button>
-          </AvailabilitiesHeader>
+          </AvailabilityHeader>
           <Field
             name="requireApproval"
             label={t('business.account.book.config.form.requireApproval')}
             component={CheckboxField}
           />
-          <AvailabilitiesGeneric>
+          <AvailabilityGeneric>
             <Field
               name="minDays"
               label={t('business.account.book.config.form.minDays')}
@@ -49,7 +49,7 @@ const BusinessProfileFormAvailabilities = ({ availabilities, onSubmit, t }) => (
               label={t('business.account.book.config.form.maxDays')}
               component={NumberField}
             />
-          </AvailabilitiesGeneric>
+          </AvailabilityGeneric>
           <FieldArray
             name="availabilities"
             render={
@@ -66,9 +66,9 @@ const BusinessProfileFormAvailabilities = ({ availabilities, onSubmit, t }) => (
                       />
                     ))
                   }
-                  <AvailabilitiesActions>
+                  <AvailabilityActions>
                     <Button type="button" onClick={() => push({ eurocents: '', items: [] })}>Add</Button>
-                  </AvailabilitiesActions>
+                  </AvailabilityActions>
                 </>
               )
             }
@@ -79,10 +79,10 @@ const BusinessProfileFormAvailabilities = ({ availabilities, onSubmit, t }) => (
   </Formik>
 );
 
-BusinessProfileFormAvailabilities.propTypes = {
+BusinessProfileFormAvailability.propTypes = {
   availabilities: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
-export default BusinessProfileFormAvailabilities;
+export default BusinessProfileFormAvailability;

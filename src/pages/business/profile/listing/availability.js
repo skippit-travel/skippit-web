@@ -2,9 +2,10 @@ import { useState, useEffect, useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import BusinessProfileListingWizard from 'components/business/profile/BusinessProfileListingWizard';
-import BusinessProfileFormAvailabilities from 'components/business/profile/BusinessProfileFormAvailabilities';
+import { useRouter } from 'next/router';
+import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
+import BusinessProfileListingWizardAside from 'components/business/profile/BusinessProfileListingWizardAside';
+import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
 const InitialValuesDefaults = {
   minDays: '',
@@ -16,7 +17,12 @@ const InitialValuesDefaults = {
 
 const BusinessProfileListingAvailabilitiesPage = () => {
   const { t } = useI18n();
+  const router = useRouter();
   const [availabilities, setAvailabilities] = useState(InitialValuesDefaults);
+
+  const onBack = useCallback(() => {
+    router.push('/business/profile/listing/licence');
+  }, [router]);
 
   const fetchData = useCallback(async () => {
     const res = await ajaxService.get(Backend.AVAILABILITIES);
@@ -36,15 +42,17 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   }, []);
 
   return (
-    <LayoutDefault>
-      <BusinessProfileListingWizard>
-        <BusinessProfileFormAvailabilities
-          availabilities={availabilities}
-          onSubmit={onSubmit}
-          t={t}
-        />
-      </BusinessProfileListingWizard>
-    </LayoutDefault>
+    <LayoutListingWizard
+      title="business.listing.profile.title.availabilities"
+      aside={BusinessProfileListingWizardAside}
+      onBack={onBack}
+    >
+      <BusinessProfileFormAvailability
+        availabilities={availabilities}
+        onSubmit={onSubmit}
+        t={t}
+      />
+    </LayoutListingWizard>
   );
 };
 

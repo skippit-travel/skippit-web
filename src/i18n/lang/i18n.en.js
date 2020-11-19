@@ -37,11 +37,16 @@ export default {
   //
   // Skipper Profile Listing
   //
+  'business.listing.profile.title.basics': 'Profile Listing Basics',
+  'business.listing.profile.title.photo': 'Profile Listing Photo',
+  'business.listing.profile.title.details': 'Profile Listing Details',
+  'business.listing.profile.title.licence': 'Profile Listing licence',
+  'business.listing.profile.title.availability': 'Profile Listing Availability',
   'business.listing.profile.aside.basics': 'Basics',
   'business.listing.profile.aside.photo': 'Photo',
   'business.listing.profile.aside.details': 'Details',
   'business.listing.profile.aside.licence': 'Licence',
-  'business.listing.profile.aside.availabilities': 'Availabilities',
+  'business.listing.profile.aside.availability': 'Availability',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.next': 'Next',
   'business.listing.profile.skip': 'Skip',

@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
 import { Formik, Form } from 'formik';
 import { SelectField } from 'components/general/fields';
-import BusinessAccountFormButtons from 'components/business/profile/BusinessProfileFormButtons';
 
 function validate(values) {
   const errors = {};
@@ -12,7 +11,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormDetails = ({ data, languages, areaGroupsOptions, onBack, onSkip, onSubmit, t }) => (
+const BusinessProfileFormDetails = ({ data, languages, areaGroupsOptions, onSubmit, t }) => (
   <Formik
     initialValues={data}
     validate={validate}
@@ -48,12 +47,6 @@ const BusinessProfileFormDetails = ({ data, languages, areaGroupsOptions, onBack
             options={areaGroupsOptions}
             multiple
           />
-
-          <BusinessAccountFormButtons
-            onBack={onBack}
-            onSkip={onSkip}
-            t={t}
-          />
         </Form>
       )
     }
@@ -64,8 +57,6 @@ BusinessProfileFormDetails.propTypes = {
   data: PropTypes.object.isRequired,
   languages: PropTypes.array.isRequired,
   areaGroupsOptions: PropTypes.array.isRequired,
-  onBack: PropTypes.func.isRequired,
-  onSkip: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

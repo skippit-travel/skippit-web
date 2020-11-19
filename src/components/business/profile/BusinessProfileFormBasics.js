@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { Formik, Form } from 'formik';
 import { TextField, DatePickerField } from 'components/general/fields';
-import BusinessAccountFormButtons from 'components/business/profile/BusinessProfileFormButtons';
 
 function validate(values) {
   const errors = {};
@@ -13,7 +12,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ data, onSubmit, onSkip, t }) => (
+const BusinessProfileFormBasics = ({ data, onSubmit, t }) => (
   <Formik
     initialValues={data}
     validate={validate}
@@ -42,7 +41,6 @@ const BusinessProfileFormBasics = ({ data, onSubmit, onSkip, t }) => (
             clearable
             autoOk
           />
-          <BusinessAccountFormButtons onSkip={onSkip} t={t} />
         </Form>
       )
     }
@@ -52,7 +50,6 @@ const BusinessProfileFormBasics = ({ data, onSubmit, onSkip, t }) => (
 BusinessProfileFormBasics.propTypes = {
   data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  onSkip: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
