@@ -63,7 +63,7 @@ function Login() {
                 />
                 <AuthFormActions>
                   <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
-                  <Link href="/auth/forgot">Forgot password</Link>
+                  <Link href="/auth/forgot" className="test">Forgotten your password?</Link>
                 </AuthFormActions>
               </AuthForm>
             )

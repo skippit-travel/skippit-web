@@ -33,6 +33,9 @@ const HeaderCont = styled.header`
 
     &__logo {
       font-size: 1.5em;
+      a {
+        text-decoration: none;
+      }
     }
   }
 `;

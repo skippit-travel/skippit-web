@@ -29,7 +29,7 @@ Button.propTypes = {
   type: PropTypes.string,
   className: PropTypes.string,
   style: PropTypes.object,
-  variant: PropTypes.string,
+  variant: PropTypes.oneOf(['contained', 'outlined', 'text']),
   onClick: PropTypes.func,
   color: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
