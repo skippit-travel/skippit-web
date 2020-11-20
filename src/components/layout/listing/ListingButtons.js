@@ -17,7 +17,7 @@ const ButtonsRightSC = styled.div`
   justify-content:flex-end;
 `;
 
-const BusinessProfileFormButtons = ({ showNext, onBack, onSkip }) => {
+const ListingButtons = ({ showNext, onBack, onSkip }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
@@ -65,16 +65,16 @@ const BusinessProfileFormButtons = ({ showNext, onBack, onSkip }) => {
   );
 };
 
-BusinessProfileFormButtons.propTypes = {
+ListingButtons.propTypes = {
   showNext: PropTypes.bool,
   onBack: PropTypes.func,
   onSkip: PropTypes.func,
 };
 
-BusinessProfileFormButtons.defaultProps = {
+ListingButtons.defaultProps = {
   showNext: true,
   onBack: undefined,
   onSkip: undefined,
 };
 
-export default BusinessProfileFormButtons;
+export default ListingButtons;

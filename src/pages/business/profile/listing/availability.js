@@ -3,8 +3,8 @@ import useI18n from 'i18n/useI18n';
 import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
 import { useRouter } from 'next/router';
+import { NavItems } from 'components/business/profile/helpers';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
-import BusinessProfileListingWizardAside from 'components/business/profile/BusinessProfileListingWizardAside';
 import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
 const InitialValuesDefaults = {
@@ -44,7 +44,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   return (
     <LayoutListingWizard
       title="business.listing.profile.title.availabilities"
-      aside={BusinessProfileListingWizardAside}
+      navItems={NavItems}
       onBack={onBack}
     >
       <BusinessProfileFormAvailability

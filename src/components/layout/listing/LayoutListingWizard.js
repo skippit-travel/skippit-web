@@ -1,14 +1,15 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Head from 'next/head';
-import BusinessAccountFormButtons from 'components/business/profile/BusinessProfileFormButtons';
+import ListingNav, { NavItemShape } from 'components/layout/listing/LIstingNav';
+import ListingButtons from 'components/layout/listing/ListingButtons';
 import styled from 'styled-components';
 
 const ContainerSc = styled.div`
   display: flex;
   height: 100vh;
 `;
-const AsideSC = styled.div`
+const AsideSC = styled.aside`
   width: 260px;
   height: 100vh;
   padding-top: ${props => props.theme.space.external};
@@ -35,7 +36,7 @@ const MainSc = styled.main`
   `}
 `;
 
-const LayoutListingWizard = ({ title, aside: Aside, showNext, onBack, onSkip, children }) => {
+const LayoutListingWizard = ({ title, navItems, showNext, onBack, onSkip, children }) => {
   return (
     <ContainerSc>
       <Head>
@@ -45,13 +46,15 @@ const LayoutListingWizard = ({ title, aside: Aside, showNext, onBack, onSkip, ch
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <AsideSC>
-        <Aside />
+        <ListingNav
+          items={navItems}
+        />
       </AsideSC>
       <CenterSC>
         <MainSc>
           {children}
         </MainSc>
-        <BusinessAccountFormButtons
+        <ListingButtons
           showNext={showNext}
           onBack={onBack}
           onSkip={onSkip}
@@ -63,7 +66,7 @@ const LayoutListingWizard = ({ title, aside: Aside, showNext, onBack, onSkip, ch
 
 LayoutListingWizard.propTypes = {
   title: PropTypes.string.isRequired,
-  aside: PropTypes.func.isRequired,
+  navItems: PropTypes.arrayOf(NavItemShape).isRequired,
   showNext: PropTypes.bool,
   onBack: PropTypes.func,
   onSkip: PropTypes.func,
