@@ -16,6 +16,7 @@ function validate(values) {
 const BusinessProfileFormBasics = ({ data, onSubmit, goToStep, t }) => (
   <LayoutListingWizard
     title={t('business.listing.profile.title.basics')}
+    headerTitle="Basics"
     navItems={NavItems}
     onSkip={goToStep(StepMappings.basics.next)}
     onBack={goToStep(StepMappings.basics.back)}

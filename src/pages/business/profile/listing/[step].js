@@ -68,7 +68,7 @@ const BusinessProfileListingPage = () => {
   }, []);
 
   const onSubmit = useCallback(values => {
-    console.log("submitting")
+    console.log('submitting');
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, values)
       .then(() => {
         setData(state => ({ ...state, ...values }));
@@ -85,13 +85,13 @@ const BusinessProfileListingPage = () => {
 
   return (
     <>
-    {/*<LayoutListingWizard*/}
-    {/*  title={t(`business.listing.profile.title.${step}`)}*/}
-    {/*  navItems={NavItems}*/}
-    {/*  showNext*/}
-    {/*  onSkip={goToStep(StepMappings[step].next)}*/}
-    {/*  onBack={StepMappings[step].back && goToStep(StepMappings[step].back)}*/}
-    {/*>*/}
+      {/* <LayoutListingWizard */}
+      {/*  title={t(`business.listing.profile.title.${step}`)} */}
+      {/*  navItems={NavItems} */}
+      {/*  showNext */}
+      {/*  onSkip={goToStep(StepMappings[step].next)} */}
+      {/*  onBack={StepMappings[step].back && goToStep(StepMappings[step].back)} */}
+      {/* > */}
       {
         step === 'basics' && (
           <BusinessProfileFormBasics
@@ -152,7 +152,7 @@ const BusinessProfileListingPage = () => {
           />
         )
       }
-    {/*</LayoutListingWizard>*/}
+      {/* </LayoutListingWizard> */}
     </>
   );
 };

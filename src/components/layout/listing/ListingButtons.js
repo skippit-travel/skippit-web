@@ -7,6 +7,7 @@ const ButtonsSC = styled.div`
   padding: ${props => props.theme.space.xsmall};
   display:flex;
   justify-content:space-between;
+  margin-top: auto;
 `;
 const ButtonsLeftSC = styled.div`
   display:flex;

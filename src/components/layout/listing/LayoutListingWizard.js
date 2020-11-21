@@ -34,7 +34,6 @@ const MainSc = styled.main`
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -43,7 +42,12 @@ const MainSc = styled.main`
   `}
 `;
 
-const LayoutListingWizard = ({ title, navItems, data, validate, onSubmit, showNext, onBack, onSkip, children }) => (
+const HeaderSC = styled.header`
+  display: flex;
+  font-weight: bold;
+`;
+
+const LayoutListingWizard = ({ title, headerTitle, navItems, data, validate, onSubmit, showNext, onBack, onSkip, children }) => (
   <ContainerSc>
     <Head>
       <title>{title}</title>
@@ -56,19 +60,21 @@ const LayoutListingWizard = ({ title, navItems, data, validate, onSubmit, showNe
         items={navItems}
       />
     </AsideSC>
-    {/*<CenterSC>*/}
-    <Formik
-      initialValues={data}
-      validate={validate}
-      onSubmit={onSubmit}
-      enableReinitialize
-    >
-      {
+    {/* <CenterSC> */}
+    <MainSc>
+      <HeaderSC>
+        {headerTitle}
+      </HeaderSC>
+      <Formik
+        initialValues={data}
+        validate={validate}
+        onSubmit={onSubmit}
+        enableReinitialize
+      >
+        {
         () => (
           <FormSC>
-            <MainSc>
-              {children}
-            </MainSc>
+            {children}
             <ListingButtons
               showNext={showNext}
               onBack={onBack}
@@ -77,13 +83,15 @@ const LayoutListingWizard = ({ title, navItems, data, validate, onSubmit, showNe
           </FormSC>
         )
       }
-    </Formik>
-    {/*</CenterSC>*/}
+      </Formik>
+    </MainSc>
+    {/* </CenterSC> */}
   </ContainerSc>
 );
 
 LayoutListingWizard.propTypes = {
   title: PropTypes.string.isRequired,
+  headerTitle: PropTypes.string,
   navItems: PropTypes.arrayOf(NavItemShape).isRequired,
   data: PropTypes.object.isRequired,
   validate: PropTypes.func,
@@ -96,6 +104,7 @@ LayoutListingWizard.propTypes = {
 
 LayoutListingWizard.defaultProps = {
   validate: () => {},
+  headerTitle: '',
   showNext: true,
   onBack: undefined,
   onSkip: undefined,
