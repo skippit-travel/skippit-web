@@ -23,4 +23,8 @@ export const StepMappings = {
     back: 'details',
     next: 'availability',
   },
+  availability: {
+    back: 'licence',
+    next: undefined,
+  },
 };

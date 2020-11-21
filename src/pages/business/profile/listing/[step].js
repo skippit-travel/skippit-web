@@ -68,9 +68,13 @@ const BusinessProfileListingPage = () => {
   }, []);
 
   const onSubmit = useCallback(values => {
+    console.log("submitting")
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, values)
-      .then(() => router.push(`/business/profile/listing/${StepMappings[step].next}`));
-  }, [step, router]);
+      .then(() => {
+        setData(state => ({ ...state, ...values }));
+        goToStep(StepMappings[step].next)();
+      });
+  }, [step, goToStep]);
 
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
@@ -91,7 +95,11 @@ const BusinessProfileListingPage = () => {
       {
         step === 'basics' && (
           <BusinessProfileFormBasics
-            data={data}
+            data={{
+              bio: data.bio,
+              phone: data.phone,
+              birthday: data.birthday,
+            }}
             onSubmit={onSubmit}
             goToStep={goToStep}
             t={t}
@@ -101,13 +109,11 @@ const BusinessProfileListingPage = () => {
       {
         step === 'photo' && (
           <BusinessProfileFormPhoto
-            data={data}
-            onBack={goToStep('basics')}
-            onSkip={goToStep('details')}
+            data={{ profilePhotos: data.profilePhotos }}
             onSubmit={onSubmit}
             onDrop={onDrop}
             onDelete={onDelete}
-            router={router}
+            goToStep={goToStep}
             t={t}
           />
         )
@@ -115,10 +121,15 @@ const BusinessProfileListingPage = () => {
       {
         step === 'details' && (
           <BusinessProfileFormDetails
-            data={data}
+            data={{
+              types: data.types,
+              languages: data.languages,
+              areaGroups: data.areaGroups,
+            }}
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
             onSubmit={onSubmit}
+            goToStep={goToStep}
             t={t}
           />
         )
@@ -126,13 +137,17 @@ const BusinessProfileListingPage = () => {
       {
         step === 'licence' && (
           <BusinessProfileFormLicence
-            data={data}
+            data={{
+              licence: data.licence,
+              licencePhotos: data.licencePhotos,
+            }}
             licences={commons.licences}
             onDrop={onDrop}
             onDelete={onDelete}
             onBack={goToStep('details')}
             onSkip={goToStep('availability')}
             onSubmit={onSubmit}
+            goToStep={goToStep}
             t={t}
           />
         )

@@ -30,10 +30,9 @@ const FormSC = styled(Form)`
 `;
 const MainSc = styled.main`
   flex: 1;
-  display: flex;
-  flex-direction: column;
   padding: ${props => props.theme.space.external};
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: flex-start;
   width: 100%;
@@ -58,28 +57,27 @@ const LayoutListingWizard = ({ title, navItems, data, validate, onSubmit, showNe
       />
     </AsideSC>
     {/*<CenterSC>*/}
-      <Formik
-        initialValues={data}
-        validate={validate}
-        onSubmit={onSubmit}
-        enableReinitialize
-      >
-        {
-          () => (
-            <FormSC>
-              <MainSc>
-                {children}
-              </MainSc>
-              <ListingButtons
-                showNext={showNext}
-                onBack={onBack}
-                onSkip={onSkip}
-              />
-
-            </FormSC>
-          )
-        }
-      </Formik>
+    <Formik
+      initialValues={data}
+      validate={validate}
+      onSubmit={onSubmit}
+      enableReinitialize
+    >
+      {
+        () => (
+          <FormSC>
+            <MainSc>
+              {children}
+            </MainSc>
+            <ListingButtons
+              showNext={showNext}
+              onBack={onBack}
+              onSkip={onSkip}
+            />
+          </FormSC>
+        )
+      }
+    </Formik>
     {/*</CenterSC>*/}
   </ContainerSc>
 );
@@ -88,7 +86,7 @@ LayoutListingWizard.propTypes = {
   title: PropTypes.string.isRequired,
   navItems: PropTypes.arrayOf(NavItemShape).isRequired,
   data: PropTypes.object.isRequired,
-  validate: PropTypes.func.isRequired,
+  validate: PropTypes.func,
   onSubmit: PropTypes.func.isRequired,
   showNext: PropTypes.bool,
   onBack: PropTypes.func,
@@ -97,6 +95,7 @@ LayoutListingWizard.propTypes = {
 };
 
 LayoutListingWizard.defaultProps = {
+  validate: () => {},
   showNext: true,
   onBack: undefined,
   onSkip: undefined,

@@ -5,8 +5,8 @@ import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 
 function validate(values) {
   const errors = {};
-  if (!values.firstName) errors.firstName = 'First name is required!';
-  if (!values.lastName) errors.lastName = 'Last is required!';
+  // if (!values.firstName) errors.firstName = 'First name is required!';
+  // if (!values.lastName) errors.lastName = 'Last is required!';
   if (!values.bio) errors.bio = 'Bio is required!';
   if (!values.phone) errors.phone = 'Phone is required!';
   if (!values.birthday) errors.birthday = 'Birthday is required!';
