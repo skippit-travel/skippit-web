@@ -1,6 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import Head from 'next/head';
+import { Formik, Form } from 'formik';
 import ListingNav, { NavItemShape } from 'components/layout/listing/LIstingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
 import styled from 'styled-components';
@@ -22,8 +23,15 @@ const CenterSC = styled.div`
   display: flex;
   flex-direction: column;
 `;
+const FormSC = styled(Form)`
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+`;
 const MainSc = styled.main`
   flex: 1;
+  display: flex;
+  flex-direction: column;
   padding: ${props => props.theme.space.external};
   display: flex;
   justify-content: center;
@@ -36,37 +44,52 @@ const MainSc = styled.main`
   `}
 `;
 
-const LayoutListingWizard = ({ title, navItems, showNext, onBack, onSkip, children }) => {
-  return (
-    <ContainerSc>
-      <Head>
-        <title>{title}</title>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      <AsideSC>
-        <ListingNav
-          items={navItems}
-        />
-      </AsideSC>
-      <CenterSC>
-        <MainSc>
-          {children}
-        </MainSc>
-        <ListingButtons
-          showNext={showNext}
-          onBack={onBack}
-          onSkip={onSkip}
-        />
-      </CenterSC>
-    </ContainerSc>
-  );
-};
+const LayoutListingWizard = ({ title, navItems, data, validate, onSubmit, showNext, onBack, onSkip, children }) => (
+  <ContainerSc>
+    <Head>
+      <title>{title}</title>
+      <meta charSet="utf-8" />
+      <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+      <link rel="icon" href="/favicon.ico" />
+    </Head>
+    <AsideSC>
+      <ListingNav
+        items={navItems}
+      />
+    </AsideSC>
+    {/*<CenterSC>*/}
+      <Formik
+        initialValues={data}
+        validate={validate}
+        onSubmit={onSubmit}
+        enableReinitialize
+      >
+        {
+          () => (
+            <FormSC>
+              <MainSc>
+                {children}
+              </MainSc>
+              <ListingButtons
+                showNext={showNext}
+                onBack={onBack}
+                onSkip={onSkip}
+              />
+
+            </FormSC>
+          )
+        }
+      </Formik>
+    {/*</CenterSC>*/}
+  </ContainerSc>
+);
 
 LayoutListingWizard.propTypes = {
   title: PropTypes.string.isRequired,
   navItems: PropTypes.arrayOf(NavItemShape).isRequired,
+  data: PropTypes.object.isRequired,
+  validate: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
   showNext: PropTypes.bool,
   onBack: PropTypes.func,
   onSkip: PropTypes.func,

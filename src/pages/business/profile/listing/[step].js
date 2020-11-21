@@ -28,11 +28,11 @@ const InitialValues = {
   // Photo
   profilePhotos: [],
   // Details
-  types: '',
-  languages: '',
-  areaGroups: '',
+  types: [],
+  languages: [],
+  areaGroups: [],
   // Licence
-  licences: '',
+  licences: [],
   licencePhotos: [],
 };
 
@@ -68,8 +68,8 @@ const BusinessProfileListingPage = () => {
   }, []);
 
   const onSubmit = useCallback(values => {
-    ajaxService.put(Backend.BUSINESS_ACCOUNT_BASICS, values)
-      .then(() => router.push('/business/profile/listing/[step]', `/business/profile/listing/${step}`));
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, values)
+      .then(() => router.push(`/business/profile/listing/${StepMappings[step].next}`));
   }, [step, router]);
 
   useEffect(() => {
@@ -80,18 +80,20 @@ const BusinessProfileListingPage = () => {
   }, []);
 
   return (
-    <LayoutListingWizard
-      title={t(`business.listing.profile.title.${step}`)}
-      navItems={NavItems}
-      showNext
-      onSkip={goToStep(StepMappings[step].next)}
-      onBack={StepMappings[step].back && goToStep(StepMappings[step].back)}
-    >
+    <>
+    {/*<LayoutListingWizard*/}
+    {/*  title={t(`business.listing.profile.title.${step}`)}*/}
+    {/*  navItems={NavItems}*/}
+    {/*  showNext*/}
+    {/*  onSkip={goToStep(StepMappings[step].next)}*/}
+    {/*  onBack={StepMappings[step].back && goToStep(StepMappings[step].back)}*/}
+    {/*>*/}
       {
         step === 'basics' && (
           <BusinessProfileFormBasics
             data={data}
             onSubmit={onSubmit}
+            goToStep={goToStep}
             t={t}
           />
         )
@@ -135,7 +137,8 @@ const BusinessProfileListingPage = () => {
           />
         )
       }
-    </LayoutListingWizard>
+    {/*</LayoutListingWizard>*/}
+    </>
   );
 };
 
