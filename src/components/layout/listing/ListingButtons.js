@@ -18,7 +18,7 @@ const ButtonsRightSC = styled.div`
   justify-content:flex-end;
 `;
 
-const ListingButtons = ({ showNext, onBack, onSkip }) => {
+const ListingButtons = ({ onSubmit, showNext, onBack, onSkip }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
@@ -51,11 +51,12 @@ const ListingButtons = ({ showNext, onBack, onSkip }) => {
         {
           showNext && (
             <Button
-              type="submit"
+              type="button"
               size="large"
               color="primary"
               variant="contained"
               style={{ marginLeft: '10px' }}
+              onClick={onSubmit}
             >
               {t('business.listing.profile.next')}
             </Button>
@@ -67,12 +68,14 @@ const ListingButtons = ({ showNext, onBack, onSkip }) => {
 };
 
 ListingButtons.propTypes = {
+  onSubmit: PropTypes.func,
   showNext: PropTypes.bool,
   onBack: PropTypes.func,
   onSkip: PropTypes.func,
 };
 
 ListingButtons.defaultProps = {
+  onSubmit: undefined,
   showNext: true,
   onBack: undefined,
   onSkip: undefined,

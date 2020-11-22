@@ -1,27 +1,24 @@
 import PropTypes from 'prop-types';
 import { PhotoType } from 'utils/common-utils';
-import { Field } from 'formik';
+import { Formik } from 'formik';
 import Dropzone from 'react-dropzone';
-import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
-import { NavItems, StepMappings } from 'components/business/profile/helpers';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
 
-const BusinessProfileFormPhoto = ({ data, onSubmit, onDrop, onDelete, goToStep, t }) => (
-  <LayoutListingWizard
-    title={t('business.listing.profile.title.photo')}
-    navItems={NavItems}
-    onSkip={goToStep(StepMappings.photo.next)}
-    onBack={goToStep(StepMappings.photo.back)}
-    data={data}
+const BusinessProfileFormPhoto = ({ formRef, data, onSubmit, onDrop, onDelete, t }) => (
+  <Formik
+    innerRef={formRef}
+    initialValues={data}
     onSubmit={onSubmit}
+    enableReinitialize
   >
-    <h1>Profile Photos</h1>
+    {
+      ({ values, setFieldValue }) => (
+        <ListingFormSC>
+          <h1>Profile Photos</h1>
 
-    <Field name="profilePhotos">
-      {
-        ({ field: { value }, form: { setFieldValue } }) => (
-          <Dropzone onDrop={onDrop(PhotoType.PROFILE, value, setFieldValue)}>
+          <Dropzone onDrop={onDrop(PhotoType.PROFILE, values.profilePhotos, setFieldValue)}>
             {({ getRootProps, getInputProps }) => (
               <UploadDropzoneSC {...getRootProps()}>
                 <input {...getInputProps()} />
@@ -29,29 +26,23 @@ const BusinessProfileFormPhoto = ({ data, onSubmit, onDrop, onDelete, goToStep, 
               </UploadDropzoneSC>
             )}
           </Dropzone>
-        )
-      }
-    </Field>
 
-    <Field name="profilePhotos">
-      {
-        ({ field: { value }, form: { values, setFieldValue } }) => (
           <UploadGallery
-            photos={value}
+            photos={values.profilePhotos}
             onDelete={id => onDelete(values, id, setFieldValue)}
           />
-        )
-      }
-    </Field>
-  </LayoutListingWizard>
+        </ListingFormSC>
+      )
+    }
+  </Formik>
 );
 
 BusinessProfileFormPhoto.propTypes = {
+  formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
   onDrop: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
-  goToStep: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 

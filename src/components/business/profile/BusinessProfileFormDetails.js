@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
+import { Formik } from 'formik';
 import { SelectField } from 'components/general/fields';
-import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
-import { NavItems, StepMappings } from 'components/business/profile/helpers';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 
 function validate(values) {
   const errors = {};
@@ -12,51 +12,55 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormDetails = ({ data, languages, areaGroupsOptions, onSubmit, goToStep, t }) => (
-  <LayoutListingWizard
-    title={t('business.listing.profile.title.details')}
-    navItems={NavItems}
-    onSkip={goToStep(StepMappings.details.next)}
-    onBack={goToStep(StepMappings.details.back)}
-    data={data}
+const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOptions, onSubmit, t }) => (
+  <Formik
+    innerRef={formRef}
+    initialValues={data}
     validate={validate}
     onSubmit={onSubmit}
+    enableReinitialize
   >
-    <h1>Details</h1>
+    {
+      () => (
+        <ListingFormSC>
+          <h1>Details</h1>
 
-    <SelectField
-      name="types"
-      label={t('business.account.type')}
-      options={BUSINESS_ACCOUNT_TYPES}
-      labelProp="descr"
-      valueProp="code"
-      multiple
-    />
+          <SelectField
+            name="types"
+            label={t('business.account.type')}
+            options={BUSINESS_ACCOUNT_TYPES}
+            labelProp="descr"
+            valueProp="code"
+            multiple
+          />
 
-    <SelectField
-      name="languages"
-      label={t('business.account.language')}
-      options={languages}
-      labelProp="descr"
-      valueProp="id"
-      multiple
-    />
+          <SelectField
+            name="languages"
+            label={t('business.account.language')}
+            options={languages}
+            labelProp="descr"
+            valueProp="id"
+            multiple
+          />
 
-    <SelectField
-      name="areaGroups"
-      label={t('business.account.working.area')}
-      options={areaGroupsOptions}
-      multiple
-    />
-  </LayoutListingWizard>
+          <SelectField
+            name="areaGroups"
+            label={t('business.account.working.area')}
+            options={areaGroupsOptions}
+            multiple
+          />
+        </ListingFormSC>
+      )
+    }
+  </Formik>
 );
 
 BusinessProfileFormDetails.propTypes = {
+  formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   languages: PropTypes.array.isRequired,
   areaGroupsOptions: PropTypes.array.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  goToStep: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 

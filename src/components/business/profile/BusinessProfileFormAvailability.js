@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import { Formik, Form, Field, FieldArray } from 'formik';
+import { Formik, FieldArray, Field } from 'formik';
 import Button from 'components/general/button';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { NumberField, CheckboxField } from 'components/general/fields';
 import Availability from 'components/business/profile/BusinessProfileAvailability';
 import styled from 'styled-components';
@@ -20,15 +21,16 @@ const AvailabilityActions = styled.div`
   text-align: right;
 `;
 
-const BusinessProfileFormAvailability = ({ availabilities, onSubmit, t }) => (
+const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
   <Formik
-    initialValues={availabilities}
+    innerRef={formRef}
+    initialValues={data}
     onSubmit={onSubmit}
     enableReinitialize
   >
     {
-      ({ setFieldValue, values }) => (
-        <Form>
+      ({ values , setFieldValue }) => (
+        <ListingFormSC>
           <AvailabilityHeader>
             <h2>Setup your availability</h2>
             <Button type="submit">Save</Button>
@@ -39,15 +41,13 @@ const BusinessProfileFormAvailability = ({ availabilities, onSubmit, t }) => (
             component={CheckboxField}
           />
           <AvailabilityGeneric>
-            <Field
+            <NumberField
               name="minDays"
               label={t('business.account.book.config.form.minDays')}
-              component={NumberField}
             />
-            <Field
+            <NumberField
               name="maxDays"
               label={t('business.account.book.config.form.maxDays')}
-              component={NumberField}
             />
           </AvailabilityGeneric>
           <FieldArray
@@ -73,14 +73,15 @@ const BusinessProfileFormAvailability = ({ availabilities, onSubmit, t }) => (
               )
             }
           />
-        </Form>
+        </ListingFormSC>
       )
     }
   </Formik>
 );
 
 BusinessProfileFormAvailability.propTypes = {
-  availabilities: PropTypes.object.isRequired,
+  formRef: PropTypes.object.isRequired,
+  data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

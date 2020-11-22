@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
+import { Formik } from 'formik';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { TextField, DatePickerField } from 'components/general/fields';
-import { NavItems, StepMappings } from 'components/business/profile/helpers';
-import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 
 function validate(values) {
   const errors = {};
@@ -13,43 +13,46 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ data, onSubmit, goToStep, t }) => (
-  <LayoutListingWizard
-    title={t('business.listing.profile.title.basics')}
-    headerTitle="Basics"
-    navItems={NavItems}
-    onSkip={goToStep(StepMappings.basics.next)}
-    onBack={goToStep(StepMappings.basics.back)}
-    data={data}
+const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t }) => (
+  <Formik
+    innerRef={formRef}
+    initialValues={data}
     validate={validate}
     onSubmit={onSubmit}
+    enableReinitialize
   >
-    <h1>Basics</h1>
-    <TextField
-      name="bio"
-      label={t('business.listing.profile.bio')}
-      placeholder={t('business.listing.profile.bio')}
-      variant="outlined"
-    />
-    <TextField
-      name="phone"
-      label={t('business.listing.profile.phone')}
-      placeholder={t('business.listing.profile.phone')}
-      variant="outlined"
-    />
-    <DatePickerField
-      name="birthday"
-      label={t('business.listing.profile.birthday')}
-      clearable
-      autoOk
-    />
-  </LayoutListingWizard>
+    {
+      () => (
+        <ListingFormSC>
+          <h1>Basics</h1>
+          <TextField
+            name="bio"
+            label={t('business.listing.profile.bio')}
+            placeholder={t('business.listing.profile.bio')}
+            variant="outlined"
+          />
+          <TextField
+            name="phone"
+            label={t('business.listing.profile.phone')}
+            placeholder={t('business.listing.profile.phone')}
+            variant="outlined"
+          />
+          <DatePickerField
+            name="birthday"
+            label={t('business.listing.profile.birthday')}
+            clearable
+            autoOk
+          />
+        </ListingFormSC>
+      )
+    }
+  </Formik>
 );
 
 BusinessProfileFormBasics.propTypes = {
+  formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
-  goToStep: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 

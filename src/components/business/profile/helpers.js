@@ -10,21 +10,58 @@ export const StepMappings = {
   basics: {
     back: undefined,
     next: 'photo',
+    fields: {
+      bio: values => (!values.bio ? 'Bio is required' : undefined),
+      phone: values => (!values.phone ? 'Phone is required' : undefined),
+      birthday: values => (!values.birthday ? 'Birthday is required!' : undefined),
+    },
   },
   photo: {
     back: 'basics',
     next: 'details',
+    fields: {
+      profilePhotos: () => {},
+    },
   },
   details: {
     back: 'photo',
     next: 'licence',
+    fields: {
+      types: values => (values.types.length === 0 ? 'Select at least one type!' : undefined),
+      languages: values => (values.languages.length === 0 ? 'Select at least one language!' : undefined),
+      areaGroups: values => (values.areaGroups.length === 0 ? 'Select at least one working area!' : undefined),
+    },
   },
   licence: {
     back: 'details',
     next: 'availability',
+    fields: {
+      licences: values => (values.licences.length === 0 ? 'Select at least one licence!' : undefined),
+      licencePhotos: () => {},
+    },
   },
   availability: {
     back: 'licence',
     next: undefined,
   },
+};
+
+export const getStepData = (data, step) => {
+  const { fields } = StepMappings[step];
+  const stepData = {};
+  Object.keys(fields).forEach(field => {
+    stepData[field] = data[field];
+  });
+  const stepValidate = values => {
+    const errors = {};
+    Object.keys(fields).forEach(field => {
+      const error = fields[field](values);
+      if (error) errors[field] = error;
+    });
+    return errors;
+  };
+  return {
+    data: stepData,
+    validate: stepValidate,
+  };
 };

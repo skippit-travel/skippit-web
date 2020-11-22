@@ -17,6 +17,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
       value={value}
       onBlur={onBlur}
       onChange={onChange}
+      multiple={multiple}
       input={<Input id={name} />}
       inputProps={{ id: name, name }}
       MenuProps={{ PaperProps: { style: { maxHeight: 400 } } }}
@@ -60,7 +61,7 @@ SelectInput.propTypes = {
   options: PropTypes.array.isRequired,
   labelProp: PropTypes.string,
   valueProp: PropTypes.string,
-  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.object]).isRequired,
+  value: PropTypes.oneOfType([PropTypes.string, PropTypes.number, PropTypes.array, PropTypes.object]).isRequired,
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func.isRequired,

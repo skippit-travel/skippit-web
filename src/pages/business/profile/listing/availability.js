@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import useI18n from 'i18n/useI18n';
 import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
@@ -17,6 +17,7 @@ const InitialValuesDefaults = {
 
 const BusinessProfileListingAvailabilitiesPage = () => {
   const { t } = useI18n();
+  const formRef = useRef();
   const router = useRouter();
   const [availabilities, setAvailabilities] = useState(InitialValuesDefaults);
 
@@ -43,12 +44,16 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   return (
     <LayoutListingWizard
+      formRef={formRef}
       title="business.listing.profile.title.availabilities"
       navItems={NavItems}
       onBack={onBack}
+      data={availabilities}
+      onSubmit={onSubmit}
     >
       <BusinessProfileFormAvailability
-        availabilities={availabilities}
+        formRef={formRef}
+        data={availabilities}
         onSubmit={onSubmit}
         t={t}
       />
