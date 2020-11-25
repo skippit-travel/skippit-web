@@ -22,7 +22,7 @@ export function accessToken(username, password) {
   loadingService.show();
   return axios.post('/oauth/token', data, { headers })
     .then(res => AuthUtils.load(res.data))
-    .catch(err => console.log(err))
+    .catch(err => { throw err; })
     .finally(() => loadingService.hide());
 }
 
