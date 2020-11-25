@@ -33,6 +33,16 @@ export default {
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
   'auth.login.login': 'Login',
+  // Forgot
+  'auth.forgot.title': 'Forgot Password',
+  'auth.forgot.email': 'Email',
+  'auth.forgot.submit': 'Reset Password',
+  'auth.forgot.success': 'An email has been sent to you with a link to change your password',
+  'auth.forgot.change.title': 'Change password',
+  'auth.forgot.change.password.new': 'New password',
+  'auth.forgot.change.password.repeat': 'Repeat new password',
+  'auth.forgot.change.submit': 'Change password',
+  'auth.forgot.change.success': 'Password changed successfully! You can now login with your new password.',
 
   //
   // Skipper Profile Listing

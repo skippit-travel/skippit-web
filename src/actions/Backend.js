@@ -2,12 +2,17 @@ import { Globals } from 'utils';
 
 export default class Backend {
 
-  //
-  // CMS
-  //
-  static USERS																				= {code: "users", url: `${Globals.API_URL}/users`};
-  static AREAS																				= {url: `${Globals.API_URL}/admin/areas`};
-  static AREA_GROUPS																	= {url: `${Globals.API_URL}/admin/area-groups`};
+	//
+	// AUTH
+	//
+	static FORGOT_PASSWORD															= {url: `${Globals.OAUTH_URL}/forgot`};
+
+	//
+	// CMS
+	//
+	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
+	static AREAS                                  			= {url: `${Globals.API_URL}/admin/areas`};
+	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
 
   //
   // BUSINESS
@@ -40,18 +45,17 @@ export default class Backend {
   static REVIEWS																			= {code: "reviews", url:`${Globals.API_URL}/reviews`};
   static SEARCH_BUSINESS_ACCOUNTS											= {url: `${Globals.API_URL}/search/business-accounts`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};
+	//
+	// Booking
+	//
+	static AVAILABILITIES                               = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
+	static CHECK_AVAILABILITY														= {url: `${Globals.API_URL}/availability/check`};
+	static PAYMENTS_BOOK																= {url: `${Globals.API_URL}/payments/book`};
 
-  //
-  // Booking
-  //
-  static AVAILABILITIES																= {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
-  static CHECK_AVAILABILITY														= {url: `${Globals.API_URL}/availability/check`};
-  static PAYMENTS_BOOK																= {url: `${Globals.API_URL}/payments/book`};
-
-  //
-  // Braintree
-  //
-  static BRAINTREE_CLIENT_TOKEN												= {url: `${Globals.API_URL}/payments/braintree/client_token`};
-  static BRAINTREE_CHECKOUT														= {url: `${Globals.API_URL}/payments/braintree/checkout`};
-  static BRAINTREE_CHECKOUT_SETTLE										= {url: `${Globals.API_URL}/payments/braintree/checkout/settle`};
+	//
+	// Braintree
+	//
+	static BRAINTREE_CLIENT_TOKEN												= {url: `${Globals.API_URL}/payments/braintree/client_token`};
+	static BRAINTREE_CHECKOUT														= {url: `${Globals.API_URL}/payments/braintree/checkout`};
+	static BRAINTREE_CHECKOUT_SETTLE										= {url: `${Globals.API_URL}/payments/braintree/checkout/settle`};
 }
