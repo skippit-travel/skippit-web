@@ -69,12 +69,15 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
           <Field name="licencePhotos">
             {
-              ({ field: { value }, form: { values, setFieldValue } }) => (
-                <UploadGallery
-                  photos={value}
-                  onDelete={id => onDelete(values, id, setFieldValue)}
-                />
-              )
+              ({ field: { value }, form: { values, setFieldValue } }) => {
+                console.log(value);
+                return (
+                  <UploadGallery
+                    photos={value}
+                    onDelete={id => onDelete(values, id, setFieldValue)}
+                  />
+                );
+              }
             }
           </Field>
         </ListingFormSC>

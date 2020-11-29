@@ -111,6 +111,7 @@ const BusinessProfileListingPage = () => {
             onSubmit={onSubmit}
             goToStep={goToStep}
             t={t}
+            onDrop={onDrop}
           />
         )
       }

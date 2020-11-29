@@ -2,6 +2,10 @@ import PropTypes from 'prop-types';
 import { Formik } from 'formik';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { TextField, DatePickerField } from 'components/general/fields';
+import Dropzone from 'react-dropzone';
+import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
+import { PhotoType } from 'utils/common-utils';
+import UploadGallery from 'components/general/photo/UploadGallery';
 
 function validate(values) {
   const errors = {};
@@ -13,7 +17,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t }) => (
+const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t, onDrop }) => (
   <Formik
     innerRef={formRef}
     initialValues={data}
@@ -22,7 +26,7 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t }) => (
     enableReinitialize
   >
     {
-      () => (
+      ({ values, setFieldValue }) => (
         <ListingFormSC>
           <h1>Basics</h1>
           <TextField
@@ -42,6 +46,32 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t }) => (
             label={t('business.listing.profile.birthday')}
             clearable
             autoOk
+          />
+          <Dropzone onDrop={onDrop(PhotoType.CV, values, setFieldValue)} accept="'.pdf, .doc'">
+            {({ getRootProps, getInputProps, acceptedFiles }) => (
+              <>
+                {/* // TODO: Add a labe here */}
+                <UploadDropzoneSC {...getRootProps()}>
+                  <input {...getInputProps()} />
+                  <p>{t('business.listing.profile.cv.dropzone')}</p>
+                  <em>(Only *.pdf and *.doc files will be accepted)</em>
+                </UploadDropzoneSC>
+              </>
+            )}
+          </Dropzone>
+
+          <Dropzone onDrop={onDrop(PhotoType.PROFILE, values.profilePhotos, setFieldValue)}>
+            {({ getRootProps, getInputProps }) => (
+              <UploadDropzoneSC {...getRootProps()}>
+                <input {...getInputProps()} />
+                <p>{t('business.listing.profile.photo.dropzone')}</p>
+              </UploadDropzoneSC>
+            )}
+          </Dropzone>
+
+          <UploadGallery
+            photos={values.profilePhotos}
+            onDelete={id => onDelete(values, id, setFieldValue)}
           />
         </ListingFormSC>
       )
