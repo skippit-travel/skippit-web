@@ -1,12 +1,12 @@
-export const NavItems = [
+export const navItems = [
+  { href: '/business/profile/listing/licence', label: 'business.listing.profile.aside.licence' },
   { href: '/business/profile/listing/basics', label: 'business.listing.profile.aside.basics' },
   { href: '/business/profile/listing/photo', label: 'business.listing.profile.aside.photo' },
   { href: '/business/profile/listing/details', label: 'business.listing.profile.aside.details' },
-  { href: '/business/profile/listing/licence', label: 'business.listing.profile.aside.licence' },
   { href: '/business/profile/listing/availability', label: 'business.listing.profile.aside.availability' },
 ];
 
-export const StepMappings = {
+export const stepMappings = {
   basics: {
     back: undefined,
     next: 'photo',
@@ -47,7 +47,7 @@ export const StepMappings = {
 };
 
 export const getStepData = (data, step) => {
-  const { fields } = StepMappings[step];
+  const { fields } = stepMappings[step];
   const stepData = {};
   Object.keys(fields).forEach(field => {
     stepData[field] = data[field];

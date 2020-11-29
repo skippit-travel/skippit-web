@@ -15,6 +15,7 @@ const NavItemLinkSC = styled(NavLink)`
   padding-bottom: ${props => props.theme.space.xsmall};
   padding-left: ${props => props.theme.space.external};
   padding-right: ${props => props.theme.space.external};
+  text-decoration: none;
   &:hover {
     background: ${props => darken(0.05, props.theme.palette.background.aside)};
   }
@@ -29,7 +30,7 @@ const ListingNav = ({ items, className }) => {
   return (
     <NavSC className={className}>
       {
-        items?.map(item => (
+        items.map(item => (
           <NavItemSC key={item.href}>
             <NavItemLinkSC
               href={item.href}

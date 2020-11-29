@@ -5,6 +5,7 @@ import { mediaQueries } from 'utils';
 const theme = {
   palette: {
     primary: {
+      extraLight: '#ddd',
       light: '#69696a',
       main: '#28282a',
       dark: '#1e1e1f',

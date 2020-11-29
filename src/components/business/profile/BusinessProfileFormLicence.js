@@ -24,7 +24,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
     {
       () => (
         <ListingFormSC>
-          <h1>Licence</h1>
+          <h1>What kind of license do you have?</h1>
           {
             licences && (
               <SelectField

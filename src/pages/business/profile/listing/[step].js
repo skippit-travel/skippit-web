@@ -5,7 +5,7 @@ import { PhotoType } from 'utils/common-utils';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
-import { NavItems, StepMappings, getStepData } from 'components/business/profile/helpers';
+import { navItems, stepMappings, getStepData } from 'components/business/profile/helpers';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormPhoto from 'components/business/profile/BusinessProfileFormPhoto';
@@ -78,7 +78,7 @@ const BusinessProfileListingPage = () => {
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, valuesFormatted)
       .then(() => {
         setData(state => ({ ...state, ...values }));
-        goToStep(StepMappings[step].next)();
+        goToStep(stepMappings[step].next)();
       });
   }, [step, goToStep]);
 
@@ -93,10 +93,11 @@ const BusinessProfileListingPage = () => {
     <LayoutListingWizard
       formRef={formRef}
       title={t(`business.listing.profile.title.${step}`)}
-      navItems={NavItems}
-      showNext={!!goToStep(StepMappings[step].next)}
-      onSkip={goToStep(StepMappings[step].next)}
-      onBack={StepMappings[step].back && goToStep(StepMappings[step].back)}
+      headerTitle={t(`business.listing.profile.aside.${step}`)}
+      navItems={navItems}
+      showNext={!!goToStep(stepMappings[step].next)}
+      onSkip={goToStep(stepMappings[step].next)}
+      onBack={stepMappings[step].back && goToStep(stepMappings[step].back)}
     >
       {
         step === 'basics' && (

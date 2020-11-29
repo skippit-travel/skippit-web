@@ -1,8 +1,9 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
 import Head from 'next/head';
 import ListingNav, { NavItemShape } from 'components/layout/listing/LIstingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
+import MenuIcon from '@material-ui/icons/Menu';
 import styled from 'styled-components';
 
 const ContainerSc = styled.div`
@@ -16,6 +17,13 @@ const AsideSC = styled.aside`
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
   box-shadow: rgba(0, 0, 0, 0.05) -4px 0px 20px inset;
+  transition: 0.3s margin;
+  ${({ isHidden }) => isHidden && `
+      margin-left: -260px;
+    `}
+  ${(props) => props.theme.breakpoints.desktop`
+    margin-left: 0;
+  `}
 `;
 const CenterSC = styled.div`
   flex: 1;
@@ -38,13 +46,33 @@ const MainSc = styled.main`
 
 const HeaderSC = styled.header`
   display: flex;
+  align-items: center;
   font-weight: bold;
+`;
+
+const BurgerButton = styled.button`
+  display: flex;
+  background-color: transparent;
+  border: 1px solid ${props => props.theme.palette.primary.extraLight};
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 4px 6px;
+  margin-right: 1em;
+  ${(props) => props.theme.breakpoints.desktop`
+    display: none;
+  `}
+  &:active, &:focus {
+    border-color: transparent;
+    background-color: ${props => props.theme.palette.primary.extraLight};
+  }
 `;
 
 const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, onBack, onSkip, children }) => {
   const onSubmit = useCallback(() => {
     if (formRef.current) formRef.current.handleSubmit();
   }, [formRef]);
+
+  const [isHidden, setIsHidden] = useState(true);
 
   return (
     <ContainerSc>
@@ -54,13 +82,16 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, 
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <AsideSC>
+      <AsideSC isHidden={isHidden}>
         <ListingNav
           items={navItems}
         />
       </AsideSC>
       <MainSc>
         <HeaderSC>
+          <BurgerButton onClick={() => setIsHidden(!isHidden)}>
+            <MenuIcon />
+          </BurgerButton>
           {headerTitle}
         </HeaderSC>
         <CenterSC>
