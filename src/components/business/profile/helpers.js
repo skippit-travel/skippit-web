@@ -1,7 +1,7 @@
 export const navItems = [
   { href: '/business/profile/listing/licence', label: 'business.listing.profile.aside.licence' },
   { href: '/business/profile/listing/basics', label: 'business.listing.profile.aside.basics' },
-  { href: '/business/profile/listing/photo', label: 'business.listing.profile.aside.photo' },
+  // { href: '/business/profile/listing/photo', label: 'business.listing.profile.aside.photo' },
   { href: '/business/profile/listing/details', label: 'business.listing.profile.aside.details' },
   { href: '/business/profile/listing/availability', label: 'business.listing.profile.aside.availability' },
 ];
