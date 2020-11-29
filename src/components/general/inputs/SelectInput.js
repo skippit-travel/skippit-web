@@ -6,6 +6,7 @@ import MenuItem from '@material-ui/core/MenuItem';
 import FormControl from '@material-ui/core/FormControl';
 import Select from '@material-ui/core/Select';
 import Chip from '@material-ui/core/Chip';
+import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
 const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple }) => (
@@ -20,10 +21,13 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
       multiple={multiple}
       input={<Input id={name} />}
       inputProps={{ id: name, name }}
-      MenuProps={{ PaperProps: { style: { maxHeight: 400 } } }}
+      MenuProps={{
+        getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
+        PaperProps: { style: { maxHeight: 400 } },
+      }}
       renderValue={
         multiple
-          ? (
+          && (
             selected => (
               <div>
                 {
@@ -31,13 +35,13 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
                     <Chip
                       key={selectValue}
                       label={options.filter(opt => opt[valueProp] === selectValue)[0][labelProp]}
+                      variant="outlined"
                     />
                   ))
                 }
               </div>
             )
           )
-          : undefined
       }
     >
       {
@@ -46,6 +50,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
             key={option[valueProp]}
             value={option[valueProp]}
           >
+            { multiple && <Checkbox checked={value.includes(option.id)} /> }
             {option[labelProp]}
           </MenuItem>
         ))

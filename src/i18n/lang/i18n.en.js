@@ -64,8 +64,8 @@ export default {
   'business.listing.profile.phone': 'Phone',
   'business.listing.profile.birthday': 'Birthday',
   'business.listing.profile.photo.dropzone': 'Drag &apos;n&apos; drop some files here, or click to select files',
-  'business.listing.profile.licence': 'Licence',
-  'business.listing.profile.licence.dropzone': 'Drag &apos;n&apos; drop some files here, or click to select files',
+  'business.listing.profile.licence': 'Type of license',
+  'business.listing.profile.licence.dropzone': 'Drag & drop your license image here, or click to select it from your machine',
 
   //
   // User
