@@ -10,7 +10,7 @@ import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
 const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple }) => (
-  <FormControl error={!!error}>
+  <FormControl error={!!error} style={{ width: '100%' }}>
     {
       showLabel && <InputLabel htmlFor={name}>{label}</InputLabel>
     }

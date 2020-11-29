@@ -6,12 +6,20 @@ import { SelectField } from 'components/general/fields';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
+import styled from 'styled-components';
 
 function validate(values) {
   const errors = {};
   if (values.licences.length === 0) errors.licences = 'Select at least one licence!';
   return errors;
 }
+
+const SelectFieldSC = styled.div`
+  margin-bottom:1em;
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+`;
 
 const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete, onSubmit, t }) => (
   <Formik
@@ -27,27 +35,33 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
           <h1>What kind of license do you have?</h1>
           {
             licences && (
-              <SelectField
-                name="licences"
-                label={t('business.listing.profile.licence')}
-                options={licences}
-                labelProp="descr"
-                valueProp="id"
-                multiple
-              />
+              <SelectFieldSC>
+                <SelectField
+                  name="licences"
+                  label={t('business.listing.profile.licence')}
+                  options={licences}
+                  labelProp="descr"
+                  valueProp="id"
+                  multiple
+                />
+              </SelectFieldSC>
             )
           }
 
           <Field name="licencePhotos">
             {
               ({ field: { value }, form: { setFieldValue } }) => (
-                <Dropzone onDrop={onDrop(PhotoType.LICENCE, value, setFieldValue)}>
-                  {({ getRootProps, getInputProps }) => (
-                    <UploadDropzoneSC {...getRootProps()}>
-                      <input {...getInputProps()} />
-                      <p>{t('business.listing.profile.licence.dropzone')}</p>
-                    </UploadDropzoneSC>
-                  )}
+                <Dropzone onDrop={onDrop(PhotoType.LICENCE, value, setFieldValue)} accept="'image/jpeg, image/png'">
+                  {({ getRootProps, getInputProps, acceptedFiles }) => {
+                    console.log(acceptedFiles);
+                    return (
+                      <UploadDropzoneSC {...getRootProps()}>
+                        <input {...getInputProps()} />
+                        <p>{t('business.listing.profile.licence.dropzone')}</p>
+                        <em>(Only *.jpeg and *.png images will be accepted)</em>
+                      </UploadDropzoneSC>
+                    );
+                  }}
                 </Dropzone>
               )
             }

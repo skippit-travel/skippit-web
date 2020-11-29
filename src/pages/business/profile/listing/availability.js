@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
 import { useRouter } from 'next/router';
-import { NavItems } from 'components/business/profile/helpers';
+import { navItems } from 'components/business/profile/helpers';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
@@ -46,7 +46,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
     <LayoutListingWizard
       formRef={formRef}
       title="business.listing.profile.title.availabilities"
-      navItems={NavItems}
+      navItems={navItems}
       onBack={onBack}
       data={availabilities}
       onSubmit={onSubmit}
