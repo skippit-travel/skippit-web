@@ -15,10 +15,21 @@ export default class Backend {
 	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
 
   //
+  // COMMONS
+  //
+  static COMMONS                                      = {code: "commons", url: `${Globals.API_URL}/commons`};
+  static COMMONS_AREA_GROUPS                          = {code: "area-groups", url: `${Globals.API_URL}/commons/area-groups`};
+  static LICENCES                                     = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
+  static LANGUAGES                                    = {code: "languages", url:`${Globals.API_URL}/commons/languages`};
+  static CHARACTERS																		= {code: "characters", url:`${Globals.API_URL}/commons/characters`};
+  static WORKING_AREAS																= {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
+
+  //
   // BUSINESS
   //
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
+  static UPLOAD_PHOTOS          											= { url: `${Globals.API_URL}/upload/photos` };
 
   //
   // PUBLIC
@@ -30,18 +41,6 @@ export default class Backend {
   static ME_NAME                                      = {code: "name", url: `${Globals.API_URL}/me/name`};
   static ME_EMAIL                                     = {code: "email", url: `${Globals.API_URL}/me/email`};
   static ME_PASSWORD                                  = {code: "password", url: `${Globals.API_URL}/me/password`};
-  static COMMONS                                      = {code: "commons", url: `${Globals.API_URL}/commons`};
-  static COMMONS_AREA_GROUPS                          = {url: `${Globals.API_URL}/commons/area-groups`};
-  static LICENCES                                     = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
-  static LANGUAGES                                    = {code: "languages", url:`${Globals.API_URL}/commons/languages`};
-  static CHARACTERS																		= {code: "characters", url:`${Globals.API_URL}/commons/characters`};
-  static WORKING_AREAS																= {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
-  static FETCH_BUSINESS_ACCOUNT												= {code: "fetchBusinessAccount", url: `${Globals.API_URL}/business-account`};
-  static BUSINESS_ACCOUNT_BASICS											= {code: "businessAccountBasics", url:`${Globals.API_URL}/business-account/basics`};
-  static BUSINESS_ACCOUNT_PHOTOS											= {code: "businessAccountPhoto", url:`${Globals.API_URL}/business-account/photos`};
-  static BUSINESS_ACCOUNT_CHARACTERISTICS							= {code: "businessAccountCharacteristics", url:`${Globals.API_URL}/business-account/characteristics`};
-  static BUSINESS_ACCOUNT_LICENCE											= {code: "businessAccountLicence", url:`${Globals.API_URL}/business-account/licence`};
-  static BUSINESS_ACCOUNT_CHARACTER										= {code: "businessAccountCharacter", url:`${Globals.API_URL}/business-account/character`};
   static REVIEWS																			= {code: "reviews", url:`${Globals.API_URL}/reviews`};
   static SEARCH_BUSINESS_ACCOUNTS											= {url: `${Globals.API_URL}/search/business-accounts`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};

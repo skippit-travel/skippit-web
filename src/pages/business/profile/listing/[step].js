@@ -56,12 +56,12 @@ const BusinessProfileListingPage = () => {
     const formData = new FormData();
     formData.append('type', type);
     acceptedFiles.forEach(file => formData.append('files', file));
-    ajaxService.post(Backend.BUSINESS_ACCOUNT_PHOTOS, formData)
+    ajaxService.post(Backend.UPLOAD_PHOTOS, formData)
       .then(res => setFieldValue(field, [...currentPhotos, ...res.data]));
   }, []);
 
   const onDelete = useCallback((values, id, setFieldValue) => {
-    ajaxService.delete(Backend.BUSINESS_ACCOUNT_PHOTOS, id)
+    ajaxService.delete(Backend.UPLOAD_PHOTOS, id)
       .then(() => {
         const photos = values.photos.filter(photo => photo.id !== id);
         setFieldValue('photos', photos);
@@ -85,7 +85,7 @@ const BusinessProfileListingPage = () => {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(res.data));
-    ajaxService.get(Backend.FETCH_BUSINESS_ACCOUNT)
+    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
       .then(res => setData(transformProfileListing(res.data)));
   }, []);
 
