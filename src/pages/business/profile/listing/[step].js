@@ -7,10 +7,11 @@ import { Backend, ajaxService } from 'actions';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 import { navItems, stepMappings, getStepData } from 'components/business/profile/helpers';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
+import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormPhoto from 'components/business/profile/BusinessProfileFormPhoto';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
-import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
+import BusinessProfileFormLegal from 'components/business/profile/BusinessProfileFormLegal';
 
 const InitialCommons = {
   languages: [],
@@ -34,6 +35,15 @@ const InitialValues = {
   // Licence
   licences: [],
   licencePhotos: [],
+  legal: {
+    companyName: '',
+    activity: '',
+    taxpayerId: '',
+    taxAuthority: '',
+    address: '',
+    // phone: '',
+    iban: '',
+  },
 };
 
 const BusinessProfileListingPage = () => {
@@ -100,6 +110,25 @@ const BusinessProfileListingPage = () => {
       onBack={stepMappings[step].back && goToStep(stepMappings[step].back)}
     >
       {
+        step === 'licence' && (
+          <BusinessProfileFormLicence
+            formRef={formRef}
+            data={{
+              licences: data.licences,
+              licencePhotos: data.licencePhotos,
+            }}
+            licences={commons.licences}
+            onDrop={onDrop}
+            onDelete={onDelete}
+            onBack={goToStep('details')}
+            onSkip={goToStep('availability')}
+            onSubmit={onSubmit}
+            goToStep={goToStep}
+            t={t}
+          />
+        )
+      }
+      {
         step === 'basics' && (
           <BusinessProfileFormBasics
             formRef={formRef}
@@ -146,20 +175,19 @@ const BusinessProfileListingPage = () => {
         )
       }
       {
-        step === 'licence' && (
-          <BusinessProfileFormLicence
+        step === 'legal' && (
+          <BusinessProfileFormLegal
             formRef={formRef}
             data={{
-              licences: data.licences,
-              licencePhotos: data.licencePhotos,
+              companyName: data.legal.companyName,
+              activity: data.legal.activity,
+              taxpayerId: data.legal.taxpayerId,
+              taxAuthority: data.legal.taxAuthority,
+              address: data.legal.address,
+              // phone: data.legal.phone,
+              iban: data.legal.iban,
             }}
-            licences={commons.licences}
-            onDrop={onDrop}
-            onDelete={onDelete}
-            onBack={goToStep('details')}
-            onSkip={goToStep('availability')}
             onSubmit={onSubmit}
-            goToStep={goToStep}
             t={t}
           />
         )

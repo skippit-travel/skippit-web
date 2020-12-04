@@ -1,9 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { Permission, withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
 import { useRouter } from 'next/router';
-import { navItems } from 'components/business/profile/helpers';
+import { navItems, stepMappings } from 'components/business/profile/helpers';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
@@ -22,7 +23,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   const [availabilities, setAvailabilities] = useState(InitialValuesDefaults);
 
   const onBack = useCallback(() => {
-    router.push('/business/profile/listing/licence');
+    router.push(`/business/profile/listing/${stepMappings.availability.back}`);
   }, [router]);
 
   const fetchData = useCallback(async () => {
@@ -61,4 +62,4 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   );
 };
 
-export default BusinessProfileListingAvailabilitiesPage;
+export default withAuth(BusinessProfileListingAvailabilitiesPage, [Permission.BUSINESS_AUTHORITY]);;

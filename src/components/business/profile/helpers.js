@@ -3,12 +3,21 @@ export const navItems = [
   { href: '/business/profile/listing/basics', label: 'business.listing.profile.aside.basics' },
   // { href: '/business/profile/listing/photo', label: 'business.listing.profile.aside.photo' },
   { href: '/business/profile/listing/details', label: 'business.listing.profile.aside.details' },
+  { href: '/business/profile/listing/legal', label: 'business.listing.profile.aside.legal' },
   { href: '/business/profile/listing/availability', label: 'business.listing.profile.aside.availability' },
 ];
 
 export const stepMappings = {
-  basics: {
+  licence: {
     back: undefined,
+    next: 'basics',
+    fields: {
+      licences: values => (values.licences.length === 0 ? 'Select at least one licence!' : undefined),
+      licencePhotos: () => {},
+    },
+  },
+  basics: {
+    back: 'licence',
     next: 'photo',
     fields: {
       bio: values => (!values.bio ? 'Bio is required' : undefined),
@@ -25,23 +34,19 @@ export const stepMappings = {
   },
   details: {
     back: 'photo',
-    next: 'licence',
+    next: 'legal',
     fields: {
       types: values => (values.types.length === 0 ? 'Select at least one type!' : undefined),
       languages: values => (values.languages.length === 0 ? 'Select at least one language!' : undefined),
       areaGroups: values => (values.areaGroups.length === 0 ? 'Select at least one working area!' : undefined),
     },
   },
-  licence: {
+  legal: {
     back: 'details',
     next: 'availability',
-    fields: {
-      licences: values => (values.licences.length === 0 ? 'Select at least one licence!' : undefined),
-      licencePhotos: () => {},
-    },
   },
   availability: {
-    back: 'licence',
+    back: 'legal',
     next: undefined,
   },
 };

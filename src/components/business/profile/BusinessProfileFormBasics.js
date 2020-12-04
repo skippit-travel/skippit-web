@@ -17,7 +17,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ formRef, data, onSubmit, t, onDrop }) => (
+const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
   <Formik
     innerRef={formRef}
     initialValues={data}
@@ -83,6 +83,7 @@ BusinessProfileFormBasics.propTypes = {
   formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
+  onDrop: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
