@@ -27,37 +27,37 @@ const BusinessProfileFormLegal = ({ formRef, data, onSubmit, t }) => (
         <ListingFormSC>
           <h1>Basics</h1>
           <TextField
-            name="companyName"
+            name="legal.companyName"
             label={t('business.listing.profile.legal.companyName')}
             placeholder={t('business.listing.profile.legal.companyName')}
             variant="outlined"
           />
           <TextField
-            name="activity"
+            name="legal.activity"
             label={t('business.listing.profile.legal.activity')}
             placeholder={t('business.listing.profile.legal.activity')}
             variant="outlined"
           />
           <TextField
-            name="taxpayerId"
+            name="legal.taxpayerId"
             label={t('business.listing.profile.legal.taxpayerId')}
             placeholder={t('business.listing.profile.legal.taxpayerId')}
             variant="outlined"
           />
           <TextField
-            name="taxAuthority"
+            name="legal.taxAuthority"
             label={t('business.listing.profile.legal.taxAuthority')}
             placeholder={t('business.listing.profile.legal.taxAuthority')}
             variant="outlined"
           />
           <TextField
-            name="address"
+            name="legal.address"
             label={t('business.listing.profile.legal.address')}
             placeholder={t('business.listing.profile.legal.address')}
             variant="outlined"
           />
           <TextField
-            name="iban"
+            name="legal.iban"
             label={t('business.listing.profile.legal.iban')}
             placeholder={t('business.listing.profile.legal.iban')}
             variant="outlined"

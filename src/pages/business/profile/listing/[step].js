@@ -179,13 +179,14 @@ const BusinessProfileListingPage = () => {
           <BusinessProfileFormLegal
             formRef={formRef}
             data={{
-              companyName: data.legal.companyName,
-              activity: data.legal.activity,
-              taxpayerId: data.legal.taxpayerId,
-              taxAuthority: data.legal.taxAuthority,
-              address: data.legal.address,
-              // phone: data.legal.phone,
-              iban: data.legal.iban,
+              legal: data.legal,
+              // companyName: data.legal.companyName,
+              // activity: data.legal.activity,
+              // taxpayerId: data.legal.taxpayerId,
+              // taxAuthority: data.legal.taxAuthority,
+              // address: data.legal.address,
+              // // phone: data.legal.phone,
+              // iban: data.legal.iban,
             }}
             onSubmit={onSubmit}
             t={t}
