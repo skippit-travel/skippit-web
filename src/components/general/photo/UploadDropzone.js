@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
 const UploadDropzoneSC = styled.div`
-  margin-top:1em;
+  margin-top:1.5em;
   padding:1em;
   border:2px dashed rgba(0, 0, 0, 0.23);
   border-radius:4px;

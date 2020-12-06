@@ -1,16 +1,20 @@
 import PropTypes from 'prop-types';
 import { PhotoType } from 'utils/common-utils';
-import { Formik, Field } from 'formik';
+import { Formik, Field, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import { SelectField } from 'components/general/fields';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import styled from 'styled-components';
+import FormHelperText from '@material-ui/core/FormHelperText';
+import FormControl from '@material-ui/core/FormControl';
 
 function validate(values) {
   const errors = {};
-  if (values.licences.length === 0) errors.licences = 'Select at least one licence!';
+  console.log(values);
+  if (!values.licences.length) errors.licences = 'Select at least one licence!';
+  if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
   return errors;
 }
 
@@ -50,16 +54,22 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
           <Field name="licencePhotos">
             {
-              ({ field: { value }, form: { setFieldValue } }) => (
+              ({ field: { value, name }, form: { setFieldValue, errors } }) => (
                 <Dropzone onDrop={onDrop(PhotoType.LICENCE, value, setFieldValue)} accept="'image/jpeg, image/png'">
                   {({ getRootProps, getInputProps, acceptedFiles }) => {
-                    console.log(acceptedFiles);
+                    const error = (getIn(errors, name));
                     return (
-                      <UploadDropzoneSC {...getRootProps()}>
-                        <input {...getInputProps()} />
-                        <p>{t('business.listing.profile.licence.dropzone')}</p>
-                        <em>(Only *.jpeg and *.png images will be accepted)</em>
-                      </UploadDropzoneSC>
+                      <>
+                        {/* //TODO: Split in a different file */}
+                        <FormControl error={!!error}>
+                          <UploadDropzoneSC {...getRootProps()}>
+                            <input {...getInputProps()} required name="licencePhotos" />
+                            <p>{t('business.listing.profile.licence.dropzone')}</p>
+                            <em>(Only *.jpeg and *.png images will be accepted)</em>
+                          </UploadDropzoneSC>
+                          {error && <FormHelperText id="component-error-text">{error}</FormHelperText>}
+                        </FormControl>
+                      </>
                     );
                   }}
                 </Dropzone>
