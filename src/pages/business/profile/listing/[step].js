@@ -26,7 +26,7 @@ const InitialValues = {
   bio: '',
   phone: '',
   birthday: null,
-  // Photo
+  cv: [],
   profilePhotos: [],
   // Details
   types: [],
@@ -136,6 +136,8 @@ const BusinessProfileListingPage = () => {
               bio: data.bio,
               phone: data.phone,
               birthday: data.birthday,
+              cv: data.cv,
+              profilePhotos: data.profilePhotos,
             }}
             onSubmit={onSubmit}
             goToStep={goToStep}

@@ -1,16 +1,17 @@
 import PropTypes from 'prop-types';
-import { Formik } from 'formik';
+import { Formik, getIn, Field } from 'formik';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { TextField, DatePickerField } from 'components/general/fields';
 import Dropzone from 'react-dropzone';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import { PhotoType } from 'utils/common-utils';
 import UploadGallery from 'components/general/photo/UploadGallery';
+import FormHelperText from '@material-ui/core/FormHelperText';
+import FormControl from '@material-ui/core/FormControl';
 
 function validate(values) {
   const errors = {};
-  // if (!values.firstName) errors.firstName = 'First name is required!';
-  // if (!values.lastName) errors.lastName = 'Last is required!';
+  console.log("values", values);
   if (!values.bio) errors.bio = 'Bio is required!';
   if (!values.phone) errors.phone = 'Phone is required!';
   if (!values.birthday) errors.birthday = 'Birthday is required!';
@@ -26,7 +27,7 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
     enableReinitialize
   >
     {
-      ({ values, setFieldValue }) => (
+      ({ values, setFieldValue, errors }) => (
         <ListingFormSC>
           <h1>Basics</h1>
           <TextField
@@ -47,18 +48,29 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
             clearable
             autoOk
           />
-          <Dropzone onDrop={onDrop(PhotoType.CV, values, setFieldValue)} accept="'.pdf, .doc'">
-            {({ getRootProps, getInputProps, acceptedFiles }) => (
-              <>
-                {/* // TODO: Add a labe here */}
-                <UploadDropzoneSC {...getRootProps()}>
-                  <input {...getInputProps()} />
-                  <p>{t('business.listing.profile.cv.dropzone')}</p>
-                  <em>(Only *.pdf and *.doc files will be accepted)</em>
-                </UploadDropzoneSC>
-              </>
-            )}
-          </Dropzone>
+          <Field name="cv">
+            {
+              ({ field: { value, name } }) => (
+                <Dropzone onDrop={onDrop(PhotoType.CV, value, setFieldValue)} accept="'.pdf, .doc'">
+                  {({ getRootProps, getInputProps }) => {
+                    const error = (getIn(errors, name));
+                    return (
+                      <>
+                        <FormControl error={!!error}>
+                          <UploadDropzoneSC {...getRootProps()}>
+                            <input {...getInputProps()} name="cv" />
+                            <p>{t('business.listing.profile.cv.dropzone')}</p>
+                            <em>(Only *.pdf and *.doc files will be accepted)</em>
+                          </UploadDropzoneSC>
+                          {error && <FormHelperText id="component-error-text">{error}</FormHelperText>}
+                        </FormControl>
+                      </>
+                    );
+                  }}
+                </Dropzone>
+              )
+            }
+          </Field>
 
           <Dropzone onDrop={onDrop(PhotoType.PROFILE, values.profilePhotos, setFieldValue)}>
             {({ getRootProps, getInputProps }) => (
