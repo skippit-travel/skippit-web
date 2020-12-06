@@ -64,6 +64,7 @@ export default {
   'business.listing.profile.bio': 'Bio',
   'business.listing.profile.phone': 'Phone',
   'business.listing.profile.birthday': 'Birthday',
+  'business.listing.profile.legal.subtitle': 'None of these details will be be public',
   'business.listing.profile.legal.companyName': 'Company Name',
   'business.listing.profile.legal.activity': 'Activity',
   'business.listing.profile.legal.taxpayerId': 'Taxpayer ID',

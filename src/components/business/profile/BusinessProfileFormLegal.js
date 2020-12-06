@@ -25,7 +25,7 @@ const BusinessProfileFormLegal = ({ formRef, data, onSubmit, t }) => (
     {
       () => (
         <ListingFormSC>
-          <h1>Basics</h1>
+          <h2>{t('business.listing.profile.legal.subtitle')}</h2>
           <TextField
             name="legal.companyName"
             label={t('business.listing.profile.legal.companyName')}

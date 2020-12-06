@@ -29,6 +29,9 @@ const CenterSC = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
 `;
 const MainSc = styled.main`
   flex: 1;
@@ -37,7 +40,6 @@ const MainSc = styled.main`
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  max-width: 1280px;
   margin: 0 auto;
   ${(props) => props.theme.breakpoints.tablet`
     padding: 2em;
@@ -96,13 +98,13 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, 
         </HeaderSC>
         <CenterSC>
           {children}
-          <ListingButtons
-            onSubmit={onSubmit}
-            showNext={showNext}
-            onBack={onBack}
-            onSkip={onSkip}
-          />
         </CenterSC>
+        <ListingButtons
+          onSubmit={onSubmit}
+          showNext={showNext}
+          onBack={onBack}
+          onSkip={onSkip}
+        />
       </MainSc>
     </ContainerSc>
   );
