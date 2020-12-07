@@ -3,10 +3,15 @@ import { Globals } from 'utils';
 export default class Backend {
 
 	//
+	// AUTH
+	//
+	static FORGOT_PASSWORD															= {url: `${Globals.OAUTH_URL}/forgot`};
+
+	//
 	// CMS
 	//
 	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
-	static AREAS                                  		= {url: `${Globals.API_URL}/admin/areas`};
+	static AREAS                                  			= {url: `${Globals.API_URL}/admin/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
 
 	//
@@ -39,13 +44,13 @@ export default class Backend {
 	// Booking
 	//
 	static AVAILABILITIES                               = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
-	static CHECK_AVAILABILITY							= {url: `${Globals.API_URL}/availability/check`};
-	static PAYMENTS_BOOK								= {url: `${Globals.API_URL}/payments/book`};
+	static CHECK_AVAILABILITY														= {url: `${Globals.API_URL}/availability/check`};
+	static PAYMENTS_BOOK																= {url: `${Globals.API_URL}/payments/book`};
 
 	//
 	// Braintree
 	//
-	static BRAINTREE_CLIENT_TOKEN						= {url: `${Globals.API_URL}/payments/braintree/client_token`};
-	static BRAINTREE_CHECKOUT							= {url: `${Globals.API_URL}/payments/braintree/checkout`};
-	static BRAINTREE_CHECKOUT_SETTLE					= {url: `${Globals.API_URL}/payments/braintree/checkout/settle`};
+	static BRAINTREE_CLIENT_TOKEN												= {url: `${Globals.API_URL}/payments/braintree/client_token`};
+	static BRAINTREE_CHECKOUT														= {url: `${Globals.API_URL}/payments/braintree/checkout`};
+	static BRAINTREE_CHECKOUT_SETTLE										= {url: `${Globals.API_URL}/payments/braintree/checkout/settle`};
 }

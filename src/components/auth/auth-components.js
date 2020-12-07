@@ -8,7 +8,13 @@ const AuthForm = styled.form`
 `;
 
 const AuthFormActions = styled.div`
-  text-align: right;
+  text-align: left;
+  a {
+    display: inline-block;
+    margin: 1em 0;
+  }
 `;
+
+
 
 export { AuthForm, AuthFormActions };
