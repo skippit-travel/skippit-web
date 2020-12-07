@@ -12,9 +12,8 @@ import FormControl from '@material-ui/core/FormControl';
 
 function validate(values) {
   const errors = {};
-  console.log(values);
   if (!values.licences.length) errors.licences = 'Select at least one licence!';
-  if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
+  // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
   return errors;
 }
 
@@ -79,15 +78,12 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
           <Field name="licencePhotos">
             {
-              ({ field: { value }, form: { values, setFieldValue } }) => {
-                console.log(value);
-                return (
-                  <UploadGallery
-                    photos={value}
-                    onDelete={id => onDelete(values, id, setFieldValue)}
-                  />
-                );
-              }
+              ({ field: { value }, form: { values, setFieldValue } }) => (
+                <UploadGallery
+                  photos={value}
+                  onDelete={id => onDelete(values, id, setFieldValue)}
+                />
+              )
             }
           </Field>
         </ListingFormSC>

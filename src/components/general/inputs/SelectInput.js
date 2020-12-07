@@ -1,6 +1,5 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import Input from '@material-ui/core/Input';
 import InputLabel from '@material-ui/core/InputLabel';
 import MenuItem from '@material-ui/core/MenuItem';
 import FormControl from '@material-ui/core/FormControl';
@@ -10,16 +9,16 @@ import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
 const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple }) => (
-  <FormControl error={!!error} style={{ width: '100%' }}>
+  <FormControl variant="outlined" error={!!error} style={{ width: '100%' }}>
     {
       showLabel && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
     <Select
+      label={label}
       value={value}
       onBlur={onBlur}
       onChange={onChange}
       multiple={multiple}
-      input={<Input id={name} />}
       inputProps={{ id: name, name }}
       MenuProps={{
         getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
@@ -34,7 +33,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
                   selected.map(selectValue => (
                     <Chip
                       key={selectValue}
-                      label={options.filter(opt => opt[valueProp] === selectValue)[0][labelProp]}
+                      label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
                       variant="outlined"
                     />
                   ))
@@ -50,7 +49,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
             key={option[valueProp]}
             value={option[valueProp]}
           >
-            { multiple && <Checkbox checked={value.includes(option.id)} /> }
+            { multiple && <Checkbox checked={value.includes(option?.[valueProp])} /> }
             {option[labelProp]}
           </MenuItem>
         ))
