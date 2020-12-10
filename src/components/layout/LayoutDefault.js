@@ -53,7 +53,7 @@ const LayoutDefault = ({ title, children }) => {
 
 LayoutDefault.propTypes = {
   title: PropTypes.string,
-  children: PropTypes.element.isRequired,
+  children: PropTypes.node.isRequired,
 };
 LayoutDefault.defaultProps = {
   title: 'Skippit',

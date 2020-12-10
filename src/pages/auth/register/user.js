@@ -1,10 +1,11 @@
 import React, { useState, useCallback } from 'react';
+import { withAuthRedirect } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import RegisterForm from 'components/auth/register/RegisterForm';
 
-const RegisterPage = () => {
+const UserRegisterPage = () => {
   const { t } = useI18n();
   const [response, setResponse] = useState(undefined);
   const onSubmit = useCallback((values, { setSubmitting }) => {
@@ -45,4 +46,4 @@ const RegisterPage = () => {
   );
 };
 
-export default RegisterPage;
+export default withAuthRedirect(UserRegisterPage);

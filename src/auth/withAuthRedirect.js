@@ -2,13 +2,13 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth';
 
-export default function withAuthRedirect(Component) {
+export default function withAuthRedirect(Component, redirect = true) {
   return props => {
     const router = useRouter();
     const { initialized, isAuthenticated } = useAuthenticated();
 
     useEffect(() => {
-      if (isAuthenticated) {
+      if (isAuthenticated && redirect) {
         const { from } = router.query;
         router.push(from ?? '/');
       }

@@ -31,7 +31,6 @@ function validate(values) {
 
 function Login() {
   const { t } = useI18n();
-
   const [response, setResponse] = useState(undefined);
   const [errorMessage, setErrorMessage] = useState('');
 

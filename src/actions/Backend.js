@@ -5,7 +5,11 @@ export default class Backend {
 	//
 	// AUTH
 	//
-	static FORGOT_PASSWORD															= {url: `${Globals.OAUTH_URL}/forgot`};
+  static REGISTER																			= { url: `${Globals.OAUTH_URL}/register` };
+  static REGISTER_CONFIRM															= { url: `${Globals.OAUTH_URL}/confirm` };
+  static TOKEN																				= { url: `${Globals.OAUTH_URL}/token` };
+  static TOKEN_REVOKE 																= { url: `${Globals.OAUTH_URL}/token/revoke` };
+  static FORGOT_PASSWORD															= { url: `${Globals.OAUTH_URL}/forgot` };
 
 	//
 	// CMS
@@ -34,9 +38,6 @@ export default class Backend {
   //
   // PUBLIC
   //
-  static REGISTER																			= {code: "register", url: `${Globals.OAUTH_URL}/register`};
-  static REGISTER_CONFIRM															= {code: "confirm", url: `${Globals.OAUTH_URL}/confirm`};
-  static LOGIN																				= {code: "login", url: `${Globals.OAUTH_URL}/token`};
   static ME_SETTINGS                                  = {code: "settings", url: `${Globals.API_URL}/me/settings`};
   static ME_NAME                                      = {code: "name", url: `${Globals.API_URL}/me/name`};
   static ME_EMAIL                                     = {code: "email", url: `${Globals.API_URL}/me/email`};
