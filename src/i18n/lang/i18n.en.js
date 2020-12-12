@@ -51,6 +51,8 @@ export default {
   'business.listing.profile.title.photo': 'Profile Listing Photo',
   'business.listing.profile.title.details': 'Profile Listing Details',
   'business.listing.profile.title.licence': 'Profile Listing licence',
+  'business.listing.profile.title.legal': 'Legal',
+  'business.listing.profile.title.extras': 'Extras',
   'business.listing.profile.title.availability': 'Profile Listing Availability',
   'business.listing.profile.aside.basics': 'Basics',
   'business.listing.profile.aside.photo': 'Photo',
