@@ -4,6 +4,7 @@ export const navItems = [
   // { href: '/business/profile/listing/photo', label: 'business.listing.profile.aside.photo' },
   { href: '/business/profile/listing/details', label: 'business.listing.profile.aside.details' },
   { href: '/business/profile/listing/legal', label: 'business.listing.profile.aside.legal' },
+  { href: '/business/profile/listing/extras', label: 'business.listing.profile.aside.extras' },
   { href: '/business/profile/listing/availability', label: 'business.listing.profile.aside.availability' },
 ];
 
@@ -43,10 +44,14 @@ export const stepMappings = {
   },
   legal: {
     back: 'details',
+    next: 'extras',
+  },
+  extras: {
+    back: 'legal',
     next: 'availability',
   },
   availability: {
-    back: 'legal',
+    back: 'extras',
     next: undefined,
   },
 };

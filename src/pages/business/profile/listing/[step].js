@@ -12,6 +12,7 @@ import BusinessProfileFormBasics from 'components/business/profile/BusinessProfi
 import BusinessProfileFormPhoto from 'components/business/profile/BusinessProfileFormPhoto';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
 import BusinessProfileFormLegal from 'components/business/profile/BusinessProfileFormLegal';
+import BusinessProfileFormExtras from 'components/business/profile/BusinessProfileFormExtras';
 
 const InitialCommons = {
   languages: [],
@@ -193,6 +194,11 @@ const BusinessProfileListingPage = () => {
             onSubmit={onSubmit}
             t={t}
           />
+        )
+      }
+      {
+        step === 'extras' && (
+          <BusinessProfileFormExtras />
         )
       }
     </LayoutListingWizard>

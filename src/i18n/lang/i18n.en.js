@@ -57,6 +57,7 @@ export default {
   'business.listing.profile.aside.details': 'Details',
   'business.listing.profile.aside.licence': 'Licence',
   'business.listing.profile.aside.legal': 'Legal',
+  'business.listing.profile.aside.extras': 'Extras',
   'business.listing.profile.aside.availability': 'Availability',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.next': 'Next',
