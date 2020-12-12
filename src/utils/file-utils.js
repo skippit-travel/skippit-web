@@ -5,5 +5,5 @@ export const SIZE = {
   LARGE: 1440,
 };
 
-export const getImageUrl = (filename, size) => `/images/${filename.split('', 3).join('/')}/${filename}-${size}.jpg`;
+export const getImageUrl = (filename, size) => filename ? `/images/${filename.split('', 3).join('/')}/${filename}-${size}.jpg` : null;
 export const getDocUrl = (filename) => `/docs/${filename.split('', 3).join('/')}/${filename}.pdf`;
