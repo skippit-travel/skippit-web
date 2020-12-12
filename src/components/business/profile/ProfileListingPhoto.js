@@ -32,16 +32,19 @@ const ProfileListingPhoto = ({ value, onUpload, onDelete, t }) => {
       <ImgSC
         width={105}
         height={105}
-        // layout="fill"
         src={value ?? userPlaceholder}
         alt={t('business.listing.profile.photo.alt')}
       />
       <UploadButtonSC variant="contained" color="primary" onClick={open}>
         {t('business.listing.profile.photo.upload')}
       </UploadButtonSC>
-      <DeleteButtonSC variant="contained" color="secondary" onClick={onDelete}>
-        {t('business.listing.profile.photo.delete')}
-      </DeleteButtonSC>
+      {
+        value && (
+          <DeleteButtonSC variant="contained" color="secondary" onClick={onDelete}>
+            {t('business.listing.profile.photo.delete')}
+          </DeleteButtonSC>
+        )
+      }
     </ContainerSC>
   );
 };
@@ -51,6 +54,9 @@ ProfileListingPhoto.propTypes = {
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
+};
+ProfileListingPhoto.defaultProps = {
+  value: null,
 };
 
 export default ProfileListingPhoto;
