@@ -71,7 +71,7 @@ export default {
   'business.listing.profile.language': 'Languages',
   'business.listing.profile.working.area': 'Working Areas',
   'business.listing.profile.firstAid': 'First Aid',
-  'business.listing.profile.legal.subtitle': 'None of these details will be be public',
+  'business.listing.profile.legal.subtitle': 'None of these details will be public',
   'business.listing.profile.legal.companyName': 'Company Name',
   'business.listing.profile.legal.activity': 'Activity',
   'business.listing.profile.legal.taxpayerId': 'Taxpayer ID',
