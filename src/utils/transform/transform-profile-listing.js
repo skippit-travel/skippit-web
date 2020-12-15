@@ -7,12 +7,7 @@ export default function transformProfileListing(data) {
     bio: data.bio ?? '',
     phone: data.phone ?? '',
     birthday: data.birthday ?? null,
-    profilePhotos: data.photos?.filter(photo => photo.type === PhotoType.PROFILE) ?? [],
-    types: data.types ?? [],
-    languages: data.languages?.map(lang => lang.id) ?? [],
-    areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
-    licences: data.licences?.map(l => l.id) ?? [],
-    licencePhotos: data.photos?.filter(photo => photo.type === PhotoType.LICENCE) ?? [],
+    firstAid: data.firstAid ?? false,
     legal: {
       companyName: data.legal?.companyName ?? '',
       activity: data.legal?.activity ?? '',
@@ -22,5 +17,11 @@ export default function transformProfileListing(data) {
       // phone: data.legal?.phone ?? '',
       iban: data.legal?.iban ?? '',
     },
+    types: data.types ?? [],
+    profilePhotos: data.photos?.filter(photo => photo.type === PhotoType.PROFILE) ?? [],
+    languages: data.languages?.map(lang => lang.id) ?? [],
+    areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
+    licences: data.licences?.map(l => l.id) ?? [],
+    licencePhotos: data.photos?.filter(photo => photo.type === PhotoType.LICENCE) ?? [],
   };
 }

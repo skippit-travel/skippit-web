@@ -78,6 +78,7 @@ const BusinessProfileListingPage = () => {
               types: profile.types,
               languages: profile.languages,
               areaGroups: profile.areaGroups,
+              firstAid: profile.firstAid,
             }}
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
