@@ -17,6 +17,7 @@ const Availability = ({ name, items, setItems, remove }) => (
         name={`${name}.eurocents`}
         label="Price"
         type="currency"
+        variant="outlined"
       />
     </div>
     <div>

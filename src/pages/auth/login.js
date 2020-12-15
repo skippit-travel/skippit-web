@@ -17,7 +17,10 @@ const LoginSC = styled.div`
     width: 500px;
   `}
 `;
-
+const FieldSC = styled.div`
+  width: 100%;
+  height: 85px;
+`;
 const ErrorSC = styled.div`
   margin-bottom: 1em;
 `;
@@ -58,21 +61,23 @@ function Login() {
           {
             ({ handleSubmit }) => (
               <AuthForm onSubmit={handleSubmit}>
-                <TextField
+                <FieldSC
                   type="email"
                   name="username"
                   label={t('auth.login.email')}
                   placeholder={t('auth.login.email')}
                   variant="outlined"
                   autoComplete="username"
+                  as={TextField}
                 />
-                <PasswordField
+                <FieldSC
                   type="password"
                   name="password"
                   label={t('auth.login.password')}
                   placeholder={t('auth.login.password')}
                   variant="outlined"
                   autoComplete="current-password"
+                  as={PasswordField}
                 />
                 <AuthFormActions>
                   {response === 'failure' && <ErrorSC><Alert severity="error">{errorMessage}</Alert></ErrorSC>}

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 
 function validate(values) {
   const errors = {};

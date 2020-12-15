@@ -6,10 +6,15 @@ import { getImageUrl, SIZE } from 'utils/file-utils';
 import { TextField, DatePickerField } from 'components/general/fields';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import ProfileListingPhoto from 'components/business/profile/ProfileListingPhoto';
+import styled from 'styled-components';
+
+const TextFieldSC = styled(TextField)`
+  height: 85px;
+`;
 
 function validate(values) {
   const errors = {};
@@ -37,23 +42,26 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
             onDelete={() => {}}
             t={t}
           />
-          <TextField
+          <ListingFormFieldSC
             name="bio"
             label={t('business.listing.profile.bio')}
             placeholder={t('business.listing.profile.bio')}
             variant="outlined"
+            as={TextField}
           />
-          <TextField
+          <ListingFormFieldSC
             name="phone"
             label={t('business.listing.profile.phone')}
             placeholder={t('business.listing.profile.phone')}
             variant="outlined"
+            as={TextField}
           />
-          <DatePickerField
+          <ListingFormFieldSC
             name="birthday"
             label={t('business.listing.profile.birthday')}
             clearable
             autoOk
+            as={DatePickerField}
           />
           <Field name="cv">
             {

@@ -8,8 +8,8 @@ import Chip from '@material-ui/core/Chip';
 import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
-const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple }) => (
-  <FormControl variant="outlined" error={!!error} style={{ width: '100%' }}>
+const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple, className }) => (
+  <FormControl variant="outlined" error={!!error} style={{ width: '100%' }} className={className}>
     {
       showLabel && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
@@ -71,6 +71,7 @@ SelectInput.propTypes = {
   onChange: PropTypes.func.isRequired,
   showLabel: PropTypes.bool,
   multiple: PropTypes.bool,
+  className: PropTypes.string,
 };
 
 SelectInput.defaultProps = {
@@ -80,6 +81,7 @@ SelectInput.defaultProps = {
   onBlur: () => {},
   showLabel: true,
   multiple: false,
+  className: '',
 };
 
 export default SelectInput;

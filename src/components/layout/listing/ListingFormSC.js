@@ -1,10 +1,12 @@
 import { Form } from 'formik';
 import styled from 'styled-components';
 
-const ListingFormSC = styled(Form)`
+export const ListingFormSC = styled(Form)`
   flex: 1;
   display: flex;
   flex-direction: column;
 `;
 
-export default ListingFormSC;
+export const ListingFormFieldSC = styled.div`
+  height: 85px;
+`;

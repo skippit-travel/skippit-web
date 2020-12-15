@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { Formik, FieldArray, Field } from 'formik';
 import Button from 'components/general/button';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import { NumberField, CheckboxField } from 'components/general/fields';
 import Availability from 'components/business/profile/BusinessProfileAvailability';
 import styled from 'styled-components';
@@ -29,7 +29,7 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
     enableReinitialize
   >
     {
-      ({ values , setFieldValue }) => (
+      ({ values, setFieldValue }) => (
         <ListingFormSC>
           <AvailabilityHeader>
             <h2>Setup your availability</h2>
@@ -44,10 +44,12 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
             <NumberField
               name="minDays"
               label={t('business.account.book.config.form.minDays')}
+              variant="outlined"
             />
             <NumberField
               name="maxDays"
               label={t('business.account.book.config.form.maxDays')}
+              variant="outlined"
             />
           </AvailabilityGeneric>
           <FieldArray

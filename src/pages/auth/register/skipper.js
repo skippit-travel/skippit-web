@@ -5,12 +5,6 @@ import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import RegisterForm from 'components/auth/register/RegisterForm';
-import Alert from 'components/general/alert/Alert';
-import styled from 'styled-components';
-
-const ErrorSC = styled.div`
-  margin-bottom: 1em;
-`;
 
 const BusinessRegisterPage = () => {
   const { t } = useI18n();
@@ -42,12 +36,9 @@ const BusinessRegisterPage = () => {
 
   return (
     <LayoutDefault>
-      {
-        // TODO: move the error inside the form so the error "lives" above the button
-        response === 'failure' && <ErrorSC><Alert severity="error">{errorMessage}</Alert></ErrorSC>
-      }
       <RegisterForm
         title="auth.register.business.title"
+        error={response === 'failure' && errorMessage}
         onSubmit={onSubmit}
         t={t}
       />

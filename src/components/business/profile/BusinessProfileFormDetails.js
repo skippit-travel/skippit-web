@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
 import { Formik } from 'formik';
-import { SelectField } from 'components/general/fields';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import { SelectField, CheckboxField } from 'components/general/fields';
+import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
 
 function validate(values) {
   const errors = {};
@@ -25,29 +25,38 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
         <ListingFormSC>
           <h1>Details</h1>
 
-          <SelectField
+          <ListingFormFieldSC
             name="types"
-            label={t('business.account.type')}
+            label={t('business.listing.profile.type')}
             options={BUSINESS_ACCOUNT_TYPES}
             labelProp="descr"
             valueProp="code"
             multiple
+            as={SelectField}
           />
 
-          <SelectField
+          <ListingFormFieldSC
             name="languages"
-            label={t('business.account.language')}
+            label={t('business.listing.profile.language')}
             options={languages}
             labelProp="descr"
             valueProp="id"
             multiple
+            as={SelectField}
           />
 
-          <SelectField
+          <ListingFormFieldSC
             name="areaGroups"
-            label={t('business.account.working.area')}
+            label={t('business.listing.profile.working.area')}
             options={areaGroupsOptions}
             multiple
+            as={SelectField}
+          />
+
+          <ListingFormFieldSC
+            name="firstAid"
+            label={t('business.listing.profile.firstAid')}
+            as={CheckboxField}
           />
         </ListingFormSC>
       )

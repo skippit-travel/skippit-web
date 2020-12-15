@@ -4,8 +4,8 @@ import FormControlLabel from '@material-ui/core/FormControlLabel';
 import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
-const CheckboxInput = ({ name, label, value, error, onBlur, onChange }) => (
-  <FormControl error={!!error}>
+const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className }) => (
+  <FormControl error={!!error} className={className}>
     <FormControlLabel
       error={error}
       control={(
@@ -32,6 +32,7 @@ CheckboxInput.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
+  className: PropTypes.string,
 };
 
 CheckboxInput.defaultProps = {
@@ -40,6 +41,7 @@ CheckboxInput.defaultProps = {
   error: undefined,
   onBlur: () => {},
   onChange: () => {},
+  className: '',
 };
 
 export default CheckboxInput;

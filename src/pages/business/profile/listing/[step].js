@@ -8,7 +8,6 @@ import useProfileListing from 'components/business/profile/useProfileListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
-import BusinessProfileFormPhoto from 'components/business/profile/BusinessProfileFormPhoto';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
 import BusinessProfileFormLegal from 'components/business/profile/BusinessProfileFormLegal';
 import BusinessProfileFormExtras from 'components/business/profile/BusinessProfileFormExtras';
@@ -68,19 +67,6 @@ const BusinessProfileListingPage = () => {
             goToStep={goToStep}
             t={t}
             onDrop={onUpload}
-          />
-        )
-      }
-      {
-        step === 'photo' && (
-          <BusinessProfileFormPhoto
-            formRef={formRef}
-            data={{ profilePhotos: profile.profilePhotos }}
-            onSubmit={onSubmit}
-            onDrop={onUpload}
-            onDelete={onDelete}
-            goToStep={goToStep}
-            t={t}
           />
         )
       }

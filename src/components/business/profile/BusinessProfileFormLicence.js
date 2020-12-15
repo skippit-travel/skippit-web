@@ -3,7 +3,7 @@ import { PhotoType } from 'utils/common-utils';
 import { Formik, Field, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import { SelectField } from 'components/general/fields';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import styled from 'styled-components';

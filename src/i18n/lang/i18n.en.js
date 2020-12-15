@@ -67,6 +67,10 @@ export default {
   'business.listing.profile.bio': 'Bio',
   'business.listing.profile.phone': 'Phone',
   'business.listing.profile.birthday': 'Birthday',
+  'business.listing.profile.type': 'Type',
+  'business.listing.profile.language': 'Languages',
+  'business.listing.profile.working.area': 'Working Areas',
+  'business.listing.profile.firstAid': 'First Aid',
   'business.listing.profile.legal.subtitle': 'None of these details will be be public',
   'business.listing.profile.legal.companyName': 'Company Name',
   'business.listing.profile.legal.activity': 'Activity',
@@ -103,15 +107,6 @@ export default {
   'settings.change.password.old': 'Current password',
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
-
-  //
-  // Business Account
-  //
-  'business.account.type': 'Type',
-  'business.account.language': 'Languages',
-  'business.account.working.area': 'Working Areas',
-  'business.account.licence': 'Licence',
-  'business.account.character': 'Character',
 
   //
   // Business Account Form
