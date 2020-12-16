@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
 import Head from 'next/head';
-import ListingNav, { NavItemShape } from 'components/layout/listing/LIstingNav';
+import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
+import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
 import MenuIcon from '@material-ui/icons/Menu';
 import styled from 'styled-components';
@@ -45,13 +46,11 @@ const MainSc = styled.main`
     padding: 2em;
   `}
 `;
-
 const HeaderSC = styled.header`
   display: flex;
   align-items: center;
   font-weight: bold;
 `;
-
 const BurgerButton = styled.button`
   display: flex;
   background-color: transparent;
@@ -69,12 +68,14 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, onBack, onSkip, children }) => {
-  const onSubmit = useCallback(() => {
-    if (formRef.current) formRef.current.handleSubmit();
-  }, [formRef]);
-
+const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, goToStep, children }) => {
   const [isHidden, setIsHidden] = useState(true);
+  const onSubmit = useCallback((origin) => {
+    if (formRef.current) {
+      formRef.current.submitForm()
+        .finally(() => goToStep(origin));
+    }
+  }, [formRef]);
 
   return (
     <ContainerSc>
@@ -86,7 +87,8 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, 
       </Head>
       <AsideSC isHidden={isHidden}>
         <ListingNav
-          items={navItems}
+          items={steps}
+          onSubmit={onSubmit}
         />
       </AsideSC>
       <MainSc>
@@ -100,10 +102,9 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, navItems, showNext, 
           {children}
         </CenterSC>
         <ListingButtons
+          next={steps[currentStep].next}
+          back={steps[currentStep].back}
           onSubmit={onSubmit}
-          showNext={showNext}
-          onBack={onBack}
-          onSkip={onSkip}
         />
       </MainSc>
     </ContainerSc>
@@ -114,18 +115,14 @@ LayoutListingWizard.propTypes = {
   formRef: PropTypes.object.isRequired,
   title: PropTypes.string.isRequired,
   headerTitle: PropTypes.string,
-  navItems: PropTypes.arrayOf(NavItemShape).isRequired,
-  showNext: PropTypes.bool,
-  onBack: PropTypes.func,
-  onSkip: PropTypes.func,
+  currentStep: PropTypes.string.isRequired,
+  steps: PropTypes.objectOf(ListingStepShape).isRequired,
+  goToStep: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
 };
 
 LayoutListingWizard.defaultProps = {
   headerTitle: '',
-  showNext: true,
-  onBack: undefined,
-  onSkip: undefined,
 };
 
 export default LayoutListingWizard;

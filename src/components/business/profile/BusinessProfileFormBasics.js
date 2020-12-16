@@ -10,11 +10,6 @@ import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/Lis
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import ProfileListingPhoto from 'components/business/profile/ProfileListingPhoto';
-import styled from 'styled-components';
-
-const TextFieldSC = styled(TextField)`
-  height: 85px;
-`;
 
 function validate(values) {
   const errors = {};

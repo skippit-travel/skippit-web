@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import useUploadPhotos from 'hooks/file/useUploadPhotos';
-import { navItems, stepMappings } from 'components/business/profile/helpers';
+import { ProfileListingSteps } from 'components/business/profile/helpers';
 import useProfileListing from 'components/business/profile/useProfileListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
@@ -16,8 +16,7 @@ const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const formRef = useRef();
   const router = useRouter();
-  const { step } = router.query;
-  const { commons, profile, goToStep, onSubmit } = useProfileListing(router);
+  const { step, commons, profile, goToStep, onSubmit } = useProfileListing(router);
   const { onUpload, onDelete } = useUploadPhotos();
 
   const areaGroupsOptions = useMemo(() => commons?.areaGroups
@@ -28,10 +27,9 @@ const BusinessProfileListingPage = () => {
       formRef={formRef}
       title={t(`business.listing.profile.title.${step}`)}
       headerTitle={t(`business.listing.profile.aside.${step}`)}
-      navItems={navItems}
-      showNext={!!goToStep(stepMappings[step].next)}
-      onSkip={goToStep(stepMappings[step].next)}
-      onBack={stepMappings[step].back && goToStep(stepMappings[step].back)}
+      currentStep={step}
+      steps={ProfileListingSteps}
+      goToStep={goToStep}
     >
       {
         step === 'licence' && (
@@ -44,10 +42,7 @@ const BusinessProfileListingPage = () => {
             licences={commons.licences}
             onDrop={onUpload}
             onDelete={onDelete}
-            onBack={goToStep('details')}
-            onSkip={goToStep('availability')}
             onSubmit={onSubmit}
-            goToStep={goToStep}
             t={t}
           />
         )
@@ -64,9 +59,8 @@ const BusinessProfileListingPage = () => {
               profilePhotos: profile.profilePhotos,
             }}
             onSubmit={onSubmit}
-            goToStep={goToStep}
-            t={t}
             onDrop={onUpload}
+            t={t}
           />
         )
       }
@@ -83,7 +77,6 @@ const BusinessProfileListingPage = () => {
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
             onSubmit={onSubmit}
-            goToStep={goToStep}
             t={t}
           />
         )
@@ -109,7 +102,12 @@ const BusinessProfileListingPage = () => {
       }
       {
         step === 'extras' && (
-          <BusinessProfileFormExtras />
+          <BusinessProfileFormExtras
+            formRef={formRef}
+            data={{}}
+            onSubmit={onSubmit}
+            t={t}
+          />
         )
       }
     </LayoutListingWizard>

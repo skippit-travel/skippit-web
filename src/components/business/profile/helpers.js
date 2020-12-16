@@ -1,55 +1,44 @@
-export const navItems = [
-  { href: '/business/profile/listing/licence', label: 'business.listing.profile.aside.licence' },
-  { href: '/business/profile/listing/basics', label: 'business.listing.profile.aside.basics' },
-  { href: '/business/profile/listing/details', label: 'business.listing.profile.aside.details' },
-  { href: '/business/profile/listing/legal', label: 'business.listing.profile.aside.legal' },
-  { href: '/business/profile/listing/extras', label: 'business.listing.profile.aside.extras' },
-  { href: '/business/profile/listing/availability', label: 'business.listing.profile.aside.availability' },
-];
-
-export const stepMappings = {
+export const ProfileListingSteps = {
   licence: {
+    label: 'business.listing.profile.aside.licence',
+    path: '/business/profile/listing/licence',
     back: undefined,
     next: 'basics',
-    fields: {
-      licences: values => (values.licences.length === 0 ? 'Select at least one licence!' : undefined),
-      licencePhotos: () => {},
-    },
   },
   basics: {
+    label: 'business.listing.profile.aside.basics',
+    path: '/business/profile/listing/basics',
     back: 'licence',
     next: 'details',
-    fields: {
-      bio: values => (!values.bio ? 'Bio is required' : undefined),
-      phone: values => (!values.phone ? 'Phone is required' : undefined),
-      birthday: values => (!values.birthday ? 'Birthday is required!' : undefined),
-    },
   },
   details: {
+    label: 'business.listing.profile.aside.details',
+    path: '/business/profile/listing/details',
     back: 'basics',
     next: 'legal',
-    fields: {
-      types: values => (values.types.length === 0 ? 'Select at least one type!' : undefined),
-      languages: values => (values.languages.length === 0 ? 'Select at least one language!' : undefined),
-      areaGroups: values => (values.areaGroups.length === 0 ? 'Select at least one working area!' : undefined),
-    },
   },
   legal: {
+    label: 'business.listing.profile.aside.legal',
+    path: '/business/profile/listing/legal',
     back: 'details',
     next: 'extras',
   },
   extras: {
+    label: 'business.listing.profile.aside.extras',
+    path: '/business/profile/listing/extras',
     back: 'legal',
     next: 'availability',
   },
   availability: {
+    label: 'business.listing.profile.aside.availability',
+    path: '/business/profile/listing/availability',
     back: 'extras',
     next: undefined,
   },
 };
 
 export const getStepData = (data, step) => {
-  const { fields } = stepMappings[step];
+  const { fields } = ProfileListingSteps[step];
   const stepData = {};
   Object.keys(fields).forEach(field => {
     stepData[field] = data[field];

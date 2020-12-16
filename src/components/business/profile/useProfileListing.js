@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ajaxService, Backend } from 'actions';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
-import { stepMappings } from 'components/business/profile/helpers';
 
 const InitialCommons = {
   languages: [],
@@ -44,7 +43,7 @@ export default function useProfileListing(router) {
   //
   // Go to step
   //
-  const goToStep = useCallback(toStep => () => {
+  const goToStep = useCallback(toStep => {
     router.push(`/business/profile/listing/${toStep}`);
   }, [router]);
 
@@ -61,7 +60,6 @@ export default function useProfileListing(router) {
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, valuesFormatted)
       .then(() => {
         setProfile(state => ({ ...state, ...values }));
-        goToStep(stepMappings[step].next)();
       });
   }, [step, goToStep]);
 
@@ -76,6 +74,7 @@ export default function useProfileListing(router) {
   }, []);
 
   return {
+    step,
     commons,
     profile,
     goToStep,

@@ -17,18 +17,18 @@ const ButtonsRightSC = styled.div`
   justify-content:flex-end;
 `;
 
-const ListingButtons = ({ onSubmit, showNext, onBack, onSkip }) => {
+const ListingButtons = ({ back, next, onSubmit }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
       <ButtonsLeftSC>
         {
-          onBack && (
+          back && (
             <Button
               type="button"
               size="large"
               variant="outlined"
-              onClick={onBack}
+              onClick={() => onSubmit(back)}
             >
               {t('business.listing.profile.back')}
             </Button>
@@ -37,25 +37,14 @@ const ListingButtons = ({ onSubmit, showNext, onBack, onSkip }) => {
       </ButtonsLeftSC>
       <ButtonsRightSC>
         {
-          onSkip && (
-            <Button
-              type="button"
-              size="large"
-              onClick={onSkip}
-            >
-              {t('business.listing.profile.skip')}
-            </Button>
-          )
-        }
-        {
-          showNext && (
+          next && (
             <Button
               type="button"
               size="large"
               color="primary"
               variant="contained"
               style={{ marginLeft: '10px' }}
-              onClick={onSubmit}
+              onClick={() => onSubmit(next)}
             >
               {t('business.listing.profile.next')}
             </Button>
@@ -67,17 +56,14 @@ const ListingButtons = ({ onSubmit, showNext, onBack, onSkip }) => {
 };
 
 ListingButtons.propTypes = {
-  onSubmit: PropTypes.func,
-  showNext: PropTypes.bool,
-  onBack: PropTypes.func,
-  onSkip: PropTypes.func,
+  back: PropTypes.string,
+  next: PropTypes.string,
+  onSubmit: PropTypes.func.isRequired,
 };
 
 ListingButtons.defaultProps = {
-  onSubmit: undefined,
-  showNext: true,
-  onBack: undefined,
-  onSkip: undefined,
+  back: undefined,
+  next: undefined,
 };
 
 export default ListingButtons;

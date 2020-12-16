@@ -12,7 +12,7 @@ import FormControl from '@material-ui/core/FormControl';
 
 function validate(values) {
   const errors = {};
-  if (!values.licences.length) errors.licences = 'Select at least one licence!';
+  // if (!values.licences.length) errors.licences = 'Select at least one licence!';
   // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
   return errors;
 }

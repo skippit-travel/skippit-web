@@ -6,9 +6,9 @@ import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/Lis
 
 function validate(values) {
   const errors = {};
-  if (values.types.length === 0) errors.types = 'Select at least one type!';
-  if (values.languages.length === 0) errors.languages = 'Select at least one language!';
-  if (values.areaGroups.length === 0) errors.areaGroups = 'Select at least one working area!';
+  // if (values.types.length === 0) errors.types = 'Select at least one type!';
+  // if (values.languages.length === 0) errors.languages = 'Select at least one language!';
+  // if (values.areaGroups.length === 0) errors.areaGroups = 'Select at least one working area!';
   return errors;
 }
 

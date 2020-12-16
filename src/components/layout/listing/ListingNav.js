@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import NavLink from 'components/general/link/NavLink';
+import { useRouter } from 'next/router';
+import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import { darken } from 'polished';
 import styled from 'styled-components';
 
 const NavSC = styled.nav`
 `;
-const NavItemSC = styled.div`
-`;
-const NavItemLinkSC = styled(NavLink)`
+const NavItemLinkSC = styled.button`
   width: 100%;
   display: flex;
   padding-top: ${props => props.theme.space.xsmall};
@@ -16,6 +15,10 @@ const NavItemLinkSC = styled(NavLink)`
   padding-left: ${props => props.theme.space.external};
   padding-right: ${props => props.theme.space.external};
   text-decoration: none;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
   &:hover {
     background: ${props => darken(0.05, props.theme.palette.background.aside)};
   }
@@ -25,33 +28,30 @@ const NavItemLinkSC = styled(NavLink)`
   }
 `;
 
-const ListingNav = ({ items, className }) => {
+const ListingNav = ({ items, onSubmit, className }) => {
   const { t } = useI18n();
+  const router = useRouter();
   return (
     <NavSC className={className}>
       {
-        items.map(item => (
-          <NavItemSC key={item.href}>
-            <NavItemLinkSC
-              href={item.href}
-              activeClassName="active"
-            >
-              {t(item.label)}
-            </NavItemLinkSC>
-          </NavItemSC>
+        Object.keys(items).map(key => (
+          <NavItemLinkSC
+            key={items[key].label}
+            href={items[key].href}
+            onClick={() => onSubmit(key)}
+            className={items[key].path === router.asPath ? 'active' : ''}
+          >
+            {t(items[key].label)}
+          </NavItemLinkSC>
         ))
       }
     </NavSC>
   );
 };
 
-const NavItemShape = PropTypes.shape({
-  href: PropTypes.string.isRequired,
-  label: PropTypes.string.isRequired,
-});
-
 ListingNav.propTypes = {
-  items: PropTypes.arrayOf(NavItemShape).isRequired,
+  items: PropTypes.objectOf(ListingStepShape).isRequired,
+  onSubmit: PropTypes.func.isRequired,
   className: PropTypes.string,
 };
 
@@ -59,5 +59,4 @@ ListingNav.defaultProps = {
   className: '',
 };
 
-export { NavItemShape };
 export default ListingNav;
