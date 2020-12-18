@@ -25,8 +25,9 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
         PaperProps: { style: { maxHeight: 400 } },
       }}
       renderValue={
-        multiple
-          && (
+        !multiple
+          ? undefined
+          : (
             selected => (
               <div>
                 {
@@ -49,7 +50,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
             key={option[valueProp]}
             value={option[valueProp]}
           >
-            { multiple && <Checkbox checked={value.includes(option?.[valueProp])} /> }
+            { multiple && <Checkbox checked={value.includes(option[valueProp])} /> }
             {option[labelProp]}
           </MenuItem>
         ))

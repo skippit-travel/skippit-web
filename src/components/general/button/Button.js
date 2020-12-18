@@ -9,7 +9,7 @@ const Button = React.forwardRef(({
   <MuiButton
     variant={variant}
     type={type}
-    className={`button ${className || ''}`}
+    className={`button ${className}`}
     style={style}
     onClick={onClick}
     color={color}
@@ -36,11 +36,11 @@ Button.propTypes = {
 };
 Button.defaultProps = {
   type: 'button',
-  className: undefined,
+  className: '',
   style: {},
   onClick: () => {},
   children: '',
-  variant: undefined,
+  variant: 'text',
   color: 'inherit',
 };
 

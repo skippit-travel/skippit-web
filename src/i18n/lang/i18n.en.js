@@ -1,5 +1,13 @@
+import AccountType from 'utils/vars/commons/AccountType';
+
 export default {
 
+  //
+  // Commons
+  //
+  [AccountType.SKIPPER]: 'Skipper',
+  [AccountType.DECKHAND]: 'Deckhand',
+  [AccountType.HOSTESS]: 'Hostess',
   //
   // Header
   //
