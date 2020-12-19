@@ -1,0 +1,91 @@
+import PropTypes from 'prop-types';
+import { Formik, FieldArray, Field } from 'formik';
+import Button from 'components/general/button';
+import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
+import { NumberField, CheckboxField } from 'components/general/fields';
+import Availability from 'components/business/profile/BusinessProfileAvailability';
+import styled from 'styled-components';
+
+const AvailabilityHeader = styled.div`
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+`;
+const AvailabilityGeneric = styled.div`
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-gap:50px;
+  margin-bottom:50px;
+`;
+const AvailabilityActions = styled.div`
+  text-align: right;
+`;
+
+const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
+  <Formik
+    innerRef={formRef}
+    initialValues={data}
+    onSubmit={onSubmit}
+    enableReinitialize
+  >
+    {
+      ({ values, setFieldValue }) => (
+        <ListingFormSC>
+          <AvailabilityHeader>
+            <h2>Setup your availability</h2>
+            <Button type="submit">Save</Button>
+          </AvailabilityHeader>
+          <Field
+            name="requireApproval"
+            label={t('business.account.book.config.form.requireApproval')}
+            component={CheckboxField}
+          />
+          <AvailabilityGeneric>
+            <NumberField
+              name="minDays"
+              label={t('business.account.book.config.form.minDays')}
+              variant="outlined"
+            />
+            <NumberField
+              name="maxDays"
+              label={t('business.account.book.config.form.maxDays')}
+              variant="outlined"
+            />
+          </AvailabilityGeneric>
+          <FieldArray
+            name="availabilities"
+            render={
+              ({ remove, push }) => (
+                <>
+                  {
+                    values.availabilities?.map((availability, i) => (
+                      <Availability
+                        key={i}
+                        name={`availabilities[${i}]`}
+                        items={availability.items}
+                        remove={() => remove(i)}
+                        setItems={items => setFieldValue(`availabilities[${i}].items`, items)}
+                      />
+                    ))
+                  }
+                  <AvailabilityActions>
+                    <Button type="button" onClick={() => push({ eurocents: '', items: [] })}>Add</Button>
+                  </AvailabilityActions>
+                </>
+              )
+            }
+          />
+        </ListingFormSC>
+      )
+    }
+  </Formik>
+);
+
+BusinessProfileFormAvailability.propTypes = {
+  formRef: PropTypes.object.isRequired,
+  data: PropTypes.object.isRequired,
+  onSubmit: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+};
+
+export default BusinessProfileFormAvailability;

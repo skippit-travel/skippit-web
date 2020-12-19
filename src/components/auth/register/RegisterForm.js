@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
-import Typography from 'components/general/typography/Typography';
 import Button from 'components/general/button';
+import Alert from 'components/general/alert/Alert';
+import Typography from 'components/general/typography/Typography';
 import { PasswordField, TextField } from 'components/general/fields';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
@@ -11,6 +12,15 @@ const RegisterPageSC = styled.div`
   ${(props) => props.theme.breakpoints.tablet`
     width: 500px;
   `}
+`;
+
+const FieldSC = styled.div`
+  width: 100%;
+  height: 85px;
+`;
+
+const ErrorSC = styled.div`
+  margin-bottom: 1em;
 `;
 
 const InitialValues = {
@@ -33,7 +43,7 @@ const validate = (values) => {
   return errors;
 };
 
-const RegisterForm = ({ title, onSubmit, t }) => (
+const RegisterForm = ({ title, error, onSubmit, t }) => (
   <RegisterPageSC>
     <Typography color="inherit" align="center" variant="h3" marked="center">{t(title)}</Typography>
     <Formik
@@ -44,41 +54,52 @@ const RegisterForm = ({ title, onSubmit, t }) => (
       {
         ({ handleSubmit }) => (
           <AuthForm onSubmit={handleSubmit}>
-            <TextField
+            <FieldSC
               type="email"
               name="email"
               label={t('auth.register.email')}
               placeholder={t('auth.register.email')}
               variant="outlined"
+              as={TextField}
             />
-            <TextField
+            <FieldSC
               name="firstName"
               label={t('auth.register.firstName')}
               placeholder={t('auth.register.firstName')}
               variant="outlined"
+              as={TextField}
             />
-            <TextField
+            <FieldSC
               name="lastName"
               label={t('auth.register.lastName')}
               placeholder={t('auth.register.lastName')}
               variant="outlined"
               autoComplete="username"
+              as={TextField}
             />
-            <PasswordField
+            <FieldSC
               name="password"
               label={t('auth.register.password')}
               placeholder={t('auth.register.password')}
-              component={PasswordField}
               variant="outlined"
               autoComplete="new-password"
+              as={PasswordField}
             />
-            <PasswordField
+            <FieldSC
               name="passwordRepeat"
               label={t('auth.register.passwordRepeat')}
               placeholder={t('auth.register.passwordRepeat')}
               variant="outlined"
               autoComplete="new-password"
+              as={PasswordField}
             />
+            {
+              error && (
+                <ErrorSC>
+                  <Alert severity="error">{error}</Alert>
+                </ErrorSC>
+              )
+            }
             <AuthFormActions>
               <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.register.register')}</Button>
             </AuthFormActions>

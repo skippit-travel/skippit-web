@@ -1,21 +1,13 @@
 import PropTypes from 'prop-types';
 import Input from '@material-ui/core/OutlinedInput';
-import { withStyles } from '@material-ui/core/styles';
 import InputLabel from '@material-ui/core/InputLabel';
 import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
-const styles = {
-  'input-container': {
-    width: '100%',
-    height: 85,
-  },
-};
-
 const SkippitText = ({
-  type, name, label, placeholder, value, error, onBlur, onChange, classes, variant, autoComplete,
+  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, className,
 }) => (
-  <FormControl error={!!error} className={classes['input-container']}>
+  <FormControl error={!!error} className={className}>
     <InputLabel htmlFor={name} variant={variant}>
       {label}
     </InputLabel>
@@ -43,9 +35,9 @@ SkippitText.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
-  classes: PropTypes.object,
   variant: PropTypes.string,
   autoComplete: PropTypes.string,
+  className: PropTypes.string,
 };
 
 SkippitText.defaultProps = {
@@ -56,9 +48,9 @@ SkippitText.defaultProps = {
   error: undefined,
   onBlur: () => {},
   onChange: () => {},
-  classes: {},
   variant: undefined,
   autoComplete: null,
+  className: '',
 };
 
-export default withStyles(styles)(SkippitText);
+export default SkippitText;

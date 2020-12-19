@@ -1,11 +1,20 @@
 import axios from 'axios';
 import qs from 'query-string';
 import { AuthUtils } from 'auth';
-import { loadingService } from 'components/general/loading';
+import { Backend } from 'actions';
 import { OAuthClientId, OAuthClientSecret } from 'utils/env-vars';
+import { loadingService } from 'components/general/loading';
 
 const GRANT_TYPE_PASSWORD = 'password';
 const GRANT_TYPE_REFRESH_TOKEN = 'refresh_token';
+
+export function register(data) {
+  loadingService.show();
+  return axios.post(Backend.REGISTER.url, data)
+    .then(res => AuthUtils.load(res.data))
+    .catch(err => { throw err; })
+    .finally(() => loadingService.hide());
+}
 
 export function accessToken(username, password) {
   const headers = {
@@ -20,9 +29,9 @@ export function accessToken(username, password) {
     scope: 'token idtoken',
   });
   loadingService.show();
-  return axios.post('/oauth/token', data, { headers })
+  return axios.post(Backend.TOKEN.url, data, { headers })
     .then(res => AuthUtils.load(res.data))
-    .catch(err => console.log(err))
+    .catch(err => { throw err; })
     .finally(() => loadingService.hide());
 }
 
@@ -36,7 +45,7 @@ export function refreshToken(shouldLoadId) {
     client_secret: OAuthClientSecret,
     scope: 'token idtoken',
   });
-  return axios.post('/oauth/token', data, { headers })
+  return axios.post(Backend.TOKEN.url, data, { headers })
     .then(res => AuthUtils.load(res.data, { shouldLoadId }))
     .catch(() => AuthUtils.logout());
 }
@@ -47,6 +56,6 @@ export function logout() {
   const headers = {
     'Content-Type': 'application/x-www-form-urlencoded',
   };
-  return axios.post('/oauth/token/revoke', null, { headers })
+  return axios.post(Backend.TOKEN_REVOKE.url, null, { headers })
     .then(() => AuthUtils.logout());
 }

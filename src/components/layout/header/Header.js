@@ -7,7 +7,7 @@ import SignUpModal from 'components/auth/register/SignUpModal';
 import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
 
 const HeaderCont = styled.header`
-  padding: 2em;
+  padding: 1em;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -20,10 +20,6 @@ const HeaderCont = styled.header`
     height: 50px;
     flex-flow: row nowrap;
     justify-content: space-between;
-  `}
-
-  ${(props) => props.theme.breakpoints.xldesktop`
-    padding:10px 25px;
   `}
 
   .header {

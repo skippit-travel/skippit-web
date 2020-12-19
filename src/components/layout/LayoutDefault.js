@@ -22,6 +22,8 @@ const MainSc = styled.main`
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
+  flex-direction: column;
+  align-items: center;
   ${(props) => props.theme.breakpoints.tablet`
     padding: 2em;
   `}
@@ -51,7 +53,7 @@ const LayoutDefault = ({ title, children }) => {
 
 LayoutDefault.propTypes = {
   title: PropTypes.string,
-  children: PropTypes.element.isRequired,
+  children: PropTypes.node.isRequired,
 };
 LayoutDefault.defaultProps = {
   title: 'Skippit',

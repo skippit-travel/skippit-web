@@ -9,7 +9,7 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 import Typography from 'components/general/typography/Typography';
-import Alert from '@material-ui/lab/Alert';
+import Alert from 'components/general/alert/Alert';
 
 const LoginSC = styled.div`
   width: 100%;

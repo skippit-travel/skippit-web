@@ -1,5 +1,13 @@
+import AccountType from 'utils/vars/commons/AccountType';
+
 export default {
 
+  //
+  // Commons
+  //
+  [AccountType.SKIPPER]: 'Skipper',
+  [AccountType.DECKHAND]: 'Deckhand',
+  [AccountType.HOSTESS]: 'Hostess',
   //
   // Header
   //
@@ -45,6 +53,48 @@ export default {
   'auth.forgot.change.success': 'Password changed successfully! You can now login with your new password.',
 
   //
+  // Skipper Profile Listing
+  //
+  'business.listing.profile.title.basics': 'Profile Listing Basics',
+  'business.listing.profile.title.photo': 'Profile Listing Photo',
+  'business.listing.profile.title.details': 'Profile Listing Details',
+  'business.listing.profile.title.licence': 'Profile Listing licence',
+  'business.listing.profile.title.legal': 'Legal',
+  'business.listing.profile.title.extras': 'Extras',
+  'business.listing.profile.title.availability': 'Profile Listing Availability',
+  'business.listing.profile.aside.basics': 'Basics',
+  'business.listing.profile.aside.photo': 'Photo',
+  'business.listing.profile.aside.details': 'Details',
+  'business.listing.profile.aside.licence': 'Licence',
+  'business.listing.profile.aside.legal': 'Legal',
+  'business.listing.profile.aside.extras': 'Extras',
+  'business.listing.profile.aside.availability': 'Availability',
+  'business.listing.profile.back': 'Back',
+  'business.listing.profile.next': 'Next',
+  'business.listing.profile.skip': 'Skip',
+  'business.listing.profile.bio': 'Bio',
+  'business.listing.profile.phone': 'Phone',
+  'business.listing.profile.birthday': 'Birthday',
+  'business.listing.profile.type': 'Type',
+  'business.listing.profile.language': 'Languages',
+  'business.listing.profile.working.area': 'Working Areas',
+  'business.listing.profile.firstAid': 'First Aid',
+  'business.listing.profile.legal.subtitle': 'None of these details will be public',
+  'business.listing.profile.legal.companyName': 'Company Name',
+  'business.listing.profile.legal.activity': 'Activity',
+  'business.listing.profile.legal.taxpayerId': 'Taxpayer ID',
+  'business.listing.profile.legal.taxAuthority': 'Tax Authority',
+  'business.listing.profile.legal.address': 'Address',
+  'business.listing.profile.legal.iban': 'IBAN',
+  'business.listing.profile.photo.alt': 'Profile',
+  'business.listing.profile.photo.upload': 'Upload photo',
+  'business.listing.profile.photo.delete': 'Delete',
+  'business.listing.profile.photo.dropzone': 'Drag & drop your photo here, or click to select it from your machine',
+  'business.listing.profile.licence': 'Type of license',
+  'business.listing.profile.licence.dropzone': 'Drag & drop your license image here, or click to select it from your machine',
+  'business.listing.profile.cv.dropzone': 'Drag & drop your CV here, or click to select it from your machine',
+
+  //
   // User
   //
   'user.email': 'Email',
@@ -65,15 +115,6 @@ export default {
   'settings.change.password.old': 'Current password',
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
-
-  //
-  // Business Account
-  //
-  'business.account.type': 'Type',
-  'business.account.language': 'Languages',
-  'business.account.working.area': 'Working Areas',
-  'business.account.licence': 'Licence',
-  'business.account.character': 'Character',
 
   //
   // Business Account Form

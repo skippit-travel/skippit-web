@@ -1,15 +1,16 @@
 import React, { useState, useCallback } from 'react';
-import { Backend, ajaxService } from 'actions';
+import { withAuthRedirect } from 'auth';
+import { register } from 'auth/auth-actions';
 import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import RegisterForm from 'components/auth/register/RegisterForm';
 
-const RegisterPage = () => {
+const UserRegisterPage = () => {
   const { t } = useI18n();
   const [response, setResponse] = useState(undefined);
   const onSubmit = useCallback((values, { setSubmitting }) => {
     values.role = 'role.business';
-    ajaxService.post(Backend.REGISTER, values)
+    register(values)
       .then(() => {
         setResponse('success');
         setSubmitting(false);
@@ -45,4 +46,4 @@ const RegisterPage = () => {
   );
 };
 
-export default RegisterPage;
+export default withAuthRedirect(UserRegisterPage);
