@@ -1,17 +1,15 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import format from 'date-fns/format';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
-import SelectDayRange from 'components/general/date/SelectDayRange';
+import DayRangeInput from 'components/general/inputs/DayRangeInput';
 
 const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
   const router = useRouter();
   const { from, to } = router.query;
   const [config, setConfig] = useState({});
-  const [fromDate, setFromDate] = useState(from ? new Date(from) : undefined);
-  const [toDate, setToDate] = useState(to ? new Date(to) : undefined);
   const [offer, setOffer] = useState('loading');
 
   useEffect(() => {
@@ -19,28 +17,30 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
       .then(res => setConfig({
         min: res.minDays,
         max: res.maxDays,
-        availabilities: res.availabilities
-          .flatMap(a => a.items.map(i => new Date(i.date)))
-          .sort((a, b) => new Date(a) - new Date(b)),
+        availabilities: res.data.availabilities
+          ?.flatMap(a => a.items.map(i => new Date(i.date)))
+          ?.sort((a, b) => new Date(a) - new Date(b)),
       }));
   }, [id]);
 
   useEffect(() => {
-    if (fromDate && toDate) {
-      const fromFormatted = format(fromDate, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
-      const toFormatted = format(toDate, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
-      router.push({
-        query: {
-          from: fromFormatted,
-          to: toFormatted,
-        },
-      });
-      ajaxService.get(Backend.CHECK_AVAILABILITY, { path: id, from: fromFormatted, to: toFormatted })
-        .then(res => setOffer(res.offer));
+    if (id && from && to) {
+      ajaxService.get(Backend.CHECK_AVAILABILITY, { path: id, from, to })
+        .then(res => setOffer(res.data.offer));
     } else {
       setOffer(undefined);
     }
-  }, [id, fromDate, toDate, router]);
+  }, [id, from, to, router]);
+
+  const onRangeChange = useCallback(period => {
+    router.push({
+      query: {
+        id,
+        from: format(period.from, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
+        to: format(period.to, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
+      },
+    });
+  }, [router]);
 
   return (
     <>
@@ -58,21 +58,18 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
         offer?.eurocents !== 0 && (
           <span>
             &euro;
-            {offer.eurocents}
+            {offer?.eurocents}
           </span>
         )
       }
       {
         config?.availabilities?.length > 0 && (
-          <SelectDayRange
+          <DayRangeInput
             min={config.min}
             max={config.max}
             availableDays={config.availabilities}
-            initialValues={{ from: fromDate, to: toDate }}
-            onDayChange={period => {
-              setFromDate(period.from);
-              setToDate(period.to);
-            }}
+            initialValues={{ from: new Date(from), to: new Date(to) }}
+            onDayChange={period => onRangeChange(period)}
           />
         )
       }

@@ -19,7 +19,7 @@ class AjaxService {
     const [pathParam, queryParams] = getParams(params);
     const configLocal = {
       ...config,
-      url: `${url}${pathParam}`,
+      url: `${url}/${pathParam}`,
       params: queryParams,
       paramsSerializer: p => qs.stringify(p),
       headers: { 'Content-Type': config.contentType ?? 'application/json' },
@@ -49,7 +49,7 @@ class AjaxService {
   }
 
   async get(call, params, config) {
-    return this.ajax({ method: 'get', url: call.url, ...config });
+    return this.ajax({ method: 'get', url: call.url, params, ...config });
   }
 
   async post(call, data, config) {
@@ -61,7 +61,7 @@ class AjaxService {
   }
 
   async delete(call, params, config) {
-    return this.ajax({ method: 'delete', url: call.url, ...config });
+    return this.ajax({ method: 'delete', url: call.url, params, ...config });
   }
 }
 

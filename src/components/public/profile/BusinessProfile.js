@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { PhotoType } from 'utils/common-utils';
+import { getImageUrl, SIZE } from 'utils/file-utils';
 import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';
@@ -58,7 +59,7 @@ const BusinessProfile = ({ profile, onBook, t }) => {
           profile.photo?.length > 0 && (
             <img
               alt="profile"
-              src={FileUtils.getImageUrl(photo[0].filename, FileUtils.SIZE_SMALL)}
+              src={getImageUrl(photo[0].filename, SIZE.SMALL)}
             />
           )
         }

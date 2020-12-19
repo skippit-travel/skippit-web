@@ -15,10 +15,12 @@ const ProfileAccountPage = () => {
   // const [reviews, setReviews] = useState(undefined);
 
   useEffect(() => {
-    ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
-      .then(res => setProfile(res.data));
-    // ajaxService.get(Backend.REVIEWS, {profile:id})
-    //   .then(res => setReviews(res));
+    if (id) {
+      ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
+        .then(res => setProfile(res.data));
+      // ajaxService.get(Backend.REVIEWS, {profile:id})
+      //   .then(res => setReviews(res));
+    }
   }, [id]);
 
   const onBook = useCallback(() => {
