@@ -22,7 +22,7 @@ const DatePickerInput = ({ name, label, value, error, onBlur, onChange, variant,
 DatePickerInput.propTypes = {
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
-  value: PropTypes.string,
+  value: PropTypes.instanceOf(Date),
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
