@@ -1,21 +1,27 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import { DatePicker } from '@material-ui/pickers';
+import TextField from '@material-ui/core/TextField';
+import DatePicker from '@material-ui/lab/DatePicker';
 
-const DatePickerInput = ({ name, label, value, error, onBlur, onChange, variant, inputVariant, ...props }) => (
+const DatePickerInput = ({ name, label, value, error, disablePast, onBlur, onChange, variant }) => (
   <DatePicker
     name={name}
     label={label}
     value={value}
-    placeholder="dd/MM/yyyy"
     error={!!error}
     helperText={error}
-    format="dd/MM/yyyy"
-    variant={variant}
+    disablePast={disablePast}
+    // InputProps={InputProps}
+    views={['year', 'month', 'date']}
     onBlur={onBlur}
     onChange={onChange}
-    inputVariant={inputVariant}
-    {...props}
+    renderInput={(props) => (
+      <TextField
+        {...props}
+        variant={variant}
+        helperText=""
+      />
+    )}
   />
 );
 
@@ -24,20 +30,20 @@ DatePickerInput.propTypes = {
   label: PropTypes.string,
   value: PropTypes.instanceOf(Date),
   error: PropTypes.string,
+  disablePast: PropTypes.bool,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
-  variant: PropTypes.string,
-  inputVariant: PropTypes.string,
+  variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
 };
 
 DatePickerInput.defaultProps = {
   label: '',
   value: '',
   error: undefined,
+  disablePast: false,
   onBlur: () => {},
   onChange: () => {},
-  variant: undefined,
-  inputVariant: 'outlined',
+  variant: 'outlined',
 };
 
 export default DatePickerInput;
