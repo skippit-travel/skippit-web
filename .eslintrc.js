@@ -21,6 +21,7 @@ module.exports = {
   rules: {
     'arrow-parens': [0],
     'object-curly-newline': [0],
+    'react/button-has-type': [0],
     'react/forbid-prop-types': [0],
     'react/react-in-jsx-scope': [0],
     'react/jsx-props-no-spreading': [0],

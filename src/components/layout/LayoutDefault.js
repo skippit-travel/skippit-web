@@ -17,13 +17,12 @@ const MainSc = styled.main`
   flex: 1;
   padding: 2em 1em;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  flex-direction: column;
-  align-items: center;
   ${(props) => props.theme.breakpoints.tablet`
     padding: 2em;
   `}

@@ -1,0 +1,87 @@
+import PropTypes from 'prop-types';
+import React, { useState } from 'react';
+import { Formik, Form } from 'formik';
+import { PasswordField } from 'components/general/fields';
+import Button, { LinkButton } from 'components/general/button';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/public/settings/settings-styled';
+import styled from 'styled-components';
+
+const PasswordFieldSC = styled(PasswordField)`
+  width: 100%;
+`;
+
+const ChangePassword = ({ lastChanged, onSubmit, t }) => {
+  const [editing, setEditing] = useState(false);
+  return (
+    <SettingsSection isEditing={editing}>
+      <SettingsLabel>{t('settings.change.password')}</SettingsLabel>
+      {
+        !editing && (
+          <>
+            <span>{`${t('settings.change.password.last')}: ${lastChanged}`}</span>
+            <SettingsEdit>
+              <LinkButton
+                type="button"
+                onClick={() => setEditing(true)}
+              >
+                Edit
+              </LinkButton>
+            </SettingsEdit>
+          </>
+        )
+      }
+      {
+        editing && (
+          <Formik
+            initialValues={{
+              passwordPrev: '',
+              passwordNew: '',
+              passwordRepeat: '',
+            }}
+            onSubmit={onSubmit(setEditing)}
+            onReset={() => setEditing(false)}
+          >
+            {() => (
+              <Form>
+                <PasswordFieldSC
+                  type="password"
+                  name="passwordPrev"
+                  label={t('settings.change.password.old')}
+                  placeholder={t('settings.change.password.old')}
+                />
+                <PasswordFieldSC
+                  type="password"
+                  name="passwordNew"
+                  label={t('settings.change.password.new')}
+                  placeholder={t('settings.change.password.new')}
+                />
+                <PasswordFieldSC
+                  type="password"
+                  name="passwordRepeat"
+                  label={t('settings.change.password.repeat')}
+                  placeholder={t('settings.change.password.repeat')}
+                />
+                <SettingsButtons>
+                  <Button type="submit">Save</Button>
+                  <Button type="reset" color="secondary">Cancel</Button>
+                </SettingsButtons>
+              </Form>
+            )}
+          </Formik>
+        )
+      }
+    </SettingsSection>
+  );
+};
+
+ChangePassword.propTypes = {
+  lastChanged: PropTypes.string,
+  onSubmit: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+};
+
+ChangePassword.defaultProps = {
+  lastChanged: '',
+};
+
+export default ChangePassword;

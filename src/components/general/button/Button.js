@@ -26,7 +26,7 @@ const StyledButton = styled(Button)`
 `;
 
 Button.propTypes = {
-  type: PropTypes.string,
+  type: PropTypes.oneOf(['button', 'submit', 'reset']),
   className: PropTypes.string,
   style: PropTypes.object,
   variant: PropTypes.oneOf(['contained', 'outlined', 'text']),

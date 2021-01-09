@@ -18,7 +18,7 @@ FormikPassword.propTypes = {
   form: PropTypes.object.isRequired,
 };
 
-export const PasswordField = props => (
+const PasswordField = props => (
   <Field component={FormikPassword} {...props} />
 );
 

@@ -7,7 +7,7 @@ import { loadingService } from 'components/general/loading';
 function getParams(params) {
   if (!params) return ['', {}];
   if (typeof params !== 'object') {
-    return [params, {}];
+    return [`/${params}`, {}];
   }
   const { path, ...other } = params;
   return [path ? `/${path}` : '', other ?? {}];
@@ -19,7 +19,7 @@ class AjaxService {
     const [pathParam, queryParams] = getParams(params);
     const configLocal = {
       ...config,
-      url: `${url}/${pathParam}`,
+      url: `${url}${pathParam}`,
       params: queryParams,
       paramsSerializer: p => qs.stringify(p),
       headers: { 'Content-Type': config.contentType ?? 'application/json' },
