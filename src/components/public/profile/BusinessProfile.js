@@ -11,6 +11,7 @@ const userPlaceholder = '/img/user-placeholder.png';
 
 const ProfileSC = styled.div`
   display: flex;
+  width: 100%;
 `;
 const MainSC = styled.div`
   flex: 1;
@@ -85,9 +86,6 @@ const BusinessProfile = ({ profile, onBook, t }) => {
             }
           </UserSC>
         </HeaderSC>
-
-
-
         <DetailsSC>
           <DetailsSectionSC>
             <DetailsSectionTitleSC>Licences</DetailsSectionTitleSC>
@@ -126,7 +124,6 @@ const BusinessProfile = ({ profile, onBook, t }) => {
             </ul>
           </DetailsSectionSC>
         </DetailsSC>
-
         <ProfileBioSC>
           {profile.bio}
         </ProfileBioSC>
