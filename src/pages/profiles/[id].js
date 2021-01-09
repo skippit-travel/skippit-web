@@ -35,15 +35,11 @@ const ProfileAccountPage = () => {
 
   return (
     <LayoutDefault>
-      {
-        profile && (
-          <BusinessProfile
-            profile={profile}
-            onBook={onBook}
-            t={t}
-          />
-        )
-      }
+      <BusinessProfile
+        profile={profile}
+        onBook={onBook}
+        t={t}
+      />
       {/*{*/}
       {/*  profile && reviews &&*/}
       {/*  <Reviews profile={profile.id} reviews={reviews} />*/}

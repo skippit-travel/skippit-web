@@ -62,7 +62,7 @@ const DetailsSectionItemSC = styled.li`
 const BusinessProfile = ({ profile, onBook, t }) => {
   const router = useRouter();
   const { from, to } = router.query;
-  const photo = useMemo(() => getImageUrl(profile.photos?.filter(p => p.type === PhotoType.PROFILE)?.[0].filename, SIZE.SMALL), [profile]);
+  const photo = useMemo(() => getImageUrl(profile?.photos?.filter(p => p.type === PhotoType.PROFILE)?.[0].filename, SIZE.SMALL), [profile]);
 
   if (!profile) return null;
   return (
@@ -144,9 +144,13 @@ const BusinessProfile = ({ profile, onBook, t }) => {
 };
 
 BusinessProfile.propTypes = {
-  profile: PropTypes.object.isRequired,
+  profile: PropTypes.object,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
+};
+
+BusinessProfile.defaultProps = {
+  profile: undefined,
 };
 
 export default BusinessProfile;
