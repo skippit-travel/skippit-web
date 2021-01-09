@@ -8,5 +8,5 @@ export const ListingFormSC = styled(Form)`
 `;
 
 export const ListingFormFieldSC = styled.div`
-  height: 85px;
+  margin-bottom: ${props => props.theme.space.small};
 `;

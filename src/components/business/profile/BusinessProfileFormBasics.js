@@ -42,6 +42,7 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
             label={t('business.listing.profile.bio')}
             placeholder={t('business.listing.profile.bio')}
             variant="outlined"
+            multiline
             as={TextField}
           />
           <ListingFormFieldSC
