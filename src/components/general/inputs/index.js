@@ -2,8 +2,18 @@ import SkippitText from 'components/general/inputs/SkippitText';
 import SkippitPassword from 'components/general/inputs/SkippitPassword';
 import NumberInput from 'components/general/inputs/NumberInput';
 import SelectInput from 'components/general/inputs/SelectInput';
-import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import CheckboxInput from 'components/general/inputs/CheckboxInput';
+import DatePickerInput from 'components/general/inputs/DatePickerInput';
+import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import SelectDay from 'components/general/inputs/SelectDay';
 
-export { SkippitText, SkippitPassword, NumberInput, SelectInput, DatePickerInput, CheckboxInput, SelectDay };
+export {
+  SkippitText,
+  SkippitPassword,
+  NumberInput,
+  SelectInput,
+  CheckboxInput,
+  DatePickerInput,
+  DateRangeInput,
+  SelectDay,
+};
