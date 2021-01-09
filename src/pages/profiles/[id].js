@@ -1,10 +1,10 @@
-import PropTypes from 'prop-types';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import { ajaxService, Backend } from 'actions';
-import BusinessProfile from 'components/public/profile/BusinessProfile';
 import ROUTES from 'utils/vars/routes';
+import LayoutDefault from 'components/layout/LayoutDefault';
+import BusinessProfile from 'components/public/profile/BusinessProfile';
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {
@@ -34,7 +34,7 @@ const ProfileAccountPage = () => {
   }, [router]);
 
   return (
-    <div>
+    <LayoutDefault>
       {
         profile && (
           <BusinessProfile
@@ -48,7 +48,7 @@ const ProfileAccountPage = () => {
       {/*  profile && reviews &&*/}
       {/*  <Reviews profile={profile.id} reviews={reviews} />*/}
       {/*}*/}
-    </div>
+    </LayoutDefault>
   );
 };
 

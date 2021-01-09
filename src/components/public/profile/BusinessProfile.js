@@ -7,128 +7,139 @@ import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';
 
-const Profile = styled.div`
-  display: grid;
-  grid-gap: 1rem;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-areas:
-    "image info book"
-    "bio bio empty";
-`;
-const ProfilePhoto = styled.div`
-  grid-area: image;
+const userPlaceholder = '/img/user-placeholder.png';
 
-  img {
-    width: 100%;
-  }
-`;
-const ProfileInfo = styled.div`
-  grid-area: info;
+const ProfileSC = styled.div`
   display: flex;
-  flex-direction: column;
-
-  ul {
-    display: flex;
-
-    li:not(:last-child) {
-      margin-right: 1rem;
-    }
+`;
+const MainSC = styled.div`
+  flex: 1;
+  margin-right: ${props => props.theme.space.medium};
+`;
+const AsideSC = styled.aside`
+  width: 350px;
+`;
+const HeaderSC = styled.div`
+  display: flex;
+  margin-bottom: ${props => props.theme.space.medium};
+`;
+const PhotoSC = styled.img`
+  width: 205px;
+  height: 205px;
+  object-fit: cover;
+  border-radius: 44px;
+`;
+const UserSC = styled.div`
+  padding: ${props => props.theme.space.xsmall} 0;
+  margin-left: ${props => props.theme.space.medium};
+`;
+const NameSC = styled.h2`
+  margin-bottom: ${props => props.theme.space.small};
+`;
+const DetailsSC = styled.div`
+  display: flex;
+  justify-content: space-between;
+  padding: ${props => props.theme.space.medium} 0;
+  border-top: 1px solid ${props => props.theme.border.color.primary};
+`;
+const DetailsSectionSC = styled.div`
+`;
+const ProfileBioSC = styled.p`
+  padding: ${props => props.theme.space.medium} 0;
+  line-height: 1.5;
+  border-top: 1px solid ${props => props.theme.border.color.primary};
+`;
+const DetailsSectionTitleSC = styled.h3`
+  margin-bottom: ${props => props.theme.space.xsmall};
+`;
+const DetailsSectionItemSC = styled.li`
+  margin-top: ${props => props.theme.space.xxsmall};
+  &:not(:last-child) {
+    margin-bottom: ${props => props.theme.space.xxsmall};
   }
-`;
-const ProfileInfoItem = styled.div`
-  margin: 0.4rem 0;
-`;
-const ProfileBook = styled.div`
-  grid-area: book;
-  justify-self: self-end;
-`;
-const ProfileBio = styled.p`
-  grid-area: bio;
 `;
 
 const BusinessProfile = ({ profile, onBook, t }) => {
   const router = useRouter();
   const { from, to } = router.query;
-  const photo = useMemo(() => profile.photos?.filter(p => p.type === PhotoType.PROFILE), [profile]);
+  const photo = useMemo(() => getImageUrl(profile.photos?.filter(p => p.type === PhotoType.PROFILE)?.[0].filename, SIZE.SMALL), [profile]);
 
   if (!profile) return null;
   return (
-    <Profile>
-      <ProfilePhoto>
-        {
-          profile.photo?.length > 0 && (
-            <img
-              alt="profile"
-              src={getImageUrl(photo[0].filename, SIZE.SMALL)}
-            />
-          )
-        }
-      </ProfilePhoto>
-      <ProfileInfo>
-        <ProfileInfoItem as="label">
-          {profile.firstName && profile.lastName && `${profile.firstName} ${profile.lastName}`}
-        </ProfileInfoItem>
-        <ProfileInfoItem>
-          {
-            profile.types?.map(type => (
-              <Chip
-                key={type}
-                label={type}
-              />
-            ))
-          }
-        </ProfileInfoItem>
-        {
-          profile.phone && (
-            <ProfileInfoItem as="label">{profile.phone}</ProfileInfoItem>
-          )
-        }
-        {
-          profile.birthday && (
-            <ProfileInfoItem as="label">{profile.birthday}</ProfileInfoItem>
-          )
-        }
-        {
-          profile.licences && (
-            <ProfileInfoItem as="ul">
-              {profile.licences.map(l => <li key={l.id}>{l.descr}</li>)}
-            </ProfileInfoItem>
-          )
-        }
-        {
-          profile.languages && (
-            <ProfileInfoItem as="ul">
-              {profile.languages.map(l => <li key={l.id}>{l.descr}</li>)}
-            </ProfileInfoItem>
-          )
-        }
-        {
-          profile.characters && (
-            <ProfileInfoItem as="ul">
-              {profile.characters.map(c => <li key={c.id}>{c.descr}</li>)}
-            </ProfileInfoItem>
-          )
-        }
-        {
-          profile.areaGroups && (
-            <ProfileInfoItem as="ul">
-              {profile.areaGroups.map(ag => <li key={ag.id}>{t(ag.code)}</li>)}
-            </ProfileInfoItem>
-          )
-        }
-      </ProfileInfo>
-      <ProfileBook>
+    <ProfileSC>
+      <MainSC>
+        <HeaderSC>
+          <PhotoSC
+            src={photo ?? userPlaceholder}
+            alt={t('business.profile.photo.alt')}
+          />
+          <UserSC>
+            <NameSC>{profile.name}</NameSC>
+            {
+              profile.types?.map(type => (
+                <Chip
+                  key={type}
+                  label={type}
+                />
+              ))
+            }
+          </UserSC>
+        </HeaderSC>
+
+
+
+        <DetailsSC>
+          <DetailsSectionSC>
+            <DetailsSectionTitleSC>Licences</DetailsSectionTitleSC>
+            <ul>
+              {
+                profile?.licences?.map(licence => (
+                  <DetailsSectionItemSC key={licence.id}>
+                    {licence.descr}
+                  </DetailsSectionItemSC>
+                ))
+              }
+            </ul>
+          </DetailsSectionSC>
+          <DetailsSectionSC>
+            <DetailsSectionTitleSC>Speaks</DetailsSectionTitleSC>
+            <ul>
+              {
+                profile?.languages?.map(language => (
+                  <DetailsSectionItemSC key={language.id}>
+                    {language.descr}
+                  </DetailsSectionItemSC>
+                ))
+              }
+            </ul>
+          </DetailsSectionSC>
+          <DetailsSectionSC>
+            <DetailsSectionTitleSC>Travels to</DetailsSectionTitleSC>
+            <ul>
+              {
+                profile?.areaGroups?.map(areaGroup => (
+                  <DetailsSectionItemSC key={areaGroup.id}>
+                    {t(areaGroup.code)}
+                  </DetailsSectionItemSC>
+                ))
+              }
+            </ul>
+          </DetailsSectionSC>
+        </DetailsSC>
+
+        <ProfileBioSC>
+          {profile.bio}
+        </ProfileBioSC>
+      </MainSC>
+      <AsideSC>
         <BusinessProfileCheckAvailability
           id={profile.id}
           requireApproval={profile.requireApproval}
           initialValues={{ from, to }}
           onBook={onBook}
         />
-      </ProfileBook>
-      <ProfileBio>
-        {profile.bio}
-      </ProfileBio>
-    </Profile>
+      </AsideSC>
+    </ProfileSC>
   );
 };
 

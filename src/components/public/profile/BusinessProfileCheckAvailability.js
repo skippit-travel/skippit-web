@@ -2,9 +2,40 @@ import PropTypes from 'prop-types';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import format from 'date-fns/format';
+import { equalDate } from 'utils/date-utils';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
-import DayRangeInput from 'components/general/inputs/DayRangeInput';
+import DateRangeInput from 'components/general/inputs/DateRangeInput';
+import styled from 'styled-components';
+
+const CheckAvailabilitySC = styled.div`
+  padding: ${props => props.theme.space.small};
+  border-radius: ${props => props.theme.border.radius.primary};
+  border: 1px solid ${props => props.theme.border.color.primary};
+`;
+const AddDatesSC = styled.span`
+  display: block;
+  margin-bottom: ${props => props.theme.space.small};
+  color: ${props => props.theme.palette.primary.light};
+  font-style: italic;
+`;
+const NotAvailableSC = styled.div`
+  margin-top: ${props => props.theme.space.small};
+  font-weight: 600;
+  font-size: ${props => props.theme.font.size.large};
+`;
+const OfferSC = styled.div`
+  margin-top: ${props => props.theme.space.small};
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: ${props => props.theme.font.size.large};
+`;
+const SubmitButtonSC = styled(Button)`
+  width: 100%;
+  margin-top: ${props => props.theme.space.small};
+`;
 
 const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
   const router = useRouter();
@@ -32,58 +63,73 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
     }
   }, [id, from, to, router]);
 
-  const onRangeChange = useCallback(period => {
+  const onRangeChange = useCallback(([rangeFrom, rangeTo]) => {
     router.push({
       query: {
         id,
-        from: format(period.from, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
-        to: format(period.to, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
+        from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
+        to: rangeTo && format(rangeTo, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
       },
     });
   }, [router]);
 
   return (
-    <>
+    <CheckAvailabilitySC>
       {
         !offer && (
-          <span>Add dates for prices</span>
+          <AddDatesSC>Add dates for prices</AddDatesSC>
+        )
+      }
+      <DateRangeInput
+        value={[
+          from ? new Date(from) : null,
+          to ? new Date(to) : null,
+        ]}
+        disablePast
+        shouldDisableDate={day => config?.availabilities?.filter(avDay => equalDate(day, avDay))?.length === 0}
+        onChange={onRangeChange}
+      />
+      {
+        !requireApproval && (
+          <SubmitButtonSC
+            type="button"
+            color="primary"
+            variant="contained"
+            onClick={onBook}
+          >
+            Book
+          </SubmitButtonSC>
         )
       }
       {
         offer?.eurocents === 0 && (
-          <span>Nothing available</span>
+          <NotAvailableSC>Not available</NotAvailableSC>
         )
       }
       {
-        offer?.eurocents !== 0 && (
-          <span>
-            &euro;
-            {offer?.eurocents}
-          </span>
-        )
-      }
-      {
-        config?.availabilities?.length > 0 && (
-          <DayRangeInput
-            min={config.min}
-            max={config.max}
-            availableDays={config.availabilities}
-            initialValues={{ from: new Date(from), to: new Date(to) }}
-            onDayChange={period => onRangeChange(period)}
-          />
-        )
-      }
-      {
-        !requireApproval && (
-          <Button type="button" onClick={onBook}>Book</Button>
+        offer?.eurocents > 0 && (
+          <OfferSC>
+            <span>Total</span>
+            <span>
+              &euro;
+              {offer?.eurocents}
+            </span>
+          </OfferSC>
         )
       }
       {
         requireApproval && (
-          <Button type="button" onClick={onBook}>Request to Book</Button>
+          <SubmitButtonSC
+            type="button"
+            color="primary"
+            variant="contained"
+            onClick={onBook}
+          >
+            Request to Book
+          </SubmitButtonSC>
         )
       }
-    </>
+    </CheckAvailabilitySC>
   );
 };
 

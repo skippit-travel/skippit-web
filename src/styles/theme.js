@@ -24,6 +24,12 @@ const theme = {
       aside: 'rgb(247, 247, 247)',
     },
   },
+  font: {
+    size: {
+      medium: '',
+      large: '20px',
+    },
+  },
   space: {
     xxxlarge: 'calc(4.8vw + 10px)',
     xxlarge: 'calc(3vw + 10px)',
@@ -35,6 +41,14 @@ const theme = {
     xxsmall: '10px',
     xxxsmall: '5px',
     external: props => props.theme.space.medium,
+  },
+  border: {
+    color: {
+      primary: 'rgb(221, 221, 221)',
+    },
+    radius: {
+      primary: '15px',
+    },
   },
   breakpoints: { ...mediaQueries },
 };

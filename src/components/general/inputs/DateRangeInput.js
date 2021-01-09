@@ -1,0 +1,48 @@
+import PropTypes from 'prop-types';
+import TextField from '@material-ui/core/TextField';
+import DateRangePicker from '@material-ui/lab/DateRangePicker';
+import DateRangeDelimiter from '@material-ui/lab/DateRangeDelimiter';
+import styled from 'styled-components';
+
+const DelimiterSC = styled(DateRangeDelimiter)`
+  width: ${props => props.theme.space.small};
+`;
+
+const DateRangeInput = ({ value, variant, disablePast, shouldDisableDate, onBlur, onChange }) => (
+  <DateRangePicker
+    startText="Check-in"
+    endText="Check-out"
+    value={value}
+    inputFormat="dd/MM/yyyy"
+    disablePast={disablePast}
+    shouldDisableDate={shouldDisableDate}
+    onBlur={onBlur}
+    onChange={onChange}
+    renderInput={(startProps, endProps) => (
+      <>
+        <TextField {...startProps} variant={variant} helperText="" />
+        <DelimiterSC />
+        <TextField {...endProps} variant={variant} helperText="" />
+      </>
+    )}
+  />
+);
+
+DateRangeInput.propTypes = {
+  value: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
+  variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
+  disablePast: PropTypes.bool,
+  shouldDisableDate: PropTypes.func,
+  onBlur: PropTypes.func,
+  onChange: PropTypes.func,
+};
+
+DateRangeInput.defaultProps = {
+  variant: 'outlined',
+  disablePast: false,
+  shouldDisableDate: () => {},
+  onBlur: () => {},
+  onChange: () => {},
+};
+
+export default DateRangeInput;
