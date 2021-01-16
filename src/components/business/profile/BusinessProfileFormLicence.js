@@ -1,14 +1,44 @@
 import PropTypes from 'prop-types';
 import { PhotoType } from 'utils/common-utils';
-import { Formik, Field, getIn } from 'formik';
+import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
-import { SelectField } from 'components/general/fields';
+import CloseIcon from '@material-ui/icons/Close';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
+import FormControl from '@material-ui/core/FormControl';
+import FormHelperText from '@material-ui/core/FormHelperText';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
+import QualificationForm from 'components/business/profile/QualificationForm';
 import styled from 'styled-components';
-import FormHelperText from '@material-ui/core/FormHelperText';
-import FormControl from '@material-ui/core/FormControl';
+
+const QualificationItemSC = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin: ${props => props.theme.space.small} 0;
+  padding: ${props => props.theme.space.xsmall};
+  background: #fff;
+  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+`;
+const CloseIconSC = styled(CloseIcon)`
+  font-size: 14px;
+`;
+const DeleteItemSC = styled.button`
+  margin: 0;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;
+  border: none;
+  outline: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
+`;
+
 
 function validate(values) {
   const errors = {};
@@ -16,13 +46,6 @@ function validate(values) {
   // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
   return errors;
 }
-
-const SelectFieldSC = styled.div`
-  margin-bottom:1em;
-  display: flex;
-  flex-shrink: 0;
-  width: 100%;
-`;
 
 const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete, onSubmit, t }) => (
   <Formik
@@ -33,23 +56,42 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
     enableReinitialize
   >
     {
-      () => (
+      ({ values }) => (
         <ListingFormSC>
           <h1>What kind of license do you have?</h1>
-          {
-            licences && (
-              <SelectFieldSC>
-                <SelectField
-                  name="licences"
-                  label={t('business.listing.profile.licence')}
-                  options={licences}
-                  labelProp="descr"
-                  valueProp="id"
-                  multiple
-                />
-              </SelectFieldSC>
-            )
-          }
+
+          <FieldArray
+            name="licences"
+            render={
+              ({ remove, push }) => (
+                <>
+                  <div>
+                    {
+                      values.licences
+                        ?.map(licence => licences.filter(l => l.id === licence)[0])
+                        ?.map((licence, index) => (
+                          <QualificationItemSC key={licence.code}>
+                            {licence.descr}
+                            <DeleteItemSC
+                              type="button"
+                              onClick={() => remove(index)}
+                            >
+                              <CloseIconSC />
+                            </DeleteItemSC>
+                          </QualificationItemSC>
+                        ))
+                    }
+                  </div>
+
+                  <QualificationForm
+                    options={licences}
+                    onChange={push}
+                    t={t}
+                  />
+                </>
+              )
+            }
+          />
 
           <Field name="licencePhotos">
             {
@@ -78,10 +120,10 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
           <Field name="licencePhotos">
             {
-              ({ field: { value }, form: { values, setFieldValue } }) => (
+              ({ field: { value }, form: { values: photosValues, setFieldValue } }) => (
                 <UploadGallery
                   photos={value}
-                  onDelete={id => onDelete(values, id, setFieldValue)}
+                  onDelete={id => onDelete(photosValues, id, setFieldValue)}
                 />
               )
             }
