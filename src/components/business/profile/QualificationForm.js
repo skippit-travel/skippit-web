@@ -62,7 +62,10 @@ const QualificationForm = ({ options, onChange, t }) => {
               <CancelSC
                 type="button"
                 color="secondary"
-                onClick={() => setEditing(false)}
+                onClick={() => {
+                  setSelected('');
+                  setEditing(false);
+                }}
               >
                 Cancel
               </CancelSC>
