@@ -19,6 +19,7 @@ const NavItemLinkSC = styled.button`
   outline: none;
   background: none;
   cursor: pointer;
+  font-size: 1em;
   &:hover {
     background: ${props => darken(0.05, props.theme.palette.background.aside)};
   }

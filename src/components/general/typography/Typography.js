@@ -4,6 +4,9 @@ import { capitalize } from '@material-ui/core/utils';
 import MuiTypography from '@material-ui/core/Typography';
 
 const styles = (theme) => ({
+  'MuiTypography-h4': {
+    color: 'red',
+  },
   markedH2Center: {
     height: 4,
     width: 73,

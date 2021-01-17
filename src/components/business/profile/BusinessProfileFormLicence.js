@@ -9,8 +9,9 @@ import UploadGallery from 'components/general/photo/UploadGallery';
 import styled from 'styled-components';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
+import Typography from 'components/general/typography/Typography';
 
-function validate(values) {
+function validate() {
   const errors = {};
   // if (!values.licences.length) errors.licences = 'Select at least one licence!';
   // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
@@ -35,7 +36,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
     {
       () => (
         <ListingFormSC>
-          <h1>What kind of license do you have?</h1>
+          <Typography variant="h4" component="h4">What kind of license do you have?</Typography>
           {
             licences && (
               <SelectFieldSC>
