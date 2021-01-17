@@ -2,8 +2,19 @@ import PropTypes from 'prop-types';
 import { withStyles } from '@material-ui/core/styles';
 import { capitalize } from '@material-ui/core/utils';
 import MuiTypography from '@material-ui/core/Typography';
+import styled from 'styled-components';
+
+const TypographySC = styled(MuiTypography)`
+  color: red;
+  &.MuiTypography-h4 {
+    background: yellow;
+  }
+`;
 
 const styles = (theme) => ({
+  root: {
+    color: 'red',
+  },
   'MuiTypography-h4': {
     color: 'red',
   },
@@ -53,12 +64,12 @@ function Typography(props) {
   } = props;
 
   return (
-    <MuiTypography variantMapping={variantMapping} variant={variant} {...other}>
+    <TypographySC variantMapping={variantMapping} variant={variant} {...other}>
       {children}
       {marked ? (
         <span className={classes[`marked${capitalize(variant) + capitalize(marked)}`]} />
       ) : null}
-    </MuiTypography>
+    </TypographySC>
   );
 }
 
@@ -69,4 +80,4 @@ Typography.propTypes = {
   variant: PropTypes.string,
 };
 
-export default withStyles(styles)(Typography);
+export default Typography;
