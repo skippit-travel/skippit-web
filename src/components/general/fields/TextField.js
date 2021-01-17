@@ -4,6 +4,7 @@ import { SkippitText } from 'components/general/inputs';
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
+  console.log(props.multiline);
   return (
     <SkippitText
       {...field}

@@ -43,6 +43,7 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
             placeholder={t('business.listing.profile.bio')}
             variant="outlined"
             multiline
+            maxLength={1500}
             as={TextField}
           />
           <ListingFormFieldSC

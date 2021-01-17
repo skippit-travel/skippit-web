@@ -5,7 +5,7 @@ import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
 const SkippitText = ({
-  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, className,
+  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, className, maxLength
 }) => (
   <FormControl error={!!error} className={className}>
     <InputLabel htmlFor={name} variant={variant}>
@@ -22,7 +22,11 @@ const SkippitText = ({
       label={label}
       autoComplete={autoComplete}
       multiline={multiline}
+      inputProps={{
+        maxLength,
+      }}
     />
+    { maxLength && <FormHelperText error={false}>{`${value.length}/${maxLength}`}</FormHelperText> }
     { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
 );
