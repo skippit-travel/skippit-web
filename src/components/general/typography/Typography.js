@@ -1,38 +1,40 @@
 import PropTypes from 'prop-types';
-import { withStyles } from '@material-ui/core/styles';
 import { capitalize } from '@material-ui/core/utils';
 import MuiTypography from '@material-ui/core/Typography';
+import styled from 'styled-components';
 
-const styles = (theme) => ({
-  markedH2Center: {
-    height: 4,
-    width: 73,
-    display: 'block',
-    margin: `${theme.spacing(1)}px auto 0`,
-    backgroundColor: theme.palette.secondary.main,
-  },
-  markedH3Center: {
-    height: 4,
-    width: 55,
-    display: 'block',
-    margin: `${theme.spacing(1)}px auto 0`,
-    backgroundColor: theme.palette.secondary.main,
-  },
-  markedH4Center: {
-    height: 4,
-    width: 55,
-    display: 'block',
-    margin: `${theme.spacing(1)}px auto 0`,
-    backgroundColor: theme.palette.secondary.main,
-  },
-  markedH6Left: {
-    height: 2,
-    width: 28,
-    display: 'block',
-    marginTop: theme.spacing(0.5),
-    background: 'currentColor',
-  },
-});
+const TypographySC = styled(MuiTypography)`
+  &.MuiTypography-h4 {
+    margin: 0.5em 0;
+  }
+  span {
+    margin: 0 auto;
+  }
+  .markedH2Center {
+    height: 4px;
+    width: 73px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
+  }
+  .markedH3Center {
+    height: 4px;
+    width: 55px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
+  }
+  .markedH4Center {
+    height: 4px;
+    width: 55px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
+  }
+  .markedH6Left {
+    height: 2px;
+    width: 28px;
+    display: block;
+    background-color: currentColor;
+  }
+`;
 
 const variantMapping = {
   h1: 'h1',
@@ -50,20 +52,20 @@ function Typography(props) {
   } = props;
 
   return (
-    <MuiTypography variantMapping={variantMapping} variant={variant} {...other}>
+    <TypographySC variantMapping={variantMapping} variant={variant} {...other}>
       {children}
       {marked ? (
-        <span className={classes[`marked${capitalize(variant) + capitalize(marked)}`]} />
+        <span className={`marked${capitalize(variant) + capitalize(marked)}`} />
       ) : null}
-    </MuiTypography>
+    </TypographySC>
   );
 }
 
 Typography.propTypes = {
   children: PropTypes.node,
-  classes: PropTypes.object.isRequired,
+  classes: PropTypes.object,
   marked: PropTypes.oneOf([false, 'center', 'left']),
   variant: PropTypes.string,
 };
 
-export default withStyles(styles)(Typography);
+export default Typography;

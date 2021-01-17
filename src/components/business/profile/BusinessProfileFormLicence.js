@@ -3,6 +3,7 @@ import { PhotoType } from 'utils/common-utils';
 import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import CloseIcon from '@material-ui/icons/Close';
+import Typography from 'components/general/typography/Typography';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
@@ -39,7 +40,6 @@ const DeleteItemSC = styled.button`
   box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
 `;
 
-
 function validate(values) {
   const errors = {};
   // if (!values.licences.length) errors.licences = 'Select at least one licence!';
@@ -58,7 +58,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
     {
       ({ values }) => (
         <ListingFormSC>
-          <h1>What kind of license do you have?</h1>
+          <Typography variant="h4" component="h1">What kind of license do you have?</Typography>
 
           <FieldArray
             name="licences"

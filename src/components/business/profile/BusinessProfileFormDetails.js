@@ -3,6 +3,7 @@ import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
 import { Formik } from 'formik';
 import { SelectField, CheckboxField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
+import Typography from 'components/general/typography/Typography';
 
 function validate(values) {
   const errors = {};
@@ -23,7 +24,7 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
     {
       () => (
         <ListingFormSC>
-          <h1>Details</h1>
+          <Typography variant="h4" component="h1">Details</Typography>
 
           <ListingFormFieldSC
             name="types"

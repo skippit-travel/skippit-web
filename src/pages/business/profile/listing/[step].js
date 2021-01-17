@@ -10,7 +10,6 @@ import BusinessProfileFormLicence from 'components/business/profile/BusinessProf
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
 import BusinessProfileFormLegal from 'components/business/profile/BusinessProfileFormLegal';
-import BusinessProfileFormExtras from 'components/business/profile/BusinessProfileFormExtras';
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
@@ -95,16 +94,6 @@ const BusinessProfileListingPage = () => {
               // // phone: data.legal.phone,
               // iban: data.legal.iban,
             }}
-            onSubmit={onSubmit}
-            t={t}
-          />
-        )
-      }
-      {
-        step === 'extras' && (
-          <BusinessProfileFormExtras
-            formRef={formRef}
-            data={{}}
             onSubmit={onSubmit}
             t={t}
           />

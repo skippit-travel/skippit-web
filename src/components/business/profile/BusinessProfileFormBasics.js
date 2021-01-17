@@ -7,9 +7,9 @@ import { TextField, DatePickerField } from 'components/general/fields';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
-import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import ProfileListingPhoto from 'components/business/profile/ProfileListingPhoto';
+import Typography from 'components/general/typography/Typography';
 
 function validate(values) {
   const errors = {};
@@ -30,7 +30,7 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
     {
       ({ values, setFieldValue, errors }) => (
         <ListingFormSC>
-          <h1>Basics</h1>
+          <Typography variant="h4" component="h1">Basics</Typography>
           <ProfileListingPhoto
             value={getImageUrl(values.profilePhotos?.[0]?.filename, SIZE.SMALL)}
             onUpload={onDrop}
