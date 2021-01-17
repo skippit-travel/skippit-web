@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { Formik } from 'formik';
 import { TextField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
+import Typography from 'components/general/typography/Typography';
 
 function validate(values) {
   const errors = {};
@@ -25,7 +26,7 @@ const BusinessProfileFormLegal = ({ formRef, data, onSubmit, t }) => (
     {
       () => (
         <ListingFormSC>
-          <h2>{t('business.listing.profile.legal.subtitle')}</h2>
+          <Typography variant="h4" component="h1">{t('business.listing.profile.legal.subtitle')}</Typography>
           <ListingFormFieldSC
             name="legal.companyName"
             label={t('business.listing.profile.legal.companyName')}

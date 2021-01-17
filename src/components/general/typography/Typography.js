@@ -5,32 +5,34 @@ import styled from 'styled-components';
 
 const TypographySC = styled(MuiTypography)`
   &.MuiTypography-h4 {
-    background: yellow;
+    margin: 0.5em 0;
   }
-  .markedH2Center: {
-    height: 4;
-    width: 73;
-    display: 'block';
-    backgroundColor: ${props => props.theme.palette.secondary.main};
+  span {
+    margin: 0 auto;
   }
-  .markedH3Center: {
-    height: 4;
-    width: 55;
-    display: 'block';
-    backgroundColor: theme.palette.secondary.main;
+  .markedH2Center {
+    height: 4px;
+    width: 73px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
   }
-  .markedH4Center: {
-    height: 4;
-    width: 55;
-    display: 'block';
-    backgroundColor: theme.palette.secondary.main;
+  .markedH3Center {
+    height: 4px;
+    width: 55px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
   }
-  .markedH6Left: {
-    height: 2;
-    width: 28;
-    display: 'block';
-    marginTop: theme.spacing(0.5);
-    background: 'currentColor';
+  .markedH4Center {
+    height: 4px;
+    width: 55px;
+    display: block;
+    background-color: ${props => props.theme.palette.secondary.main};
+  }
+  .markedH6Left {
+    height: 2px;
+    width: 28px;
+    display: block;
+    background-color: currentColor;
   }
 `;
 
@@ -61,7 +63,7 @@ function Typography(props) {
 
 Typography.propTypes = {
   children: PropTypes.node,
-  classes: PropTypes.object.isRequired,
+  classes: PropTypes.object,
   marked: PropTypes.oneOf([false, 'center', 'left']),
   variant: PropTypes.string,
 };

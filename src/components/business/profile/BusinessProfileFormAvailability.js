@@ -5,6 +5,7 @@ import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import { NumberField, CheckboxField } from 'components/general/fields';
 import Availability from 'components/business/profile/BusinessProfileAvailability';
 import styled from 'styled-components';
+import Typography from 'components/general/typography/Typography';
 
 const AvailabilityHeader = styled.div`
   display:flex;
@@ -32,7 +33,7 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
       ({ values, setFieldValue }) => (
         <ListingFormSC>
           <AvailabilityHeader>
-            <h2>Setup your availability</h2>
+            <Typography variant="h4" component="h1">Setup your availability</Typography>
             <Button type="submit">Save</Button>
           </AvailabilityHeader>
           <Field
