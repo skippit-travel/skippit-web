@@ -36,7 +36,8 @@
     "react-dropzone": "^11.2.4",
     "react-phone-input-2": "^2.13.9",
     "react-table-6": "^6.11.0",
-    "styled-components": "^5.2.1"
+    "styled-components": "^5.2.1",
+    "uuid": "^8.3.2"
   },
   "devDependencies": {
     "@babel/core": "^7.12.10",
