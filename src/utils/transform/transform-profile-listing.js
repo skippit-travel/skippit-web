@@ -7,7 +7,6 @@ export default function transformProfileListing(data) {
     bio: data.bio ?? '',
     phone: data.phone ?? '',
     birthday: data.birthday ? new Date(data.birthday) : null,
-    firstAid: data.firstAid ?? false,
     legal: {
       companyName: data.legal?.companyName ?? '',
       activity: data.legal?.activity ?? '',

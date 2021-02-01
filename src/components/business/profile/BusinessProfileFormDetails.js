@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
 import { Formik } from 'formik';
-import { SelectField, CheckboxField } from 'components/general/fields';
+import { SelectField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
 import Typography from 'components/general/typography/Typography';
 
@@ -52,12 +52,6 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             options={areaGroupsOptions}
             multiple
             as={SelectField}
-          />
-
-          <ListingFormFieldSC
-            name="firstAid"
-            label={t('business.listing.profile.firstAid')}
-            as={CheckboxField}
           />
         </ListingFormSC>
       )
