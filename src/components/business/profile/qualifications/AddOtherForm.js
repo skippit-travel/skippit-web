@@ -34,10 +34,7 @@ const AddOtherForm = ({ onChange, close, t }) => {
         <CancelSC
           type="button"
           color="secondary"
-          onClick={() => {
-            setOther('');
-            close();
-          }}
+          onClick={close}
         >
           Cancel
         </CancelSC>
@@ -47,8 +44,7 @@ const AddOtherForm = ({ onChange, close, t }) => {
           variant="contained"
           disabled={!other}
           onClick={() => {
-            onChange({ id: uuidv4(), other });
-            setOther('');
+            onChange({ key: uuidv4(), other });
             close();
           }}
         >

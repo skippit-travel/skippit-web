@@ -53,6 +53,12 @@ export default function useProfileListing(router) {
   const onSubmit = useCallback(values => {
     const valuesFormatted = {
       ...values,
+      qualifications: values.qualifications?.map(q => ({
+        id: q.id,
+        other: q.other,
+        licenceType: q.licenceType,
+        licence: q.licence ? { id: q.licence } : undefined,
+      })),
       languages: values.languages?.map(id => ({ id })),
       areaGroups: values.areaGroups?.map(id => ({ id })),
       licences: values.licences?.map(id => ({ id })),

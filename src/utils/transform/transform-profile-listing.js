@@ -18,6 +18,12 @@ export default function transformProfileListing(data) {
       iban: data.legal?.iban ?? '',
     },
     types: data.types ?? [],
+    qualifications: data.qualifications?.map(qualification => ({
+      id: qualification.id,
+      licenceType: qualification.licenceType,
+      licence: qualification.licence?.id,
+      other: qualification.other,
+    })),
     profilePhotos: data.photos?.filter(photo => photo.type === PhotoType.PROFILE) ?? [],
     languages: data.languages?.map(lang => lang.id) ?? [],
     areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
