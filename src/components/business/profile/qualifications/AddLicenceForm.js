@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Button from 'components/general/button';
 import { SelectInput } from 'components/general/inputs';
+import RadioGroupInput from 'components/general/inputs/RadioGroupInput';
 import styled from 'styled-components';
 
 const ButtonsSc = styled.div`
@@ -19,9 +20,14 @@ const CancelSC = styled(Button)`
 `;
 
 const AddLicenceForm = ({ options, onChange, close, t }) => {
+	const [category, setCategory] = useState('category1');
   const [licence, setLicence] = useState('');
   return (
     <div>
+	    <RadioGroupInput
+		    value={category}
+		    onChange={e => setCategory(e.target.value)}
+	    />
       <SelectFieldSC>
         <SelectInput
           name="licences"
