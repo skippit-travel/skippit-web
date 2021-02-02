@@ -13,9 +13,9 @@ import Typography from 'components/general/typography/Typography';
 
 function validate(values) {
   const errors = {};
-  if (!values.bio) errors.bio = 'Bio is required!';
-  if (!values.phone) errors.phone = 'Phone is required!';
-  if (!values.birthday) errors.birthday = 'Birthday is required!';
+  // if (!values.bio) errors.bio = 'Bio is required!';
+  // if (!values.phone) errors.phone = 'Phone is required!';
+  // if (!values.birthday) errors.birthday = 'Birthday is required!';
   return errors;
 }
 
