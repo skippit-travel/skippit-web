@@ -23,12 +23,6 @@ export const ProfileListingSteps = {
     back: 'details',
     next: 'extras',
   },
-  // extras: {
-  //   label: 'business.listing.profile.aside.extras',
-  //   path: '/business/profile/listing/extras',
-  //   back: 'legal',
-  //   next: 'availability',
-  // },
   availability: {
     label: 'business.listing.profile.aside.availability',
     path: '/business/profile/listing/availability',
