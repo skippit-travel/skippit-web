@@ -3,7 +3,7 @@ import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import TextField from '@material-ui/core/TextField';
 
-const SkippitPassword = ({
+const PasswordInput = ({
   name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, className,
 }) => (
   <FormControl error={!!error} className={className}>
@@ -23,7 +23,7 @@ const SkippitPassword = ({
   </FormControl>
 );
 
-SkippitPassword.propTypes = {
+PasswordInput.propTypes = {
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
   placeholder: PropTypes.string,
@@ -36,7 +36,7 @@ SkippitPassword.propTypes = {
   className: PropTypes.string,
 };
 
-SkippitPassword.defaultProps = {
+PasswordInput.defaultProps = {
   label: '',
   placeholder: '',
   error: undefined,
@@ -47,4 +47,4 @@ SkippitPassword.defaultProps = {
   className: '',
 };
 
-export default SkippitPassword;
+export default PasswordInput;

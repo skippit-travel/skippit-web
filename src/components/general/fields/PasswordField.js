@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import { SkippitPassword } from 'components/general/inputs';
+import { PasswordInput } from 'components/general/inputs';
 
 const FormikPassword = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
-    <SkippitPassword
+    <PasswordInput
       {...field}
       {...props}
       error={error}
