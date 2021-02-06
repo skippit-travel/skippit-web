@@ -1,5 +1,6 @@
-import SkippitText from 'components/general/inputs/SkippitText';
-import SkippitPassword from 'components/general/inputs/SkippitPassword';
+import TextInput from 'components/general/inputs/TextInput';
+import PasswordInput from 'components/general/inputs/PasswordInput';
+import PhoneInput from 'components/general/inputs/PhoneInput';
 import NumberInput from 'components/general/inputs/NumberInput';
 import SelectInput from 'components/general/inputs/SelectInput';
 import CheckboxInput from 'components/general/inputs/CheckboxInput';
@@ -8,8 +9,9 @@ import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import SelectDay from 'components/general/inputs/SelectDay';
 
 export {
-  SkippitText,
-  SkippitPassword,
+  TextInput,
+  PasswordInput,
+  PhoneInput,
   NumberInput,
   SelectInput,
   CheckboxInput,

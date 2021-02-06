@@ -1,11 +1,17 @@
 import { PhotoType } from 'utils/common-utils';
 
+const InitialPhone = {
+  dialCode: '+30',
+  rawValue: '',
+  value: '',
+};
+
 export default function transformProfileListing(data) {
   return {
     firstName: data.firstName ?? '',
     lastName: data.lastName ?? '',
     bio: data.bio ?? '',
-    phone: data.phone ?? '',
+    phone: data.phone ?? InitialPhone,
     birthday: data.birthday ? new Date(data.birthday) : null,
     legal: {
       companyName: data.legal?.companyName ?? '',

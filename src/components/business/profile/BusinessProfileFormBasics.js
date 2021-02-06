@@ -3,7 +3,7 @@ import { Formik, getIn, Field } from 'formik';
 import Dropzone from 'react-dropzone';
 import { PhotoType } from 'utils/common-utils';
 import { getImageUrl, SIZE } from 'utils/file-utils';
-import { TextField, DatePickerField } from 'components/general/fields';
+import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
 import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
@@ -19,10 +19,10 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
+const BusinessProfileFormBasics = ({ formRef, data: initialValues, onSubmit, onDrop, t }) => (
   <Formik
     innerRef={formRef}
-    initialValues={data}
+    initialValues={initialValues}
     validate={validate}
     onSubmit={onSubmit}
     enableReinitialize
@@ -51,7 +51,15 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
             label={t('business.listing.profile.phone')}
             placeholder={t('business.listing.profile.phone')}
             variant="outlined"
-            as={TextField}
+            value={values.phone.value}
+            onChange={(value, data) => {
+              setFieldValue('phone', {
+                dialCode: data.dialCode,
+                rawValue: value.slice(data.dialCode.length),
+                value,
+              });
+            }}
+            as={PhoneField}
           />
           <ListingFormFieldSC
             name="birthday"
@@ -83,20 +91,6 @@ const BusinessProfileFormBasics = ({ formRef, data, onSubmit, onDrop, t }) => (
               )
             }
           </Field>
-
-          {/*<Dropzone onDrop={onDrop(PhotoType.PROFILE, values.profilePhotos, setFieldValue)}>*/}
-          {/*  {({ getRootProps, getInputProps }) => (*/}
-          {/*    <UploadDropzoneSC {...getRootProps()}>*/}
-          {/*      <input {...getInputProps()} />*/}
-          {/*      <p>{t('business.listing.profile.photo.dropzone')}</p>*/}
-          {/*    </UploadDropzoneSC>*/}
-          {/*  )}*/}
-          {/*</Dropzone>*/}
-
-          {/*<UploadGallery*/}
-          {/*  photos={values.profilePhotos}*/}
-          {/*  onDelete={id => onDelete(values, id, setFieldValue)}*/}
-          {/*/>*/}
         </ListingFormSC>
       )
     }

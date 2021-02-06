@@ -2,14 +2,14 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import Button from 'components/general/button';
-import { SkippitText } from 'components/general/inputs';
+import { TextInput } from 'components/general/inputs';
 import styled from 'styled-components';
 
 const QualificationButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
 `;
-const TextInputSC = styled(SkippitText)`
+const TextInputSC = styled(TextInput)`
   margin-bottom:1em;
   display: flex;
   flex-shrink: 0;

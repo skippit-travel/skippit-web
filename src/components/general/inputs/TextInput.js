@@ -3,50 +3,35 @@ import Input from '@material-ui/core/OutlinedInput';
 import InputLabel from '@material-ui/core/InputLabel';
 import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
-import PhoneInput from 'react-phone-input-2';
 
-import 'react-phone-input-2/lib/material.css';
-
-const SkippitText = ({
-  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, className, maxLength, defaultCountry,
+const TextInput = ({
+  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className,
 }) => (
   <FormControl error={!!error} className={className}>
-    {name !== 'phone'
-    && (
     <InputLabel htmlFor={name} variant={variant}>
       {label}
     </InputLabel>
-    )}
-    {name === 'phone' ? (
-      <PhoneInput
-        value={value}
-        onChange={onChange}
-        country={defaultCountry || 'gr'}
-        inputStyle={{ width: '100%' }}
-      />
-    ) : (
-      <Input
-        type={type}
-        name={name}
-        placeholder={placeholder}
-        value={value}
-        onBlur={onBlur}
-        onChange={onChange}
-        variant={variant}
-        label={label}
-        autoComplete={autoComplete}
-        multiline={multiline}
-        inputProps={{
-          maxLength,
-        }}
-      />
-    )}
+    <Input
+      type={type}
+      name={name}
+      placeholder={placeholder}
+      value={value}
+      onBlur={onBlur}
+      onChange={onChange}
+      variant={variant}
+      label={label}
+      autoComplete={autoComplete}
+      multiline={multiline}
+      inputProps={{
+        maxLength,
+      }}
+    />
     { maxLength && <FormHelperText error={false}>{`${value.length}/${maxLength}`}</FormHelperText> }
     { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
 );
 
-SkippitText.propTypes = {
+TextInput.propTypes = {
   type: PropTypes.string,
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
@@ -58,11 +43,11 @@ SkippitText.propTypes = {
   variant: PropTypes.string,
   autoComplete: PropTypes.string,
   multiline: PropTypes.bool,
-  className: PropTypes.string,
   maxLength: PropTypes.number,
+  className: PropTypes.string,
 };
 
-SkippitText.defaultProps = {
+TextInput.defaultProps = {
   type: 'text',
   label: '',
   placeholder: '',
@@ -73,8 +58,8 @@ SkippitText.defaultProps = {
   variant: undefined,
   autoComplete: null,
   multiline: false,
-  className: '',
   maxLength: undefined,
+  className: '',
 };
 
-export default SkippitText;
+export default TextInput;
