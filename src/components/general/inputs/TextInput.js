@@ -4,7 +4,7 @@ import InputLabel from '@material-ui/core/InputLabel';
 import FormControl from '@material-ui/core/FormControl';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
-const SkippitText = ({
+const TextInput = ({
   type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className,
 }) => (
   <FormControl error={!!error} className={className}>
@@ -31,7 +31,7 @@ const SkippitText = ({
   </FormControl>
 );
 
-SkippitText.propTypes = {
+TextInput.propTypes = {
   type: PropTypes.string,
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
@@ -47,7 +47,7 @@ SkippitText.propTypes = {
   className: PropTypes.string,
 };
 
-SkippitText.defaultProps = {
+TextInput.defaultProps = {
   type: 'text',
   label: '',
   placeholder: '',
@@ -62,4 +62,4 @@ SkippitText.defaultProps = {
   className: '',
 };
 
-export default SkippitText;
+export default TextInput;

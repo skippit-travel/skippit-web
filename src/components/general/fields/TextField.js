@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import { SkippitText } from 'components/general/inputs';
+import { TextInput } from 'components/general/inputs';
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
-    <SkippitText
+    <TextInput
       {...field}
       {...props}
       error={error}
