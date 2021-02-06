@@ -1,8 +1,17 @@
 import TextField from 'components/general/fields/TextField';
 import PasswordField from 'components/general/fields/PasswordField';
+import PhoneField from 'components/general/fields/PhoneField';
 import NumberField from 'components/general/fields/NumberField';
 import SelectField from 'components/general/fields/SelectField';
 import DatePickerField from 'components/general/fields/DatePickerField';
 import CheckboxField from 'components/general/fields/CheckboxField';
 
-export { TextField, PasswordField, NumberField, SelectField, DatePickerField, CheckboxField };
+export {
+  TextField,
+  PasswordField,
+  PhoneField,
+  NumberField,
+  SelectField,
+  DatePickerField,
+  CheckboxField,
+};

@@ -13,7 +13,11 @@ const InitialValues = {
   firstName: '',
   lastName: '',
   bio: '',
-  phone: '',
+  phone: {
+    dialCode: '+30',
+    rawValue: '',
+    value: '',
+  },
   birthday: null,
   cv: [],
   profilePhotos: [],
