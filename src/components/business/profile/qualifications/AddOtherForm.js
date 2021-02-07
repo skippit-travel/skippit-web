@@ -2,14 +2,14 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import Button from 'components/general/button';
-import { TextField } from 'components/general/fields';
+import { TextInput } from 'components/general/inputs';
 import styled from 'styled-components';
 
 const QualificationButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
 `;
-const TextInputSC = styled(TextField)`
+const TextInputSC = styled(TextInput)`
   margin-bottom:1em;
   display: flex;
   flex-shrink: 0;
@@ -28,8 +28,8 @@ const AddOtherForm = ({ onChange, close, t }) => {
         name="qualification"
         placeholder={t('business.listing.profile.qualification')}
         label={t('business.listing.profile.qualification')}
-        value={other}
         variant="outlined"
+        value={other}
         onChange={e => setOther(e.target.value)}
       />
       <QualificationButtonsSC>

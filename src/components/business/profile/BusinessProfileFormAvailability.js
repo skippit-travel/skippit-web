@@ -33,8 +33,8 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
       ({ values, setFieldValue }) => (
         <ListingFormSC>
           <AvailabilityHeader>
-            <Typography variant="h4" component="h1">Setup your availability</Typography>
-            <Button type="submit">Save</Button>
+            <Typography variant="h4" component="h1">Set your availability</Typography>
+            <Button type="submit" color="primary" variant="contained">Save</Button>
           </AvailabilityHeader>
           <Field
             name="requireApproval"
@@ -70,7 +70,14 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
                     ))
                   }
                   <AvailabilityActions>
-                    <Button type="button" onClick={() => push({ eurocents: '', items: [] })}>Add</Button>
+                    <Button
+                      type="button"
+                      color="primary"
+                      variant="contained"
+                      onClick={() => push({ eurocents: '', items: [] })}
+                    >
+                      Add
+                    </Button>
                   </AvailabilityActions>
                 </>
               )
