@@ -55,7 +55,7 @@ TextInput.defaultProps = {
   error: undefined,
   onBlur: () => {},
   onChange: () => {},
-  variant: undefined,
+  variant: 'outlined',
   autoComplete: null,
   multiline: false,
   maxLength: undefined,
