@@ -19,7 +19,7 @@ const NavLink = ({ className, activeClassName, children, ...props }) => {
 NavLink.propTypes = {
   className: PropTypes.string,
   activeClassName: PropTypes.string.isRequired,
-  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
+  children: PropTypes.oneOfType([PropTypes.node, PropTypes.element, PropTypes.string]).isRequired,
 };
 NavLink.defaultProps = {
   className: '',

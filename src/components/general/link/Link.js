@@ -11,7 +11,7 @@ const Link = ({ className, children, ...props }) => (
 Link.propTypes = {
   href: PropTypes.string.isRequired,
   className: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
+  children: PropTypes.oneOfType([PropTypes.node, PropTypes.element, PropTypes.string]).isRequired,
 };
 Link.defaultProps = {
   className: '',

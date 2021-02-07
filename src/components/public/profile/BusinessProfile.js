@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { useMemo } from 'react';
 import { useRouter } from 'next/router';
-import { PhotoType } from 'utils/common-utils';
 import { getImageUrl, SIZE } from 'utils/file-utils';
+import PhotoType from 'utils/vars/commons/PhotoType';
 import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';

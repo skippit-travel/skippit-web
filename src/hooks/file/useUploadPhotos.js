@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { PhotoType } from 'utils/common-utils';
 import { ajaxService, Backend } from 'actions';
+import PhotoType from 'utils/vars/commons/PhotoType';
 
 export default function useUploadPhotos() {
   const onUpload = useCallback((type, currentPhotos, setFieldValue) => acceptedFiles => {

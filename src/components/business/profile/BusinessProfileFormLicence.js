@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import { PhotoType } from 'utils/common-utils';
+import PhotoType from 'utils/vars/commons/PhotoType';
 import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import Typography from 'components/general/typography/Typography';

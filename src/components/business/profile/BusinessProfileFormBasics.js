@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { Formik, getIn, Field } from 'formik';
 import Dropzone from 'react-dropzone';
-import { PhotoType } from 'utils/common-utils';
+import PhotoType from 'utils/vars/commons/PhotoType';
 import { getImageUrl, SIZE } from 'utils/file-utils';
 import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
 import FormHelperText from '@material-ui/core/FormHelperText';

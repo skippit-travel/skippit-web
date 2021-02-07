@@ -17,12 +17,6 @@ export const WORKING_AREAS = [
   { code: 'area.sporades', label: 'Σποράδες' },
 ];
 
-export const PhotoType = {
-  PROFILE: 'PROFILE',
-  LICENCE: 'LICENCE',
-  CV: 'CV',
-};
-
 export const STATUSES = [
   { code: 'ACTIVE', label: 'ACTIVE' },
   { code: 'DISABLED', label: 'DISABLED' },

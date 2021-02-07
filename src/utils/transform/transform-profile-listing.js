@@ -1,4 +1,4 @@
-import { PhotoType } from 'utils/common-utils';
+import PhotoType from 'utils/vars/commons/PhotoType';
 
 const InitialPhone = {
   dialCode: '+30',
