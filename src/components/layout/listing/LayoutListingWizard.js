@@ -39,9 +39,9 @@ const MainSc = styled.main`
   padding: ${props => props.theme.space.external};
   display: flex;
   flex-direction: column;
-  justify-content: center;
   width: 100%;
-  margin: 0 auto;
+  height: 100vh;
+  overflow: auto;
   ${(props) => props.theme.breakpoints.tablet`
     padding: 2em;
   `}
