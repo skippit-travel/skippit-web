@@ -26,7 +26,9 @@ const AddOtherForm = ({ onChange, close, t }) => {
     <div>
       <TextInputSC
         name="qualification"
+        placeholder={t('business.listing.profile.qualification')}
         label={t('business.listing.profile.qualification')}
+        variant="outlined"
         value={other}
         onChange={e => setOther(e.target.value)}
       />
