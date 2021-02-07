@@ -6,7 +6,7 @@ import styled from 'styled-components';
 const ButtonsSC = styled.div`
   display:flex;
   justify-content:space-between;
-  margin-top: auto;
+  margin-top: 2em;
 `;
 const ButtonsLeftSC = styled.div`
   display:flex;
