@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import Pagination from 'components/general/Pagination';
+import DataGridPagination from 'components/general/DataGridPagination';
 import styled from 'styled-components';
 
 const DataGridSection = styled.section`
@@ -30,7 +30,7 @@ const DataGrid = ({ data, totalItems, pageLimit, pageNeighbours, loadPage, rende
     <div>
       {
         !!totalItems && (
-          <Pagination
+          <DataGridPagination
             totalRecords={totalItems}
             pageLimit={pageLimit}
             pageNeighbours={pageNeighbours}

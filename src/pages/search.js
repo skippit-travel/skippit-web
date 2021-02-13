@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import Pagination from 'components/general/Pagination';
 import DataGrid from 'components/general/DataGrid';
 import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
 import BusinessProfileTeaser from 'components/public/profile/BusinessProfileTeaser';
@@ -14,18 +15,26 @@ const GridContainerSC = styled.section`
   grid-gap: 1.5rem;
 `;
 
+const InitialPagination = {
+  currentPage: 0,
+  totalPages: 0,
+};
+
 const SearchBusinessAccounts = () => {
   const router = useRouter();
   const { date, days, types } = router.query;
+  const [pagination, setPagination] = useState(InitialPagination);
   const [search, setSearch] = useState([]);
-  const [totalItems, setTotalItems] = useState(undefined);
 
   const loadPage = useCallback(async (page = 0) => {
     const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { date, days, types, page });
     // TODO: Fix this. It's for debugging.
     // setSearch(res.data.content);
     setSearch(Array(10).fill(...res.data.content).map((item, index) => ({ ...item, id: index })));
-    setTotalItems(res.data.totalElements);
+    setPagination({
+      currentPage: res.data.number,
+      totalPages: res.data.totalPages,
+    });
   }, [date, days, types]);
 
   useEffect(() => {
@@ -57,6 +66,11 @@ const SearchBusinessAccounts = () => {
           ))
         }
       </GridContainerSC>
+      <Pagination
+        currentPage={pagination.currentPage}
+        pageCount={pagination.totalPages}
+        onClick={() => loadPage(pagination.currentPage + 1)}
+      />
     </LayoutDefault>
   );
 };
