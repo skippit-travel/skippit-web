@@ -22,12 +22,12 @@ const InitialPagination = {
 
 const SearchBusinessAccounts = () => {
   const router = useRouter();
-  const { date, days, types } = router.query;
+  const { from, to, types } = router.query;
   const [pagination, setPagination] = useState(InitialPagination);
   const [search, setSearch] = useState([]);
 
   const loadPage = useCallback(async (page = 0) => {
-    const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { date, days, types, page });
+    const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { from, to, types, page });
     // TODO: Fix this. It's for debugging.
     // setSearch(res.data.content);
     setSearch(Array(10).fill(...res.data.content).map((item, index) => ({ ...item, id: index })));
@@ -35,7 +35,7 @@ const SearchBusinessAccounts = () => {
       currentPage: res.data.number,
       totalPages: res.data.totalPages,
     });
-  }, [date, days, types]);
+  }, [from, to, types]);
 
   useEffect(() => {
     loadPage();

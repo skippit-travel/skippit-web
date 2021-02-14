@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import ROUTES from 'utils/vars/routes';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import addDays from 'date-fns/addDays';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 import Link from 'components/general/link/Link';
@@ -47,8 +46,7 @@ const TypeSC = styled(Chip)`
 `;
 
 const BusinessProfileTeaser = ({ account, params }) => {
-  const from = params.date;
-  const to = addDays(new Date(params.date), params.days - 1).toISOString();
+  const { from, to } = params;
   const search = qs.stringify({ from, to });
 
   return (
