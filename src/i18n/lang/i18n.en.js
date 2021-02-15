@@ -2,6 +2,11 @@ import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 
 export default {
+  //
+  // General
+  //
+  'general.navigate.back': 'Back',
+  'general.navigate.next': 'Next',
 
   //
   // Commons
@@ -85,13 +90,6 @@ export default {
   'business.listing.profile.language': 'Languages',
   'business.listing.profile.working.area': 'Working Areas',
   'business.listing.profile.firstAid': 'First Aid',
-  'business.listing.profile.legal.subtitle': 'None of these details will be public',
-  'business.listing.profile.legal.companyName': 'Company Name',
-  'business.listing.profile.legal.activity': 'Activity',
-  'business.listing.profile.legal.taxpayerId': 'Taxpayer ID',
-  'business.listing.profile.legal.taxAuthority': 'Tax Authority',
-  'business.listing.profile.legal.address': 'Address',
-  'business.listing.profile.legal.iban': 'IBAN',
   'business.listing.profile.photo.alt': 'Profile',
   'business.listing.profile.photo.upload': 'Upload photo',
   'business.listing.profile.photo.delete': 'Delete',
@@ -116,6 +114,9 @@ export default {
   // Settings
   //
   'settings.title': 'Settings',
+  'settings.personal.security': 'Personal & Security',
+  'settings.payout': 'Payout',
+  // Personal
   'settings.name': 'Name',
   'settings.email': 'Email',
   'settings.change.password': 'Change password',
@@ -123,6 +124,13 @@ export default {
   'settings.change.password.old': 'Current password',
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
+  // Payout
+  'settings.payout.add.bank.account.title': 'Add bank account info',
+  'settings.payout.add.bank.account.holderName': 'Account holder name',
+  'settings.payout.add.bank.account.bankName': 'Bank name',
+  'settings.payout.add.bank.account.swift': 'SWIFT / BIC ID',
+  'settings.payout.add.bank.account.iban': 'IBAN',
+  'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
 
   //
   // Business Account Form

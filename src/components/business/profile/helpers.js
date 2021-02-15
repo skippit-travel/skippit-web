@@ -15,18 +15,12 @@ export const ProfileListingSteps = {
     label: 'business.listing.profile.aside.details',
     path: '/business/profile/listing/details',
     back: 'basics',
-    next: 'legal',
-  },
-  legal: {
-    label: 'business.listing.profile.aside.legal',
-    path: '/business/profile/listing/legal',
-    back: 'details',
     next: 'availability',
   },
   availability: {
     label: 'business.listing.profile.aside.availability',
     path: '/business/profile/listing/availability',
-    back: 'legal',
+    back: 'details',
     next: undefined,
   },
 };

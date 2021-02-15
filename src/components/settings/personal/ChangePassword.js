@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Formik, Form } from 'formik';
 import { PasswordField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/public/settings/settings-styled';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/settings/personal/settings-styled';
 import styled from 'styled-components';
 
 const PasswordFieldSC = styled(PasswordField)`

@@ -30,6 +30,9 @@ const theme = {
       large: '20px',
     },
   },
+  width: {
+    desktop: '1280px',
+  },
   space: {
     xxxlarge: 'calc(4.8vw + 10px)',
     xxlarge: 'calc(3vw + 10px)',

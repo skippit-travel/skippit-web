@@ -9,7 +9,6 @@ import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
-import BusinessProfileFormLegal from 'components/business/profile/BusinessProfileFormLegal';
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
@@ -76,25 +75,6 @@ const BusinessProfileListingPage = () => {
             }}
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
-            onSubmit={onSubmit}
-            t={t}
-          />
-        )
-      }
-      {
-        step === 'legal' && (
-          <BusinessProfileFormLegal
-            formRef={formRef}
-            data={{
-              legal: profile.legal,
-              // companyName: data.legal.companyName,
-              // activity: data.legal.activity,
-              // taxpayerId: data.legal.taxpayerId,
-              // taxAuthority: data.legal.taxAuthority,
-              // address: data.legal.address,
-              // // phone: data.legal.phone,
-              // iban: data.legal.iban,
-            }}
             onSubmit={onSubmit}
             t={t}
           />

@@ -3,16 +3,16 @@ import useI18n from 'i18n/useI18n';
 import { AuthUtils, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import EditName from 'components/public/settings/EditName';
-import EditEmail from 'components/public/settings/EditEmail';
-import ChangePassword from 'components/public/settings/ChangePassword';
+import EditName from 'components/settings/personal/EditName';
+import EditEmail from 'components/settings/personal/EditEmail';
+import ChangePassword from 'components/settings/personal/ChangePassword';
 import styled from 'styled-components';
 
 const SettingsPageSC = styled.div`
-  width: 600px;
+  width: 100%;
 `;
 
-const SettingsPage = () => {
+const PersonalSettingsPage = () => {
   const { t } = useI18n();
   const [me, setMe] = useState({});
 
@@ -64,4 +64,4 @@ const SettingsPage = () => {
   );
 };
 
-export default withAuth(SettingsPage);
+export default withAuth(PersonalSettingsPage);

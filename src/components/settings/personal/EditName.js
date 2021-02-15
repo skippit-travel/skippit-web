@@ -3,22 +3,22 @@ import React, { useState } from 'react';
 import { Formik, Form } from 'formik';
 import { TextField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/settings/personal/settings-styled';
 import styled from 'styled-components';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/public/settings/settings-styled';
 
 const TextFieldSC = styled(TextField)`
   width: 100%;
 `;
 
-const EditEmail = ({ email, onSubmit, t }) => {
+const EditName = ({ firstName, lastName, onSubmit, t }) => {
   const [editing, setEditing] = useState(false);
   return (
     <SettingsSection isEditing={editing}>
-      <SettingsLabel>{t('settings.email')}</SettingsLabel>
+      <SettingsLabel>{t('settings.name')}</SettingsLabel>
       {
         !editing && (
           <>
-            <span>{email}</span>
+            <span>{`${firstName} ${lastName}`}</span>
             <SettingsEdit>
               <LinkButton
                 type="button"
@@ -33,16 +33,21 @@ const EditEmail = ({ email, onSubmit, t }) => {
       {
         editing && (
           <Formik
-            initialValues={{ email }}
+            initialValues={{ firstName, lastName }}
             onSubmit={onSubmit(setEditing)}
             onReset={() => setEditing(false)}
           >
             {() => (
               <Form>
                 <TextFieldSC
-                  name="email"
-                  label={t('user.email')}
-                  placeholder={t('user.email')}
+                  name="firstName"
+                  label={t('user.firstName')}
+                  placeholder={t('user.firstName')}
+                />
+                <TextFieldSC
+                  name="lastName"
+                  label={t('user.lastName')}
+                  placeholder={t('user.lastName')}
                 />
                 <SettingsButtons>
                   <Button type="submit">Save</Button>
@@ -57,14 +62,16 @@ const EditEmail = ({ email, onSubmit, t }) => {
   );
 };
 
-EditEmail.propTypes = {
-  email: PropTypes.string,
+EditName.propTypes = {
+  firstName: PropTypes.string,
+  lastName: PropTypes.string,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
-EditEmail.defaultProps = {
-  email: '',
+EditName.defaultProps = {
+  firstName: '',
+  lastName: '',
 };
 
-export default EditEmail;
+export default EditName;

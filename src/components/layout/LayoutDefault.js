@@ -18,10 +18,10 @@ const MainSc = styled.main`
   padding: 2em 1em;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  //justify-content: center;
   align-items: center;
   width: 100%;
-  max-width: 1280px;
+  max-width: ${props => props.theme.width.desktop};
   margin: 0 auto;
   ${(props) => props.theme.breakpoints.tablet`
     padding: 2em;
