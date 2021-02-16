@@ -103,6 +103,11 @@ export default {
   'business.listing.profile.cv.dropzone': 'Drag & drop your CV here, or click to select it from your machine',
 
   //
+  // Mini search widget
+  //
+  'mini.search.widget.submit': 'Find your Skipper',
+
+  //
   // User
   //
   'user.email': 'Email',

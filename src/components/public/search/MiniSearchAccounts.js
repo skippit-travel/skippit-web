@@ -1,22 +1,12 @@
-import { useMemo, useCallback } from 'react';
-import useI18n from 'i18n/useI18n';
-import { useRouter } from 'next/router';
+import PropTypes from 'prop-types';
+import { useMemo, useState, useCallback } from 'react';
+import format from 'date-fns/format';
 import cloneDeep from 'lodash/cloneDeep';
-import AccountType from 'utils/vars/commons/AccountType';
+import { useRouter } from 'next/router';
 import { Formik, Form } from 'formik';
-import { SelectField, DatePickerField } from 'components/general/fields';
 import { SearchButton } from 'components/general/button';
+import { SelectField, DateRangeField } from 'components/general/fields';
 import styled from 'styled-components';
-
-const DaysOptions = [
-  { label: 1, value: 1 },
-  { label: 2, value: 2 },
-  { label: 3, value: 3 },
-  { label: 4, value: 4 },
-  { label: 5, value: 5 },
-  { label: 6, value: 6 },
-  { label: 7, value: 7 },
-];
 
 const MiniSearchSC = styled.div`
   margin: 2rem 0;
@@ -33,76 +23,57 @@ const MiniSearchButtonSC = styled(SearchButton)`
   height:56px;
 `;
 
-const InitialValues = {
-  date: null,
-  days: '',
-  types: [],
-};
-
-function validate(values) {
-  const errors = {};
-  if (!values.date) {
-    errors.date = 'mini.search.error.date';
-  }
-  if (!values.days) {
-    errors.days = 'mini.search.error.days';
-  }
-  if (!values.types || values.types.length < 1) {
-    errors.types = 'mini.search.error.types';
-  }
-  return errors;
-}
-
-const MiniSearchAccounts = () => {
-  const { t } = useI18n();
+const MiniSearchAccounts = ({ areaGroups, filters, onSearch, t }) => {
   const router = useRouter();
-  const accountTypes = useMemo(() => Object.values(AccountType)
-    .map(type => ({
-      label: t(type),
-      value: type,
-    })), [t]);
+  const [isDateOpen, setDateOpen] = useState(false);
+  const initialValues = useMemo(() => ({
+    from: filters.from ? new Date(filters.from) : null,
+    to: filters.to ? new Date(filters.to) : null,
+    location: filters.location || '',
+  }), [filters]);
 
   const onSubmit = useCallback(values => {
     const valuesNormalized = cloneDeep(values);
-    if (valuesNormalized.date) {
-      valuesNormalized.date = new Date(values.date).toISOString();
+    if (valuesNormalized.from) {
+      valuesNormalized.from = format(values.from, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
     }
-    router.push({
-      pathname: '/search',
-      query: valuesNormalized,
-    });
+    if (valuesNormalized.to) {
+      valuesNormalized.to = format(values.to, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
+    }
+    onSearch(valuesNormalized);
   }, [router]);
 
   return (
     <Formik
-      initialValues={{ ...InitialValues, ...router.query }}
+      initialValues={initialValues}
       onSubmit={onSubmit}
-      validate={validate}
+      enableReinitialize
     >
       {
         () => (
           <Form>
             <MiniSearchSC>
-              <DatePickerField
-                name="date"
-                label="Select the first day!"
-                placeholder="date"
-                autoOk
-                clearable
+              <DateRangeField
+                startName="from"
+                endName="to"
+                startLabel="Check in"
+                endLabel="Check out"
+                disablePast
+                open={isDateOpen}
+                onOpen={() => setDateOpen(true)}
+                onClose={() => setDateOpen(false)}
               />
-              <SelectField
-                name="days"
-                label="How many days?"
-                options={DaysOptions}
-              />
-              <SelectField
-                name="types"
-                label="What do you want to book?"
-                options={accountTypes}
-                multiple
-              />
+              {
+                areaGroups?.length > 0 && (
+                  <SelectField
+                    name="location"
+                    label="Where"
+                    options={areaGroups}
+                  />
+                )
+              }
               <MiniSearchButtonSC type="submit">
-                Search
+                {t('mini.search.widget.submit')}
               </MiniSearchButtonSC>
             </MiniSearchSC>
           </Form>
@@ -110,6 +81,13 @@ const MiniSearchAccounts = () => {
       }
     </Formik>
   );
+};
+
+MiniSearchAccounts.propTypes = {
+  areaGroups: PropTypes.array.isRequired,
+  filters: PropTypes.object.isRequired,
+  onSearch: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 export default MiniSearchAccounts;

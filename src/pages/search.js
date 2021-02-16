@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
+import useSearch from 'components/public/search/useSearch';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Pagination from 'components/general/Pagination';
-import DataGrid from 'components/general/DataGrid';
 import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
 import BusinessProfileTeaser from 'components/public/profile/BusinessProfileTeaser';
 import styled from 'styled-components';
@@ -21,8 +22,10 @@ const InitialPagination = {
 };
 
 const SearchBusinessAccounts = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const { from, to, types } = router.query;
+  const { options, filters, onSearch } = useSearch();
   const [pagination, setPagination] = useState(InitialPagination);
   const [search, setSearch] = useState([]);
 
@@ -43,18 +46,12 @@ const SearchBusinessAccounts = () => {
 
   return (
     <LayoutDefault>
-      {/*<MiniSearchAccounts />*/}
-      {/*<DataGrid*/}
-      {/*  data={search}*/}
-      {/*  totalItems={totalItems}*/}
-      {/*  loadPage={loadPage}*/}
-      {/*  render={item => (*/}
-      {/*    <BusinessProfileTeaser*/}
-      {/*      account={item}*/}
-      {/*      params={router.query}*/}
-      {/*    />*/}
-      {/*  )}*/}
-      {/*/>*/}
+      <MiniSearchAccounts
+        areaGroups={options.areaGroups}
+        filters={filters}
+        onSearch={onSearch}
+        t={t}
+      />
       <GridContainerSC>
         {
           search?.map(item => (
