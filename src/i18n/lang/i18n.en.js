@@ -125,12 +125,14 @@ export default {
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
   // Payout
+  'settings.payout.options.add': 'Add payout option',
   'settings.payout.add.bank.account.title': 'Add bank account info',
   'settings.payout.add.bank.account.holderName': 'Account holder name',
   'settings.payout.add.bank.account.bankName': 'Bank name',
   'settings.payout.add.bank.account.swift': 'SWIFT / BIC ID',
   'settings.payout.add.bank.account.iban': 'IBAN',
   'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
+  'settings.payout.add.bank.account.submit': 'Add',
 
   //
   // Business Account Form

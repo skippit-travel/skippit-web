@@ -29,6 +29,11 @@ export default class Backend {
   static WORKING_AREAS																= {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
 
   //
+  // SETTINGS
+  //
+  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
+
+  //
   // BUSINESS
   //
   // Profile Listing

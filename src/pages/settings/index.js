@@ -22,6 +22,7 @@ const ContainerSC = styled.div`
 `;
 const SettingsItemSC = styled(Link)`
   display: inline-flex;
+  justify-content: space-between;
   align-items: center;
   padding: ${props => props.theme.space.large};
   box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
@@ -38,11 +39,11 @@ const SettingsPage = () => {
     <LayoutDefault>
       <Typography variant="h4">{t('settings.title')}</Typography>
       <ContainerSC>
-        <SettingsItemSC href={ROUTES.SETTINGS_PERSONAL}>
+        <SettingsItemSC href={ROUTES.SETTINGS_PAYMENTS_PERSONAL}>
           {t('settings.personal.security')}
           <NavigateNextIcon />
         </SettingsItemSC>
-        <SettingsItemSC href={ROUTES.SETTINGS_PAYOUT}>
+        <SettingsItemSC href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS}>
           {t('settings.payout')}
           <NavigateNextIcon />
         </SettingsItemSC>

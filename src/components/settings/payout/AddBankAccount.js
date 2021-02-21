@@ -1,9 +1,11 @@
 import PropTypes from 'prop-types';
 import { withAuth } from 'auth';
 import { Formik, Form } from 'formik';
-import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
 import ROUTES from 'utils/vars/routes';
+import PayoutType from 'utils/vars/PayoutType';
+import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
 import Link from 'components/general/link/Link';
+import Button from 'components/general/button/Button';
 import { TextField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import mediaQueries from 'utils/media-queries';
@@ -36,6 +38,7 @@ const BackLinkSC = styled(Link)`
 `;
 
 const InitialData = {
+  type: PayoutType.BANK_ACCOUNT,
   holderName: '',
   bankName: '',
   swift: '',
@@ -43,10 +46,10 @@ const InitialData = {
   ibanConfirm: '',
 };
 
-const AddBankAccount = ({ t }) => (
+const AddBankAccount = ({ onSubmit, t }) => (
   <Formik
     initialValues={InitialData}
-    onSubmit={() => {}}
+    onSubmit={onSubmit}
     enableReinitialize
   >
     {
@@ -89,10 +92,13 @@ const AddBankAccount = ({ t }) => (
             as={TextField}
           />
           <ButtonsSC>
-            <BackLinkSC href={ROUTES.SETTINGS}>
+            <BackLinkSC href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS}>
               <NavigateBeforeIcon />
               {t('general.navigate.back')}
             </BackLinkSC>
+            <Button type="submit" color="primary" variant="contained">
+              {t('settings.payout.add.bank.account.submit')}
+            </Button>
           </ButtonsSC>
         </FormSC>
       )
@@ -101,6 +107,7 @@ const AddBankAccount = ({ t }) => (
 );
 
 AddBankAccount.propTypes = {
+  onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
