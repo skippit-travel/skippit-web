@@ -1,6 +1,6 @@
 const ROUTES = {
   SETTINGS: '/settings',
-  SETTINGS_PAYMENTS_PERSONAL: '/settings/payments/personal',
+  SETTINGS_PERSONAL: '/settings/personal',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
   PROFILES: '/profiles',
