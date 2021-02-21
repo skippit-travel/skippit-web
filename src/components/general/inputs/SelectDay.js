@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useMemo, useCallback } from 'react';
 import DayPicker from 'react-day-picker';
-import { now, equalDate } from 'utils/date-utils';
+import { now, equalDate } from 'utils/date';
 import 'react-day-picker/lib/style.css';
 
 const SelectDay = ({ value, onDayChange }) => {

@@ -1,8 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import format from 'date-fns/format';
-import { equalDate } from 'utils/date-utils';
+import { format, equalDate } from 'utils/date';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';

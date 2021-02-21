@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect, useCallback } from 'react';
-import compareAsc from 'date-fns/compareAsc';
-import { now, addDays, getDates, equalDate } from 'utils/date-utils';
+import { now, addDays, getDateRangeInclusive, equalDate, compareAsc } from 'utils/date';
 import DayPicker, { DateUtils } from 'react-day-picker';
 
 import 'react-day-picker/lib/style.css';
@@ -39,7 +38,7 @@ const DayRangeInput = ({ min, max, availableDays, initialValues, onDayChange }) 
 
   useEffect(() => {
     setNonAvailableDays(
-      getDates(availableDays[0], availableDays[availableDays.length - 1])
+      getDateRangeInclusive(availableDays[0], availableDays[availableDays.length - 1])
         .filter(d => !(availableDays.filter(a => equalDate(d, a)).length > 0))
     );
   }, [availableDays]);

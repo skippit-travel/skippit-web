@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useMemo, useState, useCallback } from 'react';
-import format from 'date-fns/format';
 import cloneDeep from 'lodash/cloneDeep';
+import { format } from 'utils/date';
 import { useRouter } from 'next/router';
 import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';

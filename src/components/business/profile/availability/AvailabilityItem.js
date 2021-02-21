@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
-import { format } from 'date-fns';
-import { getMonthDates, equalDate } from 'utils/date-utils';
+import { format, getMonthDates, equalDate } from 'utils/date';
 import Button from 'components/general/button';
 import CloseIcon from '@material-ui/icons/Close';
 import { NumberField } from 'components/general/fields';
