@@ -7,7 +7,7 @@ import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';
 
-const userPlaceholder = '/img/user-placeholder.png';
+const userPlaceholder = '/img/user-placeholder-160.png';
 
 const ProfileSC = styled.div`
   display: flex;

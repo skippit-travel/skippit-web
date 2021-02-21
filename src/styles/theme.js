@@ -50,7 +50,7 @@ const theme = {
       primary: 'rgb(221, 221, 221)',
     },
     radius: {
-      primary: '15px',
+      primary: '14px',
     },
   },
   breakpoints: { ...mediaQueries },

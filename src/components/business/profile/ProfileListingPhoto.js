@@ -3,7 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import Button from 'components/general/button';
 import styled from 'styled-components';
 
-const userPlaceholder = '/img/user-placeholder.png';
+const userPlaceholder = '/img/user-placeholder-160.png';
 
 const ContainerSC = styled.div`
   margin-bottom: ${props => props.theme.space.medium};

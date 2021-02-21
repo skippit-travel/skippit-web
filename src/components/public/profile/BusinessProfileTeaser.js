@@ -1,90 +1,88 @@
 import PropTypes from 'prop-types';
 import React from 'react';
 import ROUTES from 'utils/vars/routes';
-import PhotoType from 'utils/vars/commons/PhotoType';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import addDays from 'date-fns/addDays';
 import qs from 'query-string';
 import Chip from '@material-ui/core/Chip';
 import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
 
-const ThumbnailSC = styled(Link)`
-  height:150px;
-  display:flex;
-  justify-content:flex-start;
+const userPlaceholder = '/img/user-placeholder-160.png';
+
+const ContainerSC = styled(Link)`
+  height: 150px;
+  display: flex;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-radius: ${props => props.theme.border.radius.primary};
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  &:hover {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0,0,0,.24);
+  }
 `;
-const ThumbnailPhotoSC = styled.div`
-  width:150px;
+const PhotoContainerSC = styled.div`
+  width: 150px;
 `;
-const ThumbnailPhotoImgSC = styled.img`
-  height:100%;
-  width:100%;
-  object-fit:cover;
+const ImgSC = styled.img`
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
 `;
-const ThumbnailInfoSC = styled.div`
-  padding:1rem;
+const InfoSC = styled.div`
+  padding: ${props => props.theme.space.xsmall} ${props => props.theme.space.small};
 `;
 const InfoHeadingSC = styled(Typography)`
   margin: 0;
 `;
-const ThumbnailChipsSC = styled.div`
-  margin-top:1rem;
+const TypeContainerSC = styled.div`
+  margin-top: 1rem;
 `;
-const ThumbnailChipSC = styled(Chip)`
+const TypeSC = styled(Chip)`
   cursor: pointer;
   &:not(:last-child) {
-    margin-right:.5rem;
+    margin-right: .5rem;
   }
 `;
 
 const BusinessProfileTeaser = ({ account, params }) => {
-  const { id, firstName, lastName, types } = account;
-  const from = params.date;
-  const to = addDays(new Date(params.date), params.days - 1).toISOString();
+  const { from, to } = params;
   const search = qs.stringify({ from, to });
-  const photo = account?.photos?.filter(p => p.type === PhotoType.PROFILE);
 
   return (
-    <ThumbnailSC href={`${ROUTES.PROFILES}/${id}?${search}`}>
-      <ThumbnailPhotoSC>
+    <ContainerSC href={`${ROUTES.PROFILES}/${account?.id}?${search}`}>
+      <PhotoContainerSC>
         {
-          photo && photo.length > 0 && (
-            <ThumbnailPhotoImgSC
-              alt="profile"
-              src={getImageUrl(photo[0].filename, SIZE.THUMBNAIL)}
-            />
-          )
+          <ImgSC
+            alt="profile"
+            src={
+              account?.profilePhoto
+                ? getImageUrl(account.profilePhoto.filename, SIZE.THUMBNAIL)
+                : userPlaceholder
+            }
+          />
         }
-      </ThumbnailPhotoSC>
-      <ThumbnailInfoSC>
+      </PhotoContainerSC>
+      <InfoSC>
         {
-          firstName && lastName && (
-            <InfoHeadingSC variant="h3">
-              {firstName}
-              &nbsp;
-              {lastName}
+          account?.name && (
+            <InfoHeadingSC variant="h5">
+              {account.name}
             </InfoHeadingSC>
           )
         }
-        {
-          (!firstName || !lastName) && (
-            <InfoHeadingSC>Unknown</InfoHeadingSC>
-          )
-        }
-        <ThumbnailChipsSC>
+        <TypeContainerSC>
           {
-            types?.map(t => (
-              <ThumbnailChipSC
+            account?.types?.map(t => (
+              <TypeSC
                 key={t}
                 label={t}
               />
             ))
           }
-        </ThumbnailChipsSC>
-      </ThumbnailInfoSC>
-    </ThumbnailSC>
+        </TypeContainerSC>
+      </InfoSC>
+    </ContainerSC>
   );
 };
 
