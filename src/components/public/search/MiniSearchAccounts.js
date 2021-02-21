@@ -11,13 +11,10 @@ import styled from 'styled-components';
 
 const SectionSC = styled.section`
   display: flex;
-  min-height: calc(100vh - (50px + 4em)); // 50 is header and 4em the padding TODO: set these as vars
+  min-height: calc(100vh - (50px + 2em)); // 50 is header and 2em the top padding TODO: set these as vars
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  // ${(props) => props.theme.breakpoints.tablet`
-  //   text-align: left;
-  // `}
 `;
 
 const MiniSearchSC = styled.div`
