@@ -1,9 +1,61 @@
 import React from 'react';
+import styled from 'styled-components';
+import Grid from '@material-ui/core/Grid';
+import Typography from 'components/general/typography/Typography';
+
+import ExploreSharpIcon from '@material-ui/icons/ExploreSharp';
+import WbSunnyIcon from '@material-ui/icons/WbSunny';
+import BeachAccessIcon from '@material-ui/icons/BeachAccess';
+
+const InfoBannerSC = styled.section`
+  display: flex;
+  width: 100%;
+`;
+
+const InfoBannerIconSC = styled(
+  ({ component, ...props }) => React.cloneElement(component, props),
+)`
+  margin-bottom: 1em;
+`;
+
+const InfoBannerHeadingSC = styled(Typography)`
+  && {
+    margin-bottom: 1em;
+  }
+`;
 
 const InfoBanners = () => (
-  <div>
-    test
-  </div>
+  <InfoBannerSC>
+    <Grid container spacing={3}>
+      <Grid item sm={12} md={4} align="center">
+        <InfoBannerIconSC component={<ExploreSharpIcon as={InfoBannerIconSC} fontSize="large" />} />
+        <InfoBannerHeadingSC color="inherit" variant="h5" component="h2">
+          Find the skipper you need
+        </InfoBannerHeadingSC>
+        <Typography color="inherit" variant="p" marked="center" paragraph>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Praesentium aliquam placeat rem perferendis tempora sapiente.
+        </Typography>
+      </Grid>
+      <Grid item sm={12} md={4} align="center">
+        <InfoBannerIconSC component={<WbSunnyIcon fontSize="large" />} />
+        <InfoBannerHeadingSC color="inherit" variant="h5" component="h2" gutterBottom>
+          Experiences
+        </InfoBannerHeadingSC>
+        <Typography color="inherit" variant="p" marked="center" paragraph>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Praesentium aliquam placeat rem perferendis tempora sapiente.
+        </Typography>
+      </Grid>
+      <Grid item sm={12} md={4} align="center">
+        <InfoBannerIconSC component={<BeachAccessIcon fontSize="large" />} />
+        <InfoBannerHeadingSC color="inherit" variant="h5" component="h2" gutterBottom>
+          Skipper
+        </InfoBannerHeadingSC>
+        <Typography color="inherit" variant="p" marked="center" paragraph>
+          Lorem, ipsum dolor sit amet consectetur adipisicing elit. Praesentium aliquam placeat rem perferendis tempora sapiente.
+        </Typography>
+      </Grid>
+    </Grid>
+  </InfoBannerSC>
 );
 
 export default InfoBanners;
