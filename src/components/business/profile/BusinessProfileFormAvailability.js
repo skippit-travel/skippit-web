@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Formik, FieldArray, Field } from 'formik';
+import { Formik, FieldArray } from 'formik';
 import Button from 'components/general/button';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import { NumberField, CheckboxField } from 'components/general/fields';
@@ -36,10 +36,9 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
             <Typography variant="h4" component="h1">Set your availability</Typography>
             <Button type="submit" color="primary" variant="contained">Save</Button>
           </AvailabilityHeader>
-          <Field
+          <CheckboxField
             name="requireApproval"
             label={t('business.account.book.config.form.requireApproval')}
-            component={CheckboxField}
           />
           <AvailabilityGeneric>
             <NumberField

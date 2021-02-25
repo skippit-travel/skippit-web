@@ -1,20 +1,13 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-import LicenceType, { LicenceTypeOptions } from 'utils/vars/commons/LicenceType';
 import Button from 'components/general/button';
 import { SelectInput } from 'components/general/inputs';
-import RadioGroupInput from 'components/general/inputs/RadioGroupInput';
 import styled from 'styled-components';
 
 const ButtonsSc = styled.div`
   display: flex;
   justify-content: flex-end;
-`;
-const RadioGroupInputSC = styled(RadioGroupInput)`
-  .MuiFormGroup-root {
-    flex-direction: row;
-  }
 `;
 const SelectFieldSC = styled.div`
   margin-bottom:1em;
@@ -27,17 +20,9 @@ const CancelSC = styled(Button)`
 `;
 
 const AddLicenceForm = ({ options, onChange, close, t }) => {
-  const [licenceType, setLicenceType] = useState(LicenceType.SAILBOAT);
   const [licence, setLicence] = useState('');
   return (
     <div>
-      <RadioGroupInputSC
-        name="licenceType"
-        label={t('business.listing.profile.licence.type')}
-        value={licenceType}
-        options={LicenceTypeOptions}
-        onChange={e => setLicenceType(e.target.value)}
-      />
       <SelectFieldSC>
         <SelectInput
           name="licences"
@@ -63,7 +48,7 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
           variant="contained"
           disabled={!licence}
           onClick={() => {
-            onChange({ key: uuidv4(), licenceType, licence });
+            onChange({ key: uuidv4(), licence });
             close();
           }}
         >

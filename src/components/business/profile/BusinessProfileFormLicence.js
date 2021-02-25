@@ -1,8 +1,11 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
+import cloneDeep from 'lodash/cloneDeep';
 import PhotoType from 'utils/vars/commons/PhotoType';
+import LicenceType from 'utils/vars/commons/LicenceType';
 import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
+import { CheckboxField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import FormControl from '@material-ui/core/FormControl';
@@ -15,6 +18,15 @@ import AddLicenceForm from 'components/business/profile/qualifications/AddLicenc
 import AddOtherForm from 'components/business/profile/qualifications/AddOtherForm';
 import styled from 'styled-components';
 
+const FieldLabelSC = styled(Typography)`
+  && {
+    margin-top: ${props => props.theme.space.small};
+  }
+`;
+const LicenceTypeSC = styled.div`
+  display: flex;
+  
+`;
 const AddButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
@@ -44,6 +56,13 @@ function validate(values) {
 
 const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete, onSubmit, t }) => {
   const [editing, setEditing] = useState();
+  function onLicenceTypeChange(type, selected, values, setFieldValue) {
+    let licenceTypes = cloneDeep(values.licenceTypes);
+    if (selected.target.value === 'false') licenceTypes.push(type);
+    if (selected.target.value === 'true') licenceTypes = licenceTypes.filter(lt => lt !== type);
+    setFieldValue('licenceTypes', licenceTypes);
+  }
+
   if (!licences || licences.length === 0) return null;
   return (
     <Formik
@@ -54,10 +73,27 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
       enableReinitialize
     >
       {
-        ({ values }) => (
+        ({ values, setFieldValue }) => (
           <ListingFormSC>
-            <Typography variant="h4" component="h1">What kind of license do you have?</Typography>
+            <Typography variant="h4">{t('business.listing.profile.licence.title')}</Typography>
 
+            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.type')}</FieldLabelSC>
+            <LicenceTypeSC>
+              <CheckboxField
+                name="licenceTypes"
+                label={t(LicenceType.POWERBOAT)}
+                value={values.licenceTypes?.filter(lt => lt === LicenceType.POWERBOAT).length > 0}
+                onChange={selected => onLicenceTypeChange(LicenceType.POWERBOAT, selected, values, setFieldValue)}
+              />
+              <CheckboxField
+                name="licenceTypes"
+                label={t(LicenceType.SAILBOAT)}
+                value={values.licenceTypes?.filter(lt => lt === LicenceType.SAILBOAT).length > 0}
+                onChange={selected => onLicenceTypeChange(LicenceType.SAILBOAT, selected, values, setFieldValue)}
+              />
+            </LicenceTypeSC>
+
+            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.qualifications')}</FieldLabelSC>
             <FieldArray
               name="qualifications"
               render={

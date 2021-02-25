@@ -34,6 +34,7 @@ const BusinessProfileListingPage = () => {
           <BusinessProfileFormLicence
             formRef={formRef}
             data={{
+              licenceTypes: profile.licenceTypes,
               qualifications: profile.qualifications,
               licences: profile.licences,
               licencePhotos: profile.licencePhotos,

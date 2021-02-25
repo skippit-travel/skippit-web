@@ -9,6 +9,11 @@ const InitialCommons = {
 };
 
 const InitialValues = {
+  // Licence
+  licenceTypes: [],
+  licencePhotos: [],
+  qualifications: [],
+
   // Basics
   firstName: '',
   lastName: '',
@@ -21,22 +26,11 @@ const InitialValues = {
   birthday: null,
   cv: [],
   profilePhotos: [],
+
   // Details
   types: [],
   languages: [],
   areaGroups: [],
-  // Licence
-  licences: [],
-  licencePhotos: [],
-  legal: {
-    companyName: '',
-    activity: '',
-    taxpayerId: '',
-    taxAuthority: '',
-    address: '',
-    // phone: '',
-    iban: '',
-  },
 };
 
 export default function useProfileListing(router) {
