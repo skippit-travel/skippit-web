@@ -1,73 +1,167 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
+import { Form, Formik } from 'formik';
+import { DateRangeField, SelectField } from 'components/general/fields';
 import useSearch from 'components/public/search/useSearch';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Pagination from 'components/general/Pagination';
-import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
+import Button from 'components/general/button/Button';
 import BusinessProfileTeaser from 'components/public/profile/BusinessProfileTeaser';
 import styled from 'styled-components';
+import mediaQueries from 'utils/media-queries';
 
+const SearchContainerSC = styled.div`
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  ${mediaQueries.desktop`
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: ${props => props.theme.space.medium};
+  `};
+`;
+const AsideSC = styled.aside`
+  ${mediaQueries.desktop`
+    width: 300px;
+  `};
+`;
+const ResultsSC = styled.div`
+  ${mediaQueries.desktop`
+    flex: 1;
+  `};
+`;
 const GridContainerSC = styled.section`
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   grid-gap: 1.5rem;
 `;
-
-const InitialPagination = {
-  currentPage: 0,
-  totalPages: 0,
-};
+const PaginationSC = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+const HasMoreSC = styled(Button)`
+  
+`;
 
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();
   const router = useRouter();
-  const { from, to, types } = router.query;
   const { options, filters, onSearch } = useSearch();
-  const [pagination, setPagination] = useState(InitialPagination);
+  const [isDateOpen, setDateOpen] = useState(false);
   const [search, setSearch] = useState([]);
+  const [pagination, setPagination] = useState({ hasMore: false, page: 0 });
 
-  const loadPage = useCallback(async (page = 0) => {
-    const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { from, to, types, page });
-    // TODO: Fix this. It's for debugging.
-    // setSearch(res.data.content);
-    setSearch(Array(10).fill(...res.data.content).map((item, index) => ({ ...item, id: index })));
+  async function loadPage(searchFilters, page = 0) {
+    const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { ...searchFilters, page });
+    setSearch(res.data.content);
     setPagination({
-      currentPage: res.data.number,
-      totalPages: res.data.totalPages,
+      hasMore: !res.data.last,
+      page: res.data.page,
     });
-  }, [from, to, types]);
+  }
 
   useEffect(() => {
-    loadPage();
-  }, [loadPage]);
+    loadPage(filters);
+  }, [filters]);
 
   return (
     <LayoutDefault>
-      <MiniSearchAccounts
-        areaGroups={options.areaGroups}
-        filters={filters}
-        onSearch={onSearch}
-        t={t}
-      />
-      <GridContainerSC>
-        {
-          search?.map(item => (
-            <BusinessProfileTeaser
-              key={item.id}
-              account={item}
-              params={router.query}
-            />
-          ))
-        }
-      </GridContainerSC>
-      <Pagination
-        currentPage={pagination.currentPage}
-        pageCount={pagination.totalPages}
-        onClick={() => loadPage(pagination.currentPage + 1)}
-      />
+      <SearchContainerSC>
+        <AsideSC>
+          <Formik
+            initialValues={{
+              from: filters.from ? new Date(filters.from) : null,
+              to: filters.to ? new Date(filters.to) : null,
+              licenceType: filters.licenceType || '',
+              location: filters.location || '',
+              languages: filters.languages || [],
+            }}
+            onSubmit={onSearch}
+            enableReinitialize
+          >
+            {
+              () => (
+                <Form>
+                  <DateRangeField
+                    startName="from"
+                    endName="to"
+                    startLabel="Check in"
+                    endLabel="Check out"
+                    disablePast
+                    open={isDateOpen}
+                    onOpen={() => setDateOpen(true)}
+                    onClose={() => setDateOpen(false)}
+                  />
+                  {
+                    options?.locations?.length > 0 && (
+                      <SelectField
+                        name="location"
+                        label="Where"
+                        options={options.locations}
+                      />
+                    )
+                  }
+                  {
+                    options?.licenceTypes?.length > 0 && (
+                      <SelectField
+                        name="licenceType"
+                        label="Licence Type"
+                        options={options.licenceTypes}
+                      />
+                    )
+                  }
+                  {
+                    options?.languages?.length > 0 && (
+                      <SelectField
+                        multiple
+                        name="languages"
+                        label="Languages"
+                        options={options.languages}
+                      />
+                    )
+                  }
+                  <Button
+                    type="submit"
+                    color="primary"
+                    variant="contained"
+                  >
+                    {t('search.filters.submit')}
+                  </Button>
+                </Form>
+              )
+            }
+          </Formik>
+        </AsideSC>
+        <ResultsSC>
+          <GridContainerSC>
+            {
+              search?.map(item => (
+                <BusinessProfileTeaser
+                  key={item.id}
+                  account={item}
+                  params={router.query}
+                />
+              ))
+            }
+          </GridContainerSC>
+          <PaginationSC>
+            {
+              pagination.hasMore && (
+                <HasMoreSC
+                  color="primary"
+                  variant="contained"
+                  onClick={() => loadPage(filters, pagination.page + 1)}
+                >
+                  {t('search.load.more')}
+                </HasMoreSC>
+              )
+            }
+          </PaginationSC>
+        </ResultsSC>
+      </SearchContainerSC>
     </LayoutDefault>
   );
 };

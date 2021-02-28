@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <LayoutDefault>
       <MiniSearchAccounts
-        areaGroups={options.areaGroups}
+        areaGroups={options.locations}
         filters={filters}
         onSearch={onSearch}
         t={t}
