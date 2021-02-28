@@ -4,7 +4,7 @@ import DayPicker from 'react-day-picker';
 import { now, equalDate } from 'utils/date';
 import 'react-day-picker/lib/style.css';
 
-const SelectDay = ({ value, onDayChange }) => {
+const SelectDay = ({ value, onDayChange, onMonthChange }) => {
   const month = useMemo(() => {
     const currentDate = now();
     if (value?.length > 0) {
@@ -40,6 +40,7 @@ const SelectDay = ({ value, onDayChange }) => {
         },
       ]}
       onDayClick={onDayClick()}
+      onMonthChange={onMonthChange}
     />
   );
 };
@@ -47,6 +48,10 @@ const SelectDay = ({ value, onDayChange }) => {
 SelectDay.propTypes = {
   value: PropTypes.array.isRequired,
   onDayChange: PropTypes.func.isRequired,
+  onMonthChange: PropTypes.func,
+};
+SelectDay.defaultProps = {
+  onMonthChange: () => {},
 };
 
 export default SelectDay;
