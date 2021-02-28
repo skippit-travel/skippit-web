@@ -56,7 +56,7 @@ const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
     const values = [...days];
     monthDays.forEach(d => {
       // Only add the days that are not already selected
-      const index = values.findIndex(v => equalDate(v.date, d));
+      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
       if (index === -1) values.push({ date: format(d, 'yyyy-MM-dd') });
     });
     values.sort((d1, d2) => d1 - d2);
@@ -67,7 +67,7 @@ const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
     const monthDays = getMonthDates(month, year);
     const values = [...days];
     monthDays.forEach(d => {
-      const index = values.findIndex(v => equalDate(v.date, d));
+      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
       if (index !== -1) values.splice(index, 1);
     });
     values.sort((d1, d2) => d1 - d2);
