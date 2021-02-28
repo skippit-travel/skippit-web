@@ -8,7 +8,7 @@ const DelimiterSC = styled(DateRangeDelimiter)`
   width: ${props => props.theme.space.small};
 `;
 
-const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange }) => (
+const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className }) => (
   <DateRangePicker
     startText="Check-in"
     endText="Check-out"
@@ -18,6 +18,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
     shouldDisableDate={shouldDisableDate}
     onBlur={onBlur}
     onChange={onChange}
+    className={className}
     renderInput={(startProps, endProps) => (
       <>
         <TextField
@@ -49,6 +50,7 @@ DateRangeInput.propTypes = {
   shouldDisableDate: PropTypes.func,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
+  className: PropTypes.string,
 };
 
 DateRangeInput.defaultProps = {
@@ -58,6 +60,7 @@ DateRangeInput.defaultProps = {
   shouldDisableDate: () => {},
   onBlur: () => {},
   onChange: () => {},
+  className: '',
 };
 
 export default DateRangeInput;

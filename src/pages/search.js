@@ -32,6 +32,12 @@ const ResultsSC = styled.div`
     flex: 1;
   `};
 `;
+const DateRangeFieldSC = styled.div`
+  margin-bottom: ${props => props.theme.space.small};
+`;
+const SelectFieldSC = styled(SelectField)`
+  margin-bottom: ${props => props.theme.space.small};
+`;
 const GridContainerSC = styled.section`
   width: 100%;
   display: grid;
@@ -42,8 +48,8 @@ const PaginationSC = styled.div`
   display: flex;
   justify-content: center;
 `;
-const HasMoreSC = styled(Button)`
-  
+const UpdateSC = styled(Button)`
+  width: 100%;
 `;
 
 const SearchBusinessAccounts = () => {
@@ -85,19 +91,21 @@ const SearchBusinessAccounts = () => {
             {
               () => (
                 <Form>
-                  <DateRangeField
-                    startName="from"
-                    endName="to"
-                    startLabel="Check in"
-                    endLabel="Check out"
-                    disablePast
-                    open={isDateOpen}
-                    onOpen={() => setDateOpen(true)}
-                    onClose={() => setDateOpen(false)}
-                  />
+                  <DateRangeFieldSC>
+                    <DateRangeField
+                      startName="from"
+                      endName="to"
+                      startLabel="Check in"
+                      endLabel="Check out"
+                      disablePast
+                      open={isDateOpen}
+                      onOpen={() => setDateOpen(true)}
+                      onClose={() => setDateOpen(false)}
+                    />
+                  </DateRangeFieldSC>
                   {
                     options?.locations?.length > 0 && (
-                      <SelectField
+                      <SelectFieldSC
                         name="location"
                         label="Where"
                         options={options.locations}
@@ -106,7 +114,7 @@ const SearchBusinessAccounts = () => {
                   }
                   {
                     options?.licenceTypes?.length > 0 && (
-                      <SelectField
+                      <SelectFieldSC
                         name="licenceType"
                         label="Licence Type"
                         options={options.licenceTypes}
@@ -115,7 +123,7 @@ const SearchBusinessAccounts = () => {
                   }
                   {
                     options?.languages?.length > 0 && (
-                      <SelectField
+                      <SelectFieldSC
                         multiple
                         name="languages"
                         label="Languages"
@@ -123,13 +131,13 @@ const SearchBusinessAccounts = () => {
                       />
                     )
                   }
-                  <Button
+                  <UpdateSC
                     type="submit"
                     color="primary"
                     variant="contained"
                   >
                     {t('search.filters.submit')}
-                  </Button>
+                  </UpdateSC>
                 </Form>
               )
             }
@@ -150,13 +158,13 @@ const SearchBusinessAccounts = () => {
           <PaginationSC>
             {
               pagination.hasMore && (
-                <HasMoreSC
+                <Button
                   color="primary"
                   variant="contained"
                   onClick={() => loadPage(filters, pagination.page + 1)}
                 >
                   {t('search.load.more')}
-                </HasMoreSC>
+                </Button>
               )
             }
           </PaginationSC>
