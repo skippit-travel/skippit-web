@@ -28,10 +28,10 @@ const MainSc = styled.main`
   `}
 `;
 
-const LayoutDefault = ({ title, children }) => {
+const LayoutDefault = ({ title, className, children }) => {
   const { initialized, isAuthenticated } = useAuthenticated();
   return (
-    <DefaultLayoutSC>
+    <DefaultLayoutSC className={className}>
       <Head>
         <title>{title}</title>
         <meta charSet="utf-8" />
@@ -52,10 +52,12 @@ const LayoutDefault = ({ title, children }) => {
 
 LayoutDefault.propTypes = {
   title: PropTypes.string,
+  className: PropTypes.string,
   children: PropTypes.node.isRequired,
 };
 LayoutDefault.defaultProps = {
   title: 'Skippit',
+  className: '',
 };
 
 export default LayoutDefault;
