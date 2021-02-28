@@ -1,8 +1,5 @@
 import PropTypes from 'prop-types';
-import { useMemo, useState, useCallback } from 'react';
-import cloneDeep from 'lodash/cloneDeep';
-import { format } from 'utils/date';
-import { useRouter } from 'next/router';
+import { useState } from 'react';
 import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
@@ -32,34 +29,29 @@ const MiniSearchButtonSC = styled(SearchButton)`
   height:56px;
 `;
 
-const MiniSearchAccounts = ({ areaGroups, filters, onSearch, t }) => {
-  const router = useRouter();
+function validate(values) {
+  const errors = {};
+  if (!values.from) errors.from = 'Select start date';
+  if (!values.to) errors.to = 'Select end date';
+  if (!values.location) errors.location = 'Select location';
+  return errors;
+}
+
+const MiniSearchAccounts = ({ locations, filters, onSearch, t }) => {
   const [isDateOpen, setDateOpen] = useState(false);
-  const initialValues = useMemo(() => ({
-    from: filters.from ? new Date(filters.from) : null,
-    to: filters.to ? new Date(filters.to) : null,
-    location: filters.location || '',
-  }), [filters]);
-
-  const onSubmit = useCallback(values => {
-    const valuesNormalized = cloneDeep(values);
-    if (valuesNormalized.from) {
-      valuesNormalized.from = format(values.from, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
-    }
-    if (valuesNormalized.to) {
-      valuesNormalized.to = format(values.to, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
-    }
-    onSearch(valuesNormalized);
-  }, [router]);
-
   return (
     <SectionSC>
       <Typography color="inherit" align="center" variant="h2" marked="center">
         Welcome to Skippit
       </Typography>
       <Formik
-        initialValues={initialValues}
-        onSubmit={onSubmit}
+        initialValues={{
+          from: filters.from ? new Date(filters.from) : null,
+          to: filters.to ? new Date(filters.to) : null,
+          location: filters.location || '',
+        }}
+        validate={validate}
+        onSubmit={onSearch}
         enableReinitialize
       >
         {
@@ -77,11 +69,11 @@ const MiniSearchAccounts = ({ areaGroups, filters, onSearch, t }) => {
                 onClose={() => setDateOpen(false)}
               />
               {
-                areaGroups?.length > 0 && (
+                locations?.length > 0 && (
                   <SelectField
                     name="location"
                     label="Where"
-                    options={areaGroups}
+                    options={locations}
                   />
                 )
               }
@@ -98,7 +90,7 @@ const MiniSearchAccounts = ({ areaGroups, filters, onSearch, t }) => {
 };
 
 MiniSearchAccounts.propTypes = {
-  areaGroups: PropTypes.array.isRequired,
+  locations: PropTypes.array.isRequired,
   filters: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,

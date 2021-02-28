@@ -108,6 +108,8 @@ export default {
   // Mini search widget
   //
   'mini.search.widget.submit': 'Find your Skipper',
+  'search.filters.submit': 'Update',
+  'search.load.more': 'Load More',
 
   //
   // User
