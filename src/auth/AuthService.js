@@ -1,30 +1,27 @@
 import { decodeJwt } from 'auth/JwtUtils';
-import { InitialJwt } from 'auth/JwtContext';
-import { InitialIdToken } from 'auth/IdTokenContext';
+import { InitialAuth } from 'auth/AuthContext';
 import { setAuthHeader } from 'utils/axios-utils';
 
 class AuthService {
 	accessToken = null;
 	expiration = null;
-	setJwt;
-	setIdToken;
+	setAuth;
 
-	constructor(setJwt, setIdToken) {
-		this.setJwt = setJwt;
-		this.setIdToken = setIdToken;
+	constructor(setAuth) {
+		this.setAuth = setAuth;
 	}
 
-	load(jwt, config = {}) {
-		if ( !jwt ) return;
+	load(auth, config = {}) {
+		if ( !auth ) return;
 		const { shouldLoadId = true } = config;
 
 		// Save in memory access_token and refresh_token
-		const accessDecoded = decodeJwt(jwt.access_token);
-		this.accessToken = jwt.access_token;
+		const accessDecoded = decodeJwt(auth.access_token);
+		this.accessToken = auth.access_token;
 		this.expiration = accessDecoded.exp;
 		this.authorities = accessDecoded.authorities;
 
-		const auth = {
+		const jwt = {
 			isAuthenticated: !!this.accessToken,
 			accessToken: this.accessToken,
 			expiration: this.expiration,
@@ -36,15 +33,17 @@ class AuthService {
 
 		// Make sure to call the context setters last because they will trigger re-renders
 		// Set jwt and id_token
-		this.setJwt(auth);
-		shouldLoadId && jwt.id_token && this.setIdToken(jwt.id_token);
+		this.setAuth(state => ({
+			initialized: true,
+			jwt,
+			idToken: shouldLoadId ? auth.id_token : state.idToken,
+		}));
 	}
 
 	logout(notifyStorage = true) {
 		this.accessToken = null;
 		this.expiration = null;
-		this.setJwt(InitialJwt);
-		this.setIdToken(InitialIdToken);
+		this.setAuth({ ...InitialAuth, initialized: true });
 
 		// Remove access_toke from axios headers
 		setAuthHeader(false);

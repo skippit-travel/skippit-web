@@ -1,11 +1,12 @@
 import { useContext } from 'react';
-import JwtContext from 'auth/JwtContext';
-import IdTokenContext from 'auth/IdTokenContext';
+import AuthContext from 'auth/AuthContext';
 
 export function useAuthenticated() {
-  return useContext(JwtContext);
+  const context = useContext(AuthContext);
+  return { initialized: context.initialized, ...context.jwt };
 }
 
 export function useIdToken() {
-  return useContext(IdTokenContext);
+  const context = useContext(AuthContext);
+  return { initialized: context.initialized, ...context.idToken };
 }
