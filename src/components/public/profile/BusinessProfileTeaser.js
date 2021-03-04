@@ -3,7 +3,7 @@ import React from 'react';
 import ROUTES from 'utils/vars/routes';
 import { SIZE, getImageUrl } from 'utils/file-utils';
 import qs from 'query-string';
-import Chip from '@material-ui/core/Chip';
+import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
 import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
@@ -35,15 +35,6 @@ const InfoSC = styled.div`
 const InfoHeadingSC = styled(Typography)`
   margin: 0;
 `;
-const TypeContainerSC = styled.div`
-  margin-top: 1rem;
-`;
-const TypeSC = styled(Chip)`
-  cursor: pointer;
-  &:not(:last-child) {
-    margin-right: .5rem;
-  }
-`;
 
 const BusinessProfileTeaser = ({ account, params }) => {
   const { from, to } = params;
@@ -52,16 +43,14 @@ const BusinessProfileTeaser = ({ account, params }) => {
   return (
     <ContainerSC href={`${ROUTES.PROFILES}/${account?.id}?${search}`}>
       <PhotoContainerSC>
-        {
-          <ImgSC
-            alt="profile"
-            src={
-              account?.profilePhoto
-                ? getImageUrl(account.profilePhoto.filename, SIZE.THUMBNAIL)
-                : userPlaceholder
-            }
-          />
-        }
+        <ImgSC
+          alt="profile"
+          src={
+            account?.profilePhoto
+              ? getImageUrl(account.profilePhoto.filename, SIZE.THUMBNAIL)
+              : userPlaceholder
+          }
+        />
       </PhotoContainerSC>
       <InfoSC>
         {
@@ -71,23 +60,17 @@ const BusinessProfileTeaser = ({ account, params }) => {
             </InfoHeadingSC>
           )
         }
-        <TypeContainerSC>
-          {
-            account?.types?.map(t => (
-              <TypeSC
-                key={t}
-                label={t}
-              />
-            ))
-          }
-        </TypeContainerSC>
+        <span>
+          &euro;
+          {account?.offer?.eurocents}
+        </span>
       </InfoSC>
     </ContainerSC>
   );
 };
 
 BusinessProfileTeaser.propTypes = {
-  account: PropTypes.object.isRequired,
+  account: ProfileTeaserShape.isRequired,
   params: PropTypes.object.isRequired,
 };
 

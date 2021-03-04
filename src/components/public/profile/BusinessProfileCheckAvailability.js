@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate } from 'utils/date';
 import { Backend, ajaxService } from 'actions';
+import transformOffer from 'utils/transform/transform-offer';
 import Button from 'components/general/button';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import styled from 'styled-components';
@@ -56,7 +57,7 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
   useEffect(() => {
     if (id && from && to) {
       ajaxService.get(Backend.CHECK_AVAILABILITY, { path: id, from, to })
-        .then(res => setOffer(res.data.offer));
+        .then(res => setOffer(transformOffer(res.data.offer)));
     } else {
       setOffer(undefined);
     }

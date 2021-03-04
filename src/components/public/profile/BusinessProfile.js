@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { getImageUrl, SIZE } from 'utils/file-utils';
 import PhotoType from 'utils/vars/commons/PhotoType';
+import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';
@@ -141,7 +142,7 @@ const BusinessProfile = ({ profile, onBook, t }) => {
 };
 
 BusinessProfile.propTypes = {
-  profile: PropTypes.object,
+  profile: ProfileShape,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

@@ -3,6 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import { Form, Formik } from 'formik';
+import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import { DateRangeField, SelectField } from 'components/general/fields';
 import useSearch from 'components/public/search/useSearch';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -62,7 +63,7 @@ const SearchBusinessAccounts = () => {
 
   async function loadPage(searchFilters, page = 0) {
     const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { ...searchFilters, page });
-    setSearch(res.data.content);
+    setSearch(res.data.content.map(teaser => transformProfileTeaser(teaser)));
     setPagination({
       hasMore: !res.data.last,
       page: res.data.page,
