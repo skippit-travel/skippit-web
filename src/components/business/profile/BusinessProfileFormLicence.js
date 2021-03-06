@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
-import PhotoType from 'utils/vars/commons/PhotoType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import { UploadType, OwnerType } from 'utils/vars/commons/file-vars';
 import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import { CheckboxField } from 'components/general/fields';
@@ -54,13 +54,30 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete, onSubmit, t }) => {
+const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelete, onSubmit, t }) => {
   const [editing, setEditing] = useState();
   function onLicenceTypeChange(type, selected, values, setFieldValue) {
     let licenceTypes = cloneDeep(values.licenceTypes);
     if (selected.target.value === 'false') licenceTypes.push(type);
     if (selected.target.value === 'true') licenceTypes = licenceTypes.filter(lt => lt !== type);
     setFieldValue('licenceTypes', licenceTypes);
+  }
+
+  function onDropLicence(values, setFieldValue) {
+    return (acceptedFiles) => {
+      onUpload({ uploadType: UploadType.LICENCE, ownerType: OwnerType.CREW_PROFILE, files: acceptedFiles })
+        .then(res => setFieldValue('licencePhotos', [...values, ...res.data]));
+    };
+  }
+
+  function onDeleteLicence(values, setFieldValue) {
+    return id => {
+      onDelete(id)
+        .then(() => {
+          const photos = values.licencePhotos.filter(photo => photo.id !== id);
+          setFieldValue('licencePhotos', photos);
+        });
+    };
   }
 
   if (!licences || licences.length === 0) return null;
@@ -164,10 +181,10 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
             <Field name="licencePhotos">
               {
-                ({ field: { value, name }, form: { setFieldValue, errors } }) => (
-                  <Dropzone onDrop={onDrop(PhotoType.LICENCE, value, setFieldValue)} accept="'image/jpeg, image/png'">
+                ({ field, form }) => (
+                  <Dropzone onDrop={onDropLicence(values.licencePhotos, setFieldValue)} accept="image/jpeg, image/pjpeg, image/png">
                     {({ getRootProps, getInputProps, acceptedFiles }) => {
-                      const error = (getIn(errors, name));
+                      const error = (getIn(form.errors, field.name));
                       return (
                         <>
                           {/* //TODO: Split in a different file */}
@@ -189,10 +206,10 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onDrop, onDelete,
 
             <Field name="licencePhotos">
               {
-                ({ field: { value }, form: { values: photosValues, setFieldValue } }) => (
+                () => (
                   <UploadGallery
-                    photos={value}
-                    onDelete={id => onDelete(photosValues, id, setFieldValue)}
+                    photos={values.licencePhotos}
+                    onDelete={onDeleteLicence(values.licencePhotos, setFieldValue)}
                   />
                 )
               }
@@ -208,7 +225,7 @@ BusinessProfileFormLicence.propTypes = {
   formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   licences: PropTypes.array.isRequired,
-  onDrop: PropTypes.func.isRequired,
+  onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,

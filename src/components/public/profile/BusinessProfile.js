@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useMemo } from 'react';
 import { useRouter } from 'next/router';
 import { getImageUrl, SIZE } from 'utils/file-utils';
-import PhotoType from 'utils/vars/commons/PhotoType';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import Chip from '@material-ui/core/Chip';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
@@ -64,7 +64,7 @@ const DetailsSectionItemSC = styled.li`
 const BusinessProfile = ({ profile, onBook, t }) => {
   const router = useRouter();
   const { from, to } = router.query;
-  const photo = useMemo(() => getImageUrl(profile?.photos?.filter(p => p.type === PhotoType.PROFILE)?.[0].filename, SIZE.SMALL), [profile]);
+  const photo = useMemo(() => getImageUrl(profile?.photos?.filter(p => p.type === UploadType.PROFILE)?.[0].filename, SIZE.SMALL), [profile]);
 
   if (!profile) return null;
   return (

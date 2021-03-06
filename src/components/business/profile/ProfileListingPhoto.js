@@ -25,7 +25,12 @@ const DeleteButtonSC = styled(Button)`
 `;
 
 const ProfileListingPhoto = ({ value, onUpload, onDelete, t }) => {
-  const { getRootProps, getInputProps, open } = useDropzone({ onDrop: onUpload, onDrag: false, noClick: true, accept: ['.jpeg', '.jpg'] });
+  const { getRootProps, getInputProps, open } = useDropzone({
+    onDrop: onUpload,
+    onDrag: false,
+    noClick: true,
+    accept: ['.jpeg', '.jpg', '.png'],
+  });
   return (
     <ContainerSC {...getRootProps()}>
       <input {...getInputProps()} />

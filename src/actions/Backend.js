@@ -42,7 +42,7 @@ export default class Backend {
   //
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
-  static UPLOAD_PHOTOS          											= { url: `${Globals.API_URL}/upload/photos` };
+  static MEDIA_UPLOAD          											  = { url: `${Globals.API_URL}/media/upload` };
 
   //
   // PUBLIC

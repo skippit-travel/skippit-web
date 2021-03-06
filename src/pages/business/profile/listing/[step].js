@@ -2,7 +2,7 @@ import { useRef, useMemo } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import { useRouter } from 'next/router';
-import useUploadPhotos from 'hooks/file/useUploadPhotos';
+import useUpload from 'hooks/file/useUpload';
 import { ProfileListingSteps } from 'components/business/profile/helpers';
 import useProfileListing from 'components/business/profile/useProfileListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
@@ -14,8 +14,8 @@ const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const formRef = useRef();
   const router = useRouter();
+  const { onUpload, onDelete } = useUpload();
   const { step, commons, profile, goToStep, onSubmit } = useProfileListing(router);
-  const { onUpload, onDelete } = useUploadPhotos();
 
   const areaGroupsOptions = useMemo(() => commons?.areaGroups
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
@@ -40,7 +40,7 @@ const BusinessProfileListingPage = () => {
               licencePhotos: profile.licencePhotos,
             }}
             licences={commons.licences}
-            onDrop={onUpload}
+            onUpload={onUpload}
             onDelete={onDelete}
             onSubmit={onSubmit}
             t={t}
@@ -58,8 +58,9 @@ const BusinessProfileListingPage = () => {
               cv: profile.cv,
               profilePhotos: profile.profilePhotos,
             }}
+            onUpload={onUpload}
+            onDelete={onDelete}
             onSubmit={onSubmit}
-            onDrop={onUpload}
             t={t}
           />
         )
