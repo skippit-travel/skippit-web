@@ -126,6 +126,7 @@ export default {
   //
   'settings.title': 'Settings',
   'settings.personal.security': 'Personal & Security',
+  'settings.personal.email.409': 'There is already an account with this email',
   'settings.payout': 'Payout',
   // Personal
   'settings.name': 'Name',

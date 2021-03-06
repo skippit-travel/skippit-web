@@ -4,13 +4,13 @@ import { Formik, Form } from 'formik';
 import { TextField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
 import styled from 'styled-components';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/settings/personal/settings-styled';
+import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons, SettingsError } from 'components/settings/personal/settings-styled';
 
 const TextFieldSC = styled(TextField)`
   width: 100%;
 `;
 
-const EditEmail = ({ email, onSubmit, t }) => {
+const EditEmail = ({ email, error, onSubmit, setError, t }) => {
   const [editing, setEditing] = useState(false);
   return (
     <SettingsSection isEditing={editing}>
@@ -34,8 +34,11 @@ const EditEmail = ({ email, onSubmit, t }) => {
         editing && (
           <Formik
             initialValues={{ email }}
-            onSubmit={onSubmit(setEditing)}
-            onReset={() => setEditing(false)}
+            onSubmit={values => onSubmit(values, setEditing)}
+            onReset={() => {
+              setError(undefined);
+              setEditing(false);
+            }}
           >
             {() => (
               <Form>
@@ -45,6 +48,7 @@ const EditEmail = ({ email, onSubmit, t }) => {
                   placeholder={t('user.email')}
                 />
                 <SettingsButtons>
+                  { error && <SettingsError>{t(`settings.personal.email.${error}`)}</SettingsError> }
                   <Button type="submit">Save</Button>
                   <Button type="reset" color="secondary">Cancel</Button>
                 </SettingsButtons>
@@ -59,12 +63,15 @@ const EditEmail = ({ email, onSubmit, t }) => {
 
 EditEmail.propTypes = {
   email: PropTypes.string,
+  error: PropTypes.number,
   onSubmit: PropTypes.func.isRequired,
+  setError: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
 EditEmail.defaultProps = {
   email: '',
+  error: undefined,
 };
 
 export default EditEmail;

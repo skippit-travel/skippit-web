@@ -34,7 +34,7 @@ const EditName = ({ firstName, lastName, onSubmit, t }) => {
         editing && (
           <Formik
             initialValues={{ firstName, lastName }}
-            onSubmit={onSubmit(setEditing)}
+            onSubmit={values => onSubmit(values, setEditing)}
             onReset={() => setEditing(false)}
           >
             {() => (

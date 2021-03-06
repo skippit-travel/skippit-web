@@ -38,7 +38,7 @@ const ChangePassword = ({ lastChanged, onSubmit, t }) => {
               passwordNew: '',
               passwordRepeat: '',
             }}
-            onSubmit={onSubmit(setEditing)}
+            onSubmit={values => onSubmit(values, setEditing)}
             onReset={() => setEditing(false)}
           >
             {() => (

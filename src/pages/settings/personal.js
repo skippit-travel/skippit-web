@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { AuthUtils, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
@@ -14,48 +14,59 @@ const SettingsPageSC = styled.div`
 
 const PersonalSettingsPage = () => {
   const { t } = useI18n();
-  const [me, setMe] = useState({});
+  const [error, setError] = useState();
+  const [settings, setSettings] = useState({});
 
   useEffect(() => {
-    ajaxService.get(Backend.ME_SETTINGS)
-      .then(res => setMe(res.data));
+    ajaxService.get(Backend.SETTINGS_PERSONAL)
+      .then(res => setSettings(res.data));
   }, []);
 
-  const changeSuccess = useCallback((jwt, setEditing) => {
+  function changeSuccess(jwt, setEditing) {
     AuthUtils.load({ access_token: jwt.access_token, id_token: jwt.id_token });
-    ajaxService.get(Backend.ME_SETTINGS)
+    ajaxService.get(Backend.SETTINGS_PERSONAL)
       .then(res => {
-        setMe(res.data);
+        setSettings(res.data);
+        setError(undefined);
         setEditing(false);
       });
-  }, []);
+  }
 
-  const putName = useCallback(setEditing => values => ajaxService.put(Backend.ME_NAME, values)
-    .then(res => changeSuccess(res.data, setEditing)), []);
+  function putName(values, setEditing) {
+    ajaxService.put(Backend.SETTINGS_PERSONAL_NAME, values)
+      .then(res => changeSuccess(res.data, setEditing));
+  }
 
-  const putEmail = useCallback(setEditing => values => ajaxService.put(Backend.ME_EMAIL, values)
-    .then(res => changeSuccess(res.data, setEditing)), []);
+  function putEmail(values, setEditing) {
+    ajaxService.put(Backend.SETTINGS_PERSONAL_EMAIL, values)
+      .then(res => changeSuccess(res.data, setEditing))
+      .catch(err => setError(err.response.status));
+  }
 
-  const putPassword = useCallback(setEditing => values => ajaxService.put(Backend.ME_PASSWORD, values)
-    .then(res => changeSuccess(res.data, setEditing)), []);
+  function putPassword(values, setEditing) {
+    ajaxService.put(Backend.SETTINGS_PERSONAL_PASSWORD, values)
+      .then(res => changeSuccess(res.data, setEditing));
+  }
 
   return (
     <LayoutDefault>
       <SettingsPageSC>
         <h1>{t('settings.title')}</h1>
         <EditName
-          firstName={me.firstName}
-          lastName={me.lastName}
+          firstName={settings.firstName}
+          lastName={settings.lastName}
           onSubmit={putName}
           t={t}
         />
         <EditEmail
-          email={me.email}
+          email={settings.email}
+          error={error}
           onSubmit={putEmail}
+          setError={setError}
           t={t}
         />
         <ChangePassword
-          lastChanged={me.passwordLastChanged}
+          lastChanged={settings.passwordLastChanged}
           onSubmit={putPassword}
           t={t}
         />

@@ -32,6 +32,10 @@ export default class Backend {
   // SETTINGS
   //
   static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
+  static SETTINGS_PERSONAL                            = { url: `${Globals.API_URL}/settings/personal` };
+  static SETTINGS_PERSONAL_NAME                       = { url: `${Globals.API_URL}/settings/personal/name` };
+  static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
+  static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
 
   //
   // BUSINESS
@@ -43,10 +47,6 @@ export default class Backend {
   //
   // PUBLIC
   //
-  static ME_SETTINGS                                  = {code: "settings", url: `${Globals.API_URL}/me/settings`};
-  static ME_NAME                                      = {code: "name", url: `${Globals.API_URL}/me/name`};
-  static ME_EMAIL                                     = {code: "email", url: `${Globals.API_URL}/me/email`};
-  static ME_PASSWORD                                  = {code: "password", url: `${Globals.API_URL}/me/password`};
   static REVIEWS																			= {code: "reviews", url:`${Globals.API_URL}/reviews`};
   static SEARCH_BUSINESS_ACCOUNTS											= {url: `${Globals.API_URL}/search/business-accounts`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};

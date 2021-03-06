@@ -1,4 +1,3 @@
-import { red } from '@material-ui/core/colors';
 import { mediaQueries } from 'utils';
 
 // Create a theme instance.
@@ -17,7 +16,7 @@ const theme = {
       main: '#19857b',
     },
     error: {
-      main: red.A400,
+      main: '#ff1744',
     },
     background: {
       default: '#fff',
