@@ -1,5 +1,6 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import AreaGroup from 'utils/vars/commons/AreaGroup';
 
 export default {
   //
@@ -19,6 +20,12 @@ export default {
   [LicenceType.SAILBOAT]: 'Sailboat',
   [LicenceType.POWERBOAT]: 'Powerboat',
   [LicenceType.BOTH]: 'Sailboat, Powerboat',
+  // Area Groups
+  [AreaGroup.CYCLADES]: 'Cyclades',
+  [AreaGroup.IONIAN]: 'Ionian',
+  [AreaGroup.SARONIC]: 'Saronic',
+  [AreaGroup.SPORADES]: 'Sporades',
+  [AreaGroup.DODECANESE]: 'Dodecanese',
   //
   // Header
   //
@@ -103,6 +110,10 @@ export default {
   'business.listing.profile.qualification': 'Qualification',
   'business.listing.profile.licence.dropzone': 'Drag & drop your license image here, or click to select it from your machine',
   'business.listing.profile.cv.dropzone': 'Drag & drop your CV here, or click to select it from your machine',
+  // Availabilities Form
+  'business.account.book.config.form.requireApproval': 'Require approval',
+  'business.account.book.config.form.minDays': 'Minimum days',
+  'business.account.book.config.form.maxDays': 'Maximum days',
 
   //
   // Mini search widget
@@ -147,25 +158,11 @@ export default {
   'settings.payout.add.bank.account.submit': 'Add',
 
   //
-  // Business Account Form
+  // Public
   //
-  'business.account.form.back': 'Back',
-  'business.account.form.skip': 'Skip',
-  'business.account.form.next': 'Continue',
-
-  //
-  // Availabilities Form
-  //
-  'business.account.book.config.form.requireApproval': 'Require approval',
-  'business.account.book.config.form.minDays': 'Minimum days',
-  'business.account.book.config.form.maxDays': 'Maximum days',
-
-  //
-  // Area Groups
-  //
-  'area.group.cyclades': 'Cyclades',
-  'area.group.ionian': 'Ionian',
-  'area.group.saronic': 'Saronic',
-  'area.group.sporades': 'Sporades',
-  'area.group.dodecanese': 'Dodecanese',
+  'public.profile.about': 'About me',
+  'public.profile.speaks': 'Speaks',
+  'public.profile.travels': 'Travels to',
+  'public.profile.licence-types': 'Licences types',
+  'public.profile.qualifications': 'Qualifications',
 };

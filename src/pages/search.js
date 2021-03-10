@@ -42,8 +42,8 @@ const SelectFieldSC = styled(SelectField)`
 const GridContainerSC = styled.section`
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  grid-gap: 1.5rem;
+  grid-gap: ${props => props.theme.space.small};
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
 `;
 const PaginationSC = styled.div`
   display: flex;

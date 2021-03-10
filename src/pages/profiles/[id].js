@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
+import { transformProfile } from 'utils/transform/transform-profile';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BusinessProfile from 'components/public/profile/BusinessProfile';
 // import { Reviews } from 'components/review';
@@ -17,7 +18,7 @@ const ProfileAccountPage = () => {
   useEffect(() => {
     if (id) {
       ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
-        .then(res => setProfile(res.data));
+        .then(res => setProfile(transformProfile(res.data)));
       // ajaxService.get(Backend.REVIEWS, {profile:id})
       //   .then(res => setReviews(res));
     }

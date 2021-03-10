@@ -1,14 +1,20 @@
 import PropTypes from 'prop-types';
+import LicenceType from 'utils/vars/commons/LicenceType';
 import OfferShape from 'utils/shapes/OfferShape';
+import ImageShape from 'utils/shapes/general/ImageShape';
+import RatingShape from 'utils/shapes/general/RatingShape';
 import LanguageShape from 'utils/shapes/commons/LanguageShape';
 import AreaGroupShape from 'utils/shapes/commons/AreaGroupShape';
 import AccountTypeShape from 'utils/shapes/commons/AccountTypeShape';
+import QualificationShape from 'utils/shapes/commons/QualificationShape';
 
 export const ProfileTeaserShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
   types: PropTypes.arrayOf(AccountTypeShape).isRequired,
-  offer: PropTypes.shape(OfferShape),
+  profilePhoto: ImageShape,
+  rating: RatingShape,
+  offer: OfferShape,
 });
 
 export const ProfileShape = PropTypes.shape({
@@ -19,4 +25,6 @@ export const ProfileShape = PropTypes.shape({
   types: PropTypes.arrayOf(AccountTypeShape).isRequired,
   languages: PropTypes.arrayOf(LanguageShape),
   areaGroups: PropTypes.arrayOf(AreaGroupShape),
+  licenceTypes: PropTypes.arrayOf(PropTypes.oneOf(Object.values(LicenceType))),
+  qualifications: PropTypes.arrayOf(QualificationShape),
 });

@@ -10,8 +10,8 @@ const theme = {
       dark: '#1e1e1f',
     },
     secondary: {
-      contrastText: '#fff',
-      dark: 'rgb(17, 93, 86)',
+      contrastText: '#ffffff',
+      dark: 'rgb(17,93,86)',
       light: 'rgb(71, 157, 149)',
       main: '#19857b',
     },
@@ -22,11 +22,18 @@ const theme = {
       default: '#fff',
       aside: 'rgb(247, 247, 247)',
     },
+    rating: {
+      score: '#FFB400',
+      totalReviews: '#858585',
+    },
   },
   font: {
     size: {
-      medium: '',
+      small: '14px',
+      medium: '16px',
       large: '20px',
+      xlarge: '24px',
+      xxlarge: '28px',
     },
   },
   width: {
