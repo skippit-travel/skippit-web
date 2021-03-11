@@ -3,17 +3,20 @@ import { transformImage, transformImages } from 'utils/transform/transform-image
 import { transformQualifications } from 'utils/transform/commons/transform-qualification';
 
 export function transformProfileTeaser(teaser) {
-  return {
+  const transformation = {
     id: teaser.id,
     name: teaser.name,
     types: teaser.types,
-    profilePhoto: transformImage(teaser.profilePhoto, 'Profile'),
     offer: transformOffer(teaser.offer),
   };
+  if (teaser.profilePhoto) {
+    transformation.profilePhoto = transformImage(teaser.profilePhoto, 'Profile');
+  }
+  return transformation;
 }
 
 export function transformProfile(profile) {
-  return {
+  const transformation = {
     id: profile.id,
     name: profile.name,
     bio: profile.bio,
@@ -21,9 +24,14 @@ export function transformProfile(profile) {
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
-    qualifications: transformQualifications(profile.qualifications),
-    photos: transformImages(profile.photos, 'Profile'),
     documents: profile.documents,
     requireApproval: profile.requireApproval,
   };
+  if (profile.qualifications?.length > 0) {
+    transformation.qualifications = transformQualifications(profile.qualifications);
+  }
+  if (profile.photos?.length > 0) {
+    transformation.photos = transformImages(profile.photos, 'Profile');
+  }
+  return transformation;
 }

@@ -12,6 +12,6 @@ export function transformImage(image, defaultAlt = '') {
   };
 }
 
-export function transformImages(images, defaultAlt = '') {
-  return (images ?? []).map(image => transformImage(image, defaultAlt));
+export function transformImages(images = [], defaultAlt = '') {
+  return images.map(image => transformImage(image, defaultAlt));
 }
