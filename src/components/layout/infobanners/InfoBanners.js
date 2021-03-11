@@ -28,7 +28,7 @@ const InfoBanners = () => (
   <InfoBannerSC>
     <Grid container spacing={3}>
       <Grid item sm={12} md={4} align="center">
-        <InfoBannerIconSC component={<ExploreSharpIcon as={InfoBannerIconSC} fontSize="large" />} />
+        <InfoBannerIconSC component={<ExploreSharpIcon fontSize="large" />} />
         <InfoBannerHeadingSC color="inherit" variant="h5" component="h2">
           Find the skipper you need
         </InfoBannerHeadingSC>
