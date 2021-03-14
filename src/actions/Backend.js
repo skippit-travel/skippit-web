@@ -17,6 +17,7 @@ export default class Backend {
 	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
 	static AREAS                                  			= {url: `${Globals.API_URL}/admin/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
+	static CMS_LICENCES                                 = {url: `${Globals.API_URL}/admin/licences`};
 
   //
   // COMMONS
@@ -24,7 +25,7 @@ export default class Backend {
   static COMMONS                                      = {code: "commons", url: `${Globals.API_URL}/commons`};
   static COMMONS_AREA_GROUPS                          = {code: "area-groups", url: `${Globals.API_URL}/commons/area-groups`};
   static COMMONS_LANGUAGES                            = {code: "languages", url:`${Globals.API_URL}/commons/languages`};
-  static LICENCES                                     = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
+  static COMMONS_LICENCES                             = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
   static CHARACTERS																		= {code: "characters", url:`${Globals.API_URL}/commons/characters`};
   static WORKING_AREAS																= {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
 

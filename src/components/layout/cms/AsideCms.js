@@ -30,6 +30,7 @@ const AsideCms = ({ className }) => (
     <ul>
       <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/areas">Areas</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/area-groups">Area Groups</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/licences">Licences</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/users">Users</NavLinkSC></MenuItemSC>
     </ul>
   </AsideCmsSC>

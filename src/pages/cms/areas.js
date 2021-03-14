@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import { ajaxService, Backend } from 'actions';
+import { Backend, ajaxService } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import AreasTable from 'components/cms/AreasTable';
 
@@ -13,11 +13,22 @@ const AreasPage = () => {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS_AREA_GROUPS)
       .then(res => setAreaGroups(res.data.map(ag => ({ value: ag.id, label: t(ag.code) }))));
-    ajaxService.get(Backend.AREAS).then(res => setAreas(res.data));
+    ajaxService.get(Backend.AREAS)
+      .then(res => setAreas(res.data));
   }, [setAreaGroups, setAreas, t]);
 
-  const addRow = useCallback(() => setAreas(state => [{ status: 'ACTIVE' }, ...state]), [setAreas]);
-  const onSave = useCallback(() => ajaxService.put(Backend.AREAS, areas), [areas]);
+  function addRow() {
+    setAreas(state => [{ status: 'ACTIVE', edited: true }, ...state]);
+  }
+
+  function onSave() {
+    const editedAreas = areas
+      .filter(area => area.edited)
+      .map(({ edited, ...area }) => area);
+    ajaxService.put(Backend.AREAS, editedAreas)
+      .then(res => setAreas(res.data));
+  }
+
   return (
     <LayoutCms>
       <AreasTable

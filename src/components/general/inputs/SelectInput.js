@@ -8,10 +8,10 @@ import Chip from '@material-ui/core/Chip';
 import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
 
-const SelectInput = ({ name, label, options, labelProp, valueProp, value, error, onBlur, onChange, showLabel, multiple, className }) => (
+const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur, onChange, multiple, className }) => (
   <FormControl variant="outlined" error={!!error} style={{ width: '100%' }} className={className}>
     {
-      showLabel && <InputLabel htmlFor={name}>{label}</InputLabel>
+      label && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
     <Select
       label={label}
@@ -19,7 +19,7 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
       onBlur={onBlur}
       onChange={onChange}
       multiple={multiple}
-      inputProps={{ id: name, name }}
+      inputProps={{ id: id ?? name, name }}
       MenuProps={{
         getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
         PaperProps: { style: { maxHeight: 400 } },
@@ -61,8 +61,9 @@ const SelectInput = ({ name, label, options, labelProp, valueProp, value, error,
 );
 
 SelectInput.propTypes = {
+  id: PropTypes.string,
   name: PropTypes.string.isRequired,
-  label: PropTypes.string.isRequired,
+  label: PropTypes.string,
   options: PropTypes.array.isRequired,
   labelProp: PropTypes.string,
   valueProp: PropTypes.string,
@@ -70,17 +71,17 @@ SelectInput.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func.isRequired,
-  showLabel: PropTypes.bool,
   multiple: PropTypes.bool,
   className: PropTypes.string,
 };
 
 SelectInput.defaultProps = {
+  id: undefined,
+  label: undefined,
   labelProp: 'label',
   valueProp: 'value',
   error: '',
   onBlur: () => {},
-  showLabel: true,
   multiple: false,
   className: '',
 };

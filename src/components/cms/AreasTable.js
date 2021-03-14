@@ -1,64 +1,67 @@
-import { useCallback } from 'react';
 import PropTypes from 'prop-types';
-import ReactTable from 'react-table-6';
 import cloneDeep from 'lodash/cloneDeep';
 import { STATUSES } from 'utils';
-import Button from 'components/general/button';
+import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
-import TableCellInput from 'components/cms/TableCellInput';
-import 'react-table-6/react-table.css';
+import TableCellInput from 'components/cms/table/TableCellInput';
+import styled from 'styled-components';
+
+const SelectSC = styled(SelectInput)`
+  .MuiOutlinedInput-input {
+    padding: 2px 32px 2px 18px;
+  }
+`;
 
 const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
-  const renderEditable = useCallback(cellInfo => (
+  const renderEditable = cellInfo => (
     <TableCellInput
       cellInfo={cellInfo}
-      onBlur={setAreas}
+      onBlur={value => setAreas(status => {
+        const data = cloneDeep(status);
+        data[cellInfo.index].edited = true;
+        data[cellInfo.index][cellInfo.column.id] = value;
+        return data;
+      })}
     />
-  ), [setAreas]);
-
-  const renderAreaGroups = useCallback(({ original, index, column }) => (
-    <SelectInput
+  );
+  const renderAreaGroups = ({ original, index, column }) => (
+    <SelectSC
       name="areaGroup"
-      label="Area Group"
       options={areaGroups}
       value={(original.areaGroup && original.areaGroup.id) || ''}
       onChange={
         e => setAreas(state => {
           const stateNew = cloneDeep(state);
+          stateNew[index].edited = true;
           stateNew[index][column.id] = { id: e.target.value };
           return stateNew;
         })
       }
-      showLabel={false}
     />
-  ), [areaGroups, setAreas]);
-
-  const renderStatuses = useCallback(cellInfo => (
-    <div>
-      <SelectInput
-        name="status"
-        label="Status"
-        valueProp="code"
-        options={STATUSES}
-        value={cellInfo.original.status}
-        onChange={
-          e => setAreas(state => {
-            const stateNew = cloneDeep(state);
-            stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
-            return stateNew;
-          })
-        }
-        showLabel={false}
-      />
-    </div>
-  ), [setAreas]);
+  );
+  const renderStatuses = cellInfo => (
+    <SelectSC
+      name="status"
+      valueProp="code"
+      options={STATUSES}
+      value={cellInfo.original.status}
+      onChange={
+        e => setAreas(state => {
+          const stateNew = cloneDeep(state);
+          stateNew[cellInfo.index].edited = true;
+          stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
+          return stateNew;
+        })
+      }
+    />
+  );
 
   const columns = [
     {
       Header: 'ID',
       accessor: 'id',
       width: 70,
-      style: { textAlign: 'center' },
+      style: { justifyContent: 'center' },
     },
     {
       Header: 'Code',
@@ -75,7 +78,6 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
     {
       Header: 'Status',
       accessor: 'status',
-      // Cell: renderEditable,
       Cell: renderStatuses,
       width: 150,
       style: { textAlign: 'center' },
@@ -83,17 +85,15 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
   ];
 
   return (
-    <div>
-      <div>
-        <Button onClick={addRow}>Add Row</Button>
-        <Button onClick={onSave}>Save</Button>
-      </div>
-      <ReactTable
-        data={areas}
-        columns={columns}
-        className="-striped -highlight"
-      />
-    </div>
+    <CmsTable
+      data={areas}
+      columns={columns}
+      className="-striped -highlight"
+      actions={[
+        { label: 'Add Row', onClick: addRow },
+        { label: 'Save', onClick: onSave },
+      ]}
+    />
   );
 };
 
