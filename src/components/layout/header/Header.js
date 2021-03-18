@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
-import MyAccountDropdown from '../../general/myAccountDropdown/MyAccountDropdown';
+import MyAccountDropdown from 'components/general/myAccountDropdown/MyAccountDropdown';
 
 const HeaderCont = styled.header`
   padding: 1em;
