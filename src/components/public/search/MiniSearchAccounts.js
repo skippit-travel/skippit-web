@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
@@ -21,7 +21,7 @@ const MiniSearchSC = styled.div`
   justify-items: stretch;
   @media (min-width: 64em) {
     display:grid;
-    grid-template-columns: 3fr 3fr 3fr;
+    grid-template-columns: 3fr 2fr 2fr 3fr;
     grid-gap: 10px;
   }
 `;
@@ -37,7 +37,7 @@ function validate(values) {
   return errors;
 }
 
-const MiniSearchAccounts = ({ locations, filters, onSearch, t }) => {
+const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
   const [isDateOpen, setDateOpen] = useState(false);
   return (
     <SectionSC>
@@ -61,8 +61,8 @@ const MiniSearchAccounts = ({ locations, filters, onSearch, t }) => {
               <DateRangeField
                 startName="from"
                 endName="to"
-                startLabel="Check in"
-                endLabel="Check out"
+                startLabel={t('public.search.filters.check-in')}
+                endLabel={t('public.search.filters.check-out')}
                 disablePast
                 open={isDateOpen}
                 onOpen={() => setDateOpen(true)}
@@ -72,8 +72,17 @@ const MiniSearchAccounts = ({ locations, filters, onSearch, t }) => {
                 locations?.length > 0 && (
                   <SelectField
                     name="location"
-                    label="Where"
+                    label={t('public.search.filters.location')}
                     options={locations}
+                  />
+                )
+              }
+              {
+                licenceTypes?.length > 0 && (
+                  <SelectField
+                    name="licenceType"
+                    label={t('public.search.filters.licence-type')}
+                    options={licenceTypes}
                   />
                 )
               }
@@ -91,6 +100,7 @@ const MiniSearchAccounts = ({ locations, filters, onSearch, t }) => {
 
 MiniSearchAccounts.propTypes = {
   locations: PropTypes.array.isRequired,
+  licenceTypes: PropTypes.array.isRequired,
   filters: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,

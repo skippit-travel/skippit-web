@@ -96,8 +96,8 @@ const SearchBusinessAccounts = () => {
                     <DateRangeField
                       startName="from"
                       endName="to"
-                      startLabel="Check in"
-                      endLabel="Check out"
+                      startLabel={t('public.search.filters.check-in')}
+                      endLabel={t('public.search.filters.check-out')}
                       disablePast
                       open={isDateOpen}
                       onOpen={() => setDateOpen(true)}
@@ -108,7 +108,7 @@ const SearchBusinessAccounts = () => {
                     options?.locations?.length > 0 && (
                       <SelectFieldSC
                         name="location"
-                        label="Where"
+                        label={t('public.search.filters.location')}
                         options={options.locations}
                       />
                     )
@@ -117,7 +117,7 @@ const SearchBusinessAccounts = () => {
                     options?.licenceTypes?.length > 0 && (
                       <SelectFieldSC
                         name="licenceType"
-                        label="Licence Type"
+                        label={t('public.search.filters.licence-type')}
                         options={options.licenceTypes}
                       />
                     )
@@ -127,7 +127,7 @@ const SearchBusinessAccounts = () => {
                       <SelectFieldSC
                         multiple
                         name="languages"
-                        label="Languages"
+                        label={t('public.search.filters.languages')}
                         options={options.languages}
                       />
                     )

@@ -12,6 +12,7 @@ export default function Home() {
     <LayoutDefault>
       <MiniSearchAccounts
         locations={options.locations}
+        licenceTypes={options.licenceTypes}
         filters={filters}
         onSearch={onSearch}
         t={t}

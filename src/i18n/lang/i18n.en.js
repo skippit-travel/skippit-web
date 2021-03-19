@@ -116,13 +116,6 @@ export default {
   'business.account.book.config.form.maxDays': 'Maximum days',
 
   //
-  // Mini search widget
-  //
-  'mini.search.widget.submit': 'Find your Skipper',
-  'search.filters.submit': 'Update',
-  'search.load.more': 'Load More',
-
-  //
   // User
   //
   'user.email': 'Email',
@@ -160,6 +153,17 @@ export default {
   //
   // Public
   //
+  // Home mini search widget
+  'mini.search.widget.submit': 'Find your Skipper',
+  'search.filters.submit': 'Update',
+  'search.load.more': 'Load More',
+  // Search page
+  'public.search.filters.check-in': 'Check-in',
+  'public.search.filters.check-out': 'Check-out',
+  'public.search.filters.location': 'Where',
+  'public.search.filters.licence-type': 'Type of Boat',
+  'public.search.filters.languages': 'Languages',
+  // Business Profile
   'public.profile.about': 'About me',
   'public.profile.speaks': 'Speaks',
   'public.profile.travels': 'Travels to',
