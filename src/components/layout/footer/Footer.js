@@ -7,47 +7,47 @@ import FacebookIcon from '@material-ui/icons/Facebook';
 import InstagramIcon from '@material-ui/icons/Instagram';
 
 const FooterContainer = styled.footer`
-    padding: 2em;
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    width: 100%;
-    background-color: ${(props) => props.theme.palette.primary.main};
-    color: #fff;
+  padding: ${props => props.theme.space.small} ${props => props.theme.space.external};
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  width: 100%;
+  background-color: ${(props) => props.theme.palette.primary.main};
+  color: #fff;
 
-    .footerLinks {
-      flex: 1;
-      text-align: center;
-      ${(props) => props.theme.breakpoints.tablet`
-        text-align: right;
-      `}
+  .footerLinks {
+    flex: 1;
+    text-align: center;
+    ${(props) => props.theme.breakpoints.tablet`
+      text-align: right;
+    `}
 
-      a {
-        padding: 0.15em 0;
-        display: inline-block;
-        text-decoration: none;
-      }
+    a {
+      padding: 0.15em 0;
+      display: inline-block;
+      text-decoration: none;
     }
+  }
 
-    .copyright {
-      flex: 1;
-      text-align: center;
-      ${(props) => props.theme.breakpoints.tablet`
-        text-align: left;
-      `}
-    }
+  .copyright {
+    flex: 1;
+    text-align: center;
+    ${(props) => props.theme.breakpoints.tablet`
+      text-align: left;
+    `}
+  }
 
-    .socials {
-      padding: 1em 0;
-      flex: 1;
-      text-align: center;
-      ${(props) => props.theme.breakpoints.tablet`
-        text-align: left;
-      `}
-      a {
-        font-size: 2em;
-      }
+  .socials {
+    padding: 1em 0;
+    flex: 1;
+    text-align: center;
+    ${(props) => props.theme.breakpoints.tablet`
+      text-align: left;
+    `}
+    a {
+      font-size: 2em;
     }
+  }
 `;
 
 const Footer = ({ className }) => (

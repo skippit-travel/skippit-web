@@ -16,6 +16,7 @@ const MyAccountDropdownButton = styled.button`
   cursor: pointer;
   display: flex;
   padding: 5px 10px;
+  outline: 0;
 `;
 
 const MenuLink = styled.a`

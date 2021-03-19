@@ -10,8 +10,15 @@ const DefaultLayoutSC = styled.div`
   display: flex;
   flex-direction: column;
   height: 100vh;
+  padding-top: 50px;
 `;
-const HeaderSc = styled(Header)``;
+const HeaderContainerSC = styled.div`
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+`;
 const FooterSc = styled(Footer)``;
 const MainSc = styled.main`
   flex: 1;
@@ -38,10 +45,12 @@ const LayoutDefault = ({ title, className, children }) => {
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <HeaderSc
-        isAuthenticated={isAuthenticated}
-        onLogout={logout}
-      />
+      <HeaderContainerSC>
+        <Header
+          isAuthenticated={isAuthenticated}
+          onLogout={logout}
+        />
+      </HeaderContainerSC>
       <MainSc>
         {initialized && children}
       </MainSc>
