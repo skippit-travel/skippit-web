@@ -49,6 +49,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
           from: filters.from ? new Date(filters.from) : null,
           to: filters.to ? new Date(filters.to) : null,
           location: filters.location || '',
+          licenceType: filters.licenceType || '',
         }}
         validate={validate}
         onSubmit={onSearch}
