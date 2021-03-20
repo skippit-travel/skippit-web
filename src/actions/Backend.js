@@ -43,6 +43,7 @@ export default class Backend {
   //
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
+  static AVAILABILITIES                               = { url: `${Globals.API_URL}/availabilities` };
   static MEDIA_UPLOAD          											  = { url: `${Globals.API_URL}/media/upload` };
 
   //
@@ -54,7 +55,7 @@ export default class Backend {
 	//
 	// Booking
 	//
-	static AVAILABILITIES                               = {code: "availabilities", url: `${Globals.API_URL}/availabilities`};
+  static PUBLIC_AVAILABILITY                          = {url: `${Globals.API_URL}/availability`};
 	static CHECK_AVAILABILITY														= {url: `${Globals.API_URL}/availability/check`};
 	static PAYMENTS_BOOK																= {url: `${Globals.API_URL}/payments/book`};
 

@@ -10,7 +10,7 @@ const DefaultLayoutSC = styled.div`
   display: flex;
   flex-direction: column;
   height: 100vh;
-  padding-top: 50px;
+  padding-top: 56px;
 `;
 const HeaderContainerSC = styled.div`
   position: fixed;

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { useRouter } from 'next/router';
-import { UploadType } from 'utils/vars/commons/file-vars';
+import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import ChevronRight from '@material-ui/icons/ChevronRight';
 import Rating from 'components/general/Rating';
 import Typography from 'components/general/typography/Typography';
@@ -30,7 +30,9 @@ const AsideSC = styled.aside`
 `;
 const HeaderSC = styled.div`
   ${mediaQueries.desktop`
+    padding: 0 ${props => props.theme.space.xxsmall};
     display: flex;
+    gap: ${props => props.theme.space.small};
     margin-bottom: ${props => props.theme.space.medium};
   `}
 `;
@@ -47,8 +49,10 @@ const InfoSC = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: ${props => props.theme.space.small} 0;
-  margin-left: ${props => props.theme.space.small};
+  padding: ${props => props.theme.space.small} ${props => props.theme.space.xxsmall};
+  ${mediaQueries.desktop`
+    padding: ${props => props.theme.space.small} 0;
+  `}
 `;
 const InfoTopSC = styled.div`
   display: flex;
@@ -66,14 +70,14 @@ const NameSC = styled(Typography)`
 const DetailsSC = styled.div`
   display: flex;
   justify-content: space-between;
-  padding: ${props => props.theme.space.medium} 0;
+  padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   border-top: 1px solid ${props => props.theme.border.color.primary};
 `;
 const DetailsSectionSC = styled.div`
   flex: 1 1 0;
 `;
 const ProfileBioSC = styled.p`
-  padding: ${props => props.theme.space.medium} 0;
+  padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   line-height: 1.5;
   border-top: 1px solid ${props => props.theme.border.color.primary};
 `;
@@ -90,11 +94,8 @@ const DetailsSectionItemSC = styled.li`
   }
 `;
 
-const BusinessProfile = ({ profile, onBook, t }) => {
-  const router = useRouter();
-  const { from, to } = router.query;
+const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }) => {
   const profilePhoto = profile?.photos?.filter(photo => photo.uploadType === UploadType.PROFILE)?.[0]?.medium;
-
   if (!profile) return null;
   return (
     <ProfileSC>
@@ -179,9 +180,13 @@ const BusinessProfile = ({ profile, onBook, t }) => {
       <AsideSC>
         <BusinessProfileCheckAvailability
           id={profile.id}
+          from={from}
+          to={to}
+          availableDates={availableDates}
+          offer={offer}
           requireApproval={profile.requireApproval}
-          initialValues={{ from, to }}
           onBook={onBook}
+          t={t}
         />
       </AsideSC>
     </ProfileSC>
@@ -190,12 +195,19 @@ const BusinessProfile = ({ profile, onBook, t }) => {
 
 BusinessProfile.propTypes = {
   profile: ProfileShape,
+  from: PropTypes.string,
+  to: PropTypes.string,
+  availableDates: PropTypes.arrayOf(PropTypes.string).isRequired,
+  offer: OfferShape,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
 BusinessProfile.defaultProps = {
   profile: undefined,
+  from: undefined,
+  to: undefined,
+  offer: undefined,
 };
 
 export default BusinessProfile;

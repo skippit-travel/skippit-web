@@ -169,4 +169,6 @@ export default {
   'public.profile.travels': 'Travels to',
   'public.profile.licence-types': 'Licences types',
   'public.profile.qualifications': 'Qualifications',
+  'public.profile.contact.ask': 'Ask something',
+  'public.profile.contact': 'Contact',
 };

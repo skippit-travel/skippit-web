@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate } from 'utils/date';
-import { Backend, ajaxService } from 'actions';
-import transformOffer from 'utils/transform/transform-offer';
+import OfferShape from 'utils/shapes/OfferShape';
 import Button from 'components/general/button';
+import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import styled from 'styled-components';
 
@@ -13,6 +12,10 @@ const CheckAvailabilitySC = styled.div`
   border-radius: ${props => props.theme.border.radius.primary};
   border: 1px solid ${props => props.theme.border.color.primary};
   box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  ${(props) => props.theme.breakpoints.desktop`
+    width: 350px;
+    position: fixed;
+  `}
 `;
 const AddDatesSC = styled.span`
   display: block;
@@ -37,34 +40,25 @@ const SubmitButtonSC = styled(Button)`
   width: 100%;
   margin-top: ${props => props.theme.space.small};
 `;
+const ContactContainerSC = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-top: ${props => props.theme.space.small};
+`;
+const ContactAskSC = styled(Typography)`
+  && {
+    text-align: center;
+    font-size: ${props => props.theme.font.size.small};
+  }
+`;
+const ContactButtonSC = styled(Button)`
+  margin-top: ${props => props.theme.space.xxsmall};
+`;
 
-const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
+const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, t }) => {
   const router = useRouter();
-  const { from, to } = router.query;
-  const [config, setConfig] = useState({});
-  const [offer, setOffer] = useState('loading');
 
-  useEffect(() => {
-    ajaxService.get(Backend.AVAILABILITIES, { accountId: id })
-      .then(res => setConfig({
-        min: res.minDays,
-        max: res.maxDays,
-        availabilities: res.data.availabilities
-          ?.flatMap(a => a.items.map(i => new Date(i.date)))
-          ?.sort((a, b) => new Date(a) - new Date(b)),
-      }));
-  }, [id]);
-
-  useEffect(() => {
-    if (id && from && to) {
-      ajaxService.get(Backend.CHECK_AVAILABILITY, { path: id, from, to })
-        .then(res => setOffer(transformOffer(res.data.offer)));
-    } else {
-      setOffer(undefined);
-    }
-  }, [id, from, to, router]);
-
-  const onRangeChange = useCallback(([rangeFrom, rangeTo]) => {
+  function onRangeChange([rangeFrom, rangeTo]) {
     router.push({
       query: {
         id,
@@ -72,7 +66,7 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
         to: rangeTo && format(rangeTo, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
       },
     });
-  }, [router]);
+  }
 
   return (
     <CheckAvailabilitySC>
@@ -87,7 +81,7 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
           to ? new Date(to) : null,
         ]}
         disablePast
-        shouldDisableDate={day => config?.availabilities?.filter(avDay => equalDate(day, avDay))?.length === 0}
+        shouldDisableDate={day => availableDates?.filter(avDay => equalDate(day, avDay))?.length === 0}
         onChange={onRangeChange}
       />
       {
@@ -130,14 +124,29 @@ const BusinessProfileCheckAvailability = ({ id, requireApproval, onBook }) => {
           </SubmitButtonSC>
         )
       }
+      <ContactContainerSC>
+        <ContactAskSC variant="span">{t('public.profile.contact.ask')}</ContactAskSC>
+        <ContactButtonSC variant="outlined">{t('public.profile.contact')}</ContactButtonSC>
+      </ContactContainerSC>
     </CheckAvailabilitySC>
   );
 };
 
 BusinessProfileCheckAvailability.propTypes = {
   id: PropTypes.number.isRequired,
+  from: PropTypes.string,
+  to: PropTypes.string,
+  availableDates: PropTypes.arrayOf(PropTypes.string).isRequired,
+  offer: OfferShape,
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
+};
+
+BusinessProfileCheckAvailability.defaultProps = {
+  from: undefined,
+  to: undefined,
+  offer: undefined,
 };
 
 export default BusinessProfileCheckAvailability;

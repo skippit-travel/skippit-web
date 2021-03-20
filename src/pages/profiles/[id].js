@@ -4,6 +4,7 @@ import useI18n from 'i18n/useI18n';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
 import { transformProfile } from 'utils/transform/transform-profile';
+import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BusinessProfile from 'components/public/profile/BusinessProfile';
 // import { Reviews } from 'components/review';
@@ -14,6 +15,7 @@ const ProfileAccountPage = () => {
   const { id } = router.query;
   const [profile, setProfile] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
+  const { from, to, availableDates, offer } = useCheckAvailability(id);
 
   useEffect(() => {
     if (id) {
@@ -38,6 +40,10 @@ const ProfileAccountPage = () => {
     <LayoutDefault>
       <BusinessProfile
         profile={profile}
+        from={from}
+        to={to}
+        availableDates={availableDates}
+        offer={offer}
         onBook={onBook}
         t={t}
       />
