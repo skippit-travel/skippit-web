@@ -26,6 +26,9 @@ export default {
   [AreaGroup.SARONIC]: 'Saronic',
   [AreaGroup.SPORADES]: 'Sporades',
   [AreaGroup.DODECANESE]: 'Dodecanese',
+  [AreaGroup.PELOPONNESE]: 'Peloponnese',
+  [AreaGroup.CRETE]: 'Crete',
+  [AreaGroup.NORTHERN_GREECE]: 'Northern Greece',
   //
   // Header
   //
