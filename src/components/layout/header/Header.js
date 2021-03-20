@@ -70,8 +70,8 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
   };
 
   return (
-    <ContainerSC>
-      <HeaderSC className={className}>
+    <ContainerSC className={className}>
+      <HeaderSC>
         <div className="header__logo">
           <Link href="/">
             Skippit
