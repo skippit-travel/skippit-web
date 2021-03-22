@@ -19,6 +19,7 @@ export const ProfileTeaserShape = PropTypes.shape({
 
 export const ProfileShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
+  insertedAt: PropTypes.string,
   name: PropTypes.string.isRequired,
   bio: PropTypes.string.isRequired,
   requireApproval: PropTypes.bool.isRequired,

@@ -136,7 +136,7 @@ BusinessProfileCheckAvailability.propTypes = {
   id: PropTypes.number.isRequired,
   from: PropTypes.string,
   to: PropTypes.string,
-  availableDates: PropTypes.arrayOf(PropTypes.string).isRequired,
+  availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,

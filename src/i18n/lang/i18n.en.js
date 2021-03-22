@@ -170,8 +170,12 @@ export default {
   'public.profile.about': 'About me',
   'public.profile.speaks': 'Speaks',
   'public.profile.travels': 'Travels to',
+  'public.profile.member.since': 'Member since',
   'public.profile.licence-types': 'Licences types',
   'public.profile.qualifications': 'Qualifications',
   'public.profile.contact.ask': 'Ask something',
   'public.profile.contact': 'Contact',
+  [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
+  // 'public.profile.type.': '',
+  // 'public.profile.type.': '',
 };

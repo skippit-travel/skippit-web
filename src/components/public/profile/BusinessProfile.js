@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UploadType } from 'utils/vars/commons/file-vars';
@@ -41,17 +42,18 @@ const PhotoSC = styled.img`
   object-fit: cover;
   border-radius: 44px;
   ${mediaQueries.desktop`
-    width: 205px;
-    height: 205px;
+    width: 160px;
+    height: 160px;
   `}
 `;
 const InfoSC = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
+  gap: ${props => props.theme.space.xxsmall};
   padding: ${props => props.theme.space.small} ${props => props.theme.space.xxsmall};
   ${mediaQueries.desktop`
-    padding: ${props => props.theme.space.small} 0;
+    padding: ${props => props.theme.space.xsmall} 0;
   `}
 `;
 const InfoTopSC = styled.div`
@@ -61,6 +63,14 @@ const InfoTopSC = styled.div`
 `;
 const InfoBottomSC = styled.div`
   flex: 1;
+`;
+const InfoItemSC = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${props => props.theme.space.xxxsmall};
+  margin-top: ${props => props.theme.space.xxxsmall};
+  color: ${props => props.theme.palette.primary.light};
+  font-size: ${props => props.theme.font.size.small};
 `;
 const NameSC = styled(Typography)`
   && {
@@ -76,7 +86,7 @@ const DetailsSC = styled.div`
 const DetailsSectionSC = styled.div`
   flex: 1 1 0;
 `;
-const ProfileBioSC = styled.p`
+const ProfileBioSC = styled.div`
   padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   line-height: 1.5;
   border-top: 1px solid ${props => props.theme.border.color.primary};
@@ -102,8 +112,8 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
       <MainSC>
         <HeaderSC>
           <PhotoSC
+            alt=""
             src={profilePhoto ?? userPlaceholder}
-            alt={t('business.profile.photo.alt')}
           />
           <InfoSC>
             <InfoTopSC>
@@ -113,7 +123,23 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                 totalReviews={345}
               />
             </InfoTopSC>
-            <InfoBottomSC />
+            <InfoBottomSC>
+              <InfoItemSC>
+                <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
+              </InfoItemSC>
+              <InfoItemSC>
+                <span>{`${t('public.profile.speaks')}:`}</span>
+                <span>{profile?.languages?.map(lang => lang.descr)?.join(', ')}</span>
+              </InfoItemSC>
+              <InfoItemSC>
+                <span>{`${t('public.profile.travels')}:`}</span>
+                <span>{profile?.areaGroups?.map(areaGroup => t(areaGroup.code))?.join(', ')}</span>
+              </InfoItemSC>
+              <InfoItemSC>
+                <span>{`${t('public.profile.member.since')}:`}</span>
+                <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
+              </InfoItemSC>
+            </InfoBottomSC>
           </InfoSC>
         </HeaderSC>
         <ProfileBioSC>
@@ -197,7 +223,7 @@ BusinessProfile.propTypes = {
   profile: ProfileShape,
   from: PropTypes.string,
   to: PropTypes.string,
-  availableDates: PropTypes.arrayOf(PropTypes.string).isRequired,
+  availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
