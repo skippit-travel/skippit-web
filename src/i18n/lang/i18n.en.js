@@ -74,6 +74,14 @@ export default {
   'auth.forgot.change.success': 'Password changed successfully! You can now login with your new password.',
 
   //
+  // ADMIN
+  //
+  // Email Templates
+  'admin.email.templates.id': 'ID',
+  'admin.email.templates.event': 'Event',
+  'admin.email.templates.subject': 'Subject',
+
+  //
   // Skipper Profile Listing
   //
   'business.listing.profile.title.basics': 'Profile Listing Basics',

@@ -8,10 +8,12 @@ export class LoadingService {
   }
 
   show() {
+    if (!this.loading) return;
     this.loading.show = true;
   }
 
   hide() {
+    if (!this.loading) return;
     this.loading.show = false;
   }
 }

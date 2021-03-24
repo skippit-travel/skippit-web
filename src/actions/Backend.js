@@ -15,9 +15,12 @@ export default class Backend {
 	// CMS
 	//
 	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
-	static AREAS                                  			= {url: `${Globals.API_URL}/admin/areas`};
-	static AREA_GROUPS                                  = {url: `${Globals.API_URL}/admin/area-groups`};
-	static CMS_LICENCES                                 = {url: `${Globals.API_URL}/admin/licences`};
+	static AREAS                                  			= {url: `${Globals.ADMIN_URL}/areas`};
+	static AREA_GROUPS                                  = {url: `${Globals.ADMIN_URL}/area-groups`};
+	static CMS_LICENCES                                 = {url: `${Globals.ADMIN_URL}/licences`};
+	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
+	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
+	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
 
   //
   // COMMONS

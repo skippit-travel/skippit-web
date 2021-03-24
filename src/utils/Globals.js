@@ -8,6 +8,7 @@ const Globals = {
 	// URLs
 	//
 	API_URL: '/api',
+	ADMIN_URL: '/api/admin',
 	OAUTH_URL: '/oauth',
 
 	//

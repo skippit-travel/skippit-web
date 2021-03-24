@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { mediaQueries } from 'utils';
+import ROUTES from 'utils/vars/routes';
 import NavLink from 'components/general/link/NavLink';
 import styled from 'styled-components';
 
@@ -28,10 +29,11 @@ const NavLinkSC = styled(NavLink)`
 const AsideCms = ({ className }) => (
   <AsideCmsSC className={className}>
     <ul>
-      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/areas">Areas</NavLinkSC></MenuItemSC>
-      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/area-groups">Area Groups</NavLinkSC></MenuItemSC>
-      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/licences">Licences</NavLinkSC></MenuItemSC>
-      <MenuItemSC><NavLinkSC activeClassName="active" href="/cms/users">Users</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_AREAS}>Areas</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_AREA_GROUPS}>Area Groups</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_LICENCES}>Licences</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_USERS}>Users</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_EMAIL_TEMPLATES}>Email templates</NavLinkSC></MenuItemSC>
     </ul>
   </AsideCmsSC>
 );
