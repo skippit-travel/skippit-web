@@ -8,6 +8,7 @@ const ROUTES = {
   CMS_LICENCES: '/cms/licences',
   CMS_USERS: '/cms/users',
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',
+  CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',
   CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
   PROFILES: '/profiles',
   PAYMENTS_BOOK_ACCOUNT: '/payments/book/profile',

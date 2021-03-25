@@ -30,6 +30,12 @@ const GlobalStyle = createGlobalStyle`
     color: inherit;
   }
   
+  button {
+    background: none;
+    border: none;
+    outline: 0;
+  }
+  
   p {
     margin: 0;
   }

@@ -25,12 +25,13 @@ export default class Backend {
   //
   // COMMONS
   //
-  static COMMONS                                      = {code: "commons", url: `${Globals.API_URL}/commons`};
-  static COMMONS_AREA_GROUPS                          = {code: "area-groups", url: `${Globals.API_URL}/commons/area-groups`};
-  static COMMONS_LANGUAGES                            = {code: "languages", url:`${Globals.API_URL}/commons/languages`};
-  static COMMONS_LICENCES                             = {code: "licences", url:`${Globals.API_URL}/commons/licences`};
-  static CHARACTERS																		= {code: "characters", url:`${Globals.API_URL}/commons/characters`};
-  static WORKING_AREAS																= {code: "workingAreas", url:`${Globals.API_URL}/commons/working-areas`};
+  static COMMONS                                      = { url: `${Globals.API_URL}/commons` };
+  static COMMONS_LOCALES                              = { url: `${Globals.API_URL}/commons/locales` };
+  static COMMONS_AREA_GROUPS                          = { url: `${Globals.API_URL}/commons/area-groups` };
+  static COMMONS_LANGUAGES                            = { url:`${Globals.API_URL}/commons/languages` };
+  static COMMONS_LICENCES                             = { url:`${Globals.API_URL}/commons/licences` };
+  static CHARACTERS																		= { url:`${Globals.API_URL}/commons/characters` };
+  static WORKING_AREAS																= { url:`${Globals.API_URL}/commons/working-areas` };
 
   //
   // SETTINGS

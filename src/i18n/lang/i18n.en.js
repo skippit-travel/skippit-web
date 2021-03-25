@@ -80,6 +80,7 @@ export default {
   'admin.email.templates.id': 'ID',
   'admin.email.templates.event': 'Event',
   'admin.email.templates.subject': 'Subject',
+  'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
 
   //
   // Skipper Profile Listing

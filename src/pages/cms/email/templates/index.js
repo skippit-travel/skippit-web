@@ -8,7 +8,8 @@ import LayoutCms from 'components/layout/cms/LayoutCms';
 import EmailTemplates from 'components/cms/email/email-templates';
 
 // export async function getStaticProps() {
-//   const res = await ajaxService.get(Backend.CMS_EMAIL_TEMPLATES, null, { showLoading: false });
+//   // const res = await ajaxService.get(Backend.CMS_EMAIL_TEMPLATES, null, { showLoading: false });
+//   const res = await ajaxService.get({ url: 'http://localhost:8080/admin/email/templates' }, null, { showLoading: false });
 //   return {
 //     props: { data: res.data },
 //   };
@@ -17,10 +18,10 @@ import EmailTemplates from 'components/cms/email/email-templates';
 const EmailTemplatesPage = ({ data }) => {
   const { t } = useI18n();
   const [templates, setTemplates] = useState(data);
-  // useEffect(() => {
-  //   ajaxService.get(Backend.CMS_EMAIL_TEMPLATES)
-  //     .then(res => setTemplates(res.data));
-  // }, []);
+  useEffect(() => {
+    ajaxService.get(Backend.CMS_EMAIL_TEMPLATES)
+      .then(res => setTemplates(res.data));
+  }, []);
 
   function onDelete(id) {
     ajaxService.del(Backend.CMS_EMAIL_TEMPLATES, id)
@@ -43,11 +44,7 @@ EmailTemplatesPage.propTypes = {
 };
 
 EmailTemplatesPage.defaultProps = {
-  data: [{
-    id: 1,
-    event: 'REGISTER',
-    translations: [{ subject: 'Some subject here' }]
-  }],
+  data: [],
 };
 
 export default withAuth(EmailTemplatesPage, [Permission.ADMIN_AUTHORITY]);

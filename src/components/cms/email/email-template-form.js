@@ -1,194 +1,301 @@
-// @flow
+import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import { Formik, Form } from 'formik';
-import Tabs from '@material-ui/core/Tabs';
 import Tab from '@material-ui/core/Tab';
-import Icon from 'components/general/icon';
-import { ButtonLink } from 'components/general/link';
-import { Button } from 'components/general/button';
-import { ElyTextField, ElySelectField } from 'components/general/input/fields';
-import "scss/components/business/admin/email/email-template-form.scss";
+import Tabs from '@material-ui/core/Tabs';
+import Link from 'components/general/link/Link';
+import Button from 'components/general/button';
+import AddIcon from '@material-ui/icons/Add';
+import DeleteIcon from '@material-ui/icons/Delete';
+import { TextField, SelectField } from 'components/general/fields';
+import styled from 'styled-components';
 
 // AceEditor imports
 import AceEditor from 'react-ace';
-import "ace-builds/webpack-resolver";
-import "ace-builds/src-noconflict/mode-html";
-import "ace-builds/src-noconflict/theme-monokai";
-import "ace-builds/src-noconflict/ext-language_tools";
+import 'ace-builds/webpack-resolver';
+import 'ace-builds/src-noconflict/mode-html';
+import 'ace-builds/src-noconflict/theme-monokai';
+import 'ace-builds/src-noconflict/ext-language_tools';
 // End AceEditor imports
 
-const InitialDetails = {
-	subject: "",
-	body: ""
-}
-const InitialValues = {
-	event: "",
-	details: {
-		en: InitialDetails
-	},
-}
+const FormSC = styled(Form)`
+  ${props => props.theme.breakpoints.desktop`
+    width: 960px;  
+    margin: 0 auto;
+  `}
+  .field {
+    margin-bottom: ${props => props.theme.space.small};
+  }
+`;
+const LanguageContainerSC = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: ${props => props.theme.space.small};
+`;
+const LanguageActionsSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
+  position: relative;
+`;
+const LanguageButtonSC = styled(Button)`
+  display: flex;
+  align-items: center;
+`;
+const AddLanguageDropDownSC = styled.ul`
+  width: 100px;
+  padding: ${props => props.theme.space.xxxsmall};
+  position: absolute;
+  top: 130%;
+  right: 0;
+  background: white;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+  z-index: 99;
+`;
+const AddLanguageItemSC = styled.li`
+  padding: ${props => props.theme.space.xxxsmall} 0;
+`;
+const AddLanguageItemButtonSC = styled.button`
+  width: 100%;
+  padding: ${props => props.theme.space.xxsmall} ${props => props.theme.space.xxsmall};
+  text-align: left;
+  cursor: pointer;
+  &:hover {
+    background: #f6f9f9;
+  }
+`;
+const SubjectFieldSC = styled(TextField)`
+  width: 100%;
+`;
+const TemplateActionsSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
+  margin-top: ${props => props.theme.space.medium};
+`;
+const ActionLinkSC = styled(Link)`
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  ${({ variant }) => variant === 'back' && `
+    border: 1px solid rgba(0, 0, 0, 0.87);
+    background-color: transparent;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  `}
+  ${({ variant }) => variant === 'test' && `
+    margin-left: auto;
+    background-color: rgba(0, 0, 0, 0.04);
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.1);
+    }
+  `}
+`;
 
-type Props = {
-	locales: Array<string>,
-	events: Array<string>,
-	template: ?Object,
-	goToTest: Object,
-	onSubmit: Object => void
+const InitialTranslations = {
+  subject: '',
+  body: '',
+};
+const InitialValues = {
+  event: '',
+  translations: {
+    en: InitialTranslations,
+  },
 };
 
-const EmailTemplateForm = ({ locales, events, template, goToTest, onSubmit }: Props): React$Node => {
-	const [tab, setTab] = useState(Object.keys(template?.details ?? {})[0] ?? "en");
-	const [addOpen, setAddOpen] = useState(false);
-
-	const deleteLang = useCallback((values, setFieldValue) => () => {
-		const isLast = Object.keys(values?.details ?? {}).length === 1;
-		if ( isLast ) {
-			setFieldValue('details.en', InitialDetails);
-			setTab("en");
-		}
-		else {
-			const detailsClone = cloneDeep(values?.details);
-			delete detailsClone[tab];
-			setFieldValue('details', detailsClone);
-			setTab(Object.keys(values?.details).filter(key => tab !== key)[0]);
-		}
-	}, [tab]);
-
-	const addLang = useCallback((locale, setFieldValue) => () => {
-		setAddOpen(false);
-		setFieldValue(`details.${locale}`, InitialDetails);
-	}, []);
-
-	return (
-		<Formik
-			initialValues={template ? {...InitialValues, ...template} : InitialValues}
-			validate={validate}
-			onSubmit={onSubmit}
-			enableReinitialize={true}
-		>
-			{
-				({ values, setFieldValue }) => (
-					<Form className="email-template-form">
-						<div className="email-template-form__field">
-							<ElySelectField
-								name="event"
-								label="Event"
-								options={events}
-								required={true}
-							/>
-						</div>
-						<div className="email-template-form__lang">
-							<Tabs
-								value={tab}
-								onChange={(e, selected) => setTab(selected)}
-								className="email-template-form__lang__tabs"
-							>
-								{
-									Object.keys(values.details).map(key => (
-										<Tab key={key} label={key} value={key} />
-									))
-								}
-							</Tabs>
-							<div className="email-template-form__lang__actions">
-								<Button onClick={deleteLang(values, setFieldValue)} styling="small" color="warning" className="delete-trigger">
-									<Icon code="delete" />
-									Delete language
-								</Button>
-								<Button onClick={() => setAddOpen(state => !state)} styling="small" className="add-trigger">
-									<Icon code="add"/>
-									Add language
-								</Button>
-								{
-									addOpen &&
-									<ul className="add-ul">
-										{
-											locales
-												.filter(locale => !Object.keys(values?.details ?? {}).includes(locale))
-												.map(locale => (
-													<li key={locale} className="add-li">
-														<button onClick={addLang(locale, setFieldValue)} className="add-button">{locale}</button>
-													</li>
-												))
-										}
-									</ul>
-								}
-							</div>
-						</div>
-						<div>
-							<ElyTextField
-								name={`details.${tab}.subject`}
-								label="Subject"
-								required={true}
-								className="email-template-form__field"
-							/>
-							<label htmlFor="email-template-body">Body</label>
-							<AceEditor
-								placeholder="Email template body"
-								mode="html"
-								theme="monokai"
-								name="email-template-body"
-								onChange={value => setFieldValue(`details.${tab}.body`, value)}
-								fontSize={15}
-								showGutter={true}
-								showPrintMargin={false}
-								highlightActiveLine={true}
-								value={values?.details[tab]?.body}
-								width="auto"
-								setOptions={{
-									enableBasicAutocompletion: true,
-									enableLiveAutocompletion: true,
-									enableSnippets: false,
-									showLineNumbers: true,
-									tabSize: 4,
-								}}
-							/>
-						</div>
-
-						<div className="email-template-form__buttons">
-							<ButtonLink
-								to="/cms/email/templates"
-								color="hollow"
-							>
-								Back
-							</ButtonLink>
-							<ButtonLink
-								to={goToTest}
-								color="secondary"
-								className="email-test"
-							>
-								Go to Test
-							</ButtonLink>
-							<Button type="submit">Save</Button>
-						</div>
-					</Form>
-				)
-			}
-		</Formik>
-	);
+function validate(values) {
+  const errors = {};
+  if (values.event === '') {
+    errors.event = 'Please select an Event';
+  }
+  if (!values.translations.en) {
+    errors.translations = 'English translation is mandatory';
+  } else {
+    const translations = {};
+    Object.entries(values?.translations ?? {})
+      .forEach(([key, value]) => {
+        if (value.subject === '') {
+          translations[key] = { subject: 'Please enter Subject' };
+        }
+      });
+    if (Object.keys(translations).length > 0) {
+      errors.translations = translations;
+    }
+  }
+  return errors;
 }
 
-const validate = values => {
-	const errors = {};
-	if ( values.event === "" ) {
-		errors.event = "Please select an Event";
-	}
-	if ( !values.details.en ) {
-		errors.details = "English translation is mandatory"
-	}
-	else {
-		const details = {};
-		Object.entries(values?.details ?? {})
-			.forEach(([key, value]) => {
-				if ( value.subject === "" ) {
-					details[key] = { subject: "Please enter Subject" };
-				}
-			})
-		if ( Object.keys(details).length > 0 ) {
-			errors.details = details;
-		}
-	}
-	return errors;
-}
+const EmailTemplateForm = ({ locales, events, template, testPath, onSubmit }) => {
+  const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
+  const [addOpen, setAddOpen] = useState(false);
+
+  const deleteLang = useCallback((values, setFieldValue) => () => {
+    const isLast = Object.keys(values?.translations ?? {}).length === 1;
+    if (isLast) {
+      setFieldValue('translations.en', InitialTranslations);
+      setTab('en');
+    } else {
+      const translationsClone = cloneDeep(values?.translations);
+      delete translationsClone[tab];
+      setFieldValue('translations', translationsClone);
+      setTab(Object.keys(values?.translations).filter(key => tab !== key)[0]);
+    }
+  }, [tab]);
+
+  const addLang = useCallback((locale, setFieldValue) => () => {
+    setAddOpen(false);
+    setFieldValue(`translations.${locale}`, InitialTranslations);
+  }, []);
+
+  return (
+    <Formik
+      initialValues={template ? { ...InitialValues, ...template } : InitialValues}
+      validate={validate}
+      onSubmit={onSubmit}
+      enableReinitialize
+    >
+      {
+        ({ values, setFieldValue }) => (
+          <FormSC>
+            <div className="field">
+              <SelectField
+                name="event"
+                label="Event"
+                options={events}
+                required
+              />
+            </div>
+            <LanguageContainerSC>
+              <Tabs
+                value={tab}
+                onChange={(e, selected) => setTab(selected)}
+              >
+                {
+                  Object.keys(values.translations).map(id => (
+                    <Tab
+                      key={id}
+                      label={id}
+                      value={id}
+                    />
+                  ))
+                }
+              </Tabs>
+              <LanguageActionsSC>
+                <LanguageButtonSC
+                  color="secondary"
+                  variant="outlined"
+                  onClick={deleteLang(values, setFieldValue)}
+                >
+                  <DeleteIcon />
+                  Delete language
+                </LanguageButtonSC>
+                <LanguageButtonSC
+                  color="primary"
+                  variant="contained"
+                  onClick={() => setAddOpen(state => !state)}
+                >
+                  <AddIcon />
+                  Add language
+                </LanguageButtonSC>
+                {
+                  addOpen && (
+                    <AddLanguageDropDownSC>
+                      {
+                        locales
+                          .filter(locale => !Object.keys(values?.translations ?? {}).includes(locale))
+                          .map(locale => (
+                            <AddLanguageItemSC key={locale}>
+                              <AddLanguageItemButtonSC
+                                onClick={addLang(locale, setFieldValue)}
+                              >
+                                {locale}
+                              </AddLanguageItemButtonSC>
+                            </AddLanguageItemSC>
+                          ))
+                      }
+                    </AddLanguageDropDownSC>
+                  )
+                }
+              </LanguageActionsSC>
+            </LanguageContainerSC>
+
+            <div>
+              <SubjectFieldSC
+                name={`translations.${tab}.subject`}
+                label="Subject"
+                required
+                className="field"
+              />
+              <label htmlFor="email-template-body">Body</label>
+              <AceEditor
+                placeholder="Email template body"
+                mode="html"
+                theme="monokai"
+                name="email-template-body"
+                onChange={value => setFieldValue(`translations.${tab}.body`, value)}
+                fontSize={15}
+                showGutter
+                highlightActiveLine
+                showPrintMargin={false}
+                value={values?.translations[tab]?.body}
+                width="auto"
+                setOptions={{
+                  enableBasicAutocompletion: true,
+                  enableLiveAutocompletion: true,
+                  enableSnippets: false,
+                  showLineNumbers: true,
+                  tabSize: 4,
+                }}
+              />
+            </div>
+
+            <TemplateActionsSC>
+              <ActionLinkSC
+                variant="back"
+                href="/cms/email/templates"
+              >
+                Back
+              </ActionLinkSC>
+              <ActionLinkSC
+                variant="test"
+                href={testPath}
+              >
+                Go to Test
+              </ActionLinkSC>
+              <Button
+                type="submit"
+                color="primary"
+                variant="contained"
+              >
+                Save
+              </Button>
+            </TemplateActionsSC>
+          </FormSC>
+        )
+      }
+    </Formik>
+  );
+};
+
+EmailTemplateForm.propTypes = {
+  locales: PropTypes.arrayOf(PropTypes.string).isRequired,
+  events: PropTypes.arrayOf(PropTypes.shape({
+    label: PropTypes.string.isRequired,
+    value: PropTypes.string.isRequired
+  })).isRequired,
+  template: PropTypes.object.isRequired,
+  testPath: PropTypes.shape({
+    pathname: PropTypes.string.isRequired,
+    state: PropTypes.object,
+  }).isRequired,
+  onSubmit: PropTypes.func.isRequired,
+};
 
 export default EmailTemplateForm;

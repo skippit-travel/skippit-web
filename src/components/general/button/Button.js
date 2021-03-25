@@ -32,7 +32,7 @@ Button.propTypes = {
   variant: PropTypes.oneOf(['contained', 'outlined', 'text']),
   onClick: PropTypes.func,
   color: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]),
+  children: PropTypes.oneOfType([PropTypes.node, PropTypes.element, PropTypes.string]),
 };
 Button.defaultProps = {
   type: 'button',

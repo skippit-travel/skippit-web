@@ -8,6 +8,9 @@ const ButtonLinkSC = styled(Button)`
   background: none;
   border: none;
   outline: 0;
+  &:hover {
+    background: none;
+  }
 `;
 
 const ButtonLink = ({ type, onClick, children }) => (
