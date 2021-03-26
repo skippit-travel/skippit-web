@@ -89,6 +89,7 @@ const DetailsSectionSC = styled.div`
 const ProfileBioSC = styled.div`
   padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   line-height: 1.5;
+  word-break: break-word;
   border-top: 1px solid ${props => props.theme.border.color.primary};
 `;
 const DetailsSectionTitleSC = styled.h3`
