@@ -20,6 +20,6 @@ export const EmailTemplateTestShape = PropTypes.shape({
 export const EmailTemplateShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   event: PropTypes.string.isRequired,
-  translations: PropTypes.arrayOf(EmailTranslationShape).isRequired,
+  translations: PropTypes.object.isRequired,
   test: EmailTemplateTestShape,
 });

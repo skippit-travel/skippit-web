@@ -24,7 +24,7 @@ const EmailTemplatesPage = ({ data }) => {
   }, []);
 
   function onDelete(id) {
-    ajaxService.del(Backend.CMS_EMAIL_TEMPLATES, id)
+    ajaxService.delete(Backend.CMS_EMAIL_TEMPLATES, id)
       .then(() => setTemplates(state => state.filter(temp => temp.id !== id)));
   }
 

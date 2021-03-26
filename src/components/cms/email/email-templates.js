@@ -3,7 +3,8 @@ import ROUTES from 'utils/vars/routes';
 import { EmailTemplateShape } from 'utils/shapes/cms/email-shapes';
 import AddIcon from '@material-ui/icons/Add';
 import Link from 'components/general/link/Link';
-import { List, ListHeader, ListItem, ListCell } from 'components/general/list';
+import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
+import EmailTemplatesItemMenu from 'components/cms/email/email-templates-item-menu';
 import styled from 'styled-components';
 
 const ActionsSC = styled.div`
@@ -39,17 +40,23 @@ const EmailTemplates = ({ templates, onDelete, t }) => (
       </NewButtonSC>
     </ActionsSC>
     <List>
-      <ListHeader>
+      <ListHeader hasMenu>
         <ListCell>{t('admin.email.templates.id')}</ListCell>
         <ListCell>{t('admin.email.templates.event')}</ListCell>
         <ListCell>{t('admin.email.templates.subject')}</ListCell>
       </ListHeader>
       {
         templates.map(template => (
-          <ListItem key={template.id} href={`${ROUTES.CMS_EMAIL_TEMPLATES}/${template.id}`}>
-            <ListCell>{template.id}</ListCell>
-            <ListCell>{template.event}</ListCell>
-            <ListCell>{template.translations?.en?.subject}</ListCell>
+          <ListItem key={template.id} hasMenu>
+            <ListItemLink href={`${ROUTES.CMS_EMAIL_TEMPLATES}/${template.id}`}>
+              <ListCell>{template.id}</ListCell>
+              <ListCell>{template.event}</ListCell>
+              <ListCell>{template.translations?.en?.subject}</ListCell>
+            </ListItemLink>
+            <EmailTemplatesItemMenu
+              template={template.id}
+              onDelete={onDelete}
+            />
           </ListItem>
         ))
       }

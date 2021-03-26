@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { useRef, useCallback } from 'react';
+import { useRouter } from 'next/router';
 import { Formik, Form, FieldArray } from 'formik';
 import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
@@ -58,22 +59,14 @@ const TestActionsSC = styled.div`
   gap: ${props => props.theme.space.small};
   margin-top: ${props => props.theme.space.medium};
 `;
-const ActionLinkSC = styled(Link)`
+const TestActionsLeftSC = styled.div`
   margin-right: auto;
   display: flex;
-  align-items: center;
-  text-decoration: none;
-  padding: 5px 15px;
-  border-radius: 4px;
-  border: 1px solid rgba(0, 0, 0, 0.87);
-  background-color: transparent;
-  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-              box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-              border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
-              color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.04);
-  }
+  gap: ${props => props.theme.space.small};
+`;
+const TestActionsRightSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
 `;
 
 const validateKey = value => (value === '' ? 'Param key is mandatory' : undefined);
@@ -88,6 +81,7 @@ const validate = values => {
 
 const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLocaleChange }) => {
   const context = useRef();
+  const router = useRouter();
 
   const onSubmitLocal = useCallback(values => {
     onSubmit(values, { context: context.current });
@@ -174,19 +168,25 @@ const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLo
               )}
             />
             <TestActionsSC>
-              <ActionLinkSC href={back} variant="back">Back</ActionLinkSC>
-              <Button
-                onClick={onTestLocal(submitForm)}
-              >
-                Send Test
-              </Button>
-              <Button
-                color="primary"
-                variant="contained"
-                onClick={onSaveLocal(submitForm)}
-              >
-                Save Test
-              </Button>
+              <TestActionsLeftSC>
+                <Button variant="outlined" onClick={() => router.back()}>
+                  Back
+                </Button>
+              </TestActionsLeftSC>
+              <TestActionsRightSC>
+                <Button
+                  onClick={onTestLocal(submitForm)}
+                >
+                  Send Test
+                </Button>
+                <Button
+                  color="primary"
+                  variant="contained"
+                  onClick={onSaveLocal(submitForm)}
+                >
+                  Save Test
+                </Button>
+              </TestActionsRightSC>
             </TestActionsSC>
           </FormSC>
         )

@@ -10,13 +10,6 @@ export default function useEmailTemplateForm() {
   const [events, setEvents] = useState([]);
   const [template, setTemplate] = useState(undefined);
 
-  const testPath = !router.query.id
-    ? undefined
-    : {
-      pathname: `${ROUTES.CMS_EMAIL_TEMPLATES_TEST}/${router.query.id}`,
-      state: { from: router.asPath },
-    };
-
   const onSubmit = useCallback(values => {
     ajaxService.post(Backend.CMS_EMAIL_TEMPLATES, values)
       .then(() => router.push(ROUTES.CMS_EMAIL_TEMPLATES))
@@ -41,7 +34,6 @@ export default function useEmailTemplateForm() {
     locales,
     events,
     template,
-    testPath,
     onSubmit,
   };
 }

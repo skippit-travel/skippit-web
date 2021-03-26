@@ -9,21 +9,26 @@ const ListHeaderSC = styled.div`
   color: #333;
   font-size: ${props => props.theme.font.size.medium};
   font-weight: 600;
-  &.has-menu {
-    padding: ${props => props.theme.space.xxsmall} 34px ${props => props.theme.space.xxsmall} ${props => props.theme.space.small};
-  }
+  ${({ hasMenu, theme }) => hasMenu && `
+    padding: ${theme.space.xxsmall} 41px ${theme.space.xxsmall} ${theme.space.small};
+  `}
 `;
 
-const ListHeader = ({ children }) => (
+const ListHeader = ({ hasMenu, children }) => (
   <li>
-    <ListHeaderSC>
+    <ListHeaderSC hasMenu={hasMenu}>
       {children}
     </ListHeaderSC>
   </li>
 );
 
 ListHeader.propTypes = {
+  hasMenu: PropTypes.bool,
   children: PropTypes.node.isRequired,
+};
+
+ListHeader.defaultProps = {
+  hasMenu: false,
 };
 
 export default ListHeader;

@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
+import { useRouter } from 'next/router';
 import cloneDeep from 'lodash/cloneDeep';
+import ROUTES from 'utils/vars/routes';
 import { Formik, Form } from 'formik';
 import Tab from '@material-ui/core/Tab';
 import Tabs from '@material-ui/core/Tabs';
@@ -68,10 +70,19 @@ const AddLanguageItemButtonSC = styled.button`
 const SubjectFieldSC = styled(TextField)`
   width: 100%;
 `;
-const TemplateActionsSC = styled.div`
+const ActionsSC = styled.div`
   display: flex;
   gap: ${props => props.theme.space.small};
   margin-top: ${props => props.theme.space.medium};
+`;
+const ActionsLeftSC = styled.div`
+  margin-right: auto;
+  display: flex;
+  gap: ${props => props.theme.space.small};
+`;
+const ActionsRightSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
 `;
 const ActionLinkSC = styled(Link)`
   display: flex;
@@ -132,7 +143,8 @@ function validate(values) {
   return errors;
 }
 
-const EmailTemplateForm = ({ locales, events, template, testPath, onSubmit }) => {
+const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
+  const router = useRouter();
   const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
   const [addOpen, setAddOpen] = useState(false);
 
@@ -256,27 +268,32 @@ const EmailTemplateForm = ({ locales, events, template, testPath, onSubmit }) =>
               />
             </div>
 
-            <TemplateActionsSC>
-              <ActionLinkSC
-                variant="back"
-                href="/cms/email/templates"
-              >
-                Back
-              </ActionLinkSC>
-              <ActionLinkSC
-                variant="test"
-                href={testPath}
-              >
-                Go to Test
-              </ActionLinkSC>
-              <Button
-                type="submit"
-                color="primary"
-                variant="contained"
-              >
-                Save
-              </Button>
-            </TemplateActionsSC>
+            <ActionsSC>
+              <ActionsLeftSC>
+                <Button variant="outlined" onClick={() => router.back()}>
+                  Back
+                </Button>
+              </ActionsLeftSC>
+              <ActionsRightSC>
+                {
+                  template?.id && (
+                    <ActionLinkSC
+                      variant="test"
+                      href={`${ROUTES.CMS_EMAIL_TEMPLATES_TEST}/${template.id}`}
+                    >
+                      Go to Test
+                    </ActionLinkSC>
+                  )
+                }
+                <Button
+                  type="submit"
+                  color="primary"
+                  variant="contained"
+                >
+                  Save
+                </Button>
+              </ActionsRightSC>
+            </ActionsSC>
           </FormSC>
         )
       }
@@ -288,14 +305,14 @@ EmailTemplateForm.propTypes = {
   locales: PropTypes.arrayOf(PropTypes.string).isRequired,
   events: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string.isRequired,
-    value: PropTypes.string.isRequired
+    value: PropTypes.string.isRequired,
   })).isRequired,
-  template: PropTypes.object.isRequired,
-  testPath: PropTypes.shape({
-    pathname: PropTypes.string.isRequired,
-    state: PropTypes.object,
-  }).isRequired,
+  template: PropTypes.object,
   onSubmit: PropTypes.func.isRequired,
+};
+
+EmailTemplateForm.defaultProps = {
+  template: undefined,
 };
 
 export default EmailTemplateForm;

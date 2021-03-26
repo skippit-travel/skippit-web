@@ -1,34 +1,37 @@
-import { useState, useCallback } from 'react';
-import { ListItemMenu } from 'components/cms/general/list';
-import { DropDownMenuItemLink, DropDownMenuItemButton } from 'components/general/menu';
+import PropTypes from 'prop-types';
+import ROUTES from 'utils/vars/routes';
+import EditIcon from '@material-ui/icons/Edit';
+import VisibilityIcon from '@material-ui/icons/Visibility';
+import DeleteIcon from '@material-ui/icons/Delete';
+import { ListItemMenu } from 'components/general/list';
+import { MenuItemLink, MenuItemButton } from 'components/general/menu';
 
-const EmailTemplatesItemMenu = ({ template, onDelete, match }) => {
-  const [isOpen, setOpen] = useState(false);
-  const onClick = useCallback(() => setOpen(state => !state), []);
+const EmailTemplatesItemMenu = ({ template, onDelete }) => (
+  <ListItemMenu>
+    <MenuItemLink
+      icon={EditIcon}
+      href={`${ROUTES.CMS_EMAIL_TEMPLATES}/${template}`}
+    >
+      Edit
+    </MenuItemLink>
+    <MenuItemLink
+      icon={VisibilityIcon}
+      href={`${ROUTES.CMS_EMAIL_TEMPLATES_TEST}/${template}`}
+    >
+      Test
+    </MenuItemLink>
+    <MenuItemButton
+      icon={DeleteIcon}
+      onClick={() => onDelete(template)}
+    >
+      Delete
+    </MenuItemButton>
+  </ListItemMenu>
+);
 
-  return (
-    <ListItemMenu isOpen={isOpen} onClick={onClick}>
-      <DropDownMenuItemLink
-        icon="edit"
-        to={`${match.url}/${template}`}
-      >
-        Edit
-      </DropDownMenuItemLink>
-      <DropDownMenuItemLink
-        icon="preview"
-        to={`${match.url}/test/${template}`}
-      >
-        Test
-      </DropDownMenuItemLink>
-      <DropDownMenuItemButton
-        icon="delete"
-        onClick={() => onDelete(template)}
-        className="email-templates-list__item__menu__delete"
-      >
-        Delete
-      </DropDownMenuItemButton>
-    </ListItemMenu>
-  )
+EmailTemplatesItemMenu.propTypes = {
+  template: PropTypes.number.isRequired,
+  onDelete: PropTypes.func.isRequired,
 };
 
 export default EmailTemplatesItemMenu;

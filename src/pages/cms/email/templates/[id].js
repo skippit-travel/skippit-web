@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 const EmailTemplateForm = dynamic(import('components/cms/email/email-template-form'), { ssr: false });
 
 const EmailTemplateFormPage = () => {
-  const { error, locales, events, template, testPath, onSubmit } = useEmailTemplateForm();
+  const { error, locales, events, template, onSubmit } = useEmailTemplateForm();
   return (
     <LayoutCms>
       <EmailTemplateForm
@@ -14,7 +14,6 @@ const EmailTemplateFormPage = () => {
         locales={locales}
         events={events}
         template={template}
-        testPath={testPath}
         onSubmit={onSubmit}
       />
     </LayoutCms>
