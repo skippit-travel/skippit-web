@@ -111,7 +111,7 @@ const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLo
       enableReinitialize
     >
       {
-        ({ values, submitForm }) => (
+        ({ values, setFieldValue, submitForm }) => (
           <FormSC>
             <TitleSC as="h2">{title}</TitleSC>
             <EmailLocaleSC>
@@ -125,7 +125,10 @@ const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLo
                   name="locale"
                   label="Locale"
                   options={locales}
-                  onChange={onLocaleChange}
+                  onChange={e => {
+                    setFieldValue('locale', e.target.value);
+                    onLocaleChange(e.target.value);
+                  }}
                 />
               </div>
             </EmailLocaleSC>

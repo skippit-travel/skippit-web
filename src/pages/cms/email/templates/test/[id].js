@@ -42,7 +42,7 @@ const EmailTemplateTestWrapper = () => {
   const back = router.state?.from ?? ROUTES.CMS_EMAIL_TEMPLATES;
 
   const onLocaleChange = useCallback(locale => {
-    setTitle(template?.details[locale]?.subject);
+    setTitle(template?.translations?.[locale]?.subject);
   }, [template]);
 
   const onSubmit = useCallback((values, config) => {
