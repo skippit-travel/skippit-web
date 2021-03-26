@@ -245,7 +245,7 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
                 required
                 className="field"
               />
-              <label htmlFor="email-template-body">Body</label>
+              <span>Body</span>
               <AceEditor
                 placeholder="Email template body"
                 mode="html"
@@ -263,6 +263,8 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
                   enableLiveAutocompletion: true,
                   enableSnippets: false,
                   showLineNumbers: true,
+                  showGutter: false,
+                  highlightActiveLine: true,
                   tabSize: 4,
                 }}
               />
