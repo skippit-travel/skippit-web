@@ -4,7 +4,7 @@ import { EmailTemplateShape } from 'utils/shapes/cms/email-shapes';
 import AddIcon from '@material-ui/icons/Add';
 import Link from 'components/general/link/Link';
 import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
-import EmailTemplatesItemMenu from 'components/cms/email/email-templates-item-menu';
+import EmailTemplatesItemMenu from 'components/cms/email/EmailTemplatesItemMenu';
 import styled from 'styled-components';
 
 const ActionsSC = styled.div`

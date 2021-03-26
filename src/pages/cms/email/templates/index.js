@@ -5,7 +5,7 @@ import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import { EmailTemplateShape } from 'utils/shapes/cms/email-shapes';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import EmailTemplates from 'components/cms/email/email-templates';
+import EmailTemplates from 'components/cms/email/EmailTemplates';
 
 // export async function getStaticProps() {
 //   // const res = await ajaxService.get(Backend.CMS_EMAIL_TEMPLATES, null, { showLoading: false });

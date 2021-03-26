@@ -5,7 +5,7 @@ import { Backend, ajaxService } from 'actions';
 import cloneDeep from 'lodash/cloneDeep';
 import ROUTES from 'utils/vars/routes';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import EmailTemplateTest from 'components/cms/email/email-template-test';
+import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';
 
 const InitialValues = {
   email: '',
