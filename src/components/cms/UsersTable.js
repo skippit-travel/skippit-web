@@ -23,7 +23,7 @@ const UsersTable = ({ users }) => {
     {
       id: 'roles',
       Header: 'Roles',
-      accessor: user => `${(user.roles && user.roles.map(role => role.descr).join(', ')) || ''}`,
+      accessor: user => `${(user.roles && user.roles.map(role => role.description).join(', ')) || ''}`,
     },
   ];
   return (

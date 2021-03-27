@@ -28,7 +28,7 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
           name="licences"
           label={t('business.listing.profile.licence')}
           options={options}
-          labelProp="descr"
+          labelProp="description"
           valueProp="id"
           value={licence}
           onChange={sel => setLicence(sel.target.value)}

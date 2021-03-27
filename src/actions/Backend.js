@@ -18,6 +18,7 @@ export default class Backend {
 	static AREAS                                  			= {url: `${Globals.ADMIN_URL}/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.ADMIN_URL}/area-groups`};
 	static CMS_LICENCES                                 = {url: `${Globals.ADMIN_URL}/licences`};
+	static CMS_LANGUAGES                                = {url: `${Globals.ADMIN_URL}/languages`};
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};

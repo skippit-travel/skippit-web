@@ -40,7 +40,7 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             name="languages"
             label={t('business.listing.profile.language')}
             options={languages}
-            labelProp="descr"
+            labelProp="description"
             valueProp="id"
             multiple
             as={SelectField}

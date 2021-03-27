@@ -21,7 +21,7 @@ export default function useSearch() {
       }))));
     ajaxService.get(Backend.COMMONS_LANGUAGES)
       .then(res => setLanguages(res.data.map(lang => ({
-        label: lang.descr,
+        label: lang.description,
         value: lang.code,
       }))));
   }, [t]);

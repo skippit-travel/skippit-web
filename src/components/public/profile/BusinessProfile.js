@@ -130,7 +130,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               </InfoItemSC>
               <InfoItemSC>
                 <span>{`${t('public.profile.speaks')}:`}</span>
-                <span>{profile?.languages?.map(lang => lang.descr)?.join(', ')}</span>
+                <span>{profile?.languages?.map(lang => lang.description)?.join(', ')}</span>
               </InfoItemSC>
               <InfoItemSC>
                 <span>{`${t('public.profile.travels')}:`}</span>

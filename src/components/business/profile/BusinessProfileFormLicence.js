@@ -42,7 +42,7 @@ function getQualification({ id, key, licenceType, licence, other }, licences) {
   return licence
     ? licences
       ?.filter(l => l.id === licence)
-      ?.map(l => ({ key: id ?? key, type: licenceType, description: l.descr }))
+      ?.map(l => ({ key: id ?? key, type: licenceType, description: l.description }))
       ?.[0]
     : { key: id ?? key, description: other };
 }

@@ -3,6 +3,7 @@ const ROUTES = {
   SETTINGS_PERSONAL: '/settings/personal',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
+  CMS_LANGUAGES: '/cms/languages',
   CMS_AREAS: '/cms/areas',
   CMS_AREA_GROUPS: '/cms/area-groups',
   CMS_LICENCES: '/cms/licences',
