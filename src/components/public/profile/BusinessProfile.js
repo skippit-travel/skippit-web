@@ -196,7 +196,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                 profile?.qualifications?.map(qualification => (
                   <DetailsSectionItemSC key={qualification.id}>
                     <ChevronRight />
-                    {qualification.licence?.descr ?? qualification.other}
+                    {qualification.licence?.description ?? qualification.other}
                   </DetailsSectionItemSC>
                 ))
               }
