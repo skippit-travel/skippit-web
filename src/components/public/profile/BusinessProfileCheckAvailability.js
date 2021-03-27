@@ -23,6 +23,32 @@ const AddDatesSC = styled.span`
   color: ${props => props.theme.palette.primary.light};
   font-style: italic;
 `;
+const DateRangeInputSC = styled(DateRangeInput)`
+  .MuiDateRangePickerDay-notSelectedDate {
+    && {
+      position: relative;
+    }
+    &:not(.MuiDateRangePickerDay-dayInsideRangeInterval) {
+      &:not(.Mui-disabled) {
+        &:after {
+          content: '';
+          width: 4px;
+          height: 4px;
+          background: green;
+          border-radius: 50%;
+          position: absolute;
+          bottom: 5px;
+          left: calc(50% - 2px);
+        }
+        &:hover {
+          &:after {
+            bottom: 4px;
+          }
+        }
+      }
+    }
+  }
+`;
 const NotAvailableSC = styled.div`
   margin-top: ${props => props.theme.space.small};
   font-weight: 600;
@@ -75,7 +101,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
           <AddDatesSC>Add dates for prices</AddDatesSC>
         )
       }
-      <DateRangeInput
+      <DateRangeInputSC
         value={[
           from ? new Date(from) : null,
           to ? new Date(to) : null,
