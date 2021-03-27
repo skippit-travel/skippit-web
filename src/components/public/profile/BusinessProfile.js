@@ -155,7 +155,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                 profile?.languages?.map(language => (
                   <DetailsSectionItemSC key={language.id}>
                     <ChevronRight />
-                    {language.descr}
+                    {language.description}
                   </DetailsSectionItemSC>
                 ))
               }
