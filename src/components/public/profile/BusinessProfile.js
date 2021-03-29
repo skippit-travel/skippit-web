@@ -42,8 +42,8 @@ const PhotoSC = styled.img`
   object-fit: cover;
   border-radius: 44px;
   ${mediaQueries.desktop`
-    width: 160px;
-    height: 160px;
+    width: 125px;
+    height: 125px;
   `}
 `;
 const InfoSC = styled.div`
@@ -53,7 +53,7 @@ const InfoSC = styled.div`
   gap: ${props => props.theme.space.xxsmall};
   padding: ${props => props.theme.space.small} ${props => props.theme.space.xxsmall};
   ${mediaQueries.desktop`
-    padding: ${props => props.theme.space.xsmall} 0;
+    padding: ${props => props.theme.space.xxsmall} 0;
   `}
 `;
 const InfoTopSC = styled.div`
@@ -129,16 +129,11 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                 <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
               </InfoItemSC>
               <InfoItemSC>
-                <span>{`${t('public.profile.speaks')}:`}</span>
-                <span>{profile?.languages?.map(lang => lang.description)?.join(', ')}</span>
-              </InfoItemSC>
-              <InfoItemSC>
-                <span>{`${t('public.profile.travels')}:`}</span>
-                <span>{profile?.areaGroups?.map(areaGroup => t(areaGroup.code))?.join(', ')}</span>
-              </InfoItemSC>
-              <InfoItemSC>
                 <span>{`${t('public.profile.member.since')}:`}</span>
                 <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
+              </InfoItemSC>
+              <InfoItemSC>
+                <span>Usually responds withing 5 hours</span>
               </InfoItemSC>
             </InfoBottomSC>
           </InfoSC>
@@ -162,6 +157,19 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
             </ul>
           </DetailsSectionSC>
           <DetailsSectionSC>
+            <DetailsSectionTitleSC>{t('public.profile.licence-types')}</DetailsSectionTitleSC>
+            <ul>
+              {
+                profile?.licenceTypes?.map(type => (
+                  <DetailsSectionItemSC key={type}>
+                    <ChevronRight />
+                    {t(type)}
+                  </DetailsSectionItemSC>
+                ))
+              }
+            </ul>
+          </DetailsSectionSC>
+          <DetailsSectionSC>
             <DetailsSectionTitleSC>{t('public.profile.travels')}</DetailsSectionTitleSC>
             <ul>
               {
@@ -176,19 +184,6 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
           </DetailsSectionSC>
         </DetailsSC>
         <DetailsSC>
-          <DetailsSectionSC>
-            <DetailsSectionTitleSC>{t('public.profile.licence-types')}</DetailsSectionTitleSC>
-            <ul>
-              {
-                profile?.licenceTypes?.map(type => (
-                  <DetailsSectionItemSC key={type}>
-                    <ChevronRight />
-                    {t(type)}
-                  </DetailsSectionItemSC>
-                ))
-              }
-            </ul>
-          </DetailsSectionSC>
           <DetailsSectionSC>
             <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
             <ul>
