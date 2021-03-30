@@ -72,6 +72,7 @@ const Gallery = ({ height, images }) => {
         isOpen && (
           <Lightbox
             enableZoom={false}
+            imagePadding={70}
             mainSrc={images[index]}
             nextSrc={images[(index + 1) % images.length]}
             prevSrc={images[(index + images.length - 1) % images.length]}
