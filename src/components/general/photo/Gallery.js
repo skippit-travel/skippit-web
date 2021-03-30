@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useMemo, useReducer } from 'react';
+import { useEffect, useMemo, useReducer } from 'react';
 import Lightbox from 'react-image-lightbox';
 import useWindowSize from 'hooks/general/useWindowSize';
 import Masonry from 'components/general/Masonry';
@@ -44,6 +44,10 @@ const Gallery = ({ height, images }) => {
   const open = openIndex => () => dispatch({ type: 'open', payload: { index: openIndex, isOpen: true } });
   const goTo = gotoIndex => () => dispatch({ type: 'index', payload: gotoIndex });
 
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+  }, [isOpen]);
+
   return (
     <ContainerSC height={height}>
       <Masonry columns={columns} forceHeight>
@@ -67,6 +71,7 @@ const Gallery = ({ height, images }) => {
       {
         isOpen && (
           <Lightbox
+            enableZoom={false}
             mainSrc={images[index]}
             nextSrc={images[(index + 1) % images.length]}
             prevSrc={images[(index + images.length - 1) % images.length]}
