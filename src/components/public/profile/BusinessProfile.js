@@ -5,12 +5,21 @@ import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import ChevronRight from '@material-ui/icons/ChevronRight';
 import Rating from 'components/general/Rating';
+import Gallery from 'components/general/photo/Gallery';
 import Typography from 'components/general/typography/Typography';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import styled from 'styled-components';
 import mediaQueries from 'utils/media-queries';
 
 const userPlaceholder = '/img/user-placeholder-160.png';
+
+const images = [
+  'https://placekitten.com/1500/500',
+  'https://placekitten.com/1500/1500',
+  'https://placekitten.com/4000/3000',
+  'https://placekitten.com/800/1200',
+  'https://placekitten.com/400/1000',
+];
 
 const ProfileSC = styled.div`
   width: 100%;
@@ -142,6 +151,11 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
           <DetailsSectionTitleSC>{t('public.profile.about')}</DetailsSectionTitleSC>
           {profile.bio}
         </ProfileBioSC>
+        <DetailsSC>
+          <DetailsSectionSC>
+            <Gallery images={images} />
+          </DetailsSectionSC>
+        </DetailsSC>
         <DetailsSC>
           <DetailsSectionSC>
             <DetailsSectionTitleSC>{t('public.profile.speaks')}</DetailsSectionTitleSC>
