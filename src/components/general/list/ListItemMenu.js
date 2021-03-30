@@ -16,6 +16,8 @@ const MenuIconSC = styled(MoreVertIcon)`
 `;
 const MenuSC = styled(DropDownMenu)`
   top: calc(100% + 5px);
+  right: -2px;
+  z-index: 99;
 `;
 
 const ListItemMenu = ({ children, className }) => {
