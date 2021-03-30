@@ -52,11 +52,11 @@ const Gallery = ({ height, images }) => {
     <ContainerSC height={height}>
       <Masonry columns={columns} forceHeight>
         {
-          images.map(image => (
+          images.map((image, i) => (
             <ImageButtonSC
               key={image}
               type="button"
-              onClick={open(0)}
+              onClick={open(i)}
             >
               <ImageSC
                 width={200}
