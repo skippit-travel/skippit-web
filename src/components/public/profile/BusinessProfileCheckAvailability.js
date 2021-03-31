@@ -8,11 +8,13 @@ import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import styled from 'styled-components';
 
 const CheckAvailabilitySC = styled.div`
+  display: none;
   padding: ${props => props.theme.space.small};
   border-radius: ${props => props.theme.border.radius.primary};
   border: 1px solid ${props => props.theme.border.color.primary};
   box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
   ${(props) => props.theme.breakpoints.desktop`
+    display: block;
     width: 350px;
     position: fixed;
   `}
@@ -98,7 +100,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
     <CheckAvailabilitySC>
       {
         !offer && (
-          <AddDatesSC>Add dates for prices</AddDatesSC>
+          <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
         )
       }
       <DateRangeInputSC
@@ -111,20 +113,8 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         onChange={onRangeChange}
       />
       {
-        !requireApproval && (
-          <SubmitButtonSC
-            type="button"
-            color="primary"
-            variant="contained"
-            onClick={onBook}
-          >
-            Book
-          </SubmitButtonSC>
-        )
-      }
-      {
         offer?.eurocents === 0 && (
-          <NotAvailableSC>Not available</NotAvailableSC>
+          <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
         )
       }
       {
@@ -139,6 +129,18 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         )
       }
       {
+        !requireApproval && (
+          <SubmitButtonSC
+            type="button"
+            color="primary"
+            variant="contained"
+            onClick={onBook}
+          >
+            {t('public.profile.availability.book')}
+          </SubmitButtonSC>
+        )
+      }
+      {
         requireApproval && (
           <SubmitButtonSC
             type="button"
@@ -146,7 +148,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
             variant="contained"
             onClick={onBook}
           >
-            Request to Book
+            {t('public.profile.availability.request')}
           </SubmitButtonSC>
         )
       }

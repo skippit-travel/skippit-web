@@ -184,7 +184,11 @@ export default {
   'public.profile.qualifications': 'Qualifications',
   'public.profile.contact.ask': 'Ask something',
   'public.profile.contact': 'Contact',
+  'public.profile.availability.add-dates': 'Add dates for prices',
+  'public.profile.availability.not-available': 'Not available',
+  'public.profile.availability.book': 'Book',
+  'public.profile.availability.request': 'Request to Book',
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
-  // 'public.profile.type.': '',
-  // 'public.profile.type.': '',
+  [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
+  [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
 };

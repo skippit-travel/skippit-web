@@ -8,6 +8,7 @@ import Rating from 'components/general/Rating';
 import Gallery from 'components/general/photo/Gallery';
 import Typography from 'components/general/typography/Typography';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
+import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
 import mediaQueries from 'utils/media-queries';
 
@@ -215,6 +216,16 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
       </MainSC>
       <AsideSC>
         <BusinessProfileCheckAvailability
+          id={profile.id}
+          from={from}
+          to={to}
+          availableDates={availableDates}
+          offer={offer}
+          requireApproval={profile.requireApproval}
+          onBook={onBook}
+          t={t}
+        />
+        <BusinessProfileCheckAvailabilityMobile
           id={profile.id}
           from={from}
           to={to}
