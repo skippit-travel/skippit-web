@@ -1,5 +1,5 @@
-import AlertMUI from '@material-ui/lab/Alert';
 import PropTypes from 'prop-types';
+import AlertMUI from '@material-ui/core/Alert';
 
 const Alert = ({
   severity,
@@ -12,6 +12,7 @@ const Alert = ({
 
 Alert.propTypes = {
   severity: PropTypes.oneOf(['error', 'warning', 'info', 'success']),
+  children: PropTypes.node.isRequired,
 };
 
 Alert.defaultProps = {
