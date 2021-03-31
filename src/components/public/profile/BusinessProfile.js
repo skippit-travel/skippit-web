@@ -1,19 +1,22 @@
 import PropTypes from 'prop-types';
+import dynamic from 'next/dynamic';
 import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import ChevronRight from '@material-ui/icons/ChevronRight';
 import Rating from 'components/general/Rating';
-import Gallery from 'components/general/photo/Gallery';
 import Typography from 'components/general/typography/Typography';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
 import mediaQueries from 'utils/media-queries';
 
+const ChevronRight = dynamic(import('@material-ui/icons/ChevronRight'));
+const Gallery = dynamic(import('components/general/photo/Gallery'));
+
 const userPlaceholder = '/img/user-placeholder-160.png';
 
+// TODO: Replace with actual user uploaded photos (when implemented)
 const images = [
   'https://placekitten.com/1500/500',
   'https://placekitten.com/1500/1500',
