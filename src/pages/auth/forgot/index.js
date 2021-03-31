@@ -4,12 +4,12 @@ import { withAuthRedirect } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import { Formik } from 'formik';
 import Button from 'components/general/button';
+import Alert from 'components/general/alert/Alert';
 import { TextField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import Typography from 'components/general/typography/Typography';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
-import Typography from 'components/general/typography/Typography';
-import Alert from 'components/general/alert/Alert';
 
 const LoginSC = styled.div`
   width: 100%;
@@ -17,7 +17,11 @@ const LoginSC = styled.div`
     width: 500px;
   `}
 `;
-
+const FormSC = styled(AuthForm)`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.small};
+`;
 const NotificationSC = styled.div`
   margin: 2em 0;
 `;
@@ -52,7 +56,7 @@ function ForgotPasswordPage() {
             >
               {
                 ({ handleSubmit }) => (
-                  <AuthForm onSubmit={handleSubmit}>
+                  <FormSC onSubmit={handleSubmit}>
                     <TextField
                       type="email"
                       name="username"
@@ -64,7 +68,7 @@ function ForgotPasswordPage() {
                     <AuthFormActions>
                       <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.forgot.submit')}</Button>
                     </AuthFormActions>
-                  </AuthForm>
+                  </FormSC>
                 )
               }
             </Formik>

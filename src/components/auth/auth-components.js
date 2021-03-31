@@ -15,6 +15,4 @@ const AuthFormActions = styled.div`
   }
 `;
 
-
-
 export { AuthForm, AuthFormActions };

@@ -17,6 +17,11 @@ const LoginSC = styled.div`
     width: 500px;
   `}
 `;
+const FormSC = styled(AuthForm)`
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.small};
+`;
 
 function validate(values) {
   const errors = {};
@@ -54,7 +59,7 @@ function ForgotPasswordChangePage() {
             >
               {
                 ({ handleSubmit }) => (
-                  <AuthForm onSubmit={handleSubmit}>
+                  <FormSC onSubmit={handleSubmit}>
                     <PasswordField
                       type="password"
                       name="passwordNew"
@@ -76,7 +81,7 @@ function ForgotPasswordChangePage() {
                         {t('auth.forgot.change.submit')}
                       </Button>
                     </AuthFormActions>
-                  </AuthForm>
+                  </FormSC>
                 )
               }
             </Formik>
