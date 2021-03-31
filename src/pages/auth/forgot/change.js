@@ -5,11 +5,12 @@ import { withAuthRedirect } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import { Formik } from 'formik';
 import Button from 'components/general/button';
+import Alert from 'components/general/alert/Alert';
 import { PasswordField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import Typography from 'components/general/typography/Typography';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
-import Typography from 'components/general/typography/Typography';
 
 const LoginSC = styled.div`
   width: 100%;
@@ -22,10 +23,14 @@ const FormSC = styled(AuthForm)`
   flex-direction: column;
   gap: ${({ theme }) => theme.space.small};
 `;
+const NotificationSC = styled.div`
+  margin: 2em 0;
+`;
 
 function validate(values) {
   const errors = {};
   if (!values.passwordNew) errors.passwordNew = 'Enter new password!';
+  else if (values.passwordNew.length < 8) errors.passwordNew = 'Password should be at least 8 characters';
   if (!values.passwordRepeat) errors.passwordRepeat = 'Enter new password again!';
   if (values.passwordNew && values.passwordRepeat && values.passwordNew !== values.passwordRepeat) {
     errors.passwordRepeat = 'Passwords do not match';
@@ -89,9 +94,9 @@ function ForgotPasswordChangePage() {
         }
         {
           success && (
-            <div>
-              <p>{t('auth.forgot.change.success')}</p>
-            </div>
+            <NotificationSC>
+              <Alert severity="info">{t('auth.forgot.change.success')}</Alert>
+            </NotificationSC>
           )
         }
       </LoginSC>
