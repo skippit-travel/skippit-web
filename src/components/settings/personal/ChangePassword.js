@@ -10,6 +10,18 @@ const PasswordFieldSC = styled(PasswordField)`
   width: 100%;
 `;
 
+function validate(values) {
+  const errors = {};
+  if (!values.passwordOld) errors.passwordOld = 'Enter old password!';
+  if (!values.passwordNew) errors.passwordNew = 'Enter new password!';
+  else if (values.passwordNew.length < 8) errors.passwordNew = 'Password should be at least 8 characters';
+  if (!values.passwordRepeat) errors.passwordRepeat = 'Enter new password again!';
+  if (values.passwordNew && values.passwordRepeat && values.passwordNew !== values.passwordRepeat) {
+    errors.passwordRepeat = 'Passwords do not match';
+  }
+  return errors;
+}
+
 const ChangePassword = ({ lastChanged, onSubmit, t }) => {
   const [editing, setEditing] = useState(false);
   return (
@@ -34,10 +46,11 @@ const ChangePassword = ({ lastChanged, onSubmit, t }) => {
         editing && (
           <Formik
             initialValues={{
-              passwordPrev: '',
+              passwordOld: '',
               passwordNew: '',
               passwordRepeat: '',
             }}
+            validate={validate}
             onSubmit={values => onSubmit(values, setEditing)}
             onReset={() => setEditing(false)}
           >
@@ -45,7 +58,7 @@ const ChangePassword = ({ lastChanged, onSubmit, t }) => {
               <Form>
                 <PasswordFieldSC
                   type="password"
-                  name="passwordPrev"
+                  name="passwordOld"
                   label={t('settings.change.password.old')}
                   placeholder={t('settings.change.password.old')}
                 />
