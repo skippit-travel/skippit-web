@@ -40,7 +40,7 @@ function Login() {
   const { t } = useI18n();
   const [response, setResponse] = useState(undefined);
   const [errorMessage, setErrorMessage] = useState('');
-  const { facebookLogin, twitterRedirect, onGoogleLogin } = useSocialAuth({});
+  const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({});
 
   async function onSubmit(values) {
     try {
@@ -54,7 +54,7 @@ function Login() {
 
   async function onFacebookLogin(token) {
     try {
-      await facebookLogin(token);
+      await facebookSuccess(token);
       setResponse('success');
     } catch (err) {
       setResponse('failure');
@@ -105,7 +105,7 @@ function Login() {
         </Formik>
         <FacebookLogin scope="email" onSuccess={onFacebookLogin} />
         <TwitterLogin onClick={twitterRedirect} />
-        <GoogleLogin onClick={onGoogleLogin} />
+        <GoogleLogin onClick={googleRedirect} />
       </LoginSC>
     </LayoutDefault>
   );

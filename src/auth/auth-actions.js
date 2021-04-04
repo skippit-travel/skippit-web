@@ -1,7 +1,7 @@
 import axios from 'axios';
 import qs from 'query-string';
 import { AuthUtils } from 'auth';
-import { Backend } from 'actions';
+import { ajaxService, Backend } from 'actions';
 import { OAuthClientId, OAuthClientSecret } from 'utils/env-vars';
 import { loadingService } from 'components/general/loading';
 
@@ -58,4 +58,20 @@ export function logout() {
   };
   return axios.post(Backend.TOKEN_REVOKE.url, null, { headers })
     .then(() => AuthUtils.logout());
+}
+
+//
+// Social Authentication
+//
+export function facebookLogin(data, context = 'login') {
+  return ajaxService.post(Backend.OAUTH_FACEBOOK, data, { params: context })
+    .then(res => AuthUtils.load(res.data));
+}
+export function twitterLogin(data, context = 'login') {
+  return ajaxService.post(Backend.OAUTH_TWITTER, data, { params: context })
+    .then(res => AuthUtils.load(res.data));
+}
+export function googleLogin(data, context = 'login') {
+  return ajaxService.post(Backend.OAUTH_GOOGLE, data, { params: context })
+    .then(res => AuthUtils.load(res.data));
 }

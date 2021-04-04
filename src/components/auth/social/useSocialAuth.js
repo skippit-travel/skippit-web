@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import Role from 'auth/Role';
-import AuthUtils from 'auth/AuthUtils';
 import { Backend, ajaxService } from 'actions';
+import { facebookLogin } from 'auth/auth-actions';
 
 export default function useSocialAuth({ context = 'login', roles = [Role.USER] }) {
   const router = useRouter();
@@ -9,9 +9,8 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   //
   // Facebook Login
   //
-  function facebookLogin(token) {
-    return ajaxService.post(Backend.OAUTH_FACEBOOK, { roles, fbAccessToken: token }, { params: 'connect' })
-      .then(res => AuthUtils.load(res.data));
+  function facebookSuccess(token) {
+    return facebookLogin({ roles, fbAccessToken: token });
   }
 
   //
@@ -34,7 +33,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   //
   // Google Login
   //
-  function onGoogleLogin() {
+  function googleRedirect() {
     return ajaxService.post(Backend.OAUTH_GOOGLE_URL, { context })
       .then(res => {
         localStorage.setItem('authRoles', JSON.stringify(roles));
@@ -46,5 +45,5 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
       });
   }
 
-  return { facebookLogin, twitterRedirect, onGoogleLogin };
+  return { facebookSuccess, twitterRedirect, googleRedirect };
 }

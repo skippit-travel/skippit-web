@@ -1,6 +1,8 @@
 const ROUTES = {
+  HOME: '/',
   SETTINGS: '/settings',
   SETTINGS_PERSONAL: '/settings/personal',
+  SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
   CMS_LANGUAGES: '/cms/languages',
