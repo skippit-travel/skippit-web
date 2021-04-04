@@ -10,6 +10,11 @@ export default class Backend {
   static TOKEN																				= { url: `${Globals.OAUTH_URL}/token` };
   static TOKEN_REVOKE 																= { url: `${Globals.OAUTH_URL}/token/revoke` };
   static FORGOT_PASSWORD															= { url: `${Globals.OAUTH_URL}/forgot` };
+  static OAUTH_FACEBOOK		  													= { url: `${Globals.OAUTH_URL}/facebook` };
+  static OAUTH_TWITTER		  													= { url: `${Globals.OAUTH_URL}/twitter` };
+  static OAUTH_TWITTER_URL  													= { url: `${Globals.OAUTH_URL}/twitter/url` };
+  static OAUTH_GOOGLE 		  													= { url: `${Globals.OAUTH_URL}/google` };
+  static OAUTH_GOOGLE_URL	  													= { url: `${Globals.OAUTH_URL}/google/url` };
 
 	//
 	// CMS

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { accessToken, withAuthRedirect } from 'auth';
 import { Formik } from 'formik';
@@ -6,10 +6,14 @@ import Link from 'next/link';
 import Button from 'components/general/button';
 import { TextField, PasswordField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
-import styled from 'styled-components';
-import Typography from 'components/general/typography/Typography';
 import Alert from 'components/general/alert/Alert';
+import Typography from 'components/general/typography/Typography';
+import FacebookLogin from 'components/auth/social/facebook/FacebookLogin';
+import TwitterLogin from 'components/auth/social/twitter/TwitterLogin';
+import GoogleLogin from 'components/auth/social/google/GoogleLogin';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
+import useSocialAuth from 'components/auth/social/useSocialAuth';
+import styled from 'styled-components';
 
 const LoginSC = styled.div`
   width: 100%;
@@ -36,8 +40,9 @@ function Login() {
   const { t } = useI18n();
   const [response, setResponse] = useState(undefined);
   const [errorMessage, setErrorMessage] = useState('');
+  const { facebookLogin, twitterRedirect, onGoogleLogin } = useSocialAuth({});
 
-  const onSubmit = useCallback(async (values) => {
+  async function onSubmit(values) {
     try {
       await accessToken(values.username, values.password);
       setResponse('success');
@@ -45,7 +50,17 @@ function Login() {
       setResponse('failure');
       setErrorMessage(err.response.data.error_description);
     }
-  }, []);
+  }
+
+  async function onFacebookLogin(token) {
+    try {
+      await facebookLogin(token);
+      setResponse('success');
+    } catch (err) {
+      setResponse('failure');
+      setErrorMessage(err.response.data.error_description);
+    }
+  }
 
   return (
     <LayoutDefault>
@@ -88,6 +103,9 @@ function Login() {
             )
           }
         </Formik>
+        <FacebookLogin scope="email" onSuccess={onFacebookLogin} />
+        <TwitterLogin onClick={twitterRedirect} />
+        <GoogleLogin onClick={onGoogleLogin} />
       </LoginSC>
     </LayoutDefault>
   );

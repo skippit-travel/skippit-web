@@ -1,2 +1,5 @@
 export const OAuthClientId = process.env.NEXT_PUBLIC_OAUTH2_CLIENT_ID;
 export const OAuthClientSecret = process.env.NEXT_PUBLIC_OAUTH2_CLIENT_SECRET;
+export const FacebookAppId = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_APP_ID;
+export const FacebookAPIVersion = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_API_VERSION;
+export const FacebookSDKLanguage = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_SDK_LANGUAGE;
