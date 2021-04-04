@@ -45,7 +45,6 @@ function Login() {
   async function onSubmit(values) {
     try {
       await accessToken(values.username, values.password);
-      setResponse('success');
     } catch (err) {
       setResponse('failure');
       setErrorMessage(err.response.data.error_description);
@@ -55,7 +54,6 @@ function Login() {
   async function onFacebookLogin(token) {
     try {
       await facebookSuccess(token);
-      setResponse('success');
     } catch (err) {
       setResponse('failure');
       setErrorMessage(err.response.data.error_description);
