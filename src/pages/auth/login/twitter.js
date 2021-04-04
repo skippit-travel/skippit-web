@@ -7,18 +7,24 @@ import useTwitterLanding from 'components/auth/social/twitter/useTwitterLanding'
 
 const AuthTwitterLoginLanding = () => {
   const router = useRouter();
-  const data = useTwitterLanding(router);
+  const {
+    denied,
+    authFrom,
+    roles,
+    token,
+    tokenSecret,
+    oauthToken,
+    oauthVerifier,
+  } = useTwitterLanding(router);
 
   useEffect(() => {
-    const { authFrom, denied, ...other } = data;
-    if (!denied) {
-      twitterLogin(other);
-    } else {
-      router.push(authFrom ?? ROUTES.HOME);
+    if (!denied && roles?.length && token && tokenSecret && oauthToken && oauthVerifier) {
+      twitterLogin({ roles, token, tokenSecret, oauthToken, oauthVerifier })
+        .then(() => router.push(authFrom ?? ROUTES.HOME));
     }
-  }, [data, router]);
+  }, []);
 
-  if (data.denied) {
+  if (denied) {
     return (
       <LayoutDefault>
         <div>An error occurred while trying to login with Twitter.</div>

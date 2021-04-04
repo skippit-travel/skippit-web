@@ -24,7 +24,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
         localStorage.setItem('twitterTokenSecret', res.data.tokenSecret);
         const authFrom = router.query.from;
         if (authFrom) {
-          localStorage.setItem('authFrom', JSON.stringify(authFrom));
+          localStorage.setItem('authFrom', authFrom);
         }
         window.location.href = res.data.authUrl;
       });
@@ -39,7 +39,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
         localStorage.setItem('authRoles', JSON.stringify(roles));
         const authFrom = router.query.from;
         if (authFrom) {
-          localStorage.setItem('authFrom', JSON.stringify(authFrom));
+          localStorage.setItem('authFrom', authFrom);
         }
         window.location.href = res.data;
       });

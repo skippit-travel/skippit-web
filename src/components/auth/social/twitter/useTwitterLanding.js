@@ -6,11 +6,12 @@ export default function useTwitterLanding(router) {
   const tokenSecret = localStorage.getItem('twitterTokenSecret');
 
   localStorage.removeItem('authRoles');
+  localStorage.removeItem('authFrom');
   localStorage.removeItem('twitterToken');
   localStorage.removeItem('twitterTokenSecret');
 
   return {
-    roles,
+    roles: JSON.parse(roles),
     authFrom,
     token,
     tokenSecret,

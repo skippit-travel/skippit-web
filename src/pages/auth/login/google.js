@@ -7,18 +7,16 @@ import useGoogleLanding from 'components/auth/social/google/useGoogleLanding';
 
 const AuthGoogleLoginLanding = () => {
   const router = useRouter();
-  const data = useGoogleLanding(router);
+  const { error, authFrom, roles, authenticationCode } = useGoogleLanding(router);
 
   useEffect(() => {
-    const { error, authFrom, ...other } = data;
-    if (!error) {
-      googleLogin(other);
-    } else {
-      router.push(authFrom ?? ROUTES.HOME);
+    if (!error && roles?.length && authenticationCode) {
+      googleLogin({ roles, authenticationCode })
+        .then(() => router.push(authFrom ?? ROUTES.HOME));
     }
-  }, [data, router]);
+  }, []);
 
-  if (data.error) {
+  if (error) {
     return (
       <LayoutDefault>
         <div>An error occurred while trying to login with Google.</div>

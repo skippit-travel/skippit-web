@@ -7,7 +7,7 @@ export default function useGoogleLanding(router) {
   localStorage.removeItem('authFrom');
 
   return {
-    roles,
+    roles: JSON.parse(roles),
     authFrom,
     error,
     authenticationCode: code,
