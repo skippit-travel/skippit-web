@@ -34,7 +34,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   // Google Login
   //
   function googleRedirect() {
-    return ajaxService.post(Backend.OAUTH_GOOGLE_URL, { context })
+    return ajaxService.post(Backend.OAUTH_GOOGLE_URL, null, { params: { context } })
       .then(res => {
         localStorage.setItem('authRoles', JSON.stringify(roles));
         const authFrom = router.query.from;
