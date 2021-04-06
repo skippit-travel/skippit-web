@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { useRef, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { Formik, Form, FieldArray } from 'formik';
-import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
 import Button, { LinkButton } from 'components/general/button';
 import AddIcon from '@material-ui/icons/Add';
@@ -79,7 +78,7 @@ const validate = values => {
   return errors;
 };
 
-const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLocaleChange }) => {
+const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleChange }) => {
   const context = useRef();
   const router = useRouter();
 
@@ -197,7 +196,6 @@ const EmailTemplateTest = ({ title, back, locales, initialValues, onSubmit, onLo
 
 EmailTemplateTest.propTypes = {
   title: PropTypes.string.isRequired,
-  back: PropTypes.string.isRequired,
   locales: PropTypes.arrayOf(PropTypes.shape({
     label: PropTypes.string.isRequired,
     value: PropTypes.string.isRequired,
