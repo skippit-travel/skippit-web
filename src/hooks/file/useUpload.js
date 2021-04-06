@@ -7,11 +7,11 @@ export default function useUpload() {
     formData.append('ownerType', ownerType);
     if (owner) formData.append('owner', owner);
     files.forEach(file => formData.append('files', file));
-    return ajaxService.post(Backend.MEDIA_UPLOAD, formData);
+    return ajaxService.post(Backend.MEDIA, formData);
   }
 
   function onDelete(id) {
-    return ajaxService.delete(Backend.MEDIA_UPLOAD, id);
+    return ajaxService.delete(Backend.MEDIA, id);
   }
 
   return {
