@@ -22,17 +22,12 @@ const HeaderContainerSC = styled.div`
 const FooterSc = styled(Footer)``;
 const MainSc = styled.main`
   flex: 1;
-  padding: 2em 1em;
   display: flex;
   flex-direction: column;
-  //justify-content: center;
   align-items: center;
   width: 100%;
   max-width: ${props => props.theme.width.desktop};
   margin: 0 auto;
-  ${(props) => props.theme.breakpoints.tablet`
-    padding: 2em;
-  `}
 `;
 
 const LayoutDefault = ({ title, className, children }) => {
