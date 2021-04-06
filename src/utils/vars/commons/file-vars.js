@@ -1,4 +1,5 @@
 export const UploadType = {
+  USER: 'USER',
   PROFILE: 'PROFILE',
   LICENCE: 'LICENCE',
   CV: 'CV',
