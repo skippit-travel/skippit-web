@@ -6,31 +6,32 @@ import styled from 'styled-components';
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 const ContainerSC = styled.div`
-  margin-bottom: ${props => props.theme.space.medium};
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: ${({ theme }) => theme.space.xxxlarge};
   outline: none;
+  ${({ theme }) => theme.breakpoints.tablet`
+    flex-direction: row;
+    gap: ${theme.space.medium};
+  `}
 `;
 const ImgSC = styled.img`
-  margin-right: ${props => props.theme.space.medium};
   width: 105px;
   height: 105px;
   object-fit: cover;
-  border-radius: 44px;
-`;
-const UploadButtonSC = styled(Button)`
-`;
-const DeleteButtonSC = styled(Button)`
-  margin-left: ${props => props.theme.space.small};
+  border-radius: 35px;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 15%);
 `;
 
-const ProfileListingPhoto = ({ value, onUpload, onDelete, t }) => {
+const UploadPhoto = ({ value, onUpload, onDelete, t }) => {
   const { getRootProps, getInputProps, open } = useDropzone({
     onDrop: onUpload,
     onDrag: false,
     noClick: true,
     accept: ['.jpeg', '.jpg', '.png'],
   });
+
   return (
     <ContainerSC {...getRootProps()}>
       <input {...getInputProps()} />
@@ -40,28 +41,29 @@ const ProfileListingPhoto = ({ value, onUpload, onDelete, t }) => {
         src={value ?? userPlaceholder}
         alt={t('business.listing.profile.photo.alt')}
       />
-      <UploadButtonSC variant="contained" color="primary" onClick={open}>
+      <Button variant="contained" color="primary" onClick={open}>
         {t('business.listing.profile.photo.upload')}
-      </UploadButtonSC>
+      </Button>
       {
         value && (
-          <DeleteButtonSC variant="contained" color="secondary" onClick={onDelete}>
+          <Button variant="contained" color="secondary" onClick={onDelete}>
             {t('business.listing.profile.photo.delete')}
-          </DeleteButtonSC>
+          </Button>
         )
       }
     </ContainerSC>
   );
 };
 
-ProfileListingPhoto.propTypes = {
+UploadPhoto.propTypes = {
   value: PropTypes.string,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
-ProfileListingPhoto.defaultProps = {
+
+UploadPhoto.defaultProps = {
   value: null,
 };
 
-export default ProfileListingPhoto;
+export default UploadPhoto;

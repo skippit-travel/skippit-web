@@ -59,7 +59,6 @@ const BusinessProfileListingPage = () => {
               profilePhotos: profile.profilePhotos,
             }}
             onUpload={onUpload}
-            onDelete={onDelete}
             onSubmit={onSubmit}
             t={t}
           />
@@ -86,4 +85,4 @@ const BusinessProfileListingPage = () => {
   );
 };
 
-export default withAuth(BusinessProfileListingPage, [Permission.BUSINESS_AUTHORITY]);
+export default withAuth(BusinessProfileListingPage, [Permission.BUSINESS]);

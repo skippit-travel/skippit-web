@@ -3,7 +3,6 @@ import { Permission, withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import cloneDeep from 'lodash/cloneDeep';
-import ROUTES from 'utils/vars/routes';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';
 
@@ -27,9 +26,11 @@ function transformValues(values) {
 function transformToFormFormat(test) {
   if (!test) return {};
   const testTmp = cloneDeep(test);
-  testTmp.params = testTmp.params.map(param => (param.value.constructor === Array)
-    ? ({ key: param.key, value: JSON.stringify(param.value) })
-    : param);
+  testTmp.params = testTmp.params.map(param => (
+    param.value.constructor === Array
+      ? ({ key: param.key, value: JSON.stringify(param.value) })
+      : param
+  ));
   return testTmp;
 }
 
@@ -39,7 +40,6 @@ const EmailTemplateTestWrapper = () => {
   const [title, setTitle] = useState(undefined);
   const [test, setTest] = useState(undefined);
   const [locales, setLocales] = useState([]);
-  const back = router.state?.from ?? ROUTES.CMS_EMAIL_TEMPLATES;
 
   const onLocaleChange = useCallback(locale => {
     setTitle(template?.translations?.[locale]?.subject);
@@ -79,7 +79,6 @@ const EmailTemplateTestWrapper = () => {
     <LayoutCms>
       <EmailTemplateTest
         title={title}
-        back={back}
         locales={locales}
         initialValues={test}
         onSubmit={onSubmit}

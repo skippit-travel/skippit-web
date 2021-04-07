@@ -21,4 +21,4 @@ const UsersPage = () => {
   );
 };
 
-export default withAuth(UsersPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(UsersPage, [Permission.ADMIN]);

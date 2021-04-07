@@ -11,7 +11,10 @@ const GRANT_TYPE_REFRESH_TOKEN = 'refresh_token';
 export function register(data) {
   loadingService.show();
   return axios.post(Backend.REGISTER.url, data)
-    .then(res => AuthUtils.load(res.data))
+    .then(res => {
+      AuthUtils.load(res.data);
+      return res;
+    })
     .catch(err => { throw err; })
     .finally(() => loadingService.hide());
 }

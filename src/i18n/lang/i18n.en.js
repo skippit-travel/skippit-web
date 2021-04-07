@@ -46,6 +46,17 @@ export default {
   //
 
   //
+  // Validations
+  //
+  'validation.error.email.invalid': 'Email does not have proper format',
+  'validation.error.email.null': 'Email is missing',
+  'validation.error.firstName.null': 'First name is missing',
+  'validation.error.lastName.null': 'Last name is missing',
+  'validation.error.password.null': 'Password is missing',
+  'validation.error.passwordRepeat.null': 'Password confirmation is missing',
+  'validation.error.terms.not-accepted': 'Terms are not accepted',
+
+  //
   // Auth
   //
   // Register
@@ -56,7 +67,9 @@ export default {
   'auth.register.lastName': 'Last name',
   'auth.register.password': 'Password',
   'auth.register.passwordRepeat': 'Repeat password',
+  'auth.register.acceptTerms': 'Accept terms and conditions',
   'auth.register.register': 'Register',
+  'auth.register.409': 'There is already an account with this email',
   // Login
   'auth.login.title': 'Sign In',
   'auth.login.email': 'Email',

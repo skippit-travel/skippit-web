@@ -43,4 +43,4 @@ const AreasPage = () => {
   );
 };
 
-export default withAuth(AreasPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(AreasPage, [Permission.ADMIN]);

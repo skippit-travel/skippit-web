@@ -8,4 +8,4 @@ const CmsDashboard = () => (
   </LayoutCms>
 );
 
-export default withAuth(CmsDashboard, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(CmsDashboard, [Permission.ADMIN]);

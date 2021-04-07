@@ -72,8 +72,8 @@ function Login() {
           onSubmit={onSubmit}
         >
           {
-            ({ handleSubmit }) => (
-              <AuthForm onSubmit={handleSubmit}>
+            () => (
+              <AuthForm>
                 <FieldSC
                   type="email"
                   name="username"

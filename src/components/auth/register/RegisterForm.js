@@ -3,7 +3,7 @@ import { Formik } from 'formik';
 import Button from 'components/general/button';
 import Alert from 'components/general/alert/Alert';
 import Typography from 'components/general/typography/Typography';
-import { PasswordField, TextField } from 'components/general/fields';
+import { TextField, PasswordField, CheckboxField } from 'components/general/fields';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 
@@ -13,12 +13,10 @@ const RegisterPageSC = styled.div`
     width: 500px;
   `}
 `;
-
 const FieldSC = styled.div`
   width: 100%;
   height: 85px;
 `;
-
 const ErrorSC = styled.div`
   margin-bottom: 1em;
 `;
@@ -29,7 +27,7 @@ const InitialValues = {
   lastName: '',
   password: '',
   passwordRepeat: '',
-  acceptTerms: true,
+  acceptTerms: false,
 };
 
 const validate = (values) => {
@@ -41,10 +39,14 @@ const validate = (values) => {
   if (!values.password) errors.password = 'Please choose a password!';
   else if (values.password.length < 8) errors.password = 'Password should be at least 8 characters';
   if (!values.passwordRepeat) errors.passwordRepeat = 'Please enter your password again!';
+  if (values.password && values.passwordRepeat && values.password !== values.passwordRepeat) {
+    errors.passwordRepeat = 'Passwords do not match';
+  }
+  if (!values.acceptTerms) errors.acceptTerms = 'Please accept terms and conditions';
   return errors;
 };
 
-const RegisterForm = ({ title, error, onSubmit, t }) => (
+const RegisterForm = ({ title, errors, onSubmit, t }) => (
   <RegisterPageSC>
     <Typography color="inherit" align="center" variant="h3" marked="center">{t(title)}</Typography>
     <Formik
@@ -53,8 +55,8 @@ const RegisterForm = ({ title, error, onSubmit, t }) => (
       onSubmit={onSubmit}
     >
       {
-        ({ handleSubmit }) => (
-          <AuthForm onSubmit={handleSubmit}>
+        ({ isSubmitting }) => (
+          <AuthForm>
             <FieldSC
               type="email"
               name="email"
@@ -94,15 +96,35 @@ const RegisterForm = ({ title, error, onSubmit, t }) => (
               autoComplete="new-password"
               as={PasswordField}
             />
+            <FieldSC
+              name="acceptTerms"
+              label={t('auth.register.acceptTerms')}
+              placeholder={t('auth.register.acceptTerms')}
+              variant="outlined"
+              as={CheckboxField}
+            />
             {
-              error && (
+              errors?.length && (
                 <ErrorSC>
-                  <Alert severity="error">{error}</Alert>
+                  {
+                    errors.map(error => (
+                      <Alert key={error} severity="error">{t(error)}</Alert>
+                    ))
+                  }
                 </ErrorSC>
               )
             }
             <AuthFormActions>
-              <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.register.register')}</Button>
+              <Button
+                type="submit"
+                variant="contained"
+                color="primary"
+                size="large"
+                fullWidth
+                disabled={isSubmitting}
+              >
+                {t('auth.register.register')}
+              </Button>
             </AuthFormActions>
           </AuthForm>
         )
@@ -113,8 +135,13 @@ const RegisterForm = ({ title, error, onSubmit, t }) => (
 
 RegisterForm.propTypes = {
   title: PropTypes.string.isRequired,
+  errors: PropTypes.arrayOf(PropTypes.string),
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
+};
+
+RegisterForm.defaultProps = {
+  errors: undefined,
 };
 
 export default RegisterForm;

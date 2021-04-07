@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 
 const Permission = {
-  ADMIN_AUTHORITY: 'ADMIN_AUTHORITY',
-  BUSINESS_AUTHORITY: 'BUSINESS_AUTHORITY',
-  USER_AUTHORITY: 'USER_AUTHORITY',
+  USER: 'USER_AUTHORITY',
+  ADMIN: 'ADMIN_AUTHORITY',
+  BUSINESS: 'BUSINESS_AUTHORITY',
 };
 
 const PermissionShape = PropTypes.string.isRequired;

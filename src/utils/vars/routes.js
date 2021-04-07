@@ -1,5 +1,6 @@
 const ROUTES = {
   HOME: '/',
+  REGISTER_PHOTO: '/register/photo',
   SETTINGS: '/settings',
   SETTINGS_PERSONAL: '/settings/personal',
   SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
@@ -13,6 +14,7 @@ const ROUTES = {
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',
   CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',
   CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
+  BUSINESS_PROFILE_LISTING_LICENCE: '/business/profile/listing/licence',
   PROFILES: '/profiles',
   PAYMENTS_BOOK_ACCOUNT: '/payments/book/profile',
   PAYMENTS_BANK: '/payments/bank',
