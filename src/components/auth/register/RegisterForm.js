@@ -39,6 +39,7 @@ const validate = (values) => {
   if (!values.lastName) errors.lastName = 'Please type your last name!';
   else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) errors.email = 'Invalid email address!';
   if (!values.password) errors.password = 'Please choose a password!';
+  else if (values.password.length < 8) errors.password = 'Password should be at least 8 characters';
   if (!values.passwordRepeat) errors.passwordRepeat = 'Please enter your password again!';
   return errors;
 };
