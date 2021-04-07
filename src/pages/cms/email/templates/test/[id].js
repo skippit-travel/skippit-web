@@ -89,4 +89,4 @@ const EmailTemplateTestWrapper = () => {
   );
 };
 
-export default withAuth(EmailTemplateTestWrapper, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(EmailTemplateTestWrapper, [Permission.ADMIN]);
