@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
+import { useAuthenticated } from 'auth';
+import Permission from 'auth/Permission';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
 import { SIZE, getImageUrl } from 'utils/file-utils';
@@ -78,11 +80,15 @@ const DoneSC = styled(Link)`
 `;
 
 const RegisterUploadPhotoPage = () => {
+  const { authorities } = useAuthenticated();
   const { t } = useI18n();
   const router = useRouter();
   const [photo, setPhoto] = useState();
   const { onUpload, onDelete } = useUpload();
-  const href = router.query.from ?? ROUTES.HOME;
+
+  const href = authorities.includes(Permission.BUSINESS)
+    ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
+    : router.query.from ?? ROUTES.HOME;
 
   function onUploadLocal(acceptedFiles) {
     onUpload({
@@ -109,7 +115,9 @@ const RegisterUploadPhotoPage = () => {
         />
         <ActionsSC>
           <SkipSC href={href}>Skip</SkipSC>
-          <DoneSC href={href}>Done</DoneSC>
+          {
+            photo && <DoneSC href={href}>Done</DoneSC>
+          }
         </ActionsSC>
       </ContainerSC>
     </ModalSC>

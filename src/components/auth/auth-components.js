@@ -1,6 +1,7 @@
 import styled from 'styled-components';
+import { Form } from 'formik';
 
-const AuthForm = styled.form`
+const AuthForm = styled(Form)`
   width: 100%;
   margin: 2em 0 auto;
   padding: 1em;

@@ -39,4 +39,4 @@ const LanguagesPage = () => {
   );
 };
 
-export default withAuth(LanguagesPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(LanguagesPage, [Permission.ADMIN]);

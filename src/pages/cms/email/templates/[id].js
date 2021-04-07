@@ -20,4 +20,4 @@ const EmailTemplateFormPage = () => {
   );
 };
 
-export default withAuth(EmailTemplateFormPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(EmailTemplateFormPage, [Permission.ADMIN]);
