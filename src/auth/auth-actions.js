@@ -33,7 +33,10 @@ export function accessToken(username, password) {
   });
   loadingService.show();
   return axios.post(Backend.TOKEN.url, data, { headers })
-    .then(res => AuthUtils.load(res.data))
+    .then(res => {
+      AuthUtils.load(res.data);
+      return res;
+    })
     .catch(err => { throw err; })
     .finally(() => loadingService.hide());
 }
@@ -68,13 +71,22 @@ export function logout() {
 //
 export function facebookLogin(data, context = 'login') {
   return ajaxService.post(Backend.OAUTH_FACEBOOK, data, { params: context })
-    .then(res => AuthUtils.load(res.data));
+    .then(res => {
+      AuthUtils.load(res.data);
+      return res;
+    });
 }
 export function twitterLogin(data, context = 'login') {
   return ajaxService.post(Backend.OAUTH_TWITTER, data, { params: context })
-    .then(res => AuthUtils.load(res.data));
+    .then(res => {
+      AuthUtils.load(res.data);
+      return res;
+    });
 }
 export function googleLogin(data, context = 'login') {
   return ajaxService.post(Backend.OAUTH_GOOGLE, data, { params: context })
-    .then(res => AuthUtils.load(res.data));
+    .then(res => {
+      AuthUtils.load(res.data);
+      return res;
+    });
 }

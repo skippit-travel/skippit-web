@@ -3,16 +3,17 @@ import useI18n from 'i18n/useI18n';
 import { accessToken, withAuthRedirect } from 'auth';
 import { Formik } from 'formik';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
+import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import Button from 'components/general/button';
 import { TextField, PasswordField } from 'components/general/fields';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Alert from 'components/general/alert/Alert';
 import Typography from 'components/general/typography/Typography';
-import FacebookLogin from 'components/auth/social/facebook/FacebookLogin';
-import TwitterLogin from 'components/auth/social/twitter/TwitterLogin';
-import GoogleLogin from 'components/auth/social/google/GoogleLogin';
-import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
+import SocialButtons from 'components/auth/social/SocialButtons';
+import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 
 const LoginSC = styled.div`
@@ -38,25 +39,29 @@ function validate(values) {
 
 function Login() {
   const { t } = useI18n();
-  const [response, setResponse] = useState(undefined);
-  const [errorMessage, setErrorMessage] = useState('');
+  const router = useRouter();
+  const [errors, setErrors] = useState(undefined);
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({});
 
   async function onSubmit(values) {
     try {
       await accessToken(values.username, values.password);
+      router.push(router.query.from ?? ROUTES.HOME);
     } catch (err) {
-      setResponse('failure');
-      setErrorMessage(err.response.data.error_description);
+      setErrors([err.response.status]);
     }
   }
 
   async function onFacebookLogin(token) {
     try {
-      await facebookSuccess(token);
+      const res = await facebookSuccess(token);
+      if (res.status === HttpResponseCode.CREATED) {
+        router.push(ROUTES.REGISTER_PHOTO);
+      } else {
+        router.push(router.query.from ?? ROUTES.HOME);
+      }
     } catch (err) {
-      setResponse('failure');
-      setErrorMessage(err.response.data.error_description);
+      setErrors(err.response.status);
     }
   }
 
@@ -93,17 +98,37 @@ function Login() {
                   as={PasswordField}
                 />
                 <AuthFormActions>
-                  {response === 'failure' && <ErrorSC><Alert severity="error">{errorMessage}</Alert></ErrorSC>}
-                  <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.login.login')}</Button>
+                  {
+                    errors?.length && (
+                      <ErrorSC>
+                        {
+                          errors.map(error => (
+                            <Alert key={error} severity="error">{t(error)}</Alert>
+                          ))
+                        }
+                      </ErrorSC>
+                    )
+                  }
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    color="primary"
+                    size="large"
+                    fullWidth
+                  >
+                    {t('auth.login.login')}
+                  </Button>
                   <Link href="/auth/forgot">Forgot password?</Link>
                 </AuthFormActions>
               </AuthForm>
             )
           }
         </Formik>
-        <FacebookLogin scope="email" onSuccess={onFacebookLogin} />
-        <TwitterLogin onClick={twitterRedirect} />
-        <GoogleLogin onClick={googleRedirect} />
+        <SocialButtons
+          onFacebook={onFacebookLogin}
+          onTwitter={twitterRedirect}
+          onGoogle={googleRedirect}
+        />
       </LoginSC>
     </LayoutDefault>
   );
