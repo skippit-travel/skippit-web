@@ -7,13 +7,18 @@ import Select from '@material-ui/core/Select';
 import Chip from '@material-ui/core/Chip';
 import Checkbox from '@material-ui/core/Checkbox';
 import FormHelperText from '@material-ui/core/FormHelperText';
+import styled from 'styled-components';
+
+const SelectSC = styled(Select)`
+  background-color: #fff;
+`;
 
 const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur, onChange, multiple, className }) => (
   <FormControl variant="outlined" error={!!error} style={{ width: '100%' }} className={className}>
     {
       label && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
-    <Select
+    <SelectSC
       label={label}
       value={value}
       onBlur={onBlur}
@@ -55,7 +60,7 @@ const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, er
           </MenuItem>
         ))
       }
-    </Select>
+    </SelectSC>
     { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
 );

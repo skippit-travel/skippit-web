@@ -35,7 +35,6 @@ const GlobalStyle = createGlobalStyle`
     padding: 0;
     background: none;
     border: none;
-    outline: 0;
   }
   
   p {

@@ -10,6 +10,7 @@ import BeachAccessIcon from '@material-ui/icons/BeachAccess';
 const InfoBannerSC = styled.section`
   display: flex;
   width: 100%;
+  padding: 2em;
 `;
 
 const InfoBannerIconSC = styled(
