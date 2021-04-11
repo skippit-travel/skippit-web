@@ -27,8 +27,16 @@ const MiniSearchSC = styled.div`
     grid-gap: 10px;
   }
 `;
+
 const MiniSearchButtonSC = styled(SearchButton)`
   height:56px;
+`;
+
+const FormWrapperSC = styled.div`
+  padding: 1em;
+  background-color: #fff;
+  border-radius: 8px;
+  opacity: 0.92;
 `;
 
 function validate(values) {
@@ -44,60 +52,62 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   return (
     <SectionSC>
       <VideoBackground />
-      <Typography color="inherit" align="center" variant="h2" marked="center">
-        Welcome to Skippit
-      </Typography>
-      <Formik
-        initialValues={{
-          from: filters.from ? new Date(filters.from) : null,
-          to: filters.to ? new Date(filters.to) : null,
-          location: filters.location || '',
-          licenceType: filters.licenceType || '',
-        }}
-        validate={validate}
-        onSubmit={onSearch}
-        enableReinitialize
-      >
-        {
-        () => (
-          <Form>
-            <MiniSearchSC>
-              <DateRangeField
-                startName="from"
-                endName="to"
-                startLabel={t('public.search.filters.check-in')}
-                endLabel={t('public.search.filters.check-out')}
-                disablePast
-                open={isDateOpen}
-                onOpen={() => setDateOpen(true)}
-                onClose={() => setDateOpen(false)}
-              />
-              {
-                locations?.length > 0 && (
-                  <SelectField
-                    name="location"
-                    label={t('public.search.filters.location')}
-                    options={locations}
-                  />
-                )
-              }
-              {
-                licenceTypes?.length > 0 && (
-                  <SelectField
-                    name="licenceType"
-                    label={t('public.search.filters.licence-type')}
-                    options={licenceTypes}
-                  />
-                )
-              }
-              <MiniSearchButtonSC type="submit">
-                {t('mini.search.widget.submit')}
-              </MiniSearchButtonSC>
-            </MiniSearchSC>
-          </Form>
-        )
-      }
-      </Formik>
+      <FormWrapperSC>
+        <Typography color="inherit" align="center" variant="h2" marked="center">
+          Welcome to Skippit
+        </Typography>
+        <Formik
+          initialValues={{
+            from: filters.from ? new Date(filters.from) : null,
+            to: filters.to ? new Date(filters.to) : null,
+            location: filters.location || '',
+            licenceType: filters.licenceType || '',
+          }}
+          validate={validate}
+          onSubmit={onSearch}
+          enableReinitialize
+        >
+          {
+          () => (
+            <Form>
+              <MiniSearchSC>
+                <DateRangeField
+                  startName="from"
+                  endName="to"
+                  startLabel={t('public.search.filters.check-in')}
+                  endLabel={t('public.search.filters.check-out')}
+                  disablePast
+                  open={isDateOpen}
+                  onOpen={() => setDateOpen(true)}
+                  onClose={() => setDateOpen(false)}
+                />
+                {
+                  locations?.length > 0 && (
+                    <SelectField
+                      name="location"
+                      label={t('public.search.filters.location')}
+                      options={locations}
+                    />
+                  )
+                }
+                {
+                  licenceTypes?.length > 0 && (
+                    <SelectField
+                      name="licenceType"
+                      label={t('public.search.filters.licence-type')}
+                      options={licenceTypes}
+                    />
+                  )
+                }
+                <MiniSearchButtonSC type="submit">
+                  {t('mini.search.widget.submit')}
+                </MiniSearchButtonSC>
+              </MiniSearchSC>
+            </Form>
+          )
+        }
+        </Formik>
+      </FormWrapperSC>
     </SectionSC>
   );
 };
