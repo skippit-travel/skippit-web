@@ -2,6 +2,7 @@ const ROUTES = {
   HOME: '/',
   REGISTER_PHOTO: '/register/photo',
   SETTINGS: '/settings',
+  SETTINGS_IMAGE: '/settings/image',
   SETTINGS_PERSONAL: '/settings/personal',
   SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',

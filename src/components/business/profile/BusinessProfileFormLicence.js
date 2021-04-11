@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import { UploadType, OwnerType } from 'utils/vars/commons/file-vars';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import { Formik, Field, FieldArray, getIn } from 'formik';
 import Dropzone from 'react-dropzone';
 import { CheckboxField } from 'components/general/fields';
@@ -65,7 +65,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
 
   function onDropLicence(values, setFieldValue) {
     return (acceptedFiles) => {
-      onUpload({ uploadType: UploadType.LICENCE, ownerType: OwnerType.CREW_PROFILE, files: acceptedFiles })
+      onUpload({ uploadType: UploadType.LICENCE, files: acceptedFiles })
         .then(res => setFieldValue('licencePhotos', [...values, ...res.data]));
     };
   }

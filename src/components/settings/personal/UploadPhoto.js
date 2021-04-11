@@ -29,6 +29,7 @@ const UploadPhoto = ({ value, onUpload, onDelete, t }) => {
     onDrop: onUpload,
     onDrag: false,
     noClick: true,
+    multiple: false,
     accept: ['.jpeg', '.jpg', '.png'],
   });
 

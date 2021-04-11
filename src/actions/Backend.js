@@ -47,11 +47,12 @@ export default class Backend {
   //
   // SETTINGS
   //
-  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
+  static SETTINGS_IMAGE                               = { url: `${Globals.API_URL}/settings/image` }
   static SETTINGS_PERSONAL                            = { url: `${Globals.API_URL}/settings/personal` };
   static SETTINGS_PERSONAL_NAME                       = { url: `${Globals.API_URL}/settings/personal/name` };
   static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
   static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
+  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
 
   //
   // BUSINESS

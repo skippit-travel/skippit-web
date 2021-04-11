@@ -154,6 +154,7 @@ export default {
   // Settings
   //
   'settings.title': 'Settings',
+  'settings.profile.photo': 'Profile Photo',
   'settings.personal.security': 'Personal & Security',
   'settings.personal.email.409': 'There is already an account with this email',
   'settings.payout': 'Payout',

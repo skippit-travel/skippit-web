@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth';
@@ -6,7 +6,8 @@ import Permission from 'auth/Permission';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import { OwnerType, UploadType } from 'utils/vars/commons/file-vars';
+import { UploadType } from 'utils/vars/commons/file-vars';
+import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
@@ -93,15 +94,19 @@ const RegisterUploadPhotoPage = () => {
   function onUploadLocal(acceptedFiles) {
     onUpload({
       uploadType: UploadType.PROFILE,
-      ownerType: OwnerType.CREW_PROFILE,
       files: acceptedFiles,
     })
-      .then(res => setPhoto(res.data?.[0]));
+      .forEach(p => p.then(res => setPhoto(res.data)));
   }
   function onDeleteLocal() {
     onDelete(photo?.id)
       .then(() => setPhoto(undefined));
   }
+
+  useEffect(() => {
+    ajaxService.get(Backend.SETTINGS_IMAGE)
+      .then(res => setPhoto(res.data));
+  }, []);
 
   return (
     <ModalSC>
