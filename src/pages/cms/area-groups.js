@@ -36,4 +36,4 @@ const AreaGroupsPage = () => {
   );
 };
 
-export default withAuth(AreaGroupsPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(AreaGroupsPage, [Permission.ADMIN]);

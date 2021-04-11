@@ -2,14 +2,12 @@ import PropTypes from 'prop-types';
 import { Formik, getIn, Field } from 'formik';
 import Dropzone from 'react-dropzone';
 import { UploadType, OwnerType } from 'utils/vars/commons/file-vars';
-import { getImageUrl, SIZE } from 'utils/file-utils';
-import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
-import FormHelperText from '@material-ui/core/FormHelperText';
 import FormControl from '@material-ui/core/FormControl';
-import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
-import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
-import ProfileListingPhoto from 'components/business/profile/ProfileListingPhoto';
+import FormHelperText from '@material-ui/core/FormHelperText';
 import Typography from 'components/general/typography/Typography';
+import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
+import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
+import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
 
 function validate(values) {
   const errors = {};
@@ -19,14 +17,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormBasics = ({ formRef, data: initialValues, onUpload, onDelete, onSubmit, t }) => {
-  function onProfilePhoto(values, setFieldValue) {
-    return (acceptedFiles) => {
-      onUpload({ uploadType: UploadType.PROFILE, ownerType: OwnerType.CREW_PROFILE, files: acceptedFiles })
-        .then(res => setFieldValue('profilePhotos', [...values, ...res.data]));
-    };
-  }
-
+const BusinessProfileFormBasics = ({ formRef, data: initialValues, onUpload, onSubmit, t }) => {
   function onDropCV(setFieldValue) {
     return (acceptedFiles) => {
       onUpload({ uploadType: UploadType.CV, ownerType: OwnerType.CREW_PROFILE, files: acceptedFiles })
@@ -46,12 +37,6 @@ const BusinessProfileFormBasics = ({ formRef, data: initialValues, onUpload, onD
         ({ values, setFieldValue, errors }) => (
           <ListingFormSC>
             <Typography variant="h4" component="h1">Basics</Typography>
-            <ProfileListingPhoto
-              value={getImageUrl(values.profilePhotos?.[0]?.filename, SIZE.SMALL)}
-              onUpload={onProfilePhoto(values.profilePhotos, setFieldValue)}
-              onDelete={() => onDelete(values.profilePhotos?.[0]?.id)}
-              t={t}
-            />
             <ListingFormFieldSC
               name="bio"
               label={t('business.listing.profile.bio')}
@@ -117,7 +102,6 @@ BusinessProfileFormBasics.propTypes = {
   formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   onUpload: PropTypes.func.isRequired,
-  onDelete: PropTypes.func.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

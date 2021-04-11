@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { twitterLogin } from 'auth/auth-actions';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useTwitterLanding from 'components/auth/social/twitter/useTwitterLanding';
 
@@ -20,7 +21,13 @@ const AuthTwitterLoginLanding = () => {
   useEffect(() => {
     if (!denied && roles?.length && token && tokenSecret && oauthToken && oauthVerifier) {
       twitterLogin({ roles, token, tokenSecret, oauthToken, oauthVerifier })
-        .then(() => router.push(authFrom ?? ROUTES.HOME));
+        .then(res => {
+          if (res.status === HttpResponseCode.CREATED) {
+            router.push(ROUTES.REGISTER_PHOTO);
+          } else {
+            router.push(authFrom ?? ROUTES.HOME);
+          }
+        });
     }
   }, []);
 

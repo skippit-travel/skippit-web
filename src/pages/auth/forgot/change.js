@@ -63,8 +63,8 @@ function ForgotPasswordChangePage() {
               onSubmit={onSubmit}
             >
               {
-                ({ handleSubmit }) => (
-                  <FormSC onSubmit={handleSubmit}>
+                () => (
+                  <FormSC>
                     <PasswordField
                       type="password"
                       name="passwordNew"

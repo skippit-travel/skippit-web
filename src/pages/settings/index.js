@@ -39,6 +39,10 @@ const SettingsPage = () => {
     <LayoutDefault>
       <Typography variant="h4">{t('settings.title')}</Typography>
       <ContainerSC>
+        <SettingsItemSC href={ROUTES.SETTINGS_IMAGE}>
+          {t('settings.profile.photo')}
+          <NavigateNextIcon />
+        </SettingsItemSC>
         <SettingsItemSC href={ROUTES.SETTINGS_PERSONAL}>
           {t('settings.personal.security')}
           <NavigateNextIcon />

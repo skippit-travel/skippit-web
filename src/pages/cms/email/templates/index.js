@@ -47,4 +47,4 @@ EmailTemplatesPage.defaultProps = {
   data: [],
 };
 
-export default withAuth(EmailTemplatesPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(EmailTemplatesPage, [Permission.ADMIN]);

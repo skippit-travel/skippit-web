@@ -55,8 +55,8 @@ function ForgotPasswordPage() {
               onSubmit={onSubmit}
             >
               {
-                ({ handleSubmit }) => (
-                  <FormSC onSubmit={handleSubmit}>
+                () => (
+                  <FormSC>
                     <TextField
                       type="email"
                       name="username"

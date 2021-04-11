@@ -40,13 +40,19 @@ export default class Backend {
   static WORKING_AREAS																= { url:`${Globals.API_URL}/commons/working-areas` };
 
   //
+  // GENERAL
+  //
+  static MEDIA          											        = { url: `${Globals.API_URL}/media` };
+
+  //
   // SETTINGS
   //
-  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
+  static SETTINGS_IMAGE                               = { url: `${Globals.API_URL}/settings/image` }
   static SETTINGS_PERSONAL                            = { url: `${Globals.API_URL}/settings/personal` };
   static SETTINGS_PERSONAL_NAME                       = { url: `${Globals.API_URL}/settings/personal/name` };
   static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
   static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
+  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
 
   //
   // BUSINESS
@@ -54,7 +60,6 @@ export default class Backend {
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
   static AVAILABILITIES                               = { url: `${Globals.API_URL}/availabilities` };
-  static MEDIA_UPLOAD          											  = { url: `${Globals.API_URL}/media/upload` };
 
   //
   // PUBLIC

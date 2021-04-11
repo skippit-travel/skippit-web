@@ -2,17 +2,19 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth';
 
-export default function withAuthRedirect(Component, redirect = true) {
+export default function withAuthRedirect(Component) {
   return props => {
     const router = useRouter();
     const { initialized, isAuthenticated } = useAuthenticated();
 
     useEffect(() => {
-      if (isAuthenticated && redirect) {
+      if (initialized && isAuthenticated) {
         const { from } = router.query;
         router.push(from ?? '/');
       }
-    }, [isAuthenticated]);
+    // isAuthenticated is not a dependency on purpose
+    // we only want this check on land
+    }, [initialized]);
 
     if (!initialized) return null;
     if (initialized && isAuthenticated) return null;

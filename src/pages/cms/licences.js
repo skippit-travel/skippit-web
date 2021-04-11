@@ -39,4 +39,4 @@ const LicencesPage = () => {
   );
 };
 
-export default withAuth(LicencesPage, [Permission.ADMIN_AUTHORITY]);
+export default withAuth(LicencesPage, [Permission.ADMIN]);
