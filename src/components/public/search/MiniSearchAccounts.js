@@ -4,6 +4,7 @@ import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
+import VideoBackground from 'components/layout/videoBackground/videoBackground';
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
@@ -42,6 +43,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   const [isDateOpen, setDateOpen] = useState(false);
   return (
     <SectionSC>
+      <VideoBackground />
       <Typography color="inherit" align="center" variant="h2" marked="center">
         Welcome to Skippit
       </Typography>
