@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 import styled from 'styled-components';
 
@@ -14,16 +14,26 @@ const VideoSC = styled.video`
   height: 100%;
 `;
 
-const VideoBackground = () => (
-  <VideoSC
-    playsinline
-    autoplay
-    muted
-    loop
-    id="bgvid"
-  >
-    <source src="bgvideo.mp4" type="video/mp4" />
-  </VideoSC>
-);
+const VideoBackground = () => {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    videoRef.current.play();
+  }, []);
+
+  return (
+    <VideoSC
+      playsinline
+      autoplay
+      muted
+      loop
+      id="bgvid"
+      ref={videoRef}
+    >
+      <source src="bgvideo.mp4" type="video/mp4" />
+      <source src="bgvideo.webm" type="video/mp4" />
+    </VideoSC>
+  );
+};
 
 export default VideoBackground;
