@@ -34,9 +34,8 @@ const MiniSearchButtonSC = styled(SearchButton)`
 
 const FormWrapperSC = styled.div`
   padding: 1em;
-  background-color: #fff;
+  background-color: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
-  opacity: 0.92;
 `;
 
 function validate(values) {
@@ -53,8 +52,8 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
     <SectionSC>
       <VideoBackground />
       <FormWrapperSC>
-        <Typography color="inherit" align="center" variant="h2" marked="center">
-          Welcome to Skippit
+        <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
+          Book your professional skipper
         </Typography>
         <Formik
           initialValues={{
