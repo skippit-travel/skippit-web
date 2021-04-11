@@ -11,6 +11,7 @@ const DelimiterSC = styled(DateRangeDelimiter)`
 const TextFieldSC = styled(TextField)`
   && {
     background-color: #fff;
+    width: 100%;
   }
 `;
 
