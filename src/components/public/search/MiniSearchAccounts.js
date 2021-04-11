@@ -13,7 +13,6 @@ const SectionSC = styled.section`
   flex-wrap: wrap;
   align-content: center;
   justify-content: center;
-  padding: 2em;
 `;
 
 const MiniSearchSC = styled.div`

@@ -11,7 +11,6 @@ const InfoBannerSC = styled.section`
   display: flex;
   width: 100%;
   padding: 2em;
-  margin-top: 2em;
 `;
 
 const InfoBannerIconSC = styled(
