@@ -14,6 +14,14 @@ const VideoSC = styled.video`
   height: 100%;
 `;
 
+// const OverlaySC = styled.div`
+//   position: absolute;
+//   width: 100%;
+//   height: 100%;
+//   background-color: #000;
+//   opacity: 0.5;
+// `;
+
 const VideoBackground = () => {
   const videoRef = useRef(null);
 
@@ -22,17 +30,20 @@ const VideoBackground = () => {
   }, []);
 
   return (
-    <VideoSC
-      playsinline
-      autoplay
-      muted
-      loop
-      id="bgvid"
-      ref={videoRef}
-    >
-      <source src="bgvideo.mp4" type="video/mp4" />
-      <source src="bgvideo.webm" type="video/mp4" />
-    </VideoSC>
+    <>
+      {/* <OverlaySC /> */}
+      <VideoSC
+        playsinline
+        autoplay
+        muted
+        loop
+        id="bgvid"
+        ref={videoRef}
+      >
+        <source src="bgvideo.mp4" type="video/mp4" />
+        <source src="bgvideo.webm" type="video/mp4" />
+      </VideoSC>
+    </>
   );
 };
 
