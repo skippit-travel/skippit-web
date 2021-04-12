@@ -10,8 +10,8 @@ import BusinessProfile from 'components/public/profile/BusinessProfile';
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {
-  const router = useRouter();
   const { t } = useI18n();
+  const router = useRouter();
   const { id } = router.query;
   const [profile, setProfile] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
@@ -39,7 +39,6 @@ const ProfileAccountPage = () => {
   return (
     <LayoutDefault>
       <BusinessProfile
-        layout={Number(router.query.layout)}
         profile={profile}
         from={from}
         to={to}

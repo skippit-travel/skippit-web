@@ -35,7 +35,7 @@ const LayoutLinkSC = styled(Link)`
 
 const ProfileSC = styled.div`
   width: 100%;
-  ${({ layout, theme }) => layout === 2 && `
+  ${({ layout, theme }) => layout === '2' && `
     display: flex;
     flex-direction: column;
     gap: ${theme.space.large};
@@ -147,24 +147,25 @@ const DetailsSectionItemSC = styled.li`
   }
 `;
 
-const BusinessProfile = ({ layout, profile, from, to, availableDates, offer, onBook, t }) => {
+const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
+  const layout = router.query.layout ?? '1';
   const profilePhoto = profile?.photos?.filter(photo => photo.uploadType === UploadType.PROFILE)?.[0]?.medium;
   if (!profile) return null;
   return (
     <ProfileSC layout={layout}>
       {
-        layout === 1 && (
+        layout === '1' && (
           <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 2 } }}>Try layout 2</LayoutLinkSC>
         )
       }
       {
-        layout === 2 && (
+        layout === '2' && (
           <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 1 } }}>Try layout 1</LayoutLinkSC>
         )
       }
       {
-        layout === 2 && (
+        layout === '2' && (
           <Gallery images={images} />
         )
       }
@@ -207,7 +208,7 @@ const BusinessProfile = ({ layout, profile, from, to, availableDates, offer, onB
             {profile.bio}
           </ProfileBioSC>
           {
-            layout === 1 && (
+            layout === '1' && (
               <DetailsSC>
                 <DetailsSectionSC>
                   <Gallery images={images} />
@@ -269,11 +270,11 @@ const BusinessProfile = ({ layout, profile, from, to, availableDates, offer, onB
           </DetailsSC>
         </MainSC>
         <AsideSC>
-          <Sticky offset={layout === 1 ? 0 : -88}>
+          <Sticky offset={layout === '1' ? 0 : -88}>
             {
               isSticky => (
                 <CheckAvailabilityDesktopSC
-                  isSticky={isSticky || layout === 1}
+                  isSticky={isSticky || layout === '1'}
                   id={profile.id}
                   from={from}
                   to={to}
@@ -303,7 +304,6 @@ const BusinessProfile = ({ layout, profile, from, to, availableDates, offer, onB
 };
 
 BusinessProfile.propTypes = {
-  layout: PropTypes.number,
   profile: ProfileShape,
   from: PropTypes.string,
   to: PropTypes.string,
@@ -314,7 +314,6 @@ BusinessProfile.propTypes = {
 };
 
 BusinessProfile.defaultProps = {
-  layout: 1,
   profile: undefined,
   from: undefined,
   to: undefined,
