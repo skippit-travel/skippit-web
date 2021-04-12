@@ -47,8 +47,8 @@ const NotAvailableSC = styled.span`
 `;
 const DateRangeInputSC = styled(DateRangePicker)`
   .MuiDateRangePickerDay-notSelectedDate {
-    && {
-      position: relative;
+    &.Mui-disabled {
+      text-decoration: line-through;
     }
     &:not(.MuiDateRangePickerDay-dayInsideRangeInterval) {
       &:not(.Mui-disabled) {

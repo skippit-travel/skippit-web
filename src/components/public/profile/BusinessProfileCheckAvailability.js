@@ -27,8 +27,8 @@ const AddDatesSC = styled.span`
 `;
 const DateRangeInputSC = styled(DateRangeInput)`
   .MuiDateRangePickerDay-notSelectedDate {
-    && {
-      position: relative;
+    &.Mui-disabled {
+      text-decoration: line-through;
     }
     &:not(.MuiDateRangePickerDay-dayInsideRangeInterval) {
       &:not(.Mui-disabled) {
