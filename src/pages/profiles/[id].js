@@ -39,6 +39,7 @@ const ProfileAccountPage = () => {
   return (
     <LayoutDefault>
       <BusinessProfile
+        layout={Number(router.query.layout)}
         profile={profile}
         from={from}
         to={to}

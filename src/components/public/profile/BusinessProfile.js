@@ -1,9 +1,12 @@
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import Link from 'components/general/link/Link';
+import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
 import Typography from 'components/general/typography/Typography';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
@@ -23,21 +26,42 @@ const images = [
   'https://placekitten.com/400/1000',
 ];
 
+const LayoutLinkSC = styled(Link)`
+  ${mediaQueries.desktop`
+    position: absolute;
+    left: 50px;
+  `}
+`;
+
 const ProfileSC = styled.div`
+  width: 100%;
+  ${({ layout, theme }) => layout === 2 && `
+    display: flex;
+    flex-direction: column;
+    gap: ${theme.space.large};
+  `}
+`;
+const ContainerSC = styled.div`
   width: 100%;
   ${mediaQueries.desktop`
     display: flex;
+    gap: ${({ theme }) => theme.space.xxlarge};
   `}
 `;
 const MainSC = styled.div`
   ${mediaQueries.desktop`
     flex: 1;
-    margin-right: ${props => props.theme.space.medium};
   `}
 `;
 const AsideSC = styled.aside`
   ${mediaQueries.desktop`
-    width: 350px;
+    width: 370px;
+  `}
+`;
+const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
+  ${({ isSticky }) => isSticky && `
+    position: fixed;
+    top: 88px;
   `}
 `;
 const HeaderSC = styled.div`
@@ -123,133 +147,163 @@ const DetailsSectionItemSC = styled.li`
   }
 `;
 
-const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }) => {
+const BusinessProfile = ({ layout, profile, from, to, availableDates, offer, onBook, t }) => {
+  const router = useRouter();
   const profilePhoto = profile?.photos?.filter(photo => photo.uploadType === UploadType.PROFILE)?.[0]?.medium;
   if (!profile) return null;
   return (
-    <ProfileSC>
-      <MainSC>
-        <HeaderSC>
-          <PhotoSC
-            alt=""
-            src={profilePhoto ?? userPlaceholder}
+    <ProfileSC layout={layout}>
+      {
+        layout === 1 && (
+          <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 2 } }}>Try layout 2</LayoutLinkSC>
+        )
+      }
+      {
+        layout === 2 && (
+          <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 1 } }}>Try layout 1</LayoutLinkSC>
+        )
+      }
+      {
+        layout === 2 && (
+          <Gallery images={images} />
+        )
+      }
+      <ContainerSC>
+        <MainSC>
+          <HeaderSC>
+            <PhotoSC
+              alt=""
+              src={profilePhoto ?? userPlaceholder}
+            />
+            <InfoSC>
+              <InfoTopSC>
+                <NameSC variant="h1">{profile.name}</NameSC>
+                <Rating
+                  score={4.9}
+                  totalReviews={345}
+                />
+              </InfoTopSC>
+              <InfoBottomSC>
+                <InfoBottomLeftSC>
+                  <InfoItemSC>
+                    <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
+                  </InfoItemSC>
+                  <InfoItemSC>
+                    <span>{`${t('public.profile.member.since')}:`}</span>
+                    <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
+                  </InfoItemSC>
+                  <InfoItemSC>
+                    <span>Usually responds withing 5 hours</span>
+                  </InfoItemSC>
+                </InfoBottomLeftSC>
+                <InfoBottomRightSC>
+                  <InfoItemSC>15 Completed trip</InfoItemSC>
+                </InfoBottomRightSC>
+              </InfoBottomSC>
+            </InfoSC>
+          </HeaderSC>
+          <ProfileBioSC>
+            <DetailsSectionTitleSC>{t('public.profile.about')}</DetailsSectionTitleSC>
+            {profile.bio}
+          </ProfileBioSC>
+          {
+            layout === 1 && (
+              <DetailsSC>
+                <DetailsSectionSC>
+                  <Gallery images={images} />
+                </DetailsSectionSC>
+              </DetailsSC>
+            )
+          }
+          <DetailsSC>
+            <DetailsSectionSC>
+              <DetailsSectionTitleSC>{t('public.profile.speaks')}</DetailsSectionTitleSC>
+              <ul>
+                {
+                  profile?.languages?.map(language => (
+                    <DetailsSectionItemSC key={language.id}>
+                      {language.description}
+                    </DetailsSectionItemSC>
+                  ))
+                }
+              </ul>
+            </DetailsSectionSC>
+            <DetailsSectionSC>
+              <DetailsSectionTitleSC>{t('public.profile.licence-types')}</DetailsSectionTitleSC>
+              <ul>
+                {
+                  profile?.licenceTypes?.map(type => (
+                    <DetailsSectionItemSC key={type}>
+                      {t(type)}
+                    </DetailsSectionItemSC>
+                  ))
+                }
+              </ul>
+            </DetailsSectionSC>
+            <DetailsSectionSC>
+              <DetailsSectionTitleSC>{t('public.profile.travels')}</DetailsSectionTitleSC>
+              <ul>
+                {
+                  profile?.areaGroups?.map(areaGroup => (
+                    <DetailsSectionItemSC key={areaGroup.id}>
+                      {t(areaGroup.code)}
+                    </DetailsSectionItemSC>
+                  ))
+                }
+              </ul>
+            </DetailsSectionSC>
+          </DetailsSC>
+          <DetailsSC>
+            <DetailsSectionSC>
+              <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
+              <ul>
+                {
+                  profile?.qualifications?.map(qualification => (
+                    <DetailsSectionItemSC key={qualification.id}>
+                      {qualification.licence?.description ?? qualification.other}
+                    </DetailsSectionItemSC>
+                  ))
+                }
+              </ul>
+            </DetailsSectionSC>
+          </DetailsSC>
+        </MainSC>
+        <AsideSC>
+          <Sticky offset={layout === 1 ? 0 : -88}>
+            {
+              isSticky => (
+                <CheckAvailabilityDesktopSC
+                  isSticky={isSticky || layout === 1}
+                  id={profile.id}
+                  from={from}
+                  to={to}
+                  availableDates={availableDates}
+                  offer={offer}
+                  requireApproval={profile.requireApproval}
+                  onBook={onBook}
+                  t={t}
+                />
+              )
+            }
+          </Sticky>
+          <BusinessProfileCheckAvailabilityMobile
+            id={profile.id}
+            from={from}
+            to={to}
+            availableDates={availableDates}
+            offer={offer}
+            requireApproval={profile.requireApproval}
+            onBook={onBook}
+            t={t}
           />
-          <InfoSC>
-            <InfoTopSC>
-              <NameSC variant="h1">{profile.name}</NameSC>
-              <Rating
-                score={4.9}
-                totalReviews={345}
-              />
-            </InfoTopSC>
-            <InfoBottomSC>
-              <InfoBottomLeftSC>
-                <InfoItemSC>
-                  <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
-                </InfoItemSC>
-                <InfoItemSC>
-                  <span>{`${t('public.profile.member.since')}:`}</span>
-                  <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
-                </InfoItemSC>
-                <InfoItemSC>
-                  <span>Usually responds withing 5 hours</span>
-                </InfoItemSC>
-              </InfoBottomLeftSC>
-              <InfoBottomRightSC>
-                <InfoItemSC>15 Completed trip</InfoItemSC>
-              </InfoBottomRightSC>
-            </InfoBottomSC>
-          </InfoSC>
-        </HeaderSC>
-        <ProfileBioSC>
-          <DetailsSectionTitleSC>{t('public.profile.about')}</DetailsSectionTitleSC>
-          {profile.bio}
-        </ProfileBioSC>
-        <DetailsSC>
-          <DetailsSectionSC>
-            <Gallery images={images} />
-          </DetailsSectionSC>
-        </DetailsSC>
-        <DetailsSC>
-          <DetailsSectionSC>
-            <DetailsSectionTitleSC>{t('public.profile.speaks')}</DetailsSectionTitleSC>
-            <ul>
-              {
-                profile?.languages?.map(language => (
-                  <DetailsSectionItemSC key={language.id}>
-                    {language.description}
-                  </DetailsSectionItemSC>
-                ))
-              }
-            </ul>
-          </DetailsSectionSC>
-          <DetailsSectionSC>
-            <DetailsSectionTitleSC>{t('public.profile.licence-types')}</DetailsSectionTitleSC>
-            <ul>
-              {
-                profile?.licenceTypes?.map(type => (
-                  <DetailsSectionItemSC key={type}>
-                    {t(type)}
-                  </DetailsSectionItemSC>
-                ))
-              }
-            </ul>
-          </DetailsSectionSC>
-          <DetailsSectionSC>
-            <DetailsSectionTitleSC>{t('public.profile.travels')}</DetailsSectionTitleSC>
-            <ul>
-              {
-                profile?.areaGroups?.map(areaGroup => (
-                  <DetailsSectionItemSC key={areaGroup.id}>
-                    {t(areaGroup.code)}
-                  </DetailsSectionItemSC>
-                ))
-              }
-            </ul>
-          </DetailsSectionSC>
-        </DetailsSC>
-        <DetailsSC>
-          <DetailsSectionSC>
-            <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
-            <ul>
-              {
-                profile?.qualifications?.map(qualification => (
-                  <DetailsSectionItemSC key={qualification.id}>
-                    {qualification.licence?.description ?? qualification.other}
-                  </DetailsSectionItemSC>
-                ))
-              }
-            </ul>
-          </DetailsSectionSC>
-        </DetailsSC>
-      </MainSC>
-      <AsideSC>
-        <BusinessProfileCheckAvailability
-          id={profile.id}
-          from={from}
-          to={to}
-          availableDates={availableDates}
-          offer={offer}
-          requireApproval={profile.requireApproval}
-          onBook={onBook}
-          t={t}
-        />
-        <BusinessProfileCheckAvailabilityMobile
-          id={profile.id}
-          from={from}
-          to={to}
-          availableDates={availableDates}
-          offer={offer}
-          requireApproval={profile.requireApproval}
-          onBook={onBook}
-          t={t}
-        />
-      </AsideSC>
+        </AsideSC>
+      </ContainerSC>
     </ProfileSC>
   );
 };
 
 BusinessProfile.propTypes = {
+  layout: PropTypes.number,
   profile: ProfileShape,
   from: PropTypes.string,
   to: PropTypes.string,
@@ -260,6 +314,7 @@ BusinessProfile.propTypes = {
 };
 
 BusinessProfile.defaultProps = {
+  layout: 1,
   profile: undefined,
   from: undefined,
   to: undefined,

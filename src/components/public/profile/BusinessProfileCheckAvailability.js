@@ -9,14 +9,14 @@ import styled from 'styled-components';
 
 const CheckAvailabilitySC = styled.div`
   display: none;
+  background: white;
   padding: ${props => props.theme.space.small};
   border-radius: ${props => props.theme.border.radius.primary};
   border: 1px solid ${props => props.theme.border.color.primary};
   box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
-  ${(props) => props.theme.breakpoints.desktop`
+  ${({ theme }) => theme.breakpoints.desktop`
     display: block;
-    width: 350px;
-    position: fixed;
+    width: 370px;
   `}
 `;
 const AddDatesSC = styled.span`
@@ -83,7 +83,7 @@ const ContactButtonSC = styled(Button)`
   margin-top: ${props => props.theme.space.xxsmall};
 `;
 
-const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, t }) => {
+const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, className, t }) => {
   const router = useRouter();
 
   function onRangeChange([rangeFrom, rangeTo]) {
@@ -97,7 +97,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
   }
 
   return (
-    <CheckAvailabilitySC>
+    <CheckAvailabilitySC className={className}>
       {
         !offer && (
           <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
@@ -168,6 +168,7 @@ BusinessProfileCheckAvailability.propTypes = {
   offer: OfferShape,
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
+  className: PropTypes.string,
   t: PropTypes.func.isRequired,
 };
 
@@ -175,6 +176,7 @@ BusinessProfileCheckAvailability.defaultProps = {
   from: undefined,
   to: undefined,
   offer: undefined,
+  className: '',
 };
 
 export default BusinessProfileCheckAvailability;
