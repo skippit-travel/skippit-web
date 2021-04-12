@@ -11,9 +11,7 @@ import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/Bu
 import styled from 'styled-components';
 import mediaQueries from 'utils/media-queries';
 
-const ChevronRight = dynamic(import('@material-ui/icons/ChevronRight'));
 const Gallery = dynamic(import('components/general/photo/Gallery'));
-
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 // TODO: Replace with actual user uploaded photos (when implemented)
@@ -76,6 +74,13 @@ const InfoTopSC = styled.div`
 `;
 const InfoBottomSC = styled.div`
   flex: 1;
+  display: flex;
+  justify-content: space-between;
+`;
+const InfoBottomLeftSC = styled.div`
+`;
+const InfoBottomRightSC = styled.div`
+  justify-self: flex-end;
 `;
 const InfoItemSC = styled.div`
   display: flex;
@@ -138,16 +143,21 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               />
             </InfoTopSC>
             <InfoBottomSC>
-              <InfoItemSC>
-                <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
-              </InfoItemSC>
-              <InfoItemSC>
-                <span>{`${t('public.profile.member.since')}:`}</span>
-                <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
-              </InfoItemSC>
-              <InfoItemSC>
-                <span>Usually responds withing 5 hours</span>
-              </InfoItemSC>
+              <InfoBottomLeftSC>
+                <InfoItemSC>
+                  <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
+                </InfoItemSC>
+                <InfoItemSC>
+                  <span>{`${t('public.profile.member.since')}:`}</span>
+                  <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
+                </InfoItemSC>
+                <InfoItemSC>
+                  <span>Usually responds withing 5 hours</span>
+                </InfoItemSC>
+              </InfoBottomLeftSC>
+              <InfoBottomRightSC>
+                <InfoItemSC>15 Completed trip</InfoItemSC>
+              </InfoBottomRightSC>
             </InfoBottomSC>
           </InfoSC>
         </HeaderSC>
@@ -167,7 +177,6 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               {
                 profile?.languages?.map(language => (
                   <DetailsSectionItemSC key={language.id}>
-                    <ChevronRight />
                     {language.description}
                   </DetailsSectionItemSC>
                 ))
@@ -180,7 +189,6 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               {
                 profile?.licenceTypes?.map(type => (
                   <DetailsSectionItemSC key={type}>
-                    <ChevronRight />
                     {t(type)}
                   </DetailsSectionItemSC>
                 ))
@@ -193,7 +201,6 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               {
                 profile?.areaGroups?.map(areaGroup => (
                   <DetailsSectionItemSC key={areaGroup.id}>
-                    <ChevronRight />
                     {t(areaGroup.code)}
                   </DetailsSectionItemSC>
                 ))
@@ -208,7 +215,6 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               {
                 profile?.qualifications?.map(qualification => (
                   <DetailsSectionItemSC key={qualification.id}>
-                    <ChevronRight />
                     {qualification.licence?.description ?? qualification.other}
                   </DetailsSectionItemSC>
                 ))
