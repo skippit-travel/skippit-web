@@ -25,6 +25,7 @@ export function transformProfile(profile) {
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
+    tags: profile.tags,
     documents: profile.documents,
     requireApproval: profile.requireApproval,
   };

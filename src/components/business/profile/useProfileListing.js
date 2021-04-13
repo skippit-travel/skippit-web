@@ -6,6 +6,7 @@ const InitialCommons = {
   languages: [],
   areaGroups: [],
   licences: [],
+  tags: [],
 };
 
 const InitialValues = {
@@ -31,6 +32,7 @@ const InitialValues = {
   types: [],
   languages: [],
   areaGroups: [],
+  tags: [],
 };
 
 export default function useProfileListing(router) {
@@ -60,6 +62,7 @@ export default function useProfileListing(router) {
       languages: values.languages?.map(id => ({ id })),
       areaGroups: values.areaGroups?.map(id => ({ id })),
       licences: values.licences?.map(id => ({ id })),
+      tags: values.tags?.map(id => ({ id })),
     };
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, valuesFormatted)
       .then(() => {

@@ -73,9 +73,11 @@ const BusinessProfileListingPage = () => {
               languages: profile.languages,
               areaGroups: profile.areaGroups,
               firstAid: profile.firstAid,
+              tags: profile.tags,
             }}
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
+            tags={commons.tags}
             onSubmit={onSubmit}
             t={t}
           />

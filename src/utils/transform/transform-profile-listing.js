@@ -35,5 +35,6 @@ export default function transformProfileListing(data) {
     profilePhotos: data.photos?.filter(photo => photo.uploadType === UploadType.PROFILE) ?? [],
     languages: data.languages?.map(lang => lang.id) ?? [],
     areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
+    tags: data.tags?.map(tag => tag.id) ?? [],
   };
 }

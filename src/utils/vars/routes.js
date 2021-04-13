@@ -11,6 +11,7 @@ const ROUTES = {
   CMS_AREAS: '/cms/areas',
   CMS_AREA_GROUPS: '/cms/area-groups',
   CMS_LICENCES: '/cms/licences',
+  CMS_TAGS: '/cms/tags',
   CMS_USERS: '/cms/users',
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',
   CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',

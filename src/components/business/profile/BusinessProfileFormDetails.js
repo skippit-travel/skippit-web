@@ -13,7 +13,7 @@ function validate(values) {
   return errors;
 }
 
-const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOptions, onSubmit, t }) => (
+const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOptions, tags, onSubmit, t }) => (
   <Formik
     innerRef={formRef}
     initialValues={data}
@@ -53,6 +53,16 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             multiple
             as={SelectField}
           />
+
+          <ListingFormFieldSC
+            name="tags"
+            label={t('business.listing.profile.tags')}
+            options={tags}
+            labelProp="title"
+            valueProp="id"
+            multiple
+            as={SelectField}
+          />
         </ListingFormSC>
       )
     }
@@ -64,6 +74,7 @@ BusinessProfileFormDetails.propTypes = {
   data: PropTypes.object.isRequired,
   languages: PropTypes.array.isRequired,
   areaGroupsOptions: PropTypes.array.isRequired,
+  tags: PropTypes.array.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };

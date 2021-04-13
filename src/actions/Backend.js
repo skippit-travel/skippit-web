@@ -24,6 +24,7 @@ export default class Backend {
 	static AREA_GROUPS                                  = {url: `${Globals.ADMIN_URL}/area-groups`};
 	static CMS_LICENCES                                 = {url: `${Globals.ADMIN_URL}/licences`};
 	static CMS_LANGUAGES                                = {url: `${Globals.ADMIN_URL}/languages`};
+	static CMS_TAGS                                     = {url: `${Globals.ADMIN_URL}/tags`};
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
@@ -36,6 +37,7 @@ export default class Backend {
   static COMMONS_AREA_GROUPS                          = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES                            = { url:`${Globals.API_URL}/commons/languages` };
   static COMMONS_LICENCES                             = { url:`${Globals.API_URL}/commons/licences` };
+  static COMMONS_TAGS                                 = { url:`${Globals.API_URL}/commons/tags` };
   static CHARACTERS																		= { url:`${Globals.API_URL}/commons/characters` };
   static WORKING_AREAS																= { url:`${Globals.API_URL}/commons/working-areas` };
 

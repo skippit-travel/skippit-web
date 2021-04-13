@@ -121,9 +121,15 @@ const NameSC = styled(Typography)`
 `;
 const DetailsSC = styled.div`
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.space.xxxlarge};
   padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   border-top: 1px solid ${props => props.theme.border.color.primary};
+  ${mediaQueries.tablet`
+    flex-direction: row;
+    gap: 0;
+    justify-content: space-between;
+  `}
 `;
 const DetailsSectionSC = styled.div`
   flex: 1 1 0;
@@ -248,6 +254,18 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                   profile?.areaGroups?.map(areaGroup => (
                     <DetailsSectionItemSC key={areaGroup.id}>
                       {t(areaGroup.code)}
+                    </DetailsSectionItemSC>
+                  ))
+                }
+              </ul>
+            </DetailsSectionSC>
+            <DetailsSectionSC>
+              <DetailsSectionTitleSC>{t('public.profile.tags')}</DetailsSectionTitleSC>
+              <ul>
+                {
+                  profile?.tags?.map(tag => (
+                    <DetailsSectionItemSC key={tag.id}>
+                      {tag.title}
                     </DetailsSectionItemSC>
                   ))
                 }
