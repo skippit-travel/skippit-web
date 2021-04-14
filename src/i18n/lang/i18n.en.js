@@ -198,6 +198,7 @@ export default {
   'public.profile.licence-types': 'Licences types',
   'public.profile.tags': 'What I like',
   'public.profile.qualifications': 'Qualifications',
+  'public.profile.cv': 'Download CV',
   'public.profile.contact.ask': 'Ask something',
   'public.profile.contact': 'Contact',
   'public.profile.availability.add-dates': 'Add dates for prices',

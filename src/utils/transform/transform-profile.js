@@ -9,8 +9,8 @@ export function transformProfileTeaser(teaser) {
     types: teaser.types,
     offer: transformOffer(teaser.offer),
   };
-  if (teaser.profilePhoto) {
-    transformation.profilePhoto = transformImage(teaser.profilePhoto, 'Profile');
+  if (teaser.userPhoto) {
+    transformation.userPhoto = transformImage(teaser.userPhoto, 'Profile');
   }
   return transformation;
 }
@@ -26,14 +26,14 @@ export function transformProfile(profile) {
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
     tags: profile.tags,
-    documents: profile.documents,
+    cv: profile.cv,
+    userPhoto: transformImage(profile.userPhoto),
+    licencePhotos: transformImages(profile.licencePhotos),
+    galleryPhotos: transformImages(profile.galleryPhotos),
     requireApproval: profile.requireApproval,
   };
   if (profile.qualifications?.length > 0) {
     transformation.qualifications = transformQualifications(profile.qualifications);
-  }
-  if (profile.photos?.length > 0) {
-    transformation.photos = transformImages(profile.photos, 'Profile');
   }
   return transformation;
 }

@@ -1,6 +1,6 @@
 export const UploadType = {
   USER: 'USER',
-  PROFILE: 'PROFILE',
+  ACCOUNT: 'ACCOUNT',
   LICENCE: 'LICENCE',
   CV: 'CV',
 };

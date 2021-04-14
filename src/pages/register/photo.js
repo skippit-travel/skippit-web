@@ -93,7 +93,7 @@ const RegisterUploadPhotoPage = () => {
 
   function onUploadLocal(acceptedFiles) {
     onUpload({
-      uploadType: UploadType.PROFILE,
+      uploadType: UploadType.ACCOUNT,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setPhoto(res.data)));

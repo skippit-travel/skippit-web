@@ -65,8 +65,11 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
 
   function onDropLicence(values, setFieldValue) {
     return (acceptedFiles) => {
-      onUpload({ uploadType: UploadType.LICENCE, files: acceptedFiles })
-        .then(res => setFieldValue('licencePhotos', [...values, ...res.data]));
+      onUpload({
+        uploadType: UploadType.LICENCE,
+        files: acceptedFiles,
+      })
+        .forEach(p => p.then(res => setFieldValue('licencePhotos', [...values, res.data])));
     };
   }
 
@@ -74,7 +77,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
     return id => {
       onDelete(id)
         .then(() => {
-          const photos = values.licencePhotos.filter(photo => photo.id !== id);
+          const photos = values.filter(photo => photo.id !== id);
           setFieldValue('licencePhotos', photos);
         });
     };

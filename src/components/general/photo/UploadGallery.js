@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import Button from 'components/general/button';
+import DeleteIcon from '@material-ui/icons/Delete';
 import styled from 'styled-components';
 
 const GallerySC = styled.div`
@@ -10,19 +10,21 @@ const GallerySC = styled.div`
   grid-template-columns: repeat(4, 1fr);
 `;
 const GalleryPhotoSC = styled.div`
-  width:100%;
-  height:200px;
-  position:relative;
+  width: 100%;
+  height: 200px;
+  position: relative;
 `;
 const GalleryImgSC = styled.img`
-  width:100%;
-  height:100%;
-  object-fit:cover;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 `;
-const GalleryPhotoDeleteSC = styled(Button)`
-  position:absolute !important;
-  top:5px !important;
-  right:5px !important;
+const DeleteSC = styled.button`
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+  color: ${({ theme }) => theme.palette.error.main};
+  cursor: pointer;
 `;
 
 const UploadGallery = ({ photos, onDelete }) => (
@@ -35,7 +37,12 @@ const UploadGallery = ({ photos, onDelete }) => (
               alt={photo.alt}
               src={getImageUrl(photo.filename, SIZE.SMALL)}
             />
-            <GalleryPhotoDeleteSC onClick={() => onDelete(photo.id)}>Delete</GalleryPhotoDeleteSC>
+            <DeleteSC
+              type="button"
+              onClick={() => onDelete(photo.id)}
+            >
+              <DeleteIcon />
+            </DeleteSC>
           </GalleryPhotoSC>
         ))
       )

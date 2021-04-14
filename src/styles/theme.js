@@ -57,6 +57,7 @@ const theme = {
     },
     radius: {
       primary: '14px',
+      small: '4px',
     },
   },
   breakpoints: { ...mediaQueries },

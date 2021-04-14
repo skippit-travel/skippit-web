@@ -1,6 +1,7 @@
 import { SIZE, getImageUrl } from 'utils/file-utils';
 
 export function transformImage(image, defaultAlt = '') {
+  if (!image) return undefined;
   return {
     uploadType: image.uploadType,
     alt: image.alt ?? defaultAlt,

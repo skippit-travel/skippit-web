@@ -2,9 +2,11 @@ import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { format } from 'utils/date';
+import { getDocUrl } from 'utils/file-utils';
+import mediaQueries from 'utils/media-queries';
 import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
-import { UploadType } from 'utils/vars/commons/file-vars';
+import AttachFileIcon from '@material-ui/icons/AttachFile';
 import Link from 'components/general/link/Link';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
@@ -12,7 +14,6 @@ import Typography from 'components/general/typography/Typography';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
-import mediaQueries from 'utils/media-queries';
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 const userPlaceholder = '/img/user-placeholder-160.png';
@@ -32,7 +33,6 @@ const LayoutLinkSC = styled(Link)`
     left: 50px;
   `}
 `;
-
 const ProfileSC = styled.div`
   width: 100%;
   ${({ layout, theme }) => layout === '2' && `
@@ -152,11 +152,28 @@ const DetailsSectionItemSC = styled.li`
     margin-bottom: ${props => props.theme.space.xxsmall};
   }
 `;
+const DownloadCVSC = styled.a`
+  padding:
+          ${({ theme }) => theme.space.xsmall}
+          ${({ theme }) => theme.space.small}
+          ${({ theme }) => theme.space.xsmall}
+          ${({ theme }) => theme.space.xsmall};
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: ${({ theme }) => theme.space.xsmall};
+  text-decoration: none;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+  border-radius: ${({ theme }) => theme.border.radius.small};
+  &:hover {
+    text-decoration: underline;
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.2);
+  }
+`;
 
 const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
   const layout = router.query.layout ?? '1';
-  const profilePhoto = profile?.photos?.filter(photo => photo.uploadType === UploadType.PROFILE)?.[0]?.medium;
   if (!profile) return null;
   return (
     <ProfileSC layout={layout}>
@@ -180,7 +197,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
           <HeaderSC>
             <PhotoSC
               alt=""
-              src={profilePhoto ?? userPlaceholder}
+              src={profile?.userPhoto?.small ?? userPlaceholder}
             />
             <InfoSC>
               <InfoTopSC>
@@ -286,6 +303,21 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
               </ul>
             </DetailsSectionSC>
           </DetailsSC>
+          {
+            profile?.cv?.filename && (
+              <DetailsSC>
+                <DetailsSectionSC>
+                  <DownloadCVSC
+                    href={getDocUrl(profile.cv.filename)}
+                    target="_blank"
+                  >
+                    <AttachFileIcon />
+                    {t('public.profile.cv')}
+                  </DownloadCVSC>
+                </DetailsSectionSC>
+              </DetailsSC>
+            )
+          }
         </MainSC>
         <AsideSC>
           <Sticky offset={layout === '1' ? 0 : -88}>

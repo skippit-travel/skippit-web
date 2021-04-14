@@ -12,12 +12,9 @@ const InitialCommons = {
 const InitialValues = {
   // Licence
   licenceTypes: [],
-  licencePhotos: [],
   qualifications: [],
 
   // Basics
-  firstName: '',
-  lastName: '',
   bio: '',
   phone: {
     dialCode: '+30',
@@ -25,14 +22,17 @@ const InitialValues = {
     value: '',
   },
   birthday: null,
-  cv: [],
-  profilePhotos: [],
 
   // Details
   types: [],
   languages: [],
   areaGroups: [],
   tags: [],
+
+  // Files
+  cv: undefined,
+  licencePhotos: [],
+  galleryPhotos: [],
 };
 
 export default function useProfileListing(router) {

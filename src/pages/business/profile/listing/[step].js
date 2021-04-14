@@ -58,6 +58,7 @@ const BusinessProfileListingPage = () => {
               cv: profile.cv,
               profilePhotos: profile.profilePhotos,
             }}
+            onDeleteCV={onDelete}
             onUpload={onUpload}
             onSubmit={onSubmit}
             t={t}

@@ -14,7 +14,7 @@ const ProfilePhotoPage = () => {
 
   function onUploadLocal(acceptedFiles) {
     onUpload({
-      uploadType: UploadType.PROFILE,
+      uploadType: UploadType.USER,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setPhoto(res.data)));

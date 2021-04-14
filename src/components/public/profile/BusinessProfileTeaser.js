@@ -63,7 +63,7 @@ const BusinessProfileTeaser = ({ account, params }) => {
       <PhotoContainerSC>
         <ImgSC
           alt="profile"
-          src={account?.profilePhoto?.thumbnail ?? userPlaceholder}
+          src={account?.userPhoto?.thumbnail ?? userPlaceholder}
         />
       </PhotoContainerSC>
       <InfoSC>
