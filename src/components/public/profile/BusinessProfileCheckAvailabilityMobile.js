@@ -105,21 +105,21 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
           <>
             <button onClick={() => setOpen(state => !state)}>
               {
-                !offer && (
+                offer === undefined && (
                   <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
                 )
               }
               {
-                offer?.eurocents === 0 && (
+                offer === null && (
                   <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
                 )
               }
               {
-                offer?.eurocents > 0 && (
+                offer && (
                   <OfferSC>
                     <CostSC>
                       &euro;
-                      {offer?.eurocents}
+                      {offer?.total}
                     </CostSC>
                     {
                       from && to && (

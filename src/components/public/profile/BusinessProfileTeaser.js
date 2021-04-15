@@ -82,7 +82,7 @@ const BusinessProfileTeaser = ({ account, params }) => {
             totalReviews={345}
           />
           <InfoCostSC variant="span">
-            {account?.offer?.eurocents}
+            {account?.offer?.total}
             &nbsp;&euro;
           </InfoCostSC>
         </InfoBottomSC>

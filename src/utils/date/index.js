@@ -46,6 +46,22 @@ export function getDateRangeInclusive(startDate, stopDate) {
   return dateArray;
 }
 
+export function getDateRangeExclusive(startDate, stopDate) {
+  const dateArray = [];
+  const start = startDate;
+  const stop = stopDate;
+  start.setHours(12, 0, 0, 0);
+  stop.setHours(12, 0, 0, 0);
+  let next = start;
+  while (next < stop) {
+    const current = next;
+    current.setHours(12, 0, 0, 0);
+    dateArray.push(current);
+    next = addDays(current, 1);
+  }
+  return dateArray;
+}
+
 export function getMonthDates(month, year) {
   const firstOfMonth = new Date();
   const lastOfMonth = new Date();

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
-import { format, equalDate } from 'utils/date';
+import { format, equalDate, getDateRangeExclusive } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import Button from 'components/general/button';
 import Typography from 'components/general/typography/Typography';
@@ -59,8 +59,16 @@ const NotAvailableSC = styled.div`
 const OfferSC = styled.div`
   margin-top: ${props => props.theme.space.small};
   display: flex;
+  flex-direction: column;
+  gap: ${props => props.theme.space.xxsmall};
+`;
+const OfferItemSC = styled.div`
+  display: flex;
   justify-content: space-between;
   align-items: center;
+  font-size: ${props => props.theme.font.size.medium};
+`;
+const OfferTotalSC = styled(OfferItemSC)`
   font-weight: 600;
   font-size: ${props => props.theme.font.size.large};
 `;
@@ -99,7 +107,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
   return (
     <CheckAvailabilitySC className={className}>
       {
-        !offer && (
+        offer === undefined && (
           <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
         )
       }
@@ -113,18 +121,41 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         onChange={onRangeChange}
       />
       {
-        offer?.eurocents === 0 && (
+        offer === null && (
           <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
         )
       }
       {
-        offer?.eurocents > 0 && (
+        offer && (
           <OfferSC>
-            <span>Total</span>
-            <span>
-              &euro;
-              {offer?.eurocents}
-            </span>
+            <OfferItemSC>
+              <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
+              <span>
+                &euro;
+                {offer?.eurocents}
+              </span>
+            </OfferItemSC>
+            <OfferItemSC>
+              <span>Skippit fees</span>
+              <span>
+                &euro;
+                {offer?.commission}
+              </span>
+            </OfferItemSC>
+            <OfferItemSC>
+              <span>VAT</span>
+              <span>
+                &euro;
+                {offer?.vat}
+              </span>
+            </OfferItemSC>
+            <OfferTotalSC>
+              <span>Total</span>
+              <span>
+                &euro;
+                {offer?.total}
+              </span>
+            </OfferTotalSC>
           </OfferSC>
         )
       }
