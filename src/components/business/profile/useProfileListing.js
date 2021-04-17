@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 
@@ -36,6 +36,7 @@ const InitialValues = {
 };
 
 export default function useProfileListing(router) {
+  const isMounted = useRef(true);
   const { step } = router.query;
   const [commons, setCommons] = useState(InitialCommons);
   const [profile, setProfile] = useState(InitialValues);
@@ -44,7 +45,7 @@ export default function useProfileListing(router) {
   // Go to step
   //
   const goToStep = useCallback(toStep => {
-    router.push(`/business/profile/listing/${toStep}`);
+    router.push(toStep);
   }, [router]);
 
   //
@@ -66,7 +67,9 @@ export default function useProfileListing(router) {
     };
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, valuesFormatted)
       .then(() => {
-        setProfile(state => ({ ...state, ...values }));
+        if (isMounted.current) {
+          setProfile(state => ({ ...state, ...values }));
+        }
       });
   }, [step, goToStep]);
 
@@ -78,6 +81,9 @@ export default function useProfileListing(router) {
       .then(res => setCommons(res.data));
     ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
       .then(res => setProfile(transformProfileListing(res.data)));
+    return () => {
+      isMounted.current = false;
+    };
   }, []);
 
   return {

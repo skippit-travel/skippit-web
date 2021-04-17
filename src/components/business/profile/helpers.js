@@ -1,27 +1,23 @@
+import ROUTES from 'utils/vars/routes';
+
 export const ProfileListingSteps = {
   licence: {
     label: 'business.listing.profile.aside.licence',
-    path: '/business/profile/listing/licence',
+    path: ROUTES.BUSINESS_PROFILE_LISTING_LICENCE,
     back: undefined,
-    next: 'basics',
+    next: ROUTES.BUSINESS_PROFILE_LISTING_BASICS,
   },
   basics: {
     label: 'business.listing.profile.aside.basics',
-    path: '/business/profile/listing/basics',
-    back: 'licence',
-    next: 'details',
+    path: ROUTES.BUSINESS_PROFILE_LISTING_BASICS,
+    back: ROUTES.BUSINESS_PROFILE_LISTING_LICENCE,
+    next: ROUTES.BUSINESS_PROFILE_LISTING_DETAILS,
   },
   details: {
     label: 'business.listing.profile.aside.details',
-    path: '/business/profile/listing/details',
-    back: 'basics',
-    next: 'availability',
-  },
-  availability: {
-    label: 'business.listing.profile.aside.availability',
-    path: '/business/profile/listing/availability',
-    back: 'details',
-    next: undefined,
+    path: ROUTES.BUSINESS_PROFILE_LISTING_DETAILS,
+    back: ROUTES.BUSINESS_PROFILE_LISTING_BASICS,
+    next: ROUTES.BUSINESS_LISTINGS,
   },
 };
 

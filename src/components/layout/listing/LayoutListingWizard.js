@@ -73,7 +73,7 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
   const onSubmit = useCallback((origin) => {
     if (formRef.current) {
       formRef.current.submitForm()
-        .finally(() => goToStep(origin));
+        .finally(() => origin && goToStep(origin));
     }
   }, [formRef]);
 
@@ -102,8 +102,8 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
           {children}
         </CenterSC>
         <ListingButtons
-          next={steps[currentStep].next}
           back={steps[currentStep].back}
+          next={steps[currentStep].next}
           onSubmit={onSubmit}
         />
       </MainSc>

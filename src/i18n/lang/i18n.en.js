@@ -101,6 +101,7 @@ export default {
   'business.dashboard.title': 'Dashboard',
   // Business Listings
   'business.listings.title': 'Listings',
+  'business.listings.skipper': 'My Skipper Listing',
 
   // Skipper Profile Listing
   'business.listing.profile.title.basics': 'Profile Listing Basics',

@@ -22,9 +22,8 @@ const AvailabilityActions = styled.div`
   text-align: right;
 `;
 
-const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
+const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => (
   <Formik
-    innerRef={formRef}
     initialValues={data}
     onSubmit={onSubmit}
     enableReinitialize
@@ -33,8 +32,16 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
       ({ values, setFieldValue }) => (
         <ListingFormSC>
           <AvailabilityHeader>
-            <Typography variant="h4" component="h1">Set your availability</Typography>
-            <Button type="submit" color="primary" variant="contained">Save</Button>
+            <Typography variant="h4" component="h1">
+              Set your availability
+            </Typography>
+            <Button
+              type="submit"
+              color="primary"
+              variant="contained"
+            >
+              Save
+            </Button>
           </AvailabilityHeader>
           <CheckboxField
             name="requireApproval"
@@ -89,7 +96,6 @@ const BusinessProfileFormAvailability = ({ formRef, data, onSubmit, t }) => (
 );
 
 BusinessProfileFormAvailability.propTypes = {
-  formRef: PropTypes.object.isRequired,
   data: PropTypes.object.isRequired,
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
