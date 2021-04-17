@@ -1,5 +1,6 @@
 const ROUTES = {
   HOME: '/',
+  AUTH_LOGIN: '/auth/login',
   REGISTER_PHOTO: '/register/photo',
   SETTINGS: '/settings',
   SETTINGS_IMAGE: '/settings/image',
@@ -7,6 +8,17 @@ const ROUTES = {
   SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
+  BUSINESS: '/business',
+  BUSINESS_LISTINGS: '/business/listings',
+  BUSINESS_PROFILE_LISTING_LICENCE: '/business/profile/listing/licence',
+  BUSINESS_PROFILE_LISTING_AVAILABILITY: '/business/profile/listing/availability',
+  PROFILES: '/profiles',
+  PAYMENTS_BOOK_ACCOUNT: '/payments/book/profile',
+  PAYMENTS_BANK: '/payments/bank',
+  PAYMENTS_SUCCESS: '/payments/success',
+  //
+  // CMS
+  //
   CMS_LANGUAGES: '/cms/languages',
   CMS_AREAS: '/cms/areas',
   CMS_AREA_GROUPS: '/cms/area-groups',
@@ -16,11 +28,6 @@ const ROUTES = {
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',
   CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',
   CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
-  BUSINESS_PROFILE_LISTING_LICENCE: '/business/profile/listing/licence',
-  PROFILES: '/profiles',
-  PAYMENTS_BOOK_ACCOUNT: '/payments/book/profile',
-  PAYMENTS_BANK: '/payments/bank',
-  PAYMENTS_SUCCESS: '/payments/success',
 };
 
 export default ROUTES;

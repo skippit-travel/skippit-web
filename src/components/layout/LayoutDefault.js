@@ -1,5 +1,5 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { useAuthenticated, logout } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
@@ -35,7 +35,8 @@ const MainSc = styled.main`
 `;
 
 const LayoutDefault = ({ title, className, children }) => {
-  const { initialized, isAuthenticated } = useAuthenticated();
+  const { t } = useI18n();
+  const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
     <DefaultLayoutSC className={className}>
       <Head>
@@ -47,7 +48,9 @@ const LayoutDefault = ({ title, className, children }) => {
       <HeaderContainerSC>
         <Header
           isAuthenticated={isAuthenticated}
+          authorities={authorities}
           onLogout={logout}
+          t={t}
         />
       </HeaderContainerSC>
       <MainSc>

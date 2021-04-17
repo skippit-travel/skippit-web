@@ -58,7 +58,7 @@ MenuItemButton.defaultProps = {
 };
 
 //
-// Link
+// NextLink
 //
 const MenuItemLink = ({ icon: Icon, href, children, className }) => (
   <ItemSC className={className}>

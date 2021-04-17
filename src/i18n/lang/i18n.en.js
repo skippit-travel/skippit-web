@@ -33,11 +33,11 @@ export default {
   // Header
   //
   'header.become.skipper': 'Become a Skipper',
-  'header.register': 'Register',
   'header.login': 'Login',
-  'header.logout': 'Logout',
+  'header.register': 'Signup',
+  'header.listings': 'Listings',
   // User Menu
-  'header.user.menu.profile': 'Profile',
+  'header.user.menu.account': 'My Account',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -96,8 +96,13 @@ export default {
   'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
 
   //
-  // Skipper Profile Listing
+  // Business Area (My Account)
   //
+  'business.dashboard.title': 'Dashboard',
+  // Business Listings
+  'business.listings.title': 'Listings',
+
+  // Skipper Profile Listing
   'business.listing.profile.title.basics': 'Profile Listing Basics',
   'business.listing.profile.title.photo': 'Profile Listing Photo',
   'business.listing.profile.title.details': 'Profile Listing Details',

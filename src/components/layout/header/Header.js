@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
 import PropTypes from 'prop-types';
-import Link from 'next/link';
-import styled from 'styled-components';
+import { useState } from 'react';
+import { Permission, PermissionShape } from 'auth';
+import ROUTES from 'utils/vars/routes';
+import NextLink from 'next/link';
+import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
+import Link from 'components/general/link/Link';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';
-import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
-import MyAccountDropdown from 'components/layout/header/myAccountDropdown/MyAccountDropdown';
+import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   position: relative;
@@ -41,9 +44,17 @@ const HeaderSC = styled.header`
 `;
 const MenuUl = styled.ul`
   display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.small};
 `;
 const MenuItem = styled.li`
   padding: 0 5px;
+`;
+const MenuLinkSC = styled(Link)`
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
 `;
 const ShadowSC = styled.div`
   position: absolute;
@@ -58,7 +69,7 @@ const ShadowSC = styled.div`
   background-size: 1px 7px;
 `;
 
-const Header = ({ isAuthenticated, onLogout, className }) => {
+const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
   const [modalVisibility, setModalVisibility] = useState(false);
 
   const handleSignupClick = () => {
@@ -73,26 +84,44 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
     <ContainerSC className={className}>
       <HeaderSC>
         <div className="header__logo">
-          <Link href="/">
+          <NextLink href="/">
             Skippit
-          </Link>
+          </NextLink>
         </div>
         <div className="header__menu">
           <MenuUl>
+            {
+              authorities.includes(Permission.BUSINESS) && (
+                <MenuItem>
+                  <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
+                    {t('header.listings')}
+                  </MenuLinkSC>
+                </MenuItem>
+              )
+            }
+            {
+              authorities.includes(Permission.BUSINESS) && (
+                <MenuItem>
+                  <MenuLinkSC href="/business/profile/listing/availability">
+                    Availability
+                  </MenuLinkSC>
+                </MenuItem>
+              )
+            }
             {
               !isAuthenticated
               && (
                 <>
                   <MenuItem>
-                    <Link href="/auth/login" passHref>
+                    <NextLink href={ROUTES.AUTH_LOGIN} passHref>
                       <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
-                        Login
+                        {t('header.login')}
                       </Button>
-                    </Link>
+                    </NextLink>
                   </MenuItem>
                   <MenuItem>
                     <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
-                      Signup
+                      {t('header.register')}
                     </Button>
                   </MenuItem>
                 </>
@@ -101,7 +130,11 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
             {
               isAuthenticated
               && (
-                <MyAccountDropdown onLogout={onLogout} />
+                <UserMenuDropdown
+                  authorities={authorities}
+                  onLogout={onLogout}
+                  t={t}
+                />
               )
             }
           </MenuUl>
@@ -115,11 +148,14 @@ const Header = ({ isAuthenticated, onLogout, className }) => {
 
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,
+  authorities: PropTypes.arrayOf(PermissionShape),
   onLogout: PropTypes.func.isRequired,
   className: PropTypes.string,
+  t: PropTypes.func.isRequired,
 };
 Header.defaultProps = {
   isAuthenticated: false,
+  authorities: [],
   className: '',
 };
 
