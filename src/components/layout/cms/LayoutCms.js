@@ -1,5 +1,5 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { useAuthenticated, logout } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
@@ -33,7 +33,8 @@ const MainSC = styled.main`
 `;
 
 const LayoutCms = ({ title, children }) => {
-  const { isAuthenticated } = useAuthenticated();
+  const { t } = useI18n();
+  const { isAuthenticated, authorities } = useAuthenticated();
   return (
     <LayoutCmsSC>
       <Head>
@@ -44,7 +45,9 @@ const LayoutCms = ({ title, children }) => {
       </Head>
       <HeaderSC
         isAuthenticated={isAuthenticated}
+        authorities={authorities}
         onLogout={logout}
+        t={t}
       />
       <AsideSC />
       <MainSC>
