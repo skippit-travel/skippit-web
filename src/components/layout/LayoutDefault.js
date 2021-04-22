@@ -25,7 +25,6 @@ const MainSc = styled.main`
   padding: 2em 1em;
   display: flex;
   flex-direction: column;
-  align-items: center;
   width: 100%;
   max-width: ${props => props.theme.width.desktop};
   margin: 0 auto;

@@ -10,6 +10,7 @@ const ROUTES = {
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
   BUSINESS: '/business',
   BUSINESS_LISTINGS: '/business/listings/',
+  BUSINESS_PROFILE_EDIT: '/business/profile/edit',
   BUSINESS_PROFILE_LISTING_LICENCE: '/business/profile/listing/licence',
   BUSINESS_PROFILE_LISTING_BASICS: '/business/profile/listing/basics',
   BUSINESS_PROFILE_LISTING_DETAILS: '/business/profile/listing/details',

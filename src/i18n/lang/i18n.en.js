@@ -142,6 +142,14 @@ export default {
   'business.listing.profile.qualification': 'Qualification',
   'business.listing.profile.licence.dropzone': 'Drag & drop your license image here, or click to select it from your machine',
   'business.listing.profile.cv.dropzone': 'Drag & drop your CV here, or click to select it from your machine',
+  // Profile edit
+  'business.listing.profile.edit.photos': 'Photos',
+  'business.listing.profile.edit.name': 'Name',
+  'business.listing.profile.edit.bio': 'Description',
+  'business.listing.profile.edit.languages': 'Speaks',
+  'business.listing.profile.edit.licenceTypes': 'Licence Types',
+  'business.listing.profile.edit.workingAreas': 'Travels to',
+  'business.listing.profile.edit.tags': 'What I like',
   // Availabilities Form
   'business.account.book.config.form.requireApproval': 'Require approval',
   'business.account.book.config.form.minDays': 'Minimum days',

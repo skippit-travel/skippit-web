@@ -6,9 +6,8 @@ const InitialPhone = {
   value: '',
 };
 
-export default function transformProfileListing(data) {
+export default function transformProfileListing(data, getIds = true) {
   return {
-    licences: data.licences?.map(l => l.id) ?? [],
     licenceTypes: data.licenceTypes ?? [],
     qualifications: data.qualifications?.map(qualification => ({
       id: qualification.id,
@@ -16,25 +15,14 @@ export default function transformProfileListing(data) {
       licence: qualification.licence?.id,
       other: qualification.other,
     })),
-    firstName: data.firstName ?? '',
-    lastName: data.lastName ?? '',
+    name: data.name ?? '',
     bio: data.bio ?? '',
     phone: data.phone ?? InitialPhone,
     birthday: data.birthday ? new Date(data.birthday) : null,
-    legal: {
-      companyName: data.legal?.companyName ?? '',
-      activity: data.legal?.activity ?? '',
-      taxpayerId: data.legal?.taxpayerId ?? '',
-      taxAuthority: data.legal?.taxAuthority ?? '',
-      address: data.legal?.address ?? '',
-      // phone: data.legal?.phone ?? '',
-      iban: data.legal?.iban ?? '',
-    },
     types: data.types ?? [],
-    languages: data.languages?.map(lang => lang.id) ?? [],
-    areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
-    tags: data.tags?.map(tag => tag.id) ?? [],
-    cv: data.cv,
+    tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags) ?? [],
+    languages: (getIds ? data.languages?.map(lang => lang.id) : data.languages) ?? [],
+    areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups) ?? [],
     licencePhotos: data.licencePhotos?.filter(photo => photo.uploadType === UploadType.LICENCE) ?? [],
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.ACCOUNT) ?? [],
   };

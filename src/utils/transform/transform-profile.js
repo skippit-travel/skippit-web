@@ -21,18 +21,17 @@ export function transformProfile(profile) {
     insertedAt: profile.insertedAt,
     name: profile.name,
     bio: profile.bio,
+    tags: profile.tags,
     types: profile.types,
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
-    tags: profile.tags,
-    cv: profile.cv,
     userPhoto: transformImage(profile.userPhoto),
     licencePhotos: transformImages(profile.licencePhotos),
     galleryPhotos: transformImages(profile.galleryPhotos),
     requireApproval: profile.requireApproval,
   };
-  if (profile.qualifications?.length > 0) {
+  if (profile.qualifications?.length) {
     transformation.qualifications = transformQualifications(profile.qualifications);
   }
   return transformation;

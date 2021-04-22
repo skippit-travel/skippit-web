@@ -35,7 +35,7 @@ const InitialValues = {
   galleryPhotos: [],
 };
 
-export default function useProfileListing(router) {
+export default function useProfileListing(router, getIds = true) {
   const isMounted = useRef(true);
   const { step } = router.query;
   const [commons, setCommons] = useState(InitialCommons);
@@ -80,7 +80,7 @@ export default function useProfileListing(router) {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(res.data));
     ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
-      .then(res => setProfile(transformProfileListing(res.data)));
+      .then(res => setProfile(transformProfileListing(res.data, getIds)));
     return () => {
       isMounted.current = false;
     };

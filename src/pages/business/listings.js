@@ -31,7 +31,7 @@ const ListingsPage = () => {
   return (
     <LayoutDefault>
       <TitleSC variant="h1">{t('business.listings.title')}</TitleSC>
-      <ListingItemSC href={ROUTES.BUSINESS_PROFILE_LISTING_LICENCE}>
+      <ListingItemSC href={ROUTES.BUSINESS_PROFILE_EDIT}>
         {t('business.listings.skipper')}
         <NavigateNextIcon />
       </ListingItemSC>
