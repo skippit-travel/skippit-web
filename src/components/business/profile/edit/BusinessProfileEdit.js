@@ -2,23 +2,14 @@ import PropTypes from 'prop-types';
 import TextInput from 'components/general/inputs/TextInput';
 import Typography from 'components/general/typography/Typography';
 import EditSection from 'components/business/profile/edit/EditSection';
+import UploadGallery from 'components/general/photo/UploadGallery';
 import styled from 'styled-components';
 
-const UploadPhotoSC = styled.button`
-  width: 80px;
-  height: 80px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  border: 2px dashed ${({ theme }) => theme.border.color.primary};
-  border-radius: ${({ theme }) => theme.border.radius.primary};
-  cursor: pointer;
-`;
 const BioFieldSC = styled(TextInput)`
   width: 100%;
 `;
 
-const BusinessProfileEdit = ({ profile, editing, setEditing, t }) => (
+const BusinessProfileEdit = ({ profile, editing, setEditing, onDropImage, onDeleteImage, t }) => (
   <div>
     <EditSection
       title={t('business.listing.profile.edit.photos')}
@@ -26,15 +17,13 @@ const BusinessProfileEdit = ({ profile, editing, setEditing, t }) => (
       onEdit={() => setEditing('photos')}
     >
       {
-        profile?.photos?.map(photo => (
-          <img key={photo.id} alt="" src={photo.thumbnail} />
-        ))
-      }
-      {
         editing === 'photos' && (
-          <UploadPhotoSC>
-            Upload Photo
-          </UploadPhotoSC>
+          <UploadGallery
+            values={profile?.photos ?? []}
+            onUpload={onDropImage}
+            onDelete={onDeleteImage}
+            t={t}
+          />
         )
       }
     </EditSection>
@@ -109,6 +98,8 @@ BusinessProfileEdit.propTypes = {
   profile: PropTypes.object.isRequired,
   editing: PropTypes.string,
   setEditing: PropTypes.func.isRequired,
+  onDropImage: PropTypes.func.isRequired,
+  onDeleteImage: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 

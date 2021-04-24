@@ -14,6 +14,7 @@ const ROUTES = {
   BUSINESS_PROFILE_LISTING_LICENCE: '/business/profile/listing/licence',
   BUSINESS_PROFILE_LISTING_BASICS: '/business/profile/listing/basics',
   BUSINESS_PROFILE_LISTING_DETAILS: '/business/profile/listing/details',
+  BUSINESS_PROFILE_LISTING_PHOTOS: '/business/profile/listing/photos',
   BUSINESS_PROFILE_LISTING_AVAILABILITY: '/business/profile/listing/availability',
   PROFILES: '/profiles',
   PAYMENTS_BOOK_ACCOUNT: '/payments/book/profile',

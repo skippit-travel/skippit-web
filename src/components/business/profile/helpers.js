@@ -17,6 +17,12 @@ export const ProfileListingSteps = {
     label: 'business.listing.profile.aside.details',
     path: ROUTES.BUSINESS_PROFILE_LISTING_DETAILS,
     back: ROUTES.BUSINESS_PROFILE_LISTING_BASICS,
+    next: ROUTES.BUSINESS_PROFILE_LISTING_PHOTOS,
+  },
+  photos: {
+    label: 'business.listing.profile.aside.photos',
+    path: ROUTES.BUSINESS_PROFILE_LISTING_PHOTOS,
+    back: ROUTES.BUSINESS_PROFILE_LISTING_DETAILS,
     next: ROUTES.BUSINESS_LISTINGS,
   },
 };

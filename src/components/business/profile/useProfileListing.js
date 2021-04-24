@@ -30,7 +30,6 @@ const InitialValues = {
   tags: [],
 
   // Files
-  cv: undefined,
   licencePhotos: [],
   galleryPhotos: [],
 };

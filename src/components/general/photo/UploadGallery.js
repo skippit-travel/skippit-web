@@ -1,37 +1,70 @@
 import PropTypes from 'prop-types';
+import { useDropzone } from 'react-dropzone';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import DeleteIcon from '@material-ui/icons/Delete';
+import CloseIcon from '@material-ui/icons/Close';
+import AddIcon from '@material-ui/icons/AddCircleOutline';
 import styled from 'styled-components';
 
 const GallerySC = styled.div`
-  margin-top: 40px;
   display: grid;
-  grid-gap: 10px;
-  grid-template-columns: repeat(4, 1fr);
+  grid-gap: ${({ theme }) => theme.space.small};
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
 `;
 const GalleryPhotoSC = styled.div`
   width: 100%;
-  height: 200px;
   position: relative;
+  aspect-ratio: 1/1;
 `;
 const GalleryImgSC = styled.img`
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: ${({ theme }) => theme.border.radius.primary};
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
 `;
-const DeleteSC = styled.button`
-  position: absolute !important;
-  top: 5px !important;
-  right: 5px !important;
-  color: ${({ theme }) => theme.palette.error.main};
+const AddSC = styled.div`
+  height: 98%;
+  aspect-ratio: 1/1;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xsmall};
+  text-align: center;
+  border: 2px dashed ${({ theme }) => theme.border.color.primary};
+  border-radius: ${({ theme }) => theme.border.radius.primary};
   cursor: pointer;
 `;
+const DeleteSC = styled.button`
+  width: 22px;
+  height: 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: black;
+  border-radius: 50%;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 16px 28px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+`;
+const DeleteIconSC = styled(CloseIcon)`
+  && {
+    color: white;
+    font-size: 18px;
+  }
+`;
 
-const UploadGallery = ({ photos, onDelete }) => (
-  <GallerySC>
-    {
-      photos && photos.length > 0 && (
-        photos.map(photo => (
+const UploadGallery = ({ values, onUpload, onDelete, t }) => {
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    accept: ['image/jpeg', 'image/pjpeg', 'image/png'],
+    onDrop: onUpload,
+  });
+  return (
+    <GallerySC>
+      {
+        values.map(photo => (
           <GalleryPhotoSC key={photo.id}>
             <GalleryImgSC
               alt={photo.alt}
@@ -41,18 +74,25 @@ const UploadGallery = ({ photos, onDelete }) => (
               type="button"
               onClick={() => onDelete(photo.id)}
             >
-              <DeleteIcon />
+              <DeleteIconSC />
             </DeleteSC>
           </GalleryPhotoSC>
         ))
-      )
-    }
-  </GallerySC>
-);
+      }
+      <AddSC {...getRootProps()}>
+        <input {...getInputProps()} />
+        <AddIcon />
+        {t('general.upload.gallery.add')}
+      </AddSC>
+    </GallerySC>
+  );
+};
 
 UploadGallery.propTypes = {
-  photos: PropTypes.array.isRequired,
+  values: PropTypes.array.isRequired,
+  onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 export default UploadGallery;

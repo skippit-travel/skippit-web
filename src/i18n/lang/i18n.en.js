@@ -57,6 +57,11 @@ export default {
   'validation.error.terms.not-accepted': 'Terms are not accepted',
 
   //
+  // General
+  //
+  'general.upload.gallery.add': 'Add Photo',
+
+  //
   // Auth
   //
   // Register
@@ -104,25 +109,23 @@ export default {
   'business.listings.skipper': 'My Skipper Listing',
 
   // Skipper Profile Listing
-  'business.listing.profile.title.basics': 'Profile Listing Basics',
-  'business.listing.profile.title.photo': 'Profile Listing Photo',
-  'business.listing.profile.title.details': 'Profile Listing Details',
   'business.listing.profile.title.licence': 'Profile Listing licence',
-  'business.listing.profile.title.legal': 'Legal',
-  'business.listing.profile.title.extras': 'Extras',
+  'business.listing.profile.title.basics': 'Profile Listing Basics',
+  'business.listing.profile.title.details': 'Profile Listing Details',
+  'business.listing.profile.title.photos': 'Profile Listing Photos',
   'business.listing.profile.title.availability': 'Profile Listing Availability',
-  'business.listing.profile.aside.basics': 'Basics',
-  'business.listing.profile.aside.photo': 'Photo',
-  'business.listing.profile.aside.details': 'Details',
   'business.listing.profile.aside.licence': 'Licence',
-  'business.listing.profile.aside.legal': 'Legal',
-  'business.listing.profile.aside.extras': 'Extras',
+  'business.listing.profile.aside.basics': 'Basics',
+  'business.listing.profile.aside.details': 'Details',
+  'business.listing.profile.aside.photos': 'Photos',
   'business.listing.profile.aside.availability': 'Availability',
   'business.listing.profile.licence.title': 'What kind of license do you have?',
   'business.listing.profile.licence.type': 'Licence Type',
   'business.listing.profile.licence.qualifications': 'Qualifications / Licences',
   'business.listing.profile.licence.add.licence': 'Add Licence',
   'business.listing.profile.licence.add.qualification': 'Add Qualification',
+  'business.listing.profile.photos.title': 'Upload your Photos',
+  'business.listing.profile.photos.add': 'Upload Photos',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.next': 'Next',
   'business.listing.profile.skip': 'Skip',

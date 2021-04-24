@@ -9,6 +9,7 @@ import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
 import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
+import BusinessProfileFormPhotos from 'components/business/profile/BusinessProfileFormPhotos';
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
@@ -79,6 +80,20 @@ const BusinessProfileListingPage = () => {
             languages={commons.languages}
             areaGroupsOptions={areaGroupsOptions}
             tags={commons.tags}
+            onSubmit={onSubmit}
+            t={t}
+          />
+        )
+      }
+      {
+        step === 'photos' && (
+          <BusinessProfileFormPhotos
+            formRef={formRef}
+            data={{
+              galleryPhotos: profile.galleryPhotos,
+            }}
+            onUpload={onUpload}
+            onDelete={onDelete}
             onSubmit={onSubmit}
             t={t}
           />
