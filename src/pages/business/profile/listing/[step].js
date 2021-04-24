@@ -56,7 +56,6 @@ const BusinessProfileListingPage = () => {
               bio: profile.bio,
               phone: profile.phone,
               birthday: profile.birthday,
-              cv: profile.cv,
               profilePhotos: profile.profilePhotos,
             }}
             onDeleteCV={onDelete}
