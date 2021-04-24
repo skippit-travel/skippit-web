@@ -16,7 +16,13 @@ import SocialButtons from 'components/auth/social/SocialButtons';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 
-const LoginSC = styled.div`
+const LoginPageSC = styled.div`
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+const LoginPaneSC = styled.div`
   width: 100%;
   ${(props) => props.theme.breakpoints.tablet`
     width: 500px;
@@ -67,69 +73,71 @@ function Login() {
 
   return (
     <LayoutDefault>
-      <LoginSC>
-        <Typography color="inherit" align="center" variant="h3" marked="center">
-          {t('auth.login.title')}
-        </Typography>
-        <Formik
-          initialValues={{ username: '', password: '' }}
-          validate={validate}
-          onSubmit={onSubmit}
-        >
-          {
-            () => (
-              <AuthForm>
-                <FieldSC
-                  type="email"
-                  name="username"
-                  label={t('auth.login.email')}
-                  placeholder={t('auth.login.email')}
-                  variant="outlined"
-                  autoComplete="username"
-                  as={TextField}
-                />
-                <FieldSC
-                  type="password"
-                  name="password"
-                  label={t('auth.login.password')}
-                  placeholder={t('auth.login.password')}
-                  variant="outlined"
-                  autoComplete="current-password"
-                  as={PasswordField}
-                />
-                <AuthFormActions>
-                  {
-                    errors?.length && (
-                      <ErrorSC>
-                        {
-                          errors.map(error => (
-                            <Alert key={error} severity="error">{t(error)}</Alert>
-                          ))
-                        }
-                      </ErrorSC>
-                    )
-                  }
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    color="primary"
-                    size="large"
-                    fullWidth
-                  >
-                    {t('auth.login.login')}
-                  </Button>
-                  <Link href="/auth/forgot">Forgot password?</Link>
-                </AuthFormActions>
-              </AuthForm>
-            )
-          }
-        </Formik>
-        <SocialButtons
-          onFacebook={onFacebookLogin}
-          onTwitter={twitterRedirect}
-          onGoogle={googleRedirect}
-        />
-      </LoginSC>
+      <LoginPageSC>
+        <LoginPaneSC>
+          <Typography color="inherit" align="center" variant="h3" marked="center">
+            {t('auth.login.title')}
+          </Typography>
+          <Formik
+            initialValues={{ username: '', password: '' }}
+            validate={validate}
+            onSubmit={onSubmit}
+          >
+            {
+              () => (
+                <AuthForm>
+                  <FieldSC
+                    type="email"
+                    name="username"
+                    label={t('auth.login.email')}
+                    placeholder={t('auth.login.email')}
+                    variant="outlined"
+                    autoComplete="username"
+                    as={TextField}
+                  />
+                  <FieldSC
+                    type="password"
+                    name="password"
+                    label={t('auth.login.password')}
+                    placeholder={t('auth.login.password')}
+                    variant="outlined"
+                    autoComplete="current-password"
+                    as={PasswordField}
+                  />
+                  <AuthFormActions>
+                    {
+                      errors?.length && (
+                        <ErrorSC>
+                          {
+                            errors.map(error => (
+                              <Alert key={error} severity="error">{t(error)}</Alert>
+                            ))
+                          }
+                        </ErrorSC>
+                      )
+                    }
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      color="primary"
+                      size="large"
+                      fullWidth
+                    >
+                      {t('auth.login.login')}
+                    </Button>
+                    <Link href="/auth/forgot">Forgot password?</Link>
+                  </AuthFormActions>
+                </AuthForm>
+              )
+            }
+          </Formik>
+          <SocialButtons
+            onFacebook={onFacebookLogin}
+            onTwitter={twitterRedirect}
+            onGoogle={googleRedirect}
+          />
+        </LoginPaneSC>
+      </LoginPageSC>
     </LayoutDefault>
   );
 }
