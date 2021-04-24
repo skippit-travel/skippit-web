@@ -56,7 +56,7 @@ const DeleteIconSC = styled(CloseIcon)`
   }
 `;
 
-const UploadGallery = ({ values, onUpload, onDelete, t }) => {
+const UploadGallery = ({ values, onUpload, onDelete, disableEditing, t }) => {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: ['image/jpeg', 'image/pjpeg', 'image/png'],
     onDrop: onUpload,
@@ -70,20 +70,28 @@ const UploadGallery = ({ values, onUpload, onDelete, t }) => {
               alt={photo.alt}
               src={getImageUrl(photo.filename, SIZE.SMALL)}
             />
-            <DeleteSC
-              type="button"
-              onClick={() => onDelete(photo.id)}
-            >
-              <DeleteIconSC />
-            </DeleteSC>
+            {
+              !disableEditing && (
+                <DeleteSC
+                  type="button"
+                  onClick={() => onDelete(photo.id)}
+                >
+                  <DeleteIconSC />
+                </DeleteSC>
+              )
+            }
           </GalleryPhotoSC>
         ))
       }
-      <AddSC {...getRootProps()}>
-        <input {...getInputProps()} />
-        <AddIcon />
-        {t('general.upload.gallery.add')}
-      </AddSC>
+      {
+        !disableEditing && (
+          <AddSC {...getRootProps()}>
+            <input {...getInputProps()} />
+            <AddIcon />
+            {t('general.upload.gallery.add')}
+          </AddSC>
+        )
+      }
     </GallerySC>
   );
 };
@@ -92,7 +100,12 @@ UploadGallery.propTypes = {
   values: PropTypes.array.isRequired,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
+  disableEditing: PropTypes.bool,
   t: PropTypes.func.isRequired,
+};
+
+UploadGallery.defaultProps = {
+  disableEditing: false,
 };
 
 export default UploadGallery;

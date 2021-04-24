@@ -151,9 +151,10 @@ export default {
   'business.listing.profile.edit.name': 'Name',
   'business.listing.profile.edit.bio': 'Description',
   'business.listing.profile.edit.languages': 'Speaks',
-  'business.listing.profile.edit.licenceTypes': 'Licence Types',
   'business.listing.profile.edit.workingAreas': 'Travels to',
   'business.listing.profile.edit.tags': 'What I like',
+  'business.listing.profile.edit.licenceTypes': 'Licence Types',
+  'business.listing.profile.edit.qualifications': 'Qualifications',
   // Availabilities Form
   'business.account.book.config.form.requireApproval': 'Require approval',
   'business.account.book.config.form.minDays': 'Minimum days',

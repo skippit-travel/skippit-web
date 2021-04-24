@@ -30,12 +30,12 @@ const EditSC = styled.button`
   }
 `;
 
-const EditSection = ({ title, editing, onEdit, children }) => (
+const EditSection = ({ title, editing, onEdit, onDone, children, disableEditing }) => (
   <SectionSC>
     <HeaderSC>
       <TitleSC as="h3">{title}</TitleSC>
       {
-        !editing && (
+        !editing && !disableEditing && (
           <EditSC type="button" onClick={onEdit}>
             <EditIcon />
             edit
@@ -43,8 +43,14 @@ const EditSection = ({ title, editing, onEdit, children }) => (
         )
       }
       {
-        editing && (
-          <Button color="primary" variant="contained">Done</Button>
+        editing && !disableEditing && (
+          <Button
+            color="primary"
+            variant="contained"
+            onClick={onDone}
+          >
+            Done
+          </Button>
         )
       }
     </HeaderSC>
@@ -54,9 +60,18 @@ const EditSection = ({ title, editing, onEdit, children }) => (
 
 EditSection.propTypes = {
   title: PropTypes.string.isRequired,
-  editing: PropTypes.bool.isRequired,
-  onEdit: PropTypes.func.isRequired,
+  editing: PropTypes.bool,
+  onEdit: PropTypes.func,
+  onDone: PropTypes.func,
   children: PropTypes.node.isRequired,
+  disableEditing: PropTypes.bool,
+};
+
+EditSection.defaultProps = {
+  editing: false,
+  onEdit: () => {},
+  onDone: () => {},
+  disableEditing: false,
 };
 
 export default EditSection;
