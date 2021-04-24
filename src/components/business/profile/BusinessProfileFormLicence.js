@@ -3,15 +3,11 @@ import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import { Formik, Field, FieldArray, getIn } from 'formik';
-import Dropzone from 'react-dropzone';
+import { Formik, Field, FieldArray } from 'formik';
 import { CheckboxField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
-import FormControl from '@material-ui/core/FormControl';
-import FormHelperText from '@material-ui/core/FormHelperText';
 import Button from 'components/general/button';
-import UploadDropzoneSC from 'components/general/photo/UploadDropzone';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
 import AddLicenceForm from 'components/business/profile/qualifications/AddLicenceForm';
@@ -182,37 +178,15 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
               }
             />
 
-            <Field name="licencePhotos">
-              {
-                ({ field, form }) => (
-                  <Dropzone onDrop={onDropLicence(values.licencePhotos, setFieldValue)} accept="image/jpeg, image/pjpeg, image/png">
-                    {({ getRootProps, getInputProps, acceptedFiles }) => {
-                      const error = (getIn(form.errors, field.name));
-                      return (
-                        <>
-                          {/* //TODO: Split in a different file */}
-                          <FormControl error={!!error}>
-                            <UploadDropzoneSC {...getRootProps()}>
-                              <input {...getInputProps()} required name="licencePhotos" />
-                              <p>{t('business.listing.profile.licence.dropzone')}</p>
-                              <em>(Only *.jpeg and *.png images will be accepted)</em>
-                            </UploadDropzoneSC>
-                            {error && <FormHelperText id="component-error-text">{error}</FormHelperText>}
-                          </FormControl>
-                        </>
-                      );
-                    }}
-                  </Dropzone>
-                )
-              }
-            </Field>
-
+            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.photos')}</FieldLabelSC>
             <Field name="licencePhotos">
               {
                 () => (
                   <UploadGallery
-                    photos={values.licencePhotos}
+                    values={values.licencePhotos}
+                    onUpload={onDropLicence(values.licencePhotos, setFieldValue)}
                     onDelete={onDeleteLicence(values.licencePhotos, setFieldValue)}
+                    t={t}
                   />
                 )
               }

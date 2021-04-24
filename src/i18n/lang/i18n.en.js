@@ -122,6 +122,7 @@ export default {
   'business.listing.profile.licence.title': 'What kind of license do you have?',
   'business.listing.profile.licence.type': 'Licence Type',
   'business.listing.profile.licence.qualifications': 'Qualifications / Licences',
+  'business.listing.profile.licence.photos': 'Upload licence photos',
   'business.listing.profile.licence.add.licence': 'Add Licence',
   'business.listing.profile.licence.add.qualification': 'Add Qualification',
   'business.listing.profile.photos.title': 'Upload your Photos',
