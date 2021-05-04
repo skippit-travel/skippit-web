@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+import useOpenState from 'hooks/general/useOpenState';
 import EditIcon from '@material-ui/icons/Edit';
+import WarningIcon from '@material-ui/icons/ErrorOutline';
 import Button from 'components/general/button/Button';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
@@ -29,34 +31,72 @@ const EditSC = styled.button`
     text-decoration: underline;
   }
 `;
+const TipSC = styled.div`
+  position: relative;
+`;
+const TipButtonSC = styled.button`
+  cursor: pointer;
+`;
+const TipIconSC = styled(WarningIcon)`
+  color: #FFB400;
+`;
+const TipTextSC = styled.span`
+  padding: ${({ theme }) => theme.space.xsmall};
+  position: absolute;
+  top: 0;
+  right: 30px;
+  line-height: 1.5;
+  font-size: ${({ theme }) => theme.font.size.small};
+  background: #FFF;
+  border-radius: ${({ theme }) => theme.border.radius.primary};
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
+`;
 
-const EditSection = ({ title, editing, onEdit, onDone, children, disableEditing }) => (
-  <SectionSC>
-    <HeaderSC>
-      <TitleSC as="h3">{title}</TitleSC>
-      {
-        !editing && !disableEditing && (
-          <EditSC type="button" onClick={onEdit}>
-            <EditIcon />
-            edit
-          </EditSC>
-        )
-      }
-      {
-        editing && !disableEditing && (
-          <Button
-            color="primary"
-            variant="contained"
-            onClick={onDone}
-          >
-            Done
-          </Button>
-        )
-      }
-    </HeaderSC>
-    {children}
-  </SectionSC>
-);
+const EditSection = ({ title, editing, onEdit, onDone, children, disableEditing, tip }) => {
+  const { elementRef, isOpen, setOpen } = useOpenState();
+  return (
+    <SectionSC>
+      <HeaderSC>
+        <TitleSC as="h3">{title}</TitleSC>
+        {
+          !editing && !disableEditing && (
+            <EditSC type="button" onClick={onEdit}>
+              <EditIcon />
+              edit
+            </EditSC>
+          )
+        }
+        {
+          editing && !disableEditing && (
+            <Button
+              color="primary"
+              variant="contained"
+              onClick={onDone}
+            >
+              Done
+            </Button>
+          )
+        }
+        {
+          tip && (
+            <TipSC ref={elementRef}>
+              <TipButtonSC
+                type="button"
+                onClick={() => setOpen(state => !state)}
+              >
+                <TipIconSC />
+              </TipButtonSC>
+              {
+                isOpen && <TipTextSC>{tip}</TipTextSC>
+              }
+            </TipSC>
+          )
+        }
+      </HeaderSC>
+      {children}
+    </SectionSC>
+  );
+};
 
 EditSection.propTypes = {
   title: PropTypes.string.isRequired,
@@ -65,6 +105,7 @@ EditSection.propTypes = {
   onDone: PropTypes.func,
   children: PropTypes.node.isRequired,
   disableEditing: PropTypes.bool,
+  tip: PropTypes.string,
 };
 
 EditSection.defaultProps = {
@@ -72,6 +113,7 @@ EditSection.defaultProps = {
   onEdit: () => {},
   onDone: () => {},
   disableEditing: false,
+  tip: undefined,
 };
 
 export default EditSection;

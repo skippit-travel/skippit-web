@@ -56,12 +56,6 @@ const BusinessProfileEdit = ({
         />
       </EditSection>
       <EditSection
-        title={t('business.listing.profile.edit.name')}
-        disableEditing
-      >
-        <Typography>{profile?.name}</Typography>
-      </EditSection>
-      <EditSection
         title={t('business.listing.profile.edit.bio')}
         editing={editing === 'bio'}
         onEdit={() => setEditing('bio')}
@@ -118,6 +112,7 @@ const BusinessProfileEdit = ({
         title={t('business.listing.profile.edit.licenceTypes')}
         editing={editing === 'licenceTypes'}
         onEdit={() => setEditing('licenceTypes')}
+        tip="If you want to edit the types of your licences, please contact us at support@skippit.com"
         disableEditing
       >
         {
@@ -128,6 +123,7 @@ const BusinessProfileEdit = ({
         title={t('business.listing.profile.edit.qualifications')}
         editing={editing === 'qualifications'}
         onEdit={() => setEditing('qualifications')}
+        tip="If you want to edit your qualifications, please contact us at support@skippit.com"
         disableEditing
       >
         <span>some qualifications here</span>
