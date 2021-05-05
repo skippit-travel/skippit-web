@@ -31,6 +31,10 @@ const EditSC = styled.button`
     text-decoration: underline;
   }
 `;
+const ActionsSC = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.space.small};
+`;
 const TipSC = styled.div`
   position: relative;
 `;
@@ -54,7 +58,7 @@ const TipTextSC = styled.span`
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
 `;
 
-const EditSection = ({ title, editing, onEdit, onDone, children, disableEditing, tip }) => {
+const EditSection = ({ title, editing, onEdit, onDone, onCancel, children, disableEditing, tip }) => {
   const { elementRef, isOpen, setOpen } = useOpenState();
   return (
     <SectionSC>
@@ -70,13 +74,22 @@ const EditSection = ({ title, editing, onEdit, onDone, children, disableEditing,
         }
         {
           editing && !disableEditing && (
-            <Button
-              color="primary"
-              variant="contained"
-              onClick={onDone}
-            >
-              Done
-            </Button>
+            <ActionsSC>
+              <Button
+                color="primary"
+                variant="contained"
+                onClick={onDone}
+              >
+                Done
+              </Button>
+              <Button
+                color="secondary"
+                variant="contained"
+                onClick={onCancel}
+              >
+                Cancel
+              </Button>
+            </ActionsSC>
           )
         }
         {
@@ -105,6 +118,7 @@ EditSection.propTypes = {
   editing: PropTypes.bool,
   onEdit: PropTypes.func,
   onDone: PropTypes.func,
+  onCancel: PropTypes.func,
   children: PropTypes.node.isRequired,
   disableEditing: PropTypes.bool,
   tip: PropTypes.string,
@@ -114,6 +128,7 @@ EditSection.defaultProps = {
   editing: false,
   onEdit: () => {},
   onDone: () => {},
+  onCancel: () => {},
   disableEditing: false,
   tip: undefined,
 };

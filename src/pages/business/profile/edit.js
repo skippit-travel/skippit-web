@@ -15,30 +15,31 @@ const BusinessProfileEditPage = () => {
   const { onUpload, onDelete } = useUpload();
   const { step, commons, profile, goToStep, onSubmit } = useProfileListing(router, false);
 
-  const areaGroupsOptions = useMemo(() => commons?.areaGroups
-    .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
-
   function onBioSubmit(value) {
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_BIO, { bio: value })
       .then(() => setEditing(undefined));
   }
 
-  function onLanguagesSubmit() {
-    setEditing(undefined);
+  function onLanguagesSubmit(value) {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_LANGUAGES, { languages: value })
+      .then(() => setEditing(undefined));
   }
 
-  function onAreaGroupSubmit() {
-    setEditing(undefined);
+  function onAreaGroupSubmit(value) {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_WORKING_AREAS, { areaGroups: value.map(val => ({ id: val.value })) })
+      .then(() => setEditing(undefined));
   }
 
-  function onTagsSubmit() {
-    setEditing(undefined);
+  function onTagsSubmit(value) {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_TAGS, { tags: value })
+      .then(() => setEditing(undefined));
   }
 
   if (!profile?.name) return null;
   return (
     <LayoutDefault>
       <BusinessProfileEdit
+        commons={commons}
         profile={profile}
         editing={editing}
         setEditing={setEditing}

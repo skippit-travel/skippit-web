@@ -1,4 +1,5 @@
 import { mediaQueries } from 'utils';
+import { darken } from 'polished';
 
 // Create a theme instance.
 const theme = {
@@ -17,6 +18,7 @@ const theme = {
     },
     error: {
       main: '#ff1744',
+      dark: darken(0.05, '#ff1744'),
     },
     background: {
       default: '#fff',

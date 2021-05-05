@@ -62,6 +62,9 @@ export default class Backend {
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
   static BUSINESS_LISTING_PROFILE_BIO 								= { url: `${Globals.API_URL}/business/listing/profile/bio` }
+  static BUSINESS_LISTING_PROFILE_LANGUAGES						= { url: `${Globals.API_URL}/business/listing/profile/languages` }
+  static BUSINESS_LISTING_PROFILE_WORKING_AREAS 			= { url: `${Globals.API_URL}/business/listing/profile/areas` }
+  static BUSINESS_LISTING_PROFILE_TAGS           			= { url: `${Globals.API_URL}/business/listing/profile/tags` }
   static AVAILABILITIES                               = { url: `${Globals.API_URL}/availabilities` };
 
   //
