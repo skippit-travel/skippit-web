@@ -41,14 +41,16 @@ const TipIconSC = styled(WarningIcon)`
   color: #FFB400;
 `;
 const TipTextSC = styled.span`
+  min-width: 185px;
   padding: ${({ theme }) => theme.space.xsmall};
   position: absolute;
   top: 0;
   right: 30px;
-  line-height: 1.5;
+  line-height: 1.7;
+  color: ${({ theme }) => theme.palette.primary.light};
   font-size: ${({ theme }) => theme.font.size.small};
   background: #FFF;
-  border-radius: ${({ theme }) => theme.border.radius.primary};
+  border-radius: ${({ theme }) => theme.border.radius.small};
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
 `;
 
