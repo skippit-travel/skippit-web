@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import { BUSINESS_ACCOUNT_TYPES } from 'utils/common-utils';
 import { Formik } from 'formik';
 import { SelectField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
@@ -25,16 +24,6 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
       () => (
         <ListingFormSC>
           <Typography variant="h4" component="h1">Details</Typography>
-
-          <ListingFormFieldSC
-            name="types"
-            label={t('business.listing.profile.type')}
-            options={BUSINESS_ACCOUNT_TYPES}
-            labelProp="descr"
-            valueProp="code"
-            multiple
-            as={SelectField}
-          />
 
           <ListingFormFieldSC
             name="languages"

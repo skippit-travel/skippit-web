@@ -1,3 +1,4 @@
+import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 
 const InitialPhone = {
@@ -19,7 +20,9 @@ export default function transformProfileListing(data, getIds = true) {
     bio: data.bio ?? '',
     phone: data.phone ?? InitialPhone,
     birthday: data.birthday ? new Date(data.birthday) : null,
-    types: data.types ?? [],
+    // (STD-54) Initialize types to skipper since we don't have any other products yet
+    // TODO: Implement properly when we add more products
+    types: data.types ?? [AccountType.SKIPPER],
     tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags) ?? [],
     languages: (getIds ? data.languages?.map(lang => lang.id) : data.languages) ?? [],
     areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups) ?? [],
