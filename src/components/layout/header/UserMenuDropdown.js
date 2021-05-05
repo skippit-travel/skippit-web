@@ -78,6 +78,7 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
         keepMounted
         open={Boolean(anchorEl)}
         onClose={handleClose}
+        disableScrollLock
       >
         {
           authorities.includes(Permission.BUSINESS) && (
