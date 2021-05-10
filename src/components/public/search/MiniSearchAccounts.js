@@ -49,7 +49,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   const [isDateOpen, setDateOpen] = useState(false);
   return (
     <SectionSC>
-      <VideoBackground />
+      <VideoBackground image />
       <FormWrapperSC>
         <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
           Book your professional skipper
