@@ -4,7 +4,7 @@ import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
-import VideoBackground from 'components/layout/videoBackground/videoBackground';
+import Backing from 'components/layout/Backing/Backing';
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
@@ -49,7 +49,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   const [isDateOpen, setDateOpen] = useState(false);
   return (
     <SectionSC>
-      <VideoBackground image />
+      <Backing image />
       <FormWrapperSC>
         <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
           Book your professional skipper

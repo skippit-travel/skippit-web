@@ -29,7 +29,7 @@ const ImageBg = styled.div`
   background-position: center;
 `;
 
-const VideoBackground = ({
+const Backing = ({
   video,
   image,
 }) => {
@@ -65,9 +65,9 @@ const VideoBackground = ({
   );
 };
 
-VideoBackground.propTypes = {
+Backing.propTypes = {
   video: PropTypes.bool,
   image: PropTypes.bool,
 };
 
-export default VideoBackground;
+export default Backing;
