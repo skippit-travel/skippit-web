@@ -102,7 +102,7 @@ const EditSection = ({ title, editing, onEdit, onDone, onCancel, children, disab
                 <TipIconSC />
               </TipButtonSC>
               {
-                isOpen && <TipTextSC>{tip}</TipTextSC>
+                isOpen && <TipTextSC dangerouslySetInnerHTML={{ __html: tip }} />
               }
             </TipSC>
           )
