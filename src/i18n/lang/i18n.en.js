@@ -157,6 +157,8 @@ export default {
   'business.listing.profile.edit.licenceTypes.tip': 'If you want to edit the types of your licences, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
   'business.listing.profile.edit.qualifications': 'Qualifications',
   'business.listing.profile.edit.qualifications.tip': 'If you want to edit your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
+  'business.listing.profile.edit.phone': 'Phone',
+  'business.listing.profile.edit.birth': 'Date of Birth',
   // Availabilities Form
   'business.account.book.config.form.requireApproval': 'Require approval',
   'business.account.book.config.form.minDays': 'Minimum days',

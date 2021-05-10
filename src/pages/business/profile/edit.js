@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
@@ -13,7 +13,7 @@ const BusinessProfileEditPage = () => {
   const router = useRouter();
   const [editing, setEditing] = useState(undefined);
   const { onUpload, onDelete } = useUpload();
-  const { step, commons, profile, goToStep, onSubmit } = useProfileListing(router, false);
+  const { commons, profile } = useProfileListing(router, false);
 
   function onBioSubmit(value) {
     ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_BIO, { bio: value })
@@ -35,6 +35,16 @@ const BusinessProfileEditPage = () => {
       .then(() => setEditing(undefined));
   }
 
+  function onPhoneSubmit(value) {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_PHONE, { phone: value })
+      .then(() => setEditing(undefined));
+  }
+
+  function onBirthSubmit(value) {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_BIRTH, { birthday: value })
+      .then(() => setEditing(undefined));
+  }
+
   if (!profile?.name) return null;
   return (
     <LayoutDefault>
@@ -49,6 +59,8 @@ const BusinessProfileEditPage = () => {
         onLanguagesSubmit={onLanguagesSubmit}
         onAreaGroupSubmit={onAreaGroupSubmit}
         onTagsSubmit={onTagsSubmit}
+        onPhoneSubmit={onPhoneSubmit}
+        onBirthSubmit={onBirthSubmit}
         t={t}
       />
     </LayoutDefault>

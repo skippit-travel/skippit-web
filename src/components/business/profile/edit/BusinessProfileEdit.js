@@ -1,7 +1,10 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
+import { format } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import TextInput from 'components/general/inputs/TextInput';
+import PhoneInput from 'components/general/inputs/PhoneInput';
+import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import Typography from 'components/general/typography/Typography';
 import EditSection from 'components/business/profile/edit/EditSection';
 import UploadGallery from 'components/general/photo/UploadGallery';
@@ -10,6 +13,10 @@ import styled from 'styled-components';
 
 const BioFieldSC = styled(TextInput)`
   width: 100%;
+`;
+const PhoneSC = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.space.xxxsmall};
 `;
 
 const BusinessProfileEdit = ({
@@ -23,6 +30,8 @@ const BusinessProfileEdit = ({
   onLanguagesSubmit,
   onAreaGroupSubmit,
   onTagsSubmit,
+  onPhoneSubmit,
+  onBirthSubmit,
   t,
 }) => {
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
@@ -30,6 +39,8 @@ const BusinessProfileEdit = ({
   const [languages, setLanguages] = useState(profile.languages);
   const [areaGroups, setAreaGroups] = useState(profile.areaGroups.map(ag => ({ value: ag.id, label: t(ag.code) })));
   const [tags, setTags] = useState(profile.tags);
+  const [phone, setPhone] = useState(profile.phone);
+  const [birthdate, setBirthdate] = useState(profile.birthday ?? null);
 
   const areaGroupsOptions = commons?.areaGroups
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [];
@@ -170,6 +181,68 @@ const BusinessProfileEdit = ({
         }
       </EditSection>
       <EditSection
+        title={t('business.listing.profile.edit.phone')}
+        editing={editing === 'phone'}
+        onEdit={() => setEditing('phone')}
+        onDone={() => onPhoneSubmit(phone)}
+        onCancel={() => {
+          setPhone(profile.phone);
+          setEditing(undefined);
+        }}
+      >
+        {
+          editing !== 'phone' && (
+            <PhoneSC>
+              <span>{`+${phone.dialCode}`}</span>
+              <span>{phone.rawValue}</span>
+            </PhoneSC>
+          )
+        }
+        {
+          editing === 'phone' && (
+            <PhoneInput
+              name="phone"
+              variant="outlined"
+              value={phone.value}
+              onChange={(value, data) => {
+                setPhone({
+                  dialCode: data.dialCode,
+                  rawValue: value.slice(data.dialCode.length),
+                  value,
+                });
+              }}
+            />
+          )
+        }
+      </EditSection>
+      <EditSection
+        title={t('business.listing.profile.edit.birth')}
+        editing={editing === 'birth'}
+        onEdit={() => setEditing('birth')}
+        onDone={() => onBirthSubmit(birthdate)}
+        onCancel={() => {
+          setBirthdate(profile.birthday);
+          setEditing(undefined);
+        }}
+      >
+        {
+          editing !== 'birth' && (
+            <span>{format(new Date(birthdate), 'PP')}</span>
+          )
+        }
+        {
+          editing === 'birth' && (
+            <DatePickerInput
+              name="birthday"
+              value={birthdate}
+              clearable
+              autoOk
+              onChange={value => setBirthdate(value)}
+            />
+          )
+        }
+      </EditSection>
+      <EditSection
         title={t('business.listing.profile.edit.licenceTypes')}
         editing={editing === 'licenceTypes'}
         onEdit={() => setEditing('licenceTypes')}
@@ -204,6 +277,8 @@ BusinessProfileEdit.propTypes = {
   onLanguagesSubmit: PropTypes.func.isRequired,
   onAreaGroupSubmit: PropTypes.func.isRequired,
   onTagsSubmit: PropTypes.func.isRequired,
+  onPhoneSubmit: PropTypes.func.isRequired,
+  onBirthSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
