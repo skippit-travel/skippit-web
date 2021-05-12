@@ -28,13 +28,10 @@ const ProfileAccountPage = () => {
 
   const onBook = useCallback(() => {
     router.push({
-      pathname: ROUTES.PAYMENTS_BOOK_ACCOUNT,
-      query: {
-        ...router.query,
-        profile: profile.id,
-      },
+      pathname: ROUTES.PAYMENTS_BOOK_SKIPPER,
+      query: router.query,
     });
-  }, [router]);
+  }, [router, profile]);
 
   return (
     <LayoutDefault>
