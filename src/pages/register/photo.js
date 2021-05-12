@@ -9,16 +9,22 @@ import { SIZE, getImageUrl } from 'utils/file-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
+import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import styled from 'styled-components';
 
-const ModalSC = styled.div`
-  width: 100vw;
-  height: 100vh;
+const OverlaySC = styled.div`
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  position: fixed;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
 `;
 const ContainerSC = styled.div`
   width: 100vw;
@@ -28,13 +34,13 @@ const ContainerSC = styled.div`
   gap: ${({ theme }) => theme.space.xxxlarge};
   flex-direction: column;
   padding: ${props => props.theme.space.xxxlarge};
+  background: white;
   ${({ theme }) => theme.breakpoints.tablet`
     width: 500px;
     height: unset;
     gap: ${theme.space.large};
     padding: ${props => props.theme.space.large};
     border: 1px solid rgb(221, 221, 221);
-    box-shadow: 0 2px 7px rgb(0 0 0 / 15%);
     border-radius: ${props => props.theme.border.radius.primary};
   `}
   ${({ theme }) => theme.breakpoints.desktop`
@@ -109,23 +115,25 @@ const RegisterUploadPhotoPage = () => {
   }, []);
 
   return (
-    <ModalSC>
-      <ContainerSC>
-        <TitleSC variant="h1">Upload profile photo</TitleSC>
-        <UploadPhoto
-          value={getImageUrl(photo?.filename, SIZE.SMALL)}
-          onUpload={onUploadLocal}
-          onDelete={onDeleteLocal}
-          t={t}
-        />
-        <ActionsSC>
-          <SkipSC href={href}>Skip</SkipSC>
-          {
-            photo && <DoneSC href={href}>Done</DoneSC>
-          }
-        </ActionsSC>
-      </ContainerSC>
-    </ModalSC>
+    <LayoutDefault>
+      <OverlaySC>
+        <ContainerSC>
+          <TitleSC variant="h1">Upload profile photo</TitleSC>
+          <UploadPhoto
+            value={getImageUrl(photo?.filename, SIZE.SMALL)}
+            onUpload={onUploadLocal}
+            onDelete={onDeleteLocal}
+            t={t}
+          />
+          <ActionsSC>
+            <SkipSC href={href}>Skip</SkipSC>
+            {
+              photo && <DoneSC href={href}>Done</DoneSC>
+            }
+          </ActionsSC>
+        </ContainerSC>
+      </OverlaySC>
+    </LayoutDefault>
   );
 };
 
