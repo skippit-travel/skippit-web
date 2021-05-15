@@ -20,7 +20,7 @@ const SearchContainerSC = styled.div`
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    gap: ${props => props.theme.space.medium};
+    gap: ${props => props.theme.space.large};
   `};
 `;
 const AsideSC = styled.aside`
@@ -42,12 +42,13 @@ const SelectFieldSC = styled(SelectField)`
 const GridContainerSC = styled.section`
   width: 100%;
   display: grid;
-  grid-gap: ${props => props.theme.space.small};
+  grid-gap: ${props => props.theme.space.medium};
   grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
 `;
 const PaginationSC = styled.div`
   display: flex;
   justify-content: center;
+  margin-top: ${({ theme }) => theme.space.medium};
 `;
 const UpdateSC = styled(Button)`
   width: 100%;
@@ -157,9 +158,9 @@ const SearchBusinessAccounts = () => {
               ))
             }
           </GridContainerSC>
-          <PaginationSC>
-            {
-              pagination.hasMore && (
+          {
+            pagination.hasMore && (
+              <PaginationSC>
                 <Button
                   color="primary"
                   variant="contained"
@@ -167,9 +168,9 @@ const SearchBusinessAccounts = () => {
                 >
                   {t('search.load.more')}
                 </Button>
-              )
-            }
-          </PaginationSC>
+              </PaginationSC>
+            )
+          }
         </ResultsSC>
       </SearchContainerSC>
     </LayoutDefault>
