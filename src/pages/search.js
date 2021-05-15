@@ -152,6 +152,7 @@ const SearchBusinessAccounts = () => {
                   key={item.id}
                   account={item}
                   params={router.query}
+                  t={t}
                 />
               ))
             }

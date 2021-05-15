@@ -213,6 +213,7 @@ export default {
   'public.search.filters.location': 'Where',
   'public.search.filters.licence-type': 'Type of Boat',
   'public.search.filters.languages': 'Languages',
+  'public.search.teaser.account.member.since': 'Member since',
   // Business Profile
   'public.profile.about': 'About me',
   'public.profile.speaks': 'Speaks',

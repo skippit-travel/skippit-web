@@ -221,7 +221,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                   </InfoItemSC>
                 </InfoBottomLeftSC>
                 <InfoBottomRightSC>
-                  <InfoItemSC>15 Completed trip</InfoItemSC>
+                  <InfoItemSC>15 Completed trips</InfoItemSC>
                 </InfoBottomRightSC>
               </InfoBottomSC>
             </InfoSC>

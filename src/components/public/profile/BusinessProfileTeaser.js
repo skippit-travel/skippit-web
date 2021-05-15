@@ -7,6 +7,7 @@ import Link from 'components/general/link/Link';
 import Rating from 'components/general/Rating';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
+import { format } from "../../../utils/date";
 
 const userPlaceholder = '/img/user-placeholder-160.png';
 
@@ -38,8 +39,8 @@ const InfoSC = styled.div`
 `;
 const InfoTopSC = styled.div`
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
 `;
 const InfoBottomSC = styled.div`
   flex: 1;
@@ -50,12 +51,20 @@ const InfoBottomSC = styled.div`
 const InfoHeadingSC = styled(Typography)`
   margin: 0;
 `;
+const InfoItemSC = styled.div`
+  display: flex;
+  align-items: center;
+  gap: ${props => props.theme.space.xxxsmall};
+  margin-top: ${props => props.theme.space.xxxsmall};
+  color: ${props => props.theme.palette.primary.light};
+  font-size: ${props => props.theme.font.size.small};
+`;
 const InfoCostSC = styled(Typography)`
   font-weight: 600;
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const BusinessProfileTeaser = ({ account, params }) => {
+const BusinessProfileTeaser = ({ account, params, t }) => {
   const { from, to } = params;
   const search = qs.stringify({ from, to });
   return (
@@ -73,6 +82,15 @@ const BusinessProfileTeaser = ({ account, params }) => {
               <InfoHeadingSC variant="h5">
                 {account.name}
               </InfoHeadingSC>
+            )
+          }
+          <InfoItemSC>15 Completed trips</InfoItemSC>
+          {
+            account?.insertedAt && (
+              <InfoItemSC>
+                <span>{`${t('public.search.teaser.account.member.since')}:`}</span>
+                <span>{format(new Date(account?.insertedAt), 'PP')}</span>
+              </InfoItemSC>
             )
           }
         </InfoTopSC>
@@ -94,6 +112,7 @@ const BusinessProfileTeaser = ({ account, params }) => {
 BusinessProfileTeaser.propTypes = {
   account: ProfileTeaserShape.isRequired,
   params: PropTypes.object.isRequired,
+  t: PropTypes.func.isRequired,
 };
 
 export default BusinessProfileTeaser;

@@ -7,6 +7,7 @@ export function transformProfileTeaser(teaser) {
     id: teaser.id,
     name: teaser.name,
     types: teaser.types,
+    insertedAt: teaser.insertedAt,
     offer: transformOffer(teaser.offer),
   };
   if (teaser.userPhoto) {
