@@ -14,6 +14,7 @@ const ContainerSC = styled.div`
   overflow: hidden;
 `;
 const ImageButtonSC = styled.button`
+  width: 100%;
   height: 100%;
   cursor: pointer;
 `;
