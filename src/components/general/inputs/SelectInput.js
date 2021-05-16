@@ -13,23 +13,24 @@ const SelectSC = styled(Select)`
   background-color: #fff;
 `;
 
-const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur, onChange, multiple, className }) => (
-  <FormControl variant="outlined" error={!!error} style={{ width: '100%' }} className={className}>
-    {
+const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur,
+  onChange, multiple, className, variant }) => (
+    <FormControl variant={variant} error={!!error} style={{ width: '100%' }} className={className}>
+      {
       label && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
-    <SelectSC
-      label={label}
-      value={value}
-      onBlur={onBlur}
-      onChange={onChange}
-      multiple={multiple}
-      inputProps={{ id: id ?? name, name }}
-      MenuProps={{
-        getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
-        PaperProps: { style: { maxHeight: 400 } },
-      }}
-      renderValue={
+      <SelectSC
+        label={label}
+        value={value}
+        onBlur={onBlur}
+        onChange={onChange}
+        multiple={multiple}
+        inputProps={{ id: id ?? name, name }}
+        MenuProps={{
+          getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
+          PaperProps: { style: { maxHeight: 400 } },
+        }}
+        renderValue={
         !multiple
           ? undefined
           : (
@@ -48,8 +49,8 @@ const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, er
             )
           )
       }
-    >
-      {
+      >
+        {
         options.map(option => (
           <MenuItem
             key={option[valueProp]}
@@ -60,9 +61,9 @@ const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, er
           </MenuItem>
         ))
       }
-    </SelectSC>
-    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
-  </FormControl>
+      </SelectSC>
+      { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
+    </FormControl>
 );
 
 SelectInput.propTypes = {
@@ -78,6 +79,7 @@ SelectInput.propTypes = {
   onChange: PropTypes.func.isRequired,
   multiple: PropTypes.bool,
   className: PropTypes.string,
+  variant: PropTypes.string,
 };
 
 SelectInput.defaultProps = {
@@ -89,6 +91,7 @@ SelectInput.defaultProps = {
   onBlur: () => {},
   multiple: false,
   className: '',
+  variant: 'outlined',
 };
 
 export default SelectInput;

@@ -1,18 +1,23 @@
 import PropTypes from 'prop-types';
 import TextField from '@material-ui/core/TextField';
 import DateRangePicker from '@material-ui/lab/DateRangePicker';
-import DateRangeDelimiter from '@material-ui/lab/DateRangeDelimiter';
 import styled from 'styled-components';
-
-const DelimiterSC = styled(DateRangeDelimiter)`
-  width: ${props => props.theme.space.small};
-`;
 
 const TextFieldSC = styled(TextField)`
   && {
     background-color: #fff;
     width: 100%;
   }
+  .MuiOutlinedInput-notchedOutline {
+    border: 0;
+  }
+`;
+
+const BorderSpacer = styled.div`
+  height: 30px;
+  width: 1px;
+  align-self: center;
+  background-color: #DDDDDD;
 `;
 
 const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className }) => (
@@ -33,13 +38,19 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
           error={!!errors.start}
           variant={variant}
           helperText={errors.start ?? ''}
+          InputLabelProps={{
+            shrink: false,
+          }}
         />
-        <DelimiterSC />
+        <BorderSpacer />
         <TextFieldSC
           {...endProps}
           error={!!errors.end}
           variant={variant}
           helperText={errors.end ?? ''}
+          InputLabelProps={{
+            shrink: false,
+          }}
         />
       </>
     )}

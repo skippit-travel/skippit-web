@@ -16,14 +16,18 @@ const SectionSC = styled.section`
 `;
 
 const MiniSearchSC = styled.div`
-  margin: 2rem 0;
   display: grid;
-  grid-gap: 10px;
+  grid-gap: 0;
   justify-items: stretch;
+  border-radius: 32px;
+  background-color: #fff;
+  overflow: hidden;
+
+
   @media (min-width: 64em) {
     display:grid;
     grid-template-columns: 3fr 2fr 2fr 3fr;
-    grid-gap: 10px;
+    grid-gap: 0;
   }
 `;
 
@@ -32,8 +36,6 @@ const MiniSearchButtonSC = styled(SearchButton)`
 `;
 
 const FormWrapperSC = styled.div`
-  padding: 1em;
-  background-color: rgba(255, 255, 255, 0.9);
   border-radius: 8px;
 `;
 
@@ -51,9 +53,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
     <SectionSC>
       <Backing image />
       <FormWrapperSC>
-        <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
-          Book your professional skipper
-        </Typography>
         <Formik
           initialValues={{
             from: filters.from ? new Date(filters.from) : null,
@@ -106,6 +105,9 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
         }
         </Formik>
       </FormWrapperSC>
+      <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
+        Book your professional skipper
+      </Typography>
     </SectionSC>
   );
 };
