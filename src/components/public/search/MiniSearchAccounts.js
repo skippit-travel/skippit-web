@@ -83,22 +83,30 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                 />
                 {
                   locations?.length > 0 && (
-                    <Autocomplete
-                      name="location"
-                      options={locations}
-                      renderInput={(params) => (
-                        <TextField
-                          {...params}
-                          name="location"
-                          label={t('public.search.filters.location')}
-                          variant="outlined"
-                          noborder="true"
-                          InputLabelProps={{
-                            shrink: false,
-                          }}
-                        />
-                      )}
-                    />
+                    <Field name="location">
+                      {
+                        ({ field, form }) => (
+                          <Autocomplete
+                            value={field.value}
+                            options={locations}
+                            getOptionLabel={option => option.label}
+                            getOptionSelected={(option, val) => option.value === val.value}
+                            onChange={(event, value, reason) => form.setFieldValue('location', value)}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                label={t('public.search.filters.location')}
+                                variant="outlined"
+                                noborder="true"
+                                InputLabelProps={{
+                                  shrink: false,
+                                }}
+                              />
+                            )}
+                          />
+                        )
+                      }
+                    </Field>
                   )
                 }
                 {
