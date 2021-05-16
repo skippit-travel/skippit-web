@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 import { Formik, Form } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
+import { Autocomplete } from '@material-ui/core';
+import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
 import Backing from 'components/layout/Backing/Backing';
 import styled from 'styled-components';
@@ -44,6 +46,7 @@ function validate(values) {
   if (!values.from) errors.from = 'Select start date';
   if (!values.to) errors.to = 'Select end date';
   if (!values.location) errors.location = 'Select location';
+  console.log('values eisai', values);
   return errors;
 }
 
@@ -60,9 +63,9 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
             location: filters.location || '',
             licenceType: filters.licenceType || '',
           }}
-          validate={validate}
           onSubmit={onSearch}
           enableReinitialize
+          validate={validate}
         >
           {
           () => (
@@ -80,10 +83,21 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                 />
                 {
                   locations?.length > 0 && (
-                    <SelectField
+                    <Autocomplete
                       name="location"
-                      label={t('public.search.filters.location')}
                       options={locations}
+                      renderInput={(params) => (
+                        <TextField
+                          {...params}
+                          name="location"
+                          label={t('public.search.filters.location')}
+                          variant="outlined"
+                          noborder="true"
+                          InputLabelProps={{
+                            shrink: false,
+                          }}
+                        />
+                      )}
                     />
                   )
                 }
