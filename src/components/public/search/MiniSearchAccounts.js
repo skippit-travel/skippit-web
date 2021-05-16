@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
-import { Formik, Form } from 'formik';
+import { Formik, Form, Field } from 'formik';
 import { SearchButton } from 'components/general/button';
 import { SelectField, DateRangeField } from 'components/general/fields';
 import { Autocomplete } from '@material-ui/core';
@@ -60,10 +60,10 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
           initialValues={{
             from: filters.from ? new Date(filters.from) : null,
             to: filters.to ? new Date(filters.to) : null,
-            location: filters.location || '',
+            location: filters.location || null,
             licenceType: filters.licenceType || '',
           }}
-          onSubmit={onSearch}
+          onSubmit={values => onSearch({ ...values, location: values.location.value })}
           enableReinitialize
           validate={validate}
         >
