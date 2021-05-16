@@ -11,6 +11,14 @@ const TextFieldSC = styled(TextField)`
   .MuiOutlinedInput-notchedOutline {
     border: 0;
   }
+
+  .MuiInputBase-input {
+    cursor: pointer;
+  }
+
+  .MuiFormLabel-filled {
+    display: none;
+  }
 `;
 
 const BorderSpacer = styled.div`
