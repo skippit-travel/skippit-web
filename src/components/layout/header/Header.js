@@ -49,6 +49,9 @@ const MenuUl = styled.ul`
 `;
 const MenuItem = styled.li`
   padding: 0 5px;
+  a {
+    text-decoration: none;
+  }
 `;
 const MenuLinkSC = styled(Link)`
   text-decoration: none;
@@ -112,6 +115,11 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
               !isAuthenticated
               && (
                 <>
+                  <MenuItem>
+                    <NextLink href={ROUTES.REGISTER_SKIPPER} passHref style={{ textDecoration: 'none' }}>
+                      {t('header.become.skipper')}
+                    </NextLink>
+                  </MenuItem>
                   <MenuItem>
                     <NextLink href={ROUTES.AUTH_LOGIN} passHref>
                       <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
