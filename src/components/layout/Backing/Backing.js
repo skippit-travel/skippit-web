@@ -26,7 +26,9 @@ const ImageBg = styled.div`
   width: 100%;
   height: 100%;
   background-image: url("/img/boat.jpg");
-  background-position: center;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover
 `;
 
 const Backing = ({
