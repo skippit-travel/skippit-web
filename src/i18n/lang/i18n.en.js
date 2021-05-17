@@ -76,7 +76,7 @@ export default {
   'auth.register.register': 'Register',
   'auth.register.409': 'There is already an account with this email',
   // Login
-  'auth.login.title': 'Sign In',
+  'auth.login.title': 'Login',
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
   'auth.login.login': 'Login',
