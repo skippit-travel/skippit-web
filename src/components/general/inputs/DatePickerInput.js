@@ -1,4 +1,3 @@
-import React from 'react';
 import PropTypes from 'prop-types';
 import TextField from '@material-ui/core/TextField';
 import DatePicker from '@material-ui/lab/DatePicker';
@@ -12,7 +11,6 @@ const DatePickerInput = ({ name, label, value, error, disablePast, onBlur, onCha
     helperText={error}
     disablePast={disablePast}
     // InputProps={InputProps}
-    views={['year', 'month', 'date']}
     onBlur={onBlur}
     onChange={onChange}
     renderInput={(props) => (

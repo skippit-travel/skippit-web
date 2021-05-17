@@ -1,5 +1,5 @@
 import Document from 'next/document';
-import { ServerStyleSheets } from '@material-ui/core/styles';
+import { ServerStyleSheets } from '@material-ui/styles';
 import { ServerStyleSheet } from 'styled-components';
 
 export default class MyDocument extends Document {
