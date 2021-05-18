@@ -232,4 +232,6 @@ export default {
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
+  // Book
+  'public.book.overview.offer': 'Price details',
 };

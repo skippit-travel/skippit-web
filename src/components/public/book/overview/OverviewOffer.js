@@ -1,0 +1,83 @@
+import PropTypes from 'prop-types';
+import { getDateRangeExclusive } from 'utils/date';
+import Typography from 'components/general/typography/Typography';
+import styled from 'styled-components';
+
+const OverviewOfferSC = styled.div`
+  background: white;
+  padding: ${props => props.theme.space.small};
+  border-radius: ${props => props.theme.border.radius.primary};
+  border: 1px solid ${props => props.theme.border.color.primary};
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  ${({ theme }) => theme.breakpoints.desktop`
+    display: block;
+    width: 370px;
+  `}
+`;
+const TitleSC = styled(Typography)`
+  font-size: ${({ theme }) => theme.font.size.xxlarge};
+`;
+const OfferSC = styled.div`
+  margin-top: ${props => props.theme.space.small};
+  display: flex;
+  flex-direction: column;
+  gap: ${props => props.theme.space.xxsmall};
+`;
+const OfferItemSC = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: ${props => props.theme.font.size.medium};
+`;
+const OfferTotalSC = styled(OfferItemSC)`
+  font-weight: 600;
+  font-size: ${props => props.theme.font.size.large};
+`;
+
+const OverviewOffer = ({ from, to, eurocents, commission, vat, total, t }) => (
+  <OverviewOfferSC>
+    <TitleSC variant="h3">{t('public.book.overview.offer')}</TitleSC>
+    <OfferSC>
+      <OfferItemSC>
+        <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
+        <span>
+          &euro;
+          {eurocents}
+        </span>
+      </OfferItemSC>
+      <OfferItemSC>
+        <span>Skippit fees</span>
+        <span>
+          &euro;
+          {commission}
+        </span>
+      </OfferItemSC>
+      <OfferItemSC>
+        <span>VAT</span>
+        <span>
+          &euro;
+          {vat}
+        </span>
+      </OfferItemSC>
+      <OfferTotalSC>
+        <span>Total</span>
+        <span>
+          &euro;
+          {total}
+        </span>
+      </OfferTotalSC>
+    </OfferSC>
+  </OverviewOfferSC>
+);
+
+OverviewOffer.propTypes = {
+  from: PropTypes.string.isRequired,
+  to: PropTypes.string.isRequired,
+  eurocents: PropTypes.number.isRequired,
+  commission: PropTypes.number.isRequired,
+  vat: PropTypes.number.isRequired,
+  total: PropTypes.number.isRequired,
+  t: PropTypes.func.isRequired,
+};
+
+export default OverviewOffer;
