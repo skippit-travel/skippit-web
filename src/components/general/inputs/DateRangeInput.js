@@ -3,6 +3,11 @@ import TextField from '@material-ui/core/TextField';
 import DateRangePicker from '@material-ui/lab/DateRangePicker';
 import styled from 'styled-components';
 
+const RangeInputContainerSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
+`;
+
 const TextFieldSC = styled(TextField)`
   && {
     background-color: #fff;
@@ -40,7 +45,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
     onChange={onChange}
     className={className}
     renderInput={(startProps, endProps) => (
-      <>
+      <RangeInputContainerSC>
         <TextFieldSC
           {...startProps}
           error={!!errors.start}
@@ -50,7 +55,6 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
             shrink: false,
           }}
         />
-        <BorderSpacer />
         <TextFieldSC
           {...endProps}
           error={!!errors.end}
@@ -60,7 +64,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
             shrink: false,
           }}
         />
-      </>
+      </RangeInputContainerSC>
     )}
   />
 );

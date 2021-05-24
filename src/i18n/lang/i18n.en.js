@@ -76,7 +76,7 @@ export default {
   'auth.register.register': 'Register',
   'auth.register.409': 'There is already an account with this email',
   // Login
-  'auth.login.title': 'Sign In',
+  'auth.login.title': 'Login',
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
   'auth.login.login': 'Login',
@@ -232,4 +232,6 @@ export default {
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
+  // Book
+  'public.book.overview.offer': 'Price details',
 };
