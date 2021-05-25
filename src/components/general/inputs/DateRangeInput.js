@@ -33,7 +33,7 @@ const BorderSpacer = styled.div`
   background-color: #DDDDDD;
 `;
 
-const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className }) => (
+const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startName, endName }) => (
   <DateRangePicker
     startText="Check-in"
     endText="Check-out"
@@ -48,18 +48,20 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
       <RangeInputContainerSC>
         <TextFieldSC
           {...startProps}
-          error={!!errors.start}
+          name={startName}
           variant={variant}
           helperText={errors.start ?? ''}
+          autoComplete="off"
           InputLabelProps={{
             shrink: false,
           }}
         />
         <TextFieldSC
           {...endProps}
-          error={!!errors.end}
+          name={endName}
           variant={variant}
           helperText={errors.end ?? ''}
+          autoComplete="off"
           InputLabelProps={{
             shrink: false,
           }}
@@ -81,6 +83,8 @@ DateRangeInput.propTypes = {
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
   className: PropTypes.string,
+  startName: PropTypes.string.isRequired,
+  endName: PropTypes.string.isRequired,
 };
 
 DateRangeInput.defaultProps = {

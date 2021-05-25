@@ -7,6 +7,7 @@ import { Autocomplete } from '@material-ui/core';
 import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
 import Backing from 'components/layout/Backing/Backing';
+import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
@@ -41,17 +42,18 @@ const FormWrapperSC = styled.div`
   border-radius: 8px;
 `;
 
-function validate(values) {
-  const errors = {};
-  if (!values.from) errors.from = 'Select start date';
-  if (!values.to) errors.to = 'Select end date';
-  if (!values.location) errors.location = 'Select location';
-  console.log('values eisai', values);
-  return errors;
-}
-
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
+  const validate = (values) => {
+    const errors = {};
+    if (!values.from) errors.from = 'Select start date';
+    if (!values.to) errors.to = 'Select end date';
+    if (!values.location) errors.location = 'Select location';
+    console.log('values eisai', values);
+    return errors;
+  };
+
   const [isDateOpen, setDateOpen] = useState(false);
+
   return (
     <SectionSC>
       <Backing image />
@@ -90,11 +92,13 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             value={field.value}
                             options={locations}
                             getOptionLabel={option => option.label}
+                            openOnFocus
                             getOptionSelected={(option, val) => option.value === val.value}
                             onChange={(event, value, reason) => form.setFieldValue('location', value)}
                             renderInput={(params) => (
                               <TextField
                                 {...params}
+                                name="location"
                                 label={t('public.search.filters.location')}
                                 variant="outlined"
                                 noborder="true"
@@ -122,6 +126,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                   {t('mini.search.widget.submit')}
                 </MiniSearchButtonSC>
               </MiniSearchSC>
+              <OnErrorFocusToTheMessage />
             </Form>
           )
         }
