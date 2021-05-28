@@ -5,6 +5,12 @@ import Button from 'components/general/button';
 import { TextInput } from 'components/general/inputs';
 import styled from 'styled-components';
 
+const ContainerSC = styled.div`
+  padding: ${props => props.theme.space.xsmall};
+  background: #fff;
+  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+`;
 const QualificationButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
@@ -23,7 +29,7 @@ const AddOtherForm = ({ onChange, close, t }) => {
   const [other, setOther] = useState('');
 
   return (
-    <div>
+    <ContainerSC>
       <TextInputSC
         name="qualification"
         placeholder={t('business.listing.profile.qualification')}
@@ -53,7 +59,7 @@ const AddOtherForm = ({ onChange, close, t }) => {
           OK
         </Button>
       </QualificationButtonsSC>
-    </div>
+    </ContainerSC>
   );
 };
 

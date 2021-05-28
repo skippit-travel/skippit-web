@@ -5,6 +5,12 @@ import Button from 'components/general/button';
 import { SelectInput } from 'components/general/inputs';
 import styled from 'styled-components';
 
+const ContainerSC = styled.div`
+  padding: ${props => props.theme.space.xsmall};
+  background: #fff;
+  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+`;
 const ButtonsSc = styled.div`
   display: flex;
   justify-content: flex-end;
@@ -22,7 +28,7 @@ const CancelSC = styled(Button)`
 const AddLicenceForm = ({ options, onChange, close, t }) => {
   const [licence, setLicence] = useState('');
   return (
-    <div>
+    <ContainerSC>
       <SelectFieldSC>
         <SelectInput
           name="licences"
@@ -55,7 +61,7 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
           OK
         </Button>
       </ButtonsSc>
-    </div>
+    </ContainerSC>
   );
 };
 
