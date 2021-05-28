@@ -18,8 +18,7 @@ export default {
   [AccountType.HOSTESS]: 'Hostess',
   // Licence Types
   [LicenceType.SAILBOAT]: 'Sailboat',
-  [LicenceType.POWERBOAT]: 'Powerboat',
-  [LicenceType.BOTH]: 'Sailboat, Powerboat',
+  [LicenceType.POWERBOAT]: 'Motorboat',
   // Area Groups
   [AreaGroup.CYCLADES]: 'Cyclades',
   [AreaGroup.IONIAN]: 'Ionian',
