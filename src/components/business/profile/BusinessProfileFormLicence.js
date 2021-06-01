@@ -12,6 +12,8 @@ import UploadGallery from 'components/general/photo/UploadGallery';
 import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
 import AddLicenceForm from 'components/business/profile/qualifications/AddLicenceForm';
 import AddOtherForm from 'components/business/profile/qualifications/AddOtherForm';
+import ListingSection from 'components/business/listing/ListingSection';
+import ListingQuestion from 'components/business/listing/ListingQuestion';
 import styled from 'styled-components';
 
 const FieldLabelSC = styled(Typography)`
@@ -93,104 +95,122 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
           <ListingFormSC>
             <Typography variant="h4">{t('business.listing.profile.licence.title')}</Typography>
 
-            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.type')}</FieldLabelSC>
-            <LicenceTypeSC>
-              <CheckboxField
-                name="licenceTypes"
-                label={t(LicenceType.POWERBOAT)}
-                value={values.licenceTypes?.filter(lt => lt === LicenceType.POWERBOAT).length > 0}
-                onChange={selected => onLicenceTypeChange(LicenceType.POWERBOAT, selected, values, setFieldValue)}
+            <ListingSection>
+              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.type')}</FieldLabelSC>*/}
+              <ListingQuestion
+                title={t('business.listing.profile.licence.type.title')}
+                description={t('business.listing.profile.licence.type.description')}
               />
-              <CheckboxField
-                name="licenceTypes"
-                label={t(LicenceType.SAILBOAT)}
-                value={values.licenceTypes?.filter(lt => lt === LicenceType.SAILBOAT).length > 0}
-                onChange={selected => onLicenceTypeChange(LicenceType.SAILBOAT, selected, values, setFieldValue)}
-              />
-            </LicenceTypeSC>
+              <LicenceTypeSC>
+                <CheckboxField
+                  name="licenceTypes"
+                  label={t(LicenceType.POWERBOAT)}
+                  value={values.licenceTypes?.filter(lt => lt === LicenceType.POWERBOAT).length > 0}
+                  onChange={selected => onLicenceTypeChange(LicenceType.POWERBOAT, selected, values, setFieldValue)}
+                />
+                <CheckboxField
+                  name="licenceTypes"
+                  label={t(LicenceType.SAILBOAT)}
+                  value={values.licenceTypes?.filter(lt => lt === LicenceType.SAILBOAT).length > 0}
+                  onChange={selected => onLicenceTypeChange(LicenceType.SAILBOAT, selected, values, setFieldValue)}
+                />
+              </LicenceTypeSC>
+            </ListingSection>
 
-            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.qualifications')}</FieldLabelSC>
-            <FieldArray
-              name="qualifications"
-              render={
-                ({ remove, push }) => (
-                  <>
-                    <div>
+            <ListingSection>
+              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.qualifications')}</FieldLabelSC>*/}
+              <ListingQuestion
+                title={t('business.listing.profile.licence.qualifications.title')}
+                description={t('business.listing.profile.licence.qualifications.description')}
+              />
+              <FieldArray
+                name="qualifications"
+                render={
+                  ({ remove, push }) => (
+                    <>
+                      <div>
+                        {
+                          values.qualifications
+                            ?.map((qualification) => getQualification(qualification, licences))
+                            ?.map(({ key, type, description }, index) => (
+                              <QualificationItem
+                                key={key}
+                                type={type}
+                                description={description}
+                                onRemove={() => remove(index)}
+                                t={t}
+                              />
+                            ))
+                        }
+                      </div>
+
                       {
-                        values.qualifications
-                          ?.map((qualification) => getQualification(qualification, licences))
-                          ?.map(({ key, type, description }, index) => (
-                            <QualificationItem
-                              key={key}
-                              type={type}
-                              description={description}
-                              onRemove={() => remove(index)}
-                              t={t}
-                            />
-                          ))
+                        !editing && (
+                          <AddButtonsSC>
+                            <AddButtonSc
+                              type="button"
+                              variant="outlined"
+                              onClick={() => setEditing('licence')}
+                            >
+                              Add Licence
+                            </AddButtonSc>
+                            <AddButtonSc
+                              type="button"
+                              variant="outlined"
+                              onClick={() => setEditing('qualification')}
+                            >
+                              Add Other Qualification
+                            </AddButtonSc>
+                          </AddButtonsSC>
+                        )
                       }
-                    </div>
 
-                    {
-                      !editing && (
-                        <AddButtonsSC>
-                          <AddButtonSc
-                            type="button"
-                            variant="outlined"
-                            onClick={() => setEditing('licence')}
-                          >
-                            Add Licence
-                          </AddButtonSc>
-                          <AddButtonSc
-                            type="button"
-                            variant="outlined"
-                            onClick={() => setEditing('qualification')}
-                          >
-                            Add Other Qualification
-                          </AddButtonSc>
-                        </AddButtonsSC>
-                      )
-                    }
+                      {
+                        editing === 'licence' && (
+                          <AddLicenceForm
+                            options={licences}
+                            onChange={push}
+                            close={() => setEditing(undefined)}
+                            t={t}
+                          />
+                        )
+                      }
 
-                    {
-                      editing === 'licence' && (
-                        <AddLicenceForm
-                          options={licences}
-                          onChange={push}
-                          close={() => setEditing(undefined)}
-                          t={t}
-                        />
-                      )
-                    }
+                      {
+                        editing === 'qualification' && (
+                          <AddOtherForm
+                            onChange={push}
+                            close={() => setEditing(undefined)}
+                            t={t}
+                          />
+                        )
+                      }
 
-                    {
-                      editing === 'qualification' && (
-                        <AddOtherForm
-                          onChange={push}
-                          close={() => setEditing(undefined)}
-                          t={t}
-                        />
-                      )
-                    }
+                    </>
+                  )
+                }
+              />
+            </ListingSection>
 
-                  </>
-                )
-              }
-            />
-
-            <FieldLabelSC variant="h6">{t('business.listing.profile.licence.photos')}</FieldLabelSC>
-            <Field name="licencePhotos">
-              {
-                () => (
-                  <UploadGallery
-                    values={values.licencePhotos}
-                    onUpload={onDropLicence(values.licencePhotos, setFieldValue)}
-                    onDelete={onDeleteLicence(values.licencePhotos, setFieldValue)}
-                    t={t}
-                  />
-                )
-              }
-            </Field>
+            <ListingSection>
+              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.photos')}</FieldLabelSC>*/}
+              <ListingQuestion
+                title={t('business.listing.profile.licence.photos.title')}
+                description={t('business.listing.profile.licence.photos.description')}
+              />
+              <Field name="licencePhotos">
+                {
+                  () => (
+                    <UploadGallery
+                      values={values.licencePhotos}
+                      onUpload={onDropLicence(values.licencePhotos, setFieldValue)}
+                      onDelete={onDeleteLicence(values.licencePhotos, setFieldValue)}
+                      t={t}
+                    />
+                  )
+                }
+              </Field>
+            </ListingSection>
           </ListingFormSC>
         )
       }
