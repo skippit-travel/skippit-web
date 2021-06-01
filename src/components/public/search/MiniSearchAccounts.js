@@ -25,13 +25,11 @@ const MiniSearchSC = styled.div`
   box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
   max-width: 850px;
 
-
-
-  @media (min-width: 64em) {
+  ${({ theme }) => theme.breakpoints.desktop`
     display:grid;
-    grid-template-columns: 3fr 2fr 2fr 3fr;
+    grid-template-columns: 3fr 2fr 2fr 2fr;
     grid-gap: 0;
-  }
+  `}
 `;
 
 const MiniSearchButtonSC = styled(SearchButton)`

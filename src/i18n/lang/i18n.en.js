@@ -206,7 +206,7 @@ export default {
   // Public
   //
   // Home mini search widget
-  'mini.search.widget.submit': 'Find your Skipper',
+  'mini.search.widget.submit': 'Skippit!',
   'search.filters.submit': 'Update',
   'search.load.more': 'Load More',
   // Search page
