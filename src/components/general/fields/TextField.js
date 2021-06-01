@@ -7,7 +7,6 @@ const TextFieldSC = styled(TextFieldMUI)`
   .MuiOutlinedInput-notchedOutline {
     border: ${props => props.noborder === 'true' && '0'}
   }
-  ${props => console.log(props)}
 
   .MuiFormLabel-filled {
     display: ${props => !props.InputLabelProps.shrink && 'none'}

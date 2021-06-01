@@ -11,11 +11,8 @@ import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToThe
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
-  display: flex;
-  min-height: calc(100vh - (50px + 2em)); // 50 is header and 2em the top padding TODO: set these as vars
-  flex-wrap: wrap;
-  align-content: center;
-  justify-content: center;
+  min-height: 90vh;
+  width: 100%;
 `;
 
 const MiniSearchSC = styled.div`
@@ -25,6 +22,9 @@ const MiniSearchSC = styled.div`
   border-radius: 32px;
   background-color: #fff;
   overflow: hidden;
+  box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
+  max-width: 850px;
+
 
 
   @media (min-width: 64em) {
@@ -40,6 +40,15 @@ const MiniSearchButtonSC = styled(SearchButton)`
 
 const FormWrapperSC = styled.div`
   border-radius: 8px;
+  display: flex;
+  justify-content: center;
+`;
+
+const CopyContainer = styled.div`
+  width: 50%;
+  margin-top: 8em;
+  display: flex;
+  flex-wrap: wrap;
 `;
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
@@ -48,7 +57,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
     if (!values.from) errors.from = 'Select start date';
     if (!values.to) errors.to = 'Select end date';
     if (!values.location) errors.location = 'Select location';
-    console.log('values eisai', values);
     return errors;
   };
 
@@ -94,7 +102,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             getOptionLabel={option => option.label}
                             openOnFocus
                             getOptionSelected={(option, val) => option.value === val.value}
-                            onChange={(event, value, reason) => form.setFieldValue('location', value)}
+                            onChange={(event, value) => form.setFieldValue('location', value)}
                             renderInput={(params) => (
                               <TextField
                                 {...params}
@@ -115,11 +123,32 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                 }
                 {
                   licenceTypes?.length > 0 && (
-                    <SelectField
-                      name="licenceType"
-                      label={t('public.search.filters.licence-type')}
-                      options={licenceTypes}
-                    />
+                    <Field name="licenseType">
+                      {
+                        ({ field, form }) => (
+                          <Autocomplete
+                            value={field.value}
+                            options={licenceTypes}
+                            getOptionLabel={option => option.label}
+                            openOnFocus
+                            getOptionSelected={(option, val) => option.value === val.value}
+                            onChange={(event, value) => form.setFieldValue('licenseType', value)}
+                            renderInput={(params) => (
+                              <TextField
+                                {...params}
+                                name="licenseType"
+                                label={t('public.search.filters.licence-type')}
+                                variant="outlined"
+                                noborder="true"
+                                InputLabelProps={{
+                                  shrink: false,
+                                }}
+                              />
+                            )}
+                          />
+                        )
+                      }
+                    </Field>
                   )
                 }
                 <MiniSearchButtonSC type="submit">
@@ -132,9 +161,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
         }
         </Formik>
       </FormWrapperSC>
-      <Typography color="inherit" align="left" variant="h4" component="h2" marked="left">
-        Book your professional skipper
-      </Typography>
+      <CopyContainer>
+        <Typography color="inherit" align="left" variant="h4" component="h2">
+          Book your professional skipper
+        </Typography>
+        <Typography color="inherit" align="left" variant="subtitle1" component="p">
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officia laboriosam doloremque molestiae esse cupiditate repellat?
+        </Typography>
+      </CopyContainer>
     </SectionSC>
   );
 };
