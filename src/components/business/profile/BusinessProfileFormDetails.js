@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { Formik } from 'formik';
 import { SelectField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
-import Typography from 'components/general/typography/Typography';
 
 function validate(values) {
   const errors = {};
@@ -23,8 +22,6 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
     {
       () => (
         <ListingFormSC>
-          <Typography variant="h4" component="h1">Details</Typography>
-
           <ListingFormFieldSC
             name="languages"
             label={t('business.listing.profile.language')}
@@ -34,7 +31,6 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             multiple
             as={SelectField}
           />
-
           <ListingFormFieldSC
             name="areaGroups"
             label={t('business.listing.profile.working.area')}
@@ -42,7 +38,6 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             multiple
             as={SelectField}
           />
-
           <ListingFormFieldSC
             name="tags"
             label={t('business.listing.profile.tags')}

@@ -5,7 +5,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { Formik, Field, FieldArray } from 'formik';
 import { CheckboxField } from 'components/general/fields';
-import Typography from 'components/general/typography/Typography';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 import Button from 'components/general/button';
 import UploadGallery from 'components/general/photo/UploadGallery';
@@ -16,14 +15,8 @@ import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import styled from 'styled-components';
 
-const FieldLabelSC = styled(Typography)`
-  && {
-    margin-top: ${props => props.theme.space.small};
-  }
-`;
 const LicenceTypeSC = styled.div`
   display: flex;
-  
 `;
 const AddButtonsSC = styled.div`
   display: flex;
@@ -93,10 +86,8 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
       {
         ({ values, setFieldValue }) => (
           <ListingFormSC>
-            <Typography variant="h4">{t('business.listing.profile.licence.title')}</Typography>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.type')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.type.title')}
                 description={t('business.listing.profile.licence.type.description')}
@@ -118,7 +109,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
             </ListingSection>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.qualifications')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.qualifications.title')}
                 description={t('business.listing.profile.licence.qualifications.description')}
@@ -185,7 +175,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                           />
                         )
                       }
-
                     </>
                   )
                 }
@@ -193,7 +182,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
             </ListingSection>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.photos')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.photos.title')}
                 description={t('business.listing.profile.licence.photos.description')}
@@ -211,6 +199,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                 }
               </Field>
             </ListingSection>
+
           </ListingFormSC>
         )
       }

@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { Formik, Field } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import Typography from 'components/general/typography/Typography';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
 
@@ -34,7 +33,6 @@ const BusinessProfileFormLicence = ({ formRef, data, onUpload, onDelete, onSubmi
       {
         () => (
           <ListingFormSC>
-            <Typography variant="h4">{t('business.listing.profile.photos.title')}</Typography>
             <Field name="galleryPhotos">
               {
                 ({ field, form }) => (

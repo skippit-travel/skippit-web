@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
-import Typography from 'components/general/typography/Typography';
 import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
 import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
 
@@ -14,7 +13,6 @@ const BusinessProfileFormBasics = ({ formRef, data: initialValues, onSubmit, t }
     {
       ({ values, setFieldValue }) => (
         <ListingFormSC>
-          <Typography variant="h4" component="h1">Basics</Typography>
           <ListingFormFieldSC
             name="bio"
             label={t('business.listing.profile.bio')}
