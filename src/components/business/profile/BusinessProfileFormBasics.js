@@ -1,7 +1,14 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
 import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
-import { ListingFormSC, ListingFormFieldSC } from 'components/layout/listing/ListingFormSC';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import ListingSection from 'components/business/listing/ListingSection';
+import ListingQuestion from 'components/business/listing/ListingQuestion';
+import styled from 'styled-components';
+
+const BioFieldSC = styled(TextField)`
+  width: 100%;
+`;
 
 const BusinessProfileFormBasics = ({ formRef, data: initialValues, onSubmit, t }) => (
   <Formik
@@ -13,37 +20,48 @@ const BusinessProfileFormBasics = ({ formRef, data: initialValues, onSubmit, t }
     {
       ({ values, setFieldValue }) => (
         <ListingFormSC>
-          <ListingFormFieldSC
-            name="bio"
-            label={t('business.listing.profile.bio')}
-            placeholder={t('business.listing.profile.bio')}
-            variant="outlined"
-            multiline
-            maxLength={1500}
-            as={TextField}
-          />
-          <ListingFormFieldSC
-            name="phone"
-            label={t('business.listing.profile.phone')}
-            placeholder={t('business.listing.profile.phone')}
-            variant="outlined"
-            value={values.phone.value}
-            onChange={(value, data) => {
-              setFieldValue('phone', {
-                dialCode: data.dialCode,
-                rawValue: value.slice(data.dialCode.length),
-                value,
-              });
-            }}
-            as={PhoneField}
-          />
-          <ListingFormFieldSC
-            name="birthday"
-            label={t('business.listing.profile.birthday')}
-            clearable
-            autoOk
-            as={DatePickerField}
-          />
+          <ListingSection>
+            <ListingQuestion
+              title={t('business.listing.profile.basics.bio.title')}
+              description={t('business.listing.profile.basics.bio.description')}
+            />
+            <BioFieldSC
+              name="bio"
+              placeholder={t('business.listing.profile.basics.bio.placeholder')}
+              variant="outlined"
+              multiline
+              maxLength={1500}
+            />
+          </ListingSection>
+          <ListingSection>
+            <ListingQuestion
+              title={t('business.listing.profile.basics.phone.title')}
+              description={t('business.listing.profile.basics.phone.description')}
+            />
+            <PhoneField
+              name="phone"
+              variant="outlined"
+              value={values.phone.value}
+              onChange={(value, data) => {
+                setFieldValue('phone', {
+                  dialCode: data.dialCode,
+                  rawValue: value.slice(data.dialCode.length),
+                  value,
+                });
+              }}
+            />
+          </ListingSection>
+          <ListingSection>
+            <ListingQuestion
+              title={t('business.listing.profile.basics.bio.title')}
+              description={t('business.listing.profile.basics.bio.description')}
+            />
+            <DatePickerField
+              name="birthday"
+              clearable
+              autoOk
+            />
+          </ListingSection>
         </ListingFormSC>
       )
     }
