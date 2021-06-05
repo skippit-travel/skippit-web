@@ -142,14 +142,14 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                               variant="outlined"
                               onClick={() => setEditing('licence')}
                             >
-                              Add Licence
+                              {t('business.listing.profile.licence.add-licence')}
                             </AddButtonSc>
                             <AddButtonSc
                               type="button"
                               variant="outlined"
                               onClick={() => setEditing('qualification')}
                             >
-                              Add Other Qualification
+                              {t('business.listing.profile.licence.add-qualification')}
                             </AddButtonSc>
                           </AddButtonsSC>
                         )
