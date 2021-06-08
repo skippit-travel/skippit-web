@@ -53,8 +53,8 @@ const BusinessProfileFormBasics = ({ formRef, data: initialValues, onSubmit, t }
           </ListingSection>
           <ListingSection>
             <ListingQuestion
-              title={t('business.listing.profile.basics.bio.title')}
-              description={t('business.listing.profile.basics.bio.description')}
+              title={t('business.listing.profile.basics.birth.title')}
+              description={t('business.listing.profile.basics.birth.description')}
             />
             <DatePickerField
               name="birthday"
