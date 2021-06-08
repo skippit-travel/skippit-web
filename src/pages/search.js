@@ -64,7 +64,7 @@ const SearchBusinessAccounts = () => {
 
   async function loadPage(searchFilters, page = 0) {
     const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, { ...searchFilters, page });
-    setSearch(state => [...state, ...res.data.content.map(teaser => transformProfileTeaser(teaser))]);
+    setSearch(state => [...(page === 0 ? [] : state), ...res.data.content.map(teaser => transformProfileTeaser(teaser))]);
     setPagination({
       hasMore: !res.data.last,
       page: res.data.number,
