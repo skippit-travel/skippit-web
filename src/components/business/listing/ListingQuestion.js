@@ -13,6 +13,7 @@ const DescriptionSC = styled(Typography)`
     display: block;
     margin-bottom: ${({ theme }) => theme.space.small};
     font-style: italic;
+    line-height: 1.5;
     color: ${({ theme }) => theme.palette.primary.light};
     font-size: ${({ theme }) => theme.font.size.small};
   }
