@@ -7,6 +7,8 @@ import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import Link from 'components/general/link/Link';
+import DirectionsBoat from '@material-ui/icons/DirectionsBoat';
+import EventAvailableIcon from '@material-ui/icons/EventAvailable';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -28,7 +30,7 @@ const SettingsItemSC = styled(Link)`
   align-items: center;
   padding: ${props => props.theme.space.large};
   box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
-  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  border-radius: 10px;
   text-decoration: none;
   &:hover {
     text-decoration: underline;
@@ -46,10 +48,12 @@ const MyDashboard = () => {
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
         <SettingsItemSC href={ROUTES.BUSINESS_LISTINGS}>
+          <DirectionsBoat />
           {t('mydashboard.listings.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
         <SettingsItemSC href={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}>
+          <EventAvailableIcon />
           {t('mydashboard.availability.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
@@ -57,7 +61,7 @@ const MyDashboard = () => {
       <Typography variant="h5" component="h3" gutterBottom>{t('mydashboard.upcoming-bookings.title')}</Typography>
       <BookingsSC>
         {/* dynamically show the no-bookings message below */}
-        <p>You have no bookings yet, when guests book you the bookings will show up here</p>
+        <p>You have no bookings yet, when guests book you the bookings will show up here.</p>
       </BookingsSC>
     </LayoutDefault>
   );

@@ -7,6 +7,9 @@ import Link from 'components/general/link/Link';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import mediaQueries from 'utils/media-queries';
 import styled from 'styled-components';
+import PhotoCameraIcon from '@material-ui/icons/PhotoCamera';
+import LockIcon from '@material-ui/icons/Lock';
+import CreditCardIcon from '@material-ui/icons/CreditCard';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -27,7 +30,7 @@ const SettingsItemSC = styled(Link)`
   align-items: center;
   padding: ${props => props.theme.space.large};
   box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
-  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  border-radius: 10px;
   text-decoration: none;
   &:hover {
     text-decoration: underline;
@@ -41,14 +44,17 @@ const SettingsPage = () => {
       <Typography variant="h4">{t('settings.title')}</Typography>
       <ContainerSC>
         <SettingsItemSC href={ROUTES.SETTINGS_IMAGE}>
+          <PhotoCameraIcon />
           {t('settings.profile.photo')}
           <NavigateNextIcon />
         </SettingsItemSC>
         <SettingsItemSC href={ROUTES.SETTINGS_PERSONAL}>
+          <LockIcon />
           {t('settings.personal.security')}
           <NavigateNextIcon />
         </SettingsItemSC>
         <SettingsItemSC href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS}>
+          <CreditCardIcon />
           {t('settings.payout')}
           <NavigateNextIcon />
         </SettingsItemSC>
