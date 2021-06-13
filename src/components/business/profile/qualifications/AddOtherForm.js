@@ -26,17 +26,17 @@ const CancelSC = styled(Button)`
 `;
 
 const AddOtherForm = ({ onChange, close, t }) => {
-  const [other, setOther] = useState('');
+  const [qualification, setQualification] = useState('');
 
   return (
     <ContainerSC>
       <TextInputSC
         name="qualification"
-        placeholder={t('business.listing.profile.qualification')}
-        label={t('business.listing.profile.qualification')}
+        placeholder={t('business.listing.profile.licence.add-qualification.field')}
+        label={t('business.listing.profile.licence.add-qualification.field')}
         variant="outlined"
-        value={other}
-        onChange={e => setOther(e.target.value)}
+        value={qualification}
+        onChange={e => setQualification(e.target.value)}
       />
       <QualificationButtonsSC>
         <CancelSC
@@ -50,9 +50,9 @@ const AddOtherForm = ({ onChange, close, t }) => {
           type="button"
           color="primary"
           variant="contained"
-          disabled={!other}
+          disabled={!qualification}
           onClick={() => {
-            onChange({ key: uuidv4(), other });
+            onChange({ key: uuidv4(), other: qualification });
             close();
           }}
         >

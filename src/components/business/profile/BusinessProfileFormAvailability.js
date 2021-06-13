@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { Formik, FieldArray } from 'formik';
 import Button from 'components/general/button';
-import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { NumberField, CheckboxField } from 'components/general/fields';
 import Availability from 'components/business/profile/BusinessProfileAvailability';
 import styled from 'styled-components';

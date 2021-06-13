@@ -3,11 +3,10 @@ import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import Button from 'components/general/button';
 import { Formik, Field, FieldArray } from 'formik';
 import { CheckboxField } from 'components/general/fields';
-import Typography from 'components/general/typography/Typography';
-import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
-import Button from 'components/general/button';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
 import AddLicenceForm from 'components/business/profile/qualifications/AddLicenceForm';
@@ -16,14 +15,8 @@ import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import styled from 'styled-components';
 
-const FieldLabelSC = styled(Typography)`
-  && {
-    margin-top: ${props => props.theme.space.small};
-  }
-`;
 const LicenceTypeSC = styled.div`
   display: flex;
-  
 `;
 const AddButtonsSC = styled.div`
   display: flex;
@@ -93,10 +86,8 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
       {
         ({ values, setFieldValue }) => (
           <ListingFormSC>
-            <Typography variant="h4">{t('business.listing.profile.licence.title')}</Typography>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.type')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.type.title')}
                 description={t('business.listing.profile.licence.type.description')}
@@ -118,7 +109,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
             </ListingSection>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.qualifications')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.qualifications.title')}
                 description={t('business.listing.profile.licence.qualifications.description')}
@@ -152,14 +142,14 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                               variant="outlined"
                               onClick={() => setEditing('licence')}
                             >
-                              Add Licence
+                              {t('business.listing.profile.licence.add-licence')}
                             </AddButtonSc>
                             <AddButtonSc
                               type="button"
                               variant="outlined"
                               onClick={() => setEditing('qualification')}
                             >
-                              Add Other Qualification
+                              {t('business.listing.profile.licence.add-qualification')}
                             </AddButtonSc>
                           </AddButtonsSC>
                         )
@@ -185,7 +175,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                           />
                         )
                       }
-
                     </>
                   )
                 }
@@ -193,7 +182,6 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
             </ListingSection>
 
             <ListingSection>
-              {/*<FieldLabelSC variant="h6">{t('business.listing.profile.licence.photos')}</FieldLabelSC>*/}
               <ListingQuestion
                 title={t('business.listing.profile.licence.photos.title')}
                 description={t('business.listing.profile.licence.photos.description')}
@@ -211,6 +199,7 @@ const BusinessProfileFormLicence = ({ formRef, data, licences, onUpload, onDelet
                 }
               </Field>
             </ListingSection>
+
           </ListingFormSC>
         )
       }

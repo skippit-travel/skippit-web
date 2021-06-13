@@ -4,9 +4,8 @@ import styled from 'styled-components';
 
 const TitleSC = styled(Typography)`
   && {
-    //margin-top: ${props => props.theme.space.small};
     margin-bottom: ${({ theme }) => theme.space.xxxsmall};
-    font-size: ${({ theme }) => theme.font.size.xxlarge};
+    font-size: ${({ theme }) => theme.font.size.xxxlarge};
   }
 `;
 const DescriptionSC = styled(Typography)`
@@ -14,6 +13,7 @@ const DescriptionSC = styled(Typography)`
     display: block;
     margin-bottom: ${({ theme }) => theme.space.small};
     font-style: italic;
+    line-height: 1.5;
     color: ${({ theme }) => theme.palette.primary.light};
     font-size: ${({ theme }) => theme.font.size.small};
   }
