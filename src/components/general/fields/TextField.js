@@ -9,7 +9,7 @@ const TextFieldSC = styled(TextFieldMUI)`
   }
 
   .MuiFormLabel-filled {
-    display: ${props => !props.InputLabelProps.shrink && 'none'}
+    display: ${props => !props?.InputLabelProps?.shrink && 'none'}
   }
 `;
 
