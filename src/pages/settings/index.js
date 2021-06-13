@@ -20,6 +20,7 @@ const ContainerSC = styled.div`
     grid-template-columns: 1fr 1fr 1fr;
   `}
 `;
+
 const SettingsItemSC = styled(Link)`
   display: inline-flex;
   justify-content: space-between;

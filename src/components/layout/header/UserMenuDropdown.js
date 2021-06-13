@@ -83,7 +83,7 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href="/business">
+              <MenuLinkSC href="/my-dashboard">
                 <AccountBoxIcon />
                 {t('header.user.menu.account')}
               </MenuLinkSC>

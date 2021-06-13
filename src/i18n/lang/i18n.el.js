@@ -56,6 +56,9 @@ export default {
   'settings.change.password.new': 'Καινούριος κωδικός',
   'settings.change.password.repeat': 'Επανάλαβε κωδικό',
 
+  // My dashboard
+  'mydashboard.title': 'Το Dashboard μου :P',
+
   //
   // Business Account
   //

@@ -37,7 +37,7 @@ export default {
   'header.register': 'Signup',
   'header.listings': 'Listings',
   // User Menu
-  'header.user.menu.account': 'My Account',
+  'header.user.menu.account': 'My Dashboard',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -199,6 +199,11 @@ export default {
   'settings.payout.add.bank.account.iban': 'IBAN',
   'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
   'settings.payout.add.bank.account.submit': 'Add',
+  // My dashboard
+  'mydashboard.title': 'My Dashboard',
+  'mydashboard.listings.title': 'Listings',
+  'mydashboard.availability.title': 'Availability',
+  'mydashboard.upcoming-bookings.title': 'Your bookings',
 
   //
   // Public
