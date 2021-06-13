@@ -36,6 +36,7 @@ const theme = {
       large: '20px',
       xlarge: '24px',
       xxlarge: '28px',
+      xxxlarge: '32px',
     },
   },
   width: {

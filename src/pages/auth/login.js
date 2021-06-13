@@ -36,6 +36,11 @@ const ErrorSC = styled.div`
   margin-bottom: 1em;
 `;
 
+function doRedirect(router) {
+  const { redirect, ...query } = router.query;
+  router.push({ pathname: redirect ?? ROUTES.HOME, query });
+}
+
 function validate(values) {
   const errors = {};
   if (!values.username) errors.username = 'Please type your email!';
@@ -52,7 +57,7 @@ function Login() {
   async function onSubmit(values) {
     try {
       await accessToken(values.username, values.password);
-      router.push(router.query.from ?? ROUTES.HOME);
+      doRedirect(router);
     } catch (err) {
       setErrors([err.response.status]);
     }
@@ -64,7 +69,7 @@ function Login() {
       if (res.status === HttpResponseCode.CREATED) {
         router.push(ROUTES.REGISTER_PHOTO);
       } else {
-        router.push(router.query.from ?? ROUTES.HOME);
+        doRedirect(router);
       }
     } catch (err) {
       setErrors(err.response.status);

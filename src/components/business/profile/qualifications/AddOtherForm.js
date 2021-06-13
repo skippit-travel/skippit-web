@@ -5,6 +5,12 @@ import Button from 'components/general/button';
 import { TextInput } from 'components/general/inputs';
 import styled from 'styled-components';
 
+const ContainerSC = styled.div`
+  padding: ${props => props.theme.space.xsmall};
+  background: #fff;
+  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+`;
 const QualificationButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
@@ -20,17 +26,17 @@ const CancelSC = styled(Button)`
 `;
 
 const AddOtherForm = ({ onChange, close, t }) => {
-  const [other, setOther] = useState('');
+  const [qualification, setQualification] = useState('');
 
   return (
-    <div>
+    <ContainerSC>
       <TextInputSC
         name="qualification"
-        placeholder={t('business.listing.profile.qualification')}
-        label={t('business.listing.profile.qualification')}
+        placeholder={t('business.listing.profile.licence.add-qualification.field')}
+        label={t('business.listing.profile.licence.add-qualification.field')}
         variant="outlined"
-        value={other}
-        onChange={e => setOther(e.target.value)}
+        value={qualification}
+        onChange={e => setQualification(e.target.value)}
       />
       <QualificationButtonsSC>
         <CancelSC
@@ -44,16 +50,16 @@ const AddOtherForm = ({ onChange, close, t }) => {
           type="button"
           color="primary"
           variant="contained"
-          disabled={!other}
+          disabled={!qualification}
           onClick={() => {
-            onChange({ key: uuidv4(), other });
+            onChange({ key: uuidv4(), other: qualification });
             close();
           }}
         >
           OK
         </Button>
       </QualificationButtonsSC>
-    </div>
+    </ContainerSC>
   );
 };
 

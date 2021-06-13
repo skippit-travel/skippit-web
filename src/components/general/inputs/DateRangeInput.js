@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 import TextField from '@material-ui/core/TextField';
 import DateRangePicker from '@material-ui/lab/DateRangePicker';
-import DateRangeDelimiter from '@material-ui/lab/DateRangeDelimiter';
 import styled from 'styled-components';
 
-const DelimiterSC = styled(DateRangeDelimiter)`
-  width: ${props => props.theme.space.small};
+const RangeInputContainerSC = styled.div`
+  display: flex;
+  gap: ${props => props.theme.space.small};
 `;
 
 const TextFieldSC = styled(TextField)`
@@ -27,21 +27,20 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
     onChange={onChange}
     className={className}
     renderInput={(startProps, endProps) => (
-      <>
+      <RangeInputContainerSC>
         <TextFieldSC
           {...startProps}
           error={!!errors.start}
           variant={variant}
           helperText={errors.start ?? ''}
         />
-        <DelimiterSC />
         <TextFieldSC
           {...endProps}
           error={!!errors.end}
           variant={variant}
           helperText={errors.end ?? ''}
         />
-      </>
+      </RangeInputContainerSC>
     )}
   />
 );

@@ -26,7 +26,6 @@ const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, er
       multiple={multiple}
       inputProps={{ id: id ?? name, name }}
       MenuProps={{
-        getContentAnchorEl: () => null, // fixes a bug where multiple select moves on select
         PaperProps: { style: { maxHeight: 400 } },
       }}
       renderValue={

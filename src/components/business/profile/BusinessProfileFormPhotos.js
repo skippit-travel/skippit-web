@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
 import { Formik, Field } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import Typography from 'components/general/typography/Typography';
 import UploadGallery from 'components/general/photo/UploadGallery';
-import { ListingFormSC } from 'components/layout/listing/ListingFormSC';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
+import ListingSection from 'components/business/listing/ListingSection';
+import ListingQuestion from 'components/business/listing/ListingQuestion';
 
 const BusinessProfileFormLicence = ({ formRef, data, onUpload, onDelete, onSubmit, t }) => {
   function onDropImage(values, setFieldValue) {
@@ -34,19 +35,24 @@ const BusinessProfileFormLicence = ({ formRef, data, onUpload, onDelete, onSubmi
       {
         () => (
           <ListingFormSC>
-            <Typography variant="h4">{t('business.listing.profile.photos.title')}</Typography>
-            <Field name="galleryPhotos">
-              {
-                ({ field, form }) => (
-                  <UploadGallery
-                    values={field.value}
-                    onUpload={onDropImage(field.value, form.setFieldValue)}
-                    onDelete={onDeleteImage(field.value, form.setFieldValue)}
-                    t={t}
-                  />
-                )
-              }
-            </Field>
+            <ListingSection>
+              <ListingQuestion
+                title={t('business.listing.profile.photos.title')}
+                description={t('business.listing.profile.photos.description')}
+              />
+              <Field name="galleryPhotos">
+                {
+                  ({ field, form }) => (
+                    <UploadGallery
+                      values={field.value}
+                      onUpload={onDropImage(field.value, form.setFieldValue)}
+                      onDelete={onDeleteImage(field.value, form.setFieldValue)}
+                      t={t}
+                    />
+                  )
+                }
+              </Field>
+            </ListingSection>
           </ListingFormSC>
         )
       }

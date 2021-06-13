@@ -8,12 +8,18 @@ import MenuIcon from '@material-ui/icons/Menu';
 import styled from 'styled-components';
 
 const ContainerSc = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 
+          'aside header'
+          'aside main'
+          'aside footer';
   height: 100vh;
 `;
 const AsideSC = styled.aside`
+  grid-area: aside;
   width: 260px;
-  height: 100vh;
   padding-top: ${props => props.theme.space.external};
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
@@ -26,6 +32,30 @@ const AsideSC = styled.aside`
     margin-left: 0;
   `}
 `;
+const FooterSC = styled.footer`
+  grid-area: footer;
+  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.medium};
+  border-top: 2px solid #EBEBEB;
+  background: rgb(254, 254, 254);
+`;
+const MainSc = styled.main`
+  grid-area: main;
+  flex: 1;
+  padding: ${props => props.theme.space.external};
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  ${(props) => props.theme.breakpoints.tablet`
+    padding: 2em;
+  `}
+`;
+const HeaderSC = styled.header`
+  grid-area: header;
+  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.medium};
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+`;
 const CenterSC = styled.div`
   flex: 1;
   display: flex;
@@ -33,23 +63,6 @@ const CenterSC = styled.div`
   max-width: 600px;
   width: 100%;
   margin: 0 auto;
-`;
-const MainSc = styled.main`
-  flex: 1;
-  padding: ${props => props.theme.space.external};
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100vh;
-  overflow: auto;
-  ${(props) => props.theme.breakpoints.tablet`
-    padding: 2em;
-  `}
-`;
-const HeaderSC = styled.header`
-  display: flex;
-  align-items: center;
-  font-weight: bold;
 `;
 const BurgerButton = styled.button`
   display: flex;
@@ -91,22 +104,24 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
           onSubmit={onSubmit}
         />
       </AsideSC>
+      <HeaderSC>
+        <BurgerButton onClick={() => setIsHidden(!isHidden)}>
+          <MenuIcon />
+        </BurgerButton>
+        {headerTitle}
+      </HeaderSC>
       <MainSc>
-        <HeaderSC>
-          <BurgerButton onClick={() => setIsHidden(!isHidden)}>
-            <MenuIcon />
-          </BurgerButton>
-          {headerTitle}
-        </HeaderSC>
         <CenterSC>
           {children}
         </CenterSC>
+      </MainSc>
+      <FooterSC>
         <ListingButtons
           back={steps[currentStep].back}
           next={steps[currentStep].next}
           onSubmit={onSubmit}
         />
-      </MainSc>
+      </FooterSC>
     </ContainerSc>
   );
 };

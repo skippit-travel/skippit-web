@@ -8,9 +8,13 @@ const TextInput = ({
   type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className,
 }) => (
   <FormControl error={!!error} className={className}>
-    <InputLabel htmlFor={name} variant={variant}>
-      {label}
-    </InputLabel>
+    {
+      label && (
+        <InputLabel htmlFor={name} variant={variant}>
+          {label}
+        </InputLabel>
+      )
+    }
     <Input
       type={type}
       name={name}
@@ -49,8 +53,8 @@ TextInput.propTypes = {
 
 TextInput.defaultProps = {
   type: 'text',
-  label: '',
-  placeholder: '',
+  label: undefined,
+  placeholder: undefined,
   value: '',
   error: undefined,
   onBlur: () => {},

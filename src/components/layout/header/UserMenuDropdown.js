@@ -65,7 +65,6 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
       </TriggerSC>
       <MenuSC
         id="my-account-dropdown"
-        getContentAnchorEl={null}
         anchorOrigin={{
           vertical: 'bottom',
           horizontal: 'right',

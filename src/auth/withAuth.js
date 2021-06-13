@@ -16,10 +16,10 @@ function withAuth(AuthComponent, permissions = []) {
     useEffect(() => {
       if (initialized && !isAuthenticated && router.pathname !== '/auth/login') {
         // If not logged in, redirect to login page
-        const logout = localStorage.getItem('logout');
-        const query = !logout ? { from: router.pathname } : {};
+        // const logout = localStorage.getItem('logout');
+        // const query = !logout ? { redirect: router.pathname } : {};
         setRedirecting(true);
-        router.push({ pathname: '/auth/login', query });
+        router.push({ pathname: '/auth/login', query: { ...router.query, redirect: router.pathname } });
       } else if (initialized && !isAuthorized && router.pathname !== '/') {
         // If logged in but doesn't have valid permissions, redirect to home page
         setRedirecting(true);
