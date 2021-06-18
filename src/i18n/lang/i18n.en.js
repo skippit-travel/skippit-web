@@ -139,7 +139,7 @@ export default {
   'business.listing.profile.details.language.title': 'What languages do you speak?',
   'business.listing.profile.details.language.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
   'business.listing.profile.details.working-area.title': 'Working areas',
-  'business.listing.profile.details.working-area.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'business.listing.profile.details.working-area.description': 'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
   'business.listing.profile.details.tags.title': 'What do you like to do?',
   'business.listing.profile.details.tags.description': 'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
   'business.listing.profile.photos.title': 'Upload your gallery photos',
