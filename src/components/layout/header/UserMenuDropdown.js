@@ -37,6 +37,9 @@ const MenuLinkSC = styled(Link)`
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  svg {
+    margin-right: 5px;
+  }
 `;
 const LogoutButtonSC = styled.button`
   display: flex;
@@ -44,6 +47,9 @@ const LogoutButtonSC = styled.button`
   justify-content: center;
   font-size: 1rem;
   cursor: pointer;
+  svg {
+    margin-right: 5px;
+  }
 `;
 
 const UserMenuDropdown = ({ authorities, onLogout, t }) => {
@@ -82,7 +88,7 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href="/business">
+              <MenuLinkSC href="/my-dashboard">
                 <AccountBoxIcon />
                 {t('header.user.menu.account')}
               </MenuLinkSC>
