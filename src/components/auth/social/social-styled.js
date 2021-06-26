@@ -6,7 +6,6 @@ export const SocialButtonSC = styled.button`
   padding: ${({ theme }) => theme.space.xxsmall};
   display: flex;
   align-items: center;
-  gap: ${({ theme }) => theme.space.small};
   cursor: pointer;
   border-radius: 4px;
   border: 1px solid rgba(0, 0, 0, 0.23);
