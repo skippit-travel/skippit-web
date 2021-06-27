@@ -14,6 +14,7 @@ const ProfileAccountPage = () => {
   const router = useRouter();
   const { id } = router.query;
   const [profile, setProfile] = useState(undefined);
+  const [userInfo, setUserInfo] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
   const { from, to, availableDates, offer } = useCheckAvailability(id);
 
@@ -21,6 +22,8 @@ const ProfileAccountPage = () => {
     if (id) {
       ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
         .then(res => setProfile(transformProfile(res.data)));
+      ajaxService.get(Backend.PROFILES_USER_INFO(id))
+        .then(res => setUserInfo(res.data));
       // ajaxService.get(Backend.REVIEWS, {profile:id})
       //   .then(res => setReviews(res));
     }
@@ -37,6 +40,7 @@ const ProfileAccountPage = () => {
     <LayoutDefault>
       <BusinessProfile
         profile={profile}
+        userInfo={userInfo}
         from={from}
         to={to}
         availableDates={availableDates}

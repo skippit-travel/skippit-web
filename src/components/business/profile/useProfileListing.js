@@ -10,6 +10,8 @@ const InitialCommons = {
 };
 
 const InitialValues = {
+  id: undefined,
+
   // Licence
   licenceTypes: [],
   qualifications: [],

@@ -9,6 +9,7 @@ const InitialPhone = {
 
 export default function transformProfileListing(data, getIds = true) {
   return {
+    id: data.id,
     licenceTypes: data.licenceTypes ?? [],
     qualifications: data.qualifications?.map(qualification => ({
       id: qualification.id,

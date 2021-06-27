@@ -151,6 +151,7 @@ export default {
   'business.listing.profile.photo.upload': 'Upload photo',
   'business.listing.profile.photo.delete': 'Delete',
   // Profile edit
+  'business.listing.profile.edit.view.profile': 'View profile',
   'business.listing.profile.edit.photos': 'Photos',
   'business.listing.profile.edit.name': 'Name',
   'business.listing.profile.edit.bio': 'Description',
@@ -224,6 +225,7 @@ export default {
   'public.search.filters.languages': 'Languages',
   'public.search.teaser.account.member.since': 'Member since',
   // Business Profile
+  'public.profile.edit': 'edit',
   'public.profile.about': 'About me',
   'public.profile.speaks': 'Speaks',
   'public.profile.travels': 'Travels to',
