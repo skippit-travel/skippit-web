@@ -22,6 +22,7 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             />
             <SelectField
               name="languages"
+              placeholder={t('business.listing.profile.details.language.select')}
               options={languages}
               labelProp="description"
               valueProp="id"
@@ -35,6 +36,7 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             />
             <SelectField
               name="areaGroups"
+              placeholder={t('business.listing.profile.details.working-area.select')}
               options={areaGroupsOptions}
               multiple
             />
@@ -46,6 +48,7 @@ const BusinessProfileFormDetails = ({ formRef, data, languages, areaGroupsOption
             />
             <SelectField
               name="tags"
+              placeholder={t('business.listing.profile.details.tags.select')}
               options={tags}
               labelProp="title"
               valueProp="id"

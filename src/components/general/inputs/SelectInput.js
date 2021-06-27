@@ -12,8 +12,11 @@ import styled from 'styled-components';
 const SelectSC = styled(Select)`
   background-color: #fff;
 `;
+const PlaceholderSC = styled.em`
+  color: ${({ theme }) => theme.palette.primary.light};
+`;
 
-const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur, onChange, multiple, className }) => (
+const SelectInput = ({ id, name, label, placeholder, options, labelProp, valueProp, value, error, onBlur, onChange, multiple, className }) => (
   <FormControl variant="outlined" error={!!error} style={{ width: '100%' }} className={className}>
     {
       label && <InputLabel htmlFor={name}>{label}</InputLabel>
@@ -28,23 +31,31 @@ const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, er
       MenuProps={{
         PaperProps: { style: { maxHeight: 400 } },
       }}
+      displayEmpty
       renderValue={
         !multiple
           ? undefined
           : (
-            selected => (
-              <div>
-                {
-                  selected.map(selectValue => (
-                    <Chip
-                      key={selectValue}
-                      label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
-                      variant="outlined"
-                    />
-                  ))
-                }
-              </div>
-            )
+            selected => {
+              if (selected.length === 0 && placeholder) {
+                return (
+                  <PlaceholderSC>{placeholder}</PlaceholderSC>
+                );
+              }
+              return (
+                <div>
+                  {
+                    selected.map(selectValue => (
+                      <Chip
+                        key={selectValue}
+                        label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
+                        variant="outlined"
+                      />
+                    ))
+                  }
+                </div>
+              );
+            }
           )
       }
     >
@@ -68,6 +79,7 @@ SelectInput.propTypes = {
   id: PropTypes.string,
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
+  placeholder: PropTypes.string,
   options: PropTypes.array.isRequired,
   labelProp: PropTypes.string,
   valueProp: PropTypes.string,
@@ -82,6 +94,7 @@ SelectInput.propTypes = {
 SelectInput.defaultProps = {
   id: undefined,
   label: undefined,
+  placeholder: undefined,
   labelProp: 'label',
   valueProp: 'value',
   error: '',
