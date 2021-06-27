@@ -9,7 +9,7 @@ const BusinessAccountPage = ({match: {params:{id}}}) => {
 	const [reviews, setReviews] = useState(undefined);
 
 	useEffect(() => {
-		ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
+		ajaxService.get(Backend.SEARCH_PROFILES, id)
 			.then(res => setAccount(res));
 		ajaxService.get(Backend.REVIEWS, {account:id})
 			.then(res => setReviews(res));

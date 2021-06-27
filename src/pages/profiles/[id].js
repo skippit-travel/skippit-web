@@ -20,7 +20,7 @@ const ProfileAccountPage = () => {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, id)
+      ajaxService.get(Backend.PROFILES, id)
         .then(res => setProfile(transformProfile(res.data)));
       ajaxService.get(Backend.PROFILES_USER_INFO(id))
         .then(res => setUserInfo(res.data));

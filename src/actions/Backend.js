@@ -72,9 +72,10 @@ export default class Backend {
   //
   // PUBLIC
   //
-  static REVIEWS																			= {code: "reviews", url:`${Globals.API_URL}/reviews`};
-  static SEARCH_BUSINESS_ACCOUNTS											= {url: `${Globals.API_URL}/search/business-accounts`};
-  static PROFILES_USER_INFO                           = id => ({url: `${Globals.API_URL}/search/business-accounts/${id}/user-info`});
+  static SEARCH_PROFILES											        = {url: `${Globals.API_URL}/search/profiles`};
+  static PROFILES                                     = {url: `${Globals.API_URL}/profiles`};
+  static PROFILES_USER_INFO                           = id => ({url: `${Globals.API_URL}/profiles/${id}/user-info`});
+  static REVIEWS																			= {url: `${Globals.API_URL}/reviews`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};
 	//
 	// Booking
