@@ -16,7 +16,7 @@ const ButtonsRightSC = styled.div`
   justify-content:flex-end;
 `;
 
-const ListingButtons = ({ back, next, onSubmit }) => {
+const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
@@ -36,7 +36,7 @@ const ListingButtons = ({ back, next, onSubmit }) => {
       </ButtonsLeftSC>
       <ButtonsRightSC>
         {
-          next && (
+          next && !isSubmit && (
             <Button
               type="button"
               size="large"
@@ -49,6 +49,19 @@ const ListingButtons = ({ back, next, onSubmit }) => {
             </Button>
           )
         }
+        {
+          isSubmit && (
+            <Button
+              type="submit"
+              size="large"
+              color="primary"
+              variant="contained"
+              style={{ marginLeft: '10px' }}
+            >
+              {t('business.listing.profile.submit')}
+            </Button>
+          )
+        }
       </ButtonsRightSC>
     </ButtonsSC>
   );
@@ -57,12 +70,14 @@ const ListingButtons = ({ back, next, onSubmit }) => {
 ListingButtons.propTypes = {
   back: PropTypes.string,
   next: PropTypes.string,
+  isSubmit: PropTypes.bool,
   onSubmit: PropTypes.func.isRequired,
 };
 
 ListingButtons.defaultProps = {
   back: undefined,
   next: undefined,
+  isSubmit: false,
 };
 
 export default ListingButtons;

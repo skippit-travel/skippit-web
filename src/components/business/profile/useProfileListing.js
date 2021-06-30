@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
+import ROUTES from 'utils/vars/routes';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 
 const InitialCommons = {
@@ -36,6 +37,22 @@ const InitialValues = {
   galleryPhotos: [],
 };
 
+function transformValues(values) {
+  return {
+    ...values,
+    qualifications: values.qualifications?.map(q => ({
+      id: q.id,
+      other: q.other,
+      licenceType: q.licenceType,
+      licence: q.licence ? { id: q.licence } : undefined,
+    })),
+    languages: values.languages?.map(id => ({ id })),
+    areaGroups: values.areaGroups?.map(id => ({ id })),
+    licences: values.licences?.map(id => ({ id })),
+    tags: values.tags?.map(id => ({ id })),
+  };
+}
+
 export default function useProfileListing(router, getIds = true) {
   const isMounted = useRef(true);
   const { step } = router.query;
@@ -43,36 +60,30 @@ export default function useProfileListing(router, getIds = true) {
   const [profile, setProfile] = useState(InitialValues);
 
   //
-  // Go to step
+  // Draft save
   //
-  const goToStep = useCallback(toStep => {
-    router.push(toStep);
+  const onDraftSave = useCallback((values, originStep) => {
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
+      .then(() => {
+        if (isMounted.current) {
+          setProfile(state => ({ ...state, ...values }));
+        }
+        if (originStep) router.push(originStep);
+      });
   }, [router]);
 
   //
   // On step submit
   //
   const onSubmit = useCallback(values => {
-    const valuesFormatted = {
-      ...values,
-      qualifications: values.qualifications?.map(q => ({
-        id: q.id,
-        other: q.other,
-        licenceType: q.licenceType,
-        licence: q.licence ? { id: q.licence } : undefined,
-      })),
-      languages: values.languages?.map(id => ({ id })),
-      areaGroups: values.areaGroups?.map(id => ({ id })),
-      licences: values.licences?.map(id => ({ id })),
-      tags: values.tags?.map(id => ({ id })),
-    };
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, valuesFormatted)
+    ajaxService.post(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
       .then(() => {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
         }
+        router.push(ROUTES.BUSINESS_LISTINGS);
       });
-  }, [step, goToStep]);
+  }, [step, router]);
 
   //
   // Load on mount
@@ -91,7 +102,7 @@ export default function useProfileListing(router, getIds = true) {
     step,
     commons,
     profile,
-    goToStep,
+    onDraftSave,
     onSubmit,
   };
 }

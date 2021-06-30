@@ -149,6 +149,7 @@ export default {
   'business.listing.profile.photos.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.next': 'Next',
+  'business.listing.profile.submit': 'Submit for Review',
   'business.listing.profile.skip': 'Skip',
   'business.listing.profile.photo.alt': 'Profile',
   'business.listing.profile.photo.upload': 'Upload photo',
