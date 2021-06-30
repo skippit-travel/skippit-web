@@ -28,6 +28,7 @@ export default class Backend {
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
+	static CMS_PROFILES                                 = {url: `${Globals.ADMIN_URL}/profiles`};
 
   //
   // COMMONS
