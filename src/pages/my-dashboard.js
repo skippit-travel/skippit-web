@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
@@ -9,6 +10,7 @@ import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import Link from 'components/general/link/Link';
 import DirectionsBoat from '@material-ui/icons/DirectionsBoat';
 import EventAvailableIcon from '@material-ui/icons/EventAvailable';
+import { Backend, ajaxService } from 'actions';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -43,13 +45,18 @@ const BookingsSC = styled.div`
 
 const MyDashboard = () => {
   const { t } = useI18n();
+
+  useEffect(async () => {
+    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS).then(data => console.log(data));
+  }, []);
+
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
         <SettingsItemSC href={ROUTES.BUSINESS_LISTINGS}>
           <DirectionsBoat />
-          {t('mydashboard.listings.title')}
+          {t('mydashboard.listing.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
         <SettingsItemSC href={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}>

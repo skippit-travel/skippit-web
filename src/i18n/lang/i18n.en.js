@@ -210,6 +210,7 @@ export default {
   'settings.payout.add.bank.account.submit': 'Add',
   // My dashboard
   'mydashboard.title': 'My Dashboard',
+  'mydashboard.listing.title': 'My Listing',
   'mydashboard.listings.title': 'Listings',
   'mydashboard.availability.title': 'Availability',
   'mydashboard.upcoming-bookings.title': 'Your bookings',
