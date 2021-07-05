@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
+import { Backend, ajaxService } from 'actions';
 import Typography from 'components/general/typography/Typography';
 import mediaQueries from 'utils/media-queries';
 import styled from 'styled-components';
@@ -43,6 +45,12 @@ const BookingsSC = styled.div`
 
 const MyDashboard = () => {
   const { t } = useI18n();
+
+  useEffect(() => {
+    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS)
+      .then(res => console.log(res));
+  }, []);
+
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
