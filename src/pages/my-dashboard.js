@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
@@ -49,15 +49,18 @@ const BookingsSC = styled.div`
 const MyDashboard = () => {
   const { t } = useI18n();
   const router = useRouter();
-  let bookings = [];
-  let status = '';
-  let profileId;
+  const [bookings, setBookings] = useState([]);
+  const [status, setStatus] = useState();
+  const [profileId, setProfileId] = useState();
   const { profile } = useProfileListing(router, false);
 
   useEffect(async () => {
-    status = (await ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS)).data;
-    bookings = (await ajaxService.get(Backend.BOOKINGS)).data;
-    ({ profileId } = await profile);
+    const statusData = await ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
+    setStatus(statusData);
+    const { data: bookingsData } = await ajaxService.get(Backend.BOOKINGS);
+    setBookings(bookingsData);
+    const { id } = await profile;
+    setProfileId(id);
   }, []);
 
   return (
