@@ -28,6 +28,7 @@ export default class Backend {
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
+	static CMS_PROFILES                                 = {url: `${Globals.ADMIN_URL}/profiles`};
 
   //
   // COMMONS
@@ -61,6 +62,7 @@ export default class Backend {
   //
   // Profile Listing
   static BUSINESS_LISTING_PROFILE											= { url: `${Globals.API_URL}/business/listing/profile` }
+  static BUSINESS_LISTING_PROFILE_STATUS  						= { url: `${Globals.API_URL}/business/listing/profile/status` }
   static BUSINESS_LISTING_PROFILE_BIO 								= { url: `${Globals.API_URL}/business/listing/profile/bio` }
   static BUSINESS_LISTING_PROFILE_LANGUAGES						= { url: `${Globals.API_URL}/business/listing/profile/languages` }
   static BUSINESS_LISTING_PROFILE_WORKING_AREAS 			= { url: `${Globals.API_URL}/business/listing/profile/areas` }
@@ -72,8 +74,10 @@ export default class Backend {
   //
   // PUBLIC
   //
-  static REVIEWS																			= {code: "reviews", url:`${Globals.API_URL}/reviews`};
-  static SEARCH_BUSINESS_ACCOUNTS											= {url: `${Globals.API_URL}/search/business-accounts`};
+  static SEARCH_PROFILES											        = {url: `${Globals.API_URL}/search/profiles`};
+  static PROFILES                                     = {url: `${Globals.API_URL}/profiles`};
+  static PROFILES_USER_INFO                           = id => ({url: `${Globals.API_URL}/profiles/${id}/user-info`});
+  static REVIEWS																			= {url: `${Globals.API_URL}/reviews`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};
 	//
 	// Booking

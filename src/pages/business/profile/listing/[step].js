@@ -1,9 +1,11 @@
-import { useRef, useMemo } from 'react';
+import { useMemo } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import { ProfileListingSteps } from 'components/business/profile/helpers';
+import { Formik } from 'formik';
+import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import useProfileListing from 'components/business/profile/useProfileListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import BusinessProfileFormLicence from 'components/business/profile/BusinessProfileFormLicence';
@@ -11,94 +13,86 @@ import BusinessProfileFormBasics from 'components/business/profile/BusinessProfi
 import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
 import BusinessProfileFormPhotos from 'components/business/profile/BusinessProfileFormPhotos';
 
+function validate(values) {
+  const errors = {};
+  // if (!values.licences.length) errors.licences = 'Select at least one licence!';
+  // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
+  return errors;
+}
+
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
-  const formRef = useRef();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
-  const { step, commons, profile, goToStep, onSubmit } = useProfileListing(router);
+  const { step, commons, profile, onDraftSave, onSubmit } = useProfileListing(router);
 
   const areaGroupsOptions = useMemo(() => commons?.areaGroups
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
 
   return (
-    <LayoutListingWizard
-      formRef={formRef}
-      title={t(`business.listing.profile.title.${step}`)}
-      headerTitle={t(`business.listing.profile.aside.${step}`)}
-      currentStep={step}
-      steps={ProfileListingSteps}
-      goToStep={goToStep}
+    <Formik
+      initialValues={profile}
+      validate={validate}
+      onSubmit={onSubmit}
+      enableReinitialize
     >
       {
-        step === 'licence' && (
-          <BusinessProfileFormLicence
-            formRef={formRef}
-            data={{
-              licenceTypes: profile.licenceTypes,
-              qualifications: profile.qualifications,
-              licences: profile.licences,
-              licencePhotos: profile.licencePhotos,
-            }}
-            licences={commons.licences}
-            onUpload={onUpload}
-            onDelete={onDelete}
-            onSubmit={onSubmit}
-            t={t}
-          />
+        ({ values, setFieldValue }) => (
+          <ListingFormSC>
+            <LayoutListingWizard
+              title={t(`business.listing.profile.title.${step}`)}
+              headerTitle={t(`business.listing.profile.aside.${step}`)}
+              currentStep={step}
+              steps={ProfileListingSteps}
+              onDraftSave={originStep => onDraftSave(values, originStep)}
+            >
+              {
+                step === 'licence' && (
+                  <BusinessProfileFormLicence
+                    values={values}
+                    licences={commons.licences}
+                    onUpload={onUpload}
+                    onDelete={onDelete}
+                    setFieldValue={setFieldValue}
+                    t={t}
+                  />
+                )
+              }
+              {
+                step === 'basics' && (
+                  <BusinessProfileFormBasics
+                    values={values}
+                    onDeleteCV={onDelete}
+                    onUpload={onUpload}
+                    setFieldValue={setFieldValue}
+                    t={t}
+                  />
+                )
+              }
+              {
+                step === 'details' && (
+                  <BusinessProfileFormDetails
+                    tags={commons.tags}
+                    languages={commons.languages}
+                    areaGroupsOptions={areaGroupsOptions}
+                    t={t}
+                  />
+                )
+              }
+              {
+                step === 'photos' && (
+                  <BusinessProfileFormPhotos
+                    onUpload={onUpload}
+                    onDelete={onDelete}
+                    t={t}
+                  />
+                )
+              }
+            </LayoutListingWizard>
+          </ListingFormSC>
         )
       }
-      {
-        step === 'basics' && (
-          <BusinessProfileFormBasics
-            formRef={formRef}
-            data={{
-              bio: profile.bio,
-              phone: profile.phone,
-              birthday: profile.birthday,
-              profilePhotos: profile.profilePhotos,
-            }}
-            onDeleteCV={onDelete}
-            onUpload={onUpload}
-            onSubmit={onSubmit}
-            t={t}
-          />
-        )
-      }
-      {
-        step === 'details' && (
-          <BusinessProfileFormDetails
-            formRef={formRef}
-            data={{
-              types: profile.types,
-              languages: profile.languages,
-              areaGroups: profile.areaGroups,
-              firstAid: profile.firstAid,
-              tags: profile.tags,
-            }}
-            languages={commons.languages}
-            areaGroupsOptions={areaGroupsOptions}
-            tags={commons.tags}
-            onSubmit={onSubmit}
-            t={t}
-          />
-        )
-      }
-      {
-        step === 'photos' && (
-          <BusinessProfileFormPhotos
-            formRef={formRef}
-            data={{
-              galleryPhotos: profile.galleryPhotos,
-            }}
-            onUpload={onUpload}
-            onDelete={onDelete}
-            onSubmit={onSubmit}
-            t={t}
-          />
-        )
-      }
-    </LayoutListingWizard>
+    </Formik>
   );
 };
 

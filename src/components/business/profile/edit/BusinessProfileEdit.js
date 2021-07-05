@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { format } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import Link from 'components/general/link/Link';
 import TextInput from 'components/general/inputs/TextInput';
 import PhoneInput from 'components/general/inputs/PhoneInput';
 import DatePickerInput from 'components/general/inputs/DatePickerInput';
@@ -11,6 +12,30 @@ import UploadGallery from 'components/general/photo/UploadGallery';
 import AutocompleteEdit from 'components/business/profile/edit/AutocompleteEdit';
 import styled from 'styled-components';
 
+const HeaderSC = styled.header`
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: ${({ theme }) => theme.space.small};
+`;
+const EditLink = styled(Link)`
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 5px 15px;
+  border-radius: 4px;
+  color: white; 
+  background-color: #28282a;
+  box-shadow: 0 3px 1px -2px rgb(0 0 0 / 20%),
+              0 2px 2px 0px rgb(0 0 0 / 14%),
+              0 1px 5px 0px rgb(0 0 0 / 12%);
+  transition: background-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              box-shadow 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              border-color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms,
+              color 250ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+  &:hover {
+    background-color: #303f9f;
+  }
+`;
 const BioFieldSC = styled(TextInput)`
   width: 100%;
 `;
@@ -60,6 +85,11 @@ const BusinessProfileEdit = ({
 
   return (
     <div>
+      <HeaderSC>
+        <EditLink href={`/profiles/${profile?.id}`}>
+          {t('business.listing.profile.edit.view.profile')}
+        </EditLink>
+      </HeaderSC>
       <EditSection
         title={t('business.listing.profile.edit.photos')}
         editing={editing === 'photos'}

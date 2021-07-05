@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react';
 import PropTypes from 'prop-types';
+import { useState } from 'react';
 import Head from 'next/head';
+import MenuIcon from '@material-ui/icons/Menu';
 import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
-import MenuIcon from '@material-ui/icons/Menu';
 import styled from 'styled-components';
 
 const ContainerSc = styled.div`
@@ -81,15 +81,8 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, goToStep, children }) => {
+const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onDraftSave, children }) => {
   const [isHidden, setIsHidden] = useState(true);
-  const onSubmit = useCallback((origin) => {
-    if (formRef.current) {
-      formRef.current.submitForm()
-        .finally(() => origin && goToStep(origin));
-    }
-  }, [formRef]);
-
   return (
     <ContainerSc>
       <Head>
@@ -101,7 +94,7 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
       <AsideSC isHidden={isHidden}>
         <ListingNav
           items={steps}
-          onSubmit={onSubmit}
+          onSubmit={onDraftSave}
         />
       </AsideSC>
       <HeaderSC>
@@ -119,7 +112,8 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
         <ListingButtons
           back={steps[currentStep].back}
           next={steps[currentStep].next}
-          onSubmit={onSubmit}
+          isSubmit={currentStep === 'photos'}
+          onSubmit={onDraftSave}
         />
       </FooterSC>
     </ContainerSc>
@@ -127,12 +121,11 @@ const LayoutListingWizard = ({ formRef, title, headerTitle, currentStep, steps, 
 };
 
 LayoutListingWizard.propTypes = {
-  formRef: PropTypes.object.isRequired,
   title: PropTypes.string.isRequired,
   headerTitle: PropTypes.string,
   currentStep: PropTypes.string.isRequired,
   steps: PropTypes.objectOf(ListingStepShape).isRequired,
-  goToStep: PropTypes.func.isRequired,
+  onDraftSave: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
 };
 

@@ -12,6 +12,7 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import Alert from 'components/general/alert/Alert';
 import Typography from 'components/general/typography/Typography';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
+import SocialDivider from 'components/auth/social/SocialDivider';
 import SocialButtons from 'components/auth/social/SocialButtons';
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
@@ -136,6 +137,7 @@ function Login() {
               )
             }
           </Formik>
+          <SocialDivider />
           <SocialButtons
             onFacebook={onFacebookLogin}
             onTwitter={twitterRedirect}

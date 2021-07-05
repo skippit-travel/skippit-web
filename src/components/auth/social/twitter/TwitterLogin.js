@@ -1,21 +1,18 @@
 import PropTypes from 'prop-types';
-import TwitterIcon from '@material-ui/icons/Twitter';
-import styled from 'styled-components';
-
-const TwitterButtonSC = styled.button`
-  font-size: 0;
-`;
-const TwitterIconSC = styled(TwitterIcon)`
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-`;
+import { SocialButtonSC, SocialIconSC, SocialTextSC } from 'components/auth/social/social-styled';
 
 const TwitterLogin = ({ onClick }) => (
-  <TwitterButtonSC onClick={onClick}>
-    <TwitterIconSC />
-    Twitter Login
-  </TwitterButtonSC>
+  <SocialButtonSC onClick={onClick}>
+    <SocialIconSC
+      width={25}
+      height={25}
+      src="/img/twitter.svg"
+      alt="twitter"
+    />
+    <SocialTextSC>
+      Continue with Twitter
+    </SocialTextSC>
+  </SocialButtonSC>
 );
 
 TwitterLogin.propTypes = {
