@@ -48,6 +48,7 @@ const MyDashboard = () => {
 
   useEffect(async () => {
     ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS).then(data => console.log(data));
+    ajaxService.get(Backend.BOOKINGS).then(data => console.log(data));
   }, []);
 
   return (
