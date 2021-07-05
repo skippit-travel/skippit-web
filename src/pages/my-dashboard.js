@@ -10,7 +10,10 @@ import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import Link from 'components/general/link/Link';
 import DirectionsBoat from '@material-ui/icons/DirectionsBoat';
 import EventAvailableIcon from '@material-ui/icons/EventAvailable';
+import VisibilityIcon from '@material-ui/icons/Visibility';
 import { Backend, ajaxService } from 'actions';
+import useProfileListing from 'components/business/profile/useProfileListing';
+import { useRouter } from 'next/router';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -45,17 +48,23 @@ const BookingsSC = styled.div`
 
 const MyDashboard = () => {
   const { t } = useI18n();
+  const router = useRouter();
+  let bookings = [];
+  let status = '';
+  let profileId;
+  const { profile } = useProfileListing(router, false);
 
   useEffect(async () => {
-    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS).then(data => console.log(data));
-    ajaxService.get(Backend.BOOKINGS).then(data => console.log(data));
+    status = (await ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS)).data;
+    bookings = (await ajaxService.get(Backend.BOOKINGS)).data;
+    ({ profileId } = await profile);
   }, []);
 
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
-        <SettingsItemSC href={ROUTES.BUSINESS_LISTINGS}>
+        <SettingsItemSC href={status === 'DRAFT' ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}>
           <DirectionsBoat />
           {t('mydashboard.listing.title')}
           <NavigateNextIcon />
@@ -65,11 +74,20 @@ const MyDashboard = () => {
           {t('mydashboard.availability.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
+        { status !== 'DRAFT' && profileId
+        && (
+        <SettingsItemSC href={`/profiles/${profileId}`}>
+          <VisibilityIcon />
+          {t('mydashboard.profile.title')}
+          <NavigateNextIcon />
+        </SettingsItemSC>
+        )}
       </ContainerSC>
       <Typography variant="h5" component="h3" gutterBottom>{t('mydashboard.upcoming-bookings.title')}</Typography>
       <BookingsSC>
-        {/* dynamically show the no-bookings message below */}
-        <p>You have no bookings yet, when guests book you the bookings will show up here.</p>
+        {/* TODO: update this after booking funcionality */}
+        {bookings.length === 0
+        && <p>You have no bookings yet, when guests book you the bookings will show up here.</p>}
       </BookingsSC>
     </LayoutDefault>
   );

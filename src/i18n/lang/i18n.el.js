@@ -62,6 +62,7 @@ export default {
   'mydashboard.listings.title': 'Listings',
   'mydashboard.availability.title': 'Availability',
   'mydashboard.upcoming-bookings.title': 'Your bookings',
+  'mydashboard.profile.title': 'Preview My Listing',
 
   //
   // Business Account
