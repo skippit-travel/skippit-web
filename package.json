@@ -8,6 +8,7 @@
     "dev:heroku": "cross-env PROXY=heroku NODE_ENV=development PORT=3000 node server.js",
     "build": "next build",
     "start": "cross-env PROXY=heroku NODE_ENV=production node server.js -p $PORT",
+    "start:stag": "next start",
     "storybook": "env-cmd -f .env.storybook start-storybook -p 6006",
     "build-storybook": "build-storybook"
   },
