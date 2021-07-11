@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
@@ -54,14 +54,29 @@ const MyDashboard = () => {
   const [profileId, setProfileId] = useState();
   const { profile } = useProfileListing(router, false);
 
-  useEffect(async () => {
-    const statusData = await ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
-    setStatus(statusData);
-    const { data: bookingsData } = await ajaxService.get(Backend.BOOKINGS);
-    setBookings(bookingsData);
-    const { id } = await profile;
-    setProfileId(id);
+  const fetchStatus = useCallback(async () => {
+    const statusData = ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
+    setStatus(await statusData);
   }, []);
+
+  const fetchBookings = useCallback(async () => {
+    const { data: bookingsData } = ajaxService.get(Backend.BOOKINGS);
+    setBookings(await bookingsData);
+  }, []);
+
+  const fetchProfile = useCallback(async () => {
+    const { id } = profile;
+    setProfileId(await id);
+  }, [profile]);
+
+  useEffect(() => {
+    fetchStatus();
+    fetchBookings();
+  }, [fetchStatus, fetchBookings]);
+
+  useEffect(() => {
+    fetchProfile();
+  }, [fetchProfile]);
 
   return (
     <LayoutDefault>
@@ -89,7 +104,7 @@ const MyDashboard = () => {
       <Typography variant="h5" component="h3" gutterBottom>{t('mydashboard.upcoming-bookings.title')}</Typography>
       <BookingsSC>
         {/* TODO: update this after booking funcionality */}
-        {bookings.length === 0
+        {!bookings?.length
         && <p>You have no bookings yet, when guests book you the bookings will show up here.</p>}
       </BookingsSC>
     </LayoutDefault>
