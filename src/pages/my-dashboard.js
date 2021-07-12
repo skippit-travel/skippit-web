@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
