@@ -1,3 +1,4 @@
+import { useEffect, useState, useMemo } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
@@ -9,6 +10,11 @@ import NavigateNextIcon from '@material-ui/icons/NavigateNext';
 import Link from 'components/general/link/Link';
 import DirectionsBoat from '@material-ui/icons/DirectionsBoat';
 import EventAvailableIcon from '@material-ui/icons/EventAvailable';
+import VisibilityIcon from '@material-ui/icons/Visibility';
+import { Backend, ajaxService } from 'actions';
+import useProfileListing from 'components/business/profile/useProfileListing';
+import { useRouter } from 'next/router';
+import Status from 'utils/vars/commons/Status';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -43,13 +49,43 @@ const BookingsSC = styled.div`
 
 const MyDashboard = () => {
   const { t } = useI18n();
+  const router = useRouter();
+  const [bookings, setBookings] = useState([]);
+  const [status, setStatus] = useState();
+  const { profile } = useProfileListing(router, false);
+
+  const profileId = useMemo(() => {
+    if (profile) {
+      const { id } = profile;
+      return id;
+    }
+    return undefined;
+  }, [profile]);
+
+  useEffect(() => {
+    const fetchBookings = async () => {
+      const response = ajaxService.get(Backend.BOOKINGS);
+      const { data: bookingData } = await response;
+      setBookings(bookingData);
+    };
+
+    const fetchStatus = async () => {
+      const response = ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
+      const { data: bookingData } = await response;
+      setStatus(bookingData);
+    };
+
+    fetchStatus();
+    fetchBookings();
+  }, []);
+
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
-        <SettingsItemSC href={ROUTES.BUSINESS_LISTINGS}>
+        <SettingsItemSC href={status === Status.DRAFT ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}>
           <DirectionsBoat />
-          {t('mydashboard.listings.title')}
+          {t('mydashboard.listing.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
         <SettingsItemSC href={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}>
@@ -57,11 +93,20 @@ const MyDashboard = () => {
           {t('mydashboard.availability.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
+        { status !== Status.DRAFT && profileId
+        && (
+        <SettingsItemSC href={`/profiles/${profileId}`}>
+          <VisibilityIcon />
+          {t('mydashboard.profile.title')}
+          <NavigateNextIcon />
+        </SettingsItemSC>
+        )}
       </ContainerSC>
       <Typography variant="h5" component="h3" gutterBottom>{t('mydashboard.upcoming-bookings.title')}</Typography>
       <BookingsSC>
-        {/* dynamically show the no-bookings message below */}
-        <p>You have no bookings yet, when guests book you the bookings will show up here.</p>
+        {/* TODO: update this after booking funcionality */}
+        {!bookings?.length
+        && <p>You have no bookings yet, when guests book you the bookings will show up here.</p>}
       </BookingsSC>
     </LayoutDefault>
   );
