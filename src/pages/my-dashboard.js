@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useMemo } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
 import Typography from 'components/general/typography/Typography';
@@ -14,6 +14,7 @@ import VisibilityIcon from '@material-ui/icons/Visibility';
 import { Backend, ajaxService } from 'actions';
 import useProfileListing from 'components/business/profile/useProfileListing';
 import { useRouter } from 'next/router';
+import Status from 'utils/vars/commons/Status';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -51,38 +52,38 @@ const MyDashboard = () => {
   const router = useRouter();
   const [bookings, setBookings] = useState([]);
   const [status, setStatus] = useState();
-  const [profileId, setProfileId] = useState();
   const { profile } = useProfileListing(router, false);
 
-  const fetchStatus = useCallback(async () => {
-    const statusData = ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
-    setStatus(await statusData);
-  }, []);
-
-  const fetchBookings = useCallback(async () => {
-    const { data: bookingsData } = ajaxService.get(Backend.BOOKINGS);
-    setBookings(await bookingsData);
-  }, []);
-
-  const fetchProfile = useCallback(async () => {
-    const { id } = profile;
-    setProfileId(await id);
+  const profileId = useMemo(() => {
+    if (profile) {
+      const { id } = profile;
+      return id;
+    }
+    return undefined;
   }, [profile]);
 
   useEffect(() => {
+    const fetchBookings = async () => {
+      const response = ajaxService.get(Backend.BOOKINGS);
+      const { data: bookingData } = await response;
+      setBookings(bookingData);
+    };
+
+    const fetchStatus = async () => {
+      const response = ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_STATUS);
+      const { data: bookingData } = await response;
+      setStatus(bookingData);
+    };
+
     fetchStatus();
     fetchBookings();
-  }, [fetchStatus, fetchBookings]);
-
-  useEffect(() => {
-    fetchProfile();
-  }, [fetchProfile]);
+  }, []);
 
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
-        <SettingsItemSC href={status === 'DRAFT' ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}>
+        <SettingsItemSC href={status === Status.DRAFT ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}>
           <DirectionsBoat />
           {t('mydashboard.listing.title')}
           <NavigateNextIcon />
@@ -92,7 +93,7 @@ const MyDashboard = () => {
           {t('mydashboard.availability.title')}
           <NavigateNextIcon />
         </SettingsItemSC>
-        { status !== 'DRAFT' && profileId
+        { status !== Status.DRAFT && profileId
         && (
         <SettingsItemSC href={`/profiles/${profileId}`}>
           <VisibilityIcon />
