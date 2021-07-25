@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
 import { SearchButton } from 'components/general/button';
-import { SelectField, DateRangeField } from 'components/general/fields';
+import { DateRangeField } from 'components/general/fields';
 import { Autocomplete } from '@material-ui/core';
 import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
@@ -43,10 +43,12 @@ const FormWrapperSC = styled.div`
 `;
 
 const CopyContainer = styled.div`
-  width: 50%;
-  margin-top: 8em;
+  width: 100%;
+  margin: 3em 0 4em;
+  padding: 0 1em;
   display: flex;
   flex-wrap: wrap;
+  flex-direction: column;
 `;
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
@@ -63,6 +65,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   return (
     <SectionSC>
       <Backing image />
+      <CopyContainer>
+        <Typography color="inherit" align="center" variant="h2" component="h2">
+          Find your skipper
+        </Typography>
+        <Typography color="inherit" align="center" variant="subtitle1" component="p">
+          Through our list of skippers find the professional you need for your travels.
+        </Typography>
+      </CopyContainer>
       <FormWrapperSC>
         <Formik
           initialValues={{
@@ -159,14 +169,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
         }
         </Formik>
       </FormWrapperSC>
-      <CopyContainer>
-        <Typography color="inherit" align="left" variant="h4" component="h2">
-          Book your professional skipper
-        </Typography>
-        <Typography color="inherit" align="left" variant="subtitle1" component="p">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Officia laboriosam doloremque molestiae esse cupiditate repellat?
-        </Typography>
-      </CopyContainer>
     </SectionSC>
   );
 };
