@@ -45,7 +45,7 @@ const BusinessProfileEditPage = () => {
       .then(() => setEditing(undefined));
   }
 
-  if (!profile?.name) return null;
+  if (!profile?.id) return null;
   return (
     <LayoutDefault>
       <BusinessProfileEdit

@@ -18,7 +18,7 @@ const ActionsSC = styled.div`
   margin-bottom: ${props => props.theme.space.xsmall};
 `;
 
-const CmsTable = ({ data, columns, actions, tableClassName }) => {
+const CmsTable = ({ data, columns, actions, tableClassName, filterable }) => {
   return (
     <CmsTableSC className="cms-table">
       {
@@ -42,6 +42,7 @@ const CmsTable = ({ data, columns, actions, tableClassName }) => {
       <ReactTable
         data={data}
         columns={columns}
+        filterable={filterable}
         className={tableClassName}
       />
     </CmsTableSC>
@@ -52,11 +53,13 @@ CmsTable.propTypes = {
   data: PropTypes.array.isRequired,
   columns: PropTypes.array.isRequired,
   actions: PropTypes.array,
+  filterable: PropTypes.bool,
   tableClassName: PropTypes.string,
 };
 
 CmsTable.defaultProps = {
   actions: undefined,
+  filterable: false,
   tableClassName: '',
 };
 

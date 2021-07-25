@@ -6,6 +6,7 @@ import { getDocUrl } from 'utils/file-utils';
 import mediaQueries from 'utils/media-queries';
 import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
+import { UserInfoShape } from 'utils/shapes/UserInfoShape';
 import AttachFileIcon from '@material-ui/icons/AttachFile';
 import Link from 'components/general/link/Link';
 import Sticky from 'components/general/Sticky';
@@ -104,6 +105,8 @@ const InfoBottomSC = styled.div`
 const InfoBottomLeftSC = styled.div`
 `;
 const InfoBottomRightSC = styled.div`
+  display: flex;
+  flex-direction: column;
   justify-self: flex-end;
 `;
 const InfoItemSC = styled.div`
@@ -113,6 +116,10 @@ const InfoItemSC = styled.div`
   margin-top: ${props => props.theme.space.xxxsmall};
   color: ${props => props.theme.palette.primary.light};
   font-size: ${props => props.theme.font.size.small};
+`;
+const EditLinkSC = styled(Link)`
+  margin-top: auto;
+  margin-left: auto;
 `;
 const NameSC = styled(Typography)`
   && {
@@ -171,7 +178,7 @@ const DownloadCVSC = styled.a`
   }
 `;
 
-const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }) => {
+const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
   const layout = router.query.layout ?? '1';
   if (!profile) return null;
@@ -222,6 +229,13 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
                 </InfoBottomLeftSC>
                 <InfoBottomRightSC>
                   <InfoItemSC>15 Completed trips</InfoItemSC>
+                  {
+                    userInfo?.isViewerProfileOwner && (
+                      <EditLinkSC href="/business/profile/edit">
+                        {t('public.profile.edit')}
+                      </EditLinkSC>
+                    )
+                  }
                 </InfoBottomRightSC>
               </InfoBottomSC>
             </InfoSC>
@@ -355,6 +369,7 @@ const BusinessProfile = ({ profile, from, to, availableDates, offer, onBook, t }
 
 BusinessProfile.propTypes = {
   profile: ProfileShape,
+  userInfo: UserInfoShape,
   from: PropTypes.string,
   to: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
@@ -365,6 +380,7 @@ BusinessProfile.propTypes = {
 
 BusinessProfile.defaultProps = {
   profile: undefined,
+  userInfo: undefined,
   from: undefined,
   to: undefined,
   offer: undefined,

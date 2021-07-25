@@ -10,7 +10,7 @@ const SearchBusinessAccounts = ({ history, location }) => {
 	const [totalItems, setTotalItems] = useState(undefined);
 	const loadPage = useCallback(async (page) => {
 		const filters = qs.parse(location.search);
-		const res = await ajaxService.get(Backend.SEARCH_BUSINESS_ACCOUNTS, {...filters, page: page || ''});
+		const res = await ajaxService.get(Backend.SEARCH_PROFILES, {...filters, page: page || ''});
 		setSearch(res.content);
 		setTotalItems(res.totalElements);
 	}, [location.search]);

@@ -7,12 +7,12 @@ import { TextField, PasswordField, CheckboxField } from 'components/general/fiel
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 
-const RegisterPageSC = styled.div`
-  width: 100%;
-  ${(props) => props.theme.breakpoints.tablet`
-    width: 500px;
-  `}
-`;
+// const RegisterPageSC = styled.div`
+//   width: 100%;
+//   ${(props) => props.theme.breakpoints.tablet`
+//     width: 500px;
+//   `}
+// `;
 const FieldSC = styled.div`
   width: 100%;
   height: 85px;
@@ -47,7 +47,7 @@ const validate = (values) => {
 };
 
 const RegisterForm = ({ title, errors, onSubmit, t }) => (
-  <RegisterPageSC>
+  <div>
     <Typography color="inherit" align="center" variant="h3" marked="center">{t(title)}</Typography>
     <Formik
       initialValues={InitialValues}
@@ -130,7 +130,7 @@ const RegisterForm = ({ title, errors, onSubmit, t }) => (
         )
       }
     </Formik>
-  </RegisterPageSC>
+  </div>
 );
 
 RegisterForm.propTypes = {

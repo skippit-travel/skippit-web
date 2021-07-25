@@ -36,6 +36,7 @@ const AsideCms = ({ className }) => (
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_TAGS}>Tags</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_USERS}>Users</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_EMAIL_TEMPLATES}>Email templates</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_PROFILES}>Profiles</NavLinkSC></MenuItemSC>
     </ul>
   </AsideCmsSC>
 );

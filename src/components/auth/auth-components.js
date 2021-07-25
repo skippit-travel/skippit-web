@@ -3,16 +3,15 @@ import { Form } from 'formik';
 
 const AuthForm = styled(Form)`
   width: 100%;
-  margin: 2em 0 auto;
-  padding: 1em;
+  margin: ${({ theme }) => theme.space.medium} 0 auto;
   text-align: center;
 `;
 
 const AuthFormActions = styled.div`
-  text-align: left;
+  text-align: right;
   a {
     display: inline-block;
-    margin: 1em 0;
+    margin: ${({ theme }) => theme.space.small} 0 0;
   }
 `;
 

@@ -36,7 +36,7 @@ export default {
   'header.register': 'Signup',
   'header.listings': 'Listings',
   // User Menu
-  'header.user.menu.account': 'My Account',
+  'header.user.menu.account': 'My Dashboard',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -138,19 +138,24 @@ export default {
   'business.listing.profile.basics.birth.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
   'business.listing.profile.details.language.title': 'What languages do you speak?',
   'business.listing.profile.details.language.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'business.listing.profile.details.language.select': 'Select language',
   'business.listing.profile.details.working-area.title': 'Working areas',
-  'business.listing.profile.details.working-area.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'business.listing.profile.details.working-area.description': 'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
+  'business.listing.profile.details.working-area.select': 'Select working areas',
   'business.listing.profile.details.tags.title': 'What do you like to do?',
   'business.listing.profile.details.tags.description': 'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
+  'business.listing.profile.details.tags.select': 'Select tags',
   'business.listing.profile.photos.title': 'Upload your gallery photos',
   'business.listing.profile.photos.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.next': 'Next',
+  'business.listing.profile.submit': 'Submit for Review',
   'business.listing.profile.skip': 'Skip',
   'business.listing.profile.photo.alt': 'Profile',
   'business.listing.profile.photo.upload': 'Upload photo',
   'business.listing.profile.photo.delete': 'Delete',
   // Profile edit
+  'business.listing.profile.edit.view.profile': 'View profile',
   'business.listing.profile.edit.photos': 'Photos',
   'business.listing.profile.edit.name': 'Name',
   'business.listing.profile.edit.bio': 'Description',
@@ -203,6 +208,11 @@ export default {
   'settings.payout.add.bank.account.iban': 'IBAN',
   'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
   'settings.payout.add.bank.account.submit': 'Add',
+  // My dashboard
+  'mydashboard.title': 'My Dashboard',
+  'mydashboard.listings.title': 'Listings',
+  'mydashboard.availability.title': 'Availability',
+  'mydashboard.upcoming-bookings.title': 'Your bookings',
 
   //
   // Public
@@ -219,6 +229,7 @@ export default {
   'public.search.filters.languages': 'Languages',
   'public.search.teaser.account.member.since': 'Member since',
   // Business Profile
+  'public.profile.edit': 'edit',
   'public.profile.about': 'About me',
   'public.profile.speaks': 'Speaks',
   'public.profile.travels': 'Travels to',

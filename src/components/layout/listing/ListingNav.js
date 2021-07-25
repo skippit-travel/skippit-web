@@ -5,8 +5,6 @@ import { ListingStepShape } from 'components/layout/listing/layout-listing-shape
 import { darken } from 'polished';
 import styled from 'styled-components';
 
-const NavSC = styled.nav`
-`;
 const NavItemLinkSC = styled.button`
   width: 100%;
   display: flex;
@@ -33,10 +31,11 @@ const ListingNav = ({ items, onSubmit, className }) => {
   const { t } = useI18n();
   const router = useRouter();
   return (
-    <NavSC className={className}>
+    <nav className={className}>
       {
         Object.keys(items).map(key => (
           <NavItemLinkSC
+            type="button"
             key={items[key].label}
             href={items[key].href}
             onClick={() => onSubmit(key)}
@@ -46,7 +45,7 @@ const ListingNav = ({ items, onSubmit, className }) => {
           </NavItemLinkSC>
         ))
       }
-    </NavSC>
+    </nav>
   );
 };
 

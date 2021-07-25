@@ -1,0 +1,13 @@
+const Status = {
+  ACTIVE: 'ACTIVE',
+  DISABLED: 'DISABLED',
+  DELETED: 'DELETED',
+  DRAFT: 'DRAFT',
+  PENDING: 'PENDING',
+  CONFIRMED: 'CONFIRMED',
+  COMPLETED: 'COMPLETED',
+  AVAILABLE: 'AVAILABLE',
+  BOOKED: 'BOOKED',
+};
+
+export default Status;

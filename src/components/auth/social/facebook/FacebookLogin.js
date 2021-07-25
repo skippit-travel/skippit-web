@@ -1,16 +1,6 @@
 import PropTypes from 'prop-types';
-import FacebookIcon from '@material-ui/icons/Facebook';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
-import styled from 'styled-components';
-
-const FacebookButtonSC = styled.button`
-  font-size: 0;
-`;
-const FacebookIconSC = styled(FacebookIcon)`
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-`;
+import { SocialButtonSC, SocialIconSC, SocialTextSC } from 'components/auth/social/social-styled';
 
 // eslint-disable-next-line
 const getIsMobile = () => {
@@ -49,10 +39,17 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
 
   if (!facebook) return null;
   return (
-    <FacebookButtonSC onClick={onClick}>
-      <FacebookIconSC />
-      Facebook Login
-    </FacebookButtonSC>
+    <SocialButtonSC onClick={onClick}>
+      <SocialIconSC
+        width={25}
+        height={25}
+        src="/img/facebook.svg"
+        alt="facebook"
+      />
+      <SocialTextSC>
+        Continue with Facebook
+      </SocialTextSC>
+    </SocialButtonSC>
   );
 };
 
