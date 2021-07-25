@@ -58,6 +58,11 @@ export default {
 
   // My dashboard
   'mydashboard.title': 'Το Dashboard μου :P',
+  'mydashboard.listing.title': 'My Listing',
+  'mydashboard.listings.title': 'Listings',
+  'mydashboard.availability.title': 'Availability',
+  'mydashboard.upcoming-bookings.title': 'Your bookings',
+  'mydashboard.profile.title': 'My Profile',
 
   //
   // Business Account

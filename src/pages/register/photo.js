@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
-import { useAuthenticated } from 'auth';
+import { withAuth, useAuthenticated } from 'auth';
 import Permission from 'auth/Permission';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
@@ -99,7 +99,7 @@ const RegisterUploadPhotoPage = () => {
 
   function onUploadLocal(acceptedFiles) {
     onUpload({
-      uploadType: UploadType.ACCOUNT,
+      uploadType: UploadType.USER,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setPhoto(res.data)));
@@ -137,4 +137,4 @@ const RegisterUploadPhotoPage = () => {
   );
 };
 
-export default RegisterUploadPhotoPage;
+export default withAuth(RegisterUploadPhotoPage);

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import useUpload from 'hooks/file/useUpload';
+import { withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import { SIZE, getImageUrl } from 'utils/file-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
@@ -42,4 +43,4 @@ const ProfilePhotoPage = () => {
   );
 };
 
-export default ProfilePhotoPage;
+export default withAuth(ProfilePhotoPage);
