@@ -66,6 +66,8 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   };
 
   const [isDateOpen, setDateOpen] = useState(false);
+  const [locationValue, setLocationValue] = useState('');
+  const [licenseValue, setLicenseValue] = useState('');
 
   return (
     <SectionSC>
@@ -113,9 +115,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             value={field.value}
                             options={locations}
                             getOptionLabel={option => option.label}
-                            openOnFocus
                             getOptionSelected={(option, val) => option.value === val.value}
-                            onChange={(event, value) => form.setFieldValue('location', value)}
+                            onChange={(_, value) => {
+                              const val = value ? value.label : '';
+                              setLocationValue(val);
+                              form.setFieldValue(field.name, value);
+                            }}
+                            openOnFocus
+                            inputValue={locationValue}
                             renderInput={(params) => (
                               <>
                                 <BorderSpacer />
@@ -124,6 +131,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                                   name="location"
                                   label={t('public.search.filters.location')}
                                   variant="outlined"
+                                  onChange={({ target }) => setLocationValue(target.value)}
                                   noborder="true"
                                   InputLabelProps={{
                                     shrink: false,
@@ -146,9 +154,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             value={field.value}
                             options={licenceTypes}
                             getOptionLabel={option => option.label}
-                            openOnFocus
                             getOptionSelected={(option, val) => option.value === val.value}
-                            onChange={(event, value) => form.setFieldValue('licenseType', value)}
+                            onChange={(_, value) => {
+                              const val = value ? value.label : '';
+                              setLicenseValue(val);
+                              form.setFieldValue(field.name, value);
+                            }}
+                            openOnFocus
+                            inputValue={licenseValue}
                             renderInput={(params) => (
                               <>
                                 <BorderSpacer />
@@ -157,6 +170,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                                   name="licenseType"
                                   label={t('public.search.filters.licence-type')}
                                   variant="outlined"
+                                  onChange={({ target }) => setLicenseValue(target.value)}
                                   noborder="true"
                                   InputLabelProps={{
                                     shrink: false,
