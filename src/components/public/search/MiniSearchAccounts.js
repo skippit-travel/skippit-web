@@ -151,7 +151,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                       {
                         ({ field, form }) => (
                           <AutoCompleteSC
-                            value={field.value}
+                            // value={field.value}
                             options={licenceTypes}
                             getOptionLabel={option => option.label}
                             getOptionSelected={(option, val) => option.value === val.value}
