@@ -73,7 +73,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
     <SectionSC>
       <Backing image />
       <CopyContainer>
-        <Typography color="inherit" align="center" variant="h2" component="h2">
+        <Typography color="inherit" align="center" variant="h2" component="h2" sx={{ fontWeight: 'bold' }}>
           Find your skipper
         </Typography>
         <Typography color="inherit" align="center" variant="subtitle1" component="p">
