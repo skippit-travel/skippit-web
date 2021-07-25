@@ -1,22 +1,11 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import styled from 'styled-components';
-import { default as TextFieldMUI } from '@material-ui/core/TextField';
-
-const TextFieldSC = styled(TextFieldMUI)`
-  .MuiOutlinedInput-notchedOutline {
-    border: ${props => props.noborder === 'true' && '0'}
-  }
-
-  .MuiFormLabel-filled {
-    display: ${props => !props?.InputLabelProps?.shrink && 'none'}
-  }
-`;
+import TextFieldMUI from '@material-ui/core/TextField';
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
-    <TextFieldSC
+    <TextFieldMUI
       {...field}
       {...props}
       error={error}

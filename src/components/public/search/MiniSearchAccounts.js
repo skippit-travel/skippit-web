@@ -56,6 +56,16 @@ const AutoCompleteSC = styled(Autocomplete)`
   display: flex;
 `;
 
+const TextFieldAutoComplete = styled(TextField)`
+.MuiOutlinedInput-notchedOutline {
+  border: 0;
+}
+
+.MuiFormLabel-filled {
+  display: none;
+}
+`;
+
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
   const validate = (values) => {
     const errors = {};
@@ -126,13 +136,12 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             renderInput={(params) => (
                               <>
                                 <BorderSpacer />
-                                <TextField
+                                <TextFieldAutoComplete
                                   {...params}
                                   name="location"
                                   label={t('public.search.filters.location')}
                                   variant="outlined"
                                   onChange={({ target }) => setLocationValue(target.value)}
-                                  noborder="true"
                                   InputLabelProps={{
                                     shrink: false,
                                   }}
@@ -165,13 +174,12 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             renderInput={(params) => (
                               <>
                                 <BorderSpacer />
-                                <TextField
+                                <TextFieldAutoComplete
                                   {...params}
                                   name="licenseType"
                                   label={t('public.search.filters.licence-type')}
                                   variant="outlined"
                                   onChange={({ target }) => setLicenseValue(target.value)}
-                                  noborder="true"
                                   InputLabelProps={{
                                     shrink: false,
                                   }}
