@@ -8,6 +8,7 @@ import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
 import Backing from 'components/layout/Backing/Backing';
 import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
+import BorderSpacer from 'components/general/BorderSpacer';
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
@@ -49,6 +50,10 @@ const CopyContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
+`;
+
+const AutoCompleteSC = styled(Autocomplete)`
+  display: flex;
 `;
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
@@ -104,7 +109,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                     <Field name="location">
                       {
                         ({ field, form }) => (
-                          <Autocomplete
+                          <AutoCompleteSC
                             value={field.value}
                             options={locations}
                             getOptionLabel={option => option.label}
@@ -112,16 +117,19 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             getOptionSelected={(option, val) => option.value === val.value}
                             onChange={(event, value) => form.setFieldValue('location', value)}
                             renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                name="location"
-                                label={t('public.search.filters.location')}
-                                variant="outlined"
-                                noborder="true"
-                                InputLabelProps={{
-                                  shrink: false,
-                                }}
-                              />
+                              <>
+                                <BorderSpacer />
+                                <TextField
+                                  {...params}
+                                  name="location"
+                                  label={t('public.search.filters.location')}
+                                  variant="outlined"
+                                  noborder="true"
+                                  InputLabelProps={{
+                                    shrink: false,
+                                  }}
+                                />
+                              </>
                             )}
                           />
                         )
@@ -134,7 +142,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                     <Field name="licenseType">
                       {
                         ({ field, form }) => (
-                          <Autocomplete
+                          <AutoCompleteSC
                             value={field.value}
                             options={licenceTypes}
                             getOptionLabel={option => option.label}
@@ -142,16 +150,19 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                             getOptionSelected={(option, val) => option.value === val.value}
                             onChange={(event, value) => form.setFieldValue('licenseType', value)}
                             renderInput={(params) => (
-                              <TextField
-                                {...params}
-                                name="licenseType"
-                                label={t('public.search.filters.licence-type')}
-                                variant="outlined"
-                                noborder="true"
-                                InputLabelProps={{
-                                  shrink: false,
-                                }}
-                              />
+                              <>
+                                <BorderSpacer />
+                                <TextField
+                                  {...params}
+                                  name="licenseType"
+                                  label={t('public.search.filters.licence-type')}
+                                  variant="outlined"
+                                  noborder="true"
+                                  InputLabelProps={{
+                                    shrink: false,
+                                  }}
+                                />
+                              </>
                             )}
                           />
                         )

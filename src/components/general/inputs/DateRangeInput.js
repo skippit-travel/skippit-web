@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import TextField from '@material-ui/core/TextField';
 import DateRangePicker from '@material-ui/lab/DateRangePicker';
+import BorderSpacer from 'components/general/BorderSpacer';
 import styled from 'styled-components';
 
 const RangeInputContainerSC = styled.div`
@@ -26,13 +27,6 @@ const TextFieldSC = styled(TextField)`
   }
 `;
 
-const BorderSpacer = styled.div`
-  height: 30px;
-  width: 1px;
-  align-self: center;
-  background-color: #DDDDDD;
-`;
-
 const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startName, endName }) => (
   <DateRangePicker
     startText="Check-in"
@@ -56,6 +50,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
             shrink: false,
           }}
         />
+        <BorderSpacer />
         <TextFieldSC
           {...endProps}
           name={endName}
