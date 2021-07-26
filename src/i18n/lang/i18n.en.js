@@ -79,6 +79,7 @@ export default {
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
   'auth.login.login': 'Login',
+  'auth.login.400': 'Invalid Credentials',
   // Forgot
   'auth.forgot.title': 'Forgot Password',
   'auth.forgot.email': 'Email',

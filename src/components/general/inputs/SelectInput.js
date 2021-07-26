@@ -16,7 +16,7 @@ const PlaceholderSC = styled.em`
   color: ${({ theme }) => theme.palette.primary.light};
 `;
 
-const SelectInput = ({ id, name, label, options, labelProp, valueProp, value, error, onBlur,
+const SelectInput = ({ id, name, label, options, placeholder, labelProp, valueProp, value, error, onBlur,
   onChange, multiple, className, variant }) => (
     <FormControl variant={variant} error={!!error} style={{ width: '100%' }} className={className}>
       {

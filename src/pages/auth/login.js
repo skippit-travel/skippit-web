@@ -116,7 +116,7 @@ function Login() {
                         <ErrorSC>
                           {
                             errors.map(error => (
-                              <Alert key={error} severity="error">{t(error)}</Alert>
+                              <Alert key={error} severity="error">{t(`auth.login.${error}`)}</Alert>
                             ))
                           }
                         </ErrorSC>

@@ -8,7 +8,7 @@ const FormikText = ({ field, form: { touched, errors }, ...props }) => {
     <TextFieldMUI
       {...field}
       {...props}
-      error={error}
+      error={!!error}
     />
   );
 };

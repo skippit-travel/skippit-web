@@ -145,6 +145,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                                   InputLabelProps={{
                                     shrink: false,
                                   }}
+                                  form={{}}
                                 />
                               </>
                             )}
