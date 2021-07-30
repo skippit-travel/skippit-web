@@ -14,11 +14,16 @@ export default function useSearch() {
   const [languageOptions, setLanguages] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.COMMONS_AREA_GROUPS)
+    ajaxService.get(Backend.COMMONS_AREAS)
       .then(res => setLocations(res.data.map(loc => ({
         label: t(loc.code),
         value: loc.code,
       }))));
+    // ajaxService.get(Backend.COMMONS_AREA_GROUPS)
+    //   .then(res => setLocations(res.data.map(loc => ({
+    //     label: t(loc.code),
+    //     value: loc.code,
+    //   }))));
     ajaxService.get(Backend.COMMONS_LANGUAGES)
       .then(res => setLanguages(res.data.map(lang => ({
         label: lang.description,
