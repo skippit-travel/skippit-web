@@ -54,7 +54,6 @@ QualificationItem.propTypes = {
 };
 
 QualificationItem.defaultProps = {
-  type: undefined,
   className: '',
 };
 
