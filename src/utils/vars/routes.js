@@ -9,6 +9,7 @@ const ROUTES = {
   SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
+  MY_DASHBOARD: '/my-dashboard',
   BUSINESS: '/business',
   BUSINESS_LISTINGS: '/business/listings/',
   BUSINESS_PROFILE_EDIT: '/business/profile/edit',

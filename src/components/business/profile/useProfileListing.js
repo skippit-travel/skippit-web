@@ -63,7 +63,7 @@ export default function useProfileListing(router, getIds = true) {
   // Draft save
   //
   const onDraftSave = useCallback((values, originStep) => {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
+    return ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
       .then(() => {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
@@ -73,10 +73,18 @@ export default function useProfileListing(router, getIds = true) {
   }, [router]);
 
   //
+  // Save & Exit
+  //
+  const onSaveExit = useCallback(values => {
+    return onDraftSave(values)
+      .then(() => router.push(ROUTES.MY_DASHBOARD));
+  }, [onDraftSave, router]);
+
+  //
   // On step submit
   //
   const onSubmit = useCallback(values => {
-    ajaxService.post(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
+    return ajaxService.post(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
       .then(() => {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
@@ -102,6 +110,7 @@ export default function useProfileListing(router, getIds = true) {
     step,
     commons,
     profile,
+    onSaveExit,
     onDraftSave,
     onSubmit,
   };

@@ -25,7 +25,7 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
           back && (
             <Button
               type="button"
-              size="large"
+              size="small"
               variant="outlined"
               onClick={() => onSubmit(back)}
             >
@@ -39,7 +39,7 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
           next && !isSubmit && (
             <Button
               type="button"
-              size="large"
+              size="small"
               color="primary"
               variant="contained"
               style={{ marginLeft: '10px' }}
@@ -53,7 +53,7 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
           isSubmit && (
             <Button
               type="submit"
-              size="large"
+              size="small"
               color="primary"
               variant="contained"
               style={{ marginLeft: '10px' }}

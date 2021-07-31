@@ -52,7 +52,7 @@ const theme = {
     xsmall: 'calc(0.2vw + 10px)',
     xxsmall: '10px',
     xxxsmall: '5px',
-    external: props => props.theme.space.medium,
+    external: props => props.theme.space.small,
   },
   border: {
     color: {

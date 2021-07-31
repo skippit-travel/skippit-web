@@ -110,6 +110,9 @@ export default {
   'business.listings.title': 'Listings',
   'business.listings.skipper': 'My Skipper Listing',
 
+  // Buiness listing wizard
+  'business.listing.aside.save.exit': 'Save & Exit',
+
   // Skipper Profile Listing
   'business.listing.profile.title.licence': 'Profile Listing licence',
   'business.listing.profile.title.basics': 'Profile Listing Basics',

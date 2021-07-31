@@ -93,24 +93,24 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
         </div>
         <div className="header__menu">
           <MenuUl>
-            {
-              authorities.includes(Permission.BUSINESS) && (
-                <MenuItem>
-                  <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
-                    {t('header.listings')}
-                  </MenuLinkSC>
-                </MenuItem>
-              )
-            }
-            {
-              authorities.includes(Permission.BUSINESS) && (
-                <MenuItem>
-                  <MenuLinkSC href="/business/profile/listing/availability">
-                    Availability
-                  </MenuLinkSC>
-                </MenuItem>
-              )
-            }
+            {/*{*/}
+            {/*  authorities.includes(Permission.BUSINESS) && (*/}
+            {/*    <MenuItem>*/}
+            {/*      <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>*/}
+            {/*        {t('header.listings')}*/}
+            {/*      </MenuLinkSC>*/}
+            {/*    </MenuItem>*/}
+            {/*  )*/}
+            {/*}*/}
+            {/*{*/}
+            {/*  authorities.includes(Permission.BUSINESS) && (*/}
+            {/*    <MenuItem>*/}
+            {/*      <MenuLinkSC href="/business/profile/listing/availability">*/}
+            {/*        Availability*/}
+            {/*      </MenuLinkSC>*/}
+            {/*    </MenuItem>*/}
+            {/*  )*/}
+            {/*}*/}
             {
               (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
                 <MenuItem>
