@@ -22,7 +22,7 @@ const LanguagesPage = () => {
     const editedLanguages = languages
       .filter(area => area.edited)
       .map(({ edited, ...area }) => area);
-    ajaxService.put(Backend.AREAS, editedLanguages)
+    ajaxService.put(Backend.CMS_LANGUAGES, editedLanguages)
       .then(res => setLanguages(res.data));
   }
 
