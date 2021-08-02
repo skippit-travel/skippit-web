@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 const RangeInputContainerSC = styled.div`
   display: flex;
+  padding-left: 1em;
   gap: ${props => props.theme.space.small};
 `;
 
