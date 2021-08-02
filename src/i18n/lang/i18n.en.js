@@ -1,6 +1,7 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import AreaGroup from 'utils/vars/commons/AreaGroup';
+import Area from 'utils/vars/commons/Area';
 
 export default {
   //
@@ -28,6 +29,8 @@ export default {
   [AreaGroup.PELOPONNESE]: 'Peloponnese',
   [AreaGroup.CRETE]: 'Crete',
   [AreaGroup.NORTHERN_GREECE]: 'Northern Greece',
+  // Areas
+  [Area.MYKONOS]: 'Mykonos',
   //
   // Header
   //
@@ -107,6 +110,9 @@ export default {
   // Business Listings
   'business.listings.title': 'Listings',
   'business.listings.skipper': 'My Skipper Listing',
+
+  // Buiness listing wizard
+  'business.listing.aside.save.exit': 'Save & Exit',
 
   // Skipper Profile Listing
   'business.listing.profile.title.licence': 'Profile Listing licence',

@@ -13,10 +13,11 @@ const ButtonLinkSC = styled(Button)`
   }
 `;
 
-const ButtonLink = ({ type, onClick, children }) => (
+const ButtonLink = ({ type, onClick, className, children }) => (
   <ButtonLinkSC
     type={type}
     onClick={onClick}
+    className={className}
   >
     {children}
   </ButtonLinkSC>
@@ -25,12 +26,14 @@ const ButtonLink = ({ type, onClick, children }) => (
 ButtonLink.propTypes = {
   type: PropTypes.oneOf(['button', 'submit', 'reset']),
   onClick: PropTypes.func,
+  className: PropTypes.string,
   children: PropTypes.node.isRequired,
 };
 
 ButtonLink.defaultProps = {
   type: 'button',
   onClick: () => {},
+  className: '',
 };
 
 export default ButtonLink;

@@ -34,7 +34,7 @@ const CancelSC = styled(Button)`
 const AddLicenceForm = ({ options, onChange, close, t }) => {
   const [licence, setLicence] = useState('');
   const [other, setOther] = useState('');
-  const optionsLocal = [...options, { id: 'other', code: 'other', description: 'Other' }];
+  const optionsLocal = [...options, { id: 'other', title: 'Other' }];
   return (
     <ContainerSC>
       <SelectFieldSC>
@@ -42,7 +42,7 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
           name="licences"
           label={t('business.listing.profile.licence.add-licence-form.select')}
           options={optionsLocal}
-          labelProp="description"
+          labelProp="title"
           valueProp="id"
           value={licence}
           onChange={sel => setLicence(sel.target.value)}

@@ -50,13 +50,13 @@ const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
       style: { justifyContent: 'center' },
     },
     {
-      Header: 'Code',
-      accessor: 'code',
+      Header: 'Title',
+      accessor: 'title',
       Cell: renderEditable,
     },
     {
-      Header: 'Description',
-      accessor: 'description',
+      Header: 'Country',
+      accessor: 'country',
       Cell: renderEditable,
     },
     {

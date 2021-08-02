@@ -35,6 +35,7 @@ export default class Backend {
   //
   static COMMONS                                      = { url: `${Globals.API_URL}/commons` };
   static COMMONS_LOCALES                              = { url: `${Globals.API_URL}/commons/locales` };
+  static COMMONS_AREAS                                = { url: `${Globals.API_URL}/commons/areas` };
   static COMMONS_AREA_GROUPS                          = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES                            = { url: `${Globals.API_URL}/commons/languages` };
   static COMMONS_LICENCES                             = { url: `${Globals.API_URL}/commons/licences` };

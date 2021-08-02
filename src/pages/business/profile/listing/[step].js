@@ -24,7 +24,7 @@ const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
-  const { step, commons, profile, onDraftSave, onSubmit } = useProfileListing(router);
+  const { step, commons, profile, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
 
   const areaGroupsOptions = useMemo(() => commons?.areaGroups
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
@@ -44,7 +44,9 @@ const BusinessProfileListingPage = () => {
               headerTitle={t(`business.listing.profile.aside.${step}`)}
               currentStep={step}
               steps={ProfileListingSteps}
+              onSaveExit={() => onSaveExit(values)}
               onDraftSave={originStep => onDraftSave(values, originStep)}
+              t={t}
             >
               {
                 step === 'licence' && (

@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Head from 'next/head';
 import MenuIcon from '@material-ui/icons/Menu';
+import LinkButton from 'components/general/button/LinkButton';
 import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
@@ -9,7 +10,7 @@ import styled from 'styled-components';
 
 const ContainerSc = styled.div`
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 300px 1fr;
   grid-template-rows: auto 1fr auto;
   grid-template-areas: 
           'aside header'
@@ -19,24 +20,40 @@ const ContainerSc = styled.div`
 `;
 const AsideSC = styled.aside`
   grid-area: aside;
-  width: 260px;
-  padding-top: ${props => props.theme.space.external};
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
   box-shadow: rgba(0, 0, 0, 0.05) -4px 0px 20px inset;
   transition: 0.3s margin;
   ${({ isHidden }) => isHidden && `
-      margin-left: -260px;
-    `}
+    margin-left: -300px;
+  `}
   ${(props) => props.theme.breakpoints.desktop`
     margin-left: 0;
   `}
 `;
+const AsideHeaderSC = styled.header`
+  padding: ${props => props.theme.space.xsmall} ${props => props.theme.space.external};
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+`;
+const SaveExitSC = styled(LinkButton)`
+  line-height: 1;
+  text-transform: none;
+  text-decoration: underline;
+`;
 const FooterSC = styled.footer`
   grid-area: footer;
-  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.medium};
+  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.external};
   border-top: 2px solid #EBEBEB;
   background: rgb(254, 254, 254);
+`;
+const HeaderSC = styled.header`
+  grid-area: header;
+  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.external};
+  display: flex;
+  align-items: center;
+  font-weight: bold;
 `;
 const MainSc = styled.main`
   grid-area: main;
@@ -45,16 +62,6 @@ const MainSc = styled.main`
   display: flex;
   flex-direction: column;
   overflow: auto;
-  ${(props) => props.theme.breakpoints.tablet`
-    padding: 2em;
-  `}
-`;
-const HeaderSC = styled.header`
-  grid-area: header;
-  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.medium};
-  display: flex;
-  align-items: center;
-  font-weight: bold;
 `;
 const CenterSC = styled.div`
   flex: 1;
@@ -81,7 +88,7 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onDraftSave, children }) => {
+const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children, t }) => {
   const [isHidden, setIsHidden] = useState(true);
   return (
     <ContainerSc>
@@ -92,6 +99,12 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onDraftSa
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <AsideSC isHidden={isHidden}>
+        <AsideHeaderSC>
+          <span>Logo</span>
+          <SaveExitSC onClick={onSaveExit}>
+            {t('business.listing.aside.save.exit')}
+          </SaveExitSC>
+        </AsideHeaderSC>
         <ListingNav
           items={steps}
           onSubmit={onDraftSave}
@@ -125,12 +138,14 @@ LayoutListingWizard.propTypes = {
   headerTitle: PropTypes.string,
   currentStep: PropTypes.string.isRequired,
   steps: PropTypes.objectOf(ListingStepShape).isRequired,
+  onSaveExit: PropTypes.func,
   onDraftSave: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
 };
 
 LayoutListingWizard.defaultProps = {
   headerTitle: '',
+  onSaveExit: undefined,
 };
 
 export default LayoutListingWizard;

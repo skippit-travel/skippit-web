@@ -28,13 +28,13 @@ const AddButtonSc = styled(Button)`
   }
 `;
 
-function getQualification({ id, key, licenceType, licence, other }, licences) {
+function getQualification({ id, key, licence, other }, licences) {
   return licence
     ? licences
       ?.filter(l => l.id === licence)
-      ?.map(l => ({ key: id ?? key, type: licenceType, description: l.description }))
+      ?.map(l => ({ key: id ?? key, title: l.title }))
       ?.[0]
-    : { key: id ?? key, description: other };
+    : { key: id ?? key, title: other };
 }
 
 const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setFieldValue, t }) => {
@@ -100,11 +100,10 @@ const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setF
                   {
                     values.qualifications
                       ?.map((qualification) => getQualification(qualification, licences))
-                      ?.map(({ key, type, description }, index) => (
+                      ?.map(({ key, title }, index) => (
                         <QualificationItem
                           key={key}
-                          type={type}
-                          description={description}
+                          title={title}
                           onRemove={() => remove(index)}
                           t={t}
                         />
