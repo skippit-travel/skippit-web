@@ -4,32 +4,46 @@ import DateRangePicker from '@material-ui/lab/DateRangePicker';
 import BorderSpacer from 'components/general/BorderSpacer';
 import styled from 'styled-components';
 
+const DateRangePickerSC = styled(DateRangePicker)`
+  && {
+    background-color: #fff;
+  }
+`;
+
 const RangeInputContainerSC = styled.div`
   display: flex;
-  padding-left: 1em;
   gap: ${props => props.theme.space.small};
+
+  ${({ theme }) => theme.breakpoints.desktop`
+    padding-left: 1em;
+  `}
 `;
 
 const TextFieldSC = styled(TextField)`
-  && {
+  .MuiOutlinedInput-root {
     background-color: #fff;
-    width: 100%;
-  }
-  .MuiOutlinedInput-notchedOutline {
-    border: 0;
   }
 
-  .MuiInputBase-input {
-    cursor: pointer;
-  }
+  ${({ theme }) => theme.breakpoints.desktop`
+    && {
+      width: 100%;
+    }
+    .MuiInputBase-input {
+      background-color: #fff;
+      cursor: pointer;
+    }
+    .MuiOutlinedInput-notchedOutline {
+      border: 0;
+    }
 
-  .MuiFormLabel-filled {
-    display: none;
-  }
+    .MuiFormLabel-filled {
+      display: none;
+    }
+  `}
 `;
 
 const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startName, endName }) => (
-  <DateRangePicker
+  <DateRangePickerSC
     startText="Check-in"
     endText="Check-out"
     value={value}

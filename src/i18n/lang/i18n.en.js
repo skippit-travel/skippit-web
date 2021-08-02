@@ -227,7 +227,7 @@ export default {
   // Public
   //
   // Home mini search widget
-  'mini.search.widget.submit': 'Skippit!',
+  'mini.search.widget.submit': 'Search',
   'search.filters.submit': 'Update',
   'search.load.more': 'Load More',
   // Search page

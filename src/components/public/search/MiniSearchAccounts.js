@@ -18,23 +18,28 @@ const SectionSC = styled.section`
 
 const MiniSearchSC = styled.div`
   display: grid;
-  grid-gap: 0;
+  grid-gap: 1em;
   justify-items: stretch;
-  border-radius: 32px;
-  background-color: #fff;
   overflow: hidden;
-  box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
   max-width: 850px;
+  background-color: rgba(255,255,255,0.25);
+  padding: 1em;
+  border-radius: 8px;
 
   ${({ theme }) => theme.breakpoints.desktop`
-    display:grid;
+    padding: 0;
+    border-radius: 32px;
     grid-template-columns: 3fr 2fr 2fr 2fr;
     grid-gap: 0;
+    background-color: #fff;
+    box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
   `}
 `;
 
 const MiniSearchButtonSC = styled(SearchButton)`
-  height:56px;
+  ${({ theme }) => theme.breakpoints.desktop`
+    border-radius: 32px;
+  `}
 `;
 
 const FormWrapperSC = styled.div`
@@ -57,13 +62,19 @@ const AutoCompleteSC = styled(Autocomplete)`
 `;
 
 const TextFieldAutoComplete = styled(TextField)`
-.MuiOutlinedInput-notchedOutline {
-  border: 0;
-}
+  .MuiOutlinedInput-root {
+    background-color: #fff;
+  }
 
-.MuiFormLabel-filled {
-  display: none;
-}
+  ${({ theme }) => theme.breakpoints.desktop`
+    .MuiOutlinedInput-notchedOutline {
+      border: 0;
+    }
+
+    .MuiFormLabel-filled {
+      display: none;
+    }
+  `}
 `;
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
@@ -193,7 +204,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                     </Field>
                   )
                 }
-                <MiniSearchButtonSC type="submit">
+                <MiniSearchButtonSC type="submit" size="large">
                   {t('mini.search.widget.submit')}
                 </MiniSearchButtonSC>
               </MiniSearchSC>
