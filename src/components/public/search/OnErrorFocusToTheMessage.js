@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useFormikContext } from 'formik';
 
 const OnErrorFocusToTheMessage = () => {
@@ -19,8 +19,6 @@ const OnErrorFocusToTheMessage = () => {
         // When there is an input, scroll this input into view.
         errorElement.focus();
       }
-
-      console.log(keys);
     }
   }, [isSubmitting, isValidating, errors]);
 

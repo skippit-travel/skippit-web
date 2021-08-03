@@ -1,29 +1,30 @@
 import PropTypes from 'prop-types';
-import { Field } from 'formik';
+import { Field, getIn } from 'formik';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
 
 const FormikDateRange = ({ startName, endName, field, form, ...props }) => {
+  const errorStart = getIn(form.touched, startName) && getIn(form.errors, startName);
+  const errorEnd = getIn(form.touched, endName) && getIn(form.errors, endName);
   const valueStart = form.values[startName] ? new Date(form.values[startName]) : null;
   const valueEnd = form.values[endName] ? new Date(form.values[endName]) : null;
-
   return (
     <DateRangeInput
       {...field}
       {...props}
-      startName={startName}
-      endName={endName}
+      errors={{
+        start: errorStart,
+        end: errorEnd,
+      }}
       value={[valueStart, valueEnd]}
       onChange={([startValue, endValue]) => {
-        if (startValue) {
-          form.setFieldTouched(startName, true);
-          form.setFieldValue(startName, startValue);
-        }
-        if (endValue) {
-          form.setFieldTouched(endName, true);
-          form.setFieldValue(endName, endValue);
-        }
+        form.setFieldValue(startName, startValue);
+        form.setFieldValue(endName, endValue);
+        form.setFieldTouched(startName, true);
+        form.setFieldTouched(endName, true);
       }}
       onClose={() => {
+        form.setFieldTouched(startName, true);
+        form.setFieldTouched(endName, true);
         props.onClose?.();
       }}
     />

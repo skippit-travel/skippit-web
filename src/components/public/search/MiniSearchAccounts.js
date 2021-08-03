@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
 import { SearchButton } from 'components/general/button';
-import { DateRangeField } from 'components/general/fields';
+import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
 import { Autocomplete } from '@material-ui/core';
 import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
@@ -117,7 +117,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
           () => (
             <Form>
               <MiniSearchSC>
-                <DateRangeField
+                <HomeDateRangeField
                   startName="from"
                   endName="to"
                   startLabel={t('public.search.filters.check-in')}

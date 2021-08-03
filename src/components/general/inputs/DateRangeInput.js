@@ -1,49 +1,22 @@
 import PropTypes from 'prop-types';
 import TextField from '@material-ui/core/TextField';
 import DateRangePicker from '@material-ui/lab/DateRangePicker';
-import BorderSpacer from 'components/general/BorderSpacer';
 import styled from 'styled-components';
-
-const DateRangePickerSC = styled(DateRangePicker)`
-  && {
-    background-color: #fff;
-  }
-`;
 
 const RangeInputContainerSC = styled.div`
   display: flex;
   gap: ${props => props.theme.space.small};
-
-  ${({ theme }) => theme.breakpoints.desktop`
-    padding-left: 1em;
-  `}
 `;
 
 const TextFieldSC = styled(TextField)`
-  .MuiOutlinedInput-root {
+  && {
     background-color: #fff;
+    width: 100%;
   }
-
-  ${({ theme }) => theme.breakpoints.desktop`
-    && {
-      width: 100%;
-    }
-    .MuiInputBase-input {
-      background-color: #fff;
-      cursor: pointer;
-    }
-    .MuiOutlinedInput-notchedOutline {
-      border: 0;
-    }
-
-    .MuiFormLabel-filled {
-      display: none;
-    }
-  `}
 `;
 
-const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startName, endName }) => (
-  <DateRangePickerSC
+const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className }) => (
+  <DateRangePicker
     startText="Check-in"
     endText="Check-out"
     value={value}
@@ -57,24 +30,15 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
       <RangeInputContainerSC>
         <TextFieldSC
           {...startProps}
-          name={startName}
+          error={!!errors.start}
           variant={variant}
           helperText={errors.start ?? ''}
-          autoComplete="off"
-          InputLabelProps={{
-            shrink: false,
-          }}
         />
-        <BorderSpacer />
         <TextFieldSC
           {...endProps}
-          name={endName}
+          error={!!errors.end}
           variant={variant}
           helperText={errors.end ?? ''}
-          autoComplete="off"
-          InputLabelProps={{
-            shrink: false,
-          }}
         />
       </RangeInputContainerSC>
     )}
@@ -93,8 +57,6 @@ DateRangeInput.propTypes = {
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
   className: PropTypes.string,
-  startName: PropTypes.string.isRequired,
-  endName: PropTypes.string.isRequired,
 };
 
 DateRangeInput.defaultProps = {
