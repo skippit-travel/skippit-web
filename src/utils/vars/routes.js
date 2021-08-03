@@ -28,7 +28,7 @@ const ROUTES = {
   CMS_LANGUAGES: '/cms/languages',
   CMS_AREAS: '/cms/areas',
   CMS_AREA_GROUPS: '/cms/area-groups',
-  CMS_LICENCES: '/cms/licences',
+  CMS_QUALIFICATIONS: '/cms/qualifications',
   CMS_TAGS: '/cms/tags',
   CMS_USERS: '/cms/users',
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',

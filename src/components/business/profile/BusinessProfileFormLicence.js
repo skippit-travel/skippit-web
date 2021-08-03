@@ -3,13 +3,13 @@ import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import Button from 'components/general/button';
+import { QualificationType } from 'utils/vars/commons/QualificationType';
 import { Field, FieldArray } from 'formik';
+import Button from 'components/general/button';
 import { CheckboxField } from 'components/general/fields';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
-import AddLicenceForm from 'components/business/profile/qualifications/AddLicenceForm';
-import AddOtherForm from 'components/business/profile/qualifications/AddOtherForm';
+import AddQualificationForm from 'components/business/profile/qualifications/AddQualificationForm';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import styled from 'styled-components';
@@ -28,16 +28,16 @@ const AddButtonSc = styled(Button)`
   }
 `;
 
-function getQualification({ id, key, licence, other }, licences) {
-  return licence
-    ? licences
-      ?.filter(l => l.id === licence)
+function getQualification({ id, key, qualification, other }, licences, generics) {
+  return qualification
+    ? [...licences, ...generics]
+      ?.filter(l => l.id === qualification)
       ?.map(l => ({ key: id ?? key, title: l.title }))
       ?.[0]
     : { key: id ?? key, title: other };
 }
 
-const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setFieldValue, t }) => {
+const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDelete, setFieldValue, t }) => {
   const [editing, setEditing] = useState();
   function onLicenceTypeChange(type, selected) {
     let licenceTypes = cloneDeep(values.licenceTypes);
@@ -99,7 +99,7 @@ const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setF
                 <div>
                   {
                     values.qualifications
-                      ?.map((qualification) => getQualification(qualification, licences))
+                      ?.map((qualification) => getQualification(qualification, licences, generics))
                       ?.map(({ key, title }, index) => (
                         <QualificationItem
                           key={key}
@@ -134,7 +134,8 @@ const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setF
 
                 {
                   editing === 'licence' && (
-                    <AddLicenceForm
+                    <AddQualificationForm
+                      type={QualificationType.LICENCE}
                       options={licences}
                       onChange={push}
                       close={() => setEditing(undefined)}
@@ -145,7 +146,9 @@ const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setF
 
                 {
                   editing === 'qualification' && (
-                    <AddOtherForm
+                    <AddQualificationForm
+                      type={QualificationType.LICENCE}
+                      options={generics}
                       onChange={push}
                       close={() => setEditing(undefined)}
                       t={t}
@@ -183,6 +186,7 @@ const BusinessProfileFormLicence = ({ values, licences, onUpload, onDelete, setF
 BusinessProfileFormLicence.propTypes = {
   values: PropTypes.object.isRequired,
   licences: PropTypes.array.isRequired,
+  generics: PropTypes.array.isRequired,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   setFieldValue: PropTypes.func.isRequired,

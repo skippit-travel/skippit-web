@@ -32,7 +32,7 @@ const AsideCms = ({ className }) => (
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_LANGUAGES}>Languages</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_AREAS}>Areas</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_AREA_GROUPS}>Area Groups</NavLinkSC></MenuItemSC>
-      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_LICENCES}>Licences</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_QUALIFICATIONS}>Qualifications</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_TAGS}>Tags</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_USERS}>Users</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_EMAIL_TEMPLATES}>Email templates</NavLinkSC></MenuItemSC>

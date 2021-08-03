@@ -1,18 +1,23 @@
-import { transformLicence } from 'utils/transform/commons/transform-licence';
-
 export function transformQualification(qualification) {
-  const transformation = {
+  return {
     id: qualification.id,
-    other: qualification.other,
+    title: qualification.title,
+  };
+}
+
+export function transformQualificationAssoc(assoc) {
+  const transformation = {
+    id: assoc.id,
+    other: assoc.other,
   };
 
-  if (qualification.licence) {
-    transformation.licence = transformLicence(qualification.licence);
+  if (assoc.qualification) {
+    transformation.qualification = transformQualification(assoc.qualification);
   }
 
   return transformation;
 }
 
-export function transformQualifications(qualifications = []) {
-  return qualifications.map(qualification => transformQualification(qualification));
+export function transformQualificationAssocs(assocs = []) {
+  return assocs.map(assoc => transformQualificationAssoc(assoc));
 }

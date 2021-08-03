@@ -1,6 +1,6 @@
 import transformOffer from 'utils/transform/transform-offer';
 import { transformImage, transformImages } from 'utils/transform/transform-image';
-import { transformQualifications } from 'utils/transform/commons/transform-qualification';
+import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
 export function transformProfileTeaser(teaser) {
   const transformation = {
@@ -33,7 +33,7 @@ export function transformProfile(profile) {
     requireApproval: profile.requireApproval,
   };
   if (profile.qualifications?.length) {
-    transformation.qualifications = transformQualifications(profile.qualifications);
+    transformation.qualifications = transformQualificationAssocs(profile.qualifications);
   }
   return transformation;
 }

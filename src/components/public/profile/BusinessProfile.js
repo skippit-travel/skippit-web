@@ -5,6 +5,7 @@ import { format } from 'utils/date';
 import { getDocUrl } from 'utils/file-utils';
 import mediaQueries from 'utils/media-queries';
 import OfferShape from 'utils/shapes/OfferShape';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UserInfoShape } from 'utils/shapes/UserInfoShape';
 import AttachFileIcon from '@material-ui/icons/AttachFile';
@@ -20,13 +21,13 @@ const Gallery = dynamic(import('components/general/photo/Gallery'));
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 // TODO: Replace with actual user uploaded photos (when implemented)
-const images = [
-  'https://placekitten.com/1500/500',
-  'https://placekitten.com/1500/1500',
-  'https://placekitten.com/4000/3000',
-  'https://placekitten.com/800/1200',
-  'https://placekitten.com/400/1000',
-];
+// const images = [
+//   'https://placekitten.com/1500/500',
+//   'https://placekitten.com/1500/1500',
+//   'https://placekitten.com/4000/3000',
+//   'https://placekitten.com/800/1200',
+//   'https://placekitten.com/400/1000',
+// ];
 
 const LayoutLinkSC = styled(Link)`
   ${mediaQueries.desktop`
@@ -181,6 +182,10 @@ const DownloadCVSC = styled.a`
 const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
   const layout = router.query.layout ?? '1';
+  const images = profile?.galleryPhotos
+    ?.filter(image => image.uploadType === UploadType.ACCOUNT)
+    ?.map(image => image.medium) ?? [];
+
   if (!profile) return null;
   return (
     <ProfileSC layout={layout}>
@@ -308,9 +313,9 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
               <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
               <ul>
                 {
-                  profile?.qualifications?.map(qualification => (
-                    <DetailsSectionItemSC key={qualification.id}>
-                      {qualification.licence?.description ?? qualification.other}
+                  profile?.qualifications?.map(assoc => (
+                    <DetailsSectionItemSC key={assoc.id}>
+                      {assoc.qualification?.title ?? assoc.other}
                     </DetailsSectionItemSC>
                   ))
                 }

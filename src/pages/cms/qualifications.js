@@ -3,36 +3,36 @@ import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import LicencesTable from 'components/cms/LIcencesTable';
+import QualificationsTable from 'components/cms/QualificationsTable';
 
 const LicencesPage = () => {
   const { t } = useI18n();
-  const [licences, setLicences] = useState([]);
+  const [qualifications, setQualifications] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.CMS_LICENCES)
-      .then(res => setLicences(res.data));
+    ajaxService.get(Backend.CMS_QUALIFICATIONS)
+      .then(res => setQualifications(res.data));
   }, []);
 
   function addRow() {
-    setLicences(state => [{ status: 'ACTIVE', edited: true }, ...state]);
+    setQualifications(state => [{ status: 'ACTIVE', edited: true }, ...state]);
   }
 
   function onSave() {
-    const editedLicences = licences
+    const editedLicences = qualifications
       .filter(licence => licence.edited)
       .map(({ edited, ...licence }) => licence);
-    ajaxService.put(Backend.CMS_LICENCES, editedLicences)
-      .then(res => setLicences(res.data));
+    ajaxService.put(Backend.CMS_QUALIFICATIONS, editedLicences)
+      .then(res => setQualifications(res.data));
   }
 
   return (
     <LayoutCms>
-      <LicencesTable
-        licences={licences}
+      <QualificationsTable
+        qualifications={qualifications}
         addRow={addRow}
         onSave={onSave}
-        setLicences={setLicences}
+        setQualifications={setQualifications}
         t={t}
       />
     </LayoutCms>

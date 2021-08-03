@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { STATUSES } from 'utils';
+import { QualificationTypeOptions } from 'utils/vars/commons/QualificationType';
 import cloneDeep from 'lodash/cloneDeep';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
@@ -12,16 +13,32 @@ const SelectSC = styled(SelectInput)`
   }
 `;
 
-const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
+const QualificationsTable = ({ qualifications, addRow, onSave, setQualifications }) => {
   const renderEditable = cellInfo => (
     <TableCellInput
       cellInfo={cellInfo}
-      onBlur={value => setLicences(status => {
+      onBlur={value => setQualifications(status => {
         const data = cloneDeep(status);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
       })}
+    />
+  );
+  const renderTypes = cellInfo => (
+    <SelectSC
+      id={cellInfo.index.toString()}
+      name="status"
+      options={QualificationTypeOptions}
+      value={cellInfo.original.type}
+      onChange={
+        e => setQualifications(state => {
+          const stateNew = cloneDeep(state);
+          stateNew[cellInfo.index].edited = true;
+          stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
+          return stateNew;
+        })
+      }
     />
   );
   const renderStatuses = cellInfo => (
@@ -32,7 +49,7 @@ const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
       options={STATUSES}
       value={cellInfo.original.status}
       onChange={
-        e => setLicences(state => {
+        e => setQualifications(state => {
           const stateNew = cloneDeep(state);
           stateNew[cellInfo.index].edited = true;
           stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
@@ -58,6 +75,14 @@ const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
       Header: 'Country',
       accessor: 'country',
       Cell: renderEditable,
+      width: 150,
+    },
+    {
+      Header: 'Type',
+      accessor: 'type',
+      Cell: renderTypes,
+      width: 150,
+      style: { textAlign: 'center' },
     },
     {
       Header: 'Status',
@@ -70,7 +95,7 @@ const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
 
   return (
     <CmsTable
-      data={licences}
+      data={qualifications}
       columns={columns}
       tableClassName="-striped -highlight"
       actions={[
@@ -81,11 +106,11 @@ const LicencesTable = ({ licences, addRow, onSave, setLicences }) => {
   );
 };
 
-LicencesTable.propTypes = {
-  licences: PropTypes.array.isRequired,
+QualificationsTable.propTypes = {
+  qualifications: PropTypes.array.isRequired,
   addRow: PropTypes.func.isRequired,
   onSave: PropTypes.func.isRequired,
-  setLicences: PropTypes.func.isRequired,
+  setQualifications: PropTypes.func.isRequired,
 };
 
-export default LicencesTable;
+export default QualificationsTable;

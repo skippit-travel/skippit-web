@@ -11,11 +11,10 @@ export default function transformProfileListing(data, getIds = true) {
   return {
     id: data.id,
     licenceTypes: data.licenceTypes ?? [],
-    qualifications: data.qualifications?.map(qualification => ({
-      id: qualification.id,
-      licenceType: qualification.licenceType,
-      licence: qualification.licence?.id,
-      other: qualification.other,
+    qualifications: data.qualifications?.map(assoc => ({
+      id: assoc.id,
+      qualification: getIds ? assoc.qualification?.id : assoc.qualification,
+      other: assoc.other,
     })),
     name: data.name ?? '',
     bio: data.bio ?? '',

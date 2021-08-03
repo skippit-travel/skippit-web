@@ -31,25 +31,25 @@ const CancelSC = styled(Button)`
   margin-right: ${props => props.theme.space.small};
 `;
 
-const AddLicenceForm = ({ options, onChange, close, t }) => {
-  const [licence, setLicence] = useState('');
+const AddLicenceForm = ({ type, options, onChange, close, t }) => {
+  const [qualification, setQualification] = useState('');
   const [other, setOther] = useState('');
   const optionsLocal = [...options, { id: 'other', title: 'Other' }];
   return (
     <ContainerSC>
       <SelectFieldSC>
         <SelectInput
-          name="licences"
+          name="qualification"
           label={t('business.listing.profile.licence.add-licence-form.select')}
           options={optionsLocal}
           labelProp="title"
           valueProp="id"
-          value={licence}
-          onChange={sel => setLicence(sel.target.value)}
+          value={qualification}
+          onChange={sel => setQualification(sel.target.value)}
         />
       </SelectFieldSC>
       {
-        licence === 'other' && (
+        qualification === 'other' && (
           <TextInputSC
             name="other"
             placeholder={t('business.listing.profile.licence.add-licence-form.other')}
@@ -72,12 +72,13 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
           type="button"
           color="primary"
           variant="contained"
-          disabled={!licence}
+          disabled={!qualification}
           onClick={() => {
             onChange({
+              type,
               key: uuidv4(),
-              licence: licence !== 'other' ? licence : undefined,
-              other: licence === 'other' ? other : undefined,
+              qualification: qualification !== 'other' ? qualification : undefined,
+              other: qualification === 'other' ? other : undefined,
             });
             close();
           }}
@@ -90,6 +91,7 @@ const AddLicenceForm = ({ options, onChange, close, t }) => {
 };
 
 AddLicenceForm.propTypes = {
+  type: PropTypes.string.isRequired,
   options: PropTypes.array.isRequired,
   onChange: PropTypes.func.isRequired,
   close: PropTypes.func.isRequired,

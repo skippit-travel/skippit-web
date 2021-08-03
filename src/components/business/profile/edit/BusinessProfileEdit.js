@@ -290,7 +290,9 @@ const BusinessProfileEdit = ({
         tip={t('business.listing.profile.edit.qualifications.tip')}
         disableEditing
       >
-        <span>some qualifications here</span>
+        {
+          profile?.qualifications?.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')
+        }
       </EditSection>
     </div>
   );

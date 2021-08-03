@@ -15,7 +15,7 @@ import BusinessProfileFormPhotos from 'components/business/profile/BusinessProfi
 
 function validate(values) {
   const errors = {};
-  // if (!values.licences.length) errors.licences = 'Select at least one licence!';
+  // if (!values.qualifications.length) errors.qualifications = 'Select at least one licence!';
   // if (!values.licencePhotos.length) errors.licencePhotos = 'Please upload a photo of your license';
   return errors;
 }
@@ -53,6 +53,7 @@ const BusinessProfileListingPage = () => {
                   <BusinessProfileFormLicence
                     values={values}
                     licences={commons.licences}
+                    generics={commons.generics}
                     onUpload={onUpload}
                     onDelete={onDelete}
                     setFieldValue={setFieldValue}

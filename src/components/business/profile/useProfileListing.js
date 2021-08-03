@@ -1,12 +1,14 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
+import { QualificationType } from 'utils/vars/commons/QualificationType';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 
 const InitialCommons = {
   languages: [],
   areaGroups: [],
   licences: [],
+  generics: [],
   tags: [],
 };
 
@@ -40,15 +42,13 @@ const InitialValues = {
 function transformValues(values) {
   return {
     ...values,
-    qualifications: values.qualifications?.map(q => ({
-      id: q.id,
-      other: q.other,
-      licenceType: q.licenceType,
-      licence: q.licence ? { id: q.licence } : undefined,
+    qualifications: values.qualifications?.map(assoc => ({
+      id: assoc.id,
+      other: assoc.other,
+      qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
     })),
     languages: values.languages?.map(id => ({ id })),
     areaGroups: values.areaGroups?.map(id => ({ id })),
-    licences: values.licences?.map(id => ({ id })),
     tags: values.tags?.map(id => ({ id })),
   };
 }
@@ -98,7 +98,11 @@ export default function useProfileListing(router, getIds = true) {
   //
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
-      .then(res => setCommons(res.data));
+      .then(res => setCommons({
+        ...res.data,
+        licences: res.data.qualifications.filter(q => q.type === QualificationType.LICENCE),
+        generics: res.data.qualifications.filter(q => q.type === QualificationType.GENERIC),
+      }));
     ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
       .then(res => setProfile(transformProfileListing(res.data, getIds)));
     return () => {

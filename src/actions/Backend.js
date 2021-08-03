@@ -22,7 +22,7 @@ export default class Backend {
 	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
 	static AREAS                                  			= {url: `${Globals.ADMIN_URL}/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.ADMIN_URL}/area-groups`};
-	static CMS_LICENCES                                 = {url: `${Globals.ADMIN_URL}/licences`};
+	static CMS_QUALIFICATIONS                           = {url: `${Globals.ADMIN_URL}/qualifications`};
 	static CMS_LANGUAGES                                = {url: `${Globals.ADMIN_URL}/languages`};
 	static CMS_TAGS                                     = {url: `${Globals.ADMIN_URL}/tags`};
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
