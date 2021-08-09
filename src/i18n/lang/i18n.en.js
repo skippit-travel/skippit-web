@@ -237,6 +237,7 @@ export default {
   'public.search.filters.licence-type': 'Type of Boat',
   'public.search.filters.languages': 'Languages',
   'public.search.teaser.account.member.since': 'Member since',
+  'public.search.no.result': 'Couldn\'t find any results for the selected dates',
   // Business Profile
   'public.profile.edit': 'edit',
   'public.profile.about': 'About me',

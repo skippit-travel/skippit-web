@@ -14,9 +14,11 @@ import mediaQueries from 'utils/media-queries';
 
 const SearchContainerSC = styled.div`
   width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   ${mediaQueries.desktop`
+    height: auto;
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
@@ -52,6 +54,21 @@ const PaginationSC = styled.div`
 `;
 const UpdateSC = styled(Button)`
   width: 100%;
+`;
+const NoResultsSC = styled.div`
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+`;
+const NoResultTextSC = styled.span`
+  color: #c3c3c3;
+  text-align: center;
+  line-height: 1.5;
+  font-size: ${({ theme }) => theme.font.size.large};
+  //text-shadow: 1px 1px 5px #ddd;
 `;
 
 const SearchBusinessAccounts = () => {
@@ -145,33 +162,46 @@ const SearchBusinessAccounts = () => {
             }
           </Formik>
         </AsideSC>
-        <ResultsSC>
-          <GridContainerSC>
-            {
-              search?.map(item => (
-                <BusinessProfileTeaser
-                  key={item.id}
-                  account={item}
-                  params={router.query}
-                  t={t}
-                />
-              ))
-            }
-          </GridContainerSC>
-          {
-            pagination.hasMore && (
-              <PaginationSC>
-                <Button
-                  color="primary"
-                  variant="contained"
-                  onClick={() => loadPage(filters, pagination.page + 1)}
-                >
-                  {t('search.load.more')}
-                </Button>
-              </PaginationSC>
-            )
-          }
-        </ResultsSC>
+        {
+          !search.length && (
+            <NoResultsSC>
+              <NoResultTextSC>
+                {t('public.search.no.result')}
+              </NoResultTextSC>
+            </NoResultsSC>
+          )
+        }
+        {
+          !!search.length && (
+            <ResultsSC>
+              <GridContainerSC>
+                {
+                  search?.map(item => (
+                    <BusinessProfileTeaser
+                      key={item.id}
+                      account={item}
+                      params={router.query}
+                      t={t}
+                    />
+                  ))
+                }
+              </GridContainerSC>
+              {
+                pagination.hasMore && (
+                  <PaginationSC>
+                    <Button
+                      color="primary"
+                      variant="contained"
+                      onClick={() => loadPage(filters, pagination.page + 1)}
+                    >
+                      {t('search.load.more')}
+                    </Button>
+                  </PaginationSC>
+                )
+              }
+            </ResultsSC>
+          )
+        }
       </SearchContainerSC>
     </LayoutDefault>
   );
