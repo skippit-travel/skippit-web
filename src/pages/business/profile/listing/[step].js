@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import useI18n from 'i18n/useI18n';
-import { Permission, withAuth } from 'auth';
+import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import { ProfileListingSteps } from 'components/business/profile/helpers';
