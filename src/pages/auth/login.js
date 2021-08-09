@@ -137,12 +137,12 @@ function Login() {
               )
             }
           </Formik>
-          <SocialDivider />
-          <SocialButtons
-            onFacebook={onFacebookLogin}
-            onTwitter={twitterRedirect}
-            onGoogle={googleRedirect}
-          />
+          {/*<SocialDivider />*/}
+          {/*<SocialButtons*/}
+          {/*  onFacebook={onFacebookLogin}*/}
+          {/*  onTwitter={twitterRedirect}*/}
+          {/*  onGoogle={googleRedirect}*/}
+          {/*/>*/}
         </LoginPaneSC>
       </LoginPageSC>
     </LayoutDefault>
