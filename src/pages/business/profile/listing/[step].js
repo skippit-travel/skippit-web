@@ -99,4 +99,4 @@ const BusinessProfileListingPage = () => {
   );
 };
 
-export default withAuth(BusinessProfileListingPage, [Permission.BUSINESS]);
+export default withAuth(BusinessProfileListingPage);

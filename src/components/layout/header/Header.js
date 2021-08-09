@@ -114,7 +114,11 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
             {
               (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
                 <MenuItem>
-                  <NextLink href={ROUTES.REGISTER_SKIPPER} passHref style={{ textDecoration: 'none' }}>
+                  <NextLink
+                    passHref
+                    style={{ textDecoration: 'none' }}
+                    href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE}
+                  >
                     {t('header.become.skipper')}
                   </NextLink>
                 </MenuItem>
