@@ -20,15 +20,6 @@ import styled from 'styled-components';
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 const userPlaceholder = '/img/user-placeholder-160.png';
 
-// TODO: Replace with actual user uploaded photos (when implemented)
-// const images = [
-//   'https://placekitten.com/1500/500',
-//   'https://placekitten.com/1500/1500',
-//   'https://placekitten.com/4000/3000',
-//   'https://placekitten.com/800/1200',
-//   'https://placekitten.com/400/1000',
-// ];
-
 const LayoutLinkSC = styled(Link)`
   ${mediaQueries.desktop`
     position: absolute;
@@ -181,7 +172,8 @@ const DownloadCVSC = styled.a`
 
 const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
-  const layout = router.query.layout ?? '1';
+  // const layout = router.query.layout ?? '1';
+  const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change out mind later on.
   const images = profile?.galleryPhotos
     ?.filter(image => image.uploadType === UploadType.ACCOUNT)
     ?.map(image => image.medium) ?? [];
@@ -189,16 +181,16 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
   if (!profile) return null;
   return (
     <ProfileSC layout={layout}>
-      {
-        layout === '1' && (
-          <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 2 } }}>Try layout 2</LayoutLinkSC>
-        )
-      }
-      {
-        layout === '2' && (
-          <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 1 } }}>Try layout 1</LayoutLinkSC>
-        )
-      }
+      {/*{*/}
+      {/*  layout === '1' && (*/}
+      {/*    <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 2 } }}>Try layout 2</LayoutLinkSC>*/}
+      {/*  )*/}
+      {/*}*/}
+      {/*{*/}
+      {/*  layout === '2' && (*/}
+      {/*    <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 1 } }}>Try layout 1</LayoutLinkSC>*/}
+      {/*  )*/}
+      {/*}*/}
       {
         layout === '2' && (
           <Gallery images={images} />
