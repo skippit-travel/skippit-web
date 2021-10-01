@@ -12,6 +12,10 @@ const SelectSC = styled(SelectInput)`
   }
 `;
 
+function doFilter(filter, row) {
+  return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());
+}
+
 const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
   const renderEditable = cellInfo => (
     <TableCellInput
@@ -47,11 +51,13 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
       accessor: 'id',
       width: 50,
       style: { justifyContent: 'center' },
+      filterMethod: (filter, row) => Number(row[filter.id]) === Number(filter.value),
     },
     {
       Header: 'Code',
       accessor: 'code',
       Cell: renderEditable,
+      filterMethod: doFilter,
     },
     {
       Header: 'Status',
@@ -59,11 +65,13 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
       Cell: renderStatuses,
       width: 150,
       style: { textAlign: 'center' },
+      filterMethod: doFilter,
     },
   ];
 
   return (
     <CmsTable
+      filterable
       data={areaGroups}
       columns={columns}
       className="-striped -highlight"

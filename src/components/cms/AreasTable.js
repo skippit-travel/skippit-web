@@ -13,10 +13,17 @@ const SelectSC = styled(SelectInput)`
 `;
 
 const CheckboxInputSC = styled(CheckboxInput)`
-  .MuiOutlinedInput-input {
-    padding: 2px 32px 2px 18px;
+  .MuiFormControl-root {
+    justify-content: center;
+  }
+  .MuiFormControlLabel-root {
+    margin: 0;
   }
 `;
+
+function doFilter(filter, row) {
+  return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());
+}
 
 const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
   const renderEditable = cellInfo => (
@@ -84,27 +91,34 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       accessor: 'id',
       width: 70,
       style: { justifyContent: 'center' },
+      filterMethod: (filter, row) => Number(row[filter.id]) === Number(filter.value),
     },
     {
       Header: 'Code',
       accessor: 'code',
       width: 300,
       Cell: renderEditable,
+      filterMethod: doFilter,
     },
     {
       Header: 'Keywords',
       accessor: 'keywords',
       Cell: renderEditable,
+      Filter: () => null,
     },
     {
       Header: 'Is Port',
       accessor: 'isPort',
       Cell: renderIsPort,
+      Filter: () => null,
+      width: 100,
+      style: { justifyContent: 'center' },
     },
     {
       Header: 'Area Group',
       accessor: 'areaGroup',
       Cell: renderAreaGroups,
+      Filter: () => null,
       width: 300,
       style: { textAlign: 'center' },
     },
@@ -112,6 +126,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       Header: 'Status',
       accessor: 'status',
       Cell: renderStatuses,
+      filterMethod: doFilter,
       width: 150,
       style: { textAlign: 'center' },
     },
@@ -119,6 +134,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
 
   return (
     <CmsTable
+      filterable
       data={areas}
       columns={columns}
       className="-striped -highlight"
