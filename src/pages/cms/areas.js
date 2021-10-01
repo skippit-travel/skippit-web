@@ -18,7 +18,7 @@ const AreasPage = () => {
   }, [setAreaGroups, setAreas, t]);
 
   function addRow() {
-    setAreas(state => [{ status: 'ACTIVE', edited: true }, ...state]);
+    setAreas(state => [{ isPort: false, status: 'ACTIVE', edited: true }, ...state]);
   }
 
   function onSave() {

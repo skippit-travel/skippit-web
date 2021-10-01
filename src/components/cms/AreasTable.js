@@ -2,11 +2,17 @@ import PropTypes from 'prop-types';
 import cloneDeep from 'lodash/cloneDeep';
 import { STATUSES } from 'utils';
 import CmsTable from 'components/cms/table/CmsTable';
-import { SelectInput } from 'components/general/inputs';
+import { CheckboxInput, SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
 import styled from 'styled-components';
 
 const SelectSC = styled(SelectInput)`
+  .MuiOutlinedInput-input {
+    padding: 2px 32px 2px 18px;
+  }
+`;
+
+const CheckboxInputSC = styled(CheckboxInput)`
   .MuiOutlinedInput-input {
     padding: 2px 32px 2px 18px;
   }
@@ -56,6 +62,22 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
     />
   );
 
+  const renderIsPort = cellInfo => (
+    <CheckboxInputSC
+      name="isPort"
+      value={cellInfo.original.isPort ?? false}
+      checked={cellInfo.original.isPort ?? false}
+      onChange={
+        e => setAreas(state => {
+          const stateNew = cloneDeep(state);
+          stateNew[cellInfo.index].edited = true;
+          stateNew[cellInfo.index][cellInfo.column.id] = !cellInfo.original.isPort;
+          return stateNew;
+        })
+      }
+    />
+  );
+
   const columns = [
     {
       Header: 'ID',
@@ -66,7 +88,18 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
     {
       Header: 'Code',
       accessor: 'code',
+      width: 300,
       Cell: renderEditable,
+    },
+    {
+      Header: 'Keywords',
+      accessor: 'keywords',
+      Cell: renderEditable,
+    },
+    {
+      Header: 'Is Port',
+      accessor: 'isPort',
+      Cell: renderIsPort,
     },
     {
       Header: 'Area Group',

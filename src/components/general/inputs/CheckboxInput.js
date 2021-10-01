@@ -36,7 +36,7 @@ CheckboxInput.propTypes = {
 };
 
 CheckboxInput.defaultProps = {
-  label: undefined,
+  label: '',
   value: false,
   error: undefined,
   onBlur: () => {},
