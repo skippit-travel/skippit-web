@@ -28,6 +28,17 @@ const herokuProxy = {
   changeOrigin: true,
 };
 
+const liveAPI = {
+  target: 'http://skippit.travel/',
+  pathRewrite: {
+    '/api': '/api',
+    '/oauth': '/oauth',
+    '/images': '/images',
+    '/docs': '/docs',
+  },
+  changeOrigin: true,
+};
+
 const port = parseInt(process.env.PORT, 10) || 3000;
 const proxy = process.env.PROXY;
 const env = process.env.NODE_ENV;
@@ -62,6 +73,11 @@ app
       // Object.keys(herokuProxy).forEach(function (context) {
       // 	server.use(context, createProxyMiddleware(herokuProxy[context]))
       // })
+    }
+
+    if (proxy === 'liveAPI') {
+      const { createProxyMiddleware } = require('http-proxy-middleware');
+      server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(liveAPI));
     }
 
     // Default catch-all handler to allow Next.js to handle all other routes

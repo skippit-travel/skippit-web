@@ -13,6 +13,7 @@ import styled from 'styled-components';
 const ContainerSC = styled.div`
   position: relative;
 `;
+
 const HeaderSC = styled.header`
   height: 56px;
   padding: 0 ${props => props.theme.space.external};
@@ -42,23 +43,27 @@ const HeaderSC = styled.header`
     }
   }
 `;
+
 const MenuUl = styled.ul`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.space.small};
 `;
+
 const MenuItem = styled.li`
   padding: 0 5px;
   a {
     text-decoration: none;
   }
 `;
-const MenuLinkSC = styled(Link)`
-  text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
+
+const BecomeASkipperMenuItemSC = styled(MenuItem)`
+  display: none;
+  ${(props) => props.theme.breakpoints.tablet`
+    display: block;
+  `}
 `;
+
 const ShadowSC = styled.div`
   position: absolute;
   height: 7px;
@@ -93,27 +98,27 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
         </div>
         <div className="header__menu">
           <MenuUl>
-            {/*{*/}
-            {/*  authorities.includes(Permission.BUSINESS) && (*/}
-            {/*    <MenuItem>*/}
-            {/*      <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>*/}
-            {/*        {t('header.listings')}*/}
-            {/*      </MenuLinkSC>*/}
-            {/*    </MenuItem>*/}
-            {/*  )*/}
-            {/*}*/}
-            {/*{*/}
-            {/*  authorities.includes(Permission.BUSINESS) && (*/}
-            {/*    <MenuItem>*/}
-            {/*      <MenuLinkSC href="/business/profile/listing/availability">*/}
-            {/*        Availability*/}
-            {/*      </MenuLinkSC>*/}
-            {/*    </MenuItem>*/}
-            {/*  )*/}
-            {/*}*/}
+            {/* { */}
+            {/*  authorities.includes(Permission.BUSINESS) && ( */}
+            {/*    <MenuItem> */}
+            {/*      <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}> */}
+            {/*        {t('header.listings')} */}
+            {/*      </MenuLinkSC> */}
+            {/*    </MenuItem> */}
+            {/*  ) */}
+            {/* } */}
+            {/* { */}
+            {/*  authorities.includes(Permission.BUSINESS) && ( */}
+            {/*    <MenuItem> */}
+            {/*      <MenuLinkSC href="/business/profile/listing/availability"> */}
+            {/*        Availability */}
+            {/*      </MenuLinkSC> */}
+            {/*    </MenuItem> */}
+            {/*  ) */}
+            {/* } */}
             {
               (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
-                <MenuItem>
+                <BecomeASkipperMenuItemSC>
                   <NextLink
                     passHref
                     style={{ textDecoration: 'none' }}
@@ -121,7 +126,7 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
                   >
                     {t('header.become.skipper')}
                   </NextLink>
-                </MenuItem>
+                </BecomeASkipperMenuItemSC>
               )
             }
             {

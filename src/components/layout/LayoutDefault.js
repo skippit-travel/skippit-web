@@ -55,7 +55,7 @@ const LayoutDefault = ({ title, className, children }) => {
       <MainSc>
         {initialized && children}
       </MainSc>
-      <FooterSc />
+      <FooterSc isAuthenticated={isAuthenticated} t={t} />
     </DefaultLayoutSC>
   );
 };
