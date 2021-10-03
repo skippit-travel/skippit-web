@@ -1,12 +1,10 @@
-import React from 'react';
 import PropTypes from 'prop-types';
+import ROUTES from 'utils/vars/routes';
 import Link from 'next/link';
 import Grid from '@material-ui/core/Grid';
-import styled from 'styled-components';
 import FacebookIcon from '@material-ui/icons/Facebook';
 import InstagramIcon from '@material-ui/icons/Instagram';
-
-import ROUTES from 'utils/vars/routes';
+import styled from 'styled-components';
 
 const FooterContainer = styled.footer`
   padding: ${(props) => props.theme.space.small}
@@ -53,7 +51,7 @@ const FooterContainer = styled.footer`
   }
 `;
 
-const Footer = ({ className, t, isAuthenticated }) => (
+const Footer = ({ isAuthenticated, className, t }) => (
   <FooterContainer className={`footer ${className}`}>
     <Grid container spacing={3}>
       <Grid item xs={12} sm={6}>
@@ -96,10 +94,14 @@ const Footer = ({ className, t, isAuthenticated }) => (
 );
 
 Footer.propTypes = {
+  isAuthenticated: PropTypes.bool.isRequired,
   className: PropTypes.string,
+  t: PropTypes.func.isRequired,
 };
 Footer.defaultProps = {
+  isAuthenticated: false,
   className: '',
+  t: () => {},
 };
 
 export default Footer;

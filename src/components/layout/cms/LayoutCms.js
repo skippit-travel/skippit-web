@@ -53,7 +53,7 @@ const LayoutCms = ({ title, children }) => {
       <MainSC>
         {children}
       </MainSC>
-      <FooterSC />
+      <FooterSC isAuthenticated={isAuthenticated} t={t} />
     </LayoutCmsSC>
   );
 };
