@@ -34,7 +34,7 @@ const ProfileAccountPage = () => {
       pathname: ROUTES.PAYMENTS_BOOK_SKIPPER,
       query: router.query,
     });
-  }, [router, profile]);
+  }, [router]);
 
   return (
     <LayoutDefault>

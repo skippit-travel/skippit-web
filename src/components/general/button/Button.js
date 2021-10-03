@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
-import React from 'react';
+import { forwardRef } from 'react';
 import MuiButton from '@material-ui/core/Button';
 import styled from 'styled-components';
 
-const Button = React.forwardRef(({
+// eslint-disable-next-line react/display-name
+const Button = forwardRef(({
   type = 'button', className, onClick, children, variant, style, color, ...props
 }, ref) => (
   <MuiButton

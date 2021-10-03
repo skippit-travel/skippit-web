@@ -41,7 +41,7 @@ const Backing = ({
     if (video) {
       videoRef.current.play();
     }
-  }, []);
+  }, [video]);
 
   return (
     <>

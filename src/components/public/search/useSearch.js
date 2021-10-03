@@ -44,7 +44,7 @@ export default function useSearch() {
         label: t(type),
         value: type,
       })),
-  }), [locationOptions, languageOptions]);
+  }), [locationOptions, languageOptions, t]);
 
   const filters = useMemo(() => ({
     types: [AccountType.SKIPPER],

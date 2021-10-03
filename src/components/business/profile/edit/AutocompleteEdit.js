@@ -150,6 +150,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onCha
           {
             value.map((option, index) => (
               <Chip
+                key={index}
                 variant="outlined"
                 label={option[labelKey]}
                 {...getTagProps({ index })}
@@ -168,7 +169,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onCha
           <ListboxSC {...getListboxProps()}>
             {
               groupedOptions.map((option, index) => (
-                <li {...getOptionProps({ option, index })}>
+                <li key={index} {...getOptionProps({ option, index })}>
                   <span>{option[labelKey]}</span>
                 </li>
               ))

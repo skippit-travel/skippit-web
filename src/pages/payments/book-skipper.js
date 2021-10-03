@@ -112,7 +112,7 @@ const BookSkipperPage = () => {
         }
         router.push({ pathname: ROUTES.PAYMENTS_BANK, query });
       });
-  }, [router.query, account]);
+  }, [account, router]);
 
   return (
     <LayoutDefault>

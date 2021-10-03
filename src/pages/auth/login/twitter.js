@@ -29,7 +29,7 @@ const AuthTwitterLoginLanding = () => {
           }
         });
     }
-  }, []);
+  }, [authFrom, denied, oauthToken, oauthVerifier, roles, router, token, tokenSecret]);
 
   if (denied) {
     return (

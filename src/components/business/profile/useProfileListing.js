@@ -91,7 +91,7 @@ export default function useProfileListing(router, getIds = true) {
         }
         router.push(ROUTES.BUSINESS_LISTINGS);
       });
-  }, [step, router]);
+  }, [router]);
 
   //
   // Load on mount
@@ -108,7 +108,7 @@ export default function useProfileListing(router, getIds = true) {
     return () => {
       isMounted.current = false;
     };
-  }, []);
+  }, [getIds]);
 
   return {
     step,

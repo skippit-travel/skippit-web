@@ -21,7 +21,7 @@ const AuthGoogleLoginLanding = () => {
           }
         });
     }
-  }, []);
+  }, [authFrom, authenticationCode, error, roles, router]);
 
   if (error) {
     return (

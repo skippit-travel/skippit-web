@@ -14,7 +14,7 @@ const PayoutSettingsPage = () => {
   const onSubmit = useCallback(values => {
     ajaxService.post(Backend.SETTINGS_PAYMENTS_PAYOUTS, values)
       .then(() => router.push(ROUTES.SETTINGS_PAYMENTS_PAYOUTS));
-  }, []);
+  }, [router]);
 
   return (
     <LayoutDefault>

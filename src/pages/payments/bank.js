@@ -40,7 +40,7 @@ const BankPage = () => {
             .catch(err => alert('Error bitch!!'));
         });
     }
-  }, [instance, router.query]);
+  }, [instance, router]);
 
   if (!clientToken) return null;
   return (

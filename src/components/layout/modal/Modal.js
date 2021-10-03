@@ -1,9 +1,9 @@
-import React, { forwardRef } from 'react';
-
 import PropTypes from 'prop-types';
+import { forwardRef } from 'react';
 import Dialog from '@material-ui/core/Dialog';
 import Slide from '@material-ui/core/Slide';
 
+// eslint-disable-next-line react/display-name
 const Transition = forwardRef((props, ref) => (
   <Slide direction="up" ref={ref} {...props} />
 ));

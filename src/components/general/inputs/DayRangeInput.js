@@ -70,7 +70,7 @@ const DayRangeInput = ({ min, max, availableDays, initialValues, onDayChange }) 
       }));
       onDayChange({ from: values.from, to: day });
     }
-  }, [values, nonAvailableDays, onDayChange]);
+  }, [values, min, max, nonAvailableDays, onDayChange, handleResetClick]);
 
   const handleDayMouseEnter = useCallback(day => {
     if (!isSelectingFirstDay(values.from, values.to, day)) {
