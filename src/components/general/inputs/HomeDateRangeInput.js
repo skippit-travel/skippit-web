@@ -24,6 +24,10 @@ const TextFieldSC = styled(TextField)`
     background-color: #fff;
   }
 
+  .MuiFormLabel-filled {
+    display: none;
+  }
+
   ${({ theme }) => theme.breakpoints.desktop`
     && {
       width: 100%;
@@ -34,10 +38,6 @@ const TextFieldSC = styled(TextField)`
     }
     .MuiOutlinedInput-notchedOutline {
       border: 0;
-    }
-
-    .MuiFormLabel-filled {
-      display: none;
     }
   `}
 `;

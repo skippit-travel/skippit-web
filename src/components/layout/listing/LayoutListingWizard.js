@@ -17,14 +17,20 @@ const ContainerSc = styled.div`
           'aside main'
           'aside footer';
   height: 100vh;
+  
+  ${({ isAsideHidden }) => isAsideHidden && `
+    grid-template-columns: 0 1fr;
+  `}
+  ${(props) => props.theme.breakpoints.desktop`
+    grid-template-columns: 300px 1fr;
+  `}
 `;
 const AsideSC = styled.aside`
   grid-area: aside;
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
   box-shadow: rgba(0, 0, 0, 0.05) -4px 0px 20px inset;
-  transition: 0.3s margin;
-  ${({ isHidden }) => isHidden && `
+  ${({ isAsideHidden }) => isAsideHidden && `
     margin-left: -300px;
   `}
   ${(props) => props.theme.breakpoints.desktop`
@@ -89,16 +95,16 @@ const BurgerButton = styled.button`
 `;
 
 const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children, t }) => {
-  const [isHidden, setIsHidden] = useState(true);
+  const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
-    <ContainerSc>
+    <ContainerSc isAsideHidden={isAsideHidden}>
       <Head>
         <title>{title}</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <AsideSC isHidden={isHidden}>
+      <AsideSC isAsideHidden={isAsideHidden}>
         <AsideHeaderSC>
           <span>Logo</span>
           <SaveExitSC onClick={onSaveExit}>
@@ -111,7 +117,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
         />
       </AsideSC>
       <HeaderSC>
-        <BurgerButton onClick={() => setIsHidden(!isHidden)}>
+        <BurgerButton onClick={() => setIsAsideHidden(!isAsideHidden)}>
           <MenuIcon />
         </BurgerButton>
         {headerTitle}

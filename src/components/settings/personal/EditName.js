@@ -8,6 +8,7 @@ import styled from 'styled-components';
 
 const TextFieldSC = styled(TextField)`
   width: 100%;
+  margin-bottom: ${props => props.theme.space.small};
 `;
 
 const EditName = ({ firstName, lastName, onSubmit, t }) => {

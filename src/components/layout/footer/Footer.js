@@ -6,8 +6,11 @@ import styled from 'styled-components';
 import FacebookIcon from '@material-ui/icons/Facebook';
 import InstagramIcon from '@material-ui/icons/Instagram';
 
+import ROUTES from 'utils/vars/routes';
+
 const FooterContainer = styled.footer`
-  padding: ${props => props.theme.space.small} ${props => props.theme.space.external};
+  padding: ${(props) => props.theme.space.small}
+    ${(props) => props.theme.space.external};
   display: flex;
   flex-direction: row;
   align-items: flex-start;
@@ -50,7 +53,7 @@ const FooterContainer = styled.footer`
   }
 `;
 
-const Footer = ({ className }) => (
+const Footer = ({ className, t, isAuthenticated }) => (
   <FooterContainer className={`footer ${className}`}>
     <Grid container spacing={3}>
       <Grid item xs={12} sm={6}>
@@ -74,6 +77,17 @@ const Footer = ({ className }) => (
           </li>
           <li>
             <Link href="/cookies">Cookie Policy</Link>
+          </li>
+          <li>
+            <Link
+              href={
+                !isAuthenticated
+                  ? ROUTES.REGISTER_SKIPPER
+                  : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
+              }
+            >
+              {t('header.become.skipper')}
+            </Link>
           </li>
         </ul>
       </Grid>
