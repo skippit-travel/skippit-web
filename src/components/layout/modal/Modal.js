@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import Dialog from '@material-ui/core/Dialog';
-import Slide from '@material-ui/core/Slide';
+import Dialog from '@mui/material/Dialog';
+import Slide from '@mui/material/Slide';
 
 // eslint-disable-next-line react/display-name
 const Transition = forwardRef((props, ref) => (

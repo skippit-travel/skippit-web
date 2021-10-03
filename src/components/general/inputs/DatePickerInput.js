@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
-import DatePicker from '@material-ui/lab/DatePicker';
+import TextField from '@mui/material/TextField';
+import DatePicker from '@mui/lab/DatePicker';
 
 const DatePickerInput = ({ name, label, value, error, disablePast, onBlur, onChange, variant }) => (
   <DatePicker

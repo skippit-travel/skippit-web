@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
-import DateRangePicker from '@material-ui/lab/DateRangePicker';
+import TextField from '@mui/material/TextField';
+import DateRangePicker from '@mui/lab/DateRangePicker';
 import styled from 'styled-components';
 
 const RangeInputContainerSC = styled.div`

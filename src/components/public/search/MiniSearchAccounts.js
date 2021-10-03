@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
 import { SearchButton } from 'components/general/button';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
-import { Autocomplete } from '@material-ui/core';
+import { Autocomplete } from '@mui/material';
 import TextField from 'components/general/fields/TextField';
 import Typography from 'components/general/typography/Typography';
 import Backing from 'components/layout/Backing/Backing';
@@ -37,9 +37,11 @@ const MiniSearchSC = styled.div`
 `;
 
 const MiniSearchButtonSC = styled(SearchButton)`
-  ${({ theme }) => theme.breakpoints.desktop`
+  && {
+    ${({ theme }) => theme.breakpoints.desktop`
     border-radius: 32px;
   `}
+  }
 `;
 
 const FormWrapperSC = styled.div`

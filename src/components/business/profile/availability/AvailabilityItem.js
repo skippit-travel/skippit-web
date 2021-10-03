@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 import { format, getMonthDates, equalDate } from 'utils/date';
 import Button from 'components/general/button';
-import CloseIcon from '@material-ui/icons/Close';
+import CloseIcon from '@mui/icons-material/Close';
 import { NumberField } from 'components/general/fields';
 import { SelectDay } from 'components/general/inputs';
 import styled from 'styled-components';
@@ -23,10 +23,14 @@ const AvailabilityItemRightSC = styled.div`
   padding: ${props => props.theme.space.xsmall};
 `;
 const ButtonSC = styled(Button)`
-  margin-bottom: ${props => props.theme.space.small};
+  && {
+    margin-bottom: ${props => props.theme.space.small};
+  }
 `;
 const CloseIconSC = styled(CloseIcon)`
-  font-size: 14px;
+  && {
+    font-size: 14px;
+  }
 `;
 const DeleteItemSC = styled.button`
   position: absolute;
@@ -95,7 +99,7 @@ const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
         <ButtonSC
           type="button"
           variant="outlined"
-          color="secondary"
+          color="error"
           onClick={clearMonth}
         >
           Clear Month

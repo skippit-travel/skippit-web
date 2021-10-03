@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import StarRateIcon from '@material-ui/icons/StarRate';
+import StarRateIcon from '@mui/icons-material/StarRate';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
 

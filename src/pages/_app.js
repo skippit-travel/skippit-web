@@ -4,10 +4,9 @@ import AuthContext from 'auth/AuthContext';
 import I18nContext from 'i18n/i18n-context';
 import { useInitializeAuth } from 'auth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
-import { StyledEngineProvider } from '@material-ui/core';
+import DateFnsAdapter from '@mui/lab/AdapterDateFns';
+import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import { ThemeProvider } from 'styled-components';
-import DateFnsAdapter from '@material-ui/lab/AdapterDateFns';
-import LocalizationProvider from '@material-ui/lab/LocalizationProvider';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
@@ -28,7 +27,6 @@ export default function App({ Component, pageProps }) {
   return (
     <I18nContext.Provider value={i18n}>
       <AuthContext.Provider value={auth}>
-        <StyledEngineProvider injectFirst>
           <ThemeProvider theme={theme}>
             <LocalizationProvider dateAdapter={DateFnsAdapter}>
               <GlobalStyle />
@@ -36,7 +34,6 @@ export default function App({ Component, pageProps }) {
               <Loading />
             </LocalizationProvider>
           </ThemeProvider>
-        </StyledEngineProvider>
       </AuthContext.Provider>
     </I18nContext.Provider>
   );

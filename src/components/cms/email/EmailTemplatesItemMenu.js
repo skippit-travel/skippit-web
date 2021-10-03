@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
-import EditIcon from '@material-ui/icons/Edit';
-import VisibilityIcon from '@material-ui/icons/Visibility';
-import DeleteIcon from '@material-ui/icons/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { ListItemMenu } from 'components/general/list';
 import { MenuItemLink, MenuItemButton } from 'components/general/menu';
 

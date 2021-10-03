@@ -52,7 +52,7 @@ const EditName = ({ firstName, lastName, onSubmit, t }) => {
                 />
                 <SettingsButtons>
                   <Button type="submit">Save</Button>
-                  <Button type="reset" color="secondary">Cancel</Button>
+                  <Button type="reset" color="error">Cancel</Button>
                 </SettingsButtons>
               </Form>
             )}

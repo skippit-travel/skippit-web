@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Head from 'next/head';
-import MenuIcon from '@material-ui/icons/Menu';
+import MenuIcon from '@mui/icons-material/Menu';
 import LinkButton from 'components/general/button/LinkButton';
 import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import ListingNav from 'components/layout/listing/ListingNav';

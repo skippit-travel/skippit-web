@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import { capitalize } from '@material-ui/core/utils';
-import MuiTypography from '@material-ui/core/Typography';
+import { capitalize } from '@mui/material/utils';
+import MuiTypography from '@mui/material/Typography';
 import styled from 'styled-components';
 
 const TypographySC = styled(MuiTypography)`

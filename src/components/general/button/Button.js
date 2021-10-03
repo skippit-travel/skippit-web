@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import MuiButton from '@material-ui/core/Button';
+import MuiButton from '@mui/material/Button';
 import styled from 'styled-components';
 
 // eslint-disable-next-line react/display-name
@@ -22,8 +22,10 @@ const Button = forwardRef(({
 ));
 
 const StyledButton = styled(Button)`
-  background-color: ${(props) => props.color === 'primary' && props.theme.palette.primary.main};
-  width: ${(props) => props.fullWidth && '100%'};
+  && {
+    background-color: ${(props) => props.color === 'primary' && props.theme.palette.primary.main};
+    width: ${(props) => props.fullWidth && '100%'};
+  }
 `;
 
 Button.propTypes = {

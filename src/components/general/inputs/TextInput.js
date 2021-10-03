@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import Input from '@material-ui/core/OutlinedInput';
-import InputLabel from '@material-ui/core/InputLabel';
-import FormControl from '@material-ui/core/FormControl';
-import FormHelperText from '@material-ui/core/FormHelperText';
+import Input from '@mui/material/OutlinedInput';
+import InputLabel from '@mui/material/InputLabel';
+import FormControl from '@mui/material/FormControl';
+import FormHelperText from '@mui/material/FormHelperText';
 
 const TextInput = ({
   type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className,

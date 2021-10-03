@@ -4,8 +4,8 @@ import { useRouter } from 'next/router';
 import { Formik, Form, FieldArray } from 'formik';
 import Typography from 'components/general/typography/Typography';
 import Button, { LinkButton } from 'components/general/button';
-import AddIcon from '@material-ui/icons/Add';
-import DeleteIcon from '@material-ui/icons/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { TextField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 

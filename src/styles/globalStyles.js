@@ -7,7 +7,7 @@ const GlobalStyle = createGlobalStyle`
 
   html {
     font-size: 16px;
-    font-family: Helvetica, Arial, sans-serif;
+    font-family: Roboto, Helvetica, Arial, sans-serif;
     color: rgba(0, 0, 0, 0.87);
   }
 

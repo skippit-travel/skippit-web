@@ -1,11 +1,18 @@
 import { useCallback } from 'react';
-import Button from 'components/general/button';
-import DialogActions from '@material-ui/core/DialogActions';
-import DialogTitle from '@material-ui/core/DialogTitle';
-import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
+import { useRouter } from 'next/router';
 import authUtils from 'utils/auth';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogActions from '@mui/material/DialogActions';
+import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
+import styled from 'styled-components';
+
+const DialogTitleSC = styled(DialogTitle)`
+  && {
+    font-weight: 400;
+  }
+`;
 
 const SignUpModal = ({ visible, handleClose }) => {
   const router = useRouter();
@@ -19,7 +26,7 @@ const SignUpModal = ({ visible, handleClose }) => {
 
   return (
     <Modal visible={visible} handleClose={handleClose}>
-      <DialogTitle id="alert-dialog-slide-title">What kind of account do you want to create?</DialogTitle>
+      <DialogTitleSC id="alert-dialog-slide-title">What kind of account do you want to create?</DialogTitleSC>
       <DialogActions>
         <Button onClick={() => handleRegisterClick('user')} color="primary" variant="contained">
           User

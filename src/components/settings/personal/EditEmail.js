@@ -50,7 +50,7 @@ const EditEmail = ({ email, error, onSubmit, setError, t }) => {
                 <SettingsButtons>
                   { error && <SettingsError>{t(`settings.personal.email.${error}`)}</SettingsError> }
                   <Button type="submit">Save</Button>
-                  <Button type="reset" color="secondary">Cancel</Button>
+                  <Button type="reset" color="error">Cancel</Button>
                 </SettingsButtons>
               </Form>
             )}

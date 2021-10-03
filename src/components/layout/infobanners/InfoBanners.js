@@ -1,11 +1,11 @@
 import React from 'react';
 import styled from 'styled-components';
-import Grid from '@material-ui/core/Grid';
+import Grid from '@mui/material/Grid';
 import Typography from 'components/general/typography/Typography';
 
-import ExploreSharpIcon from '@material-ui/icons/ExploreSharp';
-import WbSunnyIcon from '@material-ui/icons/WbSunny';
-import BeachAccessIcon from '@material-ui/icons/BeachAccess';
+import ExploreSharpIcon from '@mui/icons-material/ExploreSharp';
+import WbSunnyIcon from '@mui/icons-material/WbSunny';
+import BeachAccessIcon from '@mui/icons-material/BeachAccess';
 
 const InfoBannerSC = styled.section`
   display: flex;

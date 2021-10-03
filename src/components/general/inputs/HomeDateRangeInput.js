@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
-import DateRangePicker from '@material-ui/lab/DateRangePicker';
+import TextField from '@mui/material/TextField';
+import DateRangePicker from '@mui/lab/DateRangePicker';
 import BorderSpacer from 'components/general/BorderSpacer';
 import styled from 'styled-components';
 
@@ -12,7 +12,7 @@ const DateRangePickerSC = styled(DateRangePicker)`
 
 const RangeInputContainerSC = styled.div`
   display: flex;
-  gap: ${props => props.theme.space.small};
+  gap: ${props => props.theme.space.xsmall};
 
   ${({ theme }) => theme.breakpoints.desktop`
     padding-left: 1em;

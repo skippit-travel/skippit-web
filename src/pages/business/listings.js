@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
-import NavigateNextIcon from '@material-ui/icons/NavigateNext';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import Link from 'components/general/link/Link';
 import Typography from 'components/general/typography/Typography';
 import LayoutDefault from 'components/layout/LayoutDefault';

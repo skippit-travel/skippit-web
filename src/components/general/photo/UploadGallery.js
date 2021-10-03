@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import { useDropzone } from 'react-dropzone';
 import { SIZE, getImageUrl } from 'utils/file-utils';
-import CloseIcon from '@material-ui/icons/Close';
-import AddIcon from '@material-ui/icons/AddCircleOutline';
+import CloseIcon from '@mui/icons-material/Close';
+import AddIcon from '@mui/icons-material/AddCircleOutline';
 import styled from 'styled-components';
 
 const GallerySC = styled.div`
