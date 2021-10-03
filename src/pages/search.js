@@ -76,7 +76,7 @@ const SearchBusinessAccounts = () => {
   const router = useRouter();
   const { options, filters, onSearch } = useSearch();
   const [isDateOpen, setDateOpen] = useState(false);
-  const [search, setSearch] = useState([]);
+  const [search, setSearch] = useState(undefined);
   const [pagination, setPagination] = useState({ hasMore: false, page: 0 });
 
   async function loadPage(searchFilters, page = 0) {
@@ -163,7 +163,7 @@ const SearchBusinessAccounts = () => {
           </Formik>
         </AsideSC>
         {
-          !search.length && (
+          search?.length === 0 && (
             <NoResultsSC>
               <NoResultTextSC>
                 {t('public.search.no.result')}
@@ -172,7 +172,7 @@ const SearchBusinessAccounts = () => {
           )
         }
         {
-          !!search.length && (
+          !!search?.length && (
             <ResultsSC>
               <GridContainerSC>
                 {
