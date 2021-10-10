@@ -10,7 +10,7 @@ import styled from 'styled-components';
 
 const ContainerSc = styled.div`
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 250px 1fr;
   grid-template-rows: auto 1fr auto;
   grid-template-areas: 
           'aside header'
@@ -122,7 +122,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
         </BurgerButton>
         {headerTitle}
       </HeaderSC>
-      <MainSc>
+      <MainSc onClick={() => setIsAsideHidden(true)}>
         <CenterSC>
           {children}
         </CenterSC>
