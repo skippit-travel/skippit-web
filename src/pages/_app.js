@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import React, { useEffect } from 'react';
+import Head from 'next/head';
 import AuthContext from 'auth/AuthContext';
 import I18nContext from 'i18n/i18n-context';
 import { useInitializeAuth } from 'auth';
@@ -25,8 +26,20 @@ export default function App({ Component, pageProps }) {
   // TODO: Not sure if we need this
   if (i18n?.locale === null) return null;
   return (
-    <I18nContext.Provider value={i18n}>
-      <AuthContext.Provider value={auth}>
+    <>
+      <Head>
+        {/* PWA primary color */}
+        <meta name="theme-color" />
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
+        <link rel="icon" href="/favicon.ico" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+        />
+      </Head>
+      <I18nContext.Provider value={i18n}>
+        <AuthContext.Provider value={auth}>
           <ThemeProvider theme={theme}>
             <LocalizationProvider dateAdapter={DateFnsAdapter}>
               <GlobalStyle />
@@ -34,8 +47,9 @@ export default function App({ Component, pageProps }) {
               <Loading />
             </LocalizationProvider>
           </ThemeProvider>
-      </AuthContext.Provider>
-    </I18nContext.Provider>
+        </AuthContext.Provider>
+      </I18nContext.Provider>
+    </>
   );
 }
 
