@@ -8,6 +8,7 @@ import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons, Settings
 
 const TextFieldSC = styled(TextField)`
   width: 100%;
+  margin-bottom: ${props => props.theme.space.small};
 `;
 
 const EditEmail = ({ email, error, onSubmit, setError, t }) => {

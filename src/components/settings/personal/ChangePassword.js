@@ -8,6 +8,7 @@ import styled from 'styled-components';
 
 const PasswordFieldSC = styled(PasswordField)`
   width: 100%;
+  margin-bottom: ${props => props.theme.space.small};
 `;
 
 function validate(values) {
