@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import AlertMUI from '@material-ui/core/Alert';
+import AlertMUI from '@mui/material/Alert';
 
 const Alert = ({
   severity,

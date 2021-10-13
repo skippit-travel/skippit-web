@@ -3,7 +3,7 @@ import { withAuth } from 'auth';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import PayoutType from 'utils/vars/PayoutType';
-import NavigateBeforeIcon from '@material-ui/icons/NavigateBefore';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Link from 'components/general/link/Link';
 import Button from 'components/general/button/Button';
 import { TextField } from 'components/general/fields';
@@ -21,7 +21,9 @@ const FormSC = styled(Form)`
   `}
 `;
 const FormFieldSC = styled.div`
-  margin-bottom: ${props => props.theme.space.small};
+  && {
+    margin-bottom: ${props => props.theme.space.small};
+  }
 `;
 const ButtonsSC = styled.div`
   display: flex;

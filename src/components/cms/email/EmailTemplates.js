@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import { EmailTemplateShape } from 'utils/shapes/cms/email-shapes';
-import AddIcon from '@material-ui/icons/Add';
+import AddIcon from '@mui/icons-material/Add';
 import Link from 'components/general/link/Link';
 import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
 import EmailTemplatesItemMenu from 'components/cms/email/EmailTemplatesItemMenu';

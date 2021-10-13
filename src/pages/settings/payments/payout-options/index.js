@@ -3,7 +3,7 @@ import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { Backend, ajaxService } from 'actions';
-import AddIcon from '@material-ui/icons/Add';
+import AddIcon from '@mui/icons-material/Add';
 import Link from 'components/general/link/Link';
 import Card from 'components/general/Card';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -30,7 +30,9 @@ const AddPayoutSC = styled(Link)`
   }
 `;
 const AddIconSC = styled(AddIcon)`
-  margin-left: ${props => props.theme.space.xsmall};
+  && {
+    margin-left: ${props => props.theme.space.xsmall};
+  }
 `;
 
 const PayoutSettingsPage = () => {

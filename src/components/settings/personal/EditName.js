@@ -7,8 +7,14 @@ import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'c
 import styled from 'styled-components';
 
 const TextFieldSC = styled(TextField)`
-  width: 100%;
-  margin-bottom: ${props => props.theme.space.small};
+  &.MuiTextField-root {
+    width: 100%;
+    margin-bottom: ${props => props.theme.space.small};
+  }
+  // && {
+  //   width: 100%;
+  //   margin-bottom: ${props => props.theme.space.small};
+  // }
 `;
 
 const EditName = ({ firstName, lastName, onSubmit, t }) => {
@@ -52,7 +58,7 @@ const EditName = ({ firstName, lastName, onSubmit, t }) => {
                 />
                 <SettingsButtons>
                   <Button type="submit">Save</Button>
-                  <Button type="reset" color="secondary">Cancel</Button>
+                  <Button type="reset" color="error">Cancel</Button>
                 </SettingsButtons>
               </Form>
             )}

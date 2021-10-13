@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import Chip from '@material-ui/core/Chip';
-import CloseIcon from '@material-ui/icons/Close';
-import useAutocomplete from '@material-ui/lab/useAutocomplete';
+import Chip from '@mui/material/Chip';
+import CloseIcon from '@mui/icons-material/Close';
+import useAutocomplete from '@mui/material/useAutocomplete';
 import styled from 'styled-components';
 
 const AutocompleteEditSC = styled.div`

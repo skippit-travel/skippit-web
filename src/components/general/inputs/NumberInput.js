@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import TextField from '@material-ui/core/TextField';
-import InputAdornment from '@material-ui/core/InputAdornment';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
 
 const NumberField = ({ type, name, label, value, error, onBlur, onChange, variant, className }) => {
   let inputProps = {};

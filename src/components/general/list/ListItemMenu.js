@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useOpenState from 'hooks/general/useOpenState';
-import MoreVertIcon from '@material-ui/icons/MoreVert';
+import MoreVertIcon from '@mui/icons-material/MoreVert';
 import DropDownMenu from 'components/general/menu/DropDownMenu';
 import styled from 'styled-components';
 

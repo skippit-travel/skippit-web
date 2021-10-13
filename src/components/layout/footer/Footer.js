@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import Link from 'next/link';
-import Grid from '@material-ui/core/Grid';
-import FacebookIcon from '@material-ui/icons/Facebook';
-import InstagramIcon from '@material-ui/icons/Instagram';
+import Grid from '@mui/material/Grid';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import styled from 'styled-components';
 
 const FooterContainer = styled.footer`

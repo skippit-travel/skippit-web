@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import DeleteIcon from '@material-ui/icons/Delete';
+import DeleteIcon from '@mui/icons-material/Delete';
 import Button from 'components/general/button/Button';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
@@ -10,8 +10,10 @@ const ContainerSC = styled.div`
   justify-content: space-between;
 `;
 const DeleteSC = styled(Button)`
-  padding: 0;
-  min-width: initial;
+  && {
+    padding: 0;
+    min-width: initial;
+  }
 `;
 
 const PayoutOption = ({ bankName, onDelete, t }) => (

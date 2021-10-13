@@ -8,7 +8,7 @@ import OfferShape from 'utils/shapes/OfferShape';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UserInfoShape } from 'utils/shapes/UserInfoShape';
-import AttachFileIcon from '@material-ui/icons/AttachFile';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
 import Link from 'components/general/link/Link';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';

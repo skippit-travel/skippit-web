@@ -7,8 +7,10 @@ import styled from 'styled-components';
 import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons, SettingsError } from 'components/settings/personal/settings-styled';
 
 const TextFieldSC = styled(TextField)`
-  width: 100%;
-  margin-bottom: ${props => props.theme.space.small};
+  && {
+    width: 100%;
+    margin-bottom: ${props => props.theme.space.small};
+  }
 `;
 
 const EditEmail = ({ email, error, onSubmit, setError, t }) => {
@@ -51,7 +53,7 @@ const EditEmail = ({ email, error, onSubmit, setError, t }) => {
                 <SettingsButtons>
                   { error && <SettingsError>{t(`settings.personal.email.${error}`)}</SettingsError> }
                   <Button type="submit">Save</Button>
-                  <Button type="reset" color="secondary">Cancel</Button>
+                  <Button type="reset" color="error">Cancel</Button>
                 </SettingsButtons>
               </Form>
             )}

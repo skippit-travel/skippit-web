@@ -1,15 +1,15 @@
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import NavigateNextIcon from '@material-ui/icons/NavigateNext';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import Typography from 'components/general/typography/Typography';
 import Link from 'components/general/link/Link';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import mediaQueries from 'utils/media-queries';
 import styled from 'styled-components';
-import PhotoCameraIcon from '@material-ui/icons/PhotoCamera';
-import LockIcon from '@material-ui/icons/Lock';
-import CreditCardIcon from '@material-ui/icons/CreditCard';
+import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
+import LockIcon from '@mui/icons-material/Lock';
+import CreditCardIcon from '@mui/icons-material/CreditCard';
 
 const ContainerSC = styled.div`
   width: 100%;

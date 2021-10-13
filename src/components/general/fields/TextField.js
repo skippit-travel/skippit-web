@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
-import TextFieldMUI from '@material-ui/core/TextField';
+import TextFieldMUI from '@mui/material/TextField';
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));

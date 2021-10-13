@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import CloseIcon from '@material-ui/icons/Close';
+import CloseIcon from '@mui/icons-material/Close';
 import styled from 'styled-components';
 
 const QualificationItemSC = styled.div`

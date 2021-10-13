@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Permission, PermissionShape } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import NextLink from 'next/link';
-import PersonOutlineOutlinedIcon from '@material-ui/icons/PersonOutlineOutlined';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import Link from 'components/general/link/Link';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';

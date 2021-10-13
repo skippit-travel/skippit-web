@@ -4,12 +4,12 @@ import { useRouter } from 'next/router';
 import cloneDeep from 'lodash/cloneDeep';
 import ROUTES from 'utils/vars/routes';
 import { Formik, Form } from 'formik';
-import Tab from '@material-ui/core/Tab';
-import Tabs from '@material-ui/core/Tabs';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
 import Link from 'components/general/link/Link';
 import Button from 'components/general/button';
-import AddIcon from '@material-ui/icons/Add';
-import DeleteIcon from '@material-ui/icons/Delete';
+import AddIcon from '@mui/icons-material/Add';
+import DeleteIcon from '@mui/icons-material/Delete';
 import { TextField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
