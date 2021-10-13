@@ -19,6 +19,7 @@ import 'ace-builds/webpack-resolver';
 import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
 import 'ace-builds/src-noconflict/ext-language_tools';
+import Status from "../../../utils/vars/commons/Status";
 // End AceEditor imports
 
 const FormSC = styled(Form)`
@@ -27,6 +28,8 @@ const FormSC = styled(Form)`
     margin: 0 auto;
   `}
   .field {
+    display: flex;
+    gap: ${props => props.theme.space.small};
     margin-bottom: ${props => props.theme.space.small};
   }
 `;
@@ -116,6 +119,7 @@ const InitialTranslations = {
 };
 const InitialValues = {
   event: '',
+  status: Status.ACTIVE,
   translations: {
     en: InitialTranslations,
   },
@@ -181,6 +185,15 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
                 name="event"
                 label="Event"
                 options={events}
+                required
+              />
+              <SelectField
+                name="status"
+                label="Status"
+                options={[
+                  { label: Status.ACTIVE, value: Status.ACTIVE },
+                  { label: Status.DISABLED, value: Status.DISABLED }
+                ]}
                 required
               />
             </div>
