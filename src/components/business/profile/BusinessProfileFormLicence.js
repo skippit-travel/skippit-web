@@ -21,7 +21,7 @@ const AddButtonsSC = styled.div`
   display: flex;
   justify-content: flex-end;
 `;
-const AddButtonSc = styled(Button)`
+const AddButtonSC = styled(Button)`
   flex: 1;
   &:not(:last-child) {
     margin-right: ${props => props.theme.space.small};
@@ -114,20 +114,20 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
                 {
                   !editing && (
                     <AddButtonsSC>
-                      <AddButtonSc
+                      <AddButtonSC
                         type="button"
                         variant="outlined"
                         onClick={() => setEditing('licence')}
                       >
                         {t('business.listing.profile.licence.add-licence')}
-                      </AddButtonSc>
-                      <AddButtonSc
+                      </AddButtonSC>
+                      <AddButtonSC
                         type="button"
                         variant="outlined"
                         onClick={() => setEditing('qualification')}
                       >
                         {t('business.listing.profile.licence.add-qualification')}
-                      </AddButtonSc>
+                      </AddButtonSC>
                     </AddButtonsSC>
                   )
                 }

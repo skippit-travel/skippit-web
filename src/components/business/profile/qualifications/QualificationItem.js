@@ -16,7 +16,9 @@ const TextSC = styled.span`
   flex: 1;
 `;
 const CloseIconSC = styled(CloseIcon)`
-  font-size: 14px;
+  && {
+    font-size: 14px;
+  }
 `;
 const DeleteItemSC = styled.button`
   margin: 0;

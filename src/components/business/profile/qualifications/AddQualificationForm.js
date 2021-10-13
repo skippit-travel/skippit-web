@@ -22,13 +22,17 @@ const SelectFieldSC = styled.div`
   width: 100%;
 `;
 const TextInputSC = styled(TextInput)`
-  margin-bottom:1em;
-  display: flex;
-  flex-shrink: 0;
-  width: 100%;
+  && {
+    margin-bottom:1em;
+    display: flex;
+    flex-shrink: 0;
+    width: 100%;
+  }
 `;
 const CancelSC = styled(Button)`
-  margin-right: ${props => props.theme.space.small};
+  && {
+    margin-right: ${props => props.theme.space.small};
+  }
 `;
 
 const AddLicenceForm = ({ type, options, onChange, close, t }) => {
