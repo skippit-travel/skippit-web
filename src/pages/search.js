@@ -39,7 +39,9 @@ const DateRangeFieldSC = styled.div`
   margin-bottom: ${props => props.theme.space.small};
 `;
 const SelectFieldSC = styled(SelectField)`
-  margin-bottom: ${props => props.theme.space.small};
+  && {
+    margin-bottom: ${props => props.theme.space.small};
+  }
 `;
 const GridContainerSC = styled.section`
   width: 100%;
