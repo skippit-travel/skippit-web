@@ -89,7 +89,7 @@ export default function useProfileListing(router, getIds = true) {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
         }
-        router.push(ROUTES.BUSINESS_LISTINGS);
+        router.push(ROUTES.MY_DASHBOARD);
       });
   }, [router]);
 
