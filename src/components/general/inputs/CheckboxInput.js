@@ -3,6 +3,13 @@ import FormControl from '@mui/material/FormControl';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import FormHelperText from '@mui/material/FormHelperText';
+import styled from 'styled-components';
+
+const FormHelperTextSC = styled(FormHelperText)`
+  &.Mui-error {
+    margin-left: 0;
+  }
+`;
 
 const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className }) => (
   <FormControl error={!!error} className={className}>
@@ -21,7 +28,7 @@ const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className 
       )}
       label={label}
     />
-    {error && <FormHelperText id="component-error-text">{error}</FormHelperText>}
+    {error && <FormHelperTextSC>{error}</FormHelperTextSC>}
   </FormControl>
 );
 

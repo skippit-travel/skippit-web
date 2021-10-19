@@ -1,26 +1,30 @@
 import PropTypes from 'prop-types';
-import FormControl from '@mui/material/FormControl';
-import FormHelperText from '@mui/material/FormHelperText';
 import TextField from '@mui/material/TextField';
+import styled from "styled-components";
+
+const TextFieldSC = styled(TextField)`
+  .Mui-error {
+    margin-left: 0;
+  }
+`;
 
 const PasswordInput = ({
   name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, className,
 }) => (
-  <FormControl error={!!error} className={className}>
-    <TextField
-      type="password"
-      name={name}
-      label={label}
-      placeholder={placeholder}
-      value={value}
-      error={!!error}
-      variant={variant}
-      onChange={onChange}
-      onBlur={onBlur}
-      autoComplete={autoComplete}
-    />
-    {error && <FormHelperText className="u-color-problem">{error}</FormHelperText>}
-  </FormControl>
+  <TextFieldSC
+    type="password"
+    name={name}
+    label={label}
+    placeholder={placeholder}
+    value={value}
+    error={!!error}
+    helperText={error}
+    variant={variant}
+    onChange={onChange}
+    onBlur={onBlur}
+    autoComplete={autoComplete}
+    className={className}
+  />
 );
 
 PasswordInput.propTypes = {

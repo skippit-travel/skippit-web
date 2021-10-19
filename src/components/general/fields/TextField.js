@@ -1,14 +1,25 @@
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
 import TextFieldMUI from '@mui/material/TextField';
+import styled from 'styled-components';
+
+const TextFieldSC = styled(TextFieldMUI)`
+  .Mui-error {
+    margin-left: 0;
+  }
+`;
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
-    <TextFieldMUI
+    <TextFieldSC
       {...field}
       {...props}
       error={!!error}
+      helperText={error}
+      inputProps={{
+        variant: "outlined"
+      }}
     />
   );
 };
