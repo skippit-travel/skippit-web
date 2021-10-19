@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
+import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
-import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
-import { Autocomplete } from '@mui/material';
-import TextField from 'components/general/fields/TextField';
-import Typography from 'components/general/typography/Typography';
 import Backing from 'components/layout/Backing/Backing';
-import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
 import BorderSpacer from 'components/general/BorderSpacer';
+import Typography from 'components/general/typography/Typography';
+import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
+import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
@@ -109,9 +108,13 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
             from: filters.from ? new Date(filters.from) : null,
             to: filters.to ? new Date(filters.to) : null,
             location: filters.location || null,
-            licenceType: filters.licenceType || '',
+            licenceType: filters.licenceType || null,
           }}
-          onSubmit={values => onSearch({ ...values, location: values.location.value })}
+          onSubmit={values => onSearch({
+            ...values,
+            location: values.location.value,
+            licenceType: values.licenceType.value
+          })}
           enableReinitialize
           validate={validate}
         >
@@ -137,11 +140,8 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                           <AutoCompleteSC
                             value={field.value}
                             options={locations}
-                            getOptionLabel={option => option.label}
-                            getOptionSelected={(option, val) => option.value === val.value}
                             onChange={(_, value) => {
-                              const val = value ? value.label : '';
-                              setLocationValue(val);
+                              setLocationValue(value ? value.label : '');
                               form.setFieldValue(field.name, value);
                             }}
                             openOnFocus
@@ -158,7 +158,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                                   InputLabelProps={{
                                     shrink: false,
                                   }}
-                                  form={{}}
                                 />
                               </>
                             )}
@@ -170,17 +169,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
                 }
                 {
                   licenceTypes?.length > 0 && (
-                    <Field name="licenseType">
+                    <Field name="licenceType">
                       {
                         ({ field, form }) => (
                           <AutoCompleteSC
-                            // value={field.value}
+                            value={field.value}
                             options={licenceTypes}
-                            getOptionLabel={option => option.label}
-                            getOptionSelected={(option, val) => option.value === val.value}
                             onChange={(_, value) => {
-                              const val = value ? value.label : '';
-                              setLicenseValue(val);
+                              setLicenseValue(value ? value.label : '');
                               form.setFieldValue(field.name, value);
                             }}
                             openOnFocus
