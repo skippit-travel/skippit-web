@@ -9,13 +9,14 @@ export function transformAvailability(availability) {
 
 export function transformAvailabilityConfig(config) {
   if (!config) return undefined;
-  return {
-    id: config.id,
-    minDays: config.minDays,
-    maxDays: config.maxDays,
-    requireApproval: config.requireApproval,
-    availabilities: config.availabilities?.map(av => transformAvailability(av)),
-  };
+
+  const configTransformed = {};
+  if (config.id) configTransformed.id = config.id;
+  if (config.minDays) configTransformed.minDays = config.minDays;
+  if (config.maxDays) configTransformed.maxDays = config.maxDays;
+  if (config.requireApproval) configTransformed.requireApproval = config.requireApproval;
+  if (config.availabilities) configTransformed.availabilities = config.availabilities?.map(av => transformAvailability(av));
+  return configTransformed;
 }
 
 export function revertAvailability(availability) {

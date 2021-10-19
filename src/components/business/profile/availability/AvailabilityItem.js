@@ -106,7 +106,7 @@ const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
         </ButtonSC>
         <NumberField
           name={`${name}.eurocents`}
-          label="Price"
+          label="Price per day"
           type="currency"
           variant="outlined"
         />

@@ -18,12 +18,14 @@ const InitialValuesDefaults = {
 const BusinessProfileListingAvailabilitiesPage = () => {
   const { t } = useI18n();
   const isMounted = useRef(true);
-  const [availabilities, setAvailabilities] = useState(InitialValuesDefaults);
+  const [config, setConfig] = useState(InitialValuesDefaults);
+
+  console.log(config)
 
   async function fetchData() {
     const res = await ajaxService.get(Backend.AVAILABILITIES);
     if (isMounted.current) {
-      setAvailabilities(state => ({
+      setConfig(state => ({
         ...cloneDeep(state),
         ...transformAvailabilityConfig(res.data),
       }));
@@ -45,7 +47,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   return (
     <LayoutDefault>
       <BusinessProfileFormAvailability
-        data={availabilities}
+        data={config}
         onSubmit={onSubmit}
         t={t}
       />

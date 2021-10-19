@@ -82,7 +82,7 @@ const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => (
                       variant="contained"
                       onClick={() => push({ eurocents: '', items: [] })}
                     >
-                      Add
+                      {t('business.account.book.config.form.add')}
                     </Button>
                   </AvailabilityActions>
                 </>
