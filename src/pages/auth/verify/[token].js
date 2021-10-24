@@ -13,7 +13,7 @@ const VerifyEmailPage = () => {
   const router = useRouter();
   const [response, setResponse] = useState(undefined);
   useEffect(() => {
-    ajaxService.put(Backend.REGISTER_CONFIRM, router.query.token)
+    ajaxService.put(Backend.REGISTER_CONFIRM, undefined, { params: { token: router.query.token }})
       .then(res => {
         AuthUtils.load(res.data);
         setResponse('success');
