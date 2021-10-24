@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import { QualificationType } from 'utils/vars/commons/QualificationType';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 
@@ -56,6 +57,7 @@ function transformValues(values) {
 export default function useProfileListing(router, getIds = true) {
   const isMounted = useRef(true);
   const { step } = router.query;
+  const [errors, setErrors] = useState(undefined);
   const [commons, setCommons] = useState(InitialCommons);
   const [profile, setProfile] = useState(InitialValues);
 
@@ -90,6 +92,11 @@ export default function useProfileListing(router, getIds = true) {
           setProfile(state => ({ ...state, ...values }));
         }
         router.push(ROUTES.MY_DASHBOARD);
+      })
+      .catch(err => {
+        if (err.response.status === HttpResponseCode.NOT_ACCEPTABLE) {
+          setErrors(err.response.data?.validationErrors);
+        }
       });
   }, [router]);
 
@@ -112,6 +119,7 @@ export default function useProfileListing(router, getIds = true) {
 
   return {
     step,
+    errors,
     commons,
     profile,
     onSaveExit,

@@ -24,7 +24,7 @@ const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
-  const { step, commons, profile, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
+  const { step, errors, commons, profile, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
 
   const areaGroupsOptions = useMemo(() => commons?.areaGroups
     .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
@@ -85,6 +85,7 @@ const BusinessProfileListingPage = () => {
               {
                 step === 'photos' && (
                   <BusinessProfileFormPhotos
+                    errors={errors}
                     onUpload={onUpload}
                     onDelete={onDelete}
                     t={t}

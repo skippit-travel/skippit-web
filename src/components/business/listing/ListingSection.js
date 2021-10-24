@@ -11,14 +11,15 @@ const SectionSC = styled.section`
   }
 `;
 
-const ListingSection = ({ children }) => (
-  <SectionSC>
+const ListingSection = ({ children, className }) => (
+  <SectionSC className={className}>
     {children}
   </SectionSC>
 );
 
 ListingSection.propTypes = {
   children: PropTypes.node.isRequired,
+  className: PropTypes.string,
 };
 
 export default ListingSection;
