@@ -69,3 +69,9 @@ export function getMonthDates(month, year) {
   lastOfMonth.setFullYear(year, month + 1, 0);
   return getDateRangeInclusive(firstOfMonth, lastOfMonth);
 }
+
+export function getMaxAllowedBirth() {
+  const maxBirth = new Date();
+  maxBirth.setFullYear(maxBirth.getFullYear() - 18);
+  return maxBirth;
+}

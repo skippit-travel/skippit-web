@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import { format } from 'utils/date';
+import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import Link from 'components/general/link/Link';
 import TextInput from 'components/general/inputs/TextInput';
@@ -267,6 +267,8 @@ const BusinessProfileEdit = ({
               value={birthdate}
               clearable
               autoOk
+              openTo="year"
+              maxDate={getMaxAllowedBirth()}
               onChange={value => setBirthdate(value)}
             />
           )

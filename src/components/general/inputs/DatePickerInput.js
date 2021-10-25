@@ -2,17 +2,19 @@ import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
 import DatePicker from '@mui/lab/DatePicker';
 
-const DatePickerInput = ({ name, label, value, error, disablePast, onBlur, onChange, variant }) => (
+const DatePickerInput = ({ name, label, value, error, openTo,maxDate, disablePast, onBlur, onChange, variant }) => (
   <DatePicker
     name={name}
     label={label}
     value={value}
     error={!!error}
     helperText={error}
+    maxDate={maxDate}
     disablePast={disablePast}
     // InputProps={InputProps}
     onBlur={onBlur}
     onChange={onChange}
+    openTo={openTo}
     renderInput={(props) => (
       <TextField
         {...props}

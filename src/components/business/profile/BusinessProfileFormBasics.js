@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
-import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
+import { getMaxAllowedBirth } from 'utils/date';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
+import { TextField, PhoneField, DatePickerField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const BioFieldSC = styled(TextField)`
@@ -50,6 +51,8 @@ const BusinessProfileFormBasics = ({ values, setFieldValue, t }) => (
         name="birthday"
         clearable
         autoOk
+        openTo="year"
+        maxDate={getMaxAllowedBirth()}
       />
     </ListingSection>
   </>

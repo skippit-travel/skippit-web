@@ -271,6 +271,7 @@ export default {
   'validation.error.bio.null': 'Bio is required',
   'validation.error.languages.null': 'Languages is required',
   'validation.error.birthday.null': 'Date of birth is required',
+  'validation.error.not.adult': 'Should be at least 18 years old',
   // Profile edit
   'business.listing.profile.edit.view.profile': 'View profile',
   'business.listing.profile.edit.photos': 'Photos',
