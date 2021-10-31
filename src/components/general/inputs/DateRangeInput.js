@@ -9,6 +9,11 @@ const RangeInputContainerSC = styled.div`
 `;
 
 const TextFieldSC = styled(TextField)`
+  .MuiInputBase-input {
+    caret-color: transparent;
+    cursor: pointer;
+  }
+
   && {
     background-color: #fff;
     width: 100%;
@@ -33,12 +38,18 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
           error={!!errors.start}
           variant={variant}
           helperText={errors.start ?? ''}
+          InputProps={{
+            onKeyDown: (e) => e.preventDefault()
+          }}
         />
         <TextFieldSC
           {...endProps}
           error={!!errors.end}
           variant={variant}
           helperText={errors.end ?? ''}
+          InputProps={{
+            onKeyDown: (e) => e.preventDefault()
+          }}
         />
       </RangeInputContainerSC>
     )}

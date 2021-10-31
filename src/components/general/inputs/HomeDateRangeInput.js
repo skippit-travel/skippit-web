@@ -1,8 +1,8 @@
-import PropTypes from 'prop-types';
-import TextField from '@mui/material/TextField';
-import DateRangePicker from '@mui/lab/DateRangePicker';
-import BorderSpacer from 'components/general/BorderSpacer';
-import styled from 'styled-components';
+import PropTypes from "prop-types";
+import TextField from "@mui/material/TextField";
+import DateRangePicker from "@mui/lab/DateRangePicker";
+import BorderSpacer from "components/general/BorderSpacer";
+import styled from "styled-components";
 
 const DateRangePickerSC = styled(DateRangePicker)`
   && {
@@ -12,7 +12,7 @@ const DateRangePickerSC = styled(DateRangePicker)`
 
 const RangeInputContainerSC = styled.div`
   display: flex;
-  gap: ${props => props.theme.space.xsmall};
+  gap: ${(props) => props.theme.space.xsmall};
 
   ${({ theme }) => theme.breakpoints.desktop`
     padding-left: 1em;
@@ -26,6 +26,10 @@ const TextFieldSC = styled(TextField)`
 
   .MuiFormLabel-filled {
     display: none;
+  }
+
+  .MuiInputBase-input {
+    caret-color: transparent;
   }
 
   ${({ theme }) => theme.breakpoints.desktop`
@@ -42,7 +46,19 @@ const TextFieldSC = styled(TextField)`
   `}
 `;
 
-const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startName, endName }) => (
+const DateRangeInput = ({
+  value,
+  errors,
+  variant,
+  disablePast,
+  shouldDisableDate,
+  onBlur,
+  onChange,
+  className,
+  startName,
+  endName,
+  onClose,
+}) => (
   <DateRangePickerSC
     startText="Check-in"
     endText="Check-out"
@@ -59,10 +75,13 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
           {...startProps}
           name={startName}
           variant={variant}
-          helperText={errors.start ?? ''}
+          helperText={errors.start ?? ""}
           autoComplete="off"
           InputLabelProps={{
             shrink: false,
+          }}
+          InputProps={{
+            onKeyDown: (e) => e.preventDefault()
           }}
         />
         <BorderSpacer />
@@ -70,10 +89,13 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
           {...endProps}
           name={endName}
           variant={variant}
-          helperText={errors.end ?? ''}
+          helperText={errors.end ?? ""}
           autoComplete="off"
           InputLabelProps={{
             shrink: false,
+          }}
+          InputProps={{
+            onKeyDown: (e) => e.preventDefault()
           }}
         />
       </RangeInputContainerSC>
@@ -87,7 +109,7 @@ DateRangeInput.propTypes = {
     start: PropTypes.string,
     end: PropTypes.string,
   }),
-  variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
+  variant: PropTypes.oneOf(["standard", "outlined", "filled"]),
   disablePast: PropTypes.bool,
   shouldDisableDate: PropTypes.func,
   onBlur: PropTypes.func,
@@ -99,12 +121,12 @@ DateRangeInput.propTypes = {
 
 DateRangeInput.defaultProps = {
   errors: {},
-  variant: 'outlined',
+  variant: "outlined",
   disablePast: false,
   shouldDisableDate: () => {},
   onBlur: () => {},
   onChange: () => {},
-  className: '',
+  className: "",
 };
 
 export default DateRangeInput;
