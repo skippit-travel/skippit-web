@@ -4,13 +4,14 @@ import Head from 'next/head';
 import AuthContext from 'auth/AuthContext';
 import I18nContext from 'i18n/i18n-context';
 import { useInitializeAuth } from 'auth';
+import gbLocale from 'date-fns/locale/en-GB';
 import useInitializeI18n from 'i18n/useInitializeI18n';
 import DateFnsAdapter from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
-import { ThemeProvider } from 'styled-components';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
+import { ThemeProvider } from 'styled-components';
 
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
@@ -41,7 +42,7 @@ export default function App({ Component, pageProps }) {
       <I18nContext.Provider value={i18n}>
         <AuthContext.Provider value={auth}>
           <ThemeProvider theme={theme}>
-            <LocalizationProvider dateAdapter={DateFnsAdapter}>
+            <LocalizationProvider dateAdapter={DateFnsAdapter} locale={gbLocale}>
               <GlobalStyle />
               <Component {...pageProps} />
               <Loading />

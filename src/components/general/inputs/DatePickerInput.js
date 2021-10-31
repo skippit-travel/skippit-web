@@ -1,12 +1,9 @@
-import PropTypes from "prop-types";
-import { useState } from "react";
-import TextField from "@mui/material/TextField";
-import DatePicker from "@mui/lab/DatePicker";
-import styled from "styled-components";
-import CalendarToday from "@mui/icons-material/CalendarToday";
-import LocalizationProvider from "@mui/lab/LocalizationProvider";
-import AdapterDateFns from "@mui/lab/AdapterDateFns";
-import gbLocale from 'date-fns/locale/en-GB';
+import PropTypes from 'prop-types';
+import { useState } from 'react';
+import TextField from '@mui/material/TextField';
+import DatePicker from '@mui/lab/DatePicker';
+import CalendarToday from '@mui/icons-material/CalendarToday';
+import styled from 'styled-components';
 
 const TextFieldSC = styled(TextField)`
   .MuiInputBase-input {
@@ -30,34 +27,32 @@ const DatePickerInput = ({
 }) => {
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   return (
-    <LocalizationProvider dateAdapter={AdapterDateFns} locale={gbLocale}>
-      <DatePicker
-        name={name}
-        label={label}
-        value={value}
-        error={!!error}
-        helperText={error}
-        maxDate={maxDate}
-        disablePast={disablePast}
-        onBlur={onBlur}
-        onChange={onChange}
-        openTo={openTo}
-        open={datePickerOpen}
-        onClose={() => setDatePickerOpen(false)}
-        renderInput={(props) => (
-          <TextFieldSC
-            {...props}
-            variant={variant}
-            helperText=""
-            InputProps={{
-              ...inputProps,
-              endAdornment: <CalendarToday />,
-              onClick: () => setDatePickerOpen(true),
-            }}
-          />
-        )}
-      />
-    </LocalizationProvider>
+    <DatePicker
+      name={name}
+      label={label}
+      value={value}
+      error={!!error}
+      helperText={error}
+      maxDate={maxDate}
+      disablePast={disablePast}
+      onBlur={onBlur}
+      onChange={onChange}
+      openTo={openTo}
+      open={datePickerOpen}
+      onClose={() => setDatePickerOpen(false)}
+      renderInput={(props) => (
+        <TextFieldSC
+          {...props}
+          variant={variant}
+          helperText=""
+          InputProps={{
+            ...inputProps,
+            endAdornment: <CalendarToday />,
+            onClick: () => setDatePickerOpen(true),
+          }}
+        />
+      )}
+    />
   );
 };
 
