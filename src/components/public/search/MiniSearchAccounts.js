@@ -112,8 +112,8 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
           }}
           onSubmit={values => onSearch({
             ...values,
-            location: values.location.value,
-            licenceType: values.licenceType.value
+            location: values.location?.value,
+            licenceType: values.licenceType?.value
           })}
           enableReinitialize
           validate={validate}

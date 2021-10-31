@@ -20,8 +20,6 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   const isMounted = useRef(true);
   const [config, setConfig] = useState(InitialValuesDefaults);
 
-  console.log(config)
-
   async function fetchData() {
     const res = await ajaxService.get(Backend.AVAILABILITIES);
     if (isMounted.current) {
