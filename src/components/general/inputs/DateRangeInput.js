@@ -20,7 +20,7 @@ const TextFieldSC = styled(TextField)`
   }
 `;
 
-const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className }) => (
+const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate, onBlur, onChange, className, startRef, endRef }) => (
   <DateRangePicker
     startText="Check-in"
     endText="Check-out"
@@ -35,6 +35,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
       <RangeInputContainerSC>
         <TextFieldSC
           {...startProps}
+          ref={startRef}
           error={!!errors.start}
           variant={variant}
           helperText={errors.start ?? ''}
@@ -44,6 +45,7 @@ const DateRangeInput = ({ value, errors, variant, disablePast, shouldDisableDate
         />
         <TextFieldSC
           {...endProps}
+          ref={endRef}
           error={!!errors.end}
           variant={variant}
           helperText={errors.end ?? ''}

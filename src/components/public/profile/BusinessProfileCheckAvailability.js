@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useRef } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate, getDateRangeExclusive } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
@@ -73,8 +74,10 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-size: ${props => props.theme.font.size.large};
 `;
 const SubmitButtonSC = styled(Button)`
-  width: 100%;
-  margin-top: ${props => props.theme.space.small};
+  && {
+    width: 100%;
+    margin-top: ${props => props.theme.space.small};
+  }
 `;
 const ContactContainerSC = styled.div`
   display: flex;
@@ -93,6 +96,15 @@ const ContactButtonSC = styled(Button)`
 
 const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, className, t }) => {
   const router = useRouter();
+  const dateRangeRef = useRef();
+
+  function onBookLocal() {
+    if (from && to) {
+      onBook();
+      return;
+    }
+    dateRangeRef.current.querySelector('input').focus();
+  }
 
   function onRangeChange([rangeFrom, rangeTo]) {
     router.push({
@@ -105,13 +117,14 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
   }
 
   return (
-    <CheckAvailabilitySC className={className}>
+    <CheckAvailabilitySC className={`BusinessProfileCheckAvailability ${className}`}>
       {
         offer === undefined && (
           <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
         )
       }
       <DateRangeInputSC
+        startRef={dateRangeRef}
         value={[
           from ? new Date(from) : null,
           to ? new Date(to) : null,
@@ -177,7 +190,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
             type="button"
             color="primary"
             variant="contained"
-            onClick={onBook}
+            onClick={onBookLocal}
           >
             {t('public.profile.availability.request')}
           </SubmitButtonSC>
