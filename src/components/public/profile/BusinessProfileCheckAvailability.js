@@ -178,7 +178,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
             type="button"
             color="primary"
             variant="contained"
-            onClick={onBook}
+            onClick={onBookLocal}
           >
             {t('public.profile.availability.book')}
           </SubmitButtonSC>
