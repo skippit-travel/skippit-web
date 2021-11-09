@@ -79,6 +79,14 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
   const router = useRouter();
   const [isOpen, setOpen] = useState(false);
 
+  function onBookLocal() {
+    if (from && to) {
+      onBook();
+      return;
+    }
+    setOpen(true);
+  }
+
   function onRangeChange([rangeFrom, rangeTo]) {
     router.push({
       query: {
@@ -141,7 +149,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             type="button"
             color="primary"
             variant="contained"
-            onClick={onBook}
+            onClick={onBookLocal}
           >
             {t('public.profile.availability.book')}
           </SubmitButtonSC>
@@ -153,7 +161,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             type="button"
             color="primary"
             variant="contained"
-            onClick={onBook}
+            onClick={onBookLocal}
           >
             {t('public.profile.availability.request')}
           </SubmitButtonSC>
