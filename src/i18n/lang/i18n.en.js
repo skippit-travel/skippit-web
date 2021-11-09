@@ -287,6 +287,12 @@ export default {
   'business.listing.profile.edit.phone': 'Phone',
   'business.listing.profile.edit.birth': 'Date of Birth',
   // Availabilities Form
+  'business.listing.profile.availability.minDays': 'Minimum days',
+  'business.listing.profile.availability.minDays.description': 'Minimum days is the minimum length (in days) for the bookings you are interested. i.e if you put 3days then you will only be available for bookings that are 3days or more',
+  'business.listing.profile.availability.maxDays': 'Maximum days',
+  'business.listing.profile.availability.maxDays.description': 'Maximum days is the maximum length (in days) for the bookings you are interested. i.e if you put 7days then you will only be available for bookings that are 7days or less',
+  'business.listing.profile.availability.periods': 'Availability periods',
+  'business.listing.profile.availability.periods.description': 'Select the dates and set a price for the periods you will be working. If a date is not selected or a price is not set then you will be shown as unavailable. You can create different calendar periods with different prices by selecting “add pricing period”.',
   'business.account.book.config.form.requireApproval': 'Require approval',
   'business.account.book.config.form.minDays': 'Minimum days',
   'business.account.book.config.form.maxDays': 'Maximum days',

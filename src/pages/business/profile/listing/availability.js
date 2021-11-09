@@ -8,6 +8,9 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
 const InitialValuesDefaults = {
+  // TODO: requireApproval: Hardcode it for the time being.
+  // Discuss at a later point if we want to give the option of books without requiring approval
+  requireApproval: true,
   minDays: '',
   maxDays: '',
   availabilities: [
