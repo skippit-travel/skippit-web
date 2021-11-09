@@ -10,7 +10,7 @@ function doFilter(filter, row) {
 const ProfilesTable = ({ profiles, onStatus }) => {
   const renderTypes = cellInfo => (
     <div>
-      { cellInfo.original.types.join(', ') }
+      { cellInfo.original.types?.join(', ') }
     </div>
   );
   const renderActions = cellInfo => (
