@@ -51,7 +51,7 @@ const DeleteItemSC = styled.button`
   box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
 `;
 
-const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
+const AvailabilityItem = ({ name, days, disabledDays, onDayChange, onRemove }) => {
   const [month, setMonth] = useState(new Date().getMonth());
   const [year, setYear] = useState(new Date().getFullYear());
 
@@ -83,6 +83,7 @@ const AvailabilityItem = ({ name, days, onDayChange, onRemove }) => {
       <SelectDay
         value={days}
         onDayChange={onDayChange}
+        disabledDays={disabledDays}
         onMonthChange={date => {
           setMonth(date.getMonth());
           setYear(date.getFullYear());

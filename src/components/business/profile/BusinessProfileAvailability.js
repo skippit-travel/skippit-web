@@ -1,10 +1,11 @@
 import PropTypes from 'prop-types';
 import AvailabilityItem from 'components/business/profile/availability/AvailabilityItem';
 
-const Availability = ({ name, items, setItems, remove }) => (
+const Availability = ({ name, items, disabledDays, setItems, remove }) => (
   <AvailabilityItem
     name={name}
     days={items}
+    disabledDays={disabledDays}
     onDayChange={setItems}
     onRemove={remove}
   />

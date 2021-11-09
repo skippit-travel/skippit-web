@@ -72,6 +72,12 @@ const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => (
                         items={availability.items}
                         remove={() => remove(i)}
                         setItems={items => setFieldValue(`availabilities[${i}].items`, items)}
+                        disabledDays={
+                          values.availabilities
+                            .filter((_,index) => index !== i)
+                            .flatMap(av => av.items)
+                            .map(item => item.date)
+                        }
                       />
                     ))
                   }
