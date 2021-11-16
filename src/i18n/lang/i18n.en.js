@@ -22,7 +22,7 @@ export default {
   'area.group.main-land': 'Main Land',
   'area.group.dodecanese': 'Dodecanese',
   'area.group.ionian': 'Ionian',
-  'area.group.northern.greece': 'Northern Greece',
+  'area.group.northern-greece': 'Northern Greece',
   'area.group.saronic': 'Saronic',
   'area.group.cyclades': 'Cyclades',
   'area.group.sporades': 'Sporades',
