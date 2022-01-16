@@ -85,9 +85,11 @@ const BusinessProfileListingPage = () => {
               {
                 step === 'photos' && (
                   <BusinessProfileFormPhotos
+                    values={values}
                     errors={errors}
                     onUpload={onUpload}
                     onDelete={onDelete}
+                    setFieldValue={setFieldValue}
                     t={t}
                   />
                 )

@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { Field } from 'formik';
+import { useState, useEffect } from 'react';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import Alert from 'components/general/alert/Alert';
 import UploadGallery from 'components/general/photo/UploadGallery';
@@ -18,24 +18,29 @@ const AlertSC = styled(Alert)`
   }
 `;
 
-const BusinessProfileFormLicence = ({ errors, onUpload, onDelete, t }) => {
-  function onDropImage(values, setFieldValue) {
-    return (acceptedFiles) => {
-      onUpload({
-        uploadType: UploadType.ACCOUNT,
-        files: acceptedFiles,
-      })
-        .forEach(p => p.then(res => setFieldValue('galleryPhotos', [...values, res.data])));
-    };
+const BusinessProfileFormLicence = ({ values, errors, onUpload, onDelete, setFieldValue, t }) => {
+  const [images, setImages] = useState(values.galleryPhotos);
+  useEffect(() => {
+    if (values.galleryPhotos.length) {
+      setImages(values.galleryPhotos);
+    }
+  }, [values.galleryPhotos.length]);
+
+  useEffect(() => {
+    setFieldValue('galleryPhotos', images);
+  }, [images, setFieldValue]);
+
+  function onDropImage(acceptedFiles, rejectedFiles, event) {
+    return onUpload({
+      uploadType: UploadType.ACCOUNT,
+      files: acceptedFiles,
+    })
+      .forEach(p => p.then(res => setImages(state => [...state, res.data])));
   }
-  function onDeleteImage(values, setFieldValue) {
-    return id => {
+
+  function onDeleteImage(id) {
       onDelete(id)
-        .then(() => {
-          const photos = values.filter(photo => photo.id !== id);
-          setFieldValue('galleryPhotos', photos);
-        });
-    };
+        .then(() => setImages(state => state.filter(image => image.id !== id)));
   }
   return (
     <>
@@ -44,18 +49,12 @@ const BusinessProfileFormLicence = ({ errors, onUpload, onDelete, t }) => {
           title={t('business.listing.profile.photos.title')}
           description={t('business.listing.profile.photos.description')}
         />
-        <Field name="galleryPhotos">
-          {
-            ({ field, form }) => (
-              <UploadGallery
-                values={field.value}
-                onUpload={onDropImage(field.value, form.setFieldValue)}
-                onDelete={onDeleteImage(field.value, form.setFieldValue)}
-                t={t}
-              />
-            )
-          }
-        </Field>
+        <UploadGallery
+          values={values.galleryPhotos}
+          onUpload={onDropImage}
+          onDelete={onDeleteImage}
+          t={t}
+        />
       </ListingSection>
       {
         errors && (
@@ -78,8 +77,11 @@ const BusinessProfileFormLicence = ({ errors, onUpload, onDelete, t }) => {
 };
 
 BusinessProfileFormLicence.propTypes = {
+  values: PropTypes.object.isRequired,
+  errors: PropTypes.object,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
+  setFieldValue: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
