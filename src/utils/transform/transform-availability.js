@@ -1,9 +1,13 @@
+import { getDate, now, compareAsc } from 'utils/date';
+
 export function transformAvailability(availability) {
   if (!availability) return undefined;
+  const dateNow = now();
   return {
     id: availability.id,
     eurocents: availability.eurocents / 100,
-    items: availability.items,
+    // Filter out all past dates
+    items: availability.items.filter(item => compareAsc(getDate(item.date), dateNow) < 1),
   };
 }
 

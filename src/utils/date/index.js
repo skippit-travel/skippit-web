@@ -7,6 +7,12 @@ export function now() {
   return dateNow;
 }
 
+export function getDate(date) {
+  const dateLocal = new Date(date);
+  dateLocal.setHours(12, 0, 0, 0);
+  return dateLocal;
+}
+
 export function format(date, formatStr, options) {
   return formatFns(date, formatStr, options);
 }

@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
-import { useState, useCallback } from 'react';
-import { format, getMonthDates, equalDate } from 'utils/date';
 import Button from 'components/general/button';
 import CloseIcon from '@mui/icons-material/Close';
 import { NumberField } from 'components/general/fields';
 import { SelectDay } from 'components/general/inputs';
+import useAvailabilityItem from 'components/business/profile/availability/useAvailabilityItem';
 import styled from 'styled-components';
 
 const AvailabilityItemSC = styled.div`
@@ -51,43 +50,16 @@ const DeleteItemSC = styled.button`
   box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
 `;
 
-const AvailabilityItem = ({ name, days, disabledDays, onDayChange, onRemove }) => {
-  const [month, setMonth] = useState(new Date().getMonth());
-  const [year, setYear] = useState(new Date().getFullYear());
-
-  const selectMonth = useCallback(() => {
-    const monthDays = getMonthDates(month, year);
-    const values = [...days];
-    monthDays.forEach(d => {
-      // Only add the days that are not already selected
-      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
-      if (index === -1) values.push({ date: format(d, 'yyyy-MM-dd') });
-    });
-    values.sort((d1, d2) => d1 - d2);
-    onDayChange(values);
-  }, [days, month, year, onDayChange]);
-
-  const clearMonth = useCallback(() => {
-    const monthDays = getMonthDates(month, year);
-    const values = [...days];
-    monthDays.forEach(d => {
-      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
-      if (index !== -1) values.splice(index, 1);
-    });
-    values.sort((d1, d2) => d1 - d2);
-    onDayChange(values);
-  }, [days, month, year, onDayChange]);
-
+const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) => {
+  const { firstMonth, onChangeMonth, selectMonth, clearMonth } = useAvailabilityItem(items, disabledDays, onDayChange);
   return (
     <AvailabilityItemSC>
       <SelectDay
-        value={days}
+        value={items}
+        month={firstMonth}
         onDayChange={onDayChange}
         disabledDays={disabledDays}
-        onMonthChange={date => {
-          setMonth(date.getMonth());
-          setYear(date.getFullYear());
-        }}
+        onMonthChange={onChangeMonth}
       />
       <AvailabilityItemRightSC>
         <ButtonSC
@@ -124,7 +96,7 @@ const AvailabilityItem = ({ name, days, disabledDays, onDayChange, onRemove }) =
 
 AvailabilityItem.propTypes = {
   name: PropTypes.string.isRequired,
-  days: PropTypes.array.isRequired,
+  items: PropTypes.array.isRequired,
   onDayChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
 };

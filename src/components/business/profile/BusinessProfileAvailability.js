@@ -4,7 +4,7 @@ import AvailabilityItem from 'components/business/profile/availability/Availabil
 const Availability = ({ name, items, disabledDays, setItems, remove }) => (
   <AvailabilityItem
     name={name}
-    days={items}
+    items={items}
     disabledDays={disabledDays}
     onDayChange={setItems}
     onRemove={remove}
