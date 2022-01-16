@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
+import { Permission, AuthUtils, refreshToken, useAuthenticated } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { QualificationType } from 'utils/vars/commons/QualificationType';
@@ -60,6 +61,7 @@ export default function useProfileListing(router, getIds = true) {
   const [errors, setErrors] = useState(undefined);
   const [commons, setCommons] = useState(InitialCommons);
   const [profile, setProfile] = useState(InitialValues);
+  const { authorities } = useAuthenticated();
 
   //
   // Draft save
@@ -67,12 +69,21 @@ export default function useProfileListing(router, getIds = true) {
   const onDraftSave = useCallback((values, originStep) => {
     return ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
       .then(() => {
+
+        // If user does not have BUSINESS authority refresh the token
+        if (!AuthUtils.checkPermissions(authorities, [Permission.BUSINESS])) {
+          AuthUtils.refreshPromise = refreshToken(false)
+            .finally(() => {
+              AuthUtils.refreshPromise = null;
+            });
+        }
+
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
         }
         if (originStep) router.push(originStep);
       });
-  }, [router]);
+  }, [router, authorities]);
 
   //
   // Save & Exit
