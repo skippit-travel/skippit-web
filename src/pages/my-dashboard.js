@@ -1,20 +1,20 @@
 import { useEffect, useState, useMemo } from 'react';
-import LayoutDefault from 'components/layout/LayoutDefault';
 import { withAuth } from 'auth';
-import Typography from 'components/general/typography/Typography';
+import { useRouter } from 'next/router';
 import mediaQueries from 'utils/media-queries';
-import styled from 'styled-components';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import Link from 'components/general/link/Link';
+import Status from 'utils/vars/commons/Status';
+import { Backend, ajaxService } from 'actions';
+import VisibilityIcon from '@mui/icons-material/Visibility';
 import DirectionsBoat from '@mui/icons-material/DirectionsBoat';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import VisibilityIcon from '@mui/icons-material/Visibility';
-import { Backend, ajaxService } from 'actions';
+import Link from 'components/general/link/Link';
+import LayoutDefault from 'components/layout/LayoutDefault';
+import SettingsItem from 'components/settings/SettingsItem';
+import Typography from 'components/general/typography/Typography';
 import useProfileListing from 'components/business/profile/useProfileListing';
-import { useRouter } from 'next/router';
-import Status from 'utils/vars/commons/Status';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   width: 100%;
@@ -83,24 +83,28 @@ const MyDashboard = () => {
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
-        <SettingsItemSC href={status === Status.DRAFT ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}>
-          <DirectionsBoat />
-          {t('mydashboard.listing.title')}
-          <NavigateNextIcon />
-        </SettingsItemSC>
-        <SettingsItemSC href={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}>
-          <EventAvailableIcon />
-          {t('mydashboard.availability.title')}
-          <NavigateNextIcon />
-        </SettingsItemSC>
-        { status !== Status.DRAFT && profileId
-        && (
-        <SettingsItemSC href={`/profiles/${profileId}`}>
-          <VisibilityIcon />
-          {t('mydashboard.profile.title')}
-          <NavigateNextIcon />
-        </SettingsItemSC>
-        )}
+        <SettingsItem
+          href={status === Status.DRAFT ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}
+          icon={<DirectionsBoat />}
+          title={t('mydashboard.listing.title')}
+          description={t('mydashboard.listing.description')}
+        />
+        <SettingsItem
+          href={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}
+          icon={<EventAvailableIcon />}
+          title={t('mydashboard.availability.title')}
+          description={t('mydashboard.availability.description')}
+        />
+        {
+          status !== Status.DRAFT && profileId && (
+            <SettingsItem
+              href={`/profiles/${profileId}`}
+              icon={<VisibilityIcon />}
+              title={t('mydashboard.profile.title')}
+              description={t('mydashboard.profile.description')}
+            />
+          )
+        }
       </ContainerSC>
       <Typography variant="h5" component="h3" gutterBottom>{t('mydashboard.upcoming-bookings.title')}</Typography>
       <BookingsSC>

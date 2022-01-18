@@ -312,10 +312,13 @@ export default {
   // Settings
   //
   'settings.title': 'Settings',
-  'settings.profile.photo': 'Profile Photo',
-  'settings.personal.security': 'Personal & Security',
+  'settings.profile.photo.title': 'Profile Photo',
+  'settings.profile.photo.description': 'Change your profile picture',
+  'settings.personal.security.title': 'Personal & Security',
+  'settings.personal.security.description': 'Update your e-mail, password and name',
+  'settings.payout.title': 'Payout',
+  'settings.payout.description': 'Review your payment method',
   'settings.personal.email.409': 'There is already an account with this email',
-  'settings.payout': 'Payout',
   // Personal
   'settings.name': 'Name',
   'settings.email': 'Email',
@@ -336,10 +339,12 @@ export default {
   // My dashboard
   'mydashboard.title': 'My Dashboard',
   'mydashboard.listing.title': 'My Listing',
-  'mydashboard.listings.title': 'Listings',
+  'mydashboard.listing.description': 'Update and edit your profile details',
   'mydashboard.availability.title': 'Availability',
-  'mydashboard.upcoming-bookings.title': 'Your bookings',
+  'mydashboard.availability.description': 'Review and change your availability dates or price\n',
   'mydashboard.profile.title': 'My Profile',
+  'mydashboard.profile.description': 'Check how your profile is being presented to customers',
+  'mydashboard.upcoming-bookings.title': 'Your bookings',
 
   //
   // Public
