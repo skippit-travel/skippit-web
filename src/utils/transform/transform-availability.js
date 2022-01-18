@@ -7,7 +7,7 @@ export function transformAvailability(availability) {
     id: availability.id,
     eurocents: availability.eurocents / 100,
     // Filter out all past dates
-    items: availability.items.filter(item => compareAsc(getDate(item.date), dateNow) < 1),
+    items: availability.items.filter(item => compareAsc(dateNow, getDate(item.date)) < 1),
   };
 }
 
