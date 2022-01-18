@@ -62,14 +62,19 @@ export default function useAvailabilityItem(items, disabledDays, onDayChange) {
   const selectMonth = useCallback(() => {
     const monthDays = getMonthDates(month, year);
     const values = [...items];
-    monthDays.forEach(d => {
+    monthDays
+      .filter(monthDay => !disabledDays
+          ?.filter(disabledDay => equalDate(new Date(disabledDay), new Date(monthDay)))
+          ?.length > 0
+      )
+      .forEach(monthDay => {
       // Only add the items that are not already selected
-      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
-      if (index === -1) values.push({ date: format(d, 'yyyy-MM-dd') });
+      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(monthDay)));
+      if (index === -1) values.push({ date: format(monthDay, 'yyyy-MM-dd') });
     });
     values.sort((d1, d2) => d1 - d2);
     onDayChange(values);
-  }, [items, month, year, onDayChange]);
+  }, [items, month, year, disabledDays, onDayChange]);
 
   //
   // Clear all month days
