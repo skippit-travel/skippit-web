@@ -23,7 +23,9 @@ const AvailabilityGeneric = styled.div`
   //margin-bottom:50px;
 `;
 const AvailabilityActions = styled.div`
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
+  gap: ${props => props.theme.space.small};
 `;
 
 const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => (
@@ -118,6 +120,13 @@ const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => (
                         onClick={() => push({ eurocents: '', items: [] })}
                       >
                         {t('business.account.book.config.form.add')}
+                      </Button>
+                      <Button
+                        type="submit"
+                        color="primary"
+                        variant="contained"
+                      >
+                        Save
                       </Button>
                     </AvailabilityActions>
                   </>
