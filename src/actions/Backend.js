@@ -16,6 +16,8 @@ export default class Backend {
   static OAUTH_GOOGLE 		  													= { url: `${Globals.OAUTH_URL}/google` };
   static OAUTH_GOOGLE_URL	  													= { url: `${Globals.OAUTH_URL}/google/url` };
 
+  static INTERESTED	  													      = { url: `${Globals.API_URL}/interested` };
+
 	//
 	// CMS
 	//
