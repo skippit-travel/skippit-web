@@ -5,6 +5,7 @@ import NavLink from 'components/general/link/NavLink';
 import styled from 'styled-components';
 
 const AsideCmsSC = styled.aside`
+  overflow-y: auto;
   ${mediaQueries.desktop`padding:20px 0px;`}
   ${mediaQueries.xldesktop`padding:20px 0px;`}
 `;
@@ -37,6 +38,7 @@ const AsideCms = ({ className }) => (
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_USERS}>Users</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_EMAIL_TEMPLATES}>Email templates</NavLinkSC></MenuItemSC>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_PROFILES}>Profiles</NavLinkSC></MenuItemSC>
+      <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_NEWSLETTER}>Newsletter</NavLinkSC></MenuItemSC>
     </ul>
   </AsideCmsSC>
 );

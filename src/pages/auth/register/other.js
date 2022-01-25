@@ -23,7 +23,7 @@ const OtherFormSC = styled(OtherForm)`
 const RegisterOther = () => {
 
   function onSubmit(values) {
-    ajaxService.post(Backend.INTERESTED, values)
+    ajaxService.post(Backend.NEWSLETTER, values)
   }
 
   return (
