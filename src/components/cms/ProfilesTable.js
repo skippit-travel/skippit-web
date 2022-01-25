@@ -67,6 +67,11 @@ const ProfilesTable = ({ profiles, onStatus }) => {
       filterMethod: doFilter,
     },
     {
+      Header: 'Email',
+      accessor: 'email',
+      filterMethod: doFilter,
+    },
+    {
       Header: 'Types',
       accessor: 'types',
       Cell: renderTypes,
