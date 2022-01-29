@@ -19,21 +19,25 @@ const HeaderContainerSC = styled.div`
   right: 0;
   z-index: 99;
 `;
-const FooterSc = styled(Footer)``;
-const MainSc = styled.main`
+const FooterSC = styled(Footer)``;
+const MainSC = styled.main`
   flex: 1;
-  padding: ${props => props.theme.space.large} ${props => props.theme.space.medium};
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: ${props => props.theme.width.desktop};
   margin: 0 auto;
-  ${({ theme }) => theme.breakpoints.lgdesktop`
-    padding: ${theme.space.large} 0;
-  `}
+  ${({ fullwidth, theme }) => !fullwidth && `
+    max-width: ${theme.width.desktop};
+    padding: ${theme.space.large} ${theme.space.medium};
+  `};
+  ${({ fullwidth, theme }) => theme.breakpoints.lgdesktop`
+    ${!fullwidth && `
+      padding: ${theme.space.large} 0;
+    `}
+  `};
 `;
 
-const LayoutDefault = ({ title, className, children }) => {
+const LayoutDefault = ({ title, fullwidth, className, children }) => {
   const { t } = useI18n();
   const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
@@ -49,16 +53,17 @@ const LayoutDefault = ({ title, className, children }) => {
           t={t}
         />
       </HeaderContainerSC>
-      <MainSc>
+      <MainSC fullwidth={fullwidth}>
         {initialized && children}
-      </MainSc>
-      <FooterSc isAuthenticated={isAuthenticated} t={t} />
+      </MainSC>
+      <FooterSC isAuthenticated={isAuthenticated} t={t} />
     </DefaultLayoutSC>
   );
 };
 
 LayoutDefault.propTypes = {
   title: PropTypes.string,
+  fullwidth: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
 };

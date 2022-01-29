@@ -4,7 +4,8 @@ export const WindowSize = {
   tablet: 600,
   desktop: 960,
   lgdesktop: 1280,
-  xldesktop: 1920,
+  xldesktop: 1900,
+  xxldesktop: 2000,
 };
 
 // Iterate through the sizes and create a media template

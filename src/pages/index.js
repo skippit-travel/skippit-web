@@ -9,7 +9,7 @@ export default function Home() {
   const { t } = useI18n();
   const { options, filters, onSearch } = useSearch();
   return (
-    <LayoutDefault>
+    <LayoutDefault fullwidth>
       <MiniSearchAccounts
         locations={options.locations}
         licenceTypes={options.licenceTypes}

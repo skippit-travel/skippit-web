@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { Formik, Form, Field } from 'formik';
 import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
-import Backing from 'components/layout/Backing/Backing';
 import BorderSpacer from 'components/general/BorderSpacer';
 import Typography from 'components/general/typography/Typography';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
@@ -11,8 +10,28 @@ import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToThe
 import styled from 'styled-components';
 
 const SectionSC = styled.section`
-  min-height: 90vh;
   width: 100%;
+  min-height: 70vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  object-fit: cover;
+  background-image: url("/img/home-480.webp");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  ${({ theme }) => theme.breakpoints.tablet`
+    background-image: url("/img/home-960.webp");
+  `}
+  ${({ theme }) => theme.breakpoints.lgdesktop`
+    background-image: url("/img/home-1920.webp");
+  `}
+  ${({ theme }) => theme.breakpoints.xxldesktop`
+    background-image: url("/img/home-2560.webp");
+  `}
 `;
 
 const MiniSearchSC = styled.div`
@@ -35,14 +54,6 @@ const MiniSearchSC = styled.div`
   `}
 `;
 
-const MiniSearchButtonSC = styled(SearchButton)`
-  && {
-    ${({ theme }) => theme.breakpoints.desktop`
-    border-radius: 32px;
-  `}
-  }
-`;
-
 const FormWrapperSC = styled.div`
   border-radius: 8px;
   display: flex;
@@ -51,7 +62,8 @@ const FormWrapperSC = styled.div`
 
 const CopyContainer = styled.div`
   width: 100%;
-  margin: 3em 0 4em;
+  margin-top: -5rem;
+  margin-bottom: 4em;
   padding: 0 1em;
   display: flex;
   flex-wrap: wrap;
@@ -78,7 +90,15 @@ const TextFieldAutoComplete = styled(TextField)`
   `}
 `;
 
-const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) => {
+const MiniSearchButtonSC = styled(SearchButton)`
+  && {
+    ${({ theme }) => theme.breakpoints.desktop`
+    border-radius: 32px;
+  `}
+  }
+`;
+
+const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, className, t }) => {
   const validate = (values) => {
     const errors = {};
     if (!values.from) errors.from = 'Select start date';
@@ -92,8 +112,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, t }) =
   const [licenseValue, setLicenseValue] = useState('');
 
   return (
-    <SectionSC>
-      <Backing image />
+    <SectionSC className={className}>
       <CopyContainer>
         <Typography color="inherit" align="center" variant="h2" component="h2" sx={{ fontWeight: 'bold' }}>
           Find your skipper
@@ -221,6 +240,7 @@ MiniSearchAccounts.propTypes = {
   licenceTypes: PropTypes.array.isRequired,
   filters: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
+  className: PropTypes.string,
   t: PropTypes.func.isRequired,
 };
 

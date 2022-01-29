@@ -10,18 +10,24 @@ import BeachAccessIcon from '@mui/icons-material/BeachAccess';
 const InfoBannerSC = styled.section`
   display: flex;
   width: 100%;
-  padding: 2em;
+  max-width: ${props => props.theme.width.desktop};
+  padding: ${props => props.theme.space.xlarge};
+  margin: 0 auto;
+  ${({ theme }) => theme.breakpoints.lgdesktop`
+    padding-left: 0;
+    padding-right: 0;
+  `}
 `;
 
 const InfoBannerIconSC = styled(
   ({ component, ...props }) => React.cloneElement(component, props),
 )`
-  margin-bottom: 1em;
+  margin-bottom: ${props => props.theme.space.small};
 `;
 
 const InfoBannerHeadingSC = styled(Typography)`
   && {
-    margin-bottom: 1em;
+    margin-bottom: ${props => props.theme.space.small};
   }
 `;
 
