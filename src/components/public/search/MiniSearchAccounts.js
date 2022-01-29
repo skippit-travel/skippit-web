@@ -62,12 +62,14 @@ const FormWrapperSC = styled.div`
 
 const CopyContainer = styled.div`
   width: 100%;
-  margin-top: -5rem;
   margin-bottom: 4em;
   padding: 0 1em;
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
+  ${({ theme }) => theme.breakpoints.tablet`
+    margin-top: -5rem;
+  `}
 `;
 
 const AutoCompleteSC = styled(Autocomplete)`
