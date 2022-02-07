@@ -29,7 +29,7 @@ const herokuProxy = {
 };
 
 const liveAPI = {
-  target: 'http://skippit.travel/',
+  target: 'https://skippit.travel/',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
