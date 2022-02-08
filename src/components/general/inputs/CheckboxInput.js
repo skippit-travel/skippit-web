@@ -34,7 +34,7 @@ const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className 
 
 CheckboxInput.propTypes = {
   name: PropTypes.string.isRequired,
-  label: PropTypes.string,
+  label: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   value: PropTypes.bool,
   error: PropTypes.string,
   onBlur: PropTypes.func,

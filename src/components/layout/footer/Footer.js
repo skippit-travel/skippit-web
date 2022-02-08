@@ -68,13 +68,13 @@ const Footer = ({ isAuthenticated, className, t }) => (
       <Grid item xs={12} sm={6}>
         <ul className="footerLinks">
           <li>
-            <Link href="/privacy">Privacy Policy</Link>
+            <Link href="/legal/privacy">Privacy Policy</Link>
           </li>
           <li>
-            <Link href="/legal">Legal</Link>
+            <Link href="/legal/terms">Terms & Conditions</Link>
           </li>
           <li>
-            <Link href="/cookies">Cookie Policy</Link>
+            <Link href="/legal/cookies">Cookie Policy</Link>
           </li>
           <li>
             <Link

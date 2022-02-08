@@ -178,7 +178,8 @@ export default {
   'auth.register.lastName': 'Last name',
   'auth.register.password': 'Password',
   'auth.register.passwordRepeat': 'Repeat password',
-  'auth.register.acceptTerms': 'Accept terms and conditions',
+  'auth.register.accept': 'Accept',
+  'auth.register.terms': 'terms and conditions',
   'auth.register.register': 'Register',
   'auth.register.409': 'There is already an account with this email',
   // Register Other

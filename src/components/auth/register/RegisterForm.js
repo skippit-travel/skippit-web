@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
+import Link from 'components/general/link/Link'
 import Button from 'components/general/button';
 import Alert from 'components/general/alert/Alert';
 import Typography from 'components/general/typography/Typography';
@@ -98,8 +99,7 @@ const RegisterForm = ({ title, errors, onSubmit, t }) => (
             />
             <FieldSC
               name="acceptTerms"
-              label={t('auth.register.acceptTerms')}
-              placeholder={t('auth.register.acceptTerms')}
+              label={<span>{t('auth.register.accept')} <Link href="/legal/terms">{t('auth.register.terms')}</Link></span>}
               variant="outlined"
               as={CheckboxField}
             />
