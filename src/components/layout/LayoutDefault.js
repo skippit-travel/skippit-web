@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import { useAuthenticated, logout } from 'auth';
+import { useAuthenticated } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
@@ -49,7 +49,6 @@ const LayoutDefault = ({ title, fullwidth, className, children }) => {
         <Header
           isAuthenticated={isAuthenticated}
           authorities={authorities}
-          onLogout={logout}
           t={t}
         />
       </HeaderContainerSC>

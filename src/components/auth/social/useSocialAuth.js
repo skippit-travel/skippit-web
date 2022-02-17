@@ -1,6 +1,8 @@
 import { useRouter } from 'next/router';
 import Role from 'auth/Role';
 import { Backend, ajaxService } from 'actions';
+import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import { facebookLogin } from 'auth/auth-actions';
 
 export default function useSocialAuth({ context = 'login', roles = [Role.USER] }) {
@@ -10,7 +12,15 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   // Facebook Login
   //
   function facebookSuccess(token) {
-    return facebookLogin({ roles, fbAccessToken: token });
+    return facebookLogin({ roles, fbAccessToken: token })
+      .then(res => {
+        if (res.status === HttpResponseCode.CREATED) {
+          router.push(ROUTES.REGISTER_PHOTO);
+        } else {
+          const { redirect, ...query } = router.query;
+          router.push({ pathname: redirect ?? ROUTES.HOME, query });
+        }
+      });
   }
 
   //

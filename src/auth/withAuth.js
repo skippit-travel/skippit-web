@@ -1,32 +1,38 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/router';
-import { useAuthorized } from 'auth';
+import ROUTES from 'utils/vars/routes';
+import AuthStatus from 'auth/AuthStatus';
+import { AuthUtils, useAuthenticated } from 'auth';
 
 function withAuth(AuthComponent, permissions = []) {
   return props => {
     const router = useRouter();
     const [ready, setReady] = useState(false);
     const [redirecting, setRedirecting] = useState(false);
-    const { initialized, isAuthenticated, isAuthorized } = useAuthorized(permissions);
+    const { status, initialized, isAuthenticated, authorities } = useAuthenticated();
+
+    const isAuthorized = useMemo(() => !permissions?.length || AuthUtils.checkPermissions(authorities, permissions), [authorities]);
 
     //
     // Do no rush to redirect if not authorized to view component
     // Wait for auth initialization before checks
     //
     useEffect(() => {
-      if (initialized && !isAuthenticated && router.pathname !== '/auth/login') {
-        // If not logged in, redirect to login page
-        // const logout = localStorage.getItem('logout');
-        // const query = !logout ? { redirect: router.pathname } : {};
+      // We don't want to do the checks when user initiated the logout action
+      if (AuthStatus.SIGNED_OUT === status) return;
+
+      // If not logged in, redirect to login page
+      if (initialized && !isAuthenticated && router.pathname !== ROUTES.AUTH_LOGIN) {
         setRedirecting(true);
-        router.push({ pathname: '/auth/login', query: { ...router.query, redirect: router.pathname } });
-      } else if (initialized && !isAuthorized && router.pathname !== '/') {
-        // If logged in but doesn't have valid permissions, redirect to home page
+        router.push({ pathname: ROUTES.AUTH_LOGIN, query: { ...router.query, redirect: router.pathname } });
+      }
+      // If logged in but doesn't have valid permissions, redirect to home page
+      else if (initialized && !isAuthorized && router.pathname !== ROUTES.HOME) {
         setRedirecting(true);
-        router.push({ pathname: '/' });
+        router.push({ pathname: ROUTES.HOME });
       }
       if (initialized) setReady(true);
-    }, [initialized, isAuthenticated, isAuthorized, router]);
+    }, [status, initialized, isAuthenticated, isAuthorized, router]);
 
     if (!ready || redirecting) return null;
     return (

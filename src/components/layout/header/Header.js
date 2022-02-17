@@ -4,7 +4,7 @@ import { Permission, PermissionShape } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import NextLink from 'next/link';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
-import Link from 'components/general/link/Link';
+import useLogout from 'auth/useLogout';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
@@ -77,7 +77,8 @@ const ShadowSC = styled.div`
   background-size: 1px 7px;
 `;
 
-const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
+const Header = ({ isAuthenticated, authorities, className, t }) => {
+  const logout = useLogout();
   const [modalVisibility, setModalVisibility] = useState(false);
 
   const handleSignupClick = () => {
@@ -92,7 +93,7 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
     <ContainerSC className={className}>
       <HeaderSC>
         <div className="header__logo">
-          <NextLink href="/">
+          <NextLink href={ROUTES.HOME}>
             Skippit
           </NextLink>
         </div>
@@ -153,7 +154,7 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
               && (
                 <UserMenuDropdown
                   authorities={authorities}
-                  onLogout={onLogout}
+                  onLogout={logout}
                   t={t}
                 />
               )
@@ -170,7 +171,6 @@ const Header = ({ isAuthenticated, authorities, onLogout, className, t }) => {
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,
   authorities: PropTypes.arrayOf(PermissionShape),
-  onLogout: PropTypes.func.isRequired,
   className: PropTypes.string,
   t: PropTypes.func.isRequired,
 };

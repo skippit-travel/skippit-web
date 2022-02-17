@@ -1,15 +1,14 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { accessToken, withAuthRedirect } from 'auth';
 import { Formik } from 'formik';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
-import { HttpResponseCode } from 'utils/vars/commons/http';
+import useLogin from 'auth/useLogin';
+import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
 import Button from 'components/general/button';
 import { TextField, PasswordField } from 'components/general/fields';
-import LayoutDefault from 'components/layout/LayoutDefault';
 import Alert from 'components/general/alert/Alert';
+import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
 import SocialDivider from 'components/auth/social/SocialDivider';
@@ -37,11 +36,6 @@ const ErrorSC = styled.div`
   margin-bottom: 1em;
 `;
 
-function doRedirect(router) {
-  const { redirect, ...query } = router.query;
-  router.push({ pathname: redirect ?? ROUTES.HOME, query });
-}
-
 function validate(values) {
   const errors = {};
   if (!values.username) errors.username = 'Please type your email!';
@@ -51,14 +45,13 @@ function validate(values) {
 
 function Login() {
   const { t } = useI18n();
-  const router = useRouter();
+  const login = useLogin();
   const [errors, setErrors] = useState(undefined);
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({});
 
   async function onSubmit(values) {
     try {
-      await accessToken(values.username, values.password);
-      doRedirect(router);
+      await login(values.username, values.password);
     } catch (err) {
       setErrors([err.response.status]);
     }
@@ -66,12 +59,7 @@ function Login() {
 
   async function onFacebookLogin(token) {
     try {
-      const res = await facebookSuccess(token);
-      if (res.status === HttpResponseCode.CREATED) {
-        router.push(ROUTES.REGISTER_PHOTO);
-      } else {
-        doRedirect(router);
-      }
+      await facebookSuccess(token);
     } catch (err) {
       setErrors(err.response.status);
     }
@@ -131,7 +119,7 @@ function Login() {
                     >
                       {t('auth.login.login')}
                     </Button>
-                    <Link href="/auth/forgot">Forgot password?</Link>
+                    <Link href={ROUTES.AUTH_FORGOT}>Forgot password?</Link>
                   </AuthFormActions>
                 </AuthForm>
               )
@@ -149,4 +137,4 @@ function Login() {
   );
 }
 
-export default withAuthRedirect(Login);
+export default withRedirectAuthenticated(Login);

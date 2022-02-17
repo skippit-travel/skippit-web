@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { register } from 'auth/auth-actions';
+import axios from 'axios';
 import ROUTES from 'utils/vars/routes';
+import Backend from 'actions/Backend';
+import AuthUtils from 'auth/AuthUtils';
 import { HttpResponseCode } from 'utils/vars/commons/http';
+import { loadingService } from 'components/general/loading';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
 
 export default function useRegister(roles) {
@@ -11,6 +14,7 @@ export default function useRegister(roles) {
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({ roles });
 
   function onSubmit(values, { setSubmitting }) {
+    loadingService.show();
     const submitValues = {
       roles,
       email: values.email,
@@ -20,8 +24,9 @@ export default function useRegister(roles) {
       passwordRepeat: values.passwordRepeat,
       acceptTerms: values.acceptTerms,
     };
-    register(submitValues)
+    return axios.post(Backend.REGISTER.url, submitValues)
       .then(res => {
+        AuthUtils.load(res.data);
         if (res.status === HttpResponseCode.CREATED) {
           router.push(ROUTES.REGISTER_PHOTO);
         }
@@ -33,7 +38,8 @@ export default function useRegister(roles) {
           setErrors([`auth.register.${err.response.status}`]);
         }
         setSubmitting(false);
-      });
+      })
+      .finally(() => loadingService.hide());
   }
 
   async function onFacebookLogin(token) {

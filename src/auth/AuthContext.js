@@ -1,7 +1,7 @@
 import React from 'react';
+import AuthStatus from 'auth/AuthStatus';
 
 export const InitialJwt = {
-  isAuthenticated: false,
   accessToken: null,
   expiration: null,
   authorities: [],
@@ -12,6 +12,7 @@ export const InitialIdToken = {
   username: null,
 };
 export const InitialAuth = {
+  status: AuthStatus.NOT_AUTHENTICATED,
   initialized: false,
   jwt: InitialJwt,
   idToken: InitialIdToken,

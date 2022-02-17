@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
-import { withAuthRedirect } from 'auth';
+import { withRedirectAuthenticated } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import { Formik } from 'formik';
 import Button from 'components/general/button';
@@ -104,4 +104,4 @@ function ForgotPasswordChangePage() {
   );
 }
 
-export default withAuthRedirect(ForgotPasswordChangePage);
+export default withRedirectAuthenticated(ForgotPasswordChangePage);

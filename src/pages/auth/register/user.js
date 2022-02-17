@@ -1,4 +1,4 @@
-import { withAuthRedirect } from 'auth';
+import { withRedirectAuthenticated } from 'auth';
 import useI18n from 'i18n/useI18n';
 import useRegister from 'hooks/auth/useRegister';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -37,4 +37,4 @@ const UserRegisterPage = () => {
   );
 };
 
-export default withAuthRedirect(UserRegisterPage);
+export default withRedirectAuthenticated(UserRegisterPage);

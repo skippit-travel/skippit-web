@@ -1,3 +1,4 @@
+import AuthStatus from 'auth/AuthStatus';
 import { decodeJwt } from 'auth/JwtUtils';
 import { InitialAuth } from 'auth/AuthContext';
 import { setAuthHeader } from 'utils/axios-utils';
@@ -22,7 +23,6 @@ class AuthService {
 		this.authorities = accessDecoded.authorities;
 
 		const jwt = {
-			isAuthenticated: !!this.accessToken,
 			accessToken: this.accessToken,
 			expiration: this.expiration,
 			authorities: this.authorities
@@ -35,22 +35,19 @@ class AuthService {
 		// Set jwt and id_token
 		this.setAuth(state => ({
 			initialized: true,
+			status: !!this.accessToken ? AuthStatus.AUTHENTICATED : AuthStatus.NOT_AUTHENTICATED,
 			jwt,
 			idToken: shouldLoadId ? auth.id_token : state.idToken,
 		}));
 	}
 
-	logout(notifyStorage = true) {
+	logout(status) {
 		this.accessToken = null;
 		this.expiration = null;
-		this.setAuth({ ...InitialAuth, initialized: true });
+		this.setAuth({ ...InitialAuth, status, initialized: true });
 
 		// Remove access_toke from axios headers
 		setAuthHeader(false);
-
-		if ( notifyStorage ) {
-			window.localStorage.setItem('logout', Date.now().toString());
-		}
 	}
 }
 
