@@ -24,7 +24,7 @@ const BusinessProfileFormLicence = ({ values, errors, onUpload, onDelete, setFie
     if (values.galleryPhotos.length) {
       setImages(values.galleryPhotos);
     }
-  }, [values.galleryPhotos.length]);
+  }, [values.galleryPhotos]);
 
   useEffect(() => {
     setFieldValue('galleryPhotos', images);
