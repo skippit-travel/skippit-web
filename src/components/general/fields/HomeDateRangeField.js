@@ -23,9 +23,6 @@ const FormikDateRange = ({ startName, endName, field, form, ...props }) => {
           form.setFieldValue(endName, endValue);
         }
       }}
-      onClose={() => {
-        props.onClose?.();
-      }}
     />
   );
 };
