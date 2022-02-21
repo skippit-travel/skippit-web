@@ -3,6 +3,7 @@ import TextField from "@mui/material/TextField";
 import DateRangePicker from "@mui/lab/DateRangePicker";
 import BorderSpacer from "components/general/BorderSpacer";
 import styled from "styled-components";
+import { useRef } from "react";
 
 const DateRangePickerSC = styled(DateRangePicker)`
   && {
@@ -57,51 +58,58 @@ const DateRangeInput = ({
   className,
   startName,
   endName,
-  onClose,
-}) => (
-  <DateRangePickerSC
-    startText="Check-in"
-    endText="Check-out"
-    value={value}
-    inputFormat="dd/MM/yyyy"
-    disablePast={disablePast}
-    shouldDisableDate={shouldDisableDate}
-    onBlur={onBlur}
-    onChange={onChange}
-    className={className}
-    renderInput={(startProps, endProps) => (
-      <RangeInputContainerSC>
-        <TextFieldSC
-          {...startProps}
-          name={startName}
-          variant={variant}
-          helperText={errors.start ?? ""}
-          autoComplete="off"
-          InputLabelProps={{
-            shrink: false,
-          }}
-          InputProps={{
-            onKeyDown: (e) => e.preventDefault()
-          }}
-        />
-        <BorderSpacer />
-        <TextFieldSC
-          {...endProps}
-          name={endName}
-          variant={variant}
-          helperText={errors.end ?? ""}
-          autoComplete="off"
-          InputLabelProps={{
-            shrink: false,
-          }}
-          InputProps={{
-            onKeyDown: (e) => e.preventDefault()
-          }}
-        />
-      </RangeInputContainerSC>
-    )}
-  />
-);
+}) => {
+  const startRef = useRef(null);
+  const endRef = useRef(null);
+
+  return (
+    <DateRangePickerSC
+      startText="Check-in"
+      endText="Check-out"
+      value={value}
+      inputFormat="dd/MM/yyyy"
+      disablePast={disablePast}
+      shouldDisableDate={shouldDisableDate}
+      onBlur={onBlur}
+      onChange={onChange}
+      className={className}
+      onClose={() => startRef.current.blur() || endRef.current.blur()}
+      renderInput={(startProps, endProps) => (
+        <RangeInputContainerSC>
+          <TextFieldSC
+            {...startProps}
+            name={startName}
+            variant={variant}
+            helperText={errors.start ?? ""}
+            autoComplete="off"
+            InputLabelProps={{
+              shrink: false,
+            }}
+            InputProps={{
+              onKeyDown: (e) => e.preventDefault(),
+            }}
+            inputRef={startRef}
+          />
+          <BorderSpacer />
+          <TextFieldSC
+            {...endProps}
+            name={endName}
+            variant={variant}
+            helperText={errors.end ?? ""}
+            autoComplete="off"
+            InputLabelProps={{
+              shrink: false,
+            }}
+            InputProps={{
+              onKeyDown: (e) => e.preventDefault(),
+            }}
+            inputRef={endRef}
+          />
+        </RangeInputContainerSC>
+      )}
+    />
+  );
+};
 
 DateRangeInput.propTypes = {
   value: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
