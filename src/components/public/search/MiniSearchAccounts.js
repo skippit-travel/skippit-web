@@ -109,7 +109,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
     return errors;
   };
 
-  const [isDateOpen, setDateOpen] = useState(false);
   const [locationValue, setLocationValue] = useState('');
   const [licenseValue, setLicenseValue] = useState('');
 
@@ -149,9 +148,6 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                   startLabel={t('public.search.filters.check-in')}
                   endLabel={t('public.search.filters.check-out')}
                   disablePast
-                  open={isDateOpen}
-                  onOpen={() => setDateOpen(true)}
-                  onClose={() => setDateOpen(false)}
                 />
                 {
                   locations?.length > 0 && (
