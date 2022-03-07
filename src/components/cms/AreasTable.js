@@ -107,6 +107,13 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       Filter: () => null,
     },
     {
+      Header: 'Order',
+      accessor: 'order',
+      Cell: renderEditable,
+      Filter: () => null,
+      width: 100,
+    },
+    {
       Header: 'Is Port',
       accessor: 'isPort',
       Cell: renderIsPort,
