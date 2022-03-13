@@ -5,20 +5,27 @@ import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   min-height: 100vh;
-  padding: ${props => props.theme.space.xlarge};
+  display: flex;
+  flex-direction: column-reverse;
   ${(props) => props.theme.breakpoints.desktop`
     display: flex;
     align-items: center;
+    flex-direction: row;
   `}
 `;
 const OtherDescriptionSC = styled(OtherDescription)`
-  flex-basis: 0;
-  flex-grow: 1;
+  background-image:url("/img/landing_bg.webp");
+  background-position: center center;
+  background-size: cover;
+  height: 100vh;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  flex-direction: column;
 `;
 const OtherFormSC = styled(OtherForm)`
-  flex-basis: 0;
-  flex-grow: 1;
-`
+  flex: 1;
+`;
 
 const RegisterOther = () => {
 
