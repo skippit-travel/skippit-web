@@ -43,7 +43,7 @@ const OtherForm = ({ onSubmit, className }) => {
                 name="accountTypes"
                 // label={t('auth.register.other.types')}
                 label={t('auth.register.other.types.placeholder')}
-                options={AccountTypeOptions}
+                options={AccountTypeOptions.map(option => ({ ...option, label: t(option.label) }))}
                 labelProp="label"
                 valueProp="value"
                 multiple

@@ -14,7 +14,7 @@ export default {
   // Account Types
   [AccountType.SKIPPER]: 'Skipper',
   [AccountType.DECKHAND]: 'Deckhand',
-  [AccountType.HOSTESS]: 'Hostess',
+  [AccountType.HOSTESS]: 'Host/Hostess',
   [AccountType.COOK]: 'Cook',
   // Licence Types
   [LicenceType.SAILBOAT]: 'Sailboat',
