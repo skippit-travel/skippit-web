@@ -16,6 +16,7 @@ export default {
   [AccountType.DECKHAND]: 'Deckhand',
   [AccountType.HOSTESS]: 'Host/Hostess',
   [AccountType.COOK]: 'Cook',
+  [AccountType.OTHER]: 'Other/Customer',
   // Licence Types
   [LicenceType.SAILBOAT]: 'Sailboat',
   [LicenceType.POWERBOAT]: 'Motorboat',
