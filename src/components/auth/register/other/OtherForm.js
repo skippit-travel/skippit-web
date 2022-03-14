@@ -43,7 +43,7 @@ const OtherForm = ({ onSubmit, className }) => {
                 name="accountTypes"
                 // label={t('auth.register.other.types')}
                 label={t('auth.register.other.types.placeholder')}
-                options={AccountTypeOptions.filter(type => type.value !== AccountType.SKIPPER)}
+                options={AccountTypeOptions}
                 labelProp="label"
                 valueProp="value"
                 multiple
