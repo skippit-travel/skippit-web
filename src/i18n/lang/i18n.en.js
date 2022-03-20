@@ -195,6 +195,9 @@ export default {
   'auth.register.other.email': 'Email',
   'auth.register.other.types.placeholder': 'Select the accounts your interested in',
   'auth.register.other.submit': 'Keep me updated',
+  'auth.register.other.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
+  'auth.register.other.400': 'Something went wrong',
+  'auth.register.other.409': 'You have already registered your interest!',
   // Login
   'auth.login.title': 'Login',
   'auth.login.email': 'Email',

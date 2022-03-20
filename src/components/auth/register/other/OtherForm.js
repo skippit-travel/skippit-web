@@ -25,7 +25,7 @@ const InitialValues = {
   accountTypes: [],
 };
 
-const OtherForm = ({ onSubmit, className }) => {
+const OtherForm = ({ onSubmit, className, validate, children }) => {
   const { t } = useI18n();
   return (
     <ContainerSC className={className}>
@@ -35,6 +35,7 @@ const OtherForm = ({ onSubmit, className }) => {
       <Formik
         initialValues={InitialValues}
         onSubmit={onSubmit}
+        validate={validate}
       >
         {
           () => (
@@ -71,6 +72,7 @@ const OtherForm = ({ onSubmit, className }) => {
           )
         }
       </Formik>
+      {children}
     </ContainerSC>
   );
 };
