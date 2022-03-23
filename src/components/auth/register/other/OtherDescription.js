@@ -5,7 +5,6 @@ import styled from "styled-components";
 
 const ContainerSC = styled.div`
   padding: ${(props) => props.theme.space.xlarge};
-  background-color: red;
 `;
 const TypographySC = styled(Typography)`
   &:not(:last-child) {
