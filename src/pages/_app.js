@@ -12,7 +12,7 @@ import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';
-
+import GoogleAnalytics from 'components/settings/GoogleAnalytics';
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
   const auth = useInitializeAuth();
@@ -46,6 +46,7 @@ export default function App({ Component, pageProps }) {
           </ThemeProvider>
         </AuthContext.Provider>
       </I18nContext.Provider>
+      <GoogleAnalytics />
     </>
   );
 }

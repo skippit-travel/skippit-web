@@ -4,3 +4,4 @@ export const FacebookAppId = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_APP_ID;
 export const FacebookAPIVersion = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_API_VERSION;
 export const FacebookSDKLanguage = process.env.NEXT_PUBLIC_SOCIAL_FACEBOOK_SDK_LANGUAGE;
 export const HomeLandingPageMode = process.env.NEXT_PUBLIC_HOME_LANDING_PAGE_MODE === 'true';
+export const GoogleAnalyticsId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS;
