@@ -16,8 +16,6 @@ const GoogleAnalytics = () => {
     }
   }, [router.events]);
 
-  console.log("is google analytics active: " + GoogleAnalyticsActive);
-
   if (!GoogleAnalyticsActive) return null;
   return (
     <>
