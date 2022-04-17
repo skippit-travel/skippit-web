@@ -1,5 +1,6 @@
 import { Backend, ajaxService } from "actions";
 import { useState } from "react";
+import Head from 'next/head';
 import OtherDescription from "components/auth/register/other/OtherDescription";
 import OtherForm from "components/auth/register/other/OtherForm";
 import styled from "styled-components";
@@ -67,6 +68,9 @@ const RegisterOther = () => {
 
   return (
     <ContainerSC>
+      <Head>
+        <title>Skippit</title>
+      </Head>
       <OtherDescriptionSC />
       {success ? (
         <SuccessMessageSC key="success" severity="success">
