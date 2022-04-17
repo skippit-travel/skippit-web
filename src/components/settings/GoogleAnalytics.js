@@ -1,19 +1,24 @@
 import { useEffect } from "react";
 import { useRouter } from 'next/router'
 import Script from "next/script";
-import { GoogleAnalyticsId } from "utils/env-vars";
+import { GoogleAnalyticsActive, GoogleAnalyticsId } from "utils/env-vars";
 import { pageview } from 'utils/gtm';
 
 const GoogleAnalytics = () => {
   const router = useRouter();
 
   useEffect(() => {
-    router.events.on('routeChangeComplete', pageview)
-    return () => {
-      router.events.off('routeChangeComplete', pageview)
+    if (GoogleAnalyticsActive) {
+      router.events.on('routeChangeComplete', pageview)
+      return () => {
+        router.events.off('routeChangeComplete', pageview)
+      }
     }
-  }, [router.events])
+  }, [router.events]);
 
+  console.log("is google analytics active: " + GoogleAnalyticsActive);
+
+  if (!GoogleAnalyticsActive) return null;
   return (
     <>
       <Script
