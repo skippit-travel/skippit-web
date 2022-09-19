@@ -41,6 +41,13 @@ const ProfilesTable = ({ data }) => {
       style: { justifyContent: 'space-evenly' },
       Filter: () => null,
     },
+    {
+      Header: 'Newsletter Type',
+      accessor: 'type',
+      width: 300,
+      style: { justifyContent: 'space-evenly' },
+      Filter: () => null,
+    }
   ];
 
   return (
