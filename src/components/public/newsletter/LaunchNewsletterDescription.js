@@ -1,7 +1,7 @@
-import PropTypes from "prop-types";
-import useI18n from "i18n/useI18n";
-import Typography from "components/general/typography/Typography";
-import styled from "styled-components";
+import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
+import Typography from 'components/general/typography/Typography';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   padding: ${(props) => props.theme.space.xlarge};
@@ -19,7 +19,7 @@ const BackgroundShareSC = styled.div`
   box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
 `;
 
-const OtherDescription = ({ className }) => {
+const LaunchNewsletterDescription = ({ className }) => {
   const { t } = useI18n();
   return (
     <ContainerSC className={className}>
@@ -73,8 +73,8 @@ const OtherDescription = ({ className }) => {
   );
 };
 
-OtherDescription.propTypes = {
+LaunchNewsletterDescription.propTypes = {
   className: PropTypes.string,
 };
 
-export default OtherDescription;
+export default LaunchNewsletterDescription;

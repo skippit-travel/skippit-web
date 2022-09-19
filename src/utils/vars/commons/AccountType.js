@@ -3,10 +3,11 @@ const AccountType = {
   DECKHAND: 'DECKHAND',
   HOSTESS: 'HOSTESS',
   COOK: 'COOK',
+  CLIENT: 'CLIENT',
   OTHER: 'OTHER',
 };
 
-export const AccountTypeOptions = [
+export const AccountTypeBusinessOptions = [
   { label: AccountType.SKIPPER, value: AccountType.SKIPPER },
   { label: AccountType.DECKHAND, value: AccountType.DECKHAND },
   { label: AccountType.HOSTESS, value: AccountType.HOSTESS },

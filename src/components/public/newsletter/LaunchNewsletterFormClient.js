@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { Formik, Form } from 'formik';
 import useI18n from 'i18n/useI18n';
-import AccountType, { AccountTypeOptions } from 'utils/vars/commons/AccountType';
+import AccountType from 'utils/vars/commons/AccountType';
 import Button from 'components/general/button';
+import { TextField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
-import { TextField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const ContainerSC = styled.div`
@@ -22,15 +22,15 @@ const FieldSC = styled.div`
 
 const InitialValues = {
   email: '',
-  accountTypes: [],
+  accountTypes: [AccountType.CLIENT],
 };
 
-const OtherForm = ({ onSubmit, className, validate, children }) => {
+const LaunchNewsletterFormClient = ({ onSubmit, className, validate, children }) => {
   const { t } = useI18n();
   return (
     <ContainerSC className={className}>
       <DescriptionSC color="inherit" align="center" variant="h5">
-        {t('auth.register.form.description')}
+        {t('newsletter.launch.client.form.title')}
       </DescriptionSC>
       <Formik
         initialValues={InitialValues}
@@ -41,20 +41,10 @@ const OtherForm = ({ onSubmit, className, validate, children }) => {
           () => (
             <Form>
               <FieldSC
-                name="accountTypes"
-                // label={t('auth.register.other.types')}
-                label={t('auth.register.other.types.placeholder')}
-                options={AccountTypeOptions.map(option => ({ ...option, label: t(option.label) }))}
-                labelProp="label"
-                valueProp="value"
-                multiple
-                as={SelectField}
-              />
-              <FieldSC
                 type="email"
                 name="email"
-                label={t('auth.register.other.email')}
-                // placeholder={t('auth.register.other.email')}
+                label={t('newsletter.launch.client.form.email')}
+                // placeholder={t(newsletter.launch.client.form.email)}
                 variant="outlined"
                 as={TextField}
               />
@@ -66,7 +56,7 @@ const OtherForm = ({ onSubmit, className, validate, children }) => {
                 fullWidth
                 // disabled={isSubmitting}
               >
-                {t('auth.register.other.submit')}
+                {t('newsletter.launch.client.form.submit')}
               </Button>
             </Form>
           )
@@ -77,9 +67,9 @@ const OtherForm = ({ onSubmit, className, validate, children }) => {
   );
 };
 
-OtherForm.propTypes = {
+LaunchNewsletterFormClient.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   className: PropTypes.string,
 };
 
-export default OtherForm;
+export default LaunchNewsletterFormClient;

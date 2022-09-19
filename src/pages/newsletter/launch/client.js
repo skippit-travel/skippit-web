@@ -1,11 +1,11 @@
-import { Backend, ajaxService } from "actions";
-import { useState } from "react";
+import { useState } from 'react';
+import { Backend, ajaxService } from 'actions';
 import Head from 'next/head';
-import OtherDescription from "components/auth/register/other/OtherDescription";
-import OtherForm from "components/auth/register/other/OtherForm";
-import styled from "styled-components";
-import Alert from "components/general/alert/Alert";
-import useI18n from "i18n/useI18n";
+import useI18n from 'i18n/useI18n';
+import Alert from 'components/general/alert/Alert';
+import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
+import LaunchNewsletterFormClient from 'components/public/newsletter/LaunchNewsletterFormClient';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   min-height: 100vh;
@@ -17,7 +17,7 @@ const ContainerSC = styled.div`
     flex-direction: row;
   `}
 `;
-const OtherDescriptionSC = styled(OtherDescription)`
+const DescriptionSC = styled(LaunchNewsletterDescription)`
   background-image: url("/img/landing_bg.webp");
   background-position: center center;
   background-size: cover;
@@ -27,7 +27,7 @@ const OtherDescriptionSC = styled(OtherDescription)`
   justify-content: center;
   flex-direction: column;
 `;
-const OtherFormSC = styled(OtherForm)`
+const FormSC = styled(LaunchNewsletterFormClient)`
   flex: 1;
 `;
 
@@ -40,22 +40,21 @@ const SuccessMessageSC = styled(Alert)`
   margin: 2em 1em;
 `;
 
-const RegisterOther = () => {
+const validate = (values) => {
+  const errors = {};
+
+  if (!values.email) {
+    errors.email = "Please type your email!";
+  }
+
+  return errors;
+};
+
+
+const LaunchNewsletterClientPage = () => {
   const { t } = useI18n();
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
-
-  const validate = (values) => {
-    const errors = {};
-
-    if (!values.accountTypes.length) {
-      errors.accountTypes = "Please choose at least one account type!";
-    } else if (!values.email) {
-      errors.email = "Please type your email!";
-    }
-
-    return errors;
-  };
 
   const onSubmit = async (values) => {
     try {
@@ -71,24 +70,24 @@ const RegisterOther = () => {
       <Head>
         <title>Skippit</title>
       </Head>
-      <OtherDescriptionSC />
+      <DescriptionSC />
       {success ? (
         <SuccessMessageSC key="success" severity="success">
-          {t("auth.register.other.success")}
+          {t("newsletter.launch.client.form.success")}
         </SuccessMessageSC>
       ) : (
-        <OtherFormSC onSubmit={onSubmit} validate={validate}>
+        <FormSC onSubmit={onSubmit} validate={validate}>
           <ErrorsSC>
             {error && (
               <Alert key={error} severity="error">
-                {t(`auth.register.other.${error}`)}
+                {t(`newsletter.launch.client.form.${error}`)}
               </Alert>
             )}
           </ErrorsSC>
-        </OtherFormSC>
+        </FormSC>
       )}
     </ContainerSC>
   );
 };
 
-export default RegisterOther;
+export default LaunchNewsletterClientPage;

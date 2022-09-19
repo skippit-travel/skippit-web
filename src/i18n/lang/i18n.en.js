@@ -183,21 +183,6 @@ export default {
   'auth.register.terms': 'terms and conditions',
   'auth.register.register': 'Register',
   'auth.register.409': 'There is already an account with this email',
-  // Register Other
-  'auth.register.deckhand.title': 'Deckhand',
-  'auth.register.deckhand.description': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'auth.register.hostess.title': 'Host/Hostess',
-  'auth.register.hostess.description': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'auth.register.cook.title': 'Cook',
-  'auth.register.cook.description': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'auth.register.form.description': 'Give us your email to stay updated of our progress!',
-  'auth.register.other.types': 'Account Type',
-  'auth.register.other.email': 'Email',
-  'auth.register.other.types.placeholder': 'Select the accounts your interested in',
-  'auth.register.other.submit': 'Keep me updated',
-  'auth.register.other.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
-  'auth.register.other.400': 'Something went wrong',
-  'auth.register.other.409': 'You have already registered your interest!',
   // Login
   'auth.login.title': 'Login',
   'auth.login.email': 'Email',
@@ -406,6 +391,21 @@ export default {
   //
   'newsletter.unsubscribe.success.title': 'Your email has been successfully deleted from our databases',
   'newsletter.unsubscribe.not-found.title': 'Could not find anything to delete',
+  // Launch Newsletter
+  'newsletter.launch.business.form.title': 'Give us your email to stay updated of our progress!',
+  'newsletter.launch.business.form.types': 'Account Type',
+  'newsletter.launch.business.form.types.placeholder': 'Select the accounts your interested in',
+  'newsletter.launch.business.form.email': 'Email',
+  'newsletter.launch.business.form.submit': 'Keep me updated',
+  'newsletter.launch.business.form.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
+  'newsletter.launch.business.form.400': 'Something went wrong',
+  'newsletter.launch.business.form.409': 'You have already registered your interest!',
+  'newsletter.launch.client.form.title': 'Give us your email to stay updated of our progress!',
+  'newsletter.launch.client.form.email': 'Email',
+  'newsletter.launch.client.form.submit': 'Keep me updated',
+  'newsletter.launch.client.form.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
+  'newsletter.launch.client.form.400': 'Something went wrong',
+  'newsletter.launch.client.form.409': 'You have already registered your interest!',
 
   //
   // Legal
