@@ -51,21 +51,27 @@ const DeleteItemSC = styled.button`
 `;
 
 const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) => {
-  const { firstMonth, onChangeMonth, selectMonth, clearMonth } = useAvailabilityItem(items, disabledDays, onDayChange);
+  const {
+    activeMonth,
+    onChangeActiveMonth,
+    selectActiveMonth,
+    clearActiveMonth
+  } = useAvailabilityItem(items, disabledDays, onDayChange);
+
   return (
     <AvailabilityItemSC>
       <SelectDay
         value={items}
-        month={firstMonth}
+        month={activeMonth}
         onDayChange={onDayChange}
         disabledDays={disabledDays}
-        onMonthChange={onChangeMonth}
+        onMonthChange={onChangeActiveMonth}
       />
       <AvailabilityItemRightSC>
         <ButtonSC
           type="button"
           variant="outlined"
-          onClick={selectMonth}
+          onClick={selectActiveMonth}
         >
           Select Month
         </ButtonSC>
@@ -73,7 +79,7 @@ const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) 
           type="button"
           variant="outlined"
           color="error"
-          onClick={clearMonth}
+          onClick={clearActiveMonth}
         >
           Clear Month
         </ButtonSC>

@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import TextField from "@mui/material/TextField";
-import DateRangePicker from "@mui/lab/DateRangePicker";
+import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import BorderSpacer from "components/general/BorderSpacer";
 import styled from "styled-components";
 import { useRef } from "react";

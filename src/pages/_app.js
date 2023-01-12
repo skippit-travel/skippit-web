@@ -4,15 +4,15 @@ import Head from 'next/head';
 import AuthContext from 'auth/AuthContext';
 import I18nContext from 'i18n/i18n-context';
 import { useInitializeAuth } from 'auth';
-import gbLocale from 'date-fns/locale/en-GB';
 import useInitializeI18n from 'i18n/useInitializeI18n';
-import DateFnsAdapter from '@mui/lab/AdapterDateFns';
-import LocalizationProvider from '@mui/lab/LocalizationProvider';
+import { LocalizationProvider } from '@mui/x-date-pickers';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import theme from 'styles/theme';
 import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
+
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
   const auth = useInitializeAuth();
@@ -38,7 +38,7 @@ export default function App({ Component, pageProps }) {
       <I18nContext.Provider value={i18n}>
         <AuthContext.Provider value={auth}>
           <ThemeProvider theme={theme}>
-            <LocalizationProvider dateAdapter={DateFnsAdapter} locale={gbLocale}>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
               <GlobalStyle />
               <Component {...pageProps} />
               <Loading />

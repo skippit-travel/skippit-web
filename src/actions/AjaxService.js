@@ -1,5 +1,4 @@
 import axios from 'axios';
-import qs from 'query-string';
 import { AuthUtils } from 'auth';
 import { refreshToken } from 'auth/auth-actions';
 import { loadingService } from 'components/general/loading';
@@ -21,7 +20,6 @@ class AjaxService {
       ...config,
       url: `${url}${pathParam}`,
       params: queryParams,
-      paramsSerializer: p => qs.stringify(p),
       headers: { 'Content-Type': config.contentType ?? 'application/json' },
     };
 

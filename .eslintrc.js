@@ -27,7 +27,8 @@ module.exports = {
     'react/react-in-jsx-scope': [0],
     'react/jsx-props-no-spreading': [0],
     'react/jsx-filename-extension': [1, { extensions: ['.js', '.jsx'] }],
-    'max-len': ['error', { code: 140 }],
+    // 'max-len': ['error', { code: 140 }],
+    'max-len': "off",
   },
   settings: {
     'import/resolver': {

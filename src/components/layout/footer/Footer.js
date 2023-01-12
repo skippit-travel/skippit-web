@@ -83,7 +83,7 @@ const Footer = ({ isAuthenticated, className, t }) => (
                   ? ROUTES.REGISTER_SKIPPER
                   : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
               }
-            >
+              legacyBehavior>
               {t('header.become.skipper')}
             </Link>
           </li>

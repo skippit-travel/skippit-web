@@ -75,7 +75,7 @@ app
       // })
     }
 
-    if (proxy === 'liveAPI') {
+    if (proxy === 'stag') {
       const { createProxyMiddleware } = require('http-proxy-middleware');
       server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(liveAPI));
     }

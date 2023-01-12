@@ -135,7 +135,7 @@ const Header = ({ isAuthenticated, authorities, className, t }) => {
               && (
                 <>
                   <MenuItem>
-                    <NextLink href={ROUTES.AUTH_LOGIN} passHref>
+                    <NextLink href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
                       <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
                         {t('header.login')}
                       </Button>

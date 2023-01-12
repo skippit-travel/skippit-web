@@ -1,5 +1,6 @@
-import formatFns from 'date-fns/format';
-import compareAscFns from 'date-fns/compareAsc';
+import { format, compareAsc, isBefore } from 'date-fns'
+
+export { format, isBefore, compareAsc };
 
 export function now() {
   const dateNow = new Date();
@@ -11,14 +12,6 @@ export function getDate(date) {
   const dateLocal = new Date(date);
   dateLocal.setHours(12, 0, 0, 0);
   return dateLocal;
-}
-
-export function format(date, formatStr, options) {
-  return formatFns(date, formatStr, options);
-}
-
-export function compareAsc(dateLeft, dateRight) {
-  return compareAscFns(dateLeft, dateRight);
 }
 
 export function equalDate(date1, date2) {
@@ -69,9 +62,15 @@ export function getDateRangeExclusive(startDate, stopDate) {
 }
 
 export function getMonthDates(month, year) {
+  if (month < new Date().getMonth()) return [];
+
   const firstOfMonth = new Date();
   const lastOfMonth = new Date();
-  firstOfMonth.setFullYear(year, month, 1);
+
+  if (month !== new Date().getMonth()) {
+    // Only set the first of the month, if we're not in the current month
+    firstOfMonth.setFullYear(year, month, 1);
+  }
   lastOfMonth.setFullYear(year, month + 1, 0);
   return getDateRangeInclusive(firstOfMonth, lastOfMonth);
 }
@@ -81,3 +80,5 @@ export function getMaxAllowedBirth() {
   maxBirth.setFullYear(maxBirth.getFullYear() - 18);
   return maxBirth;
 }
+
+

@@ -1,9 +1,8 @@
 import React, { PureComponent } from 'react';
-import compareAsc from 'date-fns/compareAsc';
-import DayPicker, { DateUtils } from 'react-day-picker';
+import { isBefore, compareAsc } from 'utils/date';
+import DayPicker from 'react-day-picker';
 import { DateUtils as DateUtilsCustom } from 'utils';
-
-import 'react-day-picker/lib/style.css';
+import 'react-day-picker/dist/style.css';
 import 'scss/general/date/select-day-range.scss';
 
 const InitialState = {
@@ -13,7 +12,7 @@ const InitialState = {
 };
 
 function isSelectingFirstDay(from, to, day) {
-	const isBeforeFirstDay = from && DateUtils.isDayBefore(day, from);
+	const isBeforeFirstDay = from && isBefore(day, from);
 	const isRangeSelected = from && to;
 	return !from || isBeforeFirstDay || isRangeSelected;
 }

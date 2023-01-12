@@ -2,6 +2,7 @@ import React from 'react';
 import { dummyFunc } from 'stories/helpers';
 import Header from 'components/layout/header/Header';
 
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   title: 'Layout/Default/Header',
   component: Header,

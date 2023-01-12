@@ -5,6 +5,7 @@ import AuthStatus from 'auth/AuthStatus';
 import { AuthUtils, useAuthenticated } from 'auth';
 
 function withAuth(AuthComponent, permissions = []) {
+  // eslint-disable-next-line react/display-name
   return props => {
     const router = useRouter();
     const [ready, setReady] = useState(false);

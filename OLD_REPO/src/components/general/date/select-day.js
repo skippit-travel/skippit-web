@@ -1,7 +1,7 @@
-import 'react-day-picker/lib/style.css';
 import React, { PureComponent } from 'react';
 import DayPicker from 'react-day-picker';
 import { DateUtils } from 'utils';
+import 'react-day-picker/dist/style.css';
 
 class SelectDay extends PureComponent {
 

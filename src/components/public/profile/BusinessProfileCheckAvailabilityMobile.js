@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { format, equalDate } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import Button from 'components/general/button';
-import DateRangePicker from '@mui/lab/DateRangePicker';
+import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
 const CheckAvailabilitySC = styled.div`

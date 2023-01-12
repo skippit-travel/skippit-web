@@ -1,6 +1,7 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 
+// eslint-disable-next-line import/no-anonymous-default-export
 export default {
   //
   // General

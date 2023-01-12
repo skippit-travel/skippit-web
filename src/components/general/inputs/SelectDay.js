@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { useCallback } from 'react';
-import DayPicker from 'react-day-picker';
+import { DayPicker } from 'react-day-picker';
 import { now, equalDate } from 'utils/date';
-import 'react-day-picker/lib/style.css';
+import 'react-day-picker/dist/style.css';
 
-const SelectDay = ({ value, month, disabledDays, onDayChange, onMonthChange }) => {
+const SelectDay = ({ value, month, defaultMonth, disabledDays, onDayChange, onMonthChange }) => {
 
   const onDayClick = useCallback(() => (day, modifiers = {}) => {
     if (modifiers.disabled) return;
@@ -23,8 +23,9 @@ const SelectDay = ({ value, month, disabledDays, onDayChange, onMonthChange }) =
       firstDayOfWeek={6}
       modifiers={{ today: '' }}
       month={month ?? now()}
-      selectedDays={(value?.map(v => new Date(v.date))) ?? []}
-      disabledDays={[
+      defaultMonth={defaultMonth}
+      selected={(value?.map(v => new Date(v.date))) ?? []}
+      disabled={[
         {
           before: new Date(),
         },

@@ -11,5 +11,5 @@ export default function useRedirectAuthenticated() {
       const { from } = router.query;
       router.push(from ?? '/');
     }
-  }, [isAuthenticated]);
+  }, [router, isAuthenticated]);
 }

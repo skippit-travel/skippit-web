@@ -21,15 +21,15 @@ const InitialValuesDefaults = {
 const BusinessProfileListingAvailabilitiesPage = () => {
   const { t } = useI18n();
   const isMounted = useRef(true);
-  const [config, setConfig] = useState(InitialValuesDefaults);
+  const [config, setConfig] = useState(undefined);
 
   async function fetchData() {
     const res = await ajaxService.get(Backend.AVAILABILITIES);
     if (isMounted.current) {
-      setConfig(state => ({
-        ...cloneDeep(state),
+      setConfig({
+        ...InitialValuesDefaults,
         ...transformAvailabilityConfig(res.data),
-      }));
+      });
     }
   }
 
