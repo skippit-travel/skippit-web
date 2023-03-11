@@ -5,18 +5,17 @@ export default class Backend {
 	//
 	// AUTH
 	//
-  static REGISTER																			= { url: `${Globals.OAUTH_URL}/register` };
-  static REGISTER_CONFIRM															= { url: `${Globals.OAUTH_URL}/confirm` };
-  static TOKEN																				= { url: `${Globals.OAUTH_URL}/token` };
-  static TOKEN_REVOKE 																= { url: `${Globals.OAUTH_URL}/token/revoke` };
-  static FORGOT_PASSWORD															= { url: `${Globals.OAUTH_URL}/forgot` };
-  static OAUTH_FACEBOOK		  													= { url: `${Globals.OAUTH_URL}/facebook` };
-  static OAUTH_TWITTER		  													= { url: `${Globals.OAUTH_URL}/twitter` };
-  static OAUTH_TWITTER_URL  													= { url: `${Globals.OAUTH_URL}/twitter/url` };
-  static OAUTH_GOOGLE 		  													= { url: `${Globals.OAUTH_URL}/google` };
-  static OAUTH_GOOGLE_URL	  													= { url: `${Globals.OAUTH_URL}/google/url` };
-
-  static NEWSLETTER	  													      = { url: `${Globals.API_URL}/newsletter` };
+  static AUTHENTICATION_TOKEN													= { url: `${Globals.AUTHENTICATION_URL}/token` };
+  static AUTHENTICATION_REFRESH 											= { url: `${Globals.AUTHENTICATION_URL}/refresh` };
+  static AUTHENTICATION_REVOKE   											= { url: `${Globals.AUTHENTICATION_URL}/revoke` };
+  static AUTHENTICATION_REGISTER											= { url: `${Globals.AUTHENTICATION_URL}/register` };
+  static AUTHENTICATION_REGISTER_CONFIRM              = { url: `${Globals.AUTHENTICATION_URL}/confirm` };
+  static AUTHENTICATION_FORGOT_PASSWORD								= { url: `${Globals.AUTHENTICATION_URL}/forgot` };
+  static AUTHENTICATION_FACEBOOK											= { url: `${Globals.AUTHENTICATION_URL}/facebook` };
+  static AUTHENTICATION_TWITTER		  									= { url: `${Globals.AUTHENTICATION_URL}/twitter` };
+  static AUTHENTICATION_TWITTER_URL  									= { url: `${Globals.AUTHENTICATION_URL}/twitter/url` };
+  static AUTHENTICATION_GOOGLE 		  									= { url: `${Globals.AUTHENTICATION_URL}/google` };
+  static AUTHENTICATION_GOOGLE_URL	  								= { url: `${Globals.AUTHENTICATION_URL}/google/url` };
 
 	//
 	// CMS
@@ -49,6 +48,7 @@ export default class Backend {
   // GENERAL
   //
   static MEDIA          											        = { url: `${Globals.API_URL}/media` };
+  static NEWSLETTER	  													      = { url: `${Globals.API_URL}/newsletter` };
 
   //
   // SETTINGS

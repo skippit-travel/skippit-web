@@ -45,7 +45,7 @@ function ForgotPasswordChangePage() {
 
   const onSubmit = useCallback((values) => {
     const { token } = router.query;
-    ajaxService.put(Backend.FORGOT_PASSWORD, { token, ...values })
+    ajaxService.put(Backend.AUTHENTICATION_FORGOT_PASSWORD, { token, ...values })
       .then(() => setSuccess(true));
   }, [router.query]);
 

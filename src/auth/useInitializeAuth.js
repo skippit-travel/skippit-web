@@ -11,16 +11,14 @@ export default function useInitializeAuth() {
   // Initialize authentication in first land
   //
   useEffect(() => {
+
     // Initialize AuthService
     AuthUtils.service = new AuthService(setAuth);
 
     // Try refresh token in case we have an active one
     AuthUtils.refreshPromise = refreshToken()
-      .finally(() => {
-        AuthUtils.refreshPromise = null;
-      });
 
-    // Add listener to localStorage to trigger logout in the non active tabs
+    // Add listener to localStorage to trigger logout in the non-active tabs
     const syncLogout = event => {
       if (event.key === 'logout') {
         // We only logout with status AuthStatus.SIGNED_OUT in the active tab, where the user did the action

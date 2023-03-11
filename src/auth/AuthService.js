@@ -1,5 +1,4 @@
 import AuthStatus from 'auth/AuthStatus';
-import { decodeJwt } from 'auth/JwtUtils';
 import { InitialAuth } from 'auth/AuthContext';
 import { setAuthHeader } from 'utils/axios-utils';
 
@@ -12,24 +11,12 @@ class AuthService {
 		this.setAuth = setAuth;
 	}
 
-	load(auth, config = {}) {
-		if ( !auth ) return;
-		const { shouldLoadId = true } = config;
+	load(jwt, idToken) {
 
 		// Save in memory access_token and refresh_token
-		const accessDecoded = decodeJwt(auth.access_token);
-		this.accessToken = auth.access_token;
-		this.expiration = accessDecoded.exp;
-		this.authorities = accessDecoded.authorities;
-
-		const jwt = {
-			accessToken: this.accessToken,
-			expiration: this.expiration,
-			authorities: this.authorities
-		};
-
-		// Set access_token to axios headers
-		setAuthHeader(this.accessToken);
+		this.accessToken = jwt.accessToken;
+		this.expiration = jwt.expiration;
+		this.authorities = jwt.authorities;
 
 		// Make sure to call the context setters last because they will trigger re-renders
 		// Set jwt and id_token
@@ -37,7 +24,7 @@ class AuthService {
 			initialized: true,
 			status: !!this.accessToken ? AuthStatus.AUTHENTICATED : AuthStatus.NOT_AUTHENTICATED,
 			jwt,
-			idToken: shouldLoadId ? auth.id_token : state.idToken,
+			idToken: idToken ?? state.idToken,
 		}));
 	}
 

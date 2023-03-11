@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
-import { AuthUtils, withAuth } from 'auth';
+import { withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import EditName from 'components/settings/personal/EditName';
@@ -22,8 +22,7 @@ const PersonalSettingsPage = () => {
       .then(res => setSettings(res.data));
   }, []);
 
-  function changeSuccess(jwt, setEditing) {
-    AuthUtils.load({ access_token: jwt.access_token, id_token: jwt.id_token });
+  function changeSuccess(setEditing) {
     ajaxService.get(Backend.SETTINGS_PERSONAL)
       .then(res => {
         setSettings(res.data);
@@ -34,18 +33,18 @@ const PersonalSettingsPage = () => {
 
   function putName(values, setEditing) {
     ajaxService.put(Backend.SETTINGS_PERSONAL_NAME, values)
-      .then(res => changeSuccess(res.data, setEditing));
+      .then(() => changeSuccess(setEditing));
   }
 
   function putEmail(values, setEditing) {
     ajaxService.put(Backend.SETTINGS_PERSONAL_EMAIL, values)
-      .then(res => changeSuccess(res.data, setEditing))
+      .then(() => changeSuccess(setEditing))
       .catch(err => setError(err.response.status));
   }
 
   function putPassword(values, setEditing) {
     ajaxService.put(Backend.SETTINGS_PERSONAL_PASSWORD, values)
-      .then(res => changeSuccess(res.data, setEditing));
+      .then(() => changeSuccess(setEditing));
   }
 
   return (

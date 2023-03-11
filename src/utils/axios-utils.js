@@ -13,3 +13,7 @@ export function setAuthHeader(jwt) {
     delete axios.defaults.headers.common.Authorization;
   }
 }
+
+export function getInterceptorData(config) {
+  return JSON.parse(config?.data ?? '{}');
+}

@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 import axios from 'axios';
 import ROUTES from 'utils/vars/routes';
 import Backend from 'actions/Backend';
-import AuthUtils from 'auth/AuthUtils';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { loadingService } from 'components/general/loading';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
@@ -24,9 +23,8 @@ export default function useRegister(roles) {
       passwordRepeat: values.passwordRepeat,
       acceptTerms: values.acceptTerms,
     };
-    return axios.post(Backend.REGISTER.url, submitValues)
+    return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
       .then(res => {
-        AuthUtils.load(res.data);
         if (res.status === HttpResponseCode.CREATED) {
           router.push(ROUTES.REGISTER_PHOTO);
         }

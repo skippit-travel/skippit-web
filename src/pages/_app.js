@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import Head from 'next/head';
 import AuthContext from 'auth/AuthContext';
 import I18nContext from 'i18n/i18n-context';
-import { useInitializeAuth } from 'auth';
+import useInitializeAuth from 'auth/useInitializeAuth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
