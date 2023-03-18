@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Formik, Form, Field } from 'formik';
 import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
@@ -101,16 +101,26 @@ const MiniSearchButtonSC = styled(SearchButton)`
 `;
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, className, t }) => {
-  const validate = (values) => {
-    const errors = {};
-    if (!values.from) errors.from = 'Select start date';
-    if (!values.to) errors.to = 'Select end date';
-    if (!values.location) errors.location = 'Select location';
-    return errors;
-  };
-
+  const locationRef = useRef(null);
+  const [isDateOpen, setDateOpen] = useState(false);
   const [locationValue, setLocationValue] = useState('');
   const [licenseValue, setLicenseValue] = useState('');
+
+  const onSubmit = values => {
+    if (!values.from && !values.to) {
+      setDateOpen(true);
+      return;
+    }
+    if (!values.location) {
+      locationRef.current.focus();
+      return;
+    }
+    onSearch({
+      ...values,
+      location: values.location?.value,
+      licenceType: values.licenceType?.value
+    });
+  };
 
   return (
     <SectionSC className={className}>
@@ -130,23 +140,23 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
             location: filters.location || null,
             licenceType: filters.licenceType || null,
           }}
-          onSubmit={values => onSearch({
-            ...values,
-            location: values.location?.value,
-            licenceType: values.licenceType?.value
-          })}
+          onSubmit={onSubmit}
           enableReinitialize
-          validate={validate}
+          // validate={validate}
         >
           {
           () => (
             <Form>
               <MiniSearchSC>
                 <HomeDateRangeField
+                  open={isDateOpen}
                   startName="from"
                   endName="to"
                   startLabel={t('public.search.filters.check-in')}
                   endLabel={t('public.search.filters.check-out')}
+                  onOpen={() => setDateOpen(true)}
+                  onClose={() => setDateOpen(false)}
+                  variant="outlined"
                   disablePast
                 />
                 {
@@ -165,9 +175,10 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                             inputValue={locationValue}
                             renderInput={(params) => (
                               <>
-                                <BorderSpacer />
+                                <BorderSpacer hideOnMobile />
                                 <TextFieldAutoComplete
                                   {...params}
+                                  inputRef={locationRef}
                                   name="location"
                                   label={t('public.search.filters.location')}
                                   variant="outlined"
@@ -200,7 +211,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                             inputValue={licenseValue}
                             renderInput={(params) => (
                               <>
-                                <BorderSpacer />
+                                <BorderSpacer hideOnMobile />
                                 <TextFieldAutoComplete
                                   {...params}
                                   name="licenseType"

@@ -1,4 +1,5 @@
 import axios from 'axios';
+import qs from 'query-string';
 import { loadingService } from 'components/general/loading';
 import { setupAuthenticationInterceptor } from 'auth/authentication-interceptor';
 
@@ -24,7 +25,7 @@ class AjaxService {
     const configLocal = {
       ...config,
       url: `${url}${pathParam}`,
-      params: queryParams,
+      params: new URLSearchParams(qs.stringify(queryParams)),
       headers: { 'Content-Type': config.contentType ?? 'application/json' },
     };
 

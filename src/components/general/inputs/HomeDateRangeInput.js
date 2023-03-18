@@ -1,27 +1,32 @@
-import PropTypes from "prop-types";
-import TextField from "@mui/material/TextField";
+import PropTypes from 'prop-types';
+import TextField from '@mui/material/TextField';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
-import BorderSpacer from "components/general/BorderSpacer";
-import styled from "styled-components";
-import { useRef } from "react";
+import BorderSpacer from 'components/general/BorderSpacer';
+import styled from 'styled-components';
 
 const DateRangePickerSC = styled(DateRangePicker)`
   && {
-    background-color: #fff;
+    gap: ${(props) => props.theme.space.xsmall};
+
+    ${({ theme }) => theme.breakpoints.desktop`
+    padding-left: 1em;
+  `}
   }
 `;
 
-const RangeInputContainerSC = styled.div`
-  display: flex;
-  gap: ${(props) => props.theme.space.xsmall};
-
-  ${({ theme }) => theme.breakpoints.desktop`
-    padding-left: 1em;
-  `}
+const SeparatorSC = styled(BorderSpacer)`
+  && {
+    margin: 0;
+  }
 `;
 
 const TextFieldSC = styled(TextField)`
-  .MuiOutlinedInput-root {
+  && {
+    background-color: #fff;
+    margin-left: 0;
+  }
+  
+  .MuiFormControl-root {
     background-color: #fff;
   }
 
@@ -47,66 +52,62 @@ const TextFieldSC = styled(TextField)`
   `}
 `;
 
+const TextFieldInput = props => {
+  return (
+    <TextFieldSC
+      {...props}
+      value={props.value?.toLowerCase() === props.placeholder?.toLowerCase() ? undefined : props.value}
+    />
+  )
+}
+
 const DateRangeInput = ({
+  open,
   value,
   errors,
   variant,
   disablePast,
   shouldDisableDate,
+  onOpen,
+  onClose,
   onBlur,
   onChange,
   className,
   startName,
   endName,
+  startLabel,
+  endLabel,
 }) => {
-  const startRef = useRef(null);
-  const endRef = useRef(null);
-
   return (
     <DateRangePickerSC
-      startText="Check-in"
-      endText="Check-out"
+      open={open}
       value={value}
-      inputFormat="dd/MM/yyyy"
+      format="dd-MM-yyyy"
+      localeText={{ start: startLabel, end: endLabel }}
       disablePast={disablePast}
       shouldDisableDate={shouldDisableDate}
+      onOpen={onOpen}
+      onClose={onClose}
       onBlur={onBlur}
       onChange={onChange}
       className={className}
-      onClose={() => startRef.current.blur() || endRef.current.blur()}
-      renderInput={(startProps, endProps) => (
-        <RangeInputContainerSC>
-          <TextFieldSC
-            {...startProps}
-            name={startName}
-            variant={variant}
-            helperText={errors.start ?? ""}
-            autoComplete="off"
-            InputLabelProps={{
-              shrink: false,
-            }}
-            InputProps={{
-              onKeyDown: (e) => e.preventDefault(),
-            }}
-            inputRef={startRef}
-          />
-          <BorderSpacer />
-          <TextFieldSC
-            {...endProps}
-            name={endName}
-            variant={variant}
-            helperText={errors.end ?? ""}
-            autoComplete="off"
-            InputLabelProps={{
-              shrink: false,
-            }}
-            InputProps={{
-              onKeyDown: (e) => e.preventDefault(),
-            }}
-            inputRef={endRef}
-          />
-        </RangeInputContainerSC>
-      )}
+      slots={{
+        textField: TextFieldInput,
+        fieldSeparator: SeparatorSC,
+      }}
+      slotProps={{
+        textField: (props) => ({
+          name: props.position === 'start' ? startName : endName,
+          helperText: props.position === 'start' ? errors.start : errors.end,
+          variant,
+          InputLabelProps: {
+            shrink: false,
+          },
+        }),
+        fieldSeparator: {
+          hideOnMobile: true
+        }
+      }}
     />
   );
 };
