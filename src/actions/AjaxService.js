@@ -26,7 +26,6 @@ class AjaxService {
       ...config,
       url: `${url}${pathParam}`,
       params: new URLSearchParams(qs.stringify(queryParams)),
-      headers: { 'Content-Type': config.contentType ?? 'application/json' },
     };
 
     let res;

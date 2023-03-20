@@ -1,5 +1,5 @@
+import EXIF from 'exif-js';
 import { Backend, ajaxService } from 'actions';
-import EXIF from "exif-js";
 
 function extractExif(file) {
   return new Promise(resolve => EXIF.getData(file, function() {
@@ -21,7 +21,13 @@ export default function useUpload() {
           formData.append('file', file);
           formData.append('meta', JSON.stringify({ orientation: exif.orientation }));
 
-          return ajaxService.post(Backend.MEDIA, formData);
+          const config = {
+            headers: {
+              "Content-Type": "multipart/form-data",
+            },
+          };
+
+          return ajaxService.post(Backend.MEDIA, formData, config);
         });
     });
   }
