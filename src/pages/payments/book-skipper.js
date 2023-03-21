@@ -66,7 +66,7 @@ const ImageSC = styled.img`
   width: 100%;
   object-fit: cover;
   border-radius: 44px;
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     width: 125px;
     height: 125px;
   `}

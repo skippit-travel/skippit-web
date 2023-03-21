@@ -13,7 +13,7 @@ const InfoBannerSC = styled.section`
   max-width: ${props => props.theme.width.desktop};
   padding: ${props => props.theme.space.xlarge};
   margin: 0 auto;
-  ${({ theme }) => theme.breakpoints.lgdesktop`
+  ${({ theme }) => theme.media.desktop`
     padding-left: 0;
     padding-right: 0;
   `}

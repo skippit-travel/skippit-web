@@ -11,7 +11,7 @@ const ContainerSC = styled.div`
   min-height: 100vh;
   display: flex;
   flex-direction: column-reverse;
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     display: flex;
     align-items: center;
     flex-direction: row;

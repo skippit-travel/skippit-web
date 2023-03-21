@@ -8,7 +8,6 @@ import Link from 'components/general/link/Link';
 import Button from 'components/general/button/Button';
 import { TextField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
-import mediaQueries from 'utils/media-queries';
 import styled from 'styled-components';
 
 const FormSC = styled(Form)`
@@ -16,7 +15,7 @@ const FormSC = styled(Form)`
   flex: 1;
   display: flex;
   flex-direction: column;
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     width: 60%;
   `}
 `;

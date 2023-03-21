@@ -25,7 +25,7 @@ const HeaderSC = styled.header`
   background-color: white;
   color: ${props => props.theme.palette.primary.main};
 
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     flex-flow: row nowrap;
     justify-content: space-between;
   `}
@@ -59,7 +59,7 @@ const MenuItem = styled.li`
 
 const BecomeASkipperMenuItemSC = styled(MenuItem)`
   display: none;
-  ${(props) => props.theme.breakpoints.tablet`
+  ${(props) => props.theme.media.tablet`
     display: block;
   `}
 `;

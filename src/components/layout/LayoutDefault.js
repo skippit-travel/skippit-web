@@ -30,7 +30,7 @@ const MainSC = styled.main`
     max-width: ${theme.width.desktop};
     padding: ${theme.space.large} ${theme.space.medium};
   `};
-  ${({ fullwidth, theme }) => theme.breakpoints.lgdesktop`
+  ${({ fullwidth, theme }) => theme.media.desktop`
     ${!fullwidth && `
       padding: ${theme.space.large} 0;
     `}

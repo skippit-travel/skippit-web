@@ -11,7 +11,7 @@ const ContainerSC = styled.div`
   align-items: center;
   gap: ${({ theme }) => theme.space.xxxlarge};
   outline: none;
-  ${({ theme }) => theme.breakpoints.tablet`
+  ${({ theme }) => theme.media.tablet`
     flex-direction: row;
     gap: ${theme.space.medium};
   `}

@@ -19,7 +19,7 @@ const CheckAvailabilitySC = styled.div`
   border-top: 1px solid ${props => props.theme.border.color.primary};
   box-shadow: 0 0 7px rgba(0, 0, 0, .15);
   background: white;
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     display: none;
   `}
 `;

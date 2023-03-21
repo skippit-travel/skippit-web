@@ -7,7 +7,7 @@ const BorderSpacerSC = styled.div`
   align-self: center;
   background-color: #DDDDDD;
   display: ${(props) => props.hideOnMobile ? 'none' : 'block'};
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
       display: block;
   `}
 `;

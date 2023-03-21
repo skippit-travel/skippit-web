@@ -35,7 +35,7 @@ const ContainerSC = styled.div`
   flex-direction: column;
   padding: ${props => props.theme.space.xxxlarge};
   background: white;
-  ${({ theme }) => theme.breakpoints.tablet`
+  ${({ theme }) => theme.media.tablet`
     width: 500px;
     height: unset;
     gap: ${theme.space.large};
@@ -43,7 +43,7 @@ const ContainerSC = styled.div`
     border: 1px solid rgb(221, 221, 221);
     border-radius: ${props => props.theme.border.radius.primary};
   `}
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     gap: ${theme.space.medium};
     padding: ${props => props.theme.space.medium};
   `}

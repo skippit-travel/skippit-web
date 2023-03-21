@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import { useEffect, useMemo, useReducer } from 'react';
 import Lightbox from 'react-image-lightbox';
+import { ScreenSize } from 'utils/media-queries';
 import useWindowSize from 'hooks/general/useWindowSize';
 import Masonry from 'components/general/Masonry';
 import styled from 'styled-components';
-import { WindowSize } from 'utils/media-queries';
 import 'react-image-lightbox/style.css';
 
 const ContainerSC = styled.div`
@@ -40,8 +40,8 @@ function reducer(state, action) {
 
 const Gallery = ({ height, images }) => {
   const [{ index, isOpen }, dispatch] = useReducer(reducer, InitialState);
-  const [width] = useWindowSize();
-  const columns = useMemo(() => (width >= WindowSize.desktop ? 3 : 2), [width]);
+  const { width } = useWindowSize();
+  const columns = useMemo(() => (width >= ScreenSize.LAPTOP.width ? 3 : 2), [width]);
   const open = openIndex => () => dispatch({ type: 'open', payload: { index: openIndex, isOpen: true } });
   const goTo = gotoIndex => () => dispatch({ type: 'index', payload: gotoIndex });
 

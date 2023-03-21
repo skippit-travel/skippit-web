@@ -10,7 +10,7 @@ import { TextField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const FormSC = styled(Form)`
-  ${props => props.theme.breakpoints.desktop`
+  ${props => props.theme.media.desktop`
     width: 800px;
     margin: 0 auto;
   `}

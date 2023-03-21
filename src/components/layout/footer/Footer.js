@@ -19,7 +19,7 @@ const FooterContainer = styled.footer`
   .footerLinks {
     flex: 1;
     text-align: center;
-    ${(props) => props.theme.breakpoints.tablet`
+    ${(props) => props.theme.media.tablet`
       text-align: right;
     `}
 
@@ -33,7 +33,7 @@ const FooterContainer = styled.footer`
   .copyright {
     flex: 1;
     text-align: center;
-    ${(props) => props.theme.breakpoints.tablet`
+    ${(props) => props.theme.media.tablet`
       text-align: left;
     `}
   }
@@ -42,7 +42,7 @@ const FooterContainer = styled.footer`
     padding: 1em 0;
     flex: 1;
     text-align: center;
-    ${(props) => props.theme.breakpoints.tablet`
+    ${(props) => props.theme.media.tablet`
       text-align: left;
     `}
     a {

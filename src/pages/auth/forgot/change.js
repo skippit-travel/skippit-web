@@ -14,7 +14,7 @@ import styled from 'styled-components';
 
 const LoginSC = styled.div`
   width: 100%;
-  ${(props) => props.theme.breakpoints.tablet`
+  ${(props) => props.theme.media.tablet`
     width: 500px;
   `}
 `;

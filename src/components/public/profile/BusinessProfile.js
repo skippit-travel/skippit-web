@@ -3,7 +3,6 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { format } from 'utils/date';
 import { getDocUrl } from 'utils/file-utils';
-import mediaQueries from 'utils/media-queries';
 import OfferShape from 'utils/shapes/OfferShape';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
@@ -21,7 +20,7 @@ const Gallery = dynamic(import('components/general/photo/Gallery'));
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 const LayoutLinkSC = styled(Link)`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     position: absolute;
     left: 50px;
   `}
@@ -36,18 +35,18 @@ const ProfileSC = styled.div`
 `;
 const ContainerSC = styled.div`
   width: 100%;
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     display: flex;
     gap: ${({ theme }) => theme.space.xxlarge};
   `}
 `;
 const MainSC = styled.div`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     flex: 1;
   `}
 `;
 const AsideSC = styled.aside`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     width: 370px;
   `}
 `;
@@ -58,7 +57,7 @@ const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
   `}
 `;
 const HeaderSC = styled.div`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     padding: 0 ${props => props.theme.space.xxsmall};
     display: flex;
     gap: ${props => props.theme.space.small};
@@ -69,7 +68,7 @@ const PhotoSC = styled.img`
   width: 100%;
   object-fit: cover;
   border-radius: 44px;
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     width: 125px;
     height: 125px;
   `}
@@ -80,7 +79,7 @@ const InfoSC = styled.div`
   flex-direction: column;
   gap: ${props => props.theme.space.xxsmall};
   padding: ${props => props.theme.space.small} ${props => props.theme.space.xxsmall};
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     padding: ${props => props.theme.space.xxsmall} 0;
   `}
 `;
@@ -124,7 +123,7 @@ const DetailsSC = styled.div`
   gap: ${({ theme }) => theme.space.xxxlarge};
   padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
   border-top: 1px solid ${props => props.theme.border.color.primary};
-  ${mediaQueries.tablet`
+  ${({ theme }) => theme.media.tablet`
     flex-direction: row;
     gap: 0;
     justify-content: space-between;

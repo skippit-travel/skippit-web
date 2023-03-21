@@ -23,13 +23,13 @@ const SectionSC = styled.section`
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
-  ${({ theme }) => theme.breakpoints.tablet`
+  ${({ theme }) => theme.media.tablet`
     background-image: url("/img/home-960.webp");
   `}
-  ${({ theme }) => theme.breakpoints.lgdesktop`
+  ${({ theme }) => theme.media.desktopLarge`
     background-image: url("/img/home-1920.webp");
   `}
-  ${({ theme }) => theme.breakpoints.xxldesktop`
+  ${({ theme }) => theme.media.desktopXLarge`
     background-image: url("/img/home-2560.webp");
   `}
 `;
@@ -44,7 +44,7 @@ const MiniSearchSC = styled.div`
   padding: 1em;
   border-radius: 8px;
 
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     padding: 0;
     border-radius: 32px;
     grid-template-columns: 3fr 2fr 2fr 2fr;
@@ -67,7 +67,7 @@ const CopyContainer = styled.div`
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
-  ${({ theme }) => theme.breakpoints.tablet`
+  ${({ theme }) => theme.media.tablet`
     margin-top: -5rem;
   `}
 `;
@@ -81,7 +81,7 @@ const TextFieldAutoComplete = styled(TextField)`
     background-color: #fff;
   }
 
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     .MuiOutlinedInput-notchedOutline {
       border: 0;
     }
@@ -94,7 +94,7 @@ const TextFieldAutoComplete = styled(TextField)`
 
 const MiniSearchButtonSC = styled(SearchButton)`
   && {
-    ${({ theme }) => theme.breakpoints.desktop`
+    ${({ theme }) => theme.media.desktop`
     border-radius: 32px;
   `}
   }

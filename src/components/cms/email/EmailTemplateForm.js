@@ -23,7 +23,7 @@ import Status from "../../../utils/vars/commons/Status";
 // End AceEditor imports
 
 const FormSC = styled(Form)`
-  ${props => props.theme.breakpoints.desktop`
+  ${props => props.theme.media.desktop`
     width: 960px;  
     margin: 0 auto;
   `}

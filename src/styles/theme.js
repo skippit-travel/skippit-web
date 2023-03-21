@@ -1,4 +1,4 @@
-import { mediaQueries } from 'utils';
+import media from 'utils/media-queries';
 import { darken } from 'polished';
 
 // Create a theme instance.
@@ -63,7 +63,7 @@ const theme = {
       small: '4px',
     },
   },
-  breakpoints: { ...mediaQueries },
+  media,
 };
 
 export default theme;

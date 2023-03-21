@@ -1,7 +1,6 @@
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import mediaQueries from 'utils/media-queries';
 import LockIcon from '@mui/icons-material/Lock';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
@@ -14,11 +13,11 @@ const ContainerSC = styled.div`
   width: 100%;
   display: grid;
   gap: ${props => props.theme.space.small};
-  ${mediaQueries.tablet`
+  ${({ theme }) => theme.media.tablet`
     display: grid;
     grid-template-columns: 1fr 1fr;
   `}
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     grid-template-columns: 1fr 1fr 1fr;
   `}
 `;

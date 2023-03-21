@@ -1,16 +1,17 @@
 import PropTypes from 'prop-types';
+import useWindowSize from 'hooks/general/useWindowSize';
 import TextField from '@mui/material/TextField';
-import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import BorderSpacer from 'components/general/BorderSpacer';
+import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
 const DateRangePickerSC = styled(DateRangePicker)`
   && {
     gap: ${(props) => props.theme.space.xsmall};
 
-    ${({ theme }) => theme.breakpoints.desktop`
-    padding-left: 1em;
-  `}
+    ${({ theme }) => theme.media.desktop`
+      padding-left: 1em;
+    `}
   }
 `;
 
@@ -22,7 +23,7 @@ const SeparatorSC = styled(BorderSpacer)`
 
 const TextFieldSC = styled(TextField)`
   && {
-    background-color: #fff;
+    //background-color: #fff;
     margin-left: 0;
   }
   
@@ -34,11 +35,15 @@ const TextFieldSC = styled(TextField)`
     display: none;
   }
 
+  .MuiInputBase-root {
+    background-color: #fff;
+  }
+  
   .MuiInputBase-input {
     caret-color: transparent;
   }
 
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     && {
       width: 100%;
     }
@@ -53,11 +58,27 @@ const TextFieldSC = styled(TextField)`
 `;
 
 const TextFieldInput = props => {
+  let value = '';
+  if ( // Check if there is a value for start or end. if yes set the value else leave it undefined
+    (props.ownerState.position === 'start' && props.ownerState.value[0] !== null) ||
+    (props.ownerState.position === 'end' && props.ownerState.value[1] !== null)
+  ) {
+    value = props.value;
+  }
   return (
     <TextFieldSC
       {...props}
-      value={props.value?.toLowerCase() === props.placeholder?.toLowerCase() ? undefined : props.value}
+      value={value}
+      // value={props.value?.toLowerCase() === props.placeholder?.toLowerCase() ? undefined : props.value}
     />
+  )
+};
+
+const Separator = props => {
+  const { isMobile } = useWindowSize();
+  if (isMobile) return null;
+  return (
+    <SeparatorSC {...props} />
   )
 }
 
@@ -93,7 +114,7 @@ const DateRangeInput = ({
       className={className}
       slots={{
         textField: TextFieldInput,
-        fieldSeparator: SeparatorSC,
+        fieldSeparator: Separator,
       }}
       slotProps={{
         textField: (props) => ({

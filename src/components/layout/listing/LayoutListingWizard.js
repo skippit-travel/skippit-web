@@ -21,7 +21,7 @@ const ContainerSc = styled.div`
   ${({ isAsideHidden }) => isAsideHidden && `
     grid-template-columns: 0 1fr;
   `}
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     grid-template-columns: 300px 1fr;
   `}
 `;
@@ -33,7 +33,7 @@ const AsideSC = styled.aside`
   ${({ isAsideHidden }) => isAsideHidden && `
     margin-left: -300px;
   `}
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     margin-left: 0;
   `}
 `;
@@ -85,7 +85,7 @@ const BurgerButton = styled.button`
   cursor: pointer;
   padding: 4px 6px;
   margin-right: 1em;
-  ${(props) => props.theme.breakpoints.desktop`
+  ${(props) => props.theme.media.desktop`
     display: none;
   `}
   &:active, &:focus {

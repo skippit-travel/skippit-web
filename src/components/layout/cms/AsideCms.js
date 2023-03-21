@@ -1,13 +1,12 @@
 import PropTypes from 'prop-types';
-import { mediaQueries } from 'utils';
 import ROUTES from 'utils/vars/routes';
 import NavLink from 'components/general/link/NavLink';
 import styled from 'styled-components';
 
 const AsideCmsSC = styled.aside`
   overflow-y: auto;
-  ${mediaQueries.desktop`padding:20px 0px;`}
-  ${mediaQueries.xldesktop`padding:20px 0px;`}
+  ${({ theme }) => theme.media.laptop`padding:20px 0px;`}
+  ${({ theme }) => theme.media.desktopLarge`padding:20px 0px;`}
 `;
 const MenuItemSC = styled.li`
   padding:2px 0;
@@ -17,8 +16,8 @@ const MenuItemSC = styled.li`
 `;
 const NavLinkSC = styled(NavLink)`
   display:block;
-  ${mediaQueries.desktop`padding:15px 15px;`}
-  ${mediaQueries.xldesktop`padding:20px 25px;`}
+  ${({ theme }) => theme.media.laptop`padding:15px 15px;`}
+  ${({ theme }) => theme.media.desktopLarge`padding:20px 25px;`}
   :hover {
     background: #f9f9f9;
   }

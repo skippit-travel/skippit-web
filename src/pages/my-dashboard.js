@@ -1,7 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
-import mediaQueries from 'utils/media-queries';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
@@ -21,11 +20,11 @@ const ContainerSC = styled.div`
   display: grid;
   gap: ${props => props.theme.space.small};
   margin-bottom: 2em;
-  ${mediaQueries.tablet`
+  ${({ theme }) => theme.media.tablet`
     display: grid;
     grid-template-columns: 1fr 1fr;
   `}
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     grid-template-columns: 1fr 1fr 1fr;
   `}
 `;

@@ -10,7 +10,7 @@ import styled from 'styled-components';
 const SkipperRegisterLayoutSC = styled(LayoutDefault)`
   main {
     width: 100%;
-    ${(props) => props.theme.breakpoints.tablet`
+    ${(props) => props.theme.media.tablet`
       width: 500px;
     `}
   }

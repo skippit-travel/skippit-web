@@ -9,7 +9,7 @@ const OverviewOfferSC = styled.div`
   border-radius: ${props => props.theme.border.radius.primary};
   border: 1px solid ${props => props.theme.border.color.primary};
   box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
-  ${({ theme }) => theme.breakpoints.desktop`
+  ${({ theme }) => theme.media.desktop`
     display: block;
     width: 370px;
   `}

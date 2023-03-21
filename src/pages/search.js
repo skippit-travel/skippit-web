@@ -10,14 +10,13 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import Button from 'components/general/button/Button';
 import BusinessProfileTeaser from 'components/public/profile/BusinessProfileTeaser';
 import styled from 'styled-components';
-import mediaQueries from 'utils/media-queries';
 
 const SearchContainerSC = styled.div`
   width: 100%;
   height: 100%;
   display: flex;
   flex-direction: column;
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     height: auto;
     flex-direction: row;
     justify-content: space-between;
@@ -26,12 +25,12 @@ const SearchContainerSC = styled.div`
   `};
 `;
 const AsideSC = styled.aside`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     width: 300px;
   `};
 `;
 const ResultsSC = styled.div`
-  ${mediaQueries.desktop`
+  ${({ theme }) => theme.media.laptop`
     flex: 1;
   `};
 `;
