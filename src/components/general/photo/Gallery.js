@@ -41,7 +41,7 @@ function reducer(state, action) {
 const Gallery = ({ height, images }) => {
   const [{ index, isOpen }, dispatch] = useReducer(reducer, InitialState);
   const { width } = useWindowSize();
-  const columns = useMemo(() => (width >= ScreenSize.LAPTOP.width ? 3 : 2), [width]);
+  const columns = useMemo(() => (width >= ScreenSize.laptop.width ? 3 : 2), [width]);
   const open = openIndex => () => dispatch({ type: 'open', payload: { index: openIndex, isOpen: true } });
   const goTo = gotoIndex => () => dispatch({ type: 'index', payload: gotoIndex });
 
