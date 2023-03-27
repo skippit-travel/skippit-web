@@ -72,6 +72,7 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-storybook": "^0.6.11",
     "react-is": "^18.2.0",
+    "sass": "^1.60.0",
     "storybook": "^7.1.0-alpha.0",
     "storybook-addon-material-ui5": "^1.0.0"
   }

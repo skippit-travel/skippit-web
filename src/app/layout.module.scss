@@ -1,0 +1,26 @@
+$xxxlarge: calc(4.8vw + 10px);
+$xxlarge: calc(3vw + 10px);
+$xlarge: calc(2.4vw + 10px);
+$large: calc(1.8vw + 10px);
+$medium: calc(1.2vw + 10px);
+$small: calc(0.6vw + 10px);
+$xsmall: calc(0.2vw + 10px);
+$xxsmall: 10px;
+$xxxsmall: 5px;
+$external: $small;
+
+
+.LayoutDefault {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 56px;
+}
+
+.Main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+}
