@@ -1,0 +1,105 @@
+{
+  "id": 8860335000797,
+  "name": "Bilko",
+  "model": "Sun Odyssey 509",
+  "modelId": 428155400797,
+  "shipyardId": 5,
+  "year": 2020,
+  "kind": "Gulet",
+  "homeBaseId": 429492270000100000,
+  "homeBase": "ACI Marina Split",
+  "companyId": 797,
+  "company": "DemoMMK",
+  "deposit": 2000,
+  "currency": "EUR",
+  "commissionPercentage": 17,
+  "transitLog": 150,
+  "mainsailArea": 75.34,
+  "genoaArea": 28,
+  "requiredSkipperLicense": 1,
+  "defaultCheckInDay": 1,
+  "defaultCheckInTime": "17:00",
+  "defaultCheckOutTime": "9:00",
+  "images": [
+    {
+      "description": "Boat image 1",
+      "url": "https://picsum.photos/500/800",
+      "sortOrder": 1
+    },
+    {
+      "description": "Boat image 2",
+      "url": "https://picsum.photos/500/800",
+      "sortOrder": 1
+    },
+    {
+      "description": "Boat image 3",
+      "url": "https://picsum.photos/500/800",
+      "sortOrder": 1
+    },
+    {
+      "description": "Boat image 4",
+      "url": "https://picsum.photos/500/800",
+      "sortOrder": 1
+    }
+  ],
+  "specifications": {
+    "draught": 2,
+    "beam": 3.82,
+    "length": 12.8,
+    "engine": "750 hp",
+    "waterCapacity": 200,
+    "fuelCapacity": 170,
+    "mainsailType": "Furling",
+    "genoaType": "Self Tacking Jib",
+    "berths": 12,
+    "cabins": 8,
+    "bathrooms": 2,
+    "minNumberOfPersons": 2,
+    "maxNumberOfPersons": 8
+  },
+  "equipmentIds": [
+    16
+  ],
+  "products": [
+    {
+      "name": "Bareboat",
+      "extras": [
+        {
+          "name": "Fuel",
+          "obligatory": true,
+          "price": 500,
+          "currency": "EUR",
+          "unit": "per booking",
+          "payableInBase": true,
+          "includedDepositWaiver": false,
+          "validDaysFrom": 0,
+          "validDaysTo": 365,
+          "validForBases": [
+            {
+              "from": [
+                5
+              ],
+              "to": [
+                27
+              ]
+            }
+          ],
+          "validDateFrom": "2019-01-01 00:00:00",
+          "validDateTo": "2019-04-01 00:00:00"
+        }
+      ]
+    }
+  ],
+  "cabinsLayout": [
+    {
+      "name": "1",
+      "amount": 8
+    }
+  ],
+  "berthsLayout": [
+    {
+      "name": "1",
+      "amount": 8
+    }
+  ]
+}
