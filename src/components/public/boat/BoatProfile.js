@@ -60,6 +60,33 @@ const SpecificationsSC = styled.ul`
   }
 `;
 
+const EquipmentCategoryTitleSC = styled.h4`
+
+`;
+const EquipmentCategorySC = styled.ul`
+  
+`;
+const EquipmentItemSC = styled.li`
+
+`;
+
+const OptionsSC = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: ${props => props.theme.space.xsmall};
+`
+const OptionsItemSC = styled.li`
+  display: flex;
+  justify-content: space-between;
+  padding: ${props => props.theme.space.xsmall};
+  box-shadow: 0 0 2px 0 rgba(0,0,0,0.2);
+  border-radius: 4px;
+  
+  .price {
+    color: ${props => props.theme.palette.primary.light};
+  }
+`
+
 const BoatProfile = ({ data }) => (
   <BoatProfileSC>
     <Gallery images={data.images} />
@@ -72,7 +99,9 @@ const BoatProfile = ({ data }) => (
         <li>{data.specifications.bathrooms} bathrooms</li>
       </CapacitySpecsSC>
     </NameSpecsSC>
+
     <Divider />
+
     <SectionTitleSC>Specifications</SectionTitleSC>
     <SpecificationsSC>
       <li className="item">
@@ -104,6 +133,38 @@ const BoatProfile = ({ data }) => (
         <span className="value">{data.specifications.waterCapacity}</span>
       </li>
     </SpecificationsSC>
+
+    <Divider />
+
+    <SectionTitleSC>Equipment onboard</SectionTitleSC>
+    {
+      data.equipmentCategories.map(cat => (
+        <div key={cat.id}>
+          <EquipmentCategoryTitleSC>{cat.label}</EquipmentCategoryTitleSC>
+          <EquipmentCategorySC>
+            {
+              cat.items.map(item => (
+                <EquipmentItemSC key={item.id}>{item.label}</EquipmentItemSC>
+              ))
+            }
+          </EquipmentCategorySC>
+        </div>
+      ))
+    }
+
+    <Divider />
+
+    <SectionTitleSC>Extra Options</SectionTitleSC>
+    <OptionsSC>
+      {
+        data.options.map(item => (
+          <OptionsItemSC key={item.id}>
+            <span className="label">{item.label}</span>
+            <span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>
+          </OptionsItemSC>
+        ))
+      }
+    </OptionsSC>
   </BoatProfileSC>
 );
 

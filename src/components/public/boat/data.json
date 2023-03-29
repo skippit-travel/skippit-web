@@ -57,6 +57,58 @@
     "minNumberOfPersons": 2,
     "maxNumberOfPersons": 8
   },
+  "equipmentCategories": [
+    {
+      "id": 1,
+      "code": "outdoor.equipment",
+      "label": "OUTDOOR EQUIPMENT",
+      "items": [
+        {
+          "id": 1,
+          "code": "safety.net",
+          "label": "Safety net"
+        },
+        {
+          "id": 2,
+          "code": "deck.shower",
+          "label": "Deck shower"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "extra.comfort",
+      "label": "EXTRA COMFORT",
+      "items": [
+        {
+          "id": 3,
+          "code": "wifi",
+          "label": "Wi-Fi"
+        },
+        {
+          "id": 4,
+          "code": "air.conditioning",
+          "label": "Air Conditioning"
+        }
+      ]
+    }
+  ],
+  "options": [
+    {
+      "id": 1,
+      "code": "early.ckeck-in",
+      "label": "Early check-in",
+      "eurocents": 12500,
+      "priceUnit": "per booking"
+    },
+    {
+      "id": 2,
+      "code": "extra.bedding",
+      "label": "Extra bedding",
+      "eurocents": 1000,
+      "priceUnit": "per person"
+    }
+  ],
   "equipmentIds": [
     16
   ],

@@ -17,9 +17,32 @@ const SpecificationsShape =  PropTypes.shape({
   maxNumberOfPersons: PropTypes.number
 });
 
+const EquipmentItemShape = PropTypes.shape({
+  id: PropTypes.number.isRequired,
+  code: PropTypes.string,
+  label: PropTypes.string
+});
+
+const EquipmentCategoryShape = PropTypes.shape({
+  id: PropTypes.number.isRequired,
+  code: PropTypes.string,
+  label: PropTypes.string,
+  items: PropTypes.arrayOf(EquipmentItemShape)
+});
+
+const OptionItemShape = PropTypes.shape({
+  id: PropTypes.number.isRequired,
+  code: PropTypes.string,
+  label: PropTypes.string,
+  eurocents: PropTypes.number,
+  priceUnit: PropTypes.string
+});
+
 export const BoatShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
   images: PropTypes.arrayOf(ImageShape),
   specifications: PropTypes.arrayOf(SpecificationsShape),
+  equipmentCategories: PropTypes.arrayOf(EquipmentCategoryShape),
+  options: PropTypes.arrayOf(OptionItemShape)
 });
