@@ -28,11 +28,11 @@ const MainSC = styled.main`
   margin: 0 auto;
   ${({ fullwidth, theme }) => !fullwidth && `
     max-width: ${theme.width.desktop};
-    padding: ${theme.space.large} ${theme.space.medium};
+    padding: ${theme.space.medium};
   `};
   ${({ fullwidth, theme }) => theme.media.desktop`
     ${!fullwidth && `
-      padding: ${theme.space.large} 0;
+      padding: ${theme.space.medium} 0;
     `}
   `};
 `;

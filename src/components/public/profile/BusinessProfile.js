@@ -53,7 +53,7 @@ const AsideSC = styled.aside`
 const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
   ${({ isSticky }) => isSticky && `
     position: fixed;
-    top: 88px;
+    top: ${props => props.theme.space.medium};
   `}
 `;
 const HeaderSC = styled.div`
