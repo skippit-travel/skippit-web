@@ -21,6 +21,7 @@ const ROUTES = {
   BUSINESS_PROFILE_LISTING_AVAILABILITY: '/business/profile/listing/availability',
   PROFILES: '/profiles',
   PAYMENTS_BOOK_SKIPPER: '/payments/book-skipper',
+  PAYMENTS_BOOK_BOAT: '/payments/book/boat',
   PAYMENTS_BANK: '/payments/bank',
   PAYMENTS_SUCCESS: '/payments/success',
   //
