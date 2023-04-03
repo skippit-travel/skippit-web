@@ -11,9 +11,11 @@ export default function useCheckAvailability(id) {
 
   useEffect(() => {
     ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
-      .then(res => setAvailableDates(res.data
+      .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
+      .then(availableDates => setAvailableDates(availableDates
         ?.map(item => new Date(item.date))
-        ?.sort((a, b) => new Date(a) - new Date(b))));
+        ?.sort((a, b) => new Date(a) - new Date(b))
+      ));
   }, [id]);
 
   useEffect(() => {
