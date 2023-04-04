@@ -61,7 +61,7 @@
     {
       "id": 1,
       "code": "outdoor.equipment",
-      "label": "OUTDOOR EQUIPMENT",
+      "label": "Outdoor Equipment",
       "items": [
         {
           "id": 1,
@@ -78,7 +78,7 @@
     {
       "id": 2,
       "code": "extra.comfort",
-      "label": "EXTRA COMFORT",
+      "label": "Extra Comfort",
       "items": [
         {
           "id": 3,

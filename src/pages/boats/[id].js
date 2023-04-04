@@ -1,10 +1,10 @@
+import { useCallback } from 'react';
+import { useRouter } from 'next/router';
+import ROUTES from 'utils/vars/routes';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BoatProfile from 'components/public/boat/BoatProfile';
+import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import _data from 'components/public/boat/data.json';
-import useCheckAvailability from "../../hooks/buy/useCheckAvailability";
-import {useCallback} from "react";
-import ROUTES from "../../utils/vars/routes";
-import {useRouter} from "next/router";
 
 const BoatPage = () => {
   const data = {

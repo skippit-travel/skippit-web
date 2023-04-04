@@ -6,53 +6,24 @@ import Sticky from 'components/general/Sticky';
 import Divider from 'components/general/Divider';
 import Gallery from 'components/general/photo/Gallery';
 import Typography from 'components/general/typography/Typography';
+import ProductMain from 'components/public/product/ProductMain';
+import ProductAside from 'components/public/product/ProductAside';
+import ProductSection from 'components/public/product/ProductSection';
+import ProductContainer from 'components/public/product/ProductContainer';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
-
-const ContainerSC = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.media.laptop`
-    display: flex;
-    gap: ${({ theme }) => theme.space.xxlarge};
-  `}
-`;
-const MainSC = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${props => props.theme.space.medium};
-  ${({ theme }) => theme.media.laptop`
-    flex: 1;
-  `}
-`;
-const AsideSC = styled.aside`
-  ${({ theme }) => theme.media.laptop`
-    width: 370px;
-  `}
-`;
-
-const BoatProfileSC = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: ${props => props.theme.space.medium};
-`;
 
 const NameSpecsSC = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.theme.space.xsmall};
 `
-
 const NameSC = styled(Typography)`
   && {
     font-size: ${props => props.theme.font.size.xxlarge};
   }
 `;
-
-const SectionTitleSC = styled.h3`
-  font-weight: 500;
-`
-
 const CapacitySpecsSC = styled.ul`
   display: flex;
   gap: ${props => props.theme.space.xxxsmall};
@@ -62,7 +33,6 @@ const CapacitySpecsSC = styled.ul`
     margin-left: ${props => props.theme.space.small};
   }
 `;
-
 const SpecificationsSC = styled.ul`
   display: grid;
   grid-gap: ${props => props.theme.space.medium};
@@ -86,29 +56,32 @@ const SpecificationsSC = styled.ul`
     font-size: ${props => props.theme.font.size.small};
   }
 `;
-
 const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
   ${({ isSticky }) => isSticky && `
     position: fixed;
     top: ${props => props.theme.space.medium};
   `}
 `;
-
-const EquipmentCategoryTitleSC = styled.h4`
-
+const EquipmentContainerSC = styled.div`
+  display: flex;
+  justify-content: space-between;
 `;
-const EquipmentCategorySC = styled.ul`
-  
+const EquipmentCategorySC = styled.div`
+  flex: 1 1 0;
+`;
+const EquipmentCategoryTitleSC = styled.h3`
+  font-weight: 500;
+  font-size: ${props => props.theme.font.size.medium};
+  margin-bottom: ${props => props.theme.space.xsmall};
 `;
 const EquipmentItemSC = styled.li`
-
+  margin-top: ${props => props.theme.space.xxsmall};
 `;
-
 const OptionsSC = styled.ul`
   display: flex;
   flex-direction: column;
   gap: ${props => props.theme.space.xsmall};
-`
+`;
 const OptionsItemSC = styled.li`
   display: flex;
   justify-content: space-between;
@@ -119,91 +92,113 @@ const OptionsItemSC = styled.li`
   .price {
     color: ${props => props.theme.palette.primary.light};
   }
-`
+`;
 
 const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   return (
-    <ContainerSC>
-      <MainSC>
-        <Gallery images={data.images} />
-        <NameSpecsSC>
-          <NameSC variant="h1">{data.name}</NameSC>
-          <CapacitySpecsSC>
-            <li>{data.specifications.maxNumberOfPersons} people</li>
-            <li>{data.specifications.berths} beds</li>
-            <li>{data.specifications.cabins} cabins</li>
-            <li>{data.specifications.bathrooms} bathrooms</li>
-          </CapacitySpecsSC>
-        </NameSpecsSC>
+    <ProductContainer>
+      <ProductMain>
+        <ProductSection>
+          <Gallery images={data.images} />
+        </ProductSection>
+
+        <ProductSection>
+          <NameSpecsSC>
+            <NameSC variant="h1">{data.name}</NameSC>
+            <CapacitySpecsSC>
+              <li>{data.specifications.maxNumberOfPersons} people</li>
+              <li>{data.specifications.berths} beds</li>
+              <li>{data.specifications.cabins} cabins</li>
+              <li>{data.specifications.bathrooms} bathrooms</li>
+            </CapacitySpecsSC>
+          </NameSpecsSC>
+        </ProductSection>
 
         <Divider />
 
-        <SectionTitleSC>Specifications</SectionTitleSC>
-        <SpecificationsSC>
-          <li className="item">
-            <h4 className="label">Length</h4>
-            <span className="value">{data.specifications['length']}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Beam</h4>
-            <span className="value">{data.specifications.beam}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Draught</h4>
-            <span className="value">{data.specifications.draught}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Main sail type</h4>
-            <span className="value">{data.specifications.mainsailType}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Engine</h4>
-            <span className="value">{data.specifications.engine}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Fuel tank</h4>
-            <span className="value">{data.specifications.fuelCapacity}</span>
-          </li>
-          <li className="item">
-            <h4 className="label">Water tank</h4>
-            <span className="value">{data.specifications.waterCapacity}</span>
-          </li>
-        </SpecificationsSC>
+        <ProductSection title="Specifications">
+          <SpecificationsSC>
+            <li className="item">
+              <h4 className="label">Length</h4>
+              <span className="value">{data.specifications['length']}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Beam</h4>
+              <span className="value">{data.specifications.beam}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Draught</h4>
+              <span className="value">{data.specifications.draught}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Main sail type</h4>
+              <span className="value">{data.specifications.mainsailType}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Engine</h4>
+              <span className="value">{data.specifications.engine}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Fuel tank</h4>
+              <span className="value">{data.specifications.fuelCapacity}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Water tank</h4>
+              <span className="value">{data.specifications.waterCapacity}</span>
+            </li>
+          </SpecificationsSC>
+        </ProductSection>
 
-        <Divider />
-
-        <SectionTitleSC>Equipment onboard</SectionTitleSC>
         {
-          data.equipmentCategories.map(cat => (
-            <div key={cat.id}>
-              <EquipmentCategoryTitleSC>{cat.label}</EquipmentCategoryTitleSC>
-              <EquipmentCategorySC>
-                {
-                  cat.items.map(item => (
-                    <EquipmentItemSC key={item.id}>{item.label}</EquipmentItemSC>
-                  ))
-                }
-              </EquipmentCategorySC>
-            </div>
-          ))
+          !!data.equipmentCategories?.length && (
+            <>
+              <Divider />
+
+              <ProductSection title="Equipment onboard">
+                <EquipmentContainerSC>
+                  {
+                    data.equipmentCategories.map(cat => (
+                      <EquipmentCategorySC key={cat.id}>
+                        <EquipmentCategoryTitleSC>{cat.label}</EquipmentCategoryTitleSC>
+                        <ul>
+                          {
+                            cat.items.map(item => (
+                              <EquipmentItemSC key={item.id}>{item.label}</EquipmentItemSC>
+                            ))
+                          }
+                        </ul>
+                      </EquipmentCategorySC>
+                    ))
+                  }
+                </EquipmentContainerSC>
+              </ProductSection>
+            </>
+          )
         }
 
-        <Divider />
+        {
+          !!data.options?.length && (
+            <>
+              <Divider />
 
-        <SectionTitleSC>Extra Options</SectionTitleSC>
-        <OptionsSC>
-          {
-            data.options.map(item => (
-              <OptionsItemSC key={item.id}>
-                <span className="label">{item.label}</span>
-                <span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>
-              </OptionsItemSC>
-            ))
-          }
-        </OptionsSC>
-      </MainSC>
-      <AsideSC>
+              <ProductSection title="Extra Options">
+                <OptionsSC>
+                  {
+                    data.options.map(item => (
+                      <OptionsItemSC key={item.id}>
+                        <span className="label">{item.label}</span>
+                        <span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>
+                      </OptionsItemSC>
+                    ))
+                  }
+                </OptionsSC>
+              </ProductSection>
+            </>
+          )
+        }
+      </ProductMain>
+      <ProductAside>
         <Sticky>
           {
             isSticky => (
@@ -231,8 +226,8 @@ const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
           onBook={onBook}
           t={t}
         />
-      </AsideSC>
-    </ContainerSC>
+      </ProductAside>
+    </ProductContainer>
   );
 }
 

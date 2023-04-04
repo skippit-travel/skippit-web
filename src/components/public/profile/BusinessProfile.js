@@ -11,7 +11,12 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import Link from 'components/general/link/Link';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
+import Divider from 'components/general/Divider';
 import Typography from 'components/general/typography/Typography';
+import ProductMain from 'components/public/product/ProductMain';
+import ProductAside from 'components/public/product/ProductAside';
+import ProductSection from 'components/public/product/ProductSection';
+import ProductContainer from 'components/public/product/ProductContainer';
 import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
@@ -33,35 +38,16 @@ const ProfileSC = styled.div`
     gap: ${theme.space.large};
   `}
 `;
-const ContainerSC = styled.div`
-  width: 100%;
-  ${({ theme }) => theme.media.laptop`
-    display: flex;
-    gap: ${({ theme }) => theme.space.xxlarge};
-  `}
-`;
-const MainSC = styled.div`
-  ${({ theme }) => theme.media.laptop`
-    flex: 1;
-  `}
-`;
-const AsideSC = styled.aside`
-  ${({ theme }) => theme.media.laptop`
-    width: 370px;
-  `}
-`;
 const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
   ${({ isSticky }) => isSticky && `
     position: fixed;
     top: ${props => props.theme.space.medium};
   `}
 `;
-const HeaderSC = styled.div`
+const HeaderSC = styled(ProductSection)`
   ${({ theme }) => theme.media.laptop`
-    padding: 0 ${props => props.theme.space.xxsmall};
     display: flex;
     gap: ${props => props.theme.space.small};
-    margin-bottom: ${props => props.theme.space.medium};
   `}
 `;
 const PhotoSC = styled.img`
@@ -117,12 +103,10 @@ const NameSC = styled(Typography)`
     font-size: ${props => props.theme.font.size.xxlarge};
   }
 `;
-const DetailsSC = styled.div`
+const DetailsSC = styled(ProductSection)`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.space.xxxlarge};
-  padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
-  border-top: 1px solid ${props => props.theme.border.color.primary};
   ${({ theme }) => theme.media.tablet`
     flex-direction: row;
     gap: 0;
@@ -132,11 +116,9 @@ const DetailsSC = styled.div`
 const DetailsSectionSC = styled.div`
   flex: 1 1 0;
 `;
-const ProfileBioSC = styled.div`
-  padding: ${props => props.theme.space.medium} ${props => props.theme.space.xxsmall};
+const ProfileBioSC = styled(ProductSection)`
   line-height: 1.5;
   word-break: break-word;
-  border-top: 1px solid ${props => props.theme.border.color.primary};
 `;
 const DetailsSectionTitleSC = styled.h3`
   margin-bottom: ${props => props.theme.space.xsmall};
@@ -195,8 +177,8 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
           <Gallery images={images} />
         )
       }
-      <ContainerSC>
-        <MainSC>
+      <ProductContainer>
+        <ProductMain>
           <HeaderSC>
             <PhotoSC
               alt=""
@@ -236,19 +218,29 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
               </InfoBottomSC>
             </InfoSC>
           </HeaderSC>
-          <ProfileBioSC>
-            <DetailsSectionTitleSC>{t('public.profile.about')}</DetailsSectionTitleSC>
+
+          <Divider />
+
+          <ProfileBioSC title={t('public.profile.about')}>
             {profile.bio}
           </ProfileBioSC>
+
           {
             layout === '1' && (
-              <DetailsSC>
-                <DetailsSectionSC>
-                  <Gallery images={images} />
-                </DetailsSectionSC>
-              </DetailsSC>
+              <>
+                <Divider />
+
+                <DetailsSC>
+                  <DetailsSectionSC>
+                    <Gallery images={images} />
+                  </DetailsSectionSC>
+                </DetailsSC>
+              </>
             )
           }
+
+          <Divider />
+
           <DetailsSC>
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('public.profile.speaks')}</DetailsSectionTitleSC>
@@ -299,6 +291,9 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
               </ul>
             </DetailsSectionSC>
           </DetailsSC>
+
+          <Divider />
+
           <DetailsSC>
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
@@ -313,23 +308,28 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
               </ul>
             </DetailsSectionSC>
           </DetailsSC>
+
           {
             profile?.cv?.filename && (
-              <DetailsSC>
-                <DetailsSectionSC>
-                  <DownloadCVSC
-                    href={getDocUrl(profile.cv.filename)}
-                    target="_blank"
-                  >
-                    <AttachFileIcon />
-                    {t('public.profile.cv')}
-                  </DownloadCVSC>
-                </DetailsSectionSC>
-              </DetailsSC>
+              <>
+                <Divider />
+
+                <DetailsSC>
+                  <DetailsSectionSC>
+                    <DownloadCVSC
+                      href={getDocUrl(profile.cv.filename)}
+                      target="_blank"
+                    >
+                      <AttachFileIcon />
+                      {t('public.profile.cv')}
+                    </DownloadCVSC>
+                  </DetailsSectionSC>
+                </DetailsSC>
+              </>
             )
           }
-        </MainSC>
-        <AsideSC>
+        </ProductMain>
+        <ProductAside>
           <Sticky offset={layout === '1' ? 0 : -88}>
             {
               isSticky => (
@@ -357,8 +357,8 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
             onBook={onBook}
             t={t}
           />
-        </AsideSC>
-      </ContainerSC>
+        </ProductAside>
+      </ProductContainer>
     </ProfileSC>
   );
 };
