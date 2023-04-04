@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useRef } from 'react';
+import {useRef, useState} from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate, getDateRangeExclusive } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
@@ -91,11 +91,14 @@ const ContactAskSC = styled(Typography)`
   }
 `;
 const ContactButtonSC = styled(Button)`
-  margin-top: ${props => props.theme.space.xxsmall};
+  && {
+    margin-top: ${props => props.theme.space.xxsmall};
+  }
 `;
 
 const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, className, t }) => {
   const router = useRouter();
+  const [isDateOpen, setDateOpen] = useState(false);
   const dateRangeRef = useRef();
 
   function onBookLocal() {
@@ -103,7 +106,8 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
       onBook();
       return;
     }
-    dateRangeRef.current.querySelector('input').focus();
+    setDateOpen(true);
+    // dateRangeRef.current.querySelector('input').focus();
   }
 
   function onRangeChange([rangeFrom, rangeTo]) {
@@ -124,13 +128,17 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         )
       }
       <DateRangeInputSC
+        open={isDateOpen}
         startRef={dateRangeRef}
         value={[
           from ? new Date(from) : null,
           to ? new Date(to) : null,
         ]}
+        labels={{ start: "Check-in", end: "Check-out" }}
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDate(day, avDay))?.length === 0}
+        onOpen={() => setDateOpen(true)}
+        onClose={() => setDateOpen(false)}
         onChange={onRangeChange}
       />
       {
