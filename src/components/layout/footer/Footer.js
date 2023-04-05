@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import ROUTES from 'utils/vars/routes';
 import Link from 'next/link';
+import useI18n from 'i18n/useI18n';
+import ROUTES from 'utils/vars/routes';
 import Grid from '@mui/material/Grid';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
@@ -51,57 +52,54 @@ const FooterContainer = styled.footer`
   }
 `;
 
-const Footer = ({ isAuthenticated, className, t }) => (
-  <FooterContainer className={`footer ${className}`}>
-    <Grid container spacing={3}>
-      <Grid item xs={12} sm={6}>
-        <div className="copyright">© Skippit Ltd. 2020.</div>
-        <div className="socials">
-          <a href="https://www.facebook.com">
-            <FacebookIcon fontSize="inherit" />
-          </a>
-          <a href="https://www.facebook.com">
-            <InstagramIcon fontSize="inherit" />
-          </a>
-        </div>
+const Footer = ({ isAuthenticated = false, className = '' }) => {
+  const { t } = useI18n();
+  return (
+    <FooterContainer className={`footer ${className}`}>
+      <Grid container spacing={3}>
+        <Grid item xs={12} sm={6}>
+          <div className="copyright">© Skippit Ltd. 2020.</div>
+          <div className="socials">
+            <a href="https://www.facebook.com">
+              <FacebookIcon fontSize="inherit" />
+            </a>
+            <a href="https://www.facebook.com">
+              <InstagramIcon fontSize="inherit" />
+            </a>
+          </div>
+        </Grid>
+        <Grid item xs={12} sm={6}>
+          <ul className="footerLinks">
+            <li>
+              <Link href="/legal/privacy">Privacy Policy</Link>
+            </li>
+            <li>
+              <Link href="/legal/terms">Terms & Conditions</Link>
+            </li>
+            <li>
+              <Link href="/legal/cookies">Cookie Policy</Link>
+            </li>
+            <li>
+              <Link
+                href={
+                  !isAuthenticated
+                    ? ROUTES.REGISTER_SKIPPER
+                    : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
+                }
+                legacyBehavior>
+                {t('header.become.skipper')}
+              </Link>
+            </li>
+          </ul>
+        </Grid>
       </Grid>
-      <Grid item xs={12} sm={6}>
-        <ul className="footerLinks">
-          <li>
-            <Link href="/legal/privacy">Privacy Policy</Link>
-          </li>
-          <li>
-            <Link href="/legal/terms">Terms & Conditions</Link>
-          </li>
-          <li>
-            <Link href="/legal/cookies">Cookie Policy</Link>
-          </li>
-          <li>
-            <Link
-              href={
-                !isAuthenticated
-                  ? ROUTES.REGISTER_SKIPPER
-                  : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
-              }
-              legacyBehavior>
-              {t('header.become.skipper')}
-            </Link>
-          </li>
-        </ul>
-      </Grid>
-    </Grid>
-  </FooterContainer>
-);
+    </FooterContainer>
+  );
+}
 
 Footer.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
   className: PropTypes.string,
-  t: PropTypes.func.isRequired,
-};
-Footer.defaultProps = {
-  isAuthenticated: false,
-  className: '',
-  t: () => {},
 };
 
 export default Footer;

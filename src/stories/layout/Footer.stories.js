@@ -1,15 +1,15 @@
 import React from 'react';
-
 import Footer from 'components/layout/footer/Footer';
 
-// eslint-disable-next-line import/no-anonymous-default-export
-export default {
+const meta = {
   title: 'Layout/Default/Footer',
   component: Footer,
 };
+export default meta;
 
-const Template = (args) => <Footer {...args} />;
-
-export const NonAuthenticated = Template.bind({});
-NonAuthenticated.args = {
+export const Default = {
+  args: {
+    isAuthenticated: false,
+    className: '',
+  },
 };

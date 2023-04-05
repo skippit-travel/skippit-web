@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import useI18n from 'i18n/useI18n';
 import { useAuthenticated } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
@@ -33,7 +32,6 @@ const MainSC = styled.main`
 `;
 
 const LayoutCms = ({ title, children }) => {
-  const { t } = useI18n();
   const { isAuthenticated, authorities } = useAuthenticated();
   return (
     <LayoutCmsSC>
@@ -43,13 +41,12 @@ const LayoutCms = ({ title, children }) => {
       <HeaderSC
         isAuthenticated={isAuthenticated}
         authorities={authorities}
-        t={t}
       />
       <AsideSC />
       <MainSC>
         {children}
       </MainSC>
-      <FooterSC isAuthenticated={isAuthenticated} t={t} />
+      <FooterSC isAuthenticated={isAuthenticated} />
     </LayoutCmsSC>
   );
 };

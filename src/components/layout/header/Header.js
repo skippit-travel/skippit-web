@@ -1,13 +1,14 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import { Permission, PermissionShape } from 'auth';
-import ROUTES from 'utils/vars/routes';
-import NextLink from 'next/link';
-import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import useLogout from 'auth/useLogout';
+import { Permission, PermissionShape } from 'auth';
+import NextLink from 'next/link';
+import useI18n from 'i18n/useI18n';
+import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import styled from 'styled-components';
 
 const ContainerSC = styled.div`
@@ -77,7 +78,8 @@ const ShadowSC = styled.div`
   background-size: 1px 7px;
 `;
 
-const Header = ({ isAuthenticated, authorities, className, t }) => {
+const Header = ({ isAuthenticated = false, authorities = [], className = '' }) => {
+  const { t } = useI18n();
   const logout = useLogout();
   const [modalVisibility, setModalVisibility] = useState(false);
 
@@ -172,12 +174,6 @@ Header.propTypes = {
   isAuthenticated: PropTypes.bool,
   authorities: PropTypes.arrayOf(PermissionShape),
   className: PropTypes.string,
-  t: PropTypes.func.isRequired,
-};
-Header.defaultProps = {
-  isAuthenticated: false,
-  authorities: [],
-  className: '',
 };
 
 export default Header;

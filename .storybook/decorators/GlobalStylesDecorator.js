@@ -1,5 +1,5 @@
 import React from 'react';
-import GlobalStyle from 'styles/globalStyles';
+import GlobalStyle from '../../src/styles/globalStyles';
 
 const GlobalStylesComponent = ({ children }) => (
   <>

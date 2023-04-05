@@ -1,5 +1,4 @@
 import PropTypes from 'prop-types';
-import useI18n from 'i18n/useI18n';
 import { useAuthenticated } from 'auth';
 import Head from 'next/head';
 import Header from 'components/layout/header/Header';
@@ -38,7 +37,6 @@ const MainSC = styled.main`
 `;
 
 const LayoutDefault = ({ title, fullwidth, className, children }) => {
-  const { t } = useI18n();
   const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
     <DefaultLayoutSC className={className}>
@@ -49,13 +47,12 @@ const LayoutDefault = ({ title, fullwidth, className, children }) => {
         <Header
           isAuthenticated={isAuthenticated}
           authorities={authorities}
-          t={t}
         />
       </HeaderContainerSC>
       <MainSC fullwidth={fullwidth}>
         {initialized && children}
       </MainSC>
-      <FooterSC isAuthenticated={isAuthenticated} t={t} />
+      <FooterSC isAuthenticated={isAuthenticated} />
     </DefaultLayoutSC>
   );
 };
