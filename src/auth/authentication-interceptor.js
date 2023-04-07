@@ -77,6 +77,9 @@ export function setupAuthenticationInterceptor() {
           AuthUtils.logout(AuthStatus.EXPIRED);
           return;
         }
+
+        AuthUtils.refreshPromise = null;
+        AuthUtils.logout(AuthStatus.NOT_AUTHENTICATED);
         return;
       }
 
