@@ -1,5 +1,3 @@
-'use client';
-
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import useI18n from 'i18n/useI18n';

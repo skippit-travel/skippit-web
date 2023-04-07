@@ -1,0 +1,8 @@
+/* media.module.css */
+@value mobile--small: (min-width: 320px);
+@value mobile: (min-width: 576);
+@value tablet: (min-width: 768);
+@value laptop: (min-width: 992);
+@value desktop: (min-width: 1200);
+@value desktop--large: (min-width: 1400);
+@value desktop--xlarge: (min-width: 2000);

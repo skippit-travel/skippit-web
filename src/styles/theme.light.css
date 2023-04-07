@@ -1,0 +1,58 @@
+:root {
+    /* lighten a color */
+    --color-charcoal: #222023;
+    --text1: color-mix(in srgb, var(--color-charcoal) 10%, white);
+
+    /* darken a color */
+    --color-mint: #98ecc3;
+    --light-text1: color-mix(in srgb, var(--color-mint) 10%, black);
+}
+
+body[data-theme='light'] {
+    --font-color-primary-main: #28282a;
+    --font-color-primary-light: #69696a;
+    --font-color-primary-extra-light: #ddd;
+    --font-color-primary-dark: #1e1e1f;
+    --font-color-secondary-main: #19857b;
+    --font-color-secondary-light: rgb(71, 157, 149);
+    --font-color-secondary-dark: rgb(17,93,86);
+    --font-color-error-main: #ff1744;
+    --font-color-error-dark: color-mix(in srgb, var(--font-color-error-main) 10%, black);
+    --background-color-primary: #fff;
+    --background-color-dark: #28282a;
+    --background-color-aside: rgb(247, 247, 247);
+    --rating-color-score: #FFB400;
+    --rating-color-total-reviews: #858585;
+
+    --font-size-small: 14px;
+    --font-size-medium: 16px;
+    --font-size-large: 20px;
+    --font-size-xlarge: 24px;
+    --font-size-xxlarge: 28px;
+    --font-size-xxxlarge: 32px;
+
+    --width-desktop: 1280px;
+
+    --space-xxxlarge: calc(4.8vw + 10px);
+    --space-xxlarge: calc(3vw + 10px);
+    --space-xlarge: calc(2.4vw + 10px);
+    --space-large: calc(1.8vw + 10px);
+    --space-medium: calc(1.2vw + 10px);
+    --space-small: calc(0.6vw + 10px);
+    --space-xsmall: calc(0.2vw + 10px);
+    --space-xxsmall: 10px;
+    --space-xxxsmall: 5px;
+    --space-external: var(--space-small);
+
+    --border-color-primary: rgb(221, 221, 221);
+    --border-radius-primary: 14px;
+    --border-radius-small: 4px;
+
+    /*--colors-text: hsla(var(--gray-800), 100%);*/
+    /*--colors-background: hsla(var(--yellow-50), 100%);*/
+    /*--colors-primary: hsla(var(--orange-500), 100%);*/
+    /*--colors-secondary: hsla(var(--orange-300), 100%);*/
+    /*--colors-accent: hsla(var(--olive-600), 100%);*/
+    /*--colors-highlight: hsla(var(--teal-200), 100%);*/
+    /*--colors-muted: hsla(var(--yellow-200), 100%);*/
+}
