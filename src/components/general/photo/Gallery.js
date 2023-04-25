@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useEffect, useMemo, useReducer } from 'react';
 import Lightbox from 'react-image-lightbox';
 import { ScreenSize } from 'utils/media-queries';
+import ImageShape from 'utils/shapes/general/ImageShape';
 import useWindowSize from 'hooks/general/useWindowSize';
 import Masonry from 'components/general/Masonry';
 import styled from 'styled-components';
@@ -38,7 +39,7 @@ function reducer(state, action) {
   }
 }
 
-const Gallery = ({ height, images }) => {
+const Gallery = ({ height = 400, images }) => {
   const [{ index, isOpen }, dispatch] = useReducer(reducer, InitialState);
   const { width } = useWindowSize();
   const columns = useMemo(() => (width >= ScreenSize.laptop.width ? 3 : 2), [width]);
@@ -55,14 +56,14 @@ const Gallery = ({ height, images }) => {
         {
           images.map((image, i) => (
             <ImageButtonSC
-              key={image}
+              key={image.src}
               type="button"
               onClick={open(i)}
             >
               <ImageSC
                 width={200}
                 alt=""
-                src={image}
+                src={image.medium}
               />
             </ImageButtonSC>
           ))
@@ -74,9 +75,9 @@ const Gallery = ({ height, images }) => {
           <Lightbox
             enableZoom={false}
             imagePadding={70}
-            mainSrc={images[index]}
-            nextSrc={images[(index + 1) % images.length]}
-            prevSrc={images[(index + images.length - 1) % images.length]}
+            mainSrc={images[index].src}
+            nextSrc={images[(index + 1) % images.length].src}
+            prevSrc={images[(index + images.length - 1) % images.length].src}
             onCloseRequest={() => dispatch({ type: 'close' })}
             onMovePrevRequest={goTo((index + images.length - 1) % images.length)}
             onMoveNextRequest={goTo((index + 1) % images.length)}
@@ -89,11 +90,7 @@ const Gallery = ({ height, images }) => {
 
 Gallery.propTypes = {
   height: PropTypes.number,
-  images: PropTypes.array.isRequired,
-};
-
-Gallery.defaultProps = {
-  height: 400,
+  images: PropTypes.arrayOf(ImageShape).isRequired,
 };
 
 export default Gallery;

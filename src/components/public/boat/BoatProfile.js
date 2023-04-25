@@ -107,10 +107,10 @@ const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
           <NameSpecsSC>
             <NameSC variant="h1">{data.name}</NameSC>
             <CapacitySpecsSC>
-              <li>{data.specifications.maxNumberOfPersons} people</li>
-              <li>{data.specifications.berths} beds</li>
-              <li>{data.specifications.cabins} cabins</li>
-              <li>{data.specifications.bathrooms} bathrooms</li>
+              <li>{data.maxNumberOfPersons} people</li>
+              <li>{data.berths} beds</li>
+              <li>{data.cabins} cabins</li>
+              <li>{data.bathrooms} bathrooms</li>
             </CapacitySpecsSC>
           </NameSpecsSC>
         </ProductSection>
@@ -121,31 +121,31 @@ const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
           <SpecificationsSC>
             <li className="item">
               <h4 className="label">Length</h4>
-              <span className="value">{data.specifications['length']}</span>
+              <span className="value">{data['length']}</span>
             </li>
             <li className="item">
               <h4 className="label">Beam</h4>
-              <span className="value">{data.specifications.beam}</span>
+              <span className="value">{data.beam}</span>
             </li>
             <li className="item">
               <h4 className="label">Draught</h4>
-              <span className="value">{data.specifications.draught}</span>
+              <span className="value">{data.draught}</span>
             </li>
             <li className="item">
               <h4 className="label">Main sail type</h4>
-              <span className="value">{data.specifications.mainsailType}</span>
+              <span className="value">{data.mainsailType}</span>
             </li>
             <li className="item">
               <h4 className="label">Engine</h4>
-              <span className="value">{data.specifications.engine}</span>
+              <span className="value">{data.engine}</span>
             </li>
             <li className="item">
               <h4 className="label">Fuel tank</h4>
-              <span className="value">{data.specifications.fuelCapacity}</span>
+              <span className="value">{data.fuelCapacity}</span>
             </li>
             <li className="item">
               <h4 className="label">Water tank</h4>
-              <span className="value">{data.specifications.waterCapacity}</span>
+              <span className="value">{data.waterCapacity}</span>
             </li>
           </SpecificationsSC>
         </ProductSection>

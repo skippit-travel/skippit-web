@@ -22,6 +22,7 @@ export const ProfileShape = PropTypes.shape({
   insertedAt: PropTypes.string,
   name: PropTypes.string.isRequired,
   bio: PropTypes.string.isRequired,
+  galleryPhotos: PropTypes.arrayOf(ImageShape),
   requireApproval: PropTypes.bool.isRequired,
   types: PropTypes.arrayOf(AccountTypeShape).isRequired,
   languages: PropTypes.arrayOf(LanguageShape),
