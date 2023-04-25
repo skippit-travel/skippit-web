@@ -10,8 +10,8 @@ import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import ProductSection from 'components/public/product/ProductSection';
 import ProductContainer from 'components/public/product/ProductContainer';
-import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
-import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
+import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
+import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
 
 const NameSpecsSC = styled.div`
@@ -94,7 +94,7 @@ const OptionsItemSC = styled.li`
   }
 `;
 
-const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
+const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   return (
     <ProductContainer>
@@ -231,7 +231,7 @@ const BoatProfile = ({ data, from, to, availableDates, offer, onBook }) => {
   );
 }
 
-BoatProfile.propTypes = {
+Yacht.propTypes = {
   data: BoatShape,
   from: PropTypes.string,
   to: PropTypes.string,
@@ -240,4 +240,4 @@ BoatProfile.propTypes = {
   onBook: PropTypes.func.isRequired,
 }
 
-export default BoatProfile;
+export default Yacht;

@@ -6,7 +6,7 @@ import ROUTES from 'utils/vars/routes';
 import { transformProfile } from 'utils/transform/transform-profile';
 import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import BusinessProfile from 'components/public/profile/BusinessProfile';
+import BusinessProfile from 'components/public/product/crew/BusinessProfile';
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {

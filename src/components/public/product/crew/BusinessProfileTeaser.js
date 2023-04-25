@@ -7,7 +7,7 @@ import Link from 'components/general/link/Link';
 import Rating from 'components/general/Rating';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
-import { format } from "../../../utils/date";
+import { format } from "../../../../utils/date";
 
 const userPlaceholder = '/img/user-placeholder-160.png';
 

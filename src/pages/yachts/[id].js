@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import BoatProfile from 'components/public/boat/BoatProfile';
+import Yacht from 'components/public/product/yacht/Yacht';
 import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 
 function transformDummyYachtImages(images) {
@@ -22,6 +22,12 @@ const BoatPage = () => {
   const router = useRouter();
   const { from, to, availableDates, offer } = useCheckAvailability(router.query.id);
 
+  useEffect(() => {
+    ajaxService.get(Backend.YACHTS, 23)
+      .then(res => res.data)
+      .then(res => setData({ ...res, images: transformDummyYachtImages(res.images) }))
+  }, []);
+
   const onBook = useCallback(() => {
     router.push({
       pathname: ROUTES.PAYMENTS_BOOK_BOAT,
@@ -29,16 +35,10 @@ const BoatPage = () => {
     });
   }, [router]);
 
-  useEffect(() => {
-    ajaxService.get(Backend.YACHTS, 23)
-      .then(res => res.data)
-      .then(res => setData({ ...res, images: transformDummyYachtImages(res.images) }))
-  }, []);
-
   if (!data) return null;
   return (
     <LayoutDefault>
-      <BoatProfile
+      <Yacht
         data={data}
         from={from}
         to={to}

@@ -8,7 +8,7 @@ import { DateRangeField, SelectField } from 'components/general/fields';
 import useSearch from 'components/public/search/useSearch';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Button from 'components/general/button/Button';
-import BusinessProfileTeaser from 'components/public/profile/BusinessProfileTeaser';
+import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styled from 'styled-components';
 
 const SearchContainerSC = styled.div`

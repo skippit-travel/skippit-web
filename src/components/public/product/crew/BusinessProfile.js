@@ -17,8 +17,8 @@ import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import ProductSection from 'components/public/product/ProductSection';
 import ProductContainer from 'components/public/product/ProductContainer';
-import BusinessProfileCheckAvailability from 'components/public/profile/BusinessProfileCheckAvailability';
-import BusinessProfileCheckAvailabilityMobile from 'components/public/profile/BusinessProfileCheckAvailabilityMobile';
+import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
+import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
@@ -372,14 +372,6 @@ BusinessProfile.propTypes = {
   offer: OfferShape,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
-};
-
-BusinessProfile.defaultProps = {
-  profile: undefined,
-  userInfo: undefined,
-  from: undefined,
-  to: undefined,
-  offer: undefined,
 };
 
 export default BusinessProfile;
