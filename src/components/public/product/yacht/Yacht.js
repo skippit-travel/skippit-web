@@ -1,9 +1,12 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
+import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
-import { BoatShape } from 'utils/shapes/BoatShape';
+import { YachtShape } from 'utils/shapes/product/YachtShape';
 import Sticky from 'components/general/Sticky';
 import Divider from 'components/general/Divider';
+import Map from 'components/general/map/Map';
+import Marker from 'components/general/map/Marker';
 import Gallery from 'components/general/photo/Gallery';
 import Typography from 'components/general/typography/Typography';
 import ProductMain from 'components/public/product/ProductMain';
@@ -18,7 +21,7 @@ const NameSpecsSC = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${props => props.theme.space.xsmall};
-`
+`;
 const NameSC = styled(Typography)`
   && {
     font-size: ${props => props.theme.font.size.xxlarge};
@@ -96,6 +99,10 @@ const OptionsItemSC = styled.li`
 
 const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
+  const now = format(new Date(), 'yyyy-MM-dd');
+  const checkIn = format(new Date(`${now} ${data.checkIn}`), 'h:mm aaa');
+  const checkOut = format(new Date(`${now} ${data.checkOut}`), 'h:mm aaa');
+
   return (
     <ProductContainer>
       <ProductMain>
@@ -113,41 +120,6 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
               <li>{data.bathrooms} bathrooms</li>
             </CapacitySpecsSC>
           </NameSpecsSC>
-        </ProductSection>
-
-        <Divider />
-
-        <ProductSection title="Specifications">
-          <SpecificationsSC>
-            <li className="item">
-              <h4 className="label">Length</h4>
-              <span className="value">{data['length']}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Beam</h4>
-              <span className="value">{data.beam}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Draught</h4>
-              <span className="value">{data.draught}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Main sail type</h4>
-              <span className="value">{data.mainsailType}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Engine</h4>
-              <span className="value">{data.engine}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Fuel tank</h4>
-              <span className="value">{data.fuelCapacity}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Water tank</h4>
-              <span className="value">{data.waterCapacity}</span>
-            </li>
-          </SpecificationsSC>
         </ProductSection>
 
         {
@@ -197,6 +169,69 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
             </>
           )
         }
+
+        <Divider />
+
+        <ProductSection title="Check-in & check-out">
+          <ul>
+            <li><span>Check-in time:</span><span>{checkIn}</span></li>
+            <li><span>Check-out time:</span><span>{checkOut}</span></li>
+          </ul>
+        </ProductSection>
+
+        <Divider />
+
+        <ProductSection title="Location">
+          <Map
+            center={{lat: data.base.latitude, lng: data.base.longitude}}
+            style={{width:'100%', height:'500px'}}
+            // config={config}
+          >
+            <Marker
+              title={data.base.location}
+              // icon={place}
+              position={{
+                lat: data.base.latitude,
+                lng: data.base.longitude
+              }}
+            />
+          </Map>
+        </ProductSection>
+
+        <Divider />
+
+        <ProductSection title="Specifications">
+          <SpecificationsSC>
+            <li className="item">
+              <h4 className="label">Length</h4>
+              <span className="value">{data['length']}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Beam</h4>
+              <span className="value">{data.beam}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Draught</h4>
+              <span className="value">{data.draught}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Main sail type</h4>
+              <span className="value">{data.mainsailType}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Engine</h4>
+              <span className="value">{data.engine}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Fuel tank</h4>
+              <span className="value">{data.fuelCapacity}</span>
+            </li>
+            <li className="item">
+              <h4 className="label">Water tank</h4>
+              <span className="value">{data.waterCapacity}</span>
+            </li>
+          </SpecificationsSC>
+        </ProductSection>
       </ProductMain>
       <ProductAside>
         <Sticky>
@@ -232,7 +267,7 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
 }
 
 Yacht.propTypes = {
-  data: BoatShape,
+  data: YachtShape,
   from: PropTypes.string,
   to: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,

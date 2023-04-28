@@ -23,6 +23,9 @@ const Globals = {
     en: 'en',
     el: 'el',
   },
+
+  // Google Maps
+  GOOGLE_MAPS_DEFAULT_CENTER: { lat: 38.0138902, lng: 23.7833828 },
 };
 
 export default Globals;
