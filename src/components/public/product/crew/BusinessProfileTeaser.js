@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import ROUTES from 'utils/vars/routes';
 import qs from 'query-string';
+import { format } from 'utils/date';
+import ROUTES from 'utils/vars/routes';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
 import Link from 'components/general/link/Link';
 import Rating from 'components/general/Rating';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
-import { format } from "../../../../utils/date";
-
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 const ContainerSC = styled(Link)`

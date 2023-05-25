@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import BaseShape from 'utils/shapes/BaseShape';
+import BaseShape from 'utils/shapes/commons/BaseShape';
 import ImageShape from 'utils/shapes/general/ImageShape';
 
 const EquipmentItemShape = PropTypes.shape({
@@ -21,6 +21,13 @@ const OptionItemShape = PropTypes.shape({
   label: PropTypes.string,
   eurocents: PropTypes.number,
   priceUnit: PropTypes.string
+});
+
+export const YachtTeaserShape = PropTypes.shape({
+  id: PropTypes.number.isRequired,
+  name: PropTypes.string.isRequired,
+  image: ImageShape.isRequired,
+  base: BaseShape,
 });
 
 export const YachtShape = PropTypes.shape({

@@ -1,14 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
-import { Form, Formik } from 'formik';
-import { transformProfileTeaser } from 'utils/transform/transform-profile';
-import { DateRangeField, SelectField } from 'components/general/fields';
-import useSearch from 'components/public/search/useSearch';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import { Formik, Form } from 'formik';
 import Button from 'components/general/button/Button';
-import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
+import {useSearchFilters, useSearch, useSearchOptions} from 'components/public/search/search-hooks';
+import LayoutDefault from 'components/layout/LayoutDefault';
+import { DateRangeField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const SearchContainerSC = styled.div`
@@ -29,11 +25,6 @@ const AsideSC = styled.aside`
     width: 300px;
   `};
 `;
-const ResultsSC = styled.div`
-  ${({ theme }) => theme.media.laptop`
-    flex: 1;
-  `};
-`;
 const DateRangeFieldSC = styled.div`
   margin-bottom: ${props => props.theme.space.small};
 `;
@@ -42,57 +33,16 @@ const SelectFieldSC = styled(SelectField)`
     margin-bottom: ${props => props.theme.space.small};
   }
 `;
-const GridContainerSC = styled.section`
-  width: 100%;
-  display: grid;
-  grid-gap: ${props => props.theme.space.medium};
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-`;
-const PaginationSC = styled.div`
-  display: flex;
-  justify-content: center;
-  margin-top: ${({ theme }) => theme.space.medium};
-`;
 const UpdateSC = styled(Button)`
   width: 100%;
 `;
-const NoResultsSC = styled.div`
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-`;
-const NoResultTextSC = styled.span`
-  color: #c3c3c3;
-  text-align: center;
-  line-height: 1.5;
-  font-size: ${({ theme }) => theme.font.size.large};
-  //text-shadow: 1px 1px 5px #ddd;
-`;
 
-const SearchBusinessAccounts = () => {
+const SearchLayout = ({ children }) => {
   const { t } = useI18n();
-  const router = useRouter();
-  const { options, filters, onSearch } = useSearch();
+  const onSearch = useSearch();
+  const filters = useSearchFilters();
+  const options = useSearchOptions();
   const [isDateOpen, setDateOpen] = useState(false);
-  const [search, setSearch] = useState(undefined);
-  const [pagination, setPagination] = useState({ hasMore: false, page: 0 });
-
-  async function loadPage(searchFilters, page = 0) {
-    const res = await ajaxService.get(Backend.SEARCH_PROFILES, { ...searchFilters, page });
-    setSearch(state => [...(page === 0 ? [] : state), ...res.data.content.map(teaser => transformProfileTeaser(teaser))]);
-    setPagination({
-      hasMore: !res.data.last,
-      page: res.data.number,
-    });
-  }
-
-  useEffect(() => {
-    loadPage(filters);
-  }, [filters]);
-
   return (
     <LayoutDefault>
       <SearchContainerSC>
@@ -163,49 +113,12 @@ const SearchBusinessAccounts = () => {
             }
           </Formik>
         </AsideSC>
-        {
-          search?.length === 0 && (
-            <NoResultsSC>
-              <NoResultTextSC>
-                {t('public.search.no.result')}
-              </NoResultTextSC>
-            </NoResultsSC>
-          )
-        }
-        {
-          !!search?.length && (
-            <ResultsSC>
-              <GridContainerSC>
-                {
-                  search?.map(item => (
-                    <BusinessProfileTeaser
-                      key={item.id}
-                      account={item}
-                      params={router.query}
-                      t={t}
-                    />
-                  ))
-                }
-              </GridContainerSC>
-              {
-                pagination.hasMore && (
-                  <PaginationSC>
-                    <Button
-                      color="primary"
-                      variant="contained"
-                      onClick={() => loadPage(filters, pagination.page + 1)}
-                    >
-                      {t('search.load.more')}
-                    </Button>
-                  </PaginationSC>
-                )
-              }
-            </ResultsSC>
-          )
-        }
+
+        { children }
+
       </SearchContainerSC>
     </LayoutDefault>
   );
 };
 
-export default SearchBusinessAccounts;
+export default SearchLayout;

@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import { HomeLandingPageMode } from 'utils/env-vars';
-import useSearch from "components/public/search/useSearch";
+import useSearch from "components/public/search/search-hooks";
 import LayoutDefault from "components/layout/LayoutDefault";
 import InfoBanners from 'components/layout/infobanners/InfoBanners';
 import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
