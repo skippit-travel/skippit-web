@@ -67,10 +67,12 @@ const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
 `;
 const EquipmentContainerSC = styled.div`
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: ${props => props.theme.space.small};
 `;
 const EquipmentCategorySC = styled.div`
-  flex: 1 1 0;
+  width: 250px;
+  //flex: 1 1 0;
 `;
 const EquipmentCategoryTitleSC = styled.h3`
   font-weight: 500;
@@ -79,6 +81,7 @@ const EquipmentCategoryTitleSC = styled.h3`
 `;
 const EquipmentItemSC = styled.li`
   margin-top: ${props => props.theme.space.xxsmall};
+  font-size: ${props => props.theme.font.size.small};
 `;
 const OptionsSC = styled.ul`
   display: flex;
@@ -100,24 +103,31 @@ const OptionsItemSC = styled.li`
 const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   const now = format(new Date(), 'yyyy-MM-dd');
-  const checkIn = format(new Date(`${now} ${data.checkIn}`), 'h:mm aaa');
-  const checkOut = format(new Date(`${now} ${data.checkOut}`), 'h:mm aaa');
+  // const checkIn = format(new Date(`${now} ${data.checkIn}`), 'h:mm aaa');
+  // const checkOut = format(new Date(`${now} ${data.checkOut}`), 'h:mm aaa');
+  const checkIn = format(new Date(), 'h:mm aaa');
+  const checkOut = format(new Date(), 'h:mm aaa');
 
   return (
     <ProductContainer>
       <ProductMain>
-        <ProductSection>
-          <Gallery images={data.images} />
-        </ProductSection>
+
+        {
+          !!data.images?.length && (
+            <ProductSection>
+              <Gallery images={data.images} />
+            </ProductSection>
+          )
+        }
 
         <ProductSection>
           <NameSpecsSC>
             <NameSC variant="h1">{data.name}</NameSC>
             <CapacitySpecsSC>
-              <li>{data.maxNumberOfPersons} people</li>
-              <li>{data.berths} beds</li>
-              <li>{data.cabins} cabins</li>
-              <li>{data.bathrooms} bathrooms</li>
+              { data.maxPersons && <li>{data.maxPersons} people</li> }
+              { data.berths && <li>{data.berths} beds</li> }
+              { data.cabins && <li>{data.cabins} cabins</li> }
+              { data.wc && <li>{data.wc} bathrooms</li> }
             </CapacitySpecsSC>
           </NameSpecsSC>
         </ProductSection>
@@ -131,12 +141,12 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                 <EquipmentContainerSC>
                   {
                     data.equipmentCategories.map(cat => (
-                      <EquipmentCategorySC key={cat.id}>
-                        <EquipmentCategoryTitleSC>{cat.label}</EquipmentCategoryTitleSC>
+                      <EquipmentCategorySC key={cat.name}>
+                        <EquipmentCategoryTitleSC>{cat.name}</EquipmentCategoryTitleSC>
                         <ul>
                           {
-                            cat.items.map(item => (
-                              <EquipmentItemSC key={item.id}>{item.label}</EquipmentItemSC>
+                            cat.equipment.map(item => (
+                              <EquipmentItemSC key={item.id}>{item.name}</EquipmentItemSC>
                             ))
                           }
                         </ul>
@@ -188,7 +198,7 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
             // config={config}
           >
             <Marker
-              title={data.base.location}
+              title={data.base.location.name}
               // icon={place}
               position={{
                 lat: data.base.latitude,
@@ -204,11 +214,11 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
           <SpecificationsSC>
             <li className="item">
               <h4 className="label">Length</h4>
-              <span className="value">{data['length']}</span>
+              <span className="value">{data.model['length']}</span>
             </li>
             <li className="item">
               <h4 className="label">Beam</h4>
-              <span className="value">{data.beam}</span>
+              <span className="value">{data.model.beam}</span>
             </li>
             <li className="item">
               <h4 className="label">Draught</h4>
@@ -216,19 +226,19 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
             </li>
             <li className="item">
               <h4 className="label">Main sail type</h4>
-              <span className="value">{data.mainsailType}</span>
+              <span className="value">{data.sailType.name}</span>
             </li>
             <li className="item">
               <h4 className="label">Engine</h4>
-              <span className="value">{data.engine}</span>
+              <span className="value">{data.enginePower}</span>
             </li>
             <li className="item">
               <h4 className="label">Fuel tank</h4>
-              <span className="value">{data.fuelCapacity}</span>
+              <span className="value">{data.fuelTank}</span>
             </li>
             <li className="item">
               <h4 className="label">Water tank</h4>
-              <span className="value">{data.waterCapacity}</span>
+              <span className="value">{data.waterTank}</span>
             </li>
           </SpecificationsSC>
         </ProductSection>

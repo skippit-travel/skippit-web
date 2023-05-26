@@ -5,6 +5,7 @@ import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Yacht from 'components/public/product/yacht/Yacht';
 import useCheckAvailability from 'hooks/buy/useCheckAvailability';
+import { transformYacht } from 'utils/transform/transform-yacht';
 
 function transformDummyYachtImages(images) {
   return images.map(image => ({
@@ -20,13 +21,13 @@ function transformDummyYachtImages(images) {
 const BoatPage = () => {
   const [data, setData] = useState(null);
   const router = useRouter();
+  const { id } = router.query;
   const { from, to, availableDates, offer } = useCheckAvailability(router.query.id);
 
   useEffect(() => {
-    ajaxService.get(Backend.YACHTS, 23)
-      .then(res => res.data)
-      .then(res => setData({ ...res, images: transformDummyYachtImages(res.images) }))
-  }, []);
+    ajaxService.get(Backend.YACHTS, id)
+      .then(res => setData(transformYacht(res.data)))
+  }, [id]);
 
   const onBook = useCallback(() => {
     router.push({

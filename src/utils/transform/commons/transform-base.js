@@ -2,8 +2,8 @@ import { transformLocation } from 'utils/transform/commons/transform-location';
 
 export function transformBase(base) {
   return {
-    latitude: base.lat,
-    longitude: base.lon,
+    latitude: base.latitude,
+    longitude: base.longitude,
     location: transformLocation(base.location),
   };
 }

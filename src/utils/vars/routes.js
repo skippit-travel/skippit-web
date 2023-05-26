@@ -19,6 +19,7 @@ const ROUTES = {
   BUSINESS_PROFILE_LISTING_DETAILS: '/business/profile/listing/details',
   BUSINESS_PROFILE_LISTING_PHOTOS: '/business/profile/listing/photos',
   BUSINESS_PROFILE_LISTING_AVAILABILITY: '/business/profile/listing/availability',
+  YACHTS: '/yachts',
   PROFILES: '/profiles',
   PAYMENTS_BOOK_SKIPPER: '/payments/book-skipper',
   PAYMENTS_BOOK_BOAT: '/payments/book/boat',

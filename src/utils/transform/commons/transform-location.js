@@ -16,8 +16,8 @@ export function transformRegion(region) {
 export function transformLocation(location) {
   return {
     name: location.name,
-    latitude: location.lat,
-    longitude: location.lon,
+    latitude: location.latitude,
+    longitude: location.longitude,
     region: transformRegion(location.region),
   };
 }

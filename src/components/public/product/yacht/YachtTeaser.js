@@ -69,7 +69,7 @@ const YachtTeaser = ({ yacht, params }) => {
   const { from, to } = params;
   const search = qs.stringify({ from, to });
   return (
-    <ContainerSC href={`${ROUTES.PROFILES}/${yacht?.id}?${search}`}>
+    <ContainerSC href={`${ROUTES.YACHTS}/${yacht?.id}?${search}`}>
       <PhotoContainerSC>
         <ImgSC
           alt={yacht?.name}

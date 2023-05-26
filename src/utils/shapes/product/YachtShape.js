@@ -1,18 +1,17 @@
 import PropTypes from 'prop-types';
-import BaseShape from 'utils/shapes/commons/BaseShape';
 import ImageShape from 'utils/shapes/general/ImageShape';
+import CharterBaseShape from 'utils/shapes/commons/CharterBaseShape';
 
-const EquipmentItemShape = PropTypes.shape({
-  id: PropTypes.number.isRequired,
-  code: PropTypes.string,
-  label: PropTypes.string
+const EquipmentShape = PropTypes.shape({
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+  // equipmentCategory: EquipmentCategoryShape,
 });
 
 const EquipmentCategoryShape = PropTypes.shape({
-  id: PropTypes.number.isRequired,
-  code: PropTypes.string,
-  label: PropTypes.string,
-  items: PropTypes.arrayOf(EquipmentItemShape)
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+  equipment: PropTypes.arrayOf(EquipmentShape)
 });
 
 const OptionItemShape = PropTypes.shape({
@@ -23,43 +22,73 @@ const OptionItemShape = PropTypes.shape({
   priceUnit: PropTypes.string
 });
 
+export const YachtModelShape = PropTypes.shape({
+  name: PropTypes.string.isRequired,
+  beam: PropTypes.number, // aka width
+  length: PropTypes.number, // aka loa(length overall)
+  draught: PropTypes.number, // aka draft
+  fuelTank: PropTypes.number,
+  waterTank: PropTypes.number,
+  wc: PropTypes.number,
+  cabins: PropTypes.number,
+  displacement: PropTypes.number,
+});
+
+export const SailTypeShape = PropTypes.shape({
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+});
+
+export const CharterCompanyShape = PropTypes.shape({
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+  companyName: PropTypes.string,
+  address: PropTypes.string,
+  city: PropTypes.string,
+  zip: PropTypes.string,
+  phone: PropTypes.string,
+  fax: PropTypes.string,
+  mobile: PropTypes.string,
+  vatcode: PropTypes.string,
+  web: PropTypes.string,
+  email: PropTypes.string,
+  pac: PropTypes.bool,
+});
+
+export const SteeringTypeShape = PropTypes.shape({
+  id: PropTypes.number,
+  name: PropTypes.string.isRequired,
+});
+
 export const YachtTeaserShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
   image: ImageShape.isRequired,
-  base: BaseShape,
+  base: CharterBaseShape,
 });
 
 export const YachtShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   name: PropTypes.string.isRequired,
-  model: PropTypes.string,
-  modelId: PropTypes.number,
 
-  // Rules
-  checkIn: PropTypes.string,
-  checkOut: PropTypes.string,
-  cancellationPolicy: PropTypes.string,
-
-  // Technical Specifications
   draught: PropTypes.number,
-  beam: PropTypes.number,
-  length: PropTypes.number,
-  engine: PropTypes.string,
-  fuelCapacity: PropTypes.number,
-  waterCapacity: PropTypes.number,
-  mainsailType: PropTypes.string,
-  genoaType: PropTypes.string,
+  enginePower: PropTypes.number,
+  fuelTank: PropTypes.number,
+  waterTank: PropTypes.number,
 
-  // Capacity Specifications
-  berths: PropTypes.number,
+  wc: PropTypes.number,
   cabins: PropTypes.number,
-  bathrooms: PropTypes.number,
-  minNumberOfPersons: PropTypes.number,
-  maxNumberOfPersons: PropTypes.number,
+  berths: PropTypes.number,
+  maxPersons: PropTypes.number,
 
-  // Other
-  base: BaseShape,
+
+  model: YachtModelShape,
+  base: CharterBaseShape,
+  sailType: SailTypeShape,
+  steeringType: SteeringTypeShape,
+  charterCompany: CharterCompanyShape,
+  equipment: PropTypes.arrayOf(EquipmentShape),
+
   images: PropTypes.arrayOf(ImageShape),
   options: PropTypes.arrayOf(OptionItemShape),
   equipmentCategories: PropTypes.arrayOf(EquipmentCategoryShape),
