@@ -20,7 +20,8 @@ export default class Backend {
 	//
 	// CMS
 	//
-	static USERS                                        = {code: "users", url: `${Globals.API_URL}/users`};
+  static CMS_NAUSYS_SYNC                              = {url: `${Globals.ADMIN_URL}/nausys/sync`};
+	static USERS                              = {code: "users", url: `${Globals.API_URL}/users`};
 	static AREAS                                  			= {url: `${Globals.ADMIN_URL}/areas`};
 	static AREA_GROUPS                                  = {url: `${Globals.ADMIN_URL}/area-groups`};
 	static CMS_QUALIFICATIONS                           = {url: `${Globals.ADMIN_URL}/qualifications`};

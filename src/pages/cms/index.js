@@ -1,11 +1,37 @@
-import React from 'react';
 import { Permission, withAuth } from 'auth';
+import Button from 'components/general/button';
+import useNausysSync from 'hooks/cms/useNausysSync';
 import LayoutCms from 'components/layout/cms/LayoutCms';
+import CmsDashboardPaper from 'components/cms/general/CmsDashboardPaper';
+import styled from 'styled-components';
 
-const CmsDashboard = () => (
-  <LayoutCms>
-    Your Dashboard
-  </LayoutCms>
-);
+const DashboardSC = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(360px, 1fr));
+`;
+const LastUpdateSC = styled.span`
+  display: block;
+  color: ${props => props.theme.palette.primary.light};
+  font-size: ${props => props.theme.font.size.small};
+  margin-bottom: ${props => props.theme.space.small};
+`
+
+const CmsDashboard = () => {
+  const [nausysSync, doNausysSync] = useNausysSync();
+  return (
+    <LayoutCms>
+      <DashboardSC>
+        <CmsDashboardPaper title="Nausys last sync">
+          { !!nausysSync && <LastUpdateSC>{nausysSync}</LastUpdateSC> }
+          <Button
+            color="primary"
+            variant="contained"
+            onClick={doNausysSync}
+          >Sync Now</Button>
+        </CmsDashboardPaper>
+      </DashboardSC>
+    </LayoutCms>
+  );
+};
 
 export default withAuth(CmsDashboard, [Permission.ADMIN]);
