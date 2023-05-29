@@ -9,6 +9,8 @@ export default function useCheckAvailability(id) {
   const [availableDates, setAvailableDates] = useState([]);
   const [offer, setOffer] = useState(undefined);
 
+  console.log(router.query)
+
   useEffect(() => {
     ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
       .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])

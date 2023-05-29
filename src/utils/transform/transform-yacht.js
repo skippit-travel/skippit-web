@@ -21,8 +21,6 @@ export function transformYacht(yacht) {
   const equipmentCategories = Object.keys(grouped)
     .map(name => ({ name: name !== 'undefined' ? name : 'Other', equipment: grouped[name] }));
 
-  console.log(equipmentCategories)
-
   return {
     ...omit(yacht, 'equipment'),
     equipmentCategories

@@ -3,6 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import { YachtShape } from 'utils/shapes/product/YachtShape';
+import { PinIcon } from 'components/general/icons';
 import Sticky from 'components/general/Sticky';
 import Divider from 'components/general/Divider';
 import Map from 'components/general/map/Map';
@@ -20,12 +21,19 @@ import styled from 'styled-components';
 const NameSpecsSC = styled.div`
   display: flex;
   flex-direction: column;
-  gap: ${props => props.theme.space.xsmall};
+  gap: ${props => props.theme.space.xxxsmall};
 `;
 const NameSC = styled(Typography)`
   && {
     font-size: ${props => props.theme.font.size.xxlarge};
   }
+`;
+const LocationSC = styled(Typography)`
+  display: flex;
+  align-items: center;
+  gap: ${props => props.theme.space.xxxsmall};
+  color: ${props => props.theme.palette.primary.light};
+  font-size: ${props => props.theme.font.size.small};
 `;
 const CapacitySpecsSC = styled.ul`
   display: flex;
@@ -103,11 +111,8 @@ const OptionsItemSC = styled.li`
 const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   const now = format(new Date(), 'yyyy-MM-dd');
-  // const checkIn = format(new Date(`${now} ${data.checkIn}`), 'h:mm aaa');
-  // const checkOut = format(new Date(`${now} ${data.checkOut}`), 'h:mm aaa');
-  const checkIn = format(new Date(), 'h:mm aaa');
-  const checkOut = format(new Date(), 'h:mm aaa');
-
+  const checkIn = format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa');
+  const checkOut = format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa');
   return (
     <ProductContainer>
       <ProductMain>
@@ -123,6 +128,7 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
         <ProductSection>
           <NameSpecsSC>
             <NameSC variant="h1">{data.name}</NameSC>
+            <LocationSC variant="span"><PinIcon fontSize="small" />{data.base.location.name}</LocationSC>
             <CapacitySpecsSC>
               { data.maxPersons && <li>{data.maxPersons} people</li> }
               { data.berths && <li>{data.berths} beds</li> }
@@ -186,6 +192,8 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
           <ul>
             <li><span>Check-in time:</span><span>{checkIn}</span></li>
             <li><span>Check-out time:</span><span>{checkOut}</span></li>
+            <li><span>Check-in days:</span><span>{data.checkInDays.join(", ")}</span></li>
+            <li><span>Check-out days:</span><span>{data.checkOutDays.join(", ")}</span></li>
           </ul>
         </ProductSection>
 

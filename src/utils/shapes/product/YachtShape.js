@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import ImageShape from 'utils/shapes/general/ImageShape';
 import CharterBaseShape from 'utils/shapes/commons/CharterBaseShape';
+import DayOfWeek from "../../vars/commons/DayOfWeek";
 
 const EquipmentShape = PropTypes.shape({
   id: PropTypes.number,
@@ -81,6 +82,10 @@ export const YachtShape = PropTypes.shape({
   berths: PropTypes.number,
   maxPersons: PropTypes.number,
 
+  checkInTime: PropTypes.string,
+  checkOutTime: PropTypes.string,
+  checkInDays: PropTypes.arrayOf(PropTypes.oneOf(Object.values(DayOfWeek))),
+  checkOutDays: PropTypes.arrayOf(PropTypes.oneOf(Object.values(DayOfWeek))),
 
   model: YachtModelShape,
   base: CharterBaseShape,
