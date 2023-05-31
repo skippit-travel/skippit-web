@@ -22,9 +22,9 @@ class AuthService {
 		// Set jwt and id_token
 		this.setAuth(state => ({
 			initialized: true,
-			status: !!this.accessToken ? AuthStatus.AUTHENTICATED : AuthStatus.NOT_AUTHENTICATED,
 			jwt,
 			idToken: idToken ?? state.idToken,
+			status: this.accessToken ? AuthStatus.AUTHENTICATED : AuthStatus.NOT_AUTHENTICATED,
 		}));
 	}
 

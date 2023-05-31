@@ -1,15 +1,21 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth';
+import ROUTES from 'utils/vars/routes';
 
 export default function useRedirectAuthenticated() {
   const router = useRouter();
-  const { isAuthenticated } = useAuthenticated();
+  const { initialized, isAuthenticated } = useAuthenticated();
 
   useEffect(() => {
-    if (isAuthenticated) {
-      const { from } = router.query;
-      router.push(from ?? '/');
+    if (initialized && isAuthenticated) {
+      const { redirect } = router.query;
+      router.push(redirect ?? ROUTES.HOME);
     }
-  }, [router, isAuthenticated]);
+    // isAuthenticated is not a dependency on purpose
+    // When initialized changes to true, isAuthenticated also comes with the updated value.
+    // So by omitting it from the dependency array, we prevent redirect from auth page.
+    // We only want to redirect in case of landing on auth pages and already logged in.
+    // In the process of register/login we want to manually trigger the redirect to the onboarding wizard.
+  }, [initialized, router]);
 }

@@ -15,8 +15,11 @@ export default function withRedirectAuthenticated(Component) {
         router.push(redirect ?? ROUTES.HOME);
       }
     // isAuthenticated is not a dependency on purpose
-    // we only want this check on land
-    }, [initialized, isAuthenticated, router]);
+    // When initialized changes to true, isAuthenticated also comes with the updated value.
+    // So by omitting it from the dependency array, we prevent redirect from auth page.
+    // We only want to redirect in case of landing on auth pages and already logged in.
+    // In the process of register/login we want to manually trigger the redirect to the onboarding wizard.
+    }, [initialized, router]);
 
     if (!initialized) return null;
     if (initialized && isAuthenticated) return null;
