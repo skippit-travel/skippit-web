@@ -1,16 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import TextField from '@mui/material/TextField';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import CalendarToday from '@mui/icons-material/CalendarToday';
-import styled from 'styled-components';
-
-const TextFieldSC = styled(TextField)`
-  .MuiInputBase-input {
-    caret-color: transparent;
-    cursor: pointer;
-  }
-`;
 
 const DatePickerInput = ({
   name,
@@ -23,7 +13,6 @@ const DatePickerInput = ({
   onBlur,
   onChange,
   variant,
-  inputProps,
 }) => {
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   return (
@@ -35,23 +24,18 @@ const DatePickerInput = ({
       helperText={error}
       maxDate={maxDate}
       disablePast={disablePast}
-      onBlur={onBlur}
-      onChange={onChange}
+      format="dd/MM/yyyy"
       openTo={openTo}
       open={datePickerOpen}
+      onBlur={onBlur}
+      onChange={onChange}
+      onOpen={() => setDatePickerOpen(true)}
       onClose={() => setDatePickerOpen(false)}
-      renderInput={(props) => (
-        <TextFieldSC
-          {...props}
-          variant={variant}
-          helperText=""
-          InputProps={{
-            ...inputProps,
-            endAdornment: <CalendarToday />,
-            onClick: () => setDatePickerOpen(true),
-          }}
-        />
-      )}
+      slotProps={{
+        textField: {
+          variant,
+        }
+      }}
     />
   );
 };
