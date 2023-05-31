@@ -27,12 +27,12 @@ const BusinessRegisterPage = () => {
         onSubmit={onSubmit}
         t={t}
       />
-      {/*<SocialDivider />*/}
-      {/*<SocialButtons*/}
-      {/*  onFacebook={onFacebook}*/}
-      {/*  onTwitter={onTwitter}*/}
-      {/*  onGoogle={onGoogle}*/}
-      {/*/>*/}
+      <SocialDivider />
+      <SocialButtons
+        onFacebook={onFacebook}
+        onTwitter={onTwitter}
+        onGoogle={onGoogle}
+      />
     </SkipperRegisterLayoutSC>
   );
 };
