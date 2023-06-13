@@ -167,14 +167,36 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
         }
 
         {
-          !!data.options?.length && (
+          !!data.extraServices?.length && (
+            <>
+              <Divider />
+
+              <ProductSection title="Extra Services">
+                <OptionsSC>
+                  {
+                    data.extraServices.map(item => (
+                      <OptionsItemSC key={item.id}>
+                        <span className="label">{item.label}</span>
+                        <span className="price">€ {item.amount} {item.priceMeasure}</span>
+                        {/*<span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>*/}
+                      </OptionsItemSC>
+                    ))
+                  }
+                </OptionsSC>
+              </ProductSection>
+            </>
+          )
+        }
+
+        {
+          !!data.extraEquipment?.length && (
             <>
               <Divider />
 
               <ProductSection title="Extra Options">
                 <OptionsSC>
                   {
-                    data.options.map(item => (
+                    data.extraEquipment.map(item => (
                       <OptionsItemSC key={item.id}>
                         <span className="label">{item.label}</span>
                         <span className="price">€ {item.amount} {item.priceMeasure}</span>

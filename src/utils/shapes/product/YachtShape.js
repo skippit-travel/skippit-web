@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
+import DayOfWeek from 'utils/vars/commons/DayOfWeek';
+import OptionType from 'utils/vars/commons/OptionType';
 import ImageShape from 'utils/shapes/general/ImageShape';
 import CharterBaseShape from 'utils/shapes/commons/CharterBaseShape';
-import DayOfWeek from "../../vars/commons/DayOfWeek";
 
 const EquipmentShape = PropTypes.shape({
   id: PropTypes.number,
@@ -17,10 +18,11 @@ const EquipmentCategoryShape = PropTypes.shape({
 
 const OptionItemShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
-  code: PropTypes.string,
-  label: PropTypes.string,
-  eurocents: PropTypes.number,
-  priceUnit: PropTypes.string
+  type: PropTypes.oneOf(Object.values(OptionType)).isRequired,
+  label: PropTypes.string.isRequired,
+  amount: PropTypes.string.isRequired,
+  priceMeasure: PropTypes.string.isRequired,
+  obligatory: PropTypes.bool,
 });
 
 export const YachtModelShape = PropTypes.shape({
@@ -95,6 +97,7 @@ export const YachtShape = PropTypes.shape({
   equipment: PropTypes.arrayOf(EquipmentShape),
 
   images: PropTypes.arrayOf(ImageShape),
-  options: PropTypes.arrayOf(OptionItemShape),
+  extraServices: PropTypes.arrayOf(OptionItemShape),
+  extraEquipment: PropTypes.arrayOf(OptionItemShape),
   equipmentCategories: PropTypes.arrayOf(EquipmentCategoryShape),
 });

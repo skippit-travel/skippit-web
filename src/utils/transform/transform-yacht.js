@@ -13,6 +13,7 @@ export function transformYachtTeaser(teaser) {
 
 export function transformYacht(yacht) {
 
+  // TODO: check if we can fetch the equipment grouped in categories from backend
   const grouped = mapValues(
     groupBy(yacht.equipment, 'equipmentCategory.name'),
     clist => clist.map(eq => omit(eq, 'equipmentCategory'))
@@ -20,6 +21,7 @@ export function transformYacht(yacht) {
 
   const equipmentCategories = Object.keys(grouped)
     .map(name => ({ name: name !== 'undefined' ? name : 'Other', equipment: grouped[name] }));
+  // End TODO
 
   return {
     ...omit(yacht, 'equipment'),
