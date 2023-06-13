@@ -14,6 +14,7 @@ import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import ProductSection from 'components/public/product/ProductSection';
 import ProductContainer from 'components/public/product/ProductContainer';
+import SpecificationItem from 'components/public/product/yacht/SpecificationItem';
 import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
@@ -176,7 +177,8 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                     data.options.map(item => (
                       <OptionsItemSC key={item.id}>
                         <span className="label">{item.label}</span>
-                        <span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>
+                        <span className="price">€ {item.amount} {item.priceMeasure}</span>
+                        {/*<span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>*/}
                       </OptionsItemSC>
                     ))
                   }
@@ -220,34 +222,13 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
 
         <ProductSection title="Specifications">
           <SpecificationsSC>
-            <li className="item">
-              <h4 className="label">Length</h4>
-              <span className="value">{data.model['length']}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Beam</h4>
-              <span className="value">{data.model.beam}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Draught</h4>
-              <span className="value">{data.draught}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Main sail type</h4>
-              <span className="value">{data.sailType.name}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Engine</h4>
-              <span className="value">{data.enginePower}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Fuel tank</h4>
-              <span className="value">{data.fuelTank}</span>
-            </li>
-            <li className="item">
-              <h4 className="label">Water tank</h4>
-              <span className="value">{data.waterTank}</span>
-            </li>
+            { data.model?.['length'] && <SpecificationItem label="Length" value={data.model['length']} /> }
+            { data.model?.beam && <SpecificationItem label="Beam" value={data.model.beam} /> }
+            { data.draught && <SpecificationItem label="Draught" value={data.draught} /> }
+            { data.sailType?.name && <SpecificationItem label="Main sail type" value={data.sailType.name} /> }
+            { data.enginePower && <SpecificationItem label="Engine" value={data.enginePower} /> }
+            { data.fuelTank && <SpecificationItem label="Fuel tank" value={data.fuelTank} /> }
+            { data.waterTank && <SpecificationItem label="Water tank" value={data.waterTank} /> }
           </SpecificationsSC>
         </ProductSection>
       </ProductMain>
