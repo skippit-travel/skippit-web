@@ -58,7 +58,11 @@ const DeleteIconSC = styled(CloseIcon)`
 
 const UploadGallery = ({ values, onUpload, onDelete, disableEditing, t }) => {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: ['image/jpeg', 'image/pjpeg', 'image/png'],
+    accept: {
+      'image/jpeg': ['.jpg, .jpeg'],
+      'image/pjpeg': ['.pjpeg'],
+      'image/png': ['.png']
+    },
     onDrop: onUpload,
   });
   return (
