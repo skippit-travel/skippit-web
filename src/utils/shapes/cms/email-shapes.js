@@ -12,8 +12,8 @@ export const EmailParamShape = PropTypes.shape({
 });
 
 export const EmailTemplateTestShape = PropTypes.shape({
-  locale: PropTypes.string.isRequired,
-  email: PropTypes.string.isRequired,
+  locale: PropTypes.string,
+  email: PropTypes.string,
   params: PropTypes.arrayOf(EmailParamShape),
 });
 
