@@ -77,7 +77,7 @@ const SubmitButtonSC = styled(Button)`
 `;
 
 
-const Field = ({ from, to, offer, setOpen }) => (
+const Field = ({ from, to, offer, setOpen, t }) => (
   <>
     <button onClick={() => setOpen(state => !state)}>
       {
@@ -154,7 +154,8 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             from,
             to,
             offer,
-            setOpen
+            setOpen,
+            t
           },
         }}
       />
