@@ -3,10 +3,37 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
+import Dialog from '@mui/material/Dialog';
 import Button from 'components/general/button';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
+const DialogSC = styled(Dialog)`
+  .MuiDateRangePickerDay-notSelectedDate {
+    &.Mui-disabled {
+      text-decoration: line-through;
+    }
+    &:not(.MuiDateRangePickerDay-dayInsideRangeInterval) {
+      &:not(.Mui-disabled) {
+        &:after {
+          content: '';
+          width: 4px;
+          height: 4px;
+          background: green;
+          border-radius: 50%;
+          position: absolute;
+          bottom: 5px;
+          left: calc(50% - 2px);
+        }
+        &:hover {
+          &:after {
+            bottom: 4px;
+          }
+        }
+      }
+    }
+  }
+`;
 const CheckAvailabilitySC = styled.div`
   display: flex;
   justify-content: space-between;
@@ -45,35 +72,44 @@ const NotAvailableSC = styled.span`
   font-weight: 600;
   font-size: ${props => props.theme.font.size.large};
 `;
-const DateRangeInputSC = styled(DateRangePicker)`
-  .MuiDateRangePickerDay-notSelectedDate {
-    &.Mui-disabled {
-      text-decoration: line-through;
-    }
-    &:not(.MuiDateRangePickerDay-dayInsideRangeInterval) {
-      &:not(.Mui-disabled) {
-        &:after {
-          content: '';
-          width: 4px;
-          height: 4px;
-          background: green;
-          border-radius: 50%;
-          position: absolute;
-          bottom: 5px;
-          left: calc(50% - 2px);
-        }
-        &:hover {
-          &:after {
-            bottom: 4px;
-          }
-        }
-      }
-    }
-  }
-`;
 const SubmitButtonSC = styled(Button)`
   font-size: 13px;
 `;
+
+
+const Field = ({ from, to, offer, setOpen }) => (
+  <>
+    <button onClick={() => setOpen(state => !state)}>
+      {
+        offer === undefined && (
+          <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
+        )
+      }
+      {
+        offer === null && (
+          <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
+        )
+      }
+      {
+        offer && (
+          <OfferSC>
+            <CostSC>
+              &euro;
+              {offer?.total}
+            </CostSC>
+            {
+              from && to && (
+                <DatesSC>
+                  {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
+                </DatesSC>
+              )
+            }
+          </OfferSC>
+        )
+      }
+    </button>
+  </>
+)
 
 const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook, t }) => {
   const router = useRouter();
@@ -99,7 +135,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
 
   return (
     <CheckAvailabilitySC>
-      <DateRangeInputSC
+      <DateRangePicker
         open={isOpen}
         onClose={() => setOpen(false)}
         value={[
@@ -109,39 +145,18 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDate(day, avDay))?.length === 0}
         onChange={onRangeChange}
-        renderInput={() => (
-          <>
-            <button onClick={() => setOpen(state => !state)}>
-              {
-                offer === undefined && (
-                  <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
-                )
-              }
-              {
-                offer === null && (
-                  <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
-                )
-              }
-              {
-                offer && (
-                  <OfferSC>
-                    <CostSC>
-                      &euro;
-                      {offer?.total}
-                    </CostSC>
-                    {
-                      from && to && (
-                        <DatesSC>
-                          {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
-                        </DatesSC>
-                      )
-                    }
-                  </OfferSC>
-                )
-              }
-            </button>
-          </>
-        )}
+        slots={{
+          field: Field,
+          dialog: DialogSC,
+        }}
+        slotProps={{
+          field: {
+            from,
+            to,
+            offer,
+            setOpen
+          },
+        }}
       />
       {
         !requireApproval && (
@@ -180,12 +195,6 @@ BusinessProfileCheckAvailabilityMobile.propTypes = {
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
-};
-
-BusinessProfileCheckAvailabilityMobile.defaultProps = {
-  from: undefined,
-  to: undefined,
-  offer: undefined,
 };
 
 export default BusinessProfileCheckAvailabilityMobile;
