@@ -26,25 +26,24 @@ const MenuSC = styled(Menu)`
     margin-top: 5px;
   }
   & .MuiMenuItem-gutters {
-    padding: 0.5em 0.7em;
-    & svg {
-      margin-right: 5px;
-    }
+    padding: 0;
   }
 `;
 const MenuLinkSC = styled(Link)`
+  width: 100%;
+  padding: 0.5em 0.7em;
   display: flex;
   align-items: center;
-  justify-content: center;
   text-decoration: none;
   svg {
     margin-right: 5px;
   }
 `;
 const LogoutButtonSC = styled.button`
+  width: 100%;
+  padding: 0.5em 0.7em;
   display: flex;
   align-items: center;
-  justify-content: center;
   font-size: 1rem;
   cursor: pointer;
   svg {
