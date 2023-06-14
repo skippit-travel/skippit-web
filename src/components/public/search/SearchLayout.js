@@ -51,8 +51,8 @@ const SearchLayout = ({ children }) => {
             initialValues={{
               from: filters.from ? new Date(filters.from) : null,
               to: filters.to ? new Date(filters.to) : null,
-              licenceType: filters.licenceType || '',
-              location: filters.location || '',
+              licenceTypes: filters.licenceTypes || [],
+              locations: filters.locations || [],
               languages: filters.languages || [],
             }}
             onSubmit={onSearch}
@@ -76,7 +76,8 @@ const SearchLayout = ({ children }) => {
                   {
                     options?.locations?.length > 0 && (
                       <SelectFieldSC
-                        name="location"
+                        multiple
+                        name="locations"
                         label={t('public.search.filters.location')}
                         options={options.locations}
                       />
@@ -85,7 +86,8 @@ const SearchLayout = ({ children }) => {
                   {
                     options?.licenceTypes?.length > 0 && (
                       <SelectFieldSC
-                        name="licenceType"
+                        multiple
+                        name="licenceTypes"
                         label={t('public.search.filters.licence-type')}
                         options={options.licenceTypes}
                       />

@@ -7,15 +7,15 @@ import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 
 export function useSearchFilters() {
-  const { from, to, location, licenceType, languages } = useRouter().query;
+  const { from, to, locations, licenceTypes, languages } = useRouter().query;
   return useMemo(() => ({
-    types: [AccountType.SKIPPER],
     from,
     to,
-    location,
-    licenceType,
+    types: [AccountType.SKIPPER],
+    locations: locations && (Array.isArray(locations) ? locations : [locations]),
+    licenceTypes: licenceTypes && (Array.isArray(licenceTypes) ? licenceTypes : [licenceTypes]),
     languages: languages && (Array.isArray(languages) ? languages : [languages]),
-  }), [from, to, location, licenceType, languages]);
+  }), [from, to, locations, licenceTypes, languages]);
 }
 
 export function useSearchOptions() {
@@ -63,8 +63,8 @@ export function useSearch() {
     const query = {};
     if (searchFilters.from) query.from = format(searchFilters.from, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
     if (searchFilters.to) query.to = format(searchFilters.to, 'yyyy-MM-dd', { awareOfUnicodeTokens: true });
-    if (searchFilters.location) query.location = searchFilters.location;
-    if (searchFilters.licenceType) query.licenceType = searchFilters.licenceType;
+    if (searchFilters.locations) query.locations = searchFilters.locations;
+    if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
     if (searchFilters.languages) query.languages = searchFilters.languages;
     router.push({ pathname: '/search', query });
   }, [router]);
