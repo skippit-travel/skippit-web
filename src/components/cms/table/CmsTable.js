@@ -42,6 +42,8 @@ const CmsTable = ({ data, columns, actions, tableClassName, filterable }) => {
       <ReactTable
         data={data}
         columns={columns}
+        defaultPageSize={10}
+        pageSizeOptions={[5, 10, 15, 20, 25, 50, 100]}
         filterable={filterable}
         className={tableClassName}
       />
