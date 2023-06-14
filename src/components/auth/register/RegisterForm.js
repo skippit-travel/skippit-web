@@ -99,7 +99,7 @@ const RegisterForm = ({ title, errors, onSubmit, t }) => (
             />
             <FieldSC
               name="acceptTerms"
-              label={<span>{t('auth.register.accept')} <Link href="/legal/terms">{t('auth.register.terms')}</Link></span>}
+              label={<span>{t('auth.register.accept')} <Link href="/legal/terms" target="_blank">{t('auth.register.terms')}</Link></span>}
               variant="outlined"
               as={CheckboxField}
             />
