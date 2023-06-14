@@ -34,6 +34,8 @@ const DatePickerInput = ({
       slotProps={{
         textField: {
           variant,
+          onClick: () => setDatePickerOpen(true),
+          onKeyDown: () => setDatePickerOpen(true)
         }
       }}
     />
