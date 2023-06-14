@@ -3,11 +3,6 @@ import TextField from '@mui/material/TextField';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
-const RangeInputContainerSC = styled.div`
-  display: flex;
-  gap: ${props => props.theme.space.small};
-`;
-
 const TextFieldSC = styled(TextField)`
   .MuiInputBase-input {
     caret-color: transparent;
@@ -75,33 +70,10 @@ const DateRangeInput = ({
         helperText: props.position === 'start' ? errors.start : errors.end,
         variant,
       }),
+      popper: {
+        className,
+      }
     }}
-
-
-    // renderInput={(startProps, endProps) => (
-    //   <RangeInputContainerSC>
-    //     <TextFieldSC
-    //       {...startProps}
-    //       ref={startRef}
-    //       error={!!errors.start}
-    //       variant={variant}
-    //       helperText={errors.start ?? ''}
-    //       InputProps={{
-    //         onKeyDown: (e) => e.preventDefault()
-    //       }}
-    //     />
-    //     <TextFieldSC
-    //       {...endProps}
-    //       ref={endRef}
-    //       error={!!errors.end}
-    //       variant={variant}
-    //       helperText={errors.end ?? ''}
-    //       InputProps={{
-    //         onKeyDown: (e) => e.preventDefault()
-    //       }}
-    //     />
-    //   </RangeInputContainerSC>
-    // )}
   />
 );
 
