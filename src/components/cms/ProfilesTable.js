@@ -4,7 +4,7 @@ import Button from 'components/general/button/Button';
 import CmsTable from 'components/cms/table/CmsTable';
 
 function doFilter(filter, row) {
-  return row[filter.id]?.toLowerCase()?.startsWith(filter.value.toLowerCase());
+  return row[filter.id]?.toLowerCase()?.includes(filter.value.toLowerCase());
 }
 
 const ProfilesTable = ({ profiles, onStatus }) => {
