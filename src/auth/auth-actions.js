@@ -1,8 +1,9 @@
 import axios from 'axios';
+import { AuthUtils } from 'auth';
 import Globals from 'utils/Globals';
 import { ajaxService, Backend } from 'actions';
 
-export async function refreshToken(shouldLoadId = true) {
+export function refreshToken(shouldLoadId = true) {
 
   const scopes = ["token"];
   if (shouldLoadId) scopes.push("idtoken");
@@ -12,7 +13,7 @@ export async function refreshToken(shouldLoadId = true) {
     scope: scopes.join(" "),
   };
 
-  return axios.post(Backend.AUTHENTICATION_REFRESH.url, data)
+  AuthUtils.refreshPromise = axios.post(Backend.AUTHENTICATION_REFRESH.url, data)
 }
 
 //

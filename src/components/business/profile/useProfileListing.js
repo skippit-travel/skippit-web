@@ -72,10 +72,7 @@ export default function useProfileListing(router, getIds = true) {
 
         // If user does not have BUSINESS authority refresh the token
         if (!AuthUtils.checkPermissions(authorities, [Permission.BUSINESS])) {
-          AuthUtils.refreshPromise = refreshToken(false)
-            .finally(() => {
-              AuthUtils.refreshPromise = null;
-            });
+          refreshToken(false);
         }
 
         if (isMounted.current) {

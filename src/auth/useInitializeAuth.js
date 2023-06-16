@@ -16,7 +16,7 @@ export default function useInitializeAuth() {
     AuthUtils.service = new AuthService(setAuth);
 
     // Try refresh token in case we have an active one
-    AuthUtils.refreshPromise = refreshToken()
+    refreshToken()
 
     // Add listener to localStorage to trigger logout in the non-active tabs
     const syncLogout = event => {

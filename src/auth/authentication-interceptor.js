@@ -34,7 +34,7 @@ export function setupAuthenticationInterceptor() {
     // If there is no pending refresh promise and there is an existing access token but is expired,
     // use refresh_token to get a new one
     else if (!AuthUtils.refreshPromise && !!AuthUtils.service?.accessToken && AuthUtils.isTokenExpired()) {
-      AuthUtils.refreshPromise = refreshToken(false);
+      refreshToken(false);
       await handleRefreshTokenResponse(config);
     }
     // If there is a pending refresh promise wait for it to resolve
