@@ -136,7 +136,8 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
                   editing === 'licence' && (
                     <AddQualificationForm
                       type={QualificationType.LICENCE}
-                      options={licences}
+                      // options={licences}
+                      options={licences.filter(licence => !values.qualifications?.map(q => q.qualification)?.includes(licence.id))}
                       onChange={push}
                       close={() => setEditing(undefined)}
                       t={t}
@@ -148,7 +149,8 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
                   editing === 'qualification' && (
                     <AddQualificationForm
                       type={QualificationType.LICENCE}
-                      options={generics}
+                      // options={generics}
+                      options={generics.filter(generic => !values.qualifications?.map(q => q.qualification)?.includes(generic.id))}
                       onChange={push}
                       close={() => setEditing(undefined)}
                       t={t}
