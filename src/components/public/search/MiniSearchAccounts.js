@@ -111,14 +111,14 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
       setDateOpen(true);
       return;
     }
-    if (!values.location) {
+    if (!values.locations) {
       locationRef.current.focus();
       return;
     }
     onSearch({
       ...values,
-      location: values.location?.value,
-      licenceType: values.licenceType?.value
+      locations: values.locations?.value,
+      licenceTypes: values.licenceTypes?.value
     });
   };
 
@@ -137,8 +137,8 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
           initialValues={{
             from: filters.from ? new Date(filters.from) : null,
             to: filters.to ? new Date(filters.to) : null,
-            location: filters.location || null,
-            licenceType: filters.licenceType || null,
+            locations: filters.locations || null,
+            licenceTypes: filters.licenceTypes || null,
           }}
           onSubmit={onSubmit}
           enableReinitialize
@@ -161,7 +161,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                 />
                 {
                   locations?.length > 0 && (
-                    <Field name="location">
+                    <Field name="locations">
                       {
                         ({ field, form }) => (
                           <AutoCompleteSC
@@ -172,6 +172,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                               form.setFieldValue(field.name, value);
                             }}
                             openOnFocus
+                            isOptionEqualToValue={(option, val) => option.value === val.value}
                             inputValue={locationValue}
                             renderInput={(params) => (
                               <>
@@ -179,7 +180,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                                 <TextFieldAutoComplete
                                   {...params}
                                   inputRef={locationRef}
-                                  name="location"
+                                  name="locations"
                                   label={t('public.search.filters.location')}
                                   variant="outlined"
                                   onChange={({ target }) => setLocationValue(target.value)}
@@ -197,7 +198,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                 }
                 {
                   licenceTypes?.length > 0 && (
-                    <Field name="licenceType">
+                    <Field name="licenceTypes">
                       {
                         ({ field, form }) => (
                           <AutoCompleteSC
@@ -208,6 +209,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                               form.setFieldValue(field.name, value);
                             }}
                             openOnFocus
+                            isOptionEqualToValue={(option, val) => option.value === val.value}
                             inputValue={licenseValue}
                             renderInput={(params) => (
                               <>
