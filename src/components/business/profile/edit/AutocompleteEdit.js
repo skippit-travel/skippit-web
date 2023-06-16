@@ -139,7 +139,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onCha
     options,
     filterSelectedOptions: true,
     getOptionLabel: option => option[labelKey],
-    getOptionSelected: (option, val) => option[valueKey] === val[valueKey],
+    isOptionEqualToValue: (option, val) => option[valueKey] === val[valueKey],
     onChange: (event, val, reason) => onChange(val),
   });
 
