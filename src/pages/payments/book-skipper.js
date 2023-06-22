@@ -100,10 +100,9 @@ const BookSkipperPage = () => {
 
   const onBook = useCallback(() => {
     ajaxService.post(Backend.PAYMENTS_BOOK, {
-      account: { id: router.query.id },
+      account: router.query.id,
       from: router.query.from,
       to: router.query.to,
-      eurocents: account.eurocents,
     })
       .then(res => {
         const query = { order: res.id };

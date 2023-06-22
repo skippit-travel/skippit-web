@@ -3,7 +3,7 @@ import Button from 'components/general/button';
 import CloseIcon from '@mui/icons-material/Close';
 import { NumberField } from 'components/general/fields';
 import { SelectDay } from 'components/general/inputs';
-import useAvailabilityItem from 'components/business/profile/availability/useAvailabilityItem';
+import useAvailabilityPeriod from 'components/business/profile/availability/useAvailabilityPeriod';
 import styled from 'styled-components';
 
 const AvailabilityItemSC = styled.div`
@@ -50,13 +50,13 @@ const DeleteItemSC = styled.button`
   box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
 `;
 
-const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) => {
+const AvailabilityPeriod = ({ name, items, disabledDays, onDayChange, onRemove }) => {
   const {
     activeMonth,
     onChangeActiveMonth,
     selectActiveMonth,
     clearActiveMonth
-  } = useAvailabilityItem(items, disabledDays, onDayChange);
+  } = useAvailabilityPeriod(items, disabledDays, onDayChange);
 
   return (
     <AvailabilityItemSC>
@@ -84,7 +84,7 @@ const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) 
           Clear Month
         </ButtonSC>
         <NumberField
-          name={`${name}.eurocents`}
+          name={`${name}.amount`}
           label="Price per day"
           type="currency"
           variant="outlined"
@@ -100,11 +100,12 @@ const AvailabilityItem = ({ name, items, disabledDays, onDayChange, onRemove }) 
   );
 };
 
-AvailabilityItem.propTypes = {
+AvailabilityPeriod.propTypes = {
   name: PropTypes.string.isRequired,
   items: PropTypes.array.isRequired,
+  disabledDays: PropTypes.array,
   onDayChange: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
 
-export default AvailabilityItem;
+export default AvailabilityPeriod;

@@ -6,7 +6,7 @@ import { NumberField, CheckboxField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
-import Availability from 'components/business/profile/BusinessProfileAvailability';
+import AvailabilityPeriod from 'components/business/profile/availability/AvailabilityPeriod';
 import styled from 'styled-components';
 
 const AvailabilityHeader = styled.div`
@@ -94,23 +94,22 @@ const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => {
               />
 
               <FieldArray
-                name="availabilities"
+                name="availabilityPeriods"
                 render={
                   ({ remove, push }) => (
                     <>
                       {
-                        values.availabilities?.map((availability, i) => (
-                          <Availability
+                        values.availabilityPeriods?.map((period, i) => (
+                          <AvailabilityPeriod
                             key={i}
-                            name={`availabilities[${i}]`}
-                            items={availability.items}
-                            remove={() => remove(i)}
-                            setItems={items => setFieldValue(`availabilities[${i}].items`, items)}
+                            name={`availabilityPeriods[${i}]`}
+                            items={period.dates}
+                            onRemove={() => remove(i)}
+                            onDayChange={items => setFieldValue(`availabilityPeriods[${i}].dates`, items)}
                             disabledDays={
-                              values.availabilities
+                              values.availabilityPeriods
                                 .filter((_,index) => index !== i)
-                                .flatMap(av => av.items)
-                                .map(item => item.date)
+                                .flatMap(period => period.dates)
                             }
                           />
                         ))
@@ -120,7 +119,7 @@ const BusinessProfileFormAvailability = ({ data, onSubmit, t }) => {
                           type="button"
                           color="primary"
                           variant="contained"
-                          onClick={() => push({ eurocents: '', items: [] })}
+                          onClick={() => push({ amount: '', dates: [] })}
                         >
                           {t('business.account.book.config.form.add')}
                         </Button>

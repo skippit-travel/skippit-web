@@ -1,9 +1,9 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { Permission, withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
-import cloneDeep from 'lodash/cloneDeep';
 import { Backend, ajaxService } from 'actions';
-import { revertAvailabilityConfig, transformAvailabilityConfig } from 'utils/transform/transform-availability';
+import { useNotification } from 'components/general/Notification';
+import { revertAvailability, transformAvailability } from 'utils/transform/transform-availability';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
 
@@ -13,30 +13,29 @@ const InitialValuesDefaults = {
   requireApproval: true,
   minDays: '',
   maxDays: '',
-  availabilities: [
-    { eurocents: '', items: [] },
+  availabilityPeriods: [
+    { amount: '', dates: [] },
   ],
 };
 
 const BusinessProfileListingAvailabilitiesPage = () => {
   const { t } = useI18n();
+  const { enqueueNotification } = useNotification();
   const isMounted = useRef(true);
-  const [config, setConfig] = useState(undefined);
+  const [availability, setAvailability] = useState(InitialValuesDefaults);
 
   async function fetchData() {
     const res = await ajaxService.get(Backend.AVAILABILITIES);
     if (isMounted.current) {
-      setConfig({
-        ...InitialValuesDefaults,
-        ...transformAvailabilityConfig(res.data),
-      });
+      setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
     }
   }
 
   const onSubmit = useCallback(async values => {
-    await ajaxService.post(Backend.AVAILABILITIES, revertAvailabilityConfig(values));
+    await ajaxService.post(Backend.AVAILABILITIES, revertAvailability(values));
     fetchData();
-  }, []);
+    enqueueNotification("Availability saved successfully!", { variant: 'success' })
+  }, [enqueueNotification]);
 
   useEffect(() => {
     fetchData();
@@ -48,7 +47,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   return (
     <LayoutDefault>
       <BusinessProfileFormAvailability
-        data={config}
+        data={availability}
         onSubmit={onSubmit}
         t={t}
       />

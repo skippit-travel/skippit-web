@@ -1,27 +1,27 @@
 import { useState, useCallback } from 'react';
 import { compareAsc, equalDate, format, getMonthDates, now } from 'utils/date';
 
-function calculateFirstCurrentMonth(items, disabledDays) {
+function calculateFirstCurrentMonth(dates, disabledDays) {
   // If there are selected items the active month is the month of the first selected
-  if (items?.length) {
-    return new Date(items[0].date);
+  if (dates?.length) {
+    return new Date(dates[0]);
   }
 
-  // If no selected items,
+  // If no selected dates,
   // then active month is the first with at least one non-disabled day
   function activeMonth(month, year) {
     const monthDays = getMonthDates(month, year);
     const remainderDays = monthDays
-      // filter out all items of the month that are in the past
+      // filter out all dates of the month that are in the past
       .filter(monthDay => compareAsc(new Date(monthDay), now()) > 0)
-      // filter out all items of the month that exist in the disabled items
+      // filter out all dates of the month that exist in the disabled dates
       .filter(monthDay =>
         !disabledDays
           ?.filter(disabledDay => equalDate(new Date(disabledDay), new Date(monthDay)))
           ?.length > 0
       );
 
-    // if there are remainder items then this month is the one we should show
+    // if there are remainder dates then this month is the one we should show
     if (remainderDays.length > 0) {
       return new Date(year, month, 1);
     }
@@ -36,7 +36,7 @@ function calculateFirstCurrentMonth(items, disabledDays) {
   return activeMonth(today.getMonth(), today.getFullYear());
 }
 
-export default function useAvailabilityItem(items, disabledDays, onDayChange) {
+export default function useAvailabilityPeriod(items, disabledDays, onDayChange) {
   const [month, setMonth] = useState(calculateFirstCurrentMonth(items, disabledDays));
 
   //
@@ -51,10 +51,10 @@ export default function useAvailabilityItem(items, disabledDays, onDayChange) {
           ?.length > 0
       )
       .forEach(monthDay => {
-      // Only add the items that are not already selected
-      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(monthDay)));
-      if (index === -1) values.push({ date: format(monthDay, 'yyyy-MM-dd') });
-    });
+        // Only add the dates that are not already selected
+        const index = values.findIndex(date => equalDate(new Date(date), new Date(monthDay)));
+        if (index === -1) values.push(format(monthDay, 'yyyy-MM-dd'));
+      });
     values.sort((d1, d2) => d1 - d2);
     onDayChange(values);
   }, [items, month, disabledDays, onDayChange]);
@@ -66,7 +66,7 @@ export default function useAvailabilityItem(items, disabledDays, onDayChange) {
     const monthDays = getMonthDates(month.getMonth(), month.getFullYear());
     const values = [...items];
     monthDays.forEach(d => {
-      const index = values.findIndex(v => equalDate(new Date(v.date), new Date(d)));
+      const index = values.findIndex(date => equalDate(new Date(date), new Date(d)));
       if (index !== -1) values.splice(index, 1);
     });
     values.sort((d1, d2) => d1 - d2);

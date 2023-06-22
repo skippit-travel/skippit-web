@@ -13,7 +13,7 @@ export default function useCheckAvailability(id) {
     ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
       .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
       .then(availableDates => setAvailableDates(availableDates
-        ?.map(item => new Date(item.date))
+        ?.map(date => new Date(date))
         ?.sort((a, b) => new Date(a) - new Date(b))
       ));
   }, [id]);

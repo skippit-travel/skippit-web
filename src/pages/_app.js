@@ -12,6 +12,7 @@ import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
+import { NotificationProvider } from 'components/general/Notification';
 
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
@@ -39,9 +40,11 @@ export default function App({ Component, pageProps }) {
         <AuthContext.Provider value={auth}>
           <ThemeProvider theme={theme}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <GlobalStyle />
-              <Component {...pageProps} />
-              <Loading />
+              <NotificationProvider>
+                <GlobalStyle />
+                <Component {...pageProps} />
+                <Loading />
+              </NotificationProvider>
             </LocalizationProvider>
           </ThemeProvider>
         </AuthContext.Provider>

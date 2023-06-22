@@ -80,5 +80,3 @@ export function getMaxAllowedBirth() {
   maxBirth.setFullYear(maxBirth.getFullYear() - 18);
   return maxBirth;
 }
-
-
