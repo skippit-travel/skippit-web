@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import useI18n from 'i18n/useI18n';
 import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
@@ -25,10 +24,6 @@ const BusinessProfileListingPage = () => {
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
   const { step, errors, commons, profile, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
-
-  const areaGroupsOptions = useMemo(() => commons?.areaGroups
-    .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [], [commons, t]);
-
   return (
     <Formik
       initialValues={profile}
@@ -75,10 +70,10 @@ const BusinessProfileListingPage = () => {
               {
                 step === 'details' && (
                   <BusinessProfileFormDetails
-                    tags={commons.tags}
-                    languages={commons.languages}
-                    areaGroupsOptions={areaGroupsOptions}
-                    t={t}
+                    tagsOptions={commons.tags}
+                    languagesOptions={commons.languages}
+                    areaGroupsOptions={commons.areaGroups}
+                    onChange={setFieldValue}
                   />
                 )
               }

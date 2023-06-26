@@ -21,7 +21,7 @@ const BusinessProfileEditPage = () => {
   }
 
   function onLanguagesSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_LANGUAGES, { languages: value })
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_LANGUAGES, { languages: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
@@ -31,7 +31,7 @@ const BusinessProfileEditPage = () => {
   }
 
   function onTagsSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_TAGS, { tags: value })
+    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_TAGS, { tags: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 

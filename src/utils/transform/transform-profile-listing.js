@@ -7,7 +7,7 @@ const InitialPhone = {
   value: '',
 };
 
-export default function transformProfileListing(data, getIds = true) {
+export default function transformProfileListing(data, getIds = true, t) {
   return {
     id: data.id,
     licenceTypes: data.licenceTypes ?? [],
@@ -23,9 +23,21 @@ export default function transformProfileListing(data, getIds = true) {
     // (STD-54) Initialize types to skipper since we don't have any other products yet
     // TODO: Implement properly when we add more products
     types: data.types ?? [AccountType.SKIPPER],
-    tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags) ?? [],
-    languages: (getIds ? data.languages?.map(lang => lang.id) : data.languages) ?? [],
-    areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups) ?? [],
+    tags: (
+      getIds
+        ? data.tags?.map(tag => tag.id)
+        : data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) }))
+    ) ?? [],
+    languages: (
+      getIds
+        ? data.languages?.map(lang => lang.id)
+        : data.languages?.map(lang => ({ value: lang.id, label: t(lang.description) }))
+    ) ?? [],
+    areaGroups: (
+      getIds
+        ? data.areaGroups?.map(ag => ag.id)
+        : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))
+    ) ?? [],
     licencePhotos: data.licencePhotos?.filter(photo => photo.uploadType === UploadType.LICENCE) ?? [],
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.ACCOUNT) ?? [],
   };

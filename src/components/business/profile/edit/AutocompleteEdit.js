@@ -1,4 +1,6 @@
 import PropTypes from 'prop-types';
+import { useMemo, useCallback } from 'react';
+import useI18n from 'i18n/useI18n';
 import Chip from '@mui/material/Chip';
 import CloseIcon from '@mui/icons-material/Close';
 import useAutocomplete from '@mui/material/useAutocomplete';
@@ -92,6 +94,7 @@ const ListboxSC = styled('ul')`
   & li {
     padding: 5px 12px;
     display: flex;
+    cursor: pointer;
 
     & span {
       flex-grow: 1;
@@ -121,7 +124,28 @@ const ListboxSC = styled('ul')`
   }
 `;
 
-const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onChange }) => {
+const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', valueKey = 'value', enableAllOption = false, onChange }) => {
+  const { t } = useI18n();
+  const isAllSelected = useMemo(() => enableAllOption && options.length === values.length, [enableAllOption, values, options]);
+  const optionsWithAll = useMemo(() => (
+    (enableAllOption && !isAllSelected)
+      ? [{ [valueKey]: 'all', [labelKey]: t('options.all') }, ...options]
+      : options
+  ), [labelKey, valueKey, enableAllOption, isAllSelected, options, t]);
+
+  const onChangeWithAll = useCallback(valuesSelected => {
+    const hasAllOption = !!valuesSelected
+      .map(value => value[valueKey])
+      .filter(value => value === 'all')
+      .length;
+    if (hasAllOption) {
+      onChange(options);
+    }
+    else {
+      onChange(valuesSelected);
+    }
+  }, [valueKey, options, onChange]);
+
   const {
     getRootProps,
     getInputProps,
@@ -136,11 +160,11 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onCha
     id: 'autocomplete-edit',
     value: values,
     multiple: true,
-    options,
+    options: optionsWithAll,
     filterSelectedOptions: true,
     getOptionLabel: option => option[labelKey],
     isOptionEqualToValue: (option, val) => option[valueKey] === val[valueKey],
-    onChange: (event, val, reason) => onChange(val),
+    onChange: (event, val, reason) => onChangeWithAll(val),
   });
 
   return (
@@ -169,7 +193,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey, valueKey, onCha
           <ListboxSC {...getListboxProps()}>
             {
               groupedOptions.map((option, index) => (
-                <li key={index} {...getOptionProps({ option, index })}>
+                <li key={option[valueKey]} {...getOptionProps({ option, index })}>
                   <span>{option[labelKey]}</span>
                 </li>
               ))
@@ -186,12 +210,8 @@ AutocompleteEdit.propTypes = {
   options: PropTypes.array.isRequired,
   labelKey: PropTypes.string,
   valueKey: PropTypes.string,
+  enableAllOption: PropTypes.bool,
   onChange: PropTypes.func.isRequired,
-};
-
-AutocompleteEdit.defaultProps = {
-  labelKey: 'description',
-  valueKey: 'id',
 };
 
 export default AutocompleteEdit;

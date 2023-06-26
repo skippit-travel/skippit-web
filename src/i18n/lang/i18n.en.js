@@ -12,6 +12,7 @@ export default {
   //
   // Commons
   //
+  'options.all': 'All',
   // Account Types
   [AccountType.SKIPPER]: 'Skipper',
   [AccountType.DECKHAND]: 'Deckhand',
@@ -23,6 +24,7 @@ export default {
   [LicenceType.SAILBOAT]: 'Sailboat',
   [LicenceType.POWERBOAT]: 'Motorboat',
   // Area Groups
+  'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
   'area.group.dodecanese': 'Dodecanese',
   'area.group.ionian': 'Ionian',
@@ -33,6 +35,7 @@ export default {
   'area.group.crete': 'Crete',
   'area.group.peloponnese': 'Peloponnese',
   // Areas
+  'area.all': 'All',
   'area.athens': 'Athens',
   'area.volos': 'Volos',
   'area.lavrio': 'Lavrio',
@@ -137,6 +140,12 @@ export default {
   'area.kyra-panagia': 'Kyra Panagia',
   'area.peristera': 'Peristera',
   'area.gioura': 'Gioura',
+  // Tags
+  'tag.all': 'All',
+  'tag.party': 'Party',
+  'tag.relax': 'Relax',
+  'tag.adventure': 'Adventure',
+  'tag.night.sailing': 'Night sailing',
 
   //
   // Header

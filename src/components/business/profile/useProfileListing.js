@@ -1,9 +1,10 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import { Permission, AuthUtils, refreshToken, useAuthenticated } from 'auth';
+import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import { QualificationType } from 'utils/vars/commons/QualificationType';
+import transformCommons from 'utils/transform/commons/transform-commons';
 import transformProfileListing from 'utils/transform/transform-profile-listing';
 
 const InitialCommons = {
@@ -56,6 +57,7 @@ function transformValues(values) {
 }
 
 export default function useProfileListing(router, getIds = true) {
+  const { t } = useI18n();
   const isMounted = useRef(true);
   const { step } = router.query;
   const [errors, setErrors] = useState(undefined);
@@ -113,17 +115,13 @@ export default function useProfileListing(router, getIds = true) {
   //
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
-      .then(res => setCommons({
-        ...res.data,
-        licences: res.data.qualifications.filter(q => q.type === QualificationType.LICENCE),
-        generics: res.data.qualifications.filter(q => q.type === QualificationType.GENERIC),
-      }));
+      .then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
-      .then(res => setProfile(transformProfileListing(res.data, getIds)));
+      .then(res => setProfile(transformProfileListing(res.data, getIds, t)));
     return () => {
       isMounted.current = false;
     };
-  }, [getIds]);
+  }, [getIds, t]);
 
   return {
     step,

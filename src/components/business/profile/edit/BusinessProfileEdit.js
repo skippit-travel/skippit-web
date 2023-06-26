@@ -62,13 +62,13 @@ const BusinessProfileEdit = ({
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
   const [languages, setLanguages] = useState(profile.languages);
-  const [areaGroups, setAreaGroups] = useState(profile.areaGroups.map(ag => ({ value: ag.id, label: t(ag.code) })));
+  const [areaGroups, setAreaGroups] = useState(profile.areaGroups);
   const [tags, setTags] = useState(profile.tags);
   const [phone, setPhone] = useState(profile.phone);
   const [birthdate, setBirthdate] = useState(profile.birthday ?? null);
 
-  const areaGroupsOptions = commons?.areaGroups
-    .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [];
+  // const areaGroupsOptions = commons?.areaGroups
+  //   .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [];
 
   function onDropImageLocal(acceptedFiles) {
     return onDropImage({
@@ -144,7 +144,7 @@ const BusinessProfileEdit = ({
       >
         {
           editing !== 'languages' && (
-            languages?.map(lang => lang.description).join(', ')
+            languages?.map(lang => lang.label).join(', ')
           )
         }
         {
@@ -163,7 +163,7 @@ const BusinessProfileEdit = ({
         onEdit={() => setEditing('workingAreas')}
         onDone={() => onAreaGroupSubmit(areaGroups)}
         onCancel={() => {
-          setAreaGroups(profile.areaGroups.map(ag => ({ value: ag.id, label: t(ag.code) })));
+          setAreaGroups(profile.areaGroups);
           setEditing(undefined);
         }}
       >
@@ -176,9 +176,8 @@ const BusinessProfileEdit = ({
           editing === 'workingAreas' && (
             <AutocompleteEdit
               values={areaGroups}
-              labelKey="label"
-              valueKey="value"
-              options={areaGroupsOptions}
+              options={commons.areaGroups}
+              enableAllOption
               onChange={value => setAreaGroups(value)}
             />
           )
@@ -196,15 +195,15 @@ const BusinessProfileEdit = ({
       >
         {
           editing !== 'tags' && (
-            tags?.map(tag => tag.title).join(', ')
+            tags?.map(tag => tag.label).join(', ')
           )
         }
         {
           editing === 'tags' && (
             <AutocompleteEdit
               values={tags}
-              labelKey="title"
               options={commons?.tags}
+              enableAllOption
               onChange={value => setTags(value)}
             />
           )
@@ -314,10 +313,6 @@ BusinessProfileEdit.propTypes = {
   onPhoneSubmit: PropTypes.func.isRequired,
   onBirthSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
-};
-
-BusinessProfileEdit.defaultProps = {
-  editing: undefined,
 };
 
 export default BusinessProfileEdit;

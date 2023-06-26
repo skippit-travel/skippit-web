@@ -6,6 +6,7 @@ import SelectField from 'components/general/fields/SelectField';
 import DatePickerField from 'components/general/fields/DatePickerField';
 import DateRangeField from 'components/general/fields/DateRangeField';
 import CheckboxField from 'components/general/fields/CheckboxField';
+import SelectWithAllOptionField from 'components/general/fields/SelectWithAllOptionField';
 
 export {
   TextField,
@@ -16,4 +17,5 @@ export {
   DatePickerField,
   DateRangeField,
   CheckboxField,
+  SelectWithAllOptionField,
 };
