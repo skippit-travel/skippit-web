@@ -45,7 +45,7 @@ const TermsAndConditionsPage = () => {
 
       <SectionTitle>6. Refund Policy:</SectionTitle>
       <SectionUl>
-        <SectionLi>Refunds for cancellations or early returns are subject to the Company's discretion.</SectionLi>
+        <SectionLi>Refunds for cancellations or early returns are subject to the Company&apos;s discretion.</SectionLi>
         <SectionLi>No refunds will be provided for rentals terminated early by the renter.</SectionLi>
       </SectionUl>
 

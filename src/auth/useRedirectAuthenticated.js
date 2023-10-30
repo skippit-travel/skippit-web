@@ -17,5 +17,6 @@ export default function useRedirectAuthenticated() {
     // So by omitting it from the dependency array, we prevent redirect from auth page.
     // We only want to redirect in case of landing on auth pages and already logged in.
     // In the process of register/login we want to manually trigger the redirect to the onboarding wizard.
+    // eslint-disable-line
   }, [initialized, router]);
 }
