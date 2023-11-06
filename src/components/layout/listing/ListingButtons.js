@@ -10,13 +10,15 @@ const ButtonsSC = styled.div`
 const ButtonsLeftSC = styled.div`
   display:flex;
   justify-content:flex-start;
+  gap: ${props => props.theme.space.small};
 `;
 const ButtonsRightSC = styled.div`
   display:flex;
   justify-content:flex-end;
+  gap: ${props => props.theme.space.small};
 `;
 
-const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
+const ListingButtons = ({ back, next, isSubmit, onSubmit, onSaveExit }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
@@ -35,6 +37,9 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
         }
       </ButtonsLeftSC>
       <ButtonsRightSC>
+        <Button onClick={onSaveExit}>
+          {t('business.listing.profile.save.exit')}
+        </Button>
         {
           next && !isSubmit && (
             <Button
@@ -42,7 +47,6 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
               size="small"
               color="primary"
               variant="contained"
-              style={{ marginLeft: '10px' }}
               onClick={() => onSubmit(next)}
             >
               {t('business.listing.profile.next')}
@@ -56,7 +60,6 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit }) => {
               size="small"
               color="primary"
               variant="contained"
-              style={{ marginLeft: '10px' }}
             >
               {t('business.listing.profile.submit')}
             </Button>
@@ -72,6 +75,7 @@ ListingButtons.propTypes = {
   next: PropTypes.string,
   isSubmit: PropTypes.bool,
   onSubmit: PropTypes.func.isRequired,
+  onSaveExit: PropTypes.func.isRequired,
 };
 
 ListingButtons.defaultProps = {

@@ -43,11 +43,6 @@ const AsideHeaderSC = styled.header`
   align-items: center;
   justify-content: space-between;
 `;
-const SaveExitSC = styled(LinkButton)`
-  line-height: 1;
-  text-transform: none;
-  text-decoration: underline;
-`;
 const FooterSC = styled.footer`
   grid-area: footer;
   padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.external};
@@ -94,7 +89,7 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children, t }) => {
+const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children }) => {
   const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
     <ContainerSc isAsideHidden={isAsideHidden}>
@@ -107,9 +102,6 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
       <AsideSC isAsideHidden={isAsideHidden}>
         <AsideHeaderSC>
           <span>Logo</span>
-          <SaveExitSC onClick={onSaveExit}>
-            {t('business.listing.aside.save.exit')}
-          </SaveExitSC>
         </AsideHeaderSC>
         <ListingNav
           items={steps}
@@ -133,6 +125,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
           next={steps[currentStep].next}
           isSubmit={currentStep === 'photos'}
           onSubmit={onDraftSave}
+          onSaveExit={onSaveExit}
         />
       </FooterSC>
     </ContainerSc>

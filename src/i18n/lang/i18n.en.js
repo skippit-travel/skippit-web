@@ -228,8 +228,7 @@ export default {
   'business.listings.title': 'Listings',
   'business.listings.skipper': 'My Skipper Listing',
 
-  // Buiness listing wizard
-  'business.listing.aside.save.exit': 'Save & Exit',
+  // Business listing wizard
 
   // Skipper Profile Listing
   'business.listing.profile.title.licence': 'Profile Listing licence',
@@ -272,6 +271,7 @@ export default {
   'business.listing.profile.photos.title': 'Upload your gallery photos',
   'business.listing.profile.photos.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'business.listing.profile.back': 'Back',
+  'business.listing.profile.save.exit': 'Save & Exit',
   'business.listing.profile.next': 'Next',
   'business.listing.profile.submit': 'Submit for Review',
   'business.listing.profile.skip': 'Skip',
