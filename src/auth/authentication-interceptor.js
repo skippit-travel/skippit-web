@@ -12,7 +12,7 @@ async function handleRefreshTokenResponse(config) {
   AuthUtils.load(token);
 
   // Setup authorization header
-  if (!!token) config.headers.Authorization = `Bearer ${token}`;
+  if (token?.access_token) config.headers.Authorization = `Bearer ${token.access_token}`;
 
   // Delete refresh promise
   AuthUtils.refreshPromise = null;
