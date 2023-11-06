@@ -1,14 +1,5 @@
-import EXIF from 'exif-js';
 import { Backend, ajaxService } from 'actions';
-
-function extractExif(file) {
-  return new Promise(resolve => EXIF.getData(file, function() {
-    const exif = {
-      orientation: EXIF.getTag(this, "Orientation"),
-    };
-    resolve(exif);
-  }))
-}
+import { extractExif } from 'utils/media-utils';
 
 export default function useUpload() {
   function onUpload({ uploadType, files }) {

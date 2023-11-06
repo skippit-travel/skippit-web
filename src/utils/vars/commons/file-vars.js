@@ -1,11 +1,11 @@
 export const UploadType = {
-  USER: 'USER',
-  ACCOUNT: 'ACCOUNT',
-  LICENCE: 'LICENCE',
   CV: 'CV',
+  USER: 'USER',
+  GALLERY: 'GALLERY',
+  QUALIFICATION: 'QUALIFICATION',
 };
 
 export const OwnerType = {
+  CREW: 'CREW',
   BOAT: 'BOAT',
-  CREW_PROFILE: 'CREW_PROFILE',
 };

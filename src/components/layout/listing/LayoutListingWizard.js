@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Head from 'next/head';
 import MenuIcon from '@mui/icons-material/Menu';
-import LinkButton from 'components/general/button/LinkButton';
 import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
@@ -18,7 +17,7 @@ const ContainerSc = styled.div`
           'aside footer';
   height: 100vh;
   
-  ${({ isAsideHidden }) => isAsideHidden && `
+  ${({ $isAsideHidden }) => $isAsideHidden && `
     grid-template-columns: 0 1fr;
   `}
   ${(props) => props.theme.media.desktop`
@@ -30,7 +29,7 @@ const AsideSC = styled.aside`
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
   box-shadow: rgba(0, 0, 0, 0.05) -4px 0px 20px inset;
-  ${({ isAsideHidden }) => isAsideHidden && `
+  ${({ $isAsideHidden }) => $isAsideHidden && `
     margin-left: -300px;
   `}
   ${(props) => props.theme.media.desktop`
@@ -92,14 +91,14 @@ const BurgerButton = styled.button`
 const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children }) => {
   const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
-    <ContainerSc isAsideHidden={isAsideHidden}>
+    <ContainerSc $isAsideHidden={isAsideHidden}>
       <Head>
         <title>{title}</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <AsideSC isAsideHidden={isAsideHidden}>
+      <AsideSC $isAsideHidden={isAsideHidden}>
         <AsideHeaderSC>
           <span>Logo</span>
         </AsideHeaderSC>
@@ -109,7 +108,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
         />
       </AsideSC>
       <HeaderSC>
-        <BurgerButton onClick={() => setIsAsideHidden(!isAsideHidden)}>
+        <BurgerButton type="button" onClick={() => setIsAsideHidden(!isAsideHidden)}>
           <MenuIcon />
         </BurgerButton>
         {headerTitle}
@@ -123,7 +122,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
         <ListingButtons
           back={steps[currentStep].back}
           next={steps[currentStep].next}
-          isSubmit={currentStep === 'photos'}
+          isSubmit={steps[currentStep].isLast}
           onSubmit={onDraftSave}
           onSaveExit={onSaveExit}
         />

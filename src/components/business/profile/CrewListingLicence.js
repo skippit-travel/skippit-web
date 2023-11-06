@@ -2,16 +2,13 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import { UploadType } from 'utils/vars/commons/file-vars';
-import { QualificationType } from 'utils/vars/commons/QualificationType';
-import { Field, FieldArray } from 'formik';
+import { FieldArray } from 'formik';
 import Button from 'components/general/button';
 import { CheckboxField } from 'components/general/fields';
-import UploadGallery from 'components/general/photo/UploadGallery';
-import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
-import AddQualificationForm from 'components/business/profile/qualifications/AddQualificationForm';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
+import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
+import AddQualificationModal from 'components/business/profile/qualifications/AddQualificationModal';
 import styled from 'styled-components';
 
 const LicenceTypeSC = styled.div`
@@ -28,16 +25,16 @@ const AddButtonSC = styled(Button)`
   }
 `;
 
-function getQualification({ id, key, qualification, other }, licences, generics) {
+function getQualification({ id, key, qualification, other, photo }, licences, generics) {
   return qualification
     ? [...licences, ...generics]
       ?.filter(l => l.id === qualification)
-      ?.map(l => ({ key: id ?? key, title: l.title }))
+      ?.map(l => ({ key: id ?? key, title: l.title, photo }))
       ?.[0]
-    : { key: id ?? key, title: other };
+    : { key: id ?? key, title: other, photo };
 }
 
-const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDelete, setFieldValue, t }) => {
+const CrewListingLicence = ({ values, licences, generics, onAddQualification, setFieldValue, t }) => {
   const [editing, setEditing] = useState();
   function onLicenceTypeChange(type, selected) {
     let licenceTypes = cloneDeep(values.licenceTypes);
@@ -46,29 +43,13 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
     setFieldValue('licenceTypes', licenceTypes);
   }
 
-  function onDropLicence(acceptedFiles) {
-    return onUpload({
-      uploadType: UploadType.LICENCE,
-      files: acceptedFiles,
-    })
-      .forEach(p => p.then(res => setFieldValue('licencePhotos', [...values.licencePhotos, res.data])));
-  }
-
-  function onDeleteLicence(id) {
-    return onDelete(id)
-      .then(() => {
-        const photos = values.licencePhotos.filter(photo => photo.id !== id);
-        setFieldValue('licencePhotos', photos);
-      });
-  }
-
   if (!licences || licences.length === 0) return null;
   return (
     <>
       <ListingSection>
         <ListingQuestion
-          title={t('business.listing.profile.licence.type.title')}
-          description={t('business.listing.profile.licence.type.description')}
+          title={t('listing.crew.licence.type.title')}
+          description={t('listing.crew.licence.type.description')}
         />
         <LicenceTypeSC>
           <CheckboxField
@@ -88,8 +69,8 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
 
       <ListingSection>
         <ListingQuestion
-          title={t('business.listing.profile.licence.qualifications.title')}
-          description={t('business.listing.profile.licence.qualifications.description')}
+          title={t('listing.crew.licence.qualifications.title')}
+          description={t('listing.crew.licence.qualifications.description')}
         />
         <FieldArray
           name="qualifications"
@@ -100,10 +81,11 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
                   {
                     values.qualifications
                       ?.map((qualification) => getQualification(qualification, licences, generics))
-                      ?.map(({ key, title }, index) => (
+                      ?.map(({ key, title, photo }, index) => (
                         <QualificationItem
                           key={key}
                           title={title}
+                          photo={photo}
                           onRemove={() => remove(index)}
                           t={t}
                         />
@@ -119,14 +101,14 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
                         variant="outlined"
                         onClick={() => setEditing('licence')}
                       >
-                        {t('business.listing.profile.licence.add-licence')}
+                        {t('listing.crew.licence.add-licence')}
                       </AddButtonSC>
                       <AddButtonSC
                         type="button"
                         variant="outlined"
                         onClick={() => setEditing('qualification')}
                       >
-                        {t('business.listing.profile.licence.add-qualification')}
+                        {t('listing.crew.licence.add-qualification')}
                       </AddButtonSC>
                     </AddButtonsSC>
                   )
@@ -134,24 +116,25 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
 
                 {
                   editing === 'licence' && (
-                    <AddQualificationForm
-                      type={QualificationType.LICENCE}
-                      // options={licences}
+                    <AddQualificationModal
+                      isOpen={editing === 'licence'}
+                      title={t('listing.crew.licence.licence.modal.title')}
+                      translationCode="licence"
                       options={licences.filter(licence => !values.qualifications?.map(q => q.qualification)?.includes(licence.id))}
-                      onChange={push}
+                      onAddQualification={onAddQualification}
                       close={() => setEditing(undefined)}
-                      t={t}
                     />
                   )
                 }
 
                 {
                   editing === 'qualification' && (
-                    <AddQualificationForm
-                      type={QualificationType.LICENCE}
-                      // options={generics}
+                    <AddQualificationModal
+                      isOpen={editing === 'qualification'}
+                      translationCode="qualification"
+                      title={t('listing.crew.licence.qualification.modal.title')}
                       options={generics.filter(generic => !values.qualifications?.map(q => q.qualification)?.includes(generic.id))}
-                      onChange={push}
+                      onAddQualification={onAddQualification}
                       close={() => setEditing(undefined)}
                       t={t}
                     />
@@ -162,37 +145,17 @@ const BusinessProfileFormLicence = ({ values, licences, generics, onUpload, onDe
           }
         />
       </ListingSection>
-
-      <ListingSection>
-        <ListingQuestion
-          title={t('business.listing.profile.licence.photos.title')}
-          description={t('business.listing.profile.licence.photos.description')}
-        />
-        <Field name="licencePhotos">
-          {
-            () => (
-              <UploadGallery
-                values={values.licencePhotos}
-                onUpload={onDropLicence}
-                onDelete={onDeleteLicence}
-                t={t}
-              />
-            )
-          }
-        </Field>
-      </ListingSection>
     </>
   );
 };
 
-BusinessProfileFormLicence.propTypes = {
+CrewListingLicence.propTypes = {
   values: PropTypes.object.isRequired,
   licences: PropTypes.array.isRequired,
   generics: PropTypes.array.isRequired,
-  onUpload: PropTypes.func.isRequired,
-  onDelete: PropTypes.func.isRequired,
+  onAddQualification: PropTypes.func.isRequired,
   setFieldValue: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
 
-export default BusinessProfileFormLicence;
+export default CrewListingLicence;

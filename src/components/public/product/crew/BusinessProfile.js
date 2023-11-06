@@ -156,7 +156,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
   // const layout = router.query.layout ?? '1';
   const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change out mind later on.
   const images = profile?.galleryPhotos
-    ?.filter(image => image.uploadType === UploadType.ACCOUNT) ?? [];
+    ?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
     // ?.map(image => image.medium) ?? [];
 
   if (!profile) return null;

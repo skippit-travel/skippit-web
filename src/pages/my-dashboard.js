@@ -12,6 +12,7 @@ import Link from 'components/general/link/Link';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import SettingsItem from 'components/settings/SettingsItem';
 import Typography from 'components/general/typography/Typography';
+import { ProfileListingSteps } from 'components/business/profile/helpers';
 import useProfileListing from 'components/business/profile/useProfileListing';
 import styled from 'styled-components';
 
@@ -45,6 +46,10 @@ const SettingsItemSC = styled(Link)`
 const BookingsSC = styled.div`
   width: 100%;
 `;
+
+const CrewListingUrl = Object.values(ProfileListingSteps)
+  .filter(step => step.isFirst)[0]
+  .path;
 
 const MyDashboard = () => {
   const { t } = useI18n();
@@ -83,7 +88,7 @@ const MyDashboard = () => {
       <Typography variant="h4" component="h2">{t('mydashboard.title')}</Typography>
       <ContainerSC>
         <SettingsItem
-          href={status === Status.DRAFT ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE : ROUTES.BUSINESS_PROFILE_EDIT}
+          href={status === Status.DRAFT ? CrewListingUrl : ROUTES.BUSINESS_PROFILE_EDIT}
           icon={<DirectionsBoat />}
           title={t('mydashboard.listing.title')}
           description={t('mydashboard.listing.description')}

@@ -6,13 +6,14 @@ export const SIZE = {
   LARGE: 1440,
 };
 
-export const getImageUrl = (filename, size) => {
+export const getImageUrl = (filename, size, includeDomain = false) => {
   if (!filename) return undefined;
+  const domain = includeDomain ? `${window.location.origin}` : '';
   const pathToken = `/images/${filename.split('', 3).join('/')}`;
   const sizeToken = size ? `-${size}` : '';
   const extensionToken = '.jpg';
   return filename
-    ? `${pathToken}/${filename}${sizeToken}${extensionToken}`
+    ? `${domain}${pathToken}/${filename}${sizeToken}${extensionToken}`
     : null;
 };
 

@@ -72,7 +72,7 @@ const BusinessProfileEdit = ({
 
   function onDropImageLocal(acceptedFiles) {
     return onDropImage({
-      uploadType: UploadType.ACCOUNT,
+      uploadType: UploadType.GALLERY,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setGalleryPhotos(state => [...state, res.data])));

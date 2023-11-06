@@ -3,9 +3,10 @@ import { ajaxService, Backend } from 'actions';
 import { Permission, AuthUtils, refreshToken, useAuthenticated } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
+import { getFormData } from 'utils/media-utils';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import transformCommons from 'utils/transform/commons/transform-commons';
-import transformProfileListing from 'utils/transform/transform-profile-listing';
+import transformProfileListing, { transformQualification } from 'utils/transform/transform-profile-listing';
 
 const InitialCommons = {
   languages: [],
@@ -38,7 +39,6 @@ const InitialValues = {
   tags: [],
 
   // Files
-  licencePhotos: [],
   galleryPhotos: [],
 };
 
@@ -64,6 +64,28 @@ export default function useProfileListing(router, getIds = true) {
   const [commons, setCommons] = useState(InitialCommons);
   const [profile, setProfile] = useState(InitialValues);
   const { authorities } = useAuthenticated();
+
+  //
+  // Add Qualification
+  //
+  const onAddQualification = useCallback(async values => {
+    const config = {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    };
+
+    const formData = await getFormData(values.file, {
+      qualification: values.qualification,
+      other: values.other
+    });
+
+    const res = await ajaxService.post(Backend.BUSINESS_LISTING_PROFILE_QUALIFICATIONS, formData, config);
+    setProfile(state => ({
+      ...state,
+      qualifications: res.data.map(qualification => transformQualification(qualification))
+    }));
+  }, []);
 
   //
   // Draft save
@@ -128,6 +150,7 @@ export default function useProfileListing(router, getIds = true) {
     errors,
     commons,
     profile,
+    onAddQualification,
     onSaveExit,
     onDraftSave,
     onSubmit,

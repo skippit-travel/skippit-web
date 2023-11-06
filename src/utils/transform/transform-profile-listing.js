@@ -1,3 +1,4 @@
+import { SIZE, getImageUrl } from 'utils/file-utils';
 import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 
@@ -7,19 +8,26 @@ const InitialPhone = {
   value: '',
 };
 
+export function transformQualification(data, getIds = true) {
+    return {
+        id: data.id,
+        qualification: getIds ? data.qualification?.id : data.qualification,
+        other: data.other,
+        photo: getImageUrl(data.photo.filename, SIZE.SMALL, true),
+    };
+}
+
 export default function transformProfileListing(data, getIds = true, t) {
   return {
     id: data.id,
-    licenceTypes: data.licenceTypes ?? [],
-    qualifications: data.qualifications?.map(assoc => ({
-      id: assoc.id,
-      qualification: getIds ? assoc.qualification?.id : assoc.qualification,
-      other: assoc.other,
-    })),
+    firstName: data.firstName,
+    lastName: data.lastName,
     name: data.name ?? '',
     bio: data.bio ?? '',
     phone: data.phone ?? InitialPhone,
     birthday: data.birthday ? new Date(data.birthday) : null,
+    licenceTypes: data.licenceTypes ?? [],
+    qualifications: data.qualifications?.map(assoc => transformQualification(assoc, getIds)),
     // (STD-54) Initialize types to skipper since we don't have any other products yet
     // TODO: Implement properly when we add more products
     types: data.types ?? [AccountType.SKIPPER],
@@ -38,7 +46,6 @@ export default function transformProfileListing(data, getIds = true, t) {
         ? data.areaGroups?.map(ag => ag.id)
         : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))
     ) ?? [],
-    licencePhotos: data.licencePhotos?.filter(photo => photo.uploadType === UploadType.LICENCE) ?? [],
-    galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.ACCOUNT) ?? [],
+    galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
   };
 }

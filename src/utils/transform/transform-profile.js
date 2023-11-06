@@ -28,7 +28,6 @@ export function transformProfile(profile) {
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
     userPhoto: transformImage(profile.userPhoto),
-    licencePhotos: transformImages(profile.licencePhotos),
     galleryPhotos: transformImages(profile.galleryPhotos),
     requireApproval: profile.requireApproval,
   };

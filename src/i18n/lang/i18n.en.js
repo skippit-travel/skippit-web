@@ -230,17 +230,78 @@ export default {
 
   // Business listing wizard
 
-  // Skipper Profile Listing
+  //
+  // Crew Listing
+  //
+  'listing.crew.title.personal': 'Listing | Personal Details',
+  'listing.crew.title.profile': 'Listing | Profile',
+  'listing.crew.title.licence': 'Listing | Licence',
   'business.listing.profile.title.licence': 'Profile Listing licence',
   'business.listing.profile.title.basics': 'Profile Listing Basics',
   'business.listing.profile.title.details': 'Profile Listing Details',
   'business.listing.profile.title.photos': 'Profile Listing Photos',
   'business.listing.profile.title.availability': 'Profile Listing Availability',
+  'listing.crew.aside.personal': 'Personal Details',
+  'listing.crew.aside.profile': 'Profile',
+  'listing.crew.aside.licence': 'Licence',
   'business.listing.profile.aside.licence': 'Licence',
   'business.listing.profile.aside.basics': 'Basics',
   'business.listing.profile.aside.details': 'Details',
   'business.listing.profile.aside.photos': 'Photos',
   'business.listing.profile.aside.availability': 'Availability',
+
+  // Personal Details step
+  'listing.crew.personal.name.title': 'Full name',
+  'listing.crew.personal.name.description': 'Please provide your first and last names, as they are written in your ID/Passport.',
+  'listing.crew.personal.first.name': 'First name',
+  'listing.crew.personal.last.name': 'Last name',
+  'listing.crew.personal.dob.title': 'Date of birth',
+  'listing.crew.personal.dob.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
+  'listing.crew.personal.phone.title': 'Mobile number',
+  'listing.crew.personal.phone.description': 'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
+  'listing.crew.personal.language.title': 'What languages do you speak?',
+  'listing.crew.personal.language.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'listing.crew.personal.language.select': 'Select language',
+
+  // Profile step
+  'listing.crew.profile.image.title': 'Profile photo',
+  'listing.crew.profile.image.description': 'Upload a clear picture of yourself.',
+  'listing.crew.profile.bio.title': 'Tell us about yourself',
+  'listing.crew.profile.bio.description': 'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
+  'listing.crew.profile.bio.placeholder': 'Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
+  'listing.crew.profile.gallery.title': 'Upload your gallery photos',
+  'listing.crew.profile.gallery.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
+  'listing.crew.profile.working-area.title': 'Working areas',
+  'listing.crew.profile.working-area.description': 'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
+  'listing.crew.profile.working-area.select': 'Select working areas',
+  'listing.crew.profile.tags.title': 'What do you like to do?',
+  'listing.crew.profile.tags.description': 'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
+  'listing.crew.profile.tags.select': 'Select tags',
+
+  // Licence Step
+  'listing.crew.licence.type.title': 'Licence Type',
+  'listing.crew.licence.type.description': 'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
+  'listing.crew.licence.qualifications.title': 'Licences & Qualifications',
+  'listing.crew.licence.qualifications.description': 'Select all the qualifications you have from the list below. If your licence is not listed choose the “other” option and fill out the name manually, you can keep it short if the name of the licence is too long. The qualifications you have selected must prove that you can navigate the types you selected on the previous step. If you hold any qualification like “first aid” add them on the “add qualification option”.',
+  'listing.crew.licence.photos.title': 'Licence photos',
+  'listing.crew.licence.photos.description': 'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
+  'listing.crew.licence.add-licence': 'Add Licence',
+  'listing.crew.licence.add-licence-form.select': 'Licence',
+  'listing.crew.licence.add-licence-form.other': 'Custom licence title',
+  'listing.crew.licence.add-qualification': 'Add Qualification',
+  'listing.crew.licence.add-qualification.field': 'Qualification',
+  'listing.crew.licence.licence.modal.title': 'Add a Licence',
+  'listing.crew.licence.licence.modal.select': 'Licence',
+  'listing.crew.licence.licence.other': 'Custom licence title',
+  'listing.crew.licence.licence.modal.upload.description': 'Upload a photo of your licence',
+  'listing.crew.licence.licence.modal.upload.extensions': 'JPG or PNG',
+  'listing.crew.licence.qualification.modal.title': 'Add a Qualification',
+  'listing.crew.licence.qualification.modal.select': 'Qualification',
+  'listing.crew.licence.qualification.other': 'Custom qualification title',
+  'listing.crew.licence.qualification.modal.upload.description': 'Upload a photo of your qualification',
+  'listing.crew.licence.qualification.modal.upload.extensions': 'JPG or PNG',
+
+
   'business.listing.profile.licence.type.title': 'Licence Type',
   'business.listing.profile.licence.type.description': 'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
   'business.listing.profile.licence.qualifications.title': 'Licences & Qualifications',
@@ -281,7 +342,6 @@ export default {
   'validation.error.areaGroups.null': 'Working areas is required',
   'validation.error.qualifications.null': 'Qualifications is required',
   'validation.error.licenceTypes.null': 'Licence type is required',
-  'validation.error.licencePhotos.null': 'Licence photo is required',
   'validation.error.bio.null': 'Bio is required',
   'validation.error.languages.null': 'Languages is required',
   'validation.error.birthday.null': 'Date of birth is required',

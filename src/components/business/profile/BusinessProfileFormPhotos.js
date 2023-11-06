@@ -32,7 +32,7 @@ const BusinessProfileFormLicence = ({ values, errors, onUpload, onDelete, setFie
 
   function onDropImage(acceptedFiles, rejectedFiles, event) {
     return onUpload({
-      uploadType: UploadType.ACCOUNT,
+      uploadType: UploadType.GALLERY,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setImages(state => [...state, res.data])));
