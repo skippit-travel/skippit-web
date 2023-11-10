@@ -17,6 +17,7 @@
 
 # production
 /build
+/docker_images
 
 # misc
 .DS_Store
