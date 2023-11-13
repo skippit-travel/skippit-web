@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { withAuth } from 'auth';
+import { isValidIBAN, isValidBIC } from 'ibantools';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import PayoutType from 'utils/vars/PayoutType';
@@ -51,6 +52,7 @@ const AddBankAccount = ({ onSubmit, t }) => (
   <Formik
     initialValues={InitialData}
     onSubmit={onSubmit}
+    validate={validate}
     enableReinitialize
   >
     {
@@ -111,5 +113,34 @@ AddBankAccount.propTypes = {
   onSubmit: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
 };
+
+function validate(values) {
+  const errors = {};
+
+  if (!values.holderName || values.holderName === '') {
+    errors.holderName = 'Holder name is required';
+  }
+  if (!values.bankName || values.bankName === '') {
+    errors.bankName = 'Bank name is required';
+  }
+
+  if (!values.swift || values.swift === '') {
+    errors.swift = 'Swift / BIC ID is required';
+  } else if (!isValidBIC(values.swift)) {
+    errors.swift = 'Swift / BIC ID is not valid';
+  }
+
+  if (!values.iban || values.iban === '') {
+    errors.iban = 'IBAN is required';
+  }
+  if (!isValidIBAN(values.iban)) {
+    errors.iban = 'IBAN is not valid';
+  }
+  if (values.iban !== values.ibanConfirm) {
+    errors.ibanConfirm = 'IBAN and confirm IBAN do not match';
+  }
+
+  return errors;
+}
 
 export default withAuth(AddBankAccount);

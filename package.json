@@ -33,6 +33,7 @@
     "file-loader": "^6.2.0",
     "formik": "^2.4.5",
     "http-proxy-middleware": "^2.0.6",
+    "ibantools": "^4.3.5",
     "jsonwebtoken": "^9.0.2",
     "lodash": "^4.17.21",
     "next": "13.5.6",
