@@ -28,7 +28,7 @@ const BusinessProfileListingPage = () => {
       enableReinitialize
     >
       {
-        ({ values, setFieldValue }) => (
+        ({ values, touched, setFieldValue }) => (
           <ListingFormSC>
             <LayoutListingWizard
               title={t(`listing.crew.title.${step}`)}
@@ -43,6 +43,7 @@ const BusinessProfileListingPage = () => {
                 step === 'personal' && (
                   <CrewListingPersonalDetails
                     values={values}
+                    touched={touched}
                     languagesOptions={commons.languages}
                     setFieldValue={setFieldValue}
                   />

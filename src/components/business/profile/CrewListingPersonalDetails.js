@@ -11,7 +11,7 @@ const NameFieldSC = styled.div`
   gap: ${props => props.theme.space.small};
 `;
 
-const CrewListingPersonalDetails = ({ values, languagesOptions, setFieldValue }) => {
+const CrewListingPersonalDetails = ({ values, touched, languagesOptions, setFieldValue }) => {
   const { t } = useI18n();
   return (
     <>
@@ -59,13 +59,17 @@ const CrewListingPersonalDetails = ({ values, languagesOptions, setFieldValue })
           name="phone"
           variant="outlined"
           value={values.phone.value}
-          onChange={(value, data) => {
+          onChange={(value, country) => {
             setFieldValue('phone', {
-              dialCode: data.dialCode,
-              rawValue: value.slice(data.dialCode.length),
+              dialCode: country.dialCode,
+              rawValue: value.slice(country.dialCode.length),
               value,
             });
           }}
+          isValid={(inputNumber, country, countries) => !(
+            touched.phone &&
+            country.format.replace('+', '').replaceAll(' ', '').length !== inputNumber.length
+          )}
         />
       </ListingSection>
       <ListingSection>
@@ -86,6 +90,7 @@ const CrewListingPersonalDetails = ({ values, languagesOptions, setFieldValue })
 
 CrewListingPersonalDetails.propTypes = {
   values: PropTypes.object.isRequired,
+  touched: PropTypes.object.isRequired,
   languagesOptions: PropTypes.array.isRequired,
   setFieldValue: PropTypes.func.isRequired,
 };

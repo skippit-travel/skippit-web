@@ -18,28 +18,28 @@ const InitialCommons = {
 
 const InitialValues = {
   id: undefined,
+  types: [],
 
-  // Licence
-  licenceTypes: [],
-  qualifications: [],
-
-  // Basics
-  bio: '',
+  // Personal Details
+  firstName: '',
+  lastName: '',
+  birthday: null,
   phone: {
     dialCode: '+30',
     rawValue: '',
     value: '',
   },
-  birthday: null,
-
-  // Details
-  types: [],
   languages: [],
+
+  // Profile
+  bio: '',
+  galleryPhotos: [],
   areaGroups: [],
   tags: [],
 
-  // Files
-  galleryPhotos: [],
+  // Licence
+  licenceTypes: [],
+  qualifications: [],
 };
 
 function transformValues(values) {

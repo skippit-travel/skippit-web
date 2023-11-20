@@ -111,7 +111,7 @@ const CrewListingProfile = ({ values, userPhoto, areaGroupsOptions, tagsOptions,
 
 CrewListingProfile.propTypes = {
   values: PropTypes.object.isRequired,
-  userPhoto: PropTypes.object.isRequired,
+  userPhoto: PropTypes.object,
   areaGroupsOptions: PropTypes.array.isRequired,
   tagsOptions: PropTypes.array.isRequired,
   onUploadUserPhoto: PropTypes.func.isRequired,

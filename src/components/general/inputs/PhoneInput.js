@@ -4,7 +4,7 @@ import FormHelperText from '@mui/material/FormHelperText';
 import ReactPhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/material.css';
 
-const PhoneInput = ({ name, label, value, error, onBlur, onChange, defaultCountry, defaultMask, className }) => (
+const PhoneInput = ({ name, label, value, error, defaultCountry, defaultMask, onBlur, onChange, isValid, className }) => (
   <FormControl error={!!error} className={className}>
     <ReactPhoneInput
       value={value}
@@ -15,6 +15,7 @@ const PhoneInput = ({ name, label, value, error, onBlur, onChange, defaultCountr
       defaultMask={defaultMask}
       inputProps={{ name }}
       inputStyle={{ width: '100%' }}
+      isValid={isValid}
     />
     { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
   </FormControl>
@@ -29,6 +30,7 @@ PhoneInput.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
+  isValid: PropTypes.func,
   className: PropTypes.string,
 };
 
@@ -40,6 +42,7 @@ PhoneInput.defaultProps = {
   error: undefined,
   onBlur: () => {},
   onChange: () => {},
+  isValid: () => true,
   className: '',
 };
 
