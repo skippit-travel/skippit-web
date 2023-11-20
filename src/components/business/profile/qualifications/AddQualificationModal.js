@@ -164,7 +164,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             type="button"
             color="primary"
             variant="contained"
-            disabled={!qualification}
+            disabled={!qualification || !photo}
             onClick={() => {
               onAddQualification({
                 file: photo,
