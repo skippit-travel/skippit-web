@@ -69,7 +69,7 @@ const BusinessProfileListingPage = () => {
                     values={values}
                     licences={commons.licences}
                     generics={commons.generics}
-                    onAddQualification={onAddQualification}
+                    onAddQualification={onAddQualification(setFieldValue)}
                     setFieldValue={setFieldValue}
                     t={t}
                   />

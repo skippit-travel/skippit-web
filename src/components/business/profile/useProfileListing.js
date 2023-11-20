@@ -68,7 +68,7 @@ export default function useProfileListing(router, getIds = true) {
   //
   // Add Qualification
   //
-  const onAddQualification = useCallback(async values => {
+  const onAddQualification = useCallback(setFieldValue => async values => {
     const config = {
       headers: {
         "Content-Type": "multipart/form-data",
@@ -81,10 +81,7 @@ export default function useProfileListing(router, getIds = true) {
     });
 
     const res = await ajaxService.post(Backend.BUSINESS_LISTING_PROFILE_QUALIFICATIONS, formData, config);
-    setProfile(state => ({
-      ...state,
-      qualifications: res.data.map(qualification => transformQualification(qualification))
-    }));
+    setFieldValue('qualifications', res.data.map(qualification => transformQualification(qualification)));
   }, []);
 
   //
