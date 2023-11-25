@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-// import Image from 'next/image';
+import Image from 'next/image';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
 import { EditIcon, NavigateNextIcon, EventAvailableIcon } from 'components/general/icons'
@@ -41,8 +41,8 @@ const RightSC = styled.div`
   display: flex;
   align-items: center;
 `;
-// const UserPhotoSC = styled(Image)`
-const UserPhotoSC = styled.img`
+//const UserPhotoSC = styled.img`
+const UserPhotoSC = styled(Image)`
   width: 80px;
   height: 80px;
   object-fit: cover;

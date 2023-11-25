@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-// import Image from 'next/image';
+import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
 import styled from 'styled-components';
 
@@ -14,8 +14,8 @@ const QualificationItemSC = styled.div`
   border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
   box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
 `;
-//const UploadImageSC = styled(Image)`
-const UploadImageSC = styled.img`
+//const UploadImageSC = styled.img`
+const UploadImageSC = styled(Image)`
   width: 50px;
   height: 50px;
   object-fit: cover;
