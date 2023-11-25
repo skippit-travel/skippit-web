@@ -1,6 +1,7 @@
 import { SIZE, getImageUrl } from 'utils/file-utils';
 import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
+const userPlaceholder = '/img/user-placeholder-160.png';
 
 const InitialPhone = {
   dialCode: '+30',
@@ -15,6 +16,14 @@ export function transformQualification(data, getIds = true) {
         other: data.other,
         photo: getImageUrl(data.photo.filename, SIZE.SMALL, true),
     };
+}
+
+export function transformCrewListingTeaser(data) {
+  return {
+    id: data.id,
+    status: data.status,
+    userPhoto: getImageUrl(data.userPhoto?.filename, SIZE.SMALL, true) ?? userPlaceholder,
+  }
 }
 
 export default function transformProfileListing(data, getIds = true, t) {

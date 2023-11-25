@@ -46,7 +46,7 @@ const DeleteItemSC = styled.button`
   box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
 `;
 
-const QualificationItem = ({ title, photo, onRemove, className, t }) => (
+const QualificationItem = ({ title, photo, onRemove, className = '' }) => (
   <QualificationItemSC className={className}>
     <UploadImageSC src={photo} alt="qualification" width={50} height={50} />
     <TextSC>{title}</TextSC>
@@ -64,11 +64,6 @@ QualificationItem.propTypes = {
   photo: PropTypes.string.isRequired,
   onRemove: PropTypes.func.isRequired,
   className: PropTypes.string,
-  t: PropTypes.func.isRequired,
-};
-
-QualificationItem.defaultProps = {
-  className: '',
 };
 
 export default QualificationItem;

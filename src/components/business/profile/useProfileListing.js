@@ -108,7 +108,7 @@ export default function useProfileListing(router, getIds = true) {
   //
   const onSaveExit = useCallback(values => {
     return onDraftSave(values)
-      .then(() => router.push(ROUTES.MY_DASHBOARD));
+      .then(() => router.push(ROUTES.BUSINESS_LISTINGS));
   }, [onDraftSave, router]);
 
   //
@@ -120,7 +120,7 @@ export default function useProfileListing(router, getIds = true) {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
         }
-        router.push(ROUTES.MY_DASHBOARD);
+        router.push(ROUTES.BUSINESS_LISTINGS);
       })
       .catch(err => {
         if (err.response.status === HttpResponseCode.NOT_ACCEPTABLE) {

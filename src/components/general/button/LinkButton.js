@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Button from 'components/general/button/Button';
 import styled from 'styled-components';
 
-const ButtonLinkSC = styled(Button)`
+const LinkButtonSC = styled(Button)`
   margin: 0;
   padding: 0;
   background: none;
@@ -13,27 +13,27 @@ const ButtonLinkSC = styled(Button)`
   }
 `;
 
-const ButtonLink = ({ type, onClick, className, children }) => (
-  <ButtonLinkSC
+const LinkButton = ({ type, onClick, className, children }) => (
+  <LinkButtonSC
     type={type}
     onClick={onClick}
     className={className}
   >
     {children}
-  </ButtonLinkSC>
+  </LinkButtonSC>
 );
 
-ButtonLink.propTypes = {
+LinkButton.propTypes = {
   type: PropTypes.oneOf(['button', 'submit', 'reset']),
   onClick: PropTypes.func,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
 };
 
-ButtonLink.defaultProps = {
+LinkButton.defaultProps = {
   type: 'button',
   onClick: () => {},
   className: '',
 };
 
-export default ButtonLink;
+export default LinkButton;

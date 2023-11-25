@@ -155,7 +155,8 @@ export default {
   'header.register': 'Signup',
   'header.listings': 'Listings',
   // User Menu
-  'header.user.menu.account': 'My Dashboard',
+  'header.user.menu.dashboard': 'My Dashboard',
+  'header.user.menu.listings': 'My Listings',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -224,11 +225,25 @@ export default {
   // Business Area (My Account)
   //
   'business.dashboard.title': 'Dashboard',
+
+  // My dashboard
+  'mydashboard.title': 'My Dashboard',
+  'mydashboard.listing.title': 'My Listing',
+  'mydashboard.listing.description': 'Update and edit your profile details',
+  'mydashboard.availability.title': 'Availability',
+  'mydashboard.availability.description': 'Review and change your availability dates or price\n',
+  'mydashboard.profile.title': 'My Profile',
+  'mydashboard.profile.description': 'Check how your profile is being presented to customers',
+  'mydashboard.upcoming-bookings.title': 'Your bookings',
+
   // Business Listings
   'business.listings.title': 'Listings',
-  'business.listings.skipper': 'My Skipper Listing',
-
-  // Business listing wizard
+  'business.listings.item.user-photo-alt': 'Profile',
+  'business.listings.item.edit': 'Edit',
+  'business.listings.item.availability': 'Availability',
+  'business.listings.profile.title': 'My Profile',
+  'business.listings.profile.description': 'Update and edit your profile details',
+  'business.listings.yacht.description': 'Update and edit your yacht details',
 
   //
   // Crew Listing
@@ -410,15 +425,6 @@ export default {
   'settings.payout.add.bank.account.iban': 'IBAN',
   'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
   'settings.payout.add.bank.account.submit': 'Add',
-  // My dashboard
-  'mydashboard.title': 'My Dashboard',
-  'mydashboard.listing.title': 'My Listing',
-  'mydashboard.listing.description': 'Update and edit your profile details',
-  'mydashboard.availability.title': 'Availability',
-  'mydashboard.availability.description': 'Review and change your availability dates or price\n',
-  'mydashboard.profile.title': 'My Profile',
-  'mydashboard.profile.description': 'Check how your profile is being presented to customers',
-  'mydashboard.upcoming-bookings.title': 'Your bookings',
 
   //
   // Public

@@ -2,14 +2,17 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import ROUTES from 'utils/vars/routes';
 import Permission, { PermissionShape } from 'auth/Permission';
-import MenuIcon from '@mui/icons-material/Menu';
-import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import ExitToAppIcon from '@mui/icons-material/ExitToApp';
-import SettingsIcon from '@mui/icons-material/Settings';
+import MenuIcon from '@mui/icons-material/Menu';
 import Link from 'components/general/link/Link';
+import {
+  ListAltIcon,
+  SettingsIcon,
+  ExitToAppIcon,
+  DashboardIcon,
+  AccountCircleIcon
+} from 'components/general/icons';
 import styled from 'styled-components';
 
 const TriggerSC = styled.button`
@@ -88,8 +91,18 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
               <MenuLinkSC href={ROUTES.MY_DASHBOARD}>
-                <AccountBoxIcon />
-                {t('header.user.menu.account')}
+                <DashboardIcon />
+                {t('header.user.menu.dashboard')}
+              </MenuLinkSC>
+            </MenuItem>
+          )
+        }
+        {
+          authorities.includes(Permission.BUSINESS) && (
+            <MenuItem onClick={handleClose}>
+              <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
+                <ListAltIcon />
+                {t('header.user.menu.listings')}
               </MenuLinkSC>
             </MenuItem>
           )

@@ -1,40 +1,70 @@
+import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import Link from 'components/general/link/Link';
-import Typography from 'components/general/typography/Typography';
+import Status from 'utils/vars/commons/Status';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import ListingsItem from 'components/business/ListingsItem';
+import Typography from 'components/general/typography/Typography';
+import { AccountBoxIcon, DirectionsBoat } from 'components/general/icons';
+import { ProfileListingSteps } from 'components/business/profile/helpers';
+import useCrewListingTeaser from 'components/business/profile/useCrewListingTeaser';
 import styled from 'styled-components';
 
-const TitleSC = styled(Typography)`
-  && {
-    font-weight: 600;
-    font-size ${({ theme }) => theme.font.size.xxlarge};
-  }
+const ContainerSC = styled.div`
+  width: 100%;
+  display: grid;
+  gap: ${props => props.theme.space.small};
+  margin-bottom: 2em;
+  ${({ theme }) => theme.media.tablet`
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  `}
+  ${({ theme }) => theme.media.laptop`
+    grid-template-columns: 1fr 1fr 1fr;
+  `}
 `;
-const ListingItemSC = styled(Link)`
-  display: inline-flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: ${props => props.theme.space.large};
-  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
-  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
-  text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
-`;
+
+const CrewListingUrl = Object.values(ProfileListingSteps)
+  .filter(step => step.isFirst)[0]
+  .path;
 
 const ListingsPage = () => {
   const { t } = useI18n();
+  const crewTeaser = useCrewListingTeaser();
+  const [yachts, setYachts] = useState([]);
+
   return (
     <LayoutDefault>
-      <TitleSC variant="h1">{t('business.listings.title')}</TitleSC>
-      <ListingItemSC href={ROUTES.BUSINESS_PROFILE_EDIT}>
-        {t('business.listings.skipper')}
-        <NavigateNextIcon />
-      </ListingItemSC>
+      <Typography variant="h4" component="h2">{t('business.listings.title')}</Typography>
+      <ContainerSC>
+        {
+          crewTeaser.id && (
+            <ListingsItem
+              icon={<AccountBoxIcon fontSize="large" />}
+              userPhoto={crewTeaser.userPhoto}
+              title={t('business.listings.profile.title')}
+              description={t('business.listings.profile.description')}
+              preview={`/profiles/${crewTeaser.id}`}
+              edit={crewTeaser.status === Status.DRAFT ? CrewListingUrl : ROUTES.BUSINESS_PROFILE_EDIT}
+              availability={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}
+            />
+          )
+        }
+        {
+          yachts.map(yacht => (
+            <ListingsItem
+              key={yacht.id}
+              icon={<DirectionsBoat fontSize="large" />}
+              title={yacht.title}
+              description={t('business.listings.yacht.description')}
+              preview={`yachts/${yacht.id}`}
+              edit={ROUTES.BUSINESS_LISTING_YACHT(yacht.id)}
+              availability={ROUTES.BUSINESS_LISTING_YACHT_AVAILABILITY(yacht.id)}
+            />
+          ))
+        }
+      </ContainerSC>
     </LayoutDefault>
   );
 };
