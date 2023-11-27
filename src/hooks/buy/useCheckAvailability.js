@@ -10,18 +10,22 @@ export default function useCheckAvailability(id) {
   const [offer, setOffer] = useState(undefined);
 
   useEffect(() => {
-    ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
-      .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
-      .then(availableDates => setAvailableDates(availableDates
-        ?.map(date => new Date(date))
-        ?.sort((a, b) => new Date(a) - new Date(b))
-      ));
+    if (id) {
+      ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
+        .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
+        .then(availableDates => setAvailableDates(availableDates
+          ?.map(date => new Date(date))
+          ?.sort((a, b) => new Date(a) - new Date(b))
+        ))
+        .catch(() => {});
+    }
   }, [id]);
 
   useEffect(() => {
     if (id && from && to) {
       ajaxService.get(Backend.CHECK_AVAILABILITY, { path: id, from, to })
-        .then(res => setOffer(transformOffer(res.data.offer)));
+        .then(res => setOffer(transformOffer(res.data.offer)))
+        .catch(() => {});
     } else {
       setOffer(undefined);
     }

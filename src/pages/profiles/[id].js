@@ -3,9 +3,11 @@ import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import { transformProfile } from 'utils/transform/transform-profile';
 import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
 // import { Reviews } from 'components/review';
 
@@ -13,6 +15,7 @@ const ProfileAccountPage = () => {
   const { t } = useI18n();
   const router = useRouter();
   const { id } = router.query;
+  const [error, setError] = useState(undefined);
   const [profile, setProfile] = useState(undefined);
   const [userInfo, setUserInfo] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
@@ -21,9 +24,11 @@ const ProfileAccountPage = () => {
   useEffect(() => {
     if (id) {
       ajaxService.get(Backend.PROFILES, id)
-        .then(res => setProfile(transformProfile(res.data)));
+        .then(res => setProfile(transformProfile(res.data)))
+        .catch(err => setError(err.response.status));
       ajaxService.get(Backend.PROFILES_USER_INFO(id))
-        .then(res => setUserInfo(res.data));
+        .then(res => setUserInfo(res.data))
+        .catch(() => {});
       // ajaxService.get(Backend.REVIEWS, {profile:id})
       //   .then(res => setReviews(res));
     }
@@ -38,16 +43,21 @@ const ProfileAccountPage = () => {
 
   return (
     <LayoutDefault>
-      <BusinessProfile
-        profile={profile}
-        userInfo={userInfo}
-        from={from}
-        to={to}
-        availableDates={availableDates}
-        offer={offer}
-        onBook={onBook}
-        t={t}
-      />
+      {error === HttpResponseCode.NOT_FOUND && (
+        <NotFoundComponent />
+      )}
+      {!error && (
+        <BusinessProfile
+          profile={profile}
+          userInfo={userInfo}
+          from={from}
+          to={to}
+          availableDates={availableDates}
+          offer={offer}
+          onBook={onBook}
+          t={t}
+        />
+      )}
       {/*{*/}
       {/*  profile && reviews &&*/}
       {/*  <Reviews profile={profile.id} reviews={reviews} />*/}
