@@ -7,6 +7,7 @@ import EditName from 'components/settings/personal/EditName';
 import EditEmail from 'components/settings/personal/EditEmail';
 import ChangePassword from 'components/settings/personal/ChangePassword';
 import styled from 'styled-components';
+import Typography from "../../components/general/typography/Typography";
 
 const SettingsPageSC = styled.div`
   width: 100%;
@@ -50,7 +51,7 @@ const PersonalSettingsPage = () => {
   return (
     <LayoutDefault>
       <SettingsPageSC>
-        <h1>{t('settings.title')}</h1>
+        <Typography variant="h4">{t('settings.personal.security.title')}</Typography>
         <EditName
           firstName={settings.firstName}
           lastName={settings.lastName}

@@ -1,29 +1,40 @@
 import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import EditIcon from '@mui/icons-material/Edit';
+import LockIcon from '@mui/icons-material/Lock';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
+import CreditCardIcon from '@mui/icons-material/CreditCard';
+import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import DirectionsBoat from '@mui/icons-material/DirectionsBoat';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+
 
 export {
   PinIcon,
   EditIcon,
+  LockIcon,
   ListAltIcon,
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,
   AccountBoxIcon,
+  CreditCardIcon,
+  PhotoCameraIcon,
   DirectionsBoat,
   NavigateNextIcon,
   AccountCircleIcon,
   ClassOutlinedIcon,
+  BusinessCenterIcon,
   EventAvailableIcon,
+  NavigateBeforeIcon,
   FileUploadOutlinedIcon
 };

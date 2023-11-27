@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
 import TextFieldMUI from '@mui/material/TextField';
 import styled from 'styled-components';
+import useI18n from "../../../i18n/useI18n";
 
 const TextFieldSC = styled(TextFieldMUI)`
   .Mui-error {
@@ -10,13 +11,14 @@ const TextFieldSC = styled(TextFieldMUI)`
 `;
 
 const FormikText = ({ field, form: { touched, errors }, ...props }) => {
+  const { t } = useI18n();
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
     <TextFieldSC
       {...field}
       {...props}
       error={!!error}
-      helperText={error}
+      helperText={error ? t(error) : undefined}
       inputProps={{
         variant: "outlined"
       }}

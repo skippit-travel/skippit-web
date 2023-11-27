@@ -406,6 +406,8 @@ export default {
   'settings.profile.photo.description': 'Change your profile picture',
   'settings.personal.security.title': 'Personal & Security',
   'settings.personal.security.description': 'Update your e-mail, password and name',
+  'settings.company.title': 'Company Details',
+  'settings.company.description': 'Change your company details',
   'settings.payout.title': 'Payout',
   'settings.payout.description': 'Review your payment method',
   'settings.personal.email.409': 'There is already an account with this email',
@@ -417,6 +419,14 @@ export default {
   'settings.change.password.old': 'Current password',
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
+  // Company
+  'settings.company.name': 'Company name',
+  'settings.company.name.required': 'Company name is required',
+  'settings.company.address': 'Company address',
+  'settings.company.address.required': 'Company address is required',
+  'settings.company.vat': 'VAT number',
+  'settings.company.vat.required': 'VAT number is required',
+  'settings.company.submit': 'Save',
   // Payout
   'settings.payout.options.add': 'Add payout option',
   'settings.payout.add.bank.account.title': 'Add bank account info',

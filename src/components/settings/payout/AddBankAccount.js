@@ -18,6 +18,7 @@ const FormSC = styled(Form)`
   flex-direction: column;
   ${({ theme }) => theme.media.laptop`
     width: 60%;
+    margin: 0 auto;
   `}
 `;
 const FormFieldSC = styled.div`

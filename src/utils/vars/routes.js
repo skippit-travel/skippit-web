@@ -8,6 +8,7 @@ const ROUTES = {
   SETTINGS_IMAGE: '/settings/image',
   SETTINGS_PERSONAL: '/settings/personal',
   SETTINGS_LINKED_ACCOUNTS: '/settings/accounts',
+  SETTINGS_COMPANY_DETAILS: '/settings/company',
   SETTINGS_PAYMENTS_PAYOUTS: '/settings/payments/payout-options',
   SETTINGS_PAYMENTS_PAYOUTS_ADD: '/settings/payments/payout-options/add',
   MY_DASHBOARD: '/my-dashboard',
