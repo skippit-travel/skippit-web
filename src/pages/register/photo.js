@@ -5,7 +5,7 @@ import { withAuth, useAuthenticated } from 'auth';
 import Permission from 'auth/Permission';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
-import { SIZE, getImageUrl } from 'utils/file-utils';
+import { SIZE, getImageUrl } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
@@ -120,7 +120,7 @@ const RegisterUploadPhotoPage = () => {
         <ContainerSC>
           <TitleSC variant="h1">Upload profile photo</TitleSC>
           <UploadPhoto
-            value={getImageUrl(photo?.filename, SIZE.SMALL)}
+            value={getImageUrl(photo?.filename, SIZE.small)}
             onUpload={onUploadLocal}
             onDelete={onDeleteLocal}
             t={t}

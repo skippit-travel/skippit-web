@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useDropzone } from 'react-dropzone';
-import { SIZE, getImageUrl } from 'utils/file-utils';
+import { SIZE, getImageUrl } from 'utils/media-utils';
 import CloseIcon from '@mui/icons-material/Close';
 import AddIcon from '@mui/icons-material/AddCircleOutline';
 import styled from 'styled-components';
@@ -72,7 +72,7 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing, t }) => {
           <GalleryPhotoSC key={photo.id}>
             <GalleryImgSC
               alt={photo.alt}
-              src={getImageUrl(photo.filename, SIZE.SMALL)}
+              src={getImageUrl(photo.filename, SIZE.small)}
             />
             {
               !disableEditing && (

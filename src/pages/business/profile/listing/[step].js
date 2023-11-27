@@ -3,7 +3,6 @@ import { withAuth } from 'auth';
 import { Formik } from 'formik';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
-import useUserPhoto from 'hooks/media/useUserPhoto';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import { ProfileListingSteps } from 'components/business/profile/helpers';
 import useProfileListing from 'components/business/profile/useProfileListing';
@@ -19,8 +18,7 @@ const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
-  const { userPhoto, onUploadUserPhoto, onDeleteUserPhoto } = useUserPhoto();
-  const { step, errors, commons, profile, onAddQualification, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
+  const { step, errors, commons, profile, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, onSaveExit, onDraftSave, onSubmit } = useProfileListing(router);
   return (
     <Formik
       initialValues={profile}
@@ -53,11 +51,11 @@ const BusinessProfileListingPage = () => {
                 step === 'profile' && (
                   <CrewListingProfile
                     values={values}
-                    userPhoto={userPhoto}
+                    // userPhoto={userPhoto}
                     areaGroupsOptions={commons.areaGroups}
                     tagsOptions={commons.tags}
-                    onUploadUserPhoto={onUploadUserPhoto}
-                    onDeleteUserPhoto={onDeleteUserPhoto}
+                    onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}
+                    onDeleteUserPhoto={onDeleteUserPhoto(setFieldValue)}
                     onUpload={onUpload}
                     onDelete={onDelete}
                     setFieldValue={setFieldValue}

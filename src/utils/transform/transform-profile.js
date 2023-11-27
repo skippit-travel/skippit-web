@@ -1,4 +1,5 @@
 import transformOffer from 'utils/transform/transform-offer';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformImage, transformImages } from 'utils/transform/transform-image';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
@@ -27,7 +28,7 @@ export function transformProfile(profile) {
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
-    userPhoto: transformImage(profile.userPhoto),
+    userPhoto: transformImage(profile.userPhoto) ?? getUserPlaceholderImage(),
     galleryPhotos: transformImages(profile.galleryPhotos),
     requireApproval: profile.requireApproval,
   };

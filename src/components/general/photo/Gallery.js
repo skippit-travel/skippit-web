@@ -50,13 +50,15 @@ const Gallery = ({ height = 400, images }) => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset';
   }, [isOpen]);
 
+  console.log(images)
+
   return (
     <ContainerSC height={height}>
       <Masonry columns={columns} forceHeight>
         {
           images.map((image, i) => (
             <ImageButtonSC
-              key={image.src}
+              key={image.original}
               type="button"
               onClick={open(i)}
             >
@@ -75,9 +77,9 @@ const Gallery = ({ height = 400, images }) => {
           <Lightbox
             enableZoom={false}
             imagePadding={70}
-            mainSrc={images[index].src}
-            nextSrc={images[(index + 1) % images.length].src}
-            prevSrc={images[(index + images.length - 1) % images.length].src}
+            mainSrc={images[index].original}
+            nextSrc={images[(index + 1) % images.length].original}
+            prevSrc={images[(index + images.length - 1) % images.length].original}
             onCloseRequest={() => dispatch({ type: 'close' })}
             onMovePrevRequest={goTo((index + images.length - 1) % images.length)}
             onMoveNextRequest={goTo((index + 1) % images.length)}

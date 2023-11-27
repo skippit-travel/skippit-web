@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { format } from 'utils/date';
-import { getDocUrl } from 'utils/file-utils';
+import { getDocUrl } from 'utils/media-utils';
 import OfferShape from 'utils/shapes/OfferShape';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
@@ -182,7 +182,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
           <HeaderSC>
             <PhotoSC
               alt=""
-              src={profile?.userPhoto?.small ?? userPlaceholder}
+              src={profile?.userPhoto?.small}
             />
             <InfoSC>
               <InfoTopSC>

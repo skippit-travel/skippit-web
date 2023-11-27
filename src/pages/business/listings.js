@@ -33,7 +33,6 @@ const ListingsPage = () => {
   const { t } = useI18n();
   const crewTeaser = useCrewListingTeaser();
   const [yachts, setYachts] = useState([]);
-
   return (
     <LayoutDefault>
       <Typography variant="h4" component="h2">{t('business.listings.title')}</Typography>
@@ -42,7 +41,7 @@ const ListingsPage = () => {
           crewTeaser.id && (
             <ListingsItem
               icon={<AccountBoxIcon fontSize="large" />}
-              userPhoto={crewTeaser.userPhoto}
+              userPhoto={crewTeaser.userPhoto.small}
               title={t('business.listings.profile.title')}
               description={t('business.listings.profile.description')}
               preview={`/profiles/${crewTeaser.id}`}

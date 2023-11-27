@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import useUpload from 'hooks/file/useUpload';
 import { withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
-import { SIZE, getImageUrl } from 'utils/file-utils';
+import { SIZE, getImageUrl } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
@@ -34,7 +34,7 @@ const ProfilePhotoPage = () => {
   return (
     <LayoutDefault>
       <UploadPhoto
-        value={getImageUrl(photo?.filename, SIZE.SMALL)}
+        value={getImageUrl(photo?.filename, SIZE.small)}
         onUpload={onUploadLocal}
         onDelete={onDeleteLocal}
         t={t}

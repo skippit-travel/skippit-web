@@ -1,15 +1,17 @@
-import { SIZE, getImageUrl } from 'utils/file-utils';
+import { SIZE, getImageUrl } from 'utils/media-utils';
 
 export function transformImage(image, defaultAlt = '') {
-  if (!image) return undefined;
+  if (!image?.id) return undefined;
+
+  const urls = {};
+  Object.keys(SIZE)
+    .forEach(key => urls[key.toLowerCase()] = getImageUrl(image.filename, SIZE[key], true));
+
   return {
+    id: image.id,
     uploadType: image.uploadType,
     alt: image.alt ?? defaultAlt,
-    src: getImageUrl(image.filename, SIZE.ORIGINAL),
-    small: getImageUrl(image.filename, SIZE.SMALL),
-    medium: getImageUrl(image.filename, SIZE.MEDIUM),
-    large: getImageUrl(image.filename, SIZE.LARGE),
-    thumbnail: getImageUrl(image.filename, SIZE.THUMBNAIL),
+    ...urls
   };
 }
 

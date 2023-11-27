@@ -1,7 +1,7 @@
-import { SIZE, getImageUrl } from 'utils/file-utils';
 import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
-const userPlaceholder = '/img/user-placeholder-160.png';
+import { getUserPlaceholderImage } from 'utils/media-utils';
+import { transformImage } from 'utils/transform/transform-image';
 
 const InitialPhone = {
   dialCode: '+30',
@@ -14,7 +14,7 @@ export function transformQualification(data, getIds = true) {
         id: data.id,
         qualification: getIds ? data.qualification?.id : data.qualification,
         other: data.other,
-        photo: getImageUrl(data.photo.filename, SIZE.SMALL, true),
+        photo: transformImage(data.photo),
     };
 }
 
@@ -22,7 +22,7 @@ export function transformCrewListingTeaser(data) {
   return {
     id: data.id,
     status: data.status,
-    userPhoto: getImageUrl(data.userPhoto?.filename, SIZE.SMALL, true) ?? userPlaceholder,
+    userPhoto: transformImage(data.userPhoto) ?? getUserPlaceholderImage(),
   }
 }
 
@@ -55,6 +55,7 @@ export default function transformProfileListing(data, getIds = true, t) {
         ? data.areaGroups?.map(ag => ag.id)
         : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))
     ) ?? [],
+    userPhoto: transformImage(data.userPhoto) ?? getUserPlaceholderImage(),
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
   };
 }

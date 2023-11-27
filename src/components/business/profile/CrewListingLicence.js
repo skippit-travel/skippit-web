@@ -29,9 +29,9 @@ function getQualification({ id, key, qualification, other, photo }, licences, ge
   return qualification
     ? [...licences, ...generics]
       ?.filter(l => l.id === qualification)
-      ?.map(l => ({ key: id ?? key, title: l.title, photo }))
+      ?.map(l => ({ key: id ?? key, title: l.title, photo: photo.thumbnail }))
       ?.[0]
-    : { key: id ?? key, title: other, photo };
+    : { key: id ?? key, title: other, photo: photo.thumbnail };
 }
 
 const CrewListingLicence = ({ values, licences, generics, onAddQualification, setFieldValue, t }) => {

@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
-import { SIZE, getImageUrl } from 'utils/file-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
@@ -14,7 +13,7 @@ const BioFieldSC = styled(TextField)`
   width: 100%;
 `;
 
-const CrewListingProfile = ({ values, userPhoto, areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete, setFieldValue }) => {
+const CrewListingProfile = ({ values, areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete, setFieldValue }) => {
   const { t } = useI18n();
   const [images, setImages] = useState(values.galleryPhotos);
 
@@ -49,7 +48,7 @@ const CrewListingProfile = ({ values, userPhoto, areaGroupsOptions, tagsOptions,
           description={t('listing.crew.profile.image.description')}
         />
         <UploadPhoto
-          value={getImageUrl(userPhoto?.filename, SIZE.SMALL)}
+          value={values.userPhoto.small}
           onUpload={onUploadUserPhoto}
           onDelete={onDeleteUserPhoto}
           t={t}

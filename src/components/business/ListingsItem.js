@@ -66,10 +66,9 @@ const ButtonSC = styled(Button)`
 
 const ListingsItem = ({ icon, userPhoto, title, description, preview, edit, availability }) => {
   const { t } = useI18n();
-  console.log(userPhoto)
   return (
     <ListingsItemSC>
-      <TopSC href={preview}>
+      <TopSC href={preview} target="_blank">
         <LeftSC>
           {/*{ icon ?? null }*/}
           <UserPhotoSC

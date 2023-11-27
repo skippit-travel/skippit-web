@@ -2,10 +2,13 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import { Permission, AuthUtils, refreshToken, useAuthenticated } from 'auth';
 import useI18n from 'i18n/useI18n';
+import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
-import { getFormData } from 'utils/media-utils';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
+import { transformImage } from 'utils/transform/transform-image';
 import transformCommons from 'utils/transform/commons/transform-commons';
+import { getFormData, getUserPlaceholderImage } from 'utils/media-utils';
 import transformProfileListing, { transformQualification } from 'utils/transform/transform-profile-listing';
 
 const InitialCommons = {
@@ -32,6 +35,7 @@ const InitialValues = {
   languages: [],
 
   // Profile
+  userPhoto: getUserPlaceholderImage(),
   bio: '',
   galleryPhotos: [],
   areaGroups: [],
@@ -64,6 +68,23 @@ export default function useProfileListing(router, getIds = true) {
   const [commons, setCommons] = useState(InitialCommons);
   const [profile, setProfile] = useState(InitialValues);
   const { authorities } = useAuthenticated();
+  const { onUpload, onDelete } = useUpload();
+
+  //
+  // User Photo
+  //
+  const onUploadUserPhoto = useCallback(setFieldValue => acceptedFiles => {
+    onUpload({
+      uploadType: UploadType.USER,
+      files: acceptedFiles,
+    })
+      .forEach(p => p.then(res => setFieldValue("userPhoto", transformImage(res.data))));
+  }, [onUpload]);
+
+  const onDeleteUserPhoto = useCallback(setFieldValue => () => {
+    onDelete(profile?.userPhoto?.id)
+      .then(() => setFieldValue("userPhoto", undefined));
+  }, [profile?.userPhoto?.id, onDelete]);
 
   //
   // Add Qualification
@@ -147,6 +168,8 @@ export default function useProfileListing(router, getIds = true) {
     errors,
     commons,
     profile,
+    onUploadUserPhoto,
+    onDeleteUserPhoto,
     onAddQualification,
     onSaveExit,
     onDraftSave,
