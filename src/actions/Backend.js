@@ -60,7 +60,7 @@ export default class Backend {
   static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
   static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
   static SETTINGS_COMPANY_DETAILS                     = { url: `${Globals.API_URL}/settings/company` }
-  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payments/payouts` };
+  static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payouts` };
 
   //
   // BUSINESS
