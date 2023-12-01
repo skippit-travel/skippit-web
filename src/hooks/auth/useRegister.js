@@ -26,7 +26,7 @@ export default function useRegister(roles) {
     return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
-          router.push(ROUTES.BUSINESS_LISTING_CREW_PERSONAL);
+          router.push(ROUTES.LISTING_CREW_PERSONAL);
         }
       })
       .catch(err => {

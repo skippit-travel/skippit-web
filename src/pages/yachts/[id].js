@@ -25,7 +25,7 @@ const BoatPage = () => {
   const { from, to, availableDates, offer } = useCheckAvailability(router.query.id);
 
   useEffect(() => {
-    ajaxService.get(Backend.YACHTS, { path: id, from, to })
+    ajaxService.get(Backend.PRODUCT_YACHTS, { path: id, from, to })
       .then(res => setData(transformYacht(res.data)))
   }, [id, from, to]);
 

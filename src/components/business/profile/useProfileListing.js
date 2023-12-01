@@ -101,7 +101,7 @@ export default function useProfileListing(router, getIds = true) {
       other: values.other
     });
 
-    const res = await ajaxService.post(Backend.BUSINESS_LISTING_PROFILE_QUALIFICATIONS, formData, config);
+    const res = await ajaxService.post(Backend.BUSINESS_LISTING_CREW_QUALIFICATIONS, formData, config);
     setFieldValue('qualifications', res.data.map(qualification => transformQualification(qualification)));
   }, []);
 
@@ -109,7 +109,7 @@ export default function useProfileListing(router, getIds = true) {
   // Draft save
   //
   const onDraftSave = useCallback((values, originStep) => {
-    return ajaxService.put(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
+    return ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values))
       .then(() => {
 
         // If user does not have BUSINESS authority refresh the token
@@ -129,19 +129,19 @@ export default function useProfileListing(router, getIds = true) {
   //
   const onSaveExit = useCallback(values => {
     return onDraftSave(values)
-      .then(() => router.push(ROUTES.BUSINESS_LISTINGS));
+      .then(() => router.push(ROUTES.LISTINGS));
   }, [onDraftSave, router]);
 
   //
   // On step submit
   //
   const onSubmit = useCallback(values => {
-    return ajaxService.post(Backend.BUSINESS_LISTING_PROFILE, transformValues(values))
+    return ajaxService.post(Backend.BUSINESS_LISTING_CREW, transformValues(values))
       .then(() => {
         if (isMounted.current) {
           setProfile(state => ({ ...state, ...values }));
         }
-        router.push(ROUTES.BUSINESS_LISTINGS);
+        router.push(ROUTES.LISTINGS);
       })
       .catch(err => {
         if (err.response.status === HttpResponseCode.NOT_ACCEPTABLE) {
@@ -156,7 +156,7 @@ export default function useProfileListing(router, getIds = true) {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(transformCommons(res.data, t)));
-    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE)
+    ajaxService.get(Backend.BUSINESS_LISTING_CREW)
       .then(res => setProfile(transformProfileListing(res.data, getIds, t)));
     return () => {
       isMounted.current = false;

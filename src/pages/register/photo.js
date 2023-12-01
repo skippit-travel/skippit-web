@@ -94,7 +94,7 @@ const RegisterUploadPhotoPage = () => {
   const { onUpload, onDelete } = useUpload();
 
   const href = authorities.includes(Permission.BUSINESS)
-    ? ROUTES.BUSINESS_PROFILE_LISTING_LICENCE
+    ? ROUTES.LISTING_CREW_LICENCE
     : router.query.from ?? ROUTES.HOME;
 
   function onUploadLocal(acceptedFiles) {

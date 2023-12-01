@@ -45,8 +45,8 @@ const ListingsPage = () => {
               title={t('business.listings.profile.title')}
               description={t('business.listings.profile.description')}
               preview={`/profiles/${crewTeaser.id}`}
-              edit={crewTeaser.status === Status.DRAFT ? CrewListingUrl : ROUTES.BUSINESS_PROFILE_EDIT}
-              availability={ROUTES.BUSINESS_PROFILE_LISTING_AVAILABILITY}
+              edit={crewTeaser.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}
+              availability={ROUTES.LISTING_CREW_AVAILABILITY}
             />
           )
         }
@@ -58,8 +58,8 @@ const ListingsPage = () => {
               title={yacht.title}
               description={t('business.listings.yacht.description')}
               preview={`yachts/${yacht.id}`}
-              edit={ROUTES.BUSINESS_LISTING_YACHT(yacht.id)}
-              availability={ROUTES.BUSINESS_LISTING_YACHT_AVAILABILITY(yacht.id)}
+              edit={ROUTES.LISTING_YACHT(yacht.id)}
+              availability={ROUTES.LISTING_YACHT_AVAILABILITY(yacht.id)}
             />
           ))
         }

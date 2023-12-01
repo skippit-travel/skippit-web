@@ -125,7 +125,7 @@ const Header = ({ isAuthenticated = false, authorities = [], className = '' }) =
                   <NextLink
                     passHref
                     style={{ textDecoration: 'none' }}
-                    href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.BUSINESS_PROFILE_LISTING_LICENCE}
+                    href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW_LICENCE}
                   >
                     {t('header.become.skipper')}
                   </NextLink>

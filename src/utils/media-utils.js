@@ -12,7 +12,7 @@ export const SIZE = {
 export function getUserPlaceholderImage() {
     const urls = {};
     Object.keys(SIZE)
-      .forEach(key => urls[key] = userPlaceholder);
+      .forEach(key => urls[key.toLowerCase()] = userPlaceholder);
     return urls;
 }
 

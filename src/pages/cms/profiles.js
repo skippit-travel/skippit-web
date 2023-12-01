@@ -10,13 +10,13 @@ const ProfilesPage = () => {
   const [profiles, setProfiles] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.CMS_PROFILES)
+    ajaxService.get(Backend.CMS_CREW)
       .then(res => setProfiles(res.data));
   }, []);
 
   function onStatus(id, status) {
     const params = { id, status };
-    ajaxService.put(Backend.CMS_PROFILES, null, { params })
+    ajaxService.put(Backend.CMS_CREW, null, { params })
       .then(res => setProfiles(state => state.map(prof => (prof.id === res.data.id ? res.data : prof))));
   }
 

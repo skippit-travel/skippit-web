@@ -16,32 +16,32 @@ const BusinessProfileEditPage = () => {
   const { commons, profile } = useProfileListing(router, false);
 
   function onBioSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_BIO, { bio: value })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_BIO, { bio: value })
       .then(() => setEditing(undefined));
   }
 
   function onLanguagesSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_LANGUAGES, { languages: value.map(val => ({ id: val.value })) })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_LANGUAGES, { languages: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
   function onAreaGroupSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_WORKING_AREAS, { areaGroups: value.map(val => ({ id: val.value })) })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_WORKING_AREAS, { areaGroups: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
   function onTagsSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_TAGS, { tags: value.map(val => ({ id: val.value })) })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_TAGS, { tags: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
   function onPhoneSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_PHONE, { phone: value })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_PHONE, { phone: value })
       .then(() => setEditing(undefined));
   }
 
   function onBirthSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTING_PROFILE_BIRTH, { birthday: value })
+    ajaxService.put(Backend.BUSINESS_LISTING_CREW_BIRTH, { birthday: value })
       .then(() => setEditing(undefined));
   }
 

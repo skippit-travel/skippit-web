@@ -11,7 +11,7 @@ export default function useCheckAvailability(id) {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.PUBLIC_AVAILABILITY, { account: id })
+      ajaxService.get(Backend.PUBLIC_AVAILABILITY, { crew: id })
         .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
         .then(availableDates => setAvailableDates(availableDates
           ?.map(date => new Date(date))

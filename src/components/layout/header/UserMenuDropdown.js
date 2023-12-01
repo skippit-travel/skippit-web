@@ -90,7 +90,7 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href={ROUTES.MY_DASHBOARD}>
+              <MenuLinkSC href={ROUTES.DASHBOARD}>
                 <DashboardIcon />
                 {t('header.user.menu.dashboard')}
               </MenuLinkSC>
@@ -100,7 +100,7 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
+              <MenuLinkSC href={ROUTES.LISTINGS}>
                 <ListAltIcon />
                 {t('header.user.menu.listings')}
               </MenuLinkSC>

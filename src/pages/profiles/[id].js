@@ -23,10 +23,10 @@ const ProfileAccountPage = () => {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.PROFILES, id)
+      ajaxService.get(Backend.PRODUCT_CREW, id)
         .then(res => setProfile(transformProfile(res.data)))
         .catch(err => setError(err.response.status));
-      ajaxService.get(Backend.PROFILES_USER_INFO(id))
+      ajaxService.get(Backend.PRODUCT_CREW_USER_INFO(id))
         .then(res => setUserInfo(res.data))
         .catch(() => {});
       // ajaxService.get(Backend.REVIEWS, {profile:id})

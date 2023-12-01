@@ -7,7 +7,7 @@ export default function useCrewListingTeaser() {
 
   useEffect(() => {
     let mounted = true;
-    ajaxService.get(Backend.BUSINESS_LISTING_PROFILE_TEASER)
+    ajaxService.get(Backend.BUSINESS_LISTING_CREW_TEASER)
       .then(res => mounted && setTeaser(transformCrewListingTeaser(res.data)));
     return () => {
       mounted = false;

@@ -91,7 +91,7 @@ const BookSkipperPage = () => {
 
   useEffect(() => {
     ajaxService.get(Backend.PAYMENTS_BOOK, {
-      account: router.query.id,
+      crew: router.query.id,
       from: router.query.from,
       to: router.query.to,
     })
@@ -100,7 +100,7 @@ const BookSkipperPage = () => {
 
   const onBook = useCallback(() => {
     ajaxService.post(Backend.PAYMENTS_BOOK, {
-      account: router.query.id,
+      crew: router.query.id,
       from: router.query.from,
       to: router.query.to,
     })

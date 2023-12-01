@@ -30,7 +30,7 @@ export default class Backend {
 	static CMS_EMAIL_EVENTS                             = {url: `${Globals.ADMIN_URL}/email/events`};
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
-	static CMS_PROFILES                                 = {url: `${Globals.ADMIN_URL}/profiles`};
+	static CMS_CREW                                     = {url: `${Globals.ADMIN_URL}/crew`};
 
   //
   // COMMONS
@@ -65,27 +65,27 @@ export default class Backend {
   //
   // BUSINESS
   //
-  // Profile Listing
-  static BUSINESS_LISTING_PROFILE								      = { url: `${Globals.API_URL}/business/listing/profile` }
-  static BUSINESS_LISTING_PROFILE_TEASER				      = { url: `${Globals.API_URL}/business/listing/profile/teaser` }
-  static BUSINESS_LISTING_PROFILE_QUALIFICATIONS			= { url: `${Globals.API_URL}/business/listing/profile/qualifications` }
-  static BUSINESS_LISTING_PROFILE_STATUS  						= { url: `${Globals.API_URL}/business/listing/profile/status` }
-  static BUSINESS_LISTING_PROFILE_BIO 							  = { url: `${Globals.API_URL}/business/listing/profile/bio` }
-  static BUSINESS_LISTING_PROFILE_LANGUAGES						= { url: `${Globals.API_URL}/business/listing/profile/languages` }
-  static BUSINESS_LISTING_PROFILE_WORKING_AREAS 	    = { url: `${Globals.API_URL}/business/listing/profile/areas` }
-  static BUSINESS_LISTING_PROFILE_TAGS           		  = { url: `${Globals.API_URL}/business/listing/profile/tags` }
-  static BUSINESS_LISTING_PROFILE_PHONE          			= { url: `${Globals.API_URL}/business/listing/profile/phone` }
-  static BUSINESS_LISTING_PROFILE_BIRTH         			= { url: `${Globals.API_URL}/business/listing/profile/birth` }
-  static AVAILABILITIES                                = { url: `${Globals.API_URL}/availabilities` };
+  // Crew Listing
+  static BUSINESS_LISTING_CREW								      = { url: `${Globals.API_URL}/business/listing/crew` }
+  static BUSINESS_LISTING_CREW_TEASER				        = { url: `${Globals.API_URL}/business/listing/crew/teaser` }
+  static BUSINESS_LISTING_CREW_QUALIFICATIONS			  = { url: `${Globals.API_URL}/business/listing/crew/qualifications` }
+  static BUSINESS_LISTING_CREW_STATUS  						  = { url: `${Globals.API_URL}/business/listing/crew/status` }
+  static BUSINESS_LISTING_CREW_BIO 							    = { url: `${Globals.API_URL}/business/listing/crew/bio` }
+  static BUSINESS_LISTING_CREW_LANGUAGES						= { url: `${Globals.API_URL}/business/listing/crew/languages` }
+  static BUSINESS_LISTING_CREW_WORKING_AREAS 	      = { url: `${Globals.API_URL}/business/listing/crew/areas` }
+  static BUSINESS_LISTING_CREW_TAGS           		  = { url: `${Globals.API_URL}/business/listing/crew/tags` }
+  static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listing/crew/phone` }
+  static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listing/crew/birth` }
+  static AVAILABILITIES                              = { url: `${Globals.API_URL}/availabilities` };
 
   //
   // PUBLIC
   //
-  static SEARCH_PROFILES											       = {url: `${Globals.API_URL}/search/profiles`};
-  static SEARCH_YACHTS											          = {url: `${Globals.API_URL}/search/yachts`};
-  static PROFILES                                     = {url: `${Globals.API_URL}/profiles`};
-  static YACHTS                                       = {url: `${Globals.API_URL}/yachts`};
-  static PROFILES_USER_INFO                                       = id => ({url: `${Globals.API_URL}/profiles/${id}/user-info`});
+  static SEARCH_CREW											          = {url: `${Globals.API_URL}/search/crew`};
+  static SEARCH_YACHTS											        = {url: `${Globals.API_URL}/search/yachts`};
+  static PRODUCT_CREW                                = {url: `${Globals.API_URL}/product/crew`};
+  static PRODUCT_YACHTS                              = {url: `${Globals.API_URL}/product/yachts`};
+  static PRODUCT_CREW_USER_INFO                                   = id => ({ url: `${Globals.API_URL}/product/crew/${id}/user-info` });
   static REVIEWS																			= {url: `${Globals.API_URL}/reviews`};
   static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};
 	//
