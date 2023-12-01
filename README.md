@@ -1,6 +1,21 @@
-## Getting Started
+# Content
 
-First, run the development server:
+- [Install Dependencies](#install-dependencies)
+- [Development](#development)
+- [Build & Deploy](#build--deploy)
+  - [Build with Docker](#build-with-docker)
+  - [Deploy with Docker](#deploy-with-docker)
+
+
+# Install Dependencies
+```bash
+yarn
+```
+
+
+# Development
+
+Run the development server:
 
 ```bash
 yarn dev
@@ -10,17 +25,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
+# Build & Deploy
 
 ## Build With Docker
 
@@ -60,7 +66,7 @@ Down production
 docker compose --profile staging down
 ```
 
-## Deploy with Docker images
+## Deploy with Docker
 
 Staging
 
@@ -73,3 +79,13 @@ Production
 ```bash
 docker run --name skippit-web-production -d --publish 3000:3000 skippit/web-production:latest
 ```
+
+
+## Learn More
+
+To learn more about Next.js, take a look at the following resources:
+
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
