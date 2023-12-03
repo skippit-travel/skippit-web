@@ -25,7 +25,7 @@ const MainSC = styled.main`
   flex-direction: column;
   width: 100%;
   margin: 0 auto;
-  ${({ fullwidth, theme }) => !fullwidth && `
+  ${({ $fullwidth, theme }) => !$fullwidth && `
     max-width: ${theme.width.desktop};
     padding: ${theme.space.medium};
   `};
@@ -36,7 +36,7 @@ const MainSC = styled.main`
   `};
 `;
 
-const LayoutDefault = ({ title, fullwidth, className, children }) => {
+const LayoutDefault = ({ title = 'Skippit', fullwidth, className = '', children }) => {
   const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
     <DefaultLayoutSC className={className}>
@@ -49,7 +49,7 @@ const LayoutDefault = ({ title, fullwidth, className, children }) => {
           authorities={authorities}
         />
       </HeaderContainerSC>
-      <MainSC fullwidth={fullwidth}>
+      <MainSC $fullwidth={fullwidth}>
         {initialized && children}
       </MainSC>
       <FooterSC isAuthenticated={isAuthenticated} />
@@ -62,10 +62,6 @@ LayoutDefault.propTypes = {
   fullwidth: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
-};
-LayoutDefault.defaultProps = {
-  title: 'Skippit',
-  className: '',
 };
 
 export default LayoutDefault;

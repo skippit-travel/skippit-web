@@ -20,7 +20,7 @@ const TextFieldSC = styled(TextField)`
 const EditName = ({ firstName, lastName, onSubmit, t }) => {
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
+    <SettingsSection $isEditing={editing}>
       <SettingsLabel>{t('settings.name')}</SettingsLabel>
       {
         !editing && (

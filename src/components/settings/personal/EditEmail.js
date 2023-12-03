@@ -16,7 +16,7 @@ const TextFieldSC = styled(TextField)`
 const EditEmail = ({ email, error, onSubmit, setError, t }) => {
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
+    <SettingsSection $isEditing={editing}>
       <SettingsLabel>{t('settings.email')}</SettingsLabel>
       {
         !editing && (

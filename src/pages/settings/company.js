@@ -10,6 +10,7 @@ import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { NavigateBeforeIcon } from 'components/general/icons';
 import Typography from 'components/general/typography/Typography';
+import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import styled from 'styled-components';
 
 const ContainerSC = styled.div`
@@ -66,6 +67,7 @@ const CompanySettingsPage = () => {
 
   return (
     <LayoutDefault>
+      <Breadcrumb />
       <ContainerSC>
         <Typography variant="h4">{t('settings.company.title')}</Typography>
         <Formik

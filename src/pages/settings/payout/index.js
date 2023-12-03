@@ -3,10 +3,12 @@ import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { Backend, ajaxService } from 'actions';
-import AddIcon from '@mui/icons-material/Add';
-import Link from 'components/general/link/Link';
 import Card from 'components/general/Card';
+import Link from 'components/general/link/Link';
+import { AddIcon } from 'components/general/icons';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import Typography from 'components/general/typography/Typography';
+import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import PayoutOption from 'components/settings/payout/PayoutOption';
 import styled from 'styled-components';
 
@@ -51,6 +53,8 @@ const PayoutSettingsPage = () => {
 
   return (
     <LayoutDefault>
+      <Breadcrumb />
+      <Typography variant="h4">{t('settings.payout')}</Typography>
       <ContainerSC>
         {
           payouts?.map(payout => (
@@ -63,7 +67,7 @@ const PayoutSettingsPage = () => {
             </ItemSC>
           ))
         }
-        <AddPayoutSC href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS_ADD}>
+        <AddPayoutSC href={ROUTES.SETTINGS_PAYOUT_ADD}>
           <ItemSC>
             {t('settings.payout.options.add')}
             <AddIconSC />

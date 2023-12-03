@@ -4,10 +4,10 @@ import { isValidIBAN, isValidBIC } from 'ibantools';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import PayoutType from 'utils/vars/PayoutType';
-import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Link from 'components/general/link/Link';
 import Button from 'components/general/button/Button';
 import { TextField } from 'components/general/fields';
+import { NavigateBeforeIcon } from 'components/general/icons';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
 
@@ -96,7 +96,7 @@ const AddBankAccount = ({ onSubmit, t }) => (
             as={TextField}
           />
           <ButtonsSC>
-            <BackLinkSC href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS}>
+            <BackLinkSC href={ROUTES.SETTINGS_PAYOUT}>
               <NavigateBeforeIcon />
               {t('general.navigate.back')}
             </BackLinkSC>

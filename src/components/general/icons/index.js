@@ -1,4 +1,5 @@
 import PinIcon from '@mui/icons-material/FmdGoodSharp';
+import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import LockIcon from '@mui/icons-material/Lock';
 import ListAltIcon from '@mui/icons-material/ListAlt';
@@ -20,6 +21,7 @@ import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 
 export {
   PinIcon,
+  AddIcon,
   EditIcon,
   LockIcon,
   ListAltIcon,

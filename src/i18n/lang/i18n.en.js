@@ -3,11 +3,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
-  //
-  // General
-  //
-  'general.navigate.back': 'Back',
-  'general.navigate.next': 'Next',
 
   //
   // Commons
@@ -148,6 +143,12 @@ export default {
   'tag.night.sailing': 'Night sailing',
 
   //
+  // General
+  //
+  'general.navigate.back': 'Back',
+  'general.navigate.next': 'Next',
+
+  //
   // Header
   //
   'header.become.skipper': 'Become a Skipper',
@@ -159,6 +160,18 @@ export default {
   'header.user.menu.listings': 'My Listings',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
+
+  //
+  // Breadcrumb
+  //
+  'crumb.home': 'Home',
+  'crumb.dashboard': 'My Dashboard',
+  'crumb.listings': 'My Listings',
+  'crumb.settings': 'Settings',
+  'crumb.settings.personal': 'Personal & Security',
+  'crumb.settings.company': 'Company Details',
+  'crumb.settings.payout': 'Payout',
+  'crumb.settings.payout.add': 'Add Payout',
 
   //
   // Footer
@@ -428,6 +441,7 @@ export default {
   'settings.company.vat.required': 'VAT number is required',
   'settings.company.submit': 'Save',
   // Payout
+  'settings.payout': 'Payout',
   'settings.payout.options.add': 'Add payout option',
   'settings.payout.add.bank.account.title': 'Add bank account info',
   'settings.payout.add.bank.account.holderName': 'Account holder name',

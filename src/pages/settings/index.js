@@ -1,13 +1,13 @@
-import {AuthUtils, Permission, useAuthenticated, withAuth} from 'auth';
+import { AuthUtils, Permission, useAuthenticated, withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import Typography from 'components/general/typography/Typography';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import SettingsItem from 'components/settings/SettingsItem';
+import Typography from 'components/general/typography/Typography';
+import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import {
   LockIcon,
   CreditCardIcon,
-  PhotoCameraIcon,
   BusinessCenterIcon
 } from 'components/general/icons';
 import styled from 'styled-components';
@@ -30,14 +30,9 @@ const SettingsPage = () => {
   const { authorities } = useAuthenticated();
   return (
     <LayoutDefault>
+      <Breadcrumb />
       <Typography variant="h4">{t('settings.title')}</Typography>
       <ContainerSC>
-        {/*<SettingsItem*/}
-        {/*  href={ROUTES.SETTINGS_IMAGE}*/}
-        {/*  icon={<PhotoCameraIcon />}*/}
-        {/*  title={t('settings.profile.photo.title')}*/}
-        {/*  description={t('settings.profile.photo.description')}*/}
-        {/*/>*/}
         <SettingsItem
           href={ROUTES.SETTINGS_PERSONAL}
           icon={<LockIcon />}
@@ -54,7 +49,7 @@ const SettingsPage = () => {
         )}
         {AuthUtils.checkPermissions(authorities, [Permission.BUSINESS]) && (
           <SettingsItem
-            href={ROUTES.SETTINGS_PAYMENTS_PAYOUTS}
+            href={ROUTES.SETTINGS_PAYOUT}
             icon={<CreditCardIcon />}
             title={t('settings.payout.title')}
             description={t('settings.payout.description')}

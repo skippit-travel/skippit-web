@@ -6,7 +6,7 @@ const BorderSpacerSC = styled.div`
   width: 1px;
   align-self: center;
   background-color: #DDDDDD;
-  display: ${(props) => props.hideOnMobile ? 'none' : 'block'};
+  display: ${(props) => props.$hideOnMobile ? 'none' : 'block'};
   ${({ theme }) => theme.media.desktop`
       display: block;
   `}
@@ -14,7 +14,7 @@ const BorderSpacerSC = styled.div`
 
 const BorderSpacer = ({ hideOnMobile = false, className }) => (
   <BorderSpacerSC
-    hideOnMobile={hideOnMobile}
+    $hideOnMobile={hideOnMobile}
     className={className}
   />
 );

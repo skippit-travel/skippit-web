@@ -28,7 +28,7 @@ function validate(values) {
 const ChangePassword = ({ lastChanged, onSubmit, t }) => {
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
+    <SettingsSection $isEditing={editing}>
       <SettingsLabel>{t('settings.change.password')}</SettingsLabel>
       {
         !editing && (
