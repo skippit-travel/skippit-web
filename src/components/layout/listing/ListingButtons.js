@@ -18,7 +18,7 @@ const ButtonsRightSC = styled.div`
   gap: ${props => props.theme.space.small};
 `;
 
-const ListingButtons = ({ back, next, isSubmit, onSubmit, onSaveExit }) => {
+const ListingButtons = ({ back, next, isLastStep = false, onSubmit, onSaveExit }) => {
   const { t } = useI18n();
   return (
     <ButtonsSC>
@@ -29,7 +29,7 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit, onSaveExit }) => {
               type="button"
               size="small"
               variant="outlined"
-              onClick={() => onSubmit(back)}
+              onClick={() => onSubmit({ navigation: 'back' })}
             >
               {t('business.listing.profile.back')}
             </Button>
@@ -41,20 +41,20 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit, onSaveExit }) => {
           {t('business.listing.profile.save.exit')}
         </Button>
         {
-          next && !isSubmit && (
+          next && !isLastStep && (
             <Button
               type="button"
               size="small"
               color="primary"
               variant="contained"
-              onClick={() => onSubmit(next)}
+              onClick={() => onSubmit({ navigation: 'next' })}
             >
               {t('business.listing.profile.next')}
             </Button>
           )
         }
         {
-          isSubmit && (
+          isLastStep && (
             <Button
               type="submit"
               size="small"
@@ -73,15 +73,9 @@ const ListingButtons = ({ back, next, isSubmit, onSubmit, onSaveExit }) => {
 ListingButtons.propTypes = {
   back: PropTypes.string,
   next: PropTypes.string,
-  isSubmit: PropTypes.bool,
+  isLastStep: PropTypes.bool,
   onSubmit: PropTypes.func.isRequired,
   onSaveExit: PropTypes.func.isRequired,
-};
-
-ListingButtons.defaultProps = {
-  back: undefined,
-  next: undefined,
-  isSubmit: false,
 };
 
 export default ListingButtons;

@@ -1,19 +1,17 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import useUpload from 'hooks/file/useUpload';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import useProfileListing from 'components/business/profile/useProfileListing';
+import useCrewListing from 'components/business/profile/useCrewListing';
 import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
 
 const BusinessProfileEditPage = () => {
   const { t } = useI18n();
-  const router = useRouter();
   const [editing, setEditing] = useState(undefined);
   const { onUpload, onDelete } = useUpload();
-  const { commons, profile } = useProfileListing(router, false);
+  const { commons, crew } = useCrewListing(false);
 
   function onBioSubmit(value) {
     ajaxService.put(Backend.BUSINESS_LISTING_CREW_BIO, { bio: value })
@@ -45,12 +43,12 @@ const BusinessProfileEditPage = () => {
       .then(() => setEditing(undefined));
   }
 
-  if (!profile?.id) return null;
+  if (!crew?.id) return null;
   return (
     <LayoutDefault>
       <BusinessProfileEdit
         commons={commons}
-        profile={profile}
+        profile={crew}
         editing={editing}
         setEditing={setEditing}
         onDropImage={onUpload}

@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { Field, getIn } from 'formik';
 import TextFieldMUI from '@mui/material/TextField';
 import styled from 'styled-components';
-import useI18n from "../../../i18n/useI18n";
 
 const TextFieldSC = styled(TextFieldMUI)`
   .Mui-error {

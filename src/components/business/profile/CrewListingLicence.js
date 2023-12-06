@@ -2,7 +2,8 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import cloneDeep from 'lodash/cloneDeep';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import { FieldArray } from 'formik';
+import useI18n from 'i18n/useI18n';
+import { FieldArray, useFormikContext, getIn } from 'formik';
 import Button from 'components/general/button';
 import { CheckboxField } from 'components/general/fields';
 import ListingSection from 'components/business/listing/ListingSection';
@@ -11,6 +12,10 @@ import QualificationItem from 'components/business/profile/qualifications/Qualif
 import AddQualificationModal from 'components/business/profile/qualifications/AddQualificationModal';
 import styled from 'styled-components';
 
+const ErrorMessageSC = styled.span`
+  color: #d32f2f;
+  font-size: 0.75rem;
+`;
 const LicenceTypeSC = styled.div`
   display: flex;
 `;
@@ -34,8 +39,11 @@ function getQualification({ id, key, qualification, other, photo }, licences, ge
     : { key: id ?? key, title: other, photo: photo.thumbnail };
 }
 
-const CrewListingLicence = ({ values, licences, generics, onAddQualification, setFieldValue, t }) => {
+const CrewListingLicence = ({ licences, generics, onAddQualification }) => {
+  const { t } = useI18n();
   const [editing, setEditing] = useState();
+  const { values, errors, touched, setFieldValue } = useFormikContext();
+
   function onLicenceTypeChange(type, selected) {
     let licenceTypes = cloneDeep(values.licenceTypes);
     if (selected.target.value === 'false') licenceTypes.push(type);
@@ -63,6 +71,7 @@ const CrewListingLicence = ({ values, licences, generics, onAddQualification, se
             label={t(LicenceType.SAILBOAT)}
             value={values.licenceTypes?.filter(lt => lt === LicenceType.SAILBOAT).length > 0}
             onChange={selected => onLicenceTypeChange(LicenceType.SAILBOAT, selected)}
+            disableError
           />
         </LicenceTypeSC>
       </ListingSection>
@@ -114,6 +123,8 @@ const CrewListingLicence = ({ values, licences, generics, onAddQualification, se
                   )
                 }
 
+                {getIn(errors, 'qualifications') && getIn(touched, 'qualifications') && <ErrorMessageSC>{t(getIn(errors, 'qualifications'))}</ErrorMessageSC>}
+
                 {
                   editing === 'licence' && (
                     <AddQualificationModal
@@ -150,12 +161,9 @@ const CrewListingLicence = ({ values, licences, generics, onAddQualification, se
 };
 
 CrewListingLicence.propTypes = {
-  values: PropTypes.object.isRequired,
   licences: PropTypes.array.isRequired,
   generics: PropTypes.array.isRequired,
   onAddQualification: PropTypes.func.isRequired,
-  setFieldValue: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
 };
 
 export default CrewListingLicence;

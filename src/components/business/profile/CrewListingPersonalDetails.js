@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { getMaxAllowedBirth } from 'utils/date';
+import { useFormikContext, getIn } from 'formik';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
-import {TextField, PhoneField, DatePickerField, SelectField} from 'components/general/fields';
+import { TextField, PhoneField, DatePickerField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const NameFieldSC = styled.div`
@@ -11,8 +12,9 @@ const NameFieldSC = styled.div`
   gap: ${props => props.theme.space.small};
 `;
 
-const CrewListingPersonalDetails = ({ values, touched, languagesOptions, setFieldValue }) => {
+const CrewListingPersonalDetails = ({ languagesOptions }) => {
   const { t } = useI18n();
+  const { touched, setFieldValue } = useFormikContext();
   return (
     <>
       <ListingSection>
@@ -56,9 +58,9 @@ const CrewListingPersonalDetails = ({ values, touched, languagesOptions, setFiel
           description={t('listing.crew.personal.phone.description')}
         />
         <PhoneField
-          name="phone"
+          name="phone.value"
           variant="outlined"
-          value={values.phone.value}
+          // value={values.phone.value}
           onChange={(value, country) => {
             setFieldValue('phone', {
               dialCode: country.dialCode,
@@ -67,7 +69,7 @@ const CrewListingPersonalDetails = ({ values, touched, languagesOptions, setFiel
             });
           }}
           isValid={(inputNumber, country, countries) => !(
-            touched.phone &&
+            getIn(touched, 'phone') &&
             country.format.replace('+', '').replaceAll(' ', '').length !== inputNumber.length
           )}
         />
@@ -89,10 +91,7 @@ const CrewListingPersonalDetails = ({ values, touched, languagesOptions, setFiel
 }
 
 CrewListingPersonalDetails.propTypes = {
-  values: PropTypes.object.isRequired,
-  touched: PropTypes.object.isRequired,
   languagesOptions: PropTypes.array.isRequired,
-  setFieldValue: PropTypes.func.isRequired,
 };
 
 export default CrewListingPersonalDetails;

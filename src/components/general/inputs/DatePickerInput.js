@@ -20,8 +20,6 @@ const DatePickerInput = ({
       name={name}
       label={label}
       value={value}
-      error={!!error}
-      helperText={error}
       maxDate={maxDate}
       disablePast={disablePast}
       format="dd/MM/yyyy"
@@ -34,6 +32,8 @@ const DatePickerInput = ({
       slotProps={{
         textField: {
           variant,
+          error: !!error,
+          helperText: error,
           onClick: () => setDatePickerOpen(true),
           onKeyDown: () => setDatePickerOpen(true)
         }
@@ -47,6 +47,8 @@ DatePickerInput.propTypes = {
   label: PropTypes.string,
   value: PropTypes.instanceOf(Date),
   error: PropTypes.string,
+  openTo: PropTypes.string,
+  maxDate: PropTypes.object,
   disablePast: PropTypes.bool,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,

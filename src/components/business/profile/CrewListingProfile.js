@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
+import { useFormikContext, getIn } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
@@ -9,12 +10,17 @@ import ListingQuestion from 'components/business/listing/ListingQuestion';
 import { TextField, SelectWithAllOptionField } from 'components/general/fields';
 import styled from 'styled-components';
 
+const ErrorMessageSC = styled.span`
+  color: #d32f2f;
+  font-size: 0.75rem;
+`;
 const BioFieldSC = styled(TextField)`
   width: 100%;
 `;
 
-const CrewListingProfile = ({ values, areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete, setFieldValue }) => {
+const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete }) => {
   const { t } = useI18n();
+  const { values, errors, touched, setFieldValue } = useFormikContext();
   const [images, setImages] = useState(values.galleryPhotos);
 
   useEffect(() => {
@@ -53,6 +59,7 @@ const CrewListingProfile = ({ values, areaGroupsOptions, tagsOptions, onUploadUs
           onDelete={onDeleteUserPhoto}
           t={t}
         />
+        {getIn(errors, 'userPhoto') && getIn(touched, 'userPhoto') && <ErrorMessageSC>{t(errors.userPhoto)}</ErrorMessageSC>}
       </ListingSection>
       <ListingSection>
         <ListingQuestion
@@ -79,6 +86,7 @@ const CrewListingProfile = ({ values, areaGroupsOptions, tagsOptions, onUploadUs
           onDelete={onDeleteImage}
           t={t}
         />
+        {getIn(errors, 'galleryPhotos') && getIn(touched, 'galleryPhotos') && <ErrorMessageSC>{t(errors.galleryPhotos)}</ErrorMessageSC>}
       </ListingSection>
       <ListingSection>
         <ListingQuestion
@@ -109,15 +117,12 @@ const CrewListingProfile = ({ values, areaGroupsOptions, tagsOptions, onUploadUs
 };
 
 CrewListingProfile.propTypes = {
-  values: PropTypes.object.isRequired,
-  userPhoto: PropTypes.object,
   areaGroupsOptions: PropTypes.array.isRequired,
   tagsOptions: PropTypes.array.isRequired,
   onUploadUserPhoto: PropTypes.func.isRequired,
   onDeleteUserPhoto: PropTypes.func.isRequired,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
-  setFieldValue: PropTypes.func.isRequired,
 };
 
 export default CrewListingProfile;

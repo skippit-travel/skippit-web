@@ -29,6 +29,7 @@ export function transformCrewListingTeaser(data) {
 export default function transformProfileListing(data, getIds = true, t) {
   return {
     id: data.id,
+    step: data.step,
     firstName: data.firstName,
     lastName: data.lastName,
     name: data.name ?? '',

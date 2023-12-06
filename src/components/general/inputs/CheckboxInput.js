@@ -11,7 +11,7 @@ const FormHelperTextSC = styled(FormHelperText)`
   }
 `;
 
-const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className }) => (
+const CheckboxInput = ({ name, label, value, error, disableError, onBlur, onChange, className }) => (
   <FormControl error={!!error} className={className}>
     <FormControlLabel
       error={error}
@@ -28,7 +28,7 @@ const CheckboxInput = ({ name, label, value, error, onBlur, onChange, className 
       )}
       label={label}
     />
-    {error && <FormHelperTextSC>{error}</FormHelperTextSC>}
+    {!disableError && error && <FormHelperTextSC>{error}</FormHelperTextSC>}
   </FormControl>
 );
 
@@ -37,6 +37,7 @@ CheckboxInput.propTypes = {
   label: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   value: PropTypes.bool,
   error: PropTypes.string,
+  disableError: PropTypes.bool,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
   className: PropTypes.string,
@@ -46,6 +47,7 @@ CheckboxInput.defaultProps = {
   label: '',
   value: false,
   error: undefined,
+  disableError: false,
   onBlur: () => {},
   onChange: () => {},
   className: '',

@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import { useState } from 'react';
 import Head from 'next/head';
 import MenuIcon from '@mui/icons-material/Menu';
-import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
 import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
 import styled from 'styled-components';
@@ -88,12 +87,12 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExit, onDraftSave, children }) => {
+const LayoutListingWizard = ({ tabTitle, headerTitle = '', errors, steps, currentStep, lastVisitedStep, onSaveExit = undefined, onDraftSave, children }) => {
   const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
     <ContainerSc $isAsideHidden={isAsideHidden}>
       <Head>
-        <title>{title}</title>
+        <title>{tabTitle}</title>
         <meta charSet="utf-8" />
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
@@ -103,7 +102,10 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
           <span>Logo</span>
         </AsideHeaderSC>
         <ListingNav
-          items={steps}
+          steps={steps}
+          currentStep={currentStep}
+          lastVisitedStep={lastVisitedStep}
+          errors={errors}
           onSubmit={onDraftSave}
         />
       </AsideSC>
@@ -122,7 +124,7 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
         <ListingButtons
           back={steps[currentStep].back}
           next={steps[currentStep].next}
-          isSubmit={steps[currentStep].isLast}
+          isLastStep={steps[currentStep].isLast}
           onSubmit={onDraftSave}
           onSaveExit={onSaveExit}
         />
@@ -132,18 +134,15 @@ const LayoutListingWizard = ({ title, headerTitle, currentStep, steps, onSaveExi
 };
 
 LayoutListingWizard.propTypes = {
-  title: PropTypes.string.isRequired,
+  tabTitle: PropTypes.string.isRequired,
   headerTitle: PropTypes.string,
+  errors: PropTypes.object,
+  steps: PropTypes.object.isRequired,
   currentStep: PropTypes.string.isRequired,
-  steps: PropTypes.objectOf(ListingStepShape).isRequired,
+  lastVisitedStep: PropTypes.string.isRequired,
   onSaveExit: PropTypes.func,
   onDraftSave: PropTypes.func.isRequired,
   children: PropTypes.node.isRequired,
-};
-
-LayoutListingWizard.defaultProps = {
-  headerTitle: '',
-  onSaveExit: undefined,
 };
 
 export default LayoutListingWizard;

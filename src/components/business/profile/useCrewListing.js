@@ -1,9 +1,10 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRouter } from 'next/router';
 import { ajaxService, Backend } from 'actions';
-import { Permission, AuthUtils, refreshToken, useAuthenticated } from 'auth';
 import useI18n from 'i18n/useI18n';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
+import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { transformImage } from 'utils/transform/transform-image';
@@ -21,6 +22,7 @@ const InitialCommons = {
 
 const InitialValues = {
   id: undefined,
+  step: CrewStep.STEP_1,
   types: [],
 
   // Personal Details
@@ -60,14 +62,13 @@ function transformValues(values) {
   };
 }
 
-export default function useProfileListing(router, getIds = true) {
+export default function useCrewListing(getIds = true) {
   const { t } = useI18n();
+  const router = useRouter();
   const isMounted = useRef(true);
-  const { step } = router.query;
   const [errors, setErrors] = useState(undefined);
   const [commons, setCommons] = useState(InitialCommons);
-  const [profile, setProfile] = useState(InitialValues);
-  const { authorities } = useAuthenticated();
+  const [crew, setCrew] = useState(InitialValues);
   const { onUpload, onDelete } = useUpload();
 
   //
@@ -82,9 +83,9 @@ export default function useProfileListing(router, getIds = true) {
   }, [onUpload]);
 
   const onDeleteUserPhoto = useCallback(setFieldValue => () => {
-    onDelete(profile?.userPhoto?.id)
+    onDelete(crew?.userPhoto?.id)
       .then(() => setFieldValue("userPhoto", undefined));
-  }, [profile?.userPhoto?.id, onDelete]);
+  }, [crew?.userPhoto?.id, onDelete]);
 
   //
   // Add Qualification
@@ -108,44 +109,31 @@ export default function useProfileListing(router, getIds = true) {
   //
   // Draft save
   //
-  const onDraftSave = useCallback((values, originStep) => {
+  const draftSave = useCallback((values, navigation = null) => {
     return ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values))
-      .then(() => {
-
-        // If user does not have BUSINESS authority refresh the token
-        if (!AuthUtils.checkPermissions(authorities, [Permission.BUSINESS])) {
-          refreshToken(false);
-        }
-
+      .then(res => {
         if (isMounted.current) {
-          setProfile(state => ({ ...state, ...values }));
+          setCrew(state => ({ ...state, ...values }));
+          // setErrors(translateErrors(res.data.errors, t));
+          setErrors(res.data.errors);
         }
-        if (originStep) router.push(originStep);
       });
-  }, [router, authorities]);
-
-  //
-  // Save & Exit
-  //
-  const onSaveExit = useCallback(values => {
-    return onDraftSave(values)
-      .then(() => router.push(ROUTES.LISTINGS));
-  }, [onDraftSave, router]);
+  }, []);
 
   //
   // On step submit
   //
-  const onSubmit = useCallback(values => {
+  const submit = useCallback(values => {
     return ajaxService.post(Backend.BUSINESS_LISTING_CREW, transformValues(values))
       .then(() => {
         if (isMounted.current) {
-          setProfile(state => ({ ...state, ...values }));
+          setCrew(state => ({ ...state, ...values }));
         }
         router.push(ROUTES.LISTINGS);
       })
       .catch(err => {
         if (err.response.status === HttpResponseCode.NOT_ACCEPTABLE) {
-          setErrors(err.response.data?.validationErrors);
+          setErrors(err.response.data);
         }
       });
   }, [router]);
@@ -157,22 +145,23 @@ export default function useProfileListing(router, getIds = true) {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.BUSINESS_LISTING_CREW)
-      .then(res => setProfile(transformProfileListing(res.data, getIds, t)));
+      .then(res => {
+        res.data.values && setCrew(transformProfileListing(res.data.values, getIds, t));
+        res.data.errors && setErrors(res.data.errors);
+      });
     return () => {
       isMounted.current = false;
     };
   }, [getIds, t]);
 
   return {
-    step,
     errors,
     commons,
-    profile,
+    crew,
     onUploadUserPhoto,
     onDeleteUserPhoto,
     onAddQualification,
-    onSaveExit,
-    onDraftSave,
-    onSubmit,
+    draftSave,
+    submit,
   };
 }

@@ -1,11 +1,9 @@
 import { useState, useEffect } from 'react';
 import { withAuth } from 'auth';
-import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
-import useProfileListing from 'components/business/profile/useProfileListing';
 import styled from 'styled-components';
 
 const BookingsSC = styled.div`
@@ -14,9 +12,7 @@ const BookingsSC = styled.div`
 
 const Dashboard = () => {
   const { t } = useI18n();
-  const router = useRouter();
   const [bookings, setBookings] = useState([]);
-  const { profile } = useProfileListing(router, false);
 
   useEffect(() => {
     const fetchBookings = async () => {

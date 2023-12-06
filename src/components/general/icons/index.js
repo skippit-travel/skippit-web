@@ -11,12 +11,14 @@ import CreditCardIcon from '@mui/icons-material/CreditCard';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import DirectionsBoat from '@mui/icons-material/DirectionsBoat';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 
 
 export {
@@ -33,10 +35,12 @@ export {
   PhotoCameraIcon,
   DirectionsBoat,
   NavigateNextIcon,
+  CheckRoundedIcon,
   AccountCircleIcon,
   ClassOutlinedIcon,
   BusinessCenterIcon,
   EventAvailableIcon,
   NavigateBeforeIcon,
-  FileUploadOutlinedIcon
+  FileUploadOutlinedIcon,
+  PriorityHighRoundedIcon
 };
