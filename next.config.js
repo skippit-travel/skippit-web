@@ -1,14 +1,23 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	images: {
-		domains: [
-			'local.skippit.com',
-			'skippitravel.com',
-			'stg.skippitravel.com'
+		remotePatterns: [
+			{
+				protocol: 'https',
+				hostname: 'local.skippit.com',
+				pathname: '**',
+			},
+			{
+				protocol: 'https',
+				hostname: 'skippitravel.com',
+				pathname: '**',
+			},
+			{
+				protocol: 'https',
+				hostname: 'stg.skippitravel.com',
+				pathname: '**',
+			}
 		]
-	},
-	experimental: {
-		serverActions: true,
 	},
 	output: 'standalone'
 }
