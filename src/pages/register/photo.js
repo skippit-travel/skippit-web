@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react';
-import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { withAuth, useAuthenticated } from 'auth';
 import Permission from 'auth/Permission';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
-import { SIZE, getImageUrl } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import { SIZE, getImageUrl, getUserPlaceholderImage } from 'utils/media-utils';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -88,7 +87,6 @@ const DoneSC = styled(Link)`
 
 const RegisterUploadPhotoPage = () => {
   const { authorities } = useAuthenticated();
-  const { t } = useI18n();
   const router = useRouter();
   const [photo, setPhoto] = useState();
   const { onUpload, onDelete } = useUpload();
@@ -121,9 +119,9 @@ const RegisterUploadPhotoPage = () => {
           <TitleSC variant="h1">Upload profile photo</TitleSC>
           <UploadPhoto
             value={getImageUrl(photo?.filename, SIZE.small)}
+            placeholder={getUserPlaceholderImage().small}
             onUpload={onUploadLocal}
             onDelete={onDeleteLocal}
-            t={t}
           />
           <ActionsSC>
             <SkipSC href={href}>Skip</SkipSC>

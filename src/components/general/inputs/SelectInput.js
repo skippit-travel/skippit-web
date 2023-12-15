@@ -10,30 +10,34 @@ import FormHelperText from '@mui/material/FormHelperText';
 import styled from 'styled-components';
 
 const SelectSC = styled(Select)`
-  background-color: #fff;
+    background-color: #fff;
 `;
 const PlaceholderSC = styled.em`
-  color: ${({ theme }) => theme.palette.primary.light};
+    color: ${({ theme }) => theme.palette.primary.light};
 `;
 
-const SelectInput = ({ id, name, label, options, placeholder, labelProp, valueProp, value, error, onBlur,
-  onChange, multiple, className, variant }) => (
-    <FormControl variant={variant} error={!!error} style={{ width: '100%' }} className={className}>
-      {
+const SelectInput = ({ id, name, label, options, placeholder, labelProp, valueProp, value, error, onBlur, onChange, multiple, className, variant, style }) => (
+  <FormControl
+    variant={variant}
+    error={!!error}
+    className={className}
+    style={style ?? { width: '100%' }}
+  >
+    {
       label && <InputLabel htmlFor={name}>{label}</InputLabel>
     }
-      <SelectSC
-        label={label}
-        value={value}
-        onBlur={onBlur}
-        onChange={onChange}
-        multiple={multiple}
-        inputProps={{ id: id ?? name, name }}
-        MenuProps={{
-          PaperProps: { style: { maxHeight: 400 } },
-        }}
-        displayEmpty
-        renderValue={
+    <SelectSC
+      label={label}
+      value={value}
+      onBlur={onBlur}
+      onChange={onChange}
+      multiple={multiple}
+      inputProps={{ id: id ?? name, name }}
+      MenuProps={{
+        PaperProps: { style: { maxHeight: 400 } },
+      }}
+      displayEmpty
+      renderValue={
         !multiple
           ? undefined
           : (
@@ -59,8 +63,8 @@ const SelectInput = ({ id, name, label, options, placeholder, labelProp, valuePr
             }
           )
       }
-      >
-        {
+    >
+      {
         options.map(option => (
           <MenuItem
             key={option[valueProp]}
@@ -71,9 +75,9 @@ const SelectInput = ({ id, name, label, options, placeholder, labelProp, valuePr
           </MenuItem>
         ))
       }
-      </SelectSC>
-      { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
-    </FormControl>
+    </SelectSC>
+    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
+  </FormControl>
 );
 
 SelectInput.propTypes = {
@@ -91,6 +95,7 @@ SelectInput.propTypes = {
   multiple: PropTypes.bool,
   className: PropTypes.string,
   variant: PropTypes.string,
+  style: PropTypes.object,
 };
 
 SelectInput.defaultProps = {

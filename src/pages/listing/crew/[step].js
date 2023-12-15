@@ -4,16 +4,15 @@ import { Formik } from 'formik';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
+import { ProfileListingSteps, getValidate } from 'utils/helpers/listing/crew-helpers';
+import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
 import useListing from 'components/layout/listing/useListing';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
 import CrewListingLicence from 'components/business/profile/CrewListingLicence';
-import { ProfileListingSteps, getValidate } from 'components/business/profile/helpers';
-import BusinessProfileFormBasics from 'components/business/profile/BusinessProfileFormBasics';
-import BusinessProfileFormDetails from 'components/business/profile/BusinessProfileFormDetails';
-import BusinessProfileFormPhotos from 'components/business/profile/BusinessProfileFormPhotos';
+import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
 
 function initializeTouched(errors = {}) {
@@ -26,7 +25,8 @@ function initializeTouched(errors = {}) {
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const { onUpload, onDelete } = useUpload();
-  const { errors, commons, crew, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, draftSave, submit } = useCrewListing();
+  const { errors, commons, companies, crew, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, draftSave, submit } = useCrewListing();
+  const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
   const { steps, currentStep, onDraftSave } = useListing({
     steps: ProfileListingSteps,
     draftSave,
@@ -82,35 +82,12 @@ const BusinessProfileListingPage = () => {
                 )
               }
               {
-                currentStep === 'basics' && (
-                  <BusinessProfileFormBasics
-                    values={values}
-                    onDeleteCV={onDelete}
-                    onUpload={onUpload}
-                    setFieldValue={setFieldValue}
-                    t={t}
-                  />
-                )
-              }
-              {
-                currentStep === 'details' && (
-                  <BusinessProfileFormDetails
-                    tagsOptions={commons.tags}
-                    languagesOptions={commons.languages}
-                    areaGroupsOptions={commons.areaGroups}
-                    onChange={setFieldValue}
-                  />
-                )
-              }
-              {
-                currentStep === 'photos' && (
-                  <BusinessProfileFormPhotos
-                    values={values}
-                    errors={errors}
-                    onUpload={onUpload}
-                    onDelete={onDelete}
-                    setFieldValue={setFieldValue}
-                    t={t}
+                currentStep === CrewStep.STEP_4 && (
+                  <CrewListingCompanyDetails
+                    companies={companies}
+                    countries={commons.countries}
+                    onUploadLogo={onUploadCompanyLogo(setFieldValue)}
+                    onDeleteLogo={onDeleteCompanyLogo(setFieldValue)}
                   />
                 )
               }

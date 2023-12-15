@@ -37,6 +37,7 @@ export default class Backend {
   //
   static COMMONS                                      = { url: `${Globals.API_URL}/commons` };
   static COMMONS_LOCALES                              = { url: `${Globals.API_URL}/commons/locales` };
+  static COMMONS_COUNTRIES                            = { url: `${Globals.API_URL}/commons/countries` };
   static COMMONS_AREAS                                = { url: `${Globals.API_URL}/commons/areas` };
   static COMMONS_AREA_GROUPS                          = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES                            = { url: `${Globals.API_URL}/commons/languages` };
@@ -59,7 +60,9 @@ export default class Backend {
   static SETTINGS_PERSONAL_NAME                       = { url: `${Globals.API_URL}/settings/personal/name` };
   static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
   static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
-  static SETTINGS_COMPANY_DETAILS                     = { url: `${Globals.API_URL}/settings/company` }
+  static SETTINGS_COMPANIES                           = { url: `${Globals.API_URL}/settings/companies` }
+  static SETTINGS_COMPANY_NAME                                    = id => ({ url: `${Globals.API_URL}/settings/companies/${id}/name` });
+  static SETTINGS_COMPANY_LOGO                                    = id => ({ url: !id ? `${Globals.API_URL}/settings/companies/logo` : `${Globals.API_URL}/settings/companies/${id}/logo` });
   static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payouts` };
 
   //

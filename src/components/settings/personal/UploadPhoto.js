@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
 import Button from 'components/general/button';
 import styled from 'styled-components';
 
-const userPlaceholder = '/img/user-placeholder-160.png';
+const imagePlaceholder = '/img/image-placeholder.jpg';
 
 const ContainerSC = styled.div`
   display: flex;
@@ -24,7 +25,8 @@ const ImgSC = styled.img`
   box-shadow: 0 2px 7px rgb(0 0 0 / 15%);
 `;
 
-const UploadPhoto = ({ value, onUpload, onDelete, t }) => {
+const UploadPhoto = ({ value, placeholder = imagePlaceholder, onUpload, onDelete }) => {
+  const { t } = useI18n();
   const { getRootProps, getInputProps, open } = useDropzone({
     onDrop: onUpload,
     onDrag: false,
@@ -43,7 +45,7 @@ const UploadPhoto = ({ value, onUpload, onDelete, t }) => {
       <ImgSC
         width={105}
         height={105}
-        src={value ?? userPlaceholder}
+        src={value ?? placeholder}
         alt={t('business.listing.profile.photo.alt')}
       />
       <Button variant="contained" color="primary" onClick={open}>
@@ -62,13 +64,9 @@ const UploadPhoto = ({ value, onUpload, onDelete, t }) => {
 
 UploadPhoto.propTypes = {
   value: PropTypes.string,
+  placeholder: PropTypes.string,
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
-};
-
-UploadPhoto.defaultProps = {
-  value: null,
 };
 
 export default UploadPhoto;

@@ -2,6 +2,8 @@ import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
+import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import transformCompanyDetails from 'utils/transform/transform-company-details';
 
 const InitialPhone = {
   dialCode: '+30',
@@ -26,7 +28,7 @@ export function transformCrewListingTeaser(data) {
   }
 }
 
-export default function transformProfileListing(data, getIds = true, t) {
+export default function transformCrewListing(data, getIds = true, t) {
   return {
     id: data.id,
     step: data.step,
@@ -56,7 +58,8 @@ export default function transformProfileListing(data, getIds = true, t) {
         ? data.areaGroups?.map(ag => ag.id)
         : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))
     ) ?? [],
-    userPhoto: transformImage(data.userPhoto) ?? getUserPlaceholderImage(),
+    userPhoto: transformImage(data.userPhoto),
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
+    company: transformCompanyDetails(data.company) ?? CompanyInitialValues,
   };
 }

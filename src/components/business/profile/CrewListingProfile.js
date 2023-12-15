@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext, getIn } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
@@ -54,10 +55,10 @@ const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto,
           description={t('listing.crew.profile.image.description')}
         />
         <UploadPhoto
-          value={values.userPhoto.small}
+          value={values.userPhoto?.small}
+          placeholder={getUserPlaceholderImage().small}
           onUpload={onUploadUserPhoto}
           onDelete={onDeleteUserPhoto}
-          t={t}
         />
         {getIn(errors, 'userPhoto') && getIn(touched, 'userPhoto') && <ErrorMessageSC>{t(errors.userPhoto)}</ErrorMessageSC>}
       </ListingSection>

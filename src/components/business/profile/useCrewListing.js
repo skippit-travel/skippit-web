@@ -4,49 +4,16 @@ import { ajaxService, Backend } from 'actions';
 import useI18n from 'i18n/useI18n';
 import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
+import Status from 'utils/vars/commons/Status';
+import { getFormData } from 'utils/media-utils';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { transformImage } from 'utils/transform/transform-image';
+import InitialCommonsValues from 'utils/helpers/commons-helpers';
+import { CrewInitialValues } from 'utils/helpers/listing/crew-helpers';
 import transformCommons from 'utils/transform/commons/transform-commons';
-import { getFormData, getUserPlaceholderImage } from 'utils/media-utils';
-import transformProfileListing, { transformQualification } from 'utils/transform/transform-profile-listing';
-
-const InitialCommons = {
-  languages: [],
-  areaGroups: [],
-  licences: [],
-  generics: [],
-  tags: [],
-};
-
-const InitialValues = {
-  id: undefined,
-  step: CrewStep.STEP_1,
-  types: [],
-
-  // Personal Details
-  firstName: '',
-  lastName: '',
-  birthday: null,
-  phone: {
-    dialCode: '+30',
-    rawValue: '',
-    value: '',
-  },
-  languages: [],
-
-  // Profile
-  userPhoto: getUserPlaceholderImage(),
-  bio: '',
-  galleryPhotos: [],
-  areaGroups: [],
-  tags: [],
-
-  // Licence
-  licenceTypes: [],
-  qualifications: [],
-};
+import transformCrewListing, { transformQualification } from 'utils/transform/transform-crew-listing';
 
 function transformValues(values) {
   return {
@@ -59,7 +26,19 @@ function transformValues(values) {
     languages: values.languages?.map(id => ({ id })),
     areaGroups: values.areaGroups?.map(id => ({ id })),
     tags: values.tags?.map(id => ({ id })),
+    company: CrewStep.STEP_4 === values.step ? values.company : undefined,
   };
+}
+
+function transformListingErrors(errors, product) {
+  const errorsTransformed = {}
+  for (const step in errors) {
+    errorsTransformed[step] = {};
+    for (const key in errors[step]) {
+      errorsTransformed[step][key] = `listing.${product}.${step}.${key}.${errors[step][key]}`;
+    }
+  }
+  return errorsTransformed;
 }
 
 export default function useCrewListing(getIds = true) {
@@ -67,8 +46,9 @@ export default function useCrewListing(getIds = true) {
   const router = useRouter();
   const isMounted = useRef(true);
   const [errors, setErrors] = useState(undefined);
-  const [commons, setCommons] = useState(InitialCommons);
-  const [crew, setCrew] = useState(InitialValues);
+  const [commons, setCommons] = useState(InitialCommonsValues);
+  const [companies, setCompanies] = useState([]);
+  const [crew, setCrew] = useState(CrewInitialValues);
   const { onUpload, onDelete } = useUpload();
 
   //
@@ -144,10 +124,12 @@ export default function useCrewListing(getIds = true) {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(transformCommons(res.data, t)));
+    ajaxService.get(Backend.SETTINGS_COMPANIES, { status: Status.ACTIVE })
+      .then(res => setCompanies(res.data));
     ajaxService.get(Backend.BUSINESS_LISTING_CREW)
       .then(res => {
-        res.data.values && setCrew(transformProfileListing(res.data.values, getIds, t));
-        res.data.errors && setErrors(res.data.errors);
+        res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
+        res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));
       });
     return () => {
       isMounted.current = false;
@@ -157,6 +139,7 @@ export default function useCrewListing(getIds = true) {
   return {
     errors,
     commons,
+    companies,
     crew,
     onUploadUserPhoto,
     onDeleteUserPhoto,

@@ -4,12 +4,12 @@ import { Permission, withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
+import { ProfileListingSteps } from 'utils/helpers/listing/crew-helpers';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import ListingsItem from 'components/business/ListingsItem';
 import Typography from 'components/general/typography/Typography';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import { AccountBoxIcon, DirectionsBoat } from 'components/general/icons';
-import { ProfileListingSteps } from 'components/business/profile/helpers';
 import useCrewListingTeaser from 'components/business/profile/useCrewListingTeaser';
 import styled from 'styled-components';
 

@@ -1,5 +1,6 @@
 import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
+import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 
 export const ProfileListingSteps = {
   [CrewStep.STEP_1]: {
@@ -22,6 +23,13 @@ export const ProfileListingSteps = {
     label: 'listing.crew.aside.licence',
     path: ROUTES.LISTING_CREW_LICENCE,
     back: ROUTES.LISTING_CREW_PROFILE,
+    next: ROUTES.LISTING_CREW_COMPANY,
+  },
+  [CrewStep.STEP_4]: {
+    order: 4,
+    label: 'listing.crew.aside.company',
+    path: ROUTES.LISTING_CREW_COMPANY,
+    back: ROUTES.LISTING_CREW_LICENCE,
     next: ROUTES.LISTINGS,
     isLast: true,
   },
@@ -45,6 +53,36 @@ export const getStepData = (data, step) => {
     data: stepData,
     validate: stepValidate,
   };
+};
+
+export const CrewInitialValues = {
+  id: undefined,
+  step: CrewStep.STEP_1,
+  types: [],
+
+  // Personal Details
+  firstName: '',
+  lastName: '',
+  birthday: null,
+  phone: {
+    dialCode: '+30',
+    rawValue: '',
+    value: '',
+  },
+  languages: [],
+
+  // Profile
+  userPhoto: null,
+  bio: '',
+  galleryPhotos: [],
+  areaGroups: [],
+  tags: [],
+
+  // Licence
+  licenceTypes: [],
+  qualifications: [],
+
+  company: CompanyInitialValues
 };
 
 export function getValidate(step) {

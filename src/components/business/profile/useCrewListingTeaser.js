@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
-import { transformCrewListingTeaser } from 'utils/transform/transform-profile-listing';
+import { transformCrewListingTeaser } from 'utils/transform/transform-crew-listing';
 
 export default function useCrewListingTeaser() {
   const [teaser, setTeaser] = useState({});

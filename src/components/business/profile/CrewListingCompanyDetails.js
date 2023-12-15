@@ -1,0 +1,97 @@
+import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
+import { useFormikContext } from 'formik';
+import Status from 'utils/vars/commons/Status';
+import Button from 'components/general/button';
+import {SelectField} from 'components/general/fields';
+import Typography from 'components/general/typography/Typography';
+import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
+import styled from 'styled-components';
+
+const DividerSC = styled.span`
+    display: flex;
+    align-items: center;
+    padding-top: ${({ theme }) => theme.space.medium};
+    padding-bottom: ${({ theme }) => theme.space.medium};
+    &:before {
+        content: ' ';
+        width: 100%;
+        margin-right: 10px;
+        border-bottom: 1px solid ${props => props.theme.border.color.primary};
+    }
+    &:after {
+        content: ' ';
+        width: 100%;
+        margin-left: 10px;
+        border-bottom: 1px solid ${props => props.theme.border.color.primary};
+    }
+`;
+
+const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo }) => {
+  const { t } = useI18n();
+  const { values, setFieldValue } = useFormikContext();
+
+  const selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? CompanyInitialValues;
+  const selectActive = !!companies.length && (!selectedCompany.id || selectedCompany.id === '' || Status.ACTIVE === selectedCompany.status);
+  const formActive = (
+    (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
+    Status.DRAFT === selectedCompany.status
+  );
+
+  return (
+    <div>
+      {
+        selectActive && (
+          <>
+            <SelectField
+              name="company.id"
+              label={t('listing.crew.company')}
+              variant="outlined"
+              options={companies}
+              valueProp="id"
+              labelProp="registeredName"
+              required
+            />
+            <DividerSC>or</DividerSC>
+          </>
+        )
+      }
+      {
+        !formActive && (
+          <Button
+            type="button"
+            variant="outlined"
+            style={{ width: '100%' }}
+            onClick={() => setFieldValue('company', CompanyInitialValues)}
+          >
+            Add new
+          </Button>
+        )
+      }
+      {
+        selectActive && formActive && (
+          <Typography variant="h4" sx={{ textAlign: 'center' }}>{t('listing.crew.company.new')}</Typography>
+        )
+      }
+      {
+        formActive && (
+          <CompanyFormFields
+            countries={countries}
+            onUploadLogo={onUploadLogo}
+            onDeleteLogo={onDeleteLogo}
+          />
+        )
+      }
+    </div>
+  );
+};
+
+CrewListingCompanyDetails.propTypes = {
+  companies: PropTypes.array.isRequired,
+  countries: PropTypes.array.isRequired,
+  onUploadLogo: PropTypes.func.isRequired,
+  onDeleteLogo: PropTypes.func.isRequired,
+};
+
+export default CrewListingCompanyDetails;

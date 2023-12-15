@@ -4,10 +4,10 @@ import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Crumb from 'components/general/breadcrumb/Crumb';
+import { DefaultHomeCrumb } from 'utils/breadcrumb-utils';
 
-const DefaultHomeCrumb = { href: '/', label: 'crumb.home' };
 const _defaultGetTextGenerator = (param, query) => null;
-const _defaultGetDefaultTextGenerator = path => `crumb.${path.join('.')}`;
+const _defaultGetDefaultTextGenerator = paths => `crumb.${paths.join('.')}`;
 
 // Pulled out the path part breakdown because it's
 // going to be used by both `asPath` and `pathname`
@@ -54,6 +54,7 @@ const Breadcrumb = ({
 					label={t(crumb.label)}
 					href={crumb.href}
           isLast={index === breadcrumbs.length - 1}
+					textGenerator={crumb.textGenerator}
 				/>
 			))}
 		</Breadcrumbs>

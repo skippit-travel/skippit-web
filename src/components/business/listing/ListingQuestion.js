@@ -22,13 +22,13 @@ const DescriptionSC = styled(Typography)`
 const ListingQuestion = ({ title, description }) => (
   <>
     <TitleSC variant="h6">{title}</TitleSC>
-    <DescriptionSC variant="span">{description}</DescriptionSC>
+    { description && <DescriptionSC variant="span">{description}</DescriptionSC> }
   </>
 );
 
 ListingQuestion.propTypes = {
   title: PropTypes.string.isRequired,
-  description: PropTypes.string.isRequired,
+  description: PropTypes.string,
 };
 
 export default ListingQuestion;

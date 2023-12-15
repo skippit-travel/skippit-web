@@ -1,5 +1,6 @@
 import EXIF from 'exif-js';
 const userPlaceholder = '/img/user-placeholder-160.png';
+const logoPlaceholder = '/img/logo-placeholder-200.png';
 
 export const SIZE = {
     ORIGINAL: undefined,
@@ -13,6 +14,13 @@ export function getUserPlaceholderImage() {
     const urls = {};
     Object.keys(SIZE)
       .forEach(key => urls[key.toLowerCase()] = userPlaceholder);
+    return urls;
+}
+
+export function getLogoPlaceholderImage() {
+    const urls = {};
+    Object.keys(SIZE)
+      .forEach(key => urls[key.toLowerCase()] = logoPlaceholder);
     return urls;
 }
 

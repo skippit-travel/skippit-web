@@ -41,10 +41,10 @@ const SettingsPage = () => {
         />
         {AuthUtils.checkPermissions(authorities, [Permission.BUSINESS]) && (
           <SettingsItem
-            href={ROUTES.SETTINGS_COMPANY_DETAILS}
+            href={ROUTES.SETTINGS_COMPANIES}
             icon={<BusinessCenterIcon />}
-            title={t('settings.company.title')}
-            description={t('settings.company.description')}
+            title={t('settings.companies.title')}
+            description={t('settings.companies.description')}
           />
         )}
         {AuthUtils.checkPermissions(authorities, [Permission.BUSINESS]) && (

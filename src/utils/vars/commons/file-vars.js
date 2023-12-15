@@ -3,6 +3,7 @@ export const UploadType = {
   USER: 'USER',
   GALLERY: 'GALLERY',
   QUALIFICATION: 'QUALIFICATION',
+  COMPANY_LOGO: 'COMPANY_LOGO',
 };
 
 export const OwnerType = {

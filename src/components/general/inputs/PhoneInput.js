@@ -1,14 +1,15 @@
 import PropTypes from 'prop-types';
+import ReactPhoneInput from 'react-phone-input-2';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
-import ReactPhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/material.css';
 
-const PhoneInput = ({ name, label, value, error, defaultCountry, defaultMask, onBlur, onChange, isValid, className }) => (
+const PhoneInput = ({ name, label, placeholder, value, error, defaultCountry, defaultMask, onBlur, onChange, isValid, className }) => (
   <FormControl error={!!error} className={className}>
     <ReactPhoneInput
       value={value}
       specialLabel={label}
+      placeholder={placeholder}
       onBlur={onBlur}
       onChange={onChange}
       country={defaultCountry}
@@ -24,6 +25,7 @@ const PhoneInput = ({ name, label, value, error, defaultCountry, defaultMask, on
 PhoneInput.propTypes = {
   name: PropTypes.string.isRequired,
   label: PropTypes.string,
+  placeholder: PropTypes.string,
   value: PropTypes.string,
   defaultMask: PropTypes.string,
   defaultCountry: PropTypes.string,

@@ -2,6 +2,7 @@ import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import LockIcon from '@mui/icons-material/Lock';
+import DeleteIcon from '@mui/icons-material/Delete';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
@@ -26,6 +27,7 @@ export {
   AddIcon,
   EditIcon,
   LockIcon,
+  DeleteIcon,
   ListAltIcon,
   SettingsIcon,
   ExitToAppIcon,
