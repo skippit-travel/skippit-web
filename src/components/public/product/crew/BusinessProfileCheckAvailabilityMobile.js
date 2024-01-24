@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
+import { useState, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDate } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
@@ -77,39 +77,38 @@ const SubmitButtonSC = styled(Button)`
 `;
 
 
-const Field = ({ from, to, offer, setOpen, t }) => (
-  <>
-    <button onClick={() => setOpen(state => !state)}>
-      {
-        offer === undefined && (
-          <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
-        )
-      }
-      {
-        offer === null && (
-          <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
-        )
-      }
-      {
-        offer && (
-          <OfferSC>
-            <CostSC>
-              &euro;
-              {offer?.total}
-            </CostSC>
-            {
-              from && to && (
-                <DatesSC>
-                  {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
-                </DatesSC>
-              )
-            }
-          </OfferSC>
-        )
-      }
-    </button>
-  </>
-)
+// eslint-disable-next-line react/display-name
+const Field = forwardRef(({ from, to, offer, setOpen, t }, ref) => (
+  <button ref={ref} onClick={() => setOpen(state => !state)}>
+    {
+      offer === undefined && (
+        <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
+      )
+    }
+    {
+      offer === null && (
+        <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
+      )
+    }
+    {
+      offer && (
+        <OfferSC>
+          <CostSC>
+            &euro;
+            {offer?.total}
+          </CostSC>
+          {
+            from && to && (
+              <DatesSC>
+                {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
+              </DatesSC>
+            )
+          }
+        </OfferSC>
+      )
+    }
+  </button>
+));
 
 const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook, t }) => {
   const router = useRouter();

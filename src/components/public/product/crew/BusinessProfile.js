@@ -32,7 +32,7 @@ const LayoutLinkSC = styled(Link)`
 `;
 const ProfileSC = styled.div`
   width: 100%;
-  ${({ layout, theme }) => layout === '2' && `
+  ${({ $layout, theme }) => $layout === '2' && `
     display: flex;
     flex-direction: column;
     gap: ${theme.space.large};
@@ -161,7 +161,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
 
   if (!profile) return null;
   return (
-    <ProfileSC layout={layout}>
+    <ProfileSC $layout={layout}>
       {/*{*/}
       {/*  layout === '1' && (*/}
       {/*    <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 2 } }}>Try layout 2</LayoutLinkSC>*/}
