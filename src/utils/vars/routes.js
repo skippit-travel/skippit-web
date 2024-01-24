@@ -2,6 +2,10 @@ const ROUTES = {
   HOME: '/',
   AUTH_LOGIN: '/auth/login',
   AUTH_FORGOT: '/auth/forgot',
+  AUTH_REGISTER: {
+    user: '/auth/register/user',
+    skipper: '/auth/register/skipper'
+  },
   REGISTER_PHOTO: '/register/photo',
   REGISTER_SKIPPER: '/auth/register/skipper',
   SETTINGS: '/settings',

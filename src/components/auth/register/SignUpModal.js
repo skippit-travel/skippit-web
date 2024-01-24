@@ -1,7 +1,7 @@
-import { useCallback } from 'react';
 import PropTypes from 'prop-types';
+import { useCallback } from 'react';
 import { useRouter } from 'next/router';
-import authUtils from 'utils/auth';
+import ROUTES from 'utils/vars/routes';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogActions from '@mui/material/DialogActions';
 import Button from 'components/general/button';
@@ -18,8 +18,8 @@ const SignUpModal = ({ visible, handleClose }) => {
   const router = useRouter();
 
   const handleRegisterClick = useCallback((registerType) => {
-    if (router.pathname !== authUtils.urls.register[registerType]) {
-      router.push(authUtils.urls.register[registerType]);
+    if (router.pathname !== ROUTES.AUTH_REGISTER[registerType]) {
+      router.push(ROUTES.AUTH_REGISTER[registerType]);
     }
     handleClose();
   }, [router, handleClose]);
