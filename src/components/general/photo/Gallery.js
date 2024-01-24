@@ -50,8 +50,6 @@ const Gallery = ({ height = 400, images }) => {
     document.body.style.overflow = isOpen ? 'hidden' : 'unset';
   }, [isOpen]);
 
-  console.log(images)
-
   return (
     <ContainerSC height={height}>
       <Masonry columns={columns} forceHeight>
