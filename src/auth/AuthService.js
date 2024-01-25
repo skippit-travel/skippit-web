@@ -1,4 +1,3 @@
-import AuthStatus from 'auth/AuthStatus';
 import { InitialAuth } from 'auth/AuthContext';
 import { setAuthHeader } from 'utils/axios-utils';
 
@@ -12,7 +11,6 @@ class AuthService {
 	}
 
 	load(jwt, idToken) {
-
 		// Save in memory access_token and refresh_token
 		this.accessToken = jwt.accessToken;
 		this.expiration = jwt.expiration;
@@ -21,20 +19,24 @@ class AuthService {
 		// Make sure to call the context setters last because they will trigger re-renders
 		// Set jwt and id_token
 		this.setAuth(state => ({
+			...state,
 			initialized: true,
 			jwt,
 			idToken: idToken ?? state.idToken,
-			status: this.accessToken ? AuthStatus.AUTHENTICATED : AuthStatus.NOT_AUTHENTICATED,
 		}));
 	}
 
-	logout(status) {
+	logout() {
 		this.accessToken = null;
 		this.expiration = null;
-		this.setAuth({ ...InitialAuth, status, initialized: true });
+		this.setAuth(state => ({ ...state, ...InitialAuth, initialized: true }));
 
 		// Remove access_toke from axios headers
 		setAuthHeader(false);
+	}
+
+	setPrivatePath(isPrivatePath) {
+		this.setAuth(state => ({ ...state, isPrivatePath }));
 	}
 }
 

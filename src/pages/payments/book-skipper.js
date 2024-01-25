@@ -4,17 +4,18 @@ import { withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformBookSkipperOverview } from 'utils/transform/book/transform-book-overview';
-import EventIcon from '@mui/icons-material/Event';
-import BackIcon from '@mui/icons-material/NavigateBefore';
 import Button from 'components/general/button';
-import LayoutDefault from 'components/layout/LayoutDefault';
 import Link from 'components/general/link/Link';
+import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
+import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import styled from 'styled-components';
 
-const userPlaceholder = '/img/user-placeholder-160.png';
+const userPlaceholder = getUserPlaceholderImage();
+
 
 const BookSkipperSC = styled.div`
   display: flex;
@@ -120,7 +121,7 @@ const BookSkipperPage = () => {
           <SkipperSC>
             <ImageSC
               alt="profile"
-              src={account?.userPhoto?.thumbnail ?? userPlaceholder}
+              src={account?.userPhoto?.thumbnail ?? userPlaceholder.thumbnail}
             />
             <SkipperInfoSC>
               <span>{account.name}</span>
@@ -138,9 +139,9 @@ const BookSkipperPage = () => {
               <span className="charge">You won’t be charged until then.</span>
             </div>
           </SectionSC>
-          <SectionSC section="actions" className="actions">
+          <SectionSC className="actions">
             <BackSC href={back}>
-              <BackIcon />
+              <NavigateBeforeIcon />
               Back
             </BackSC>
             {

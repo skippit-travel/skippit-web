@@ -1,5 +1,4 @@
 import React from 'react';
-import AuthStatus from 'auth/AuthStatus';
 
 export const InitialJwt = {
   accessToken: null,
@@ -12,10 +11,10 @@ export const InitialIdToken = {
   username: null,
 };
 export const InitialAuth = {
-  status: AuthStatus.NOT_AUTHENTICATED,
   initialized: false,
   jwt: InitialJwt,
   idToken: InitialIdToken,
+  isPrivatePath: false,
 };
 
 const AuthContext = React.createContext(InitialAuth);

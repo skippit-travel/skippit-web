@@ -1,8 +1,0 @@
-const AuthStatus = {
-  EXPIRED: 'EXPIRED',
-  SIGNED_OUT: 'SIGNED_OUT',
-  AUTHENTICATED: 'AUTHENTICATED',
-  NOT_AUTHENTICATED: 'NOT_AUTHENTICATED',
-};
-
-export default AuthStatus;

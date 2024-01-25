@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import AuthStatus from 'auth/AuthStatus';
 import { AuthUtils, AuthService } from 'auth';
 import { InitialAuth } from 'auth/AuthContext';
 import { refreshToken } from 'auth/auth-actions';
@@ -23,7 +22,7 @@ export default function useInitializeAuth() {
       if (event.key === 'logout') {
         // We only logout with status AuthStatus.SIGNED_OUT in the active tab, where the user did the action
         // Here, where we force logout in other tabs we use status AuthStatus.NOT_AUTHENTICATED
-        AuthUtils.logout(AuthStatus.NOT_AUTHENTICATED);
+        AuthUtils.logout();
       }
     };
     window.addEventListener('storage', syncLogout);

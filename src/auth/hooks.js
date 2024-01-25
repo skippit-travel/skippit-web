@@ -1,14 +1,14 @@
 import { useContext } from 'react';
-import AuthStatus from 'auth/AuthStatus';
+import AuthUtils from "auth/AuthUtils";
 import AuthContext from 'auth/AuthContext';
 
 export function useAuthenticated() {
   const context = useContext(AuthContext);
   return {
     ...context.jwt,
-    status: context.status,
     initialized: context.initialized,
-    isAuthenticated: AuthStatus.AUTHENTICATED === context.status,
+    isAuthenticated: (context.jwt?.accessToken && !AuthUtils.isTokenExpired()) || false,
+    isPrivatePath: context.isPrivatePath,
   };
 }
 

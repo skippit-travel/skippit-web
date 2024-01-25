@@ -1,6 +1,5 @@
 import axios from 'axios';
 import Globals from 'utils/Globals';
-import AuthStatus from 'auth/AuthStatus';
 import AuthResponse from 'auth/AuthResponse';
 import { AuthUtils, refreshToken } from './index';
 import { getInterceptorData } from 'utils/axios-utils';
@@ -64,22 +63,22 @@ export function setupAuthenticationInterceptor() {
       if (Globals.GRANT_TYPE_REFRESH_TOKEN === data.grant_type) {
         if (AuthResponse.REFRESH_TOKEN_NOT_FOUND === err.response.data?.error) {
           AuthUtils.refreshPromise = null;
-          AuthUtils.logout(AuthStatus.SIGNED_OUT);
+          AuthUtils.logout();
           return;
         }
         else if (AuthResponse.REFRESH_TOKEN_COOKIE_NOT_PRESENT === err.response.data?.error) {
           AuthUtils.refreshPromise = null;
-          AuthUtils.logout(AuthStatus.NOT_AUTHENTICATED);
+          AuthUtils.logout();
           return;
         }
         else if (AuthResponse.REFRESH_TOKEN_EXPIRED === err.response.data?.error) {
           AuthUtils.refreshPromise = null;
-          AuthUtils.logout(AuthStatus.EXPIRED);
+          AuthUtils.logout();
           return;
         }
 
         AuthUtils.refreshPromise = null;
-        AuthUtils.logout(AuthStatus.NOT_AUTHENTICATED);
+        AuthUtils.logout();
         return;
       }
 

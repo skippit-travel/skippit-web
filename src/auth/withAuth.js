@@ -1,7 +1,6 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
-import AuthStatus from 'auth/AuthStatus';
 import { AuthUtils, useAuthenticated } from 'auth';
 
 function withAuth(AuthComponent, permissions = []) {
@@ -10,7 +9,7 @@ function withAuth(AuthComponent, permissions = []) {
     const router = useRouter();
     const [ready, setReady] = useState(false);
     const [redirecting, setRedirecting] = useState(false);
-    const { status, initialized, isAuthenticated, authorities } = useAuthenticated();
+    const { initialized, isAuthenticated, authorities } = useAuthenticated();
 
     const isAuthorized = useMemo(() => !permissions?.length || AuthUtils.checkPermissions(authorities, permissions), [authorities]);
 
@@ -20,12 +19,12 @@ function withAuth(AuthComponent, permissions = []) {
     //
     useEffect(() => {
       // We don't want to do the checks when user initiated the logout action
-      if (AuthStatus.SIGNED_OUT === status) return;
+      if (AuthUtils.skipRedirect) return;
 
       // If not logged in, redirect to login page
       if (initialized && !isAuthenticated && router.pathname !== ROUTES.AUTH_LOGIN) {
         setRedirecting(true);
-        router.push({ pathname: ROUTES.AUTH_LOGIN, query: { ...router.query, redirect: router.pathname } });
+        router.replace({ pathname: ROUTES.AUTH_LOGIN, query: { ...router.query, redirect: router.pathname } });
       }
       // If logged in but doesn't have valid permissions, redirect to home page
       else if (initialized && !isAuthorized && router.pathname !== ROUTES.HOME) {
@@ -33,7 +32,17 @@ function withAuth(AuthComponent, permissions = []) {
         router.push({ pathname: ROUTES.HOME });
       }
       if (initialized) setReady(true);
-    }, [status, initialized, isAuthenticated, isAuthorized, router]);
+    }, [initialized, isAuthenticated, isAuthorized, router]);
+
+    //
+    // Keep track of private paths
+    //
+    useEffect(() => {
+      AuthUtils.setPrivatePath(true);
+      return () => {
+        AuthUtils.setPrivatePath(false);
+      }
+    }, []);
 
     if (!ready || redirecting) return null;
     return (
