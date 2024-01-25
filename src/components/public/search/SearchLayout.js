@@ -25,6 +25,12 @@ const AsideSC = styled.aside`
     width: 300px;
   `};
 `;
+const FiltersSC = styled.div`
+  ${({ theme }) => theme.media.laptop`
+    width: 300px;
+    position: fixed;
+  `};
+`;
 const DateRangeFieldSC = styled.div`
   margin-bottom: ${props => props.theme.space.small};
 `;
@@ -47,72 +53,74 @@ const SearchLayout = ({ children }) => {
     <LayoutDefault>
       <SearchContainerSC>
         <AsideSC>
-          <Formik
-            initialValues={{
-              from: filters.from ? new Date(filters.from) : null,
-              to: filters.to ? new Date(filters.to) : null,
-              licenceTypes: filters.licenceTypes || [],
-              locations: filters.locations || [],
-              languages: filters.languages || [],
-            }}
-            onSubmit={onSearch}
-            enableReinitialize
-          >
-            {
-              () => (
-                <Form>
-                  <DateRangeFieldSC>
-                    <DateRangeField
-                      startName="from"
-                      endName="to"
-                      startLabel={t('public.search.filters.check-in')}
-                      endLabel={t('public.search.filters.check-out')}
-                      disablePast
-                      open={isDateOpen}
-                      onOpen={() => setDateOpen(true)}
-                      onClose={() => setDateOpen(false)}
-                    />
-                  </DateRangeFieldSC>
-                  {
-                    options?.locations?.length > 0 && (
-                      <SelectFieldSC
-                        name="locations"
-                        label={t('public.search.filters.location')}
-                        options={options.locations}
+          <FiltersSC>
+            <Formik
+              initialValues={{
+                from: filters.from ? new Date(filters.from) : null,
+                to: filters.to ? new Date(filters.to) : null,
+                licenceTypes: filters.licenceTypes || [],
+                locations: filters.locations || [],
+                languages: filters.languages || [],
+              }}
+              onSubmit={onSearch}
+              enableReinitialize
+            >
+              {
+                () => (
+                  <Form>
+                    <DateRangeFieldSC>
+                      <DateRangeField
+                        startName="from"
+                        endName="to"
+                        startLabel={t('public.search.filters.check-in')}
+                        endLabel={t('public.search.filters.check-out')}
+                        disablePast
+                        open={isDateOpen}
+                        onOpen={() => setDateOpen(true)}
+                        onClose={() => setDateOpen(false)}
                       />
-                    )
-                  }
-                  {
-                    options?.licenceTypes?.length > 0 && (
-                      <SelectFieldSC
-                        multiple
-                        name="licenceTypes"
-                        label={t('public.search.filters.licence-type')}
-                        options={options.licenceTypes}
-                      />
-                    )
-                  }
-                  {
-                    options?.languages?.length > 0 && (
-                      <SelectFieldSC
-                        multiple
-                        name="languages"
-                        label={t('public.search.filters.languages')}
-                        options={options.languages}
-                      />
-                    )
-                  }
-                  <UpdateSC
-                    type="submit"
-                    color="primary"
-                    variant="contained"
-                  >
-                    {t('search.filters.submit')}
-                  </UpdateSC>
-                </Form>
-              )
-            }
-          </Formik>
+                    </DateRangeFieldSC>
+                    {
+                      options?.locations?.length > 0 && (
+                        <SelectFieldSC
+                          name="locations"
+                          label={t('public.search.filters.location')}
+                          options={options.locations}
+                        />
+                      )
+                    }
+                    {
+                      options?.licenceTypes?.length > 0 && (
+                        <SelectFieldSC
+                          multiple
+                          name="licenceTypes"
+                          label={t('public.search.filters.licence-type')}
+                          options={options.licenceTypes}
+                        />
+                      )
+                    }
+                    {
+                      options?.languages?.length > 0 && (
+                        <SelectFieldSC
+                          multiple
+                          name="languages"
+                          label={t('public.search.filters.languages')}
+                          options={options.languages}
+                        />
+                      )
+                    }
+                    <UpdateSC
+                      type="submit"
+                      color="primary"
+                      variant="contained"
+                    >
+                      {t('search.filters.submit')}
+                    </UpdateSC>
+                  </Form>
+                )
+              }
+            </Formik>
+          </FiltersSC>
         </AsideSC>
 
         { children }

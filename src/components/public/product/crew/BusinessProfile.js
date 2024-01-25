@@ -157,7 +157,7 @@ const DownloadCVSC = styled.a`
 const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, onBook, t }) => {
   const router = useRouter();
   // const layout = router.query.layout ?? '1';
-  const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change out mind later on.
+  const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change our mind later on.
   const images = profile?.galleryPhotos
     ?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
     // ?.map(image => image.medium) ?? [];
