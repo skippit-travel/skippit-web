@@ -58,7 +58,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
               required
               onChange={e => setFieldValue('company', { id: e.target.value })}
             />
-            <DividerSC>or</DividerSC>
+            <DividerSC>{t('listing.crew.company.or')}</DividerSC>
           </>
         )
       }
@@ -70,13 +70,13 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
             style={{ width: '100%' }}
             onClick={() => setFieldValue('company', CompanyInitialValues)}
           >
-            Add new
+            {t('listing.crew.company.new.button')}
           </Button>
         )
       }
       {
         selectActive && formActive && (
-          <Typography variant="h4" sx={{ textAlign: 'center' }}>{t('listing.crew.company.new')}</Typography>
+          <Typography variant="h4" sx={{ textAlign: 'center' }}>{t('listing.crew.company.new.title')}</Typography>
         )
       }
       {

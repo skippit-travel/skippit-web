@@ -338,7 +338,9 @@ export default {
 
   // Company Step
   'listing.crew.company': 'Select company',
-  'listing.crew.company.new': 'Adding new company',
+  'listing.crew.company.or': 'or',
+  'listing.crew.company.new.button': 'Adding new company',
+  'listing.crew.company.new.title': 'Adding new company',
   'listing.crew.company.name.title': 'Company Name',
   'listing.crew.company.name.description': 'Please enter in registered name the official name of the company. In the brand name enter how you would like the name to be displayed on the website',
   'listing.crew.company.registeredName': 'Registered name',
