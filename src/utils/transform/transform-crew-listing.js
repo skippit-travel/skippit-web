@@ -2,7 +2,7 @@ import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
-import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 
 const InitialPhone = {
@@ -60,6 +60,6 @@ export default function transformCrewListing(data, getIds = true, t) {
     ) ?? [],
     userPhoto: transformImage(data.userPhoto),
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
-    company: transformCompanyDetails(data.company) ?? CompanyInitialValues,
+    company: transformCompanyDetails(data.company) ?? CompanyEmpty,
   };
 }

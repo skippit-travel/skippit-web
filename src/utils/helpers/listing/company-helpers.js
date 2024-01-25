@@ -2,6 +2,11 @@ import { Backend, ajaxService } from 'actions';
 import Status from 'utils/vars/commons/Status';
 import { isPhoneValid } from 'utils/helpers/phone-helpers';
 
+export const CompanyEmpty = {
+  id: '',
+  status: undefined,
+};
+
 export const CompanyInitialValues = {
   id: '',
   status: Status.DRAFT,

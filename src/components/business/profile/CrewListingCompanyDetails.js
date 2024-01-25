@@ -5,8 +5,8 @@ import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
 import {SelectField} from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
-import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
+import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import styled from 'styled-components';
 
 const DividerSC = styled.span`
@@ -32,13 +32,17 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   const { t } = useI18n();
   const { values, setFieldValue } = useFormikContext();
 
-  const selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? CompanyInitialValues;
+  let selectedCompany = CompanyEmpty;
+  if (values.company.id) selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? (CompanyEmpty);
+  else if (values.company.status) selectedCompany = values.company;
+
   const selectActive = !!companies.length && (!selectedCompany.id || selectedCompany.id === '' || Status.ACTIVE === selectedCompany.status);
   const formActive = (
     (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
     Status.DRAFT === selectedCompany.status
   );
 
+  if (!values.id || values.id === '') return null;
   return (
     <div>
       {
@@ -52,6 +56,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
               valueProp="id"
               labelProp="registeredName"
               required
+              onChange={e => setFieldValue('company', { id: e.target.value })}
             />
             <DividerSC>or</DividerSC>
           </>

@@ -1,6 +1,6 @@
 import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
-import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 
 export const ProfileListingSteps = {
   [CrewStep.STEP_1]: {
@@ -82,7 +82,7 @@ export const CrewInitialValues = {
   licenceTypes: [],
   qualifications: [],
 
-  company: CompanyInitialValues
+  company: CompanyEmpty,
 };
 
 export function getValidate(step) {
