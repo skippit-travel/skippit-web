@@ -2,6 +2,7 @@ import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import LockIcon from '@mui/icons-material/Lock';
+import CloseIcon from '@mui/icons-material/Close';
 import EventIcon from '@mui/icons-material/Event';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListAltIcon from '@mui/icons-material/ListAlt';
@@ -29,6 +30,7 @@ export {
   AddIcon,
   EditIcon,
   LockIcon,
+  CloseIcon,
   EventIcon,
   DeleteIcon,
   ListAltIcon,

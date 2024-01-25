@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
 import { SIZE, getImageUrl } from 'utils/media-utils';
-import CloseIcon from '@mui/icons-material/Close';
-import AddIcon from '@mui/icons-material/AddCircleOutline';
+import { AddIcon, CloseIcon } from 'components/general/icons';
 import styled from 'styled-components';
 
 const GallerySC = styled.div`
@@ -56,7 +56,8 @@ const DeleteIconSC = styled(CloseIcon)`
   }
 `;
 
-const UploadGallery = ({ values, onUpload, onDelete, disableEditing, t }) => {
+const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) => {
+  const { t } = useI18n();
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: {
       'image/jpeg': ['.jpg', '.jpeg'],
@@ -105,11 +106,6 @@ UploadGallery.propTypes = {
   onUpload: PropTypes.func.isRequired,
   onDelete: PropTypes.func.isRequired,
   disableEditing: PropTypes.bool,
-  t: PropTypes.func.isRequired,
-};
-
-UploadGallery.defaultProps = {
-  disableEditing: false,
 };
 
 export default UploadGallery;

@@ -1,8 +1,9 @@
+import { useCallback } from 'react';
 import { Backend, ajaxService } from 'actions';
 import { extractExif } from 'utils/media-utils';
 
 export default function useUpload() {
-  function onUpload({ uploadType, files }) {
+  const onUpload = useCallback(({ uploadType, files }) => {
     return files.map(file => {
       return extractExif(file)
         .then(exif => {
@@ -21,11 +22,11 @@ export default function useUpload() {
           return ajaxService.post(Backend.MEDIA, formData, config);
         });
     });
-  }
+  }, []);
 
-  function onDelete(id) {
+  const onDelete = useCallback(id => {
     return ajaxService.delete(Backend.MEDIA, id);
-  }
+  }, []);
 
   return {
     onUpload,

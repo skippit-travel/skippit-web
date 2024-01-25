@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import { useState, useEffect } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext, getIn } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
@@ -21,31 +21,34 @@ const BioFieldSC = styled(TextField)`
 
 const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete }) => {
   const { t } = useI18n();
+  const initialized = useRef(false);
   const { values, errors, touched, setFieldValue } = useFormikContext();
-  const [images, setImages] = useState(values.galleryPhotos);
+  const [images, setImages] = useState([]);
 
+  // Initialized the gallery photos
   useEffect(() => {
-    if (values.galleryPhotos.length) {
+    if (!initialized.current && !images.length && values.galleryPhotos.length) {
       setImages(values.galleryPhotos);
+      initialized.current = true;
     }
-  }, [values.galleryPhotos]);
+  }, [images, values.galleryPhotos]);
 
   useEffect(() => {
     setFieldValue('galleryPhotos', images);
   }, [images, setFieldValue]);
 
-  function onDropImage(acceptedFiles, rejectedFiles, event) {
+  const onDropImage = useCallback((acceptedFiles, rejectedFiles, event) => {
     return onUpload({
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setImages(state => [...state, res.data])));
-  }
+  }, [onUpload]);
 
-  function onDeleteImage(id) {
+  const onDeleteImage = useCallback(id => {
     onDelete(id)
       .then(() => setImages(state => state.filter(image => image.id !== id)));
-  }
+  }, [onDelete]);
 
   return (
     <>
@@ -85,7 +88,6 @@ const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto,
           values={values.galleryPhotos}
           onUpload={onDropImage}
           onDelete={onDeleteImage}
-          t={t}
         />
         {getIn(errors, 'galleryPhotos') && getIn(touched, 'galleryPhotos') && <ErrorMessageSC>{t(errors.galleryPhotos)}</ErrorMessageSC>}
       </ListingSection>

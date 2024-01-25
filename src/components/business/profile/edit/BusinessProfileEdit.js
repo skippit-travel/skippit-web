@@ -5,10 +5,10 @@ import { UploadType } from 'utils/vars/commons/file-vars';
 import Link from 'components/general/link/Link';
 import TextInput from 'components/general/inputs/TextInput';
 import PhoneInput from 'components/general/inputs/PhoneInput';
-import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import Typography from 'components/general/typography/Typography';
-import EditSection from 'components/business/profile/edit/EditSection';
 import UploadGallery from 'components/general/photo/UploadGallery';
+import EditSection from 'components/business/profile/edit/EditSection';
+import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import AutocompleteEdit from 'components/business/profile/edit/AutocompleteEdit';
 import styled from 'styled-components';
 
@@ -102,7 +102,6 @@ const BusinessProfileEdit = ({
           onUpload={onDropImageLocal}
           onDelete={onDeleteImageLocal}
           disableEditing={editing !== 'photos'}
-          t={t}
         />
       </EditSection>
       <EditSection
