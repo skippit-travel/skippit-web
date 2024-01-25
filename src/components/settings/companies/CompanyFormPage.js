@@ -61,22 +61,26 @@ const CompanyFormPage = () => {
           onSubmit={onSubmit}
           enableReinitialize
         >
-          <Form>
-            <CompanyFormFields
-              countries={countries}
-              onUploadLogo={onUploadLogo}
-              onDeleteLogo={onDeleteLogo}
-            />
-            <ButtonsSC>
-              <BackLinkSC href={ROUTES.SETTINGS_COMPANIES}>
-                <NavigateBeforeIcon />
-                {t('general.navigate.back')}
-              </BackLinkSC>
-              <Button type="submit" color="primary" variant="contained">
-                {t('settings.company.submit')}
-              </Button>
-            </ButtonsSC>
-          </Form>
+          {
+            ({ setFieldValue }) => (
+              <Form>
+                <CompanyFormFields
+                  countries={countries}
+                  onUploadLogo={onUploadLogo(setFieldValue)}
+                  onDeleteLogo={onDeleteLogo(setFieldValue)}
+                />
+                <ButtonsSC>
+                  <BackLinkSC href={ROUTES.SETTINGS_COMPANIES}>
+                    <NavigateBeforeIcon />
+                    {t('general.navigate.back')}
+                  </BackLinkSC>
+                  <Button type="submit" color="primary" variant="contained">
+                    {t('settings.company.submit')}
+                  </Button>
+                </ButtonsSC>
+              </Form>
+            )
+          }
         </Formik>
       </ContainerSC>
     </LayoutDefault>
