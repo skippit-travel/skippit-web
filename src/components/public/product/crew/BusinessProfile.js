@@ -7,11 +7,12 @@ import OfferShape from 'utils/shapes/OfferShape';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UserInfoShape } from 'utils/shapes/UserInfoShape';
-import AttachFileIcon from '@mui/icons-material/AttachFile';
+import { ProfileListingSteps } from 'utils/helpers/listing/crew-helpers';
 import Link from 'components/general/link/Link';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
 import Divider from 'components/general/Divider';
+import { AttachFileIcon } from 'components/general/icons';
 import Typography from 'components/general/typography/Typography';
 import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
@@ -22,7 +23,9 @@ import BusinessProfileCheckAvailabilityMobile from 'components/public/product/cr
 import styled from 'styled-components';
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
-const userPlaceholder = '/img/user-placeholder-160.png';
+const EditListingUrl = Object.values(ProfileListingSteps)
+  .filter(step => step.isFirst)[0]
+  .path;
 
 const LayoutLinkSC = styled(Link)`
   ${({ theme }) => theme.media.laptop`
@@ -209,7 +212,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
                   <InfoItemSC>15 Completed trips</InfoItemSC>
                   {
                     userInfo?.isViewerProfileOwner && (
-                      <EditLinkSC href="/business/profile/edit">
+                      <EditLinkSC href={EditListingUrl}>
                         {t('public.profile.edit')}
                       </EditLinkSC>
                     )

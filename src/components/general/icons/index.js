@@ -8,6 +8,7 @@ import ListAltIcon from '@mui/icons-material/ListAlt';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
@@ -34,6 +35,7 @@ export {
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,
+  AttachFileIcon,
   AccountBoxIcon,
   CreditCardIcon,
   PhotoCameraIcon,
