@@ -2,9 +2,9 @@ import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import Button from 'components/general/button/Button';
-import {useSearchFilters, useSearch, useSearchOptions} from 'components/public/search/search-hooks';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { DateRangeField, SelectField } from 'components/general/fields';
+import { useSearch, useSearchOptions, useSearchFilters } from 'components/public/search/search-hooks';
 import styled from 'styled-components';
 
 const SearchContainerSC = styled.div`
@@ -76,7 +76,6 @@ const SearchLayout = ({ children }) => {
                   {
                     options?.locations?.length > 0 && (
                       <SelectFieldSC
-                        multiple
                         name="locations"
                         label={t('public.search.filters.location')}
                         options={options.locations}
