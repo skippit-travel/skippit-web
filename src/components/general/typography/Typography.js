@@ -4,8 +4,15 @@ import MuiTypography from '@mui/material/Typography';
 import styled from 'styled-components';
 
 const TypographySC = styled(MuiTypography)`
+  &.MuiTypography-h3 {
+    font-weight: 500;
+    font-size: ${props => props.theme.font.size.large};
+  }
   &.MuiTypography-h4 {
     margin: 0.5em 0;
+  }
+  &.MuiTypography-h6 {
+    font-size: ${props => props.theme.font.size.small};
   }
   span {
     margin: 0 auto;

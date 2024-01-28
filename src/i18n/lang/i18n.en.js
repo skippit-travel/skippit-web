@@ -1,5 +1,7 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import CrewListingCompanyPreviewItem from "../../components/business/profile/CrewListingCompanyPreviewItem";
+import CrewListingCompanyPreview from "../../components/business/profile/CrewListingCompanyPreview";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -364,6 +366,20 @@ export default {
   'listing.crew.company.directorName.description': '',
   'listing.crew.company.logo.title': 'Logo',
   'listing.crew.company.logo.description': '',
+  // Company preview
+  'CrewListingCompanyPreview.title': 'Preview company details (%{company})',
+  'CrewListingCompanyPreview.registeredName': 'Registered name',
+  'CrewListingCompanyPreview.brandName': 'Brand name',
+  'CrewListingCompanyPreview.country': 'Country',
+  'CrewListingCompanyPreview.city': 'City',
+  'CrewListingCompanyPreview.state': 'State',
+  'CrewListingCompanyPreview.zip': 'Zip code',
+  'CrewListingCompanyPreview.address': 'Address',
+  'CrewListingCompanyPreview.phone': 'Phone',
+  'CrewListingCompanyPreview.email': 'Email',
+  'CrewListingCompanyPreview.vatCode': 'Vat code',
+  'CrewListingCompanyPreview.vatNumber': 'Vat number',
+  'CrewListingCompanyPreview.directorName': 'Director name',
 
   // ID Modal
   'listing.crew.identity.card.title': 'Upload Identity Card image',

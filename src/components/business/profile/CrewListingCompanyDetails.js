@@ -7,7 +7,9 @@ import Button from 'components/general/button';
 import { SelectField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
+import transformCompanyDetails from 'utils/transform/transform-company-details';
 import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import CrewListingCompanyPreview from 'components/business/profile/CrewListingCompanyPreview';
 import CrewListingIdentityCardModal from 'components/business/profile/CrewListingIdentityCardModal';
 import styled from 'styled-components';
 
@@ -28,6 +30,9 @@ const DividerSC = styled.span`
         margin-left: 10px;
         border-bottom: 1px solid ${props => props.theme.border.color.primary};
     }
+`;
+const CrewListingCompanyPreviewSC = styled(CrewListingCompanyPreview)`
+    margin-top: ${props => props.theme.space.medium};
 `;
 
 const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }) => {
@@ -100,6 +105,11 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
             onUploadLogo={onUploadLogo}
             onDeleteLogo={onDeleteLogo}
           />
+        )
+      }
+      {
+        !!selectedCompany.id && (
+          <CrewListingCompanyPreviewSC company={transformCompanyDetails(selectedCompany)} />
         )
       }
       <CrewListingIdentityCardModal
