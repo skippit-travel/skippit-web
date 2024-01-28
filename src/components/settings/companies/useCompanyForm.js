@@ -12,7 +12,7 @@ export default function useCompanyForm(id) {
   const router = useRouter();
   const [countries, setCountries] = useState([]);
   const [company, setCompany] = useState(CompanyInitialValues);
-  const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo(company.id);
+  const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
 
   const onSubmit = useCallback(async values => {
     try {

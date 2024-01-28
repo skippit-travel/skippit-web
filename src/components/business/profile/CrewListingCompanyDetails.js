@@ -1,12 +1,13 @@
 import PropTypes from 'prop-types';
+import { useState, useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
 import Status from 'utils/vars/commons/Status';
-import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import Button from 'components/general/button';
 import { SelectField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
+import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import CrewListingIdentityCardModal from 'components/business/profile/CrewListingIdentityCardModal';
 import styled from 'styled-components';
 
@@ -31,17 +32,28 @@ const DividerSC = styled.span`
 
 const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }) => {
   const { t } = useI18n();
+  const [isNew, setIsNew] = useState(false);
   const { values, setFieldValue } = useFormikContext();
 
   let selectedCompany = CompanyEmpty;
-  if (values.company.id) selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? (CompanyEmpty);
+  if (values.company.id) selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? CompanyEmpty;
   else if (values.company.status) selectedCompany = values.company;
 
-  const selectActive = !!companies.length && (!selectedCompany.id || selectedCompany.id === '' || Status.ACTIVE === selectedCompany.status);
+  const selectActive = !!companies.length;
   const formActive = (
     (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
-    Status.DRAFT === selectedCompany.status
+    (Status.DRAFT === selectedCompany.status && selectedCompany.id) ||
+    isNew
   );
+
+  const onCompanySelect = useCallback(e => {
+    const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
+    setIsNew(false);
+    setFieldValue("company", selected.status === Status.ACTIVE
+      ? { id: e.target.value }
+      : { ...CompanyInitialValues, ...selected }
+    );
+  }, [companies, setFieldValue]);
 
   if (!values.id || values.id === '') return null;
   return (
@@ -54,10 +66,8 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
               label={t('listing.crew.company')}
               variant="outlined"
               options={companies}
-              valueProp="id"
-              labelProp="registeredName"
+              onChange={onCompanySelect}
               required
-              onChange={e => setFieldValue('company', { id: e.target.value })}
             />
             <DividerSC>{t('listing.crew.company.or')}</DividerSC>
           </>
@@ -69,7 +79,10 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
             type="button"
             variant="outlined"
             style={{ width: '100%' }}
-            onClick={() => setFieldValue('company', CompanyInitialValues)}
+            onClick={() => {
+              setIsNew(true);
+              setFieldValue('company', CompanyInitialValues);
+            }}
           >
             {t('listing.crew.company.new.button')}
           </Button>

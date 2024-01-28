@@ -62,12 +62,12 @@ const CompanyFormPage = () => {
           enableReinitialize
         >
           {
-            ({ setFieldValue }) => (
+            ({ values, setFieldValue }) => (
               <Form>
                 <CompanyFormFields
                   countries={countries}
-                  onUploadLogo={onUploadLogo(setFieldValue)}
-                  onDeleteLogo={onDeleteLogo(setFieldValue)}
+                  onUploadLogo={onUploadLogo(values.company?.id, null, setFieldValue)}
+                  onDeleteLogo={onDeleteLogo(values.company?.id, setFieldValue)}
                 />
                 <ButtonsSC>
                   <BackLinkSC href={ROUTES.SETTINGS_COMPANIES}>

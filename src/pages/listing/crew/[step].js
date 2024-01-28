@@ -25,20 +25,32 @@ function initializeTouched(errors = {}) {
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const { onUpload, onDelete } = useUpload();
-  const { errors, commons, companies, crew, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, draftSave, submit, identityCard } = useCrewListing();
+  const {
+    errors,
+    commons,
+    companies,
+    crew,
+    onUploadUserPhoto,
+    onDeleteUserPhoto,
+    onAddQualification,
+    draftSave,
+    submit,
+    identityCard
+  } = useCrewListing();
   const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
-  const { steps, currentStep, onDraftSave } = useListing({
+  const { steps, currentStep, onDraftSave, onSubmit } = useListing({
     steps: ProfileListingSteps,
     draftSave,
+    submit,
   });
   return (
     <Formik
       initialValues={crew}
-      onSubmit={submit}
+      onSubmit={onSubmit}
       validate={getValidate(currentStep)}
-      enableReinitialize
       initialErrors={errors?.[currentStep]}
       initialTouched={initializeTouched(errors?.[currentStep])}
+      enableReinitialize
     >
       {
         ({ values, touched, setFieldValue }) => (
@@ -86,8 +98,8 @@ const BusinessProfileListingPage = () => {
                   <CrewListingCompanyDetails
                     companies={companies}
                     countries={commons.countries}
-                    onUploadLogo={onUploadCompanyLogo(setFieldValue)}
-                    onDeleteLogo={onDeleteCompanyLogo(setFieldValue)}
+                    onUploadLogo={onUploadCompanyLogo(values.company?.id, values.id, setFieldValue)}
+                    onDeleteLogo={onDeleteCompanyLogo(values.company?.id, setFieldValue)}
                     identityCard={identityCard}
                   />
                 )

@@ -4,15 +4,14 @@ import { Backend, ajaxService } from 'actions';
 import useUpload from 'hooks/file/useUpload';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import Status from 'utils/vars/commons/Status';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
 import transformCommons from 'utils/transform/commons/transform-commons';
-import transformCrewListing, { transformQualification } from 'utils/transform/transform-crew-listing';
 import { CrewInitialValues, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
+import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
 
 function transformListingErrors(errors, product) {
   const errorsTransformed = {}
@@ -75,11 +74,11 @@ export default function useCrewListing(getIds = true) {
   //
   // Draft save
   //
-  const draftSave = useCallback((values, navigation = null) => {
+  const draftSave = useCallback(values => {
     return ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values))
       .then(res => {
         if (isMounted.current) {
-          setCrew(state => ({ ...state, ...values }));
+          setCrew(state => ({ ...state, ...values, id: res.data.values.id }));
           setErrors(res.data.errors);
         }
       });
@@ -107,17 +106,19 @@ export default function useCrewListing(getIds = true) {
   //
   // Update identity card errors
   //
-  const updateIdentityCardErrors = useCallback(values => {
-    const _identityCardErrors = validateIdentityCard(values);
-    setIdentityCardErrors(_identityCardErrors);
-    return Object.keys(_identityCardErrors).length;
+  const updateIdentityCardErrors = useCallback(errors => {
+    setIdentityCardErrors(state => ({ ...state, ...errors }));
   }, []);
 
   //
   // On upload identity card images
   //
   const onUploadIdentityCard = useCallback(async values => {
-    if (updateIdentityCardErrors(values)) return;
+    const _identityCardErrors = validateIdentityCard(values);
+    if (Object.keys(_identityCardErrors).length) {
+      setIdentityCardErrors(_identityCardErrors);
+      return;
+    }
 
     const config = {
       headers: {
@@ -141,7 +142,7 @@ export default function useCrewListing(getIds = true) {
           setErrors(err.response.data);
         }
       });
-  }, [router, updateIdentityCardErrors]);
+  }, [router]);
 
   //
   // Load on mount
@@ -149,8 +150,8 @@ export default function useCrewListing(getIds = true) {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS)
       .then(res => setCommons(transformCommons(res.data, t)));
-    ajaxService.get(Backend.SETTINGS_COMPANIES, { status: Status.ACTIVE })
-      .then(res => setCompanies(res.data));
+    ajaxService.get(Backend.SETTINGS_COMPANIES)
+      .then(res => setCompanies(transformCrewListingCompanies(res.data)));
     ajaxService.get(Backend.BUSINESS_LISTING_CREW)
       .then(res => {
         res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));

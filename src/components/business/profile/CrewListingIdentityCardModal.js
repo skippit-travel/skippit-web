@@ -30,6 +30,8 @@ const CrewListingIdentityCardModal = ({ isOpen, errors, updateErrors, handleClos
 
   const _handleClose = useCallback((event, reason) => {
     if (reason === "backdropClick" || reason === "escapeKeyDown") return;
+    setIdFront(undefined);
+    setIdBack(undefined);
     handleClose();
   }, [handleClose]);
 
@@ -42,19 +44,13 @@ const CrewListingIdentityCardModal = ({ isOpen, errors, updateErrors, handleClos
 
   const updateFront = useCallback(file => {
     setIdFront(file);
-    updateErrors({
-      front: file,
-      back: idBack
-    });
-  }, [idBack, updateErrors]);
+    updateErrors({ front: undefined });
+  }, [updateErrors]);
 
   const updateBack = useCallback(file => {
     setIdBack(file);
-    updateErrors({
-      front: idFront,
-      back: file
-    });
-  }, [idFront, updateErrors]);
+    updateErrors({ back: undefined });
+  }, [updateErrors]);
 
   return (
     <Modal visible={isOpen} handleClose={_handleClose}>

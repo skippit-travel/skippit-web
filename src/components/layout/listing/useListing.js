@@ -18,7 +18,7 @@ function getLastVisitedStep(values, steps, currentStep, navigation, redirectStep
     : values.step;
 }
 
-export default function useListing({ steps, draftSave }) {
+export default function useListing({ steps, draftSave, submit }) {
   const router = useRouter();
   const { authorities } = useAuthenticated();
   const currentStep = useMemo(() => Object.keys(steps).filter(stepKey => steps[stepKey].path === router.asPath)[0], [steps, router.asPath]);
@@ -33,7 +33,7 @@ export default function useListing({ steps, draftSave }) {
     return draftSave({
       ...values,
       ...(lastVisitedStep ? { step: lastVisitedStep } : {})
-    }, navigation)
+    })
       .then(() => {
 
         // If user does not have BUSINESS authority refresh the token,
@@ -54,9 +54,21 @@ export default function useListing({ steps, draftSave }) {
       });
   }, [router, steps, currentStep, authorities, draftSave]);
 
+  //
+  // On submit
+  //
+  const onSubmit = useCallback(values => {
+    const step = Object.keys(steps)
+      .filter(stepKey => steps[stepKey].isLast)
+      ?.[0];
+
+    return submit({ ...values, step });
+  }, [steps, submit]);
+
   return {
     steps,
     currentStep,
-    onDraftSave
+    onDraftSave,
+    onSubmit
   }
 }
