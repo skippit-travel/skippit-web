@@ -1,34 +1,18 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import { ajaxService, Backend } from 'actions';
-import useI18n from 'i18n/useI18n';
+import { Backend, ajaxService } from 'actions';
 import useUpload from 'hooks/file/useUpload';
+import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
-import { getFormData } from 'utils/media-utils';
-import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
+import { extractExif, getFormData } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
-import { CrewInitialValues } from 'utils/helpers/listing/crew-helpers';
 import transformCommons from 'utils/transform/commons/transform-commons';
 import transformCrewListing, { transformQualification } from 'utils/transform/transform-crew-listing';
-
-function transformValues(values) {
-  return {
-    ...values,
-    qualifications: values.qualifications?.map(assoc => ({
-      id: assoc.id,
-      other: assoc.other,
-      qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
-    })),
-    languages: values.languages?.map(id => ({ id })),
-    areaGroups: values.areaGroups?.map(id => ({ id })),
-    tags: values.tags?.map(id => ({ id })),
-    company: CrewStep.STEP_4 === values.step ? values.company : undefined,
-  };
-}
+import { CrewInitialValues, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 
 function transformListingErrors(errors, product) {
   const errorsTransformed = {}
@@ -50,6 +34,8 @@ export default function useCrewListing(getIds = true) {
   const [companies, setCompanies] = useState([]);
   const [crew, setCrew] = useState(CrewInitialValues);
   const { onUpload, onDelete } = useUpload();
+  const [isIdentityCardModalOpen, setIsIdentityCardModalOpen] = useState(false);
+  const [identityCardErrors, setIdentityCardErrors] = useState({});
 
   //
   // User Photo
@@ -94,7 +80,6 @@ export default function useCrewListing(getIds = true) {
       .then(res => {
         if (isMounted.current) {
           setCrew(state => ({ ...state, ...values }));
-          // setErrors(translateErrors(res.data.errors, t));
           setErrors(res.data.errors);
         }
       });
@@ -103,20 +88,60 @@ export default function useCrewListing(getIds = true) {
   //
   // On step submit
   //
-  const submit = useCallback(values => {
-    return ajaxService.post(Backend.BUSINESS_LISTING_CREW, transformValues(values))
-      .then(() => {
-        if (isMounted.current) {
-          setCrew(state => ({ ...state, ...values }));
-        }
-        router.push(ROUTES.LISTINGS);
-      })
+  const submit = useCallback(async values => {
+    try {
+      const res = await ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values));
+      if (isMounted.current) {
+        if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
+        else setErrors(res.data.errors);
+      }
+    }
+    catch (e) {}
+  }, []);
+
+  //
+  // On close ID modal
+  //
+  const closeIdentityCardModal = useCallback(() => setIsIdentityCardModalOpen(false), []);
+
+  //
+  // Update identity card errors
+  //
+  const updateIdentityCardErrors = useCallback(values => {
+    const _identityCardErrors = validateIdentityCard(values);
+    setIdentityCardErrors(_identityCardErrors);
+    return Object.keys(_identityCardErrors).length;
+  }, []);
+
+  //
+  // On upload identity card images
+  //
+  const onUploadIdentityCard = useCallback(async values => {
+    if (updateIdentityCardErrors(values)) return;
+
+    const config = {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    };
+
+    const exifFront = await extractExif(values.front);
+    const exifBack = await extractExif(values.back);
+
+    const formData = new FormData();
+    formData.append('frontFile', values.front);
+    formData.append('frontMeta', JSON.stringify({ orientation: exifFront.orientation }));
+    formData.append('backFile', values.back);
+    formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
+
+    return ajaxService.post(Backend.BUSINESS_LISTING_CREW, formData, config)
+      .then(() => router.push(ROUTES.LISTINGS))
       .catch(err => {
-        if (err.response.status === HttpResponseCode.NOT_ACCEPTABLE) {
+        if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(err.response.data);
         }
       });
-  }, [router]);
+  }, [router, updateIdentityCardErrors]);
 
   //
   // Load on mount
@@ -146,5 +171,12 @@ export default function useCrewListing(getIds = true) {
     onAddQualification,
     draftSave,
     submit,
+    identityCard: {
+      isIdentityCardModalOpen,
+      identityCardErrors,
+      updateIdentityCardErrors,
+      closeIdentityCardModal,
+      onUploadIdentityCard,
+    }
   };
 }

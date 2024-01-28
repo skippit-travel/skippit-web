@@ -2,11 +2,12 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
 import Status from 'utils/vars/commons/Status';
+import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import Button from 'components/general/button';
-import {SelectField} from 'components/general/fields';
+import { SelectField } from 'components/general/fields';
 import Typography from 'components/general/typography/Typography';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
-import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
+import CrewListingIdentityCardModal from 'components/business/profile/CrewListingIdentityCardModal';
 import styled from 'styled-components';
 
 const DividerSC = styled.span`
@@ -28,7 +29,7 @@ const DividerSC = styled.span`
     }
 `;
 
-const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo }) => {
+const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }) => {
   const { t } = useI18n();
   const { values, setFieldValue } = useFormikContext();
 
@@ -88,6 +89,13 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
           />
         )
       }
+      <CrewListingIdentityCardModal
+        isOpen={identityCard.isIdentityCardModalOpen}
+        errors={identityCard.identityCardErrors}
+        updateErrors={identityCard.updateIdentityCardErrors}
+        handleClose={identityCard.closeIdentityCardModal}
+        onSubmit={identityCard.onUploadIdentityCard}
+      />
     </div>
   );
 };
@@ -97,6 +105,13 @@ CrewListingCompanyDetails.propTypes = {
   countries: PropTypes.array.isRequired,
   onUploadLogo: PropTypes.func.isRequired,
   onDeleteLogo: PropTypes.func.isRequired,
+  identityCard: PropTypes.shape({
+    isIdentityCardModalOpen: PropTypes.bool.isRequired,
+    identityCardErrors: PropTypes.object,
+    updateIdentityCardErrors: PropTypes.func.isRequired,
+    closeIdentityCardModal: PropTypes.func.isRequired,
+    onUploadIdentityCard: PropTypes.func.isRequired,
+  })
 };
 
 export default CrewListingCompanyDetails;

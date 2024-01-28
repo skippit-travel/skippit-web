@@ -18,6 +18,7 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
@@ -46,6 +47,7 @@ export {
   CheckRoundedIcon,
   AccountCircleIcon,
   ClassOutlinedIcon,
+  BadgeOutlinedIcon,
   BusinessCenterIcon,
   EventAvailableIcon,
   NavigateBeforeIcon,

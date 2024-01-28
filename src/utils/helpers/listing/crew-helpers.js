@@ -117,3 +117,25 @@ export function getValidate(step) {
     }
   }
 }
+
+export function transformValues(values) {
+  return {
+    ...values,
+    qualifications: values.qualifications?.map(assoc => ({
+      id: assoc.id,
+      other: assoc.other,
+      qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
+    })),
+    languages: values.languages?.map(id => ({ id })),
+    areaGroups: values.areaGroups?.map(id => ({ id })),
+    tags: values.tags?.map(id => ({ id })),
+    company: CrewStep.STEP_4 === values.step ? values.company : undefined,
+  };
+}
+
+export function validateIdentityCard(values) {
+  const errors = {};
+  if (!values.front) errors.front = 'listing.crew.identity.card.front.required';
+  if (!values.back) errors.back = 'listing.crew.identity.card.back.required';
+  return errors;
+}

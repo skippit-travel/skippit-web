@@ -25,7 +25,7 @@ function initializeTouched(errors = {}) {
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const { onUpload, onDelete } = useUpload();
-  const { errors, commons, companies, crew, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, draftSave, submit } = useCrewListing();
+  const { errors, commons, companies, crew, onUploadUserPhoto, onDeleteUserPhoto, onAddQualification, draftSave, submit, identityCard } = useCrewListing();
   const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
   const { steps, currentStep, onDraftSave } = useListing({
     steps: ProfileListingSteps,
@@ -88,6 +88,7 @@ const BusinessProfileListingPage = () => {
                     countries={commons.countries}
                     onUploadLogo={onUploadCompanyLogo(setFieldValue)}
                     onDeleteLogo={onDeleteCompanyLogo(setFieldValue)}
+                    identityCard={identityCard}
                   />
                 )
               }

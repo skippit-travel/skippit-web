@@ -365,6 +365,14 @@ export default {
   'listing.crew.company.logo.title': 'Logo',
   'listing.crew.company.logo.description': '',
 
+  // ID Modal
+  'listing.crew.identity.card.title': 'Upload Identity Card image',
+  'listing.crew.identity.card.front': 'Upload an image of the front of your identity card',
+  'listing.crew.identity.card.back': 'Upload an image of the back of your identity card',
+  'listing.crew.identity.card.front.required': 'Front image of identity card is required',
+  'listing.crew.identity.card.back.required': 'Back image of identity card is required',
+  'listing.crew.identity.card.extensions': 'JPG or PNG',
+
   'business.listing.profile.licence.type.title': 'Licence Type',
   'business.listing.profile.licence.type.description': 'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
   'business.listing.profile.licence.qualifications.title': 'Licences & Qualifications',
