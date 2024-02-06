@@ -1,21 +1,18 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { Permission, withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
+import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
-import { useNotification } from 'components/general/Notification';
-import { revertAvailability, transformAvailability } from 'utils/transform/transform-availability';
+import { format, isAfterNoTime, isBeforeNoTime } from 'utils/date';
+import { transformAvailability, transformAvailabilityDates } from 'utils/transform/transform-availability';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import BusinessProfileFormAvailability from 'components/business/profile/BusinessProfileFormAvailability';
+import { useNotification } from 'components/general/Notification';
+import AvailabilityOptionsForm from 'components/general/availability/AvailabilityOptionsForm';
+import AvailabilityCalendar from 'components/general/availability/calendar/AvailabilityCalendar';
 
 const InitialValuesDefaults = {
-  // TODO: requireApproval: Hardcode it for the time being.
-  // Discuss at a later point if we want to give the option of books without requiring approval
   requireApproval: true,
   minDays: '',
   maxDays: '',
-  availabilityPeriods: [
-    { amount: '', dates: [] },
-  ],
 };
 
 const BusinessProfileListingAvailabilitiesPage = () => {
@@ -23,19 +20,43 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   const { enqueueNotification } = useNotification();
   const isMounted = useRef(true);
   const [availability, setAvailability] = useState(InitialValuesDefaults);
+  const [availabilityDates, setAvailabilityDates] = useState([]);
 
   async function fetchData() {
-    const res = await ajaxService.get(Backend.AVAILABILITIES);
+    const headers = { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone };
+    const res = await ajaxService.get(Backend.AVAILABILITIES, null, { headers });
     if (isMounted.current) {
       setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
+      setAvailabilityDates(transformAvailabilityDates(res.data.dates))
     }
   }
 
-  const onSubmit = useCallback(async values => {
-    await ajaxService.post(Backend.AVAILABILITIES, revertAvailability(values));
-    fetchData();
-    enqueueNotification("Availability saved successfully!", { variant: 'success' })
-  }, [enqueueNotification]);
+  const onSubmitAvailability = useCallback(async values => {
+    const res = await ajaxService.post(Backend.AVAILABILITIES, values);
+    setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
+    enqueueNotification(t('Availability.options.save.success'), { variant: 'success' });
+  }, [enqueueNotification, t]);
+
+  const onSubmitAvailabilityDates = useCallback(async (startDate, endDate, amount, discount) => {
+    const res = await ajaxService.post(Backend.AVAILABILITIES_DATES, null, {
+      params: {
+        startDate: format(startDate, 'yyyy-MM-dd'),
+        endDate: format(endDate, 'yyyy-MM-dd'),
+        amount: amount * 100,
+        discount
+      }
+    });
+    setAvailabilityDates(prevState => [
+      ...prevState.filter(avail => isBeforeNoTime(avail.date, startDate)),
+      ...transformAvailabilityDates(res.data),
+      ...prevState.filter(avail => isAfterNoTime(avail.date, endDate)),
+    ]);
+  }, []);
+
+  const onClearAvailabilityDates = useCallback(async () => {
+    await ajaxService.delete(Backend.AVAILABILITIES);
+    setAvailabilityDates([]);
+  }, [])
 
   useEffect(() => {
     fetchData();
@@ -46,10 +67,14 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   return (
     <LayoutDefault>
-      <BusinessProfileFormAvailability
+      <AvailabilityOptionsForm
         data={availability}
-        onSubmit={onSubmit}
-        t={t}
+        onSubmit={onSubmitAvailability}
+      />
+      <AvailabilityCalendar
+        data={availabilityDates}
+        onSubmit={onSubmitAvailabilityDates}
+        onClear={onClearAvailabilityDates}
       />
     </LayoutDefault>
   );

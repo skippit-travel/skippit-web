@@ -9,9 +9,11 @@ const TypographySC = styled(MuiTypography)`
     font-size: ${props => props.theme.font.size.large};
   }
   &.MuiTypography-h4 {
-    margin: 0.5em 0;
+    font-weight: 500;
+    font-size: ${props => props.theme.font.size.medium};
   }
   &.MuiTypography-h6 {
+    font-weight: 500;
     font-size: ${props => props.theme.font.size.small};
   }
   span {

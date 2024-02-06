@@ -35,7 +35,7 @@ const Modal = ({ visible, handleClose, children }) => (
 
 Modal.propTypes = {
   visible: PropTypes.bool.isRequired,
-  handleClose: PropTypes.func.isRequired,
+  handleClose: PropTypes.func,
   children: PropTypes.node.isRequired,
 };
 

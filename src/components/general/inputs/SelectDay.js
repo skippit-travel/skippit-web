@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useCallback } from 'react';
 import { DayPicker } from 'react-day-picker';
-import { now, equalDate, format } from 'utils/date';
+import { nowNoTime, equalDateNoTime, format } from 'utils/date';
 import 'react-day-picker/dist/style.css';
 
 const SelectDay = ({ value, month, defaultMonth, disabledDays, onDayChange, onMonthChange }) => {
@@ -10,7 +10,7 @@ const SelectDay = ({ value, month, defaultMonth, disabledDays, onDayChange, onMo
     if (modifiers.disabled) return;
     const values = value ?? [];
     if (modifiers.selected) {
-      const selectedIndex = values.findIndex(date => equalDate(new Date(date), day));
+      const selectedIndex = values.findIndex(date => equalDateNoTime(new Date(date), day));
       values.splice(selectedIndex, 1);
     } else {
       values.push(format(day, 'yyyy-MM-dd'));
@@ -22,7 +22,7 @@ const SelectDay = ({ value, month, defaultMonth, disabledDays, onDayChange, onMo
     <DayPicker
       firstDayOfWeek={6}
       modifiers={{ today: '' }}
-      month={month ?? now()}
+      month={month ?? nowNoTime()}
       defaultMonth={defaultMonth}
       selected={(value?.map(date => new Date(date))) ?? []}
       disabled={[

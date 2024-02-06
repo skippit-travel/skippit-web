@@ -1,5 +1,5 @@
 import { useState, useCallback } from 'react';
-import { compareAsc, equalDate, format, getMonthDates, now } from 'utils/date';
+import { compareAsc, equalDateNoTime, format, getMonthDates, nowNoTime } from 'utils/date';
 
 function calculateFirstCurrentMonth(dates, disabledDays) {
   // If there are selected items the active month is the month of the first selected
@@ -13,11 +13,11 @@ function calculateFirstCurrentMonth(dates, disabledDays) {
     const monthDays = getMonthDates(month, year);
     const remainderDays = monthDays
       // filter out all dates of the month that are in the past
-      .filter(monthDay => compareAsc(new Date(monthDay), now()) > 0)
+      .filter(monthDay => compareAsc(new Date(monthDay), nowNoTime()) > 0)
       // filter out all dates of the month that exist in the disabled dates
       .filter(monthDay =>
         !disabledDays
-          ?.filter(disabledDay => equalDate(new Date(disabledDay), new Date(monthDay)))
+          ?.filter(disabledDay => equalDateNoTime(new Date(disabledDay), new Date(monthDay)))
           ?.length > 0
       );
 
@@ -32,7 +32,7 @@ function calculateFirstCurrentMonth(dates, disabledDays) {
     return activeMonth(newMonth, newYear);
   }
 
-  const today = now();
+  const today = nowNoTime();
   return activeMonth(today.getMonth(), today.getFullYear());
 }
 
@@ -47,12 +47,12 @@ export default function useAvailabilityPeriod(items, disabledDays, onDayChange) 
     const values = [...items];
     monthDays
       .filter(monthDay => !disabledDays
-          ?.filter(disabledDay => equalDate(new Date(disabledDay), new Date(monthDay)))
+          ?.filter(disabledDay => equalDateNoTime(new Date(disabledDay), new Date(monthDay)))
           ?.length > 0
       )
       .forEach(monthDay => {
         // Only add the dates that are not already selected
-        const index = values.findIndex(date => equalDate(new Date(date), new Date(monthDay)));
+        const index = values.findIndex(date => equalDateNoTime(new Date(date), new Date(monthDay)));
         if (index === -1) values.push(format(monthDay, 'yyyy-MM-dd'));
       });
     values.sort((d1, d2) => d1 - d2);
@@ -66,7 +66,7 @@ export default function useAvailabilityPeriod(items, disabledDays, onDayChange) 
     const monthDays = getMonthDates(month.getMonth(), month.getFullYear());
     const values = [...items];
     monthDays.forEach(d => {
-      const index = values.findIndex(date => equalDate(new Date(date), new Date(d)));
+      const index = values.findIndex(date => equalDateNoTime(new Date(date), new Date(d)));
       if (index !== -1) values.splice(index, 1);
     });
     values.sort((d1, d2) => d1 - d2);

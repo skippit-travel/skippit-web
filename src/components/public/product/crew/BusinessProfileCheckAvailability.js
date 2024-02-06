@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import {useRef, useState} from 'react';
 import { useRouter } from 'next/router';
-import { format, equalDate, getDateRangeExclusive } from 'utils/date';
+import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import Button from 'components/general/button';
 import Typography from 'components/general/typography/Typography';
@@ -136,7 +136,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         ]}
         labels={{ start: "Check-in", end: "Check-out" }}
         disablePast
-        shouldDisableDate={day => availableDates?.filter(avDay => equalDate(day, avDay))?.length === 0}
+        shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
         onOpen={() => setDateOpen(true)}
         onClose={() => setDateOpen(false)}
         onChange={onRangeChange}

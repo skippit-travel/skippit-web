@@ -80,6 +80,7 @@ export default class Backend {
   static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listing/crew/phone` }
   static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listing/crew/birth` }
   static AVAILABILITIES                              = { url: `${Globals.API_URL}/availabilities` };
+  static AVAILABILITIES_DATES                        = { url: `${Globals.API_URL}/availabilities/dates` };
 
   //
   // PUBLIC

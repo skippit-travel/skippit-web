@@ -31,6 +31,8 @@ const theme = {
   },
   font: {
     size: {
+      xxsmall: '10px',
+      xsmall: '12px',
       small: '14px',
       medium: '16px',
       large: '20px',

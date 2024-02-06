@@ -2,6 +2,9 @@ import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import CrewListingCompanyPreviewItem from "../../components/business/profile/CrewListingCompanyPreviewItem";
 import CrewListingCompanyPreview from "../../components/business/profile/CrewListingCompanyPreview";
+import Month from "../../components/general/availability/calendar/Month";
+import AvailabilityCalendar from "../../components/general/availability/calendar/AvailabilityCalendar";
+import AvailabilityOptionsForm from "../../components/general/availability/AvailabilityOptionsForm";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -176,6 +179,12 @@ export default {
   'crumb.settings.companies.edit': 'Edit %{name}',
   'crumb.settings.payout': 'Payout',
   'crumb.settings.payout.add': 'Add Payout',
+
+  //
+  // Confirmation Modal
+  //
+  'ConfirmModal.confirm': 'Confirm',
+  'ConfirmModal.cancel': 'Cancel',
 
   //
   // Footer
@@ -458,6 +467,19 @@ export default {
   'business.account.book.config.form.minDays': 'Minimum days',
   'business.account.book.config.form.maxDays': 'Maximum days',
   'business.account.book.config.form.add': 'Add pricing period',
+  'Availability.options.save.success': 'Availability options saved successfully!',
+  'AvailabilityOptionsForm.min.days': 'Minimum days',
+  'AvailabilityOptionsForm.max.days': 'Maximum days',
+  'AvailabilityOptionsForm.require.approval': 'Require approval',
+  'AvailabilityOptionsForm.save': 'Save',
+  'AvailabilityCalendar.today': 'Today',
+  'AvailabilityCalendar.select.month': 'Select month',
+  'AvailabilityCalendar.select.season': 'Select season',
+  'AvailabilityCalendar.clear': 'Clear calendar',
+  'AvailabilityCalendar.confirm.message': 'This will delete all dates. Are you sure?',
+  'Month.initial': 'Initial: ',
+  'Month.discount': 'Discount: ',
+  'Month.final': 'Final: ',
 
   //
   // User

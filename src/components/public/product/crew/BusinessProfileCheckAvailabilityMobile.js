@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { useState, forwardRef } from 'react';
 import { useRouter } from 'next/router';
-import { format, equalDate } from 'utils/date';
+import { format, equalDateNoTime } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
 import Dialog from '@mui/material/Dialog';
 import Button from 'components/general/button';
@@ -142,7 +142,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
           to ? new Date(to) : null,
         ]}
         disablePast
-        shouldDisableDate={day => availableDates?.filter(avDay => equalDate(day, avDay))?.length === 0}
+        shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
         onChange={onRangeChange}
         slots={{
           field: Field,
