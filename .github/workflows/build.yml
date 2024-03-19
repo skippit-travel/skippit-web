@@ -25,7 +25,6 @@ env:
   ORGANIZATION: skippit-travel
   STAGING_IMAGE_NAME: web-staging
   PRODUCTION_IMAGE_NAME: web-production
-#  IMAGE_TAG: 0.4.1-alpha${{ github.run_number }}
   STAGING_CONTAINER_NAME: skippit-web-staging
   PRODUCTION_CONTAINER_NAME: skippit-web-production
 
@@ -119,4 +118,4 @@ jobs:
             docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
             docker stop ${{ env.PRODUCTION_CONTAINER_NAME }} || true
             docker rm ${{ env.PRODUCTION_CONTAINER_NAME }} || true
-            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 3001:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 3000:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
