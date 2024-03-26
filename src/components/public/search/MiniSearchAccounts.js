@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
+import useI18n from 'i18n/useI18n';
 import { Formik, Form, Field } from 'formik';
 import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
@@ -100,15 +101,19 @@ const MiniSearchButtonSC = styled(SearchButton)`
   }
 `;
 
-const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, className, t }) => {
+const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, className }) => {
+  const { t } = useI18n();
+  const formikRef = useRef(null);
   const locationRef = useRef(null);
-  const [isDateOpen, setDateOpen] = useState(false);
+  const licenceRef = useRef(null);
+  const [isDateOpen, setIsDateOpen] = useState(false);
+  const [dates, setDates] = useState({ from: null, to: null });
   const [locationValue, setLocationValue] = useState('');
-  const [licenseValue, setLicenseValue] = useState('');
+  const [licenceValue, setLicenceValue] = useState('');
 
   const onSubmit = values => {
     if (!values.from && !values.to) {
-      setDateOpen(true);
+      setIsDateOpen(true);
       return;
     }
     if (!values.locations) {
@@ -122,6 +127,15 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
     });
   };
 
+  useEffect(() => {
+    if (dates.from && dates.to && !locationValue) {
+      locationRef.current.focus();
+    }
+    else if (dates.from && dates.to && locationValue && !licenceValue) {
+      licenceRef.current.focus();
+    }
+  }, [dates, locationValue, licenceValue]);
+
   return (
     <SectionSC className={className}>
       <CopyContainer>
@@ -134,6 +148,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
       </CopyContainer>
       <FormWrapperSC>
         <Formik
+          innerRef={formikRef}
           initialValues={{
             from: filters.from ? new Date(filters.from) : null,
             to: filters.to ? new Date(filters.to) : null,
@@ -154,8 +169,9 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                   endName="to"
                   startLabel={t('public.search.filters.check-in')}
                   endLabel={t('public.search.filters.check-out')}
-                  onOpen={() => setDateOpen(true)}
-                  onClose={() => setDateOpen(false)}
+                  onOpen={() => setIsDateOpen(true)}
+                  onClose={() => setIsDateOpen(false)}
+                  setValues={setDates}
                   variant="outlined"
                   disablePast
                 />
@@ -205,21 +221,22 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                             value={field.value}
                             options={licenceTypes}
                             onChange={(_, value) => {
-                              setLicenseValue(value ? value.label : '');
+                              setLicenceValue(value ? value.label : '');
                               form.setFieldValue(field.name, value);
                             }}
                             openOnFocus
                             isOptionEqualToValue={(option, val) => option.value === val.value}
-                            inputValue={licenseValue}
+                            inputValue={licenceValue}
                             renderInput={(params) => (
                               <>
                                 <BorderSpacer hideOnMobile />
                                 <TextFieldAutoComplete
                                   {...params}
+                                  inputRef={licenceRef}
                                   name="licenseType"
                                   label={t('public.search.filters.licence-type')}
                                   variant="outlined"
-                                  onChange={({ target }) => setLicenseValue(target.value)}
+                                  onChange={({ target }) => setLicenceValue(target.value)}
                                   InputLabelProps={{
                                     shrink: false,
                                   }}
@@ -252,7 +269,6 @@ MiniSearchAccounts.propTypes = {
   filters: PropTypes.object.isRequired,
   onSearch: PropTypes.func.isRequired,
   className: PropTypes.string,
-  t: PropTypes.func.isRequired,
 };
 
 export default MiniSearchAccounts;

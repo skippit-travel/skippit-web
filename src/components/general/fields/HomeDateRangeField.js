@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Field } from 'formik';
 import HomeDateRangeInput from 'components/general/inputs/HomeDateRangeInput';
 
-const FormikDateRange = ({ startName, endName, field, form, ...props }) => {
+const FormikDateRange = ({ startName, endName, field, form, setValues, ...props }) => {
   const valueStart = form.values[startName] ? new Date(form.values[startName]) : null;
   const valueEnd = form.values[endName] ? new Date(form.values[endName]) : null;
 
@@ -17,10 +17,12 @@ const FormikDateRange = ({ startName, endName, field, form, ...props }) => {
         if (startValue) {
           form.setFieldTouched(startName, true);
           form.setFieldValue(startName, startValue);
+          setValues(state => ({ ...state, from: startValue}));
         }
         if (endValue) {
           form.setFieldTouched(endName, true);
           form.setFieldValue(endName, endValue);
+          setValues(state => ({ ...state, to: endValue}));
         }
       }}
     />
@@ -32,10 +34,8 @@ FormikDateRange.propTypes = {
   endName: PropTypes.string.isRequired,
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,
-  onClose: PropTypes.func,
-};
-FormikDateRange.defaultProps = {
-  onClose: () => {},
+  setValues: PropTypes.func.isRequired,
+  onClose: PropTypes.func.isRequired,
 };
 
 const DateRangeField = props => (
