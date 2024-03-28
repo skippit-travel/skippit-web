@@ -39,6 +39,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   const onSubmitAvailabilityDates = useCallback(async (startDate, endDate, amount, discount) => {
     const res = await ajaxService.post(Backend.AVAILABILITIES_DATES, null, {
+      headers: { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone },
       params: {
         startDate: format(startDate, 'yyyy-MM-dd'),
         endDate: format(endDate, 'yyyy-MM-dd'),
