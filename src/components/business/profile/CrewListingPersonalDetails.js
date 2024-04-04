@@ -11,10 +11,26 @@ const NameFieldSC = styled.div`
   display: flex;
   gap: ${props => props.theme.space.small};
 `;
+const DisplayNameSC = styled.span`
+    display: inline-block;
+    margin-top: ${props => props.theme.space.xsmall};
+    font-style: italic;
+    line-height: 1.5;
+    color: ${({ theme }) => theme.palette.primary.light};
+    font-size: ${({ theme }) => theme.font.size.small};
+    .display-name {
+        font-weight: 600;
+    }
+`;
 
 const CrewListingPersonalDetails = ({ languagesOptions }) => {
   const { t } = useI18n();
-  const { touched, setFieldValue } = useFormikContext();
+  const { values, touched, setFieldValue } = useFormikContext();
+
+  let displayName = '';
+  if (values.firstName) displayName += `${values.firstName}`;
+  if (values.lastName) displayName += ` ${values.lastName.slice(0, 1)}.`;
+
   return (
     <>
       <ListingSection>
@@ -38,6 +54,15 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
             maxLength={50}
           />
         </NameFieldSC>
+        {
+          displayName && (
+            <DisplayNameSC>
+              {t('listing.crew.personal.displayName')}
+              &nbsp;
+              <span className="display-name">{displayName}</span>
+            </DisplayNameSC>
+          )
+        }
       </ListingSection>
       <ListingSection>
         <ListingQuestion

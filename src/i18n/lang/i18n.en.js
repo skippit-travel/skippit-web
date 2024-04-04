@@ -291,6 +291,7 @@ export default {
   'listing.crew.STEP_1.firstName.null': 'First name is required',
   'listing.crew.personal.last.name': 'Last name',
   'listing.crew.STEP_1.lastName.null': 'Last name is required',
+  'listing.crew.personal.displayName': 'Display name on public profile:',
   'listing.crew.personal.dob.title': 'Date of birth',
   'listing.crew.personal.dob.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
   'listing.crew.STEP_1.birthday.not.adult': 'Date of birth is required',
