@@ -46,6 +46,7 @@ const ROUTES = {
   CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
   CMS_PROFILES: '/cms/profiles',
   CMS_NEWSLETTER: '/cms/newsletter',
+  CMS_SETTINGS: '/cms/settings',
 };
 
 export default ROUTES;

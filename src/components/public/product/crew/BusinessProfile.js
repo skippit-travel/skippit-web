@@ -154,7 +154,7 @@ const DownloadCVSC = styled.a`
   }
 `;
 
-const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, onBook, t }) => {
+const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, offer, onBook, t }) => {
   const router = useRouter();
   // const layout = router.query.layout ?? '1';
   const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change our mind later on.
@@ -341,6 +341,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
                   id={profile.id}
                   from={from}
                   to={to}
+                  guests={guests}
                   availableDates={availableDates}
                   offer={offer}
                   requireApproval={profile.requireApproval}
@@ -354,6 +355,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, availableDates, offer, o
             id={profile.id}
             from={from}
             to={to}
+            guests={guests}
             availableDates={availableDates}
             offer={offer}
             requireApproval={profile.requireApproval}
@@ -371,6 +373,7 @@ BusinessProfile.propTypes = {
   userInfo: UserInfoShape,
   from: PropTypes.string,
   to: PropTypes.string,
+  guests: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   onBook: PropTypes.func.isRequired,

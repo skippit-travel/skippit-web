@@ -5,7 +5,7 @@ import transformOffer from 'utils/transform/transform-offer';
 
 export default function useCheckAvailability(id) {
   const router = useRouter();
-  const { from, to } = router.query;
+  const { from, to, guests } = router.query;
   const [availableDates, setAvailableDates] = useState([]);
   const [offer, setOffer] = useState(undefined);
 
@@ -34,6 +34,7 @@ export default function useCheckAvailability(id) {
   return {
     from,
     to,
+    guests,
     availableDates,
     offer,
   };

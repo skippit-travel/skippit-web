@@ -562,6 +562,7 @@ export default {
   'public.profile.contact.ask': 'Ask something',
   'public.profile.contact': 'Contact',
   'public.profile.availability.add-dates': 'Add dates for prices',
+  'public.profile.availability.guests': 'Guests',
   'public.profile.availability.not-available': 'Not available',
   'public.profile.availability.book': 'Book',
   'public.profile.availability.request': 'Request to Book',

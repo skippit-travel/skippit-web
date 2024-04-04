@@ -1,9 +1,11 @@
 import PropTypes from 'prop-types';
-import {useRef, useState} from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/router';
-import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
+import useI18n from 'i18n/useI18n';
 import OfferShape from 'utils/shapes/OfferShape';
+import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
 import Button from 'components/general/button';
+import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
 import styled from 'styled-components';
@@ -52,6 +54,12 @@ const DateRangeInputSC = styled(DateRangeInput)`
     }
   }
 `;
+const NumberInputSC = styled(NumberInput)`
+  && {
+      width: 100%;
+      margin-top: ${props => props.theme.space.xsmall};
+  }
+`;
 const NotAvailableSC = styled.div`
   margin-top: ${props => props.theme.space.small};
   font-weight: 600;
@@ -96,7 +104,8 @@ const ContactButtonSC = styled(Button)`
   }
 `;
 
-const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer, requireApproval, onBook, className, t }) => {
+const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates, offer, requireApproval, onBook, className }) => {
+  const { t } = useI18n();
   const router = useRouter();
   const [isDateOpen, setDateOpen] = useState(false);
   const dateRangeRef = useRef();
@@ -120,6 +129,13 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
     });
   }
 
+  function onGuestsChange(e) {
+    console.log(e)
+    router.push({
+      query: { id, from, to, guests: e.target.value }
+    });
+  }
+
   return (
     <CheckAvailabilitySC className={`BusinessProfileCheckAvailability ${className}`}>
       {
@@ -140,6 +156,13 @@ const BusinessProfileCheckAvailability = ({ id, from, to, availableDates, offer,
         onOpen={() => setDateOpen(true)}
         onClose={() => setDateOpen(false)}
         onChange={onRangeChange}
+      />
+      <NumberInputSC
+        name="guests"
+        label={t('public.profile.availability.guests')}
+        value={guests ?? 1}
+        onChange={onGuestsChange}
+        variant="outlined"
       />
       {
         offer === null && (
@@ -221,7 +244,6 @@ BusinessProfileCheckAvailability.propTypes = {
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
   className: PropTypes.string,
-  t: PropTypes.func.isRequired,
 };
 
 BusinessProfileCheckAvailability.defaultProps = {

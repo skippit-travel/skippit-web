@@ -19,7 +19,7 @@ const ProfileAccountPage = () => {
   const [profile, setProfile] = useState(undefined);
   const [userInfo, setUserInfo] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
-  const { from, to, availableDates, offer } = useCheckAvailability(id);
+  const { from, to, guests, availableDates, offer } = useCheckAvailability(id);
 
   useEffect(() => {
     if (id) {
@@ -52,6 +52,7 @@ const ProfileAccountPage = () => {
           userInfo={userInfo}
           from={from}
           to={to}
+          guests={guests}
           availableDates={availableDates}
           offer={offer}
           onBook={onBook}
