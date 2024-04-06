@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
+import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import { getDocUrl } from 'utils/media-utils';
 import OfferShape from 'utils/shapes/OfferShape';
@@ -154,7 +155,8 @@ const DownloadCVSC = styled.a`
   }
 `;
 
-const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, offer, onBook, t }) => {
+const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, offer, onBook }) => {
+  const { t } = useI18n();
   const router = useRouter();
   // const layout = router.query.layout ?? '1';
   const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change our mind later on.
@@ -338,7 +340,6 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
               isSticky => (
                 <CheckAvailabilityDesktopSC
                   isSticky={isSticky || layout === '1'}
-                  id={profile.id}
                   from={from}
                   to={to}
                   guests={guests}
@@ -346,7 +347,6 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                   offer={offer}
                   requireApproval={profile.requireApproval}
                   onBook={onBook}
-                  t={t}
                 />
               )
             }
@@ -377,7 +377,6 @@ BusinessProfile.propTypes = {
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   onBook: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
 };
 
 export default BusinessProfile;

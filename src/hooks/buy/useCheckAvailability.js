@@ -34,7 +34,7 @@ export default function useCheckAvailability(id) {
   return {
     from,
     to,
-    guests,
+    guests: guests ?? '1',
     availableDates,
     offer,
   };

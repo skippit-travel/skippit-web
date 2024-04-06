@@ -5,6 +5,7 @@ import useI18n from 'i18n/useI18n';
 import OfferShape from 'utils/shapes/OfferShape';
 import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
 import Button from 'components/general/button';
+import Divider from 'components/general/Divider';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
@@ -104,25 +105,26 @@ const ContactButtonSC = styled(Button)`
   }
 `;
 
-const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates, offer, requireApproval, onBook, className }) => {
+const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, requireApproval, onBook, className = '' }) => {
   const { t } = useI18n();
   const router = useRouter();
   const [isDateOpen, setDateOpen] = useState(false);
   const dateRangeRef = useRef();
 
-  function onBookLocal() {
+  async function onBookLocal() {
     if (from && to) {
       onBook();
-      return;
     }
-    setDateOpen(true);
+    else {
+      setDateOpen(true);
+    }
     // dateRangeRef.current.querySelector('input').focus();
   }
 
   function onRangeChange([rangeFrom, rangeTo]) {
     router.push({
       query: {
-        id,
+        ...router.query,
         from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
         to: rangeTo && format(rangeTo, 'yyyy-MM-dd', { awareOfUnicodeTokens: true }),
       },
@@ -130,9 +132,8 @@ const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates
   }
 
   function onGuestsChange(e) {
-    console.log(e)
     router.push({
-      query: { id, from, to, guests: e.target.value }
+      query: { ...router.query, guests: e.target.value }
     });
   }
 
@@ -160,7 +161,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates
       <NumberInputSC
         name="guests"
         label={t('public.profile.availability.guests')}
-        value={guests ?? 1}
+        value={guests}
         onChange={onGuestsChange}
         variant="outlined"
       />
@@ -193,6 +194,7 @@ const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates
                 {offer?.vat}
               </span>
             </OfferItemSC>
+            <Divider />
             <OfferTotalSC>
               <span>Total</span>
               <span>
@@ -236,21 +238,14 @@ const BusinessProfileCheckAvailability = ({ id, from, to, guests, availableDates
 };
 
 BusinessProfileCheckAvailability.propTypes = {
-  id: PropTypes.number.isRequired,
   from: PropTypes.string,
   to: PropTypes.string,
+  guests: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
   className: PropTypes.string,
-};
-
-BusinessProfileCheckAvailability.defaultProps = {
-  from: undefined,
-  to: undefined,
-  offer: undefined,
-  className: '',
 };
 
 export default BusinessProfileCheckAvailability;

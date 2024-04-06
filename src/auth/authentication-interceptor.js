@@ -1,21 +1,9 @@
 import axios from 'axios';
 import Globals from 'utils/Globals';
+import AuthUtils from 'auth/AuthUtils';
 import AuthResponse from 'auth/AuthResponse';
-import { AuthUtils, refreshToken } from './index';
+import { checkAndRefreshToken } from 'auth/auth-actions';
 import { getInterceptorData } from 'utils/axios-utils';
-
-async function handleRefreshTokenResponse(config) {
-  const token = (await AuthUtils.refreshPromise)?.data;
-
-  // Load the new token
-  AuthUtils.load(token);
-
-  // Setup authorization header
-  if (token?.access_token) config.headers.Authorization = `Bearer ${token.access_token}`;
-
-  // Delete refresh promise
-  AuthUtils.refreshPromise = null;
-}
 
 export function setupAuthenticationInterceptor() {
   /**
@@ -25,20 +13,10 @@ export function setupAuthenticationInterceptor() {
 
     if (config?.data?.grant_type === Globals.GRANT_TYPE_REFRESH_TOKEN) return config;
 
-    // If there is an access_token present and is not expired,
-    // set Authorization header
-    if (!!AuthUtils.service?.accessToken && !AuthUtils.isTokenExpired()) {
-      config.headers.Authorization = `Bearer ${AuthUtils.service.accessToken}`;
-    }
-    // If there is no pending refresh promise and there is an existing access token but is expired,
-    // use refresh_token to get a new one
-    else if (!AuthUtils.refreshPromise && !!AuthUtils.service?.accessToken && AuthUtils.isTokenExpired()) {
-      refreshToken(false);
-      await handleRefreshTokenResponse(config);
-    }
-    // If there is a pending refresh promise wait for it to resolve
-    else if (AuthUtils.refreshPromise) {
-      await handleRefreshTokenResponse(config);
+    const access_token = await checkAndRefreshToken();
+    if (access_token) {
+      // Setup authorization header
+      config.headers.Authorization = `Bearer ${access_token}`;
     }
 
     return config;

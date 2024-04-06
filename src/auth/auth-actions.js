@@ -3,6 +3,9 @@ import { AuthUtils } from 'auth';
 import Globals from 'utils/Globals';
 import { ajaxService, Backend } from 'actions';
 
+//
+// Refresh Token
+//
 export function refreshToken(shouldLoadId = true) {
 
   const scopes = ["token"];
@@ -14,6 +17,31 @@ export function refreshToken(shouldLoadId = true) {
   };
 
   AuthUtils.refreshPromise = axios.post(Backend.AUTHENTICATION_REFRESH.url, data)
+}
+
+export async function checkAndRefreshToken() {
+  // If there is no access token return;
+  if (!AuthUtils.service?.accessToken) return;
+
+  // If access_token is not expired, just return it
+  if (!AuthUtils.isTokenExpired()) return AuthUtils.service.accessToken;
+
+  // If there is no pending refresh promise and token is expired,
+  // use refresh_token to get a new one
+  if (!AuthUtils.refreshPromise && AuthUtils.isTokenExpired()) {
+    refreshToken(false);
+  }
+
+  // Wait for refresh promise to resolve
+  const token = (await AuthUtils.refreshPromise)?.data;
+
+  // Delete refresh promise
+  AuthUtils.refreshPromise = null;
+
+  // Load the new token
+  AuthUtils.load(token);
+
+  return token.access_token;
 }
 
 //

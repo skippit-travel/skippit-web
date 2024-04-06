@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
-import useI18n from 'i18n/useI18n';
 import { ajaxService, Backend } from 'actions';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
@@ -12,7 +11,6 @@ import BusinessProfile from 'components/public/product/crew/BusinessProfile';
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {
-  const { t } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const [error, setError] = useState(undefined);
@@ -37,9 +35,9 @@ const ProfileAccountPage = () => {
   const onBook = useCallback(() => {
     router.push({
       pathname: ROUTES.PAYMENTS_BOOK_SKIPPER,
-      query: router.query,
+      query: { id, from, to, guests },
     });
-  }, [router]);
+  }, [id, from, to, guests, router]);
 
   return (
     <LayoutDefault>
@@ -56,7 +54,6 @@ const ProfileAccountPage = () => {
           availableDates={availableDates}
           offer={offer}
           onBook={onBook}
-          t={t}
         />
       )}
       {/*{*/}
