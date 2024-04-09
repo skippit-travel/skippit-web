@@ -1,16 +1,10 @@
 import transformOffer from 'utils/transform/transform-offer';
-import { transformImage } from 'utils/transform/transform-image';
+import { transformProfileTeaser } from 'utils/transform/transform-profile';
 
 export function transformBookSkipperOverview(overview) {
-  const transformation = {
-    id: overview.id,
-    name: overview.name,
-    types: overview.types,
-    requireApproval: overview.requireApproval,
+  return {
+    crew: transformProfileTeaser(overview.crew),
     offer: transformOffer(overview.offer),
+    requireApproval: overview.requireApproval,
   };
-  if (overview.userPhoto) {
-    transformation.userPhoto = transformImage(overview.userPhoto, 'Profile');
-  }
-  return transformation;
 }

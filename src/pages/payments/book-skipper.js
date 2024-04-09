@@ -13,6 +13,7 @@ import Typography from 'components/general/typography/Typography';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import styled from 'styled-components';
+import qs from "query-string";
 
 const userPlaceholder = getUserPlaceholderImage();
 
@@ -88,7 +89,9 @@ const BookSkipperPage = () => {
     const { id, ...query } = router.query;
     return { pathname: `${ROUTES.PROFILES}/${id}`, query };
   }, [router]);
-  const [account, setAccount] = useState({});
+  const [overview, setOverview] = useState({});
+
+  const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
 
   useEffect(() => {
     ajaxService.get(Backend.PAYMENTS_BOOK, {
@@ -96,7 +99,7 @@ const BookSkipperPage = () => {
       from: router.query.from,
       to: router.query.to,
     })
-      .then(res => setAccount(transformBookSkipperOverview(res.data)));
+      .then(res => setOverview(transformBookSkipperOverview(res.data)));
   }, [router.query]);
 
   const onBook = useCallback(() => {
@@ -107,12 +110,12 @@ const BookSkipperPage = () => {
     })
       .then(res => {
         const query = { order: res.id };
-        if (account.requireApproval) {
+        if (overview.requireApproval) {
           query.requireApproval = true;
         }
         router.push({ pathname: ROUTES.PAYMENTS_BANK, query });
       });
-  }, [account, router]);
+  }, [overview, router]);
 
   return (
     <LayoutDefault>
@@ -121,10 +124,10 @@ const BookSkipperPage = () => {
           <SkipperSC>
             <ImageSC
               alt="profile"
-              src={account?.userPhoto?.thumbnail ?? userPlaceholder.thumbnail}
+              src={overview?.crew?.userPhoto?.thumbnail ?? userPlaceholder.thumbnail}
             />
             <SkipperInfoSC>
-              <span>{account.name}</span>
+              <span>{overview?.crew?.name}</span>
             </SkipperInfoSC>
           </SkipperSC>
           <SectionSC>
@@ -145,7 +148,7 @@ const BookSkipperPage = () => {
               Back
             </BackSC>
             {
-              !account.requireApproval && (
+              !overview.requireApproval && (
                 <Button
                   type="button"
                   color="primary"
@@ -157,7 +160,7 @@ const BookSkipperPage = () => {
               )
             }
             {
-              account.requireApproval && (
+              overview.requireApproval && (
                 <Button
                   type="button"
                   color="primary"
@@ -172,14 +175,16 @@ const BookSkipperPage = () => {
         </ContentSC>
         <aside>
           {
-            account.offer && (
+            overview.offer && (
               <OverviewOffer
                 from={router.query.from}
                 to={router.query.to}
-                eurocents={account.offer.eurocents}
-                commission={account.offer.commission}
-                vat={account.offer.vat}
-                total={account.offer.total}
+                crew={overview.crew}
+                crewHref={crewHref}
+                eurocents={overview.offer.eurocents}
+                commission={overview.offer.commission}
+                vat={overview.offer.vat}
+                total={overview.offer.total}
                 t={t}
               />
             )

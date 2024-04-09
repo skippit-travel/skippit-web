@@ -1,8 +1,16 @@
 import PropTypes from 'prop-types';
+import useI18n from 'i18n/useI18n';
 import { getDateRangeExclusive } from 'utils/date';
+import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
+import Divider from 'components/general/Divider';
 import Typography from 'components/general/typography/Typography';
+import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styled from 'styled-components';
 
+const DividerSC = styled(Divider)`
+  margin-top: ${props => props.theme.space.small};
+  margin-bottom: ${props => props.theme.space.small};
+`;
 const OverviewOfferSC = styled.div`
   background: white;
   padding: ${props => props.theme.space.small};
@@ -34,45 +42,58 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const OverviewOffer = ({ from, to, eurocents, commission, vat, total, t }) => (
-  <OverviewOfferSC>
-    <TitleSC variant="h3">{t('public.book.overview.offer')}</TitleSC>
-    <OfferSC>
-      <OfferItemSC>
-        <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
-        <span>
+const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, total }) => {
+  const { t } = useI18n();
+  return (
+    <OverviewOfferSC>
+      <BusinessProfileTeaser
+        account={crew}
+        href={crewHref}
+        target="_blank"
+        isSmall
+      />
+      <DividerSC />
+      <TitleSC variant="h3">{t('public.book.overview.offer')}</TitleSC>
+      <OfferSC>
+        <OfferItemSC>
+          <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
+          <span>
           &euro;
-          {eurocents}
+            {eurocents}
         </span>
-      </OfferItemSC>
-      <OfferItemSC>
-        <span>Skippit fees</span>
-        <span>
+        </OfferItemSC>
+        <OfferItemSC>
+          <span>Skippit fees</span>
+          <span>
           &euro;
-          {commission}
+            {commission}
         </span>
-      </OfferItemSC>
-      <OfferItemSC>
-        <span>VAT</span>
-        <span>
+        </OfferItemSC>
+        <OfferItemSC>
+          <span>VAT</span>
+          <span>
           &euro;
-          {vat}
+            {vat}
         </span>
-      </OfferItemSC>
-      <OfferTotalSC>
-        <span>Total</span>
-        <span>
+        </OfferItemSC>
+        <Divider />
+        <OfferTotalSC>
+          <span>Total</span>
+          <span>
           &euro;
-          {total}
+            {total}
         </span>
-      </OfferTotalSC>
-    </OfferSC>
-  </OverviewOfferSC>
-);
+        </OfferTotalSC>
+      </OfferSC>
+    </OverviewOfferSC>
+  );
+}
 
 OverviewOffer.propTypes = {
   from: PropTypes.string.isRequired,
   to: PropTypes.string.isRequired,
+  crew: ProfileTeaserShape.isRequired,
+  crewHref: PropTypes.string.isRequired,
   eurocents: PropTypes.number.isRequired,
   commission: PropTypes.number.isRequired,
   vat: PropTypes.number.isRequired,

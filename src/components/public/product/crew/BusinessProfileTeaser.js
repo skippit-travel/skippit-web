@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import React from 'react';
-import qs from 'query-string';
+import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
-import ROUTES from 'utils/vars/routes';
+import OfferShape from 'utils/shapes/OfferShape';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
 import Link from 'components/general/link/Link';
 import Rating from 'components/general/Rating';
@@ -11,7 +11,7 @@ import styled from 'styled-components';
 const userPlaceholder = '/img/user-placeholder-160.png';
 
 const ContainerSC = styled(Link)`
-  height: 150px;
+  height: ${props => props.$isSmall ? 110 : 150}px;
   display: flex;
   justify-content: flex-start;
   overflow: hidden;
@@ -23,7 +23,7 @@ const ContainerSC = styled(Link)`
   }
 `;
 const PhotoContainerSC = styled.div`
-  width: 150px;
+  width: ${props => props.$isSmall ? 110 : 150}px;
 `;
 const ImgSC = styled.img`
   height: 100%;
@@ -34,7 +34,7 @@ const InfoSC = styled.div`
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: ${props => props.theme.space.xsmall} ${props => props.theme.space.small} ${props => props.theme.space.small};
+  padding: ${({ theme: { space }, $isSmall }) => $isSmall ? `${space.xxsmall} ${space.xsmall}` : `${space.xsmall} ${space.small} ${space.small}`};
 `;
 const InfoTopSC = styled.div`
   display: flex;
@@ -48,7 +48,10 @@ const InfoBottomSC = styled.div`
   align-items: flex-end;
 `;
 const InfoHeadingSC = styled(Typography)`
-  margin: 0;
+  && {
+    margin: 0;
+    font-size: ${({ theme, $isSmall }) => $isSmall ? theme.font.size.large : theme.font.size.xlarge};
+  }
 `;
 const InfoItemSC = styled.div`
   display: flex;
@@ -56,37 +59,36 @@ const InfoItemSC = styled.div`
   gap: ${props => props.theme.space.xxxsmall};
   margin-top: ${props => props.theme.space.xxxsmall};
   color: ${props => props.theme.palette.primary.light};
-  font-size: ${props => props.theme.font.size.small};
+  font-size: ${({ theme, $isSmall }) => $isSmall ? theme.font.size.xsmall : theme.font.size.small};
 `;
 const InfoCostSC = styled(Typography)`
   font-weight: 600;
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const BusinessProfileTeaser = ({ account, params, t }) => {
-  const { from, to } = params;
-  const search = qs.stringify({ from, to });
+const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall = false }) => {
+  const { t } = useI18n();
   return (
-    <ContainerSC href={`${ROUTES.PROFILES}/${account?.id}?${search}`}>
-      <PhotoContainerSC>
+    <ContainerSC href={href} target={target} $isSmall={isSmall}>
+      <PhotoContainerSC $isSmall={isSmall}>
         <ImgSC
           alt="profile"
           src={account?.userPhoto?.thumbnail ?? userPlaceholder}
         />
       </PhotoContainerSC>
-      <InfoSC>
+      <InfoSC $isSmall={isSmall}>
         <InfoTopSC>
           {
             account?.name && (
-              <InfoHeadingSC variant="h5">
+              <InfoHeadingSC variant="h5" $isSmall={isSmall}>
                 {account.name}
               </InfoHeadingSC>
             )
           }
-          <InfoItemSC>15 Completed trips</InfoItemSC>
+          <InfoItemSC $isSmall={isSmall}>15 Completed trips</InfoItemSC>
           {
             account?.insertedAt && (
-              <InfoItemSC>
+              <InfoItemSC $isSmall={isSmall}>
                 <span>{`${t('public.search.teaser.account.member.since')}:`}</span>
                 <span>{format(new Date(account?.insertedAt), 'PP')}</span>
               </InfoItemSC>
@@ -98,10 +100,14 @@ const BusinessProfileTeaser = ({ account, params, t }) => {
             score={4.9}
             totalReviews={345}
           />
-          <InfoCostSC variant="span">
-            {account?.offer?.total}
-            &nbsp;&euro;
-          </InfoCostSC>
+          {
+            offer && (
+              <InfoCostSC variant="span">
+                {offer?.total}
+                &nbsp;&euro;
+              </InfoCostSC>
+            )
+          }
         </InfoBottomSC>
       </InfoSC>
     </ContainerSC>
@@ -110,8 +116,10 @@ const BusinessProfileTeaser = ({ account, params, t }) => {
 
 BusinessProfileTeaser.propTypes = {
   account: ProfileTeaserShape.isRequired,
-  params: PropTypes.object.isRequired,
-  t: PropTypes.func.isRequired,
+  offer: OfferShape,
+  href: PropTypes.string.isRequired,
+  target: PropTypes.string,
+  isSmall: PropTypes.bool
 };
 
 export default BusinessProfileTeaser;
