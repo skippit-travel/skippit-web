@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from 'react';
+import { useRef, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
 import AuthUtils from 'auth/AuthUtils';
@@ -9,8 +9,7 @@ function withAuth(AuthComponent, permissions = []) {
   // eslint-disable-next-line react/display-name
   return props => {
     const router = useRouter();
-    const [ready, setReady] = useState(false);
-    const [redirecting, setRedirecting] = useState(false);
+    const redirecting = useRef(false);
     const { initialized, isAuthenticated, authorities } = useAuthenticated();
 
     const isAuthorized = useMemo(() => !permissions?.length || AuthUtils.checkPermissions(authorities, permissions), [authorities]);
@@ -30,15 +29,14 @@ function withAuth(AuthComponent, permissions = []) {
 
       // If not logged in, redirect to login page
       if (initialized && !isAuthenticated && router.pathname !== ROUTES.AUTH_LOGIN) {
-        setRedirecting(true);
+        redirecting.current = true;
         router.replace({ pathname: ROUTES.AUTH_LOGIN, query: { ...router.query, redirect: router.pathname } });
       }
       // If logged in but doesn't have valid permissions, redirect to home page
       else if (initialized && !isAuthorized && router.pathname !== ROUTES.HOME) {
-        setRedirecting(true);
+        redirecting.current = true;
         router.push({ pathname: ROUTES.HOME });
       }
-      if (initialized) setReady(true);
     }, [initialized, isAuthenticated, isAuthorized, router]);
 
     //
@@ -51,7 +49,7 @@ function withAuth(AuthComponent, permissions = []) {
       }
     }, []);
 
-    if (!ready || redirecting) return null;
+    if (!initialized || !isAuthenticated || !isAuthorized || redirecting.current) return null;
     return (
       <AuthComponent {...props} />
     );
