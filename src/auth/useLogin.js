@@ -20,7 +20,12 @@ export default function useLogin() {
     return axios.post(Backend.AUTHENTICATION_TOKEN.url, data)
       .then(res => {
         const { redirect, ...query } = router.query;
-        router.push({ pathname: redirect ?? ROUTES.HOME, query });
+        if (redirect) {
+          router.replace({ pathname: redirect, query });
+        }
+        else {
+          router.push({ pathname: ROUTES.HOME });
+        }
       })
       .catch(err => { throw err; })
       .finally(() => loadingService.hide());
