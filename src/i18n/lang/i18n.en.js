@@ -1,10 +1,5 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import CrewListingCompanyPreviewItem from "../../components/business/profile/CrewListingCompanyPreviewItem";
-import CrewListingCompanyPreview from "../../components/business/profile/CrewListingCompanyPreview";
-import Month from "../../components/general/availability/calendar/Month";
-import AvailabilityCalendar from "../../components/general/availability/calendar/AvailabilityCalendar";
-import AvailabilityOptionsForm from "../../components/general/availability/AvailabilityOptionsForm";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -559,16 +554,26 @@ export default {
   'public.profile.tags': 'What I like',
   'public.profile.qualifications': 'Qualifications',
   'public.profile.cv': 'Download CV',
-  'public.profile.contact.ask': 'Ask something',
-  'public.profile.contact': 'Contact',
-  'public.profile.availability.add-dates': 'Add dates for prices',
-  'public.profile.availability.guests': 'Guests',
-  'public.profile.availability.not-available': 'Not available',
-  'public.profile.availability.book': 'Book',
-  'public.profile.availability.request': 'Request to Book',
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
+  'BusinessProfileCheckAvailability.ask': 'Ask something',
+  'BusinessProfileCheckAvailability.contact': 'Contact',
+  'BusinessProfileCheckAvailability.add-dates': 'Add dates for prices',
+  'BusinessProfileCheckAvailability.check-in': 'Check-in',
+  'BusinessProfileCheckAvailability.check-out': 'Check-out',
+  'BusinessProfileCheckAvailability.guests': 'Guests',
+  'BusinessProfileCheckAvailability.not-available': 'Not available',
+  'BusinessProfileCheckAvailability.book': 'Book',
+  'BusinessProfileCheckAvailability.request': 'Request to Book',
+  'BusinessProfileCheckAvailability.days': '%{smart_count} day trip |||| %{smart_count} days trip',
+  'BusinessProfileCheckAvailability.skippit.fees': 'Skippit fees',
+  'BusinessProfileCheckAvailability.vat': 'VAT',
+  'BusinessProfileCheckAvailability.total': 'Total',
+  'BusinessProfileCheckAvailabilityMobile.add-dates': 'Add dates for prices',
+  'BusinessProfileCheckAvailabilityMobile.not-available': 'Not available',
+  'BusinessProfileCheckAvailabilityMobile.book': 'Book',
+  'BusinessProfileCheckAvailabilityMobile.request': 'Request to Book',
   // Book
   'public.book.overview.offer': 'Price details',
 

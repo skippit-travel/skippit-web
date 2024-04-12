@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { useState, forwardRef } from 'react';
 import { useRouter } from 'next/router';
 import { format, equalDateNoTime } from 'utils/date';
+import useI18n from 'i18n/useI18n';
 import OfferShape from 'utils/shapes/OfferShape';
 import Dialog from '@mui/material/Dialog';
 import Button from 'components/general/button';
@@ -78,39 +79,43 @@ const SubmitButtonSC = styled(Button)`
 
 
 // eslint-disable-next-line react/display-name
-const Field = forwardRef(({ from, to, offer, setOpen, t }, ref) => (
-  <button ref={ref} onClick={() => setOpen(state => !state)}>
-    {
-      offer === undefined && (
-        <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
-      )
-    }
-    {
-      offer === null && (
-        <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
-      )
-    }
-    {
-      offer && (
-        <OfferSC>
-          <CostSC>
-            &euro;
-            {offer?.total}
-          </CostSC>
-          {
-            from && to && (
-              <DatesSC>
-                {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
-              </DatesSC>
-            )
-          }
-        </OfferSC>
-      )
-    }
-  </button>
-));
+const Field = forwardRef(({ from, to, offer, setOpen }, ref) => {
+  const { t } = useI18n();
+  return (
+    <button ref={ref} onClick={() => setOpen(state => !state)}>
+      {
+        offer === undefined && (
+          <AddDatesSC>{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</AddDatesSC>
+        )
+      }
+      {
+        offer === null && (
+          <NotAvailableSC>{t('BusinessProfileCheckAvailabilityMobile.not-available')}</NotAvailableSC>
+        )
+      }
+      {
+        offer && (
+          <OfferSC>
+            <CostSC>
+              &euro;
+              {offer?.total}
+            </CostSC>
+            {
+              from && to && (
+                <DatesSC>
+                  {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
+                </DatesSC>
+              )
+            }
+          </OfferSC>
+        )
+      }
+    </button>
+  )
+});
 
-const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook, t }) => {
+const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook }) => {
+  const { t } = useI18n();
   const router = useRouter();
   const [isOpen, setOpen] = useState(false);
 
@@ -154,7 +159,6 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             to,
             offer,
             setOpen,
-            t
           },
         }}
       />
@@ -166,7 +170,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             variant="contained"
             onClick={onBookLocal}
           >
-            {t('public.profile.availability.book')}
+            {t('BusinessProfileCheckAvailabilityMobile.book')}
           </SubmitButtonSC>
         )
       }
@@ -178,7 +182,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             variant="contained"
             onClick={onBookLocal}
           >
-            {t('public.profile.availability.request')}
+            {t('BusinessProfileCheckAvailabilityMobile.request')}
           </SubmitButtonSC>
         )
       }
@@ -194,7 +198,6 @@ BusinessProfileCheckAvailabilityMobile.propTypes = {
   offer: OfferShape,
   requireApproval: PropTypes.bool.isRequired,
   onBook: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
 };
 
 export default BusinessProfileCheckAvailabilityMobile;

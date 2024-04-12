@@ -141,7 +141,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
     <CheckAvailabilitySC className={`BusinessProfileCheckAvailability ${className}`}>
       {
         offer === undefined && (
-          <AddDatesSC>{t('public.profile.availability.add-dates')}</AddDatesSC>
+          <AddDatesSC>{t('BusinessProfileCheckAvailability.add-dates')}</AddDatesSC>
         )
       }
       <DateRangeInputSC
@@ -151,7 +151,10 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           from ? new Date(from) : null,
           to ? new Date(to) : null,
         ]}
-        labels={{ start: "Check-in", end: "Check-out" }}
+        labels={{
+          start: t('BusinessProfileCheckAvailability.check-in'),
+          end: t('BusinessProfileCheckAvailability.check-out')
+        }}
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
         onOpen={() => setDateOpen(true)}
@@ -160,43 +163,36 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
       />
       <NumberInputSC
         name="guests"
-        label={t('public.profile.availability.guests')}
+        label={t('BusinessProfileCheckAvailability.guests')}
         value={guests}
         onChange={onGuestsChange}
         variant="outlined"
       />
       {
         offer === null && (
-          <NotAvailableSC>{t('public.profile.availability.not-available')}</NotAvailableSC>
+          <NotAvailableSC>{t('BusinessProfileCheckAvailability.not-available')}</NotAvailableSC>
         )
       }
       {
         offer && (
           <OfferSC>
             <OfferItemSC>
-              <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
+              <span>{t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
               <span>
                 &euro;
                 {offer?.eurocents}
               </span>
             </OfferItemSC>
             <OfferItemSC>
-              <span>Skippit fees</span>
+              <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
               <span>
                 &euro;
                 {offer?.commission}
               </span>
             </OfferItemSC>
-            <OfferItemSC>
-              <span>VAT</span>
-              <span>
-                &euro;
-                {offer?.vat}
-              </span>
-            </OfferItemSC>
             <Divider />
             <OfferTotalSC>
-              <span>Total</span>
+              <span>{t('BusinessProfileCheckAvailability.total')}</span>
               <span>
                 &euro;
                 {offer?.total}
@@ -213,7 +209,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
             variant="contained"
             onClick={onBookLocal}
           >
-            {t('public.profile.availability.book')}
+            {t('BusinessProfileCheckAvailability.book')}
           </SubmitButtonSC>
         )
       }
@@ -225,13 +221,13 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
             variant="contained"
             onClick={onBookLocal}
           >
-            {t('public.profile.availability.request')}
+            {t('BusinessProfileCheckAvailability.request')}
           </SubmitButtonSC>
         )
       }
       <ContactContainerSC>
-        <ContactAskSC variant="span">{t('public.profile.contact.ask')}</ContactAskSC>
-        <ContactButtonSC variant="outlined">{t('public.profile.contact')}</ContactButtonSC>
+        <ContactAskSC variant="span">{t('BusinessProfileCheckAvailability.ask')}</ContactAskSC>
+        <ContactButtonSC variant="outlined">{t('BusinessProfileCheckAvailability.contact')}</ContactButtonSC>
       </ContactContainerSC>
     </CheckAvailabilitySC>
   );

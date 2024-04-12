@@ -267,7 +267,6 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                 offer={offer}
                 requireApproval={true}
                 onBook={onBook}
-                t={t}
               />
             )
           }
@@ -280,7 +279,6 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
           offer={offer}
           requireApproval={true}
           onBook={onBook}
-          t={t}
         />
       </ProductAside>
     </ProductContainer>

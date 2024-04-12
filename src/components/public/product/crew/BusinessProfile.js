@@ -360,7 +360,6 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
             offer={offer}
             requireApproval={profile.requireApproval}
             onBook={onBook}
-            t={t}
           />
         </ProductAside>
       </ProductContainer>
