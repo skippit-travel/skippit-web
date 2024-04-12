@@ -13,7 +13,7 @@ import Typography from 'components/general/typography/Typography';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import styled from 'styled-components';
-import qs from "query-string";
+import qs from 'query-string';
 
 const userPlaceholder = getUserPlaceholderImage();
 
@@ -183,9 +183,7 @@ const BookSkipperPage = () => {
                 crewHref={crewHref}
                 eurocents={overview.offer.eurocents}
                 commission={overview.offer.commission}
-                vat={overview.offer.vat}
                 total={overview.offer.total}
-                t={t}
               />
             )
           }

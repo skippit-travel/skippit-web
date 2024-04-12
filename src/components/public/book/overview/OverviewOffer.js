@@ -42,7 +42,7 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, total }) => {
+const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, total }) => {
   const { t } = useI18n();
   return (
     <OverviewOfferSC>
@@ -53,36 +53,29 @@ const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, t
         isSmall
       />
       <DividerSC />
-      <TitleSC variant="h3">{t('public.book.overview.offer')}</TitleSC>
+      <TitleSC variant="h3">{t('OverviewOffer.offer')}</TitleSC>
       <OfferSC>
         <OfferItemSC>
-          <span>{`${getDateRangeExclusive(new Date(from), new Date(to)).length} days`}</span>
+          <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
           <span>
-          &euro;
+            &euro;
             {eurocents}
-        </span>
+          </span>
         </OfferItemSC>
         <OfferItemSC>
-          <span>Skippit fees</span>
+          <span>{t('OverviewOffer.skippit.fees')}</span>
           <span>
-          &euro;
+            &euro;
             {commission}
-        </span>
-        </OfferItemSC>
-        <OfferItemSC>
-          <span>VAT</span>
-          <span>
-          &euro;
-            {vat}
-        </span>
+          </span>
         </OfferItemSC>
         <Divider />
         <OfferTotalSC>
-          <span>Total</span>
+          <span>{t('OverviewOffer.total')}</span>
           <span>
-          &euro;
+            &euro;
             {total}
-        </span>
+          </span>
         </OfferTotalSC>
       </OfferSC>
     </OverviewOfferSC>
@@ -96,9 +89,7 @@ OverviewOffer.propTypes = {
   crewHref: PropTypes.string.isRequired,
   eurocents: PropTypes.number.isRequired,
   commission: PropTypes.number.isRequired,
-  vat: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
-  t: PropTypes.func.isRequired,
 };
 
 export default OverviewOffer;

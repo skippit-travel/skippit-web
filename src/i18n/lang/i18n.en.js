@@ -1,5 +1,6 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import OverviewOffer from "../../components/public/book/overview/OverviewOffer";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -575,7 +576,11 @@ export default {
   'BusinessProfileCheckAvailabilityMobile.book': 'Book',
   'BusinessProfileCheckAvailabilityMobile.request': 'Request to Book',
   // Book
-  'public.book.overview.offer': 'Price details',
+  'OverviewOffer.offer': 'Price details',
+  'OverviewOffer.days': '%{smart_count} day trip |||| %{smart_count} days trip',
+  'OverviewOffer.skippit.fees': 'Skippit fees',
+  'OverviewOffer.vat': 'VAT',
+  'OverviewOffer.total': 'Total',
 
   //
   // Newsletter
