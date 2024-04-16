@@ -13,6 +13,7 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import DirectionsBoat from '@mui/icons-material/DirectionsBoat';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
@@ -42,6 +43,7 @@ export {
   AccountBoxIcon,
   CreditCardIcon,
   PhotoCameraIcon,
+  CheckCircleIcon,
   DirectionsBoat,
   NavigateNextIcon,
   CheckRoundedIcon,

@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { Formik, Form } from 'formik';
 import CommissionType from 'utils/vars/admin/CommissionType';
 import Button from 'components/general/button';
-import { NumberField, SelectField } from 'components/general/fields';
+import { NumberField, SelectField, CheckboxField } from 'components/general/fields';
 import styled from 'styled-components';
 
 const ContainerSC = styled.div`
@@ -38,6 +38,11 @@ const SkippitSettings = ({ settings, onSubmit }) => {
           <NumberField
             name="commission"
             label="Commission"
+            variant="outlined"
+          />
+          <CheckboxField
+            name="skipPayment"
+            label="Skip Payment"
             variant="outlined"
           />
           <Button

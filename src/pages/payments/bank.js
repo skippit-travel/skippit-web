@@ -17,6 +17,7 @@ const BankPage = () => {
   const [instance, setInstance] = useState(undefined);
 
   useEffect(() => {
+    // TODO: Fetch the requiredApproval from backend instead of getting it from url params
     ajaxService.get(Backend.BRAINTREE_CLIENT_TOKEN).then(res => setClientToken(res.data));
   }, [setClientToken]);
 

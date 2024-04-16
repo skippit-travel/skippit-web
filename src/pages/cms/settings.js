@@ -10,6 +10,7 @@ const InitialSettings = {
   vat: '',
   commission: '',
   commissionType: CommissionType.FIXED,
+  skipPayment: false,
 };
 
 const SkippitSettingsPage = () => {

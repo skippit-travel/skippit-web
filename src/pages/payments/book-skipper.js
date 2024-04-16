@@ -107,15 +107,15 @@ const BookSkipperPage = () => {
       crew: router.query.id,
       from: router.query.from,
       to: router.query.to,
+      guests: router.query.guests,
     })
       .then(res => {
-        const query = { order: res.id };
-        if (overview.requireApproval) {
-          query.requireApproval = true;
-        }
-        router.push({ pathname: ROUTES.PAYMENTS_BANK, query });
+        router.push({
+          pathname: res.data.skipPayment ? ROUTES.PAYMENTS_SUCCESS : ROUTES.PAYMENTS_BANK,
+          query: { order: res.data.order }
+        });
       });
-  }, [overview, router]);
+  }, [router]);
 
   return (
     <LayoutDefault>
