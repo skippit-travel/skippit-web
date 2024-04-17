@@ -12,13 +12,13 @@ const ListItemSC = styled.li`
   &:hover {
     background: #f6f9f9;
   }
-  ${({ hasMenu, theme }) => hasMenu && `
-    padding: 0 ${theme.space.xxxsmall} 0 ${theme.space.small};
+  ${({ $hasMenu, theme }) => $hasMenu && `
+    padding: 0 16px 0 ${theme.space.small};
   `}
 `;
 
 const ListItem = ({ hasMenu, children }) => (
-  <ListItemSC hasMenu={hasMenu}>
+  <ListItemSC $hasMenu={hasMenu}>
     {children}
   </ListItemSC>
 );

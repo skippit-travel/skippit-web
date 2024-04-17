@@ -14,7 +14,7 @@ const ContainerSC = styled.div`
   transform: translatey(-10px);
   overflow: hidden;
   pointer-events: none;
-  ${({ isOpen }) => isOpen && `
+  ${({ $isOpen }) => $isOpen && `
     pointer-events: all;
     transform: translatey(0);
     opacity: 1;
@@ -40,7 +40,7 @@ const MenuSC = styled.ul`
 `;
 
 const DropDownMenu = ({ isOpen, children, className }) => (
-  <ContainerSC isOpen={isOpen} className={className}>
+  <ContainerSC $isOpen={isOpen} className={className}>
     <MenuSC>
       {children}
     </MenuSC>

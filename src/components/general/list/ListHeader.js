@@ -9,14 +9,14 @@ const ListHeaderSC = styled.div`
   color: #333;
   font-size: ${props => props.theme.font.size.medium};
   font-weight: 600;
-  ${({ hasMenu, theme }) => hasMenu && `
+  ${({ $hasMenu, theme }) => $hasMenu && `
     padding: ${theme.space.xxsmall} 41px ${theme.space.xxsmall} ${theme.space.small};
   `}
 `;
 
 const ListHeader = ({ hasMenu, children }) => (
   <li>
-    <ListHeaderSC hasMenu={hasMenu}>
+    <ListHeaderSC $hasMenu={hasMenu}>
       {children}
     </ListHeaderSC>
   </li>

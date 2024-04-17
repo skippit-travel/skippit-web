@@ -16,7 +16,12 @@ const ROUTES = {
   SETTINGS_COMPANIES_ADD: '/settings/companies/add',
   SETTINGS_PAYOUT: '/settings/payout',
   SETTINGS_PAYOUT_ADD: '/settings/payout/add',
+
+  //
+  // Business
+  //
   DASHBOARD: '/dashboard',
+  BUSINESS_BOOKINGS: '/bookings',
   LISTINGS: '/listings',
   LISTING_CREW_EDIT: '/listing/crew/edit',
   LISTING_CREW_PERSONAL: '/listing/crew/personal',

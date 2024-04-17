@@ -1,6 +1,8 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import OverviewOffer from "../../components/public/book/overview/OverviewOffer";
+import BusinessBookingsList from "../../components/business/booking/BusinessBookingsList";
+import BusinessBookingsItemMenu from "../../components/business/booking/BusinessBookingsItemMenu";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -257,7 +259,14 @@ export default {
   'mydashboard.availability.description': 'Review and change your availability dates or price\n',
   'mydashboard.profile.title': 'My Profile',
   'mydashboard.profile.description': 'Check how your profile is being presented to customers',
-  'mydashboard.upcoming-bookings.title': 'Your bookings',
+  'BusinessDashboard.title': 'My Bookings',
+  'BusinessBookingsList.id': 'ID',
+  'BusinessBookingsList.client': 'ID',
+  'BusinessBookingsList.bookStatus': 'Book Status',
+  'BusinessBookingsList.paymentStatus': 'Payment Status',
+  'BusinessBookingsList.eurocents': 'Amount',
+  'BusinessBookingsItemMenu.approve': 'Approve',
+  'BusinessBookingsItemMenu.reject': 'Reject',
 
   // Business Listings
   'business.listings.title': 'Listings',
