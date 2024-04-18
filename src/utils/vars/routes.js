@@ -8,6 +8,9 @@ const ROUTES = {
   },
   REGISTER_PHOTO: '/register/photo',
   REGISTER_SKIPPER: '/auth/register/skipper',
+  //
+  // User
+  //
   SETTINGS: '/settings',
   SETTINGS_IMAGE: '/settings/image',
   SETTINGS_PERSONAL: '/settings/personal',
@@ -16,12 +19,12 @@ const ROUTES = {
   SETTINGS_COMPANIES_ADD: '/settings/companies/add',
   SETTINGS_PAYOUT: '/settings/payout',
   SETTINGS_PAYOUT_ADD: '/settings/payout/add',
-
+  BOOKINGS: '/bookings',
   //
   // Business
   //
   DASHBOARD: '/dashboard',
-  BUSINESS_BOOKINGS: '/bookings',
+  BUSINESS_BOOKINGS: '/business/bookings',
   LISTINGS: '/listings',
   LISTING_CREW_EDIT: '/listing/crew/edit',
   LISTING_CREW_PERSONAL: '/listing/crew/personal',

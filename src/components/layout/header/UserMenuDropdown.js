@@ -108,6 +108,12 @@ const UserMenuDropdown = ({ authorities, onLogout, t }) => {
           )
         }
         <MenuItem onClick={handleClose}>
+          <MenuLinkSC href={ROUTES.BOOKINGS}>
+            <SettingsIcon />
+            {t('header.user.menu.bookings')}
+          </MenuLinkSC>
+        </MenuItem>
+        <MenuItem onClick={handleClose}>
           <MenuLinkSC href={ROUTES.SETTINGS}>
             <SettingsIcon />
             {t('header.user.menu.settings')}

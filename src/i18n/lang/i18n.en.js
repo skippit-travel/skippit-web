@@ -1,8 +1,5 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import OverviewOffer from "../../components/public/book/overview/OverviewOffer";
-import BusinessBookingsList from "../../components/business/booking/BusinessBookingsList";
-import BusinessBookingsItemMenu from "../../components/business/booking/BusinessBookingsItemMenu";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -161,6 +158,7 @@ export default {
   // User Menu
   'header.user.menu.dashboard': 'My Dashboard',
   'header.user.menu.listings': 'My Listings',
+  'header.user.menu.bookings': 'My bookings',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -247,10 +245,18 @@ export default {
   'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
 
   //
+  // User Area
+  //
+  'UserBookingsPage.title': 'My Bookings',
+  'UserBookingsList.id': 'ID',
+  'UserBookingsList.crew': 'Skipper',
+  'UserBookingsList.bookStatus': 'Book Status',
+  'UserBookingsList.paymentStatus': 'Payment Status',
+  'UserBookingsList.eurocents': 'Amount',
+
+  //
   // Business Area (My Account)
   //
-  'business.dashboard.title': 'Dashboard',
-
   // My dashboard
   'mydashboard.title': 'My Dashboard',
   'mydashboard.listing.title': 'My Listing',
@@ -261,10 +267,12 @@ export default {
   'mydashboard.profile.description': 'Check how your profile is being presented to customers',
   'BusinessDashboard.title': 'My Bookings',
   'BusinessBookingsList.id': 'ID',
-  'BusinessBookingsList.client': 'ID',
+  'BusinessBookingsList.client': 'Client',
   'BusinessBookingsList.bookStatus': 'Book Status',
   'BusinessBookingsList.paymentStatus': 'Payment Status',
   'BusinessBookingsList.eurocents': 'Amount',
+  'BusinessBookingsList.approve.confirm': 'You are about to approve this book request. Are you sure?',
+  'BusinessBookingsList.approve.reject': 'You are about to reject this book request. Are you sure?',
   'BusinessBookingsItemMenu.approve': 'Approve',
   'BusinessBookingsItemMenu.reject': 'Reject',
 

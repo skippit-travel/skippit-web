@@ -82,6 +82,9 @@ export default class Backend {
   static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listing/crew/birth` }
   static AVAILABILITIES                              = { url: `${Globals.API_URL}/availabilities` };
   static AVAILABILITIES_DATES                        = { url: `${Globals.API_URL}/availabilities/dates` };
+  static BUSINESS_BOOKINGS                           = { url: `${Globals.API_URL}/business/bookings` };
+  static BUSINESS_BOOKINGS_APPROVE                              = id => ({ url: `${Globals.API_URL}/business/bookings/${id}/approve` });
+  static BUSINESS_BOOKINGS_REJECT                               = id => ({ url: `${Globals.API_URL}/business/bookings/${id}/reject` });
 
   //
   // PUBLIC
