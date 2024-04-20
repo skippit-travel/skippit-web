@@ -34,9 +34,10 @@ const BusinessBookingsList = ({ data = [], onApprove, onReject }) => {
       <ListHeader hasMenu>
         <ListCell>{t('BusinessBookingsList.id')}</ListCell>
         <ListCell>{t('BusinessBookingsList.client')}</ListCell>
+        <ListCell>{t('BusinessBookingsList.guests')}</ListCell>
+        <ListCell>{t('BusinessBookingsList.eurocents')}</ListCell>
         <ListCell>{t('BusinessBookingsList.bookStatus')}</ListCell>
         <ListCell>{t('BusinessBookingsList.paymentStatus')}</ListCell>
-        <ListCell>{t('BusinessBookingsList.eurocents')}</ListCell>
       </ListHeader>
       {
         data.map(item => (
@@ -44,9 +45,10 @@ const BusinessBookingsList = ({ data = [], onApprove, onReject }) => {
             <ListItemLink href={`${ROUTES.BUSINESS_BOOKINGS}/${item.id}`}>
               <ListCell>{item.id}</ListCell>
               <ListCell>{item.user.name}</ListCell>
+              <ListCell>{item.guests}</ListCell>
+              <ListCell>&euro; {item.eurocents / 100}</ListCell>
               <ListCell>{item.bookStatus}</ListCell>
               <ListCell>{item.paymentStatus}</ListCell>
-              <ListCell>&euro; {item.eurocents / 100}</ListCell>
             </ListItemLink>
             <BusinessBookingsItemMenu
               onApprove={() => _onApprove(item.id)}

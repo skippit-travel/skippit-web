@@ -10,9 +10,10 @@ const UserBookingsList = ({ data = [] }) => {
       <ListHeader>
         <ListCell>{t('UserBookingsList.id')}</ListCell>
         <ListCell>{t('UserBookingsList.crew')}</ListCell>
+        <ListCell>{t('UserBookingsList.guests')}</ListCell>
+        <ListCell>{t('UserBookingsList.eurocents')}</ListCell>
         <ListCell>{t('UserBookingsList.bookStatus')}</ListCell>
         <ListCell>{t('UserBookingsList.paymentStatus')}</ListCell>
-        <ListCell>{t('UserBookingsList.eurocents')}</ListCell>
       </ListHeader>
       {
         data.map(item => (
@@ -20,9 +21,10 @@ const UserBookingsList = ({ data = [] }) => {
             <ListItemLink href={`${ROUTES.BOOKINGS}/${item.id}`}>
               <ListCell>{item.id}</ListCell>
               <ListCell>{item.crew.name}</ListCell>
+              <ListCell>{item.guests ?? 'N/A'}</ListCell>
+              <ListCell>&euro; {item.eurocents / 100}</ListCell>
               <ListCell>{item.bookStatus}</ListCell>
               <ListCell>{item.paymentStatus}</ListCell>
-              <ListCell>&euro; {item.eurocents / 100}</ListCell>
             </ListItemLink>
           </ListItem>
         ))

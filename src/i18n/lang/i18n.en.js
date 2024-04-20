@@ -250,9 +250,10 @@ export default {
   'UserBookingsPage.title': 'My Bookings',
   'UserBookingsList.id': 'ID',
   'UserBookingsList.crew': 'Skipper',
+  'UserBookingsList.guests': 'Guests',
+  'UserBookingsList.eurocents': 'Amount',
   'UserBookingsList.bookStatus': 'Book Status',
   'UserBookingsList.paymentStatus': 'Payment Status',
-  'UserBookingsList.eurocents': 'Amount',
 
   //
   // Business Area (My Account)
@@ -268,9 +269,10 @@ export default {
   'BusinessDashboard.title': 'My Bookings',
   'BusinessBookingsList.id': 'ID',
   'BusinessBookingsList.client': 'Client',
+  'BusinessBookingsList.guests': 'Guests',
+  'BusinessBookingsList.eurocents': 'Amount',
   'BusinessBookingsList.bookStatus': 'Book Status',
   'BusinessBookingsList.paymentStatus': 'Payment Status',
-  'BusinessBookingsList.eurocents': 'Amount',
   'BusinessBookingsList.approve.confirm': 'You are about to approve this book request. Are you sure?',
   'BusinessBookingsList.approve.reject': 'You are about to reject this book request. Are you sure?',
   'BusinessBookingsItemMenu.approve': 'Approve',
