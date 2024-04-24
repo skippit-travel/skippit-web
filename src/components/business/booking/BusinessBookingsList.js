@@ -45,7 +45,7 @@ const BusinessBookingsList = ({ data = [], onApprove, onReject }) => {
             <ListItemLink href={`${ROUTES.BUSINESS_BOOKINGS}/${item.id}`}>
               <ListCell>{item.id}</ListCell>
               <ListCell>{item.user.name}</ListCell>
-              <ListCell>{item.guests}</ListCell>
+              <ListCell>{item.guests ?? 'N/A'}</ListCell>
               <ListCell>&euro; {item.eurocents / 100}</ListCell>
               <ListCell>{item.bookStatus}</ListCell>
               <ListCell>{item.paymentStatus}</ListCell>
