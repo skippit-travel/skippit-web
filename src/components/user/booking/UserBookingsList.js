@@ -22,7 +22,7 @@ const UserBookingsList = ({ data = [] }) => {
               <ListCell>{item.id}</ListCell>
               <ListCell>{item.crew.name}</ListCell>
               <ListCell>{item.guests ?? 'N/A'}</ListCell>
-              <ListCell>&euro; {item.eurocents / 100}</ListCell>
+              <ListCell>&euro; {item.total / 100}</ListCell>
               <ListCell>{item.bookStatus}</ListCell>
               <ListCell>{item.paymentStatus}</ListCell>
             </ListItemLink>

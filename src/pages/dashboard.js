@@ -6,7 +6,6 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import BusinessBookingsList from 'components/business/booking/BusinessBookingsList';
 import styled from 'styled-components';
-import showConfirmationModal from "../components/layout/modal/showConfirmationModal";
 
 const BookingsSC = styled.div`
   width: 100%;

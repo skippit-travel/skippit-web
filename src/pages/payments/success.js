@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import { CheckCircleIcon } from 'components/general/icons';
@@ -48,7 +49,8 @@ const PaymentSuccessPage = () => {
     }
   }, [router.query.order]);
 
-  if (!router.query.order || booking == null) return (
+  if (booking === undefined) return null;
+  if (!router.query.order || booking === null) return (
     <LayoutDefault>
       <NotFoundComponent />
     </LayoutDefault>
@@ -60,10 +62,10 @@ const PaymentSuccessPage = () => {
         <TitleSC>Book request successful!</TitleSC>
         <OrderNumberSC>{`Order: #${router.query.order}`}</OrderNumberSC>
         <DividerSC />
-        <OrderAmountSC>{`Amount: ${String.fromCharCode(8364)}${booking.eurocents / 100}`}</OrderAmountSC>
+        <OrderAmountSC>{`Amount: ${String.fromCharCode(8364)}${booking.total / 100}`}</OrderAmountSC>
       </ContainerSC>
     </LayoutDefault>
   );
 }
 
-export default PaymentSuccessPage;
+export default withAuth(PaymentSuccessPage);
