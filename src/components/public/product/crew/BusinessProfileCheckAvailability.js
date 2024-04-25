@@ -190,6 +190,13 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
                 {offer?.commission}
               </span>
             </OfferItemSC>
+            <OfferItemSC>
+              <span>{t('BusinessProfileCheckAvailability.vat')}</span>
+              <span>
+                &euro;
+                {offer?.vat}
+              </span>
+            </OfferItemSC>
             <Divider />
             <OfferTotalSC>
               <span>{t('BusinessProfileCheckAvailability.total')}</span>
