@@ -26,12 +26,12 @@ const BusinessDashboard = () => {
   }, []);
 
   const onApprove = useCallback(async id => {
-    const res = await ajaxService.put(Backend.BUSINESS_BOOKINGS_APPROVE(id));
+    const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
     setBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
   }, []);
 
   const onReject = useCallback(async id => {
-    const res = await ajaxService.put(Backend.BUSINESS_BOOKINGS_REJECT(id));
+    const res = await ajaxService.put(Backend.BOOKINGS_REJECT(id));
     setBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
   }, []);
 

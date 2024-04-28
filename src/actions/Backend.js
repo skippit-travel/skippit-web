@@ -80,11 +80,6 @@ export default class Backend {
   static BUSINESS_LISTING_CREW_TAGS           		  = { url: `${Globals.API_URL}/business/listing/crew/tags` }
   static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listing/crew/phone` }
   static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listing/crew/birth` }
-  static AVAILABILITIES                              = { url: `${Globals.API_URL}/availabilities` };
-  static AVAILABILITIES_DATES                        = { url: `${Globals.API_URL}/availabilities/dates` };
-  static BUSINESS_BOOKINGS                           = { url: `${Globals.API_URL}/business/bookings` };
-  static BUSINESS_BOOKINGS_APPROVE                              = id => ({ url: `${Globals.API_URL}/business/bookings/${id}/approve` });
-  static BUSINESS_BOOKINGS_REJECT                               = id => ({ url: `${Globals.API_URL}/business/bookings/${id}/reject` });
 
   //
   // PUBLIC
@@ -95,13 +90,22 @@ export default class Backend {
   static PRODUCT_YACHTS                              = {url: `${Globals.API_URL}/product/yachts`};
   static PRODUCT_CREW_USER_INFO                                   = id => ({ url: `${Globals.API_URL}/product/crew/${id}/user-info` });
   static REVIEWS																			= {url: `${Globals.API_URL}/reviews`};
-  static BOOKINGS																			= {url: `${Globals.API_URL}/bookings`};
+  //
+  // Availability
+  //
+  static AVAILABILITY                                = {url: `${Globals.API_URL}/availability`};
+  static AVAILABILITY_CHECK													= {url: `${Globals.API_URL}/availability/check`};
+  static BUSINESS_AVAILABILITY                      = { url: `${Globals.API_URL}/business/availability` };
+  static BUSINESS_AVAILABILITY_DATES                = { url: `${Globals.API_URL}/business/availability/dates` };
 	//
-	// Booking
+	// Bookings
 	//
-  static PUBLIC_AVAILABILITY                          = {url: `${Globals.API_URL}/availability`};
-	static CHECK_AVAILABILITY														= {url: `${Globals.API_URL}/availability/check`};
-	static PAYMENTS_BOOK																= {url: `${Globals.API_URL}/payments/book`};
+  static BOOKINGS																		= {url: `${Globals.API_URL}/bookings`};
+	static BOOKINGS_OVERVIEW													= {url: `${Globals.API_URL}/bookings/overview`};
+  static BOOKINGS_APPROVE                                       = id => ({ url: `${Globals.API_URL}/bookings/${id}/approve` });
+  static BOOKINGS_REJECT                                        = id => ({ url: `${Globals.API_URL}/bookings/${id}/reject` });
+  static USER_BOOKINGS															= {url: `${Globals.API_URL}/user/bookings`};
+  static BUSINESS_BOOKINGS                           = { url: `${Globals.API_URL}/business/bookings` };
 
 	//
 	// Braintree

@@ -12,7 +12,7 @@ const UserBookingsPage = () => {
 
   useEffect(() => {
     const fetchBookings = async () => {
-      const response = ajaxService.get(Backend.BOOKINGS);
+      const response = ajaxService.get(Backend.USER_BOOKINGS);
       const { data: bookingData } = await response;
       setBookings(bookingData);
     };

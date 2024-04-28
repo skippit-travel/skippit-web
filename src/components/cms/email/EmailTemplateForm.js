@@ -3,6 +3,7 @@ import { useState, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import cloneDeep from 'lodash/cloneDeep';
 import ROUTES from 'utils/vars/routes';
+import Status from 'utils/vars/commons/Status';
 import { Formik, Form } from 'formik';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
@@ -19,7 +20,6 @@ import 'ace-builds/webpack-resolver';
 import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
 import 'ace-builds/src-noconflict/ext-language_tools';
-import Status from "../../../utils/vars/commons/Status";
 // End AceEditor imports
 
 const FormSC = styled(Form)`

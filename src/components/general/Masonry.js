@@ -23,7 +23,7 @@ const MasonryItemSC = styled.div`
   `}
 `;
 
-const Masonry = ({ columns, gap, forceHeight, children }) => {
+const Masonry = ({ columns = 3, gap = 5, forceHeight = false, children }) => {
   const columnWrapper = {};
   const result = [];
 
@@ -63,12 +63,6 @@ Masonry.propTypes = {
   gap: PropTypes.number,
   forceHeight: PropTypes.bool,
   children: PropTypes.arrayOf(PropTypes.element).isRequired,
-};
-
-Masonry.defaultProps = {
-  columns: 3,
-  gap: 5,
-  forceHeight: false,
 };
 
 export default Masonry;

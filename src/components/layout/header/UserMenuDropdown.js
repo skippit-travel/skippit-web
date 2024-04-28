@@ -54,7 +54,7 @@ const LogoutButtonSC = styled.button`
   }
 `;
 
-const UserMenuDropdown = ({ authorities, onLogout, t }) => {
+const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
   const [anchorEl, setAnchorEl] = useState(null);
 
   const handleClick = (event) => {
@@ -134,10 +134,6 @@ UserMenuDropdown.propTypes = {
   authorities: PropTypes.arrayOf(PermissionShape),
   onLogout: PropTypes.func.isRequired,
   t: PropTypes.func.isRequired,
-};
-
-UserMenuDropdown.defaultProps = {
-  authorities: [],
 };
 
 export default UserMenuDropdown;

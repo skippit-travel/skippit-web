@@ -94,7 +94,7 @@ const BookSkipperPage = () => {
   const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
 
   useEffect(() => {
-    ajaxService.get(Backend.PAYMENTS_BOOK, {
+    ajaxService.get(Backend.BOOKINGS_OVERVIEW, {
       crew: router.query.id,
       from: router.query.from,
       to: router.query.to,
@@ -103,7 +103,7 @@ const BookSkipperPage = () => {
   }, [router.query]);
 
   const onBook = useCallback(() => {
-    ajaxService.post(Backend.PAYMENTS_BOOK, {
+    ajaxService.post(Backend.BOOKINGS, {
       crew: router.query.id,
       from: router.query.from,
       to: router.query.to,

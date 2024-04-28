@@ -2,7 +2,18 @@ import PropTypes from 'prop-types';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 
-const NumberField = ({ type, name, label, placeholder, value, error, onBlur, onChange, variant, className }) => {
+const NumberField = ({
+  type = 'number',
+  name,
+  label,
+  placeholder,
+  value,
+  error,
+  onBlur = () => {},
+  onChange = () => {},
+  variant = 'standard',
+  className = ''
+}) => {
   let inputProps = {};
   if (type === 'currency') {
     inputProps = {
@@ -39,16 +50,6 @@ NumberField.propTypes = {
   onChange: PropTypes.func,
   variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
   className: PropTypes.string,
-};
-
-NumberField.defaultProps = {
-  label: undefined,
-  type: 'number',
-  error: undefined,
-  onBlur: () => {},
-  onChange: () => {},
-  variant: 'standard',
-  className: '',
 };
 
 export default NumberField;

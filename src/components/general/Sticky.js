@@ -34,7 +34,7 @@ export function useSticky(offset = 0) {
   };
 }
 
-const Sticky = ({ offset, className, children, reserveInitialPosition }) => {
+const Sticky = ({ offset = 0, className = '', children, reserveInitialPosition = false }) => {
   const { ref, isSticky } = useSticky(offset);
   const height = ref?.current?.getBoundingClientRect()?.height ?? 0;
   if (reserveInitialPosition) {
@@ -60,12 +60,6 @@ Sticky.propTypes = {
   className: PropTypes.string,
   children: PropTypes.func.isRequired,
   reserveInitialPosition: PropTypes.bool,
-};
-
-Sticky.defaultProps = {
-  offset: 0,
-  className: '',
-  reserveInitialPosition: false,
 };
 
 export default Sticky;

@@ -24,7 +24,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   async function fetchData() {
     const headers = { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone };
-    const res = await ajaxService.get(Backend.AVAILABILITIES, null, { headers });
+    const res = await ajaxService.get(Backend.BUSINESS_AVAILABILITY, null, { headers });
     if (isMounted.current) {
       setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
       setAvailabilityDates(transformAvailabilityDates(res.data.dates))
@@ -32,13 +32,13 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   }
 
   const onSubmitAvailability = useCallback(async values => {
-    const res = await ajaxService.post(Backend.AVAILABILITIES, values);
+    const res = await ajaxService.post(Backend.BUSINESS_AVAILABILITY, values);
     setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
     enqueueNotification(t('Availability.options.save.success'), { variant: 'success' });
   }, [enqueueNotification, t]);
 
   const onSubmitAvailabilityDates = useCallback(async (startDate, endDate, amount, discount) => {
-    const res = await ajaxService.post(Backend.AVAILABILITIES_DATES, null, {
+    const res = await ajaxService.post(Backend.BUSINESS_AVAILABILITY_DATES, null, {
       headers: { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone },
       params: {
         startDate: format(startDate, 'yyyy-MM-dd'),
@@ -55,7 +55,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   }, []);
 
   const onClearAvailabilityDates = useCallback(async () => {
-    await ajaxService.delete(Backend.AVAILABILITIES);
+    await ajaxService.delete(Backend.BUSINESS_AVAILABILITY);
     setAvailabilityDates([]);
   }, [])
 
