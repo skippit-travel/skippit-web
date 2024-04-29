@@ -20,7 +20,7 @@ export default function useEmailTemplateForm() {
     ajaxService.get(Backend.COMMONS_LOCALES)
       .then(res => setLocales(res.data));
 
-    ajaxService.get(Backend.CMS_EMAIL_EVENTS)
+    ajaxService.get(Backend.CMS_EMAIL_EVENTS, { filter: 'nonset' })
       .then(res => setEvents(res.data.map(event => ({ label: event, value: event }))));
 
     if (router.query.id) {
