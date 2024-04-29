@@ -39,7 +39,7 @@ const MenuSC = styled.ul`
   background: white;
 `;
 
-const DropDownMenu = ({ isOpen, children, className }) => (
+const DropDownMenu = ({ isOpen, children, className = '' }) => (
   <ContainerSC $isOpen={isOpen} className={className}>
     <MenuSC>
       {children}
@@ -51,10 +51,6 @@ DropDownMenu.propTypes = {
   isOpen: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
   className: PropTypes.string,
-};
-
-DropDownMenu.defaultProps = {
-  className: '',
 };
 
 export default DropDownMenu;

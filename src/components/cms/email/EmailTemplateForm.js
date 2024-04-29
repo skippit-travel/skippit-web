@@ -326,8 +326,4 @@ EmailTemplateForm.propTypes = {
   onSubmit: PropTypes.func.isRequired,
 };
 
-EmailTemplateForm.defaultProps = {
-  template: undefined,
-};
-
 export default EmailTemplateForm;

@@ -22,8 +22,4 @@ ListItemLink.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
-ListItemLink.defaultProps = {
-  href: undefined,
-};
-
 export default ListItemLink;

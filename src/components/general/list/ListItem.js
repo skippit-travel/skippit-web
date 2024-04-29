@@ -17,7 +17,7 @@ const ListItemSC = styled.li`
   `}
 `;
 
-const ListItem = ({ hasMenu, children }) => (
+const ListItem = ({ hasMenu = false, children }) => (
   <ListItemSC $hasMenu={hasMenu}>
     {children}
   </ListItemSC>
@@ -26,10 +26,6 @@ const ListItem = ({ hasMenu, children }) => (
 ListItem.propTypes = {
   hasMenu: PropTypes.bool,
   children: PropTypes.node.isRequired,
-};
-
-ListItem.defaultProps = {
-  hasMenu: false,
 };
 
 export default ListItem;

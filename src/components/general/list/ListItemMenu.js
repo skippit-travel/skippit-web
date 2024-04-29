@@ -20,7 +20,7 @@ const MenuSC = styled(DropDownMenu)`
   z-index: 99;
 `;
 
-const ListItemMenu = ({ children, className }) => {
+const ListItemMenu = ({ children, className = '' }) => {
   const { elementRef, isOpen, setOpen } = useOpenState(false);
   return (
     <ContainerSC ref={elementRef} className={className}>
@@ -38,10 +38,6 @@ const ListItemMenu = ({ children, className }) => {
 ListItemMenu.propTypes = {
   children: PropTypes.node.isRequired,
   className: PropTypes.string,
-};
-
-ListItemMenu.defaultProps = {
-  className: '',
 };
 
 export default ListItemMenu;

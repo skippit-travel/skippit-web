@@ -14,7 +14,7 @@ const ListHeaderSC = styled.div`
   `}
 `;
 
-const ListHeader = ({ hasMenu, children }) => (
+const ListHeader = ({ hasMenu = false, children }) => (
   <li>
     <ListHeaderSC $hasMenu={hasMenu}>
       {children}
@@ -25,10 +25,6 @@ const ListHeader = ({ hasMenu, children }) => (
 ListHeader.propTypes = {
   hasMenu: PropTypes.bool,
   children: PropTypes.node.isRequired,
-};
-
-ListHeader.defaultProps = {
-  hasMenu: false,
 };
 
 export default ListHeader;

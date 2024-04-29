@@ -15,7 +15,7 @@ import EmailTemplates from 'components/cms/email/EmailTemplates';
 //   };
 // }
 
-const EmailTemplatesPage = ({ data }) => {
+const EmailTemplatesPage = ({ data = [] }) => {
   const { t } = useI18n();
   const [templates, setTemplates] = useState(data);
   useEffect(() => {
@@ -41,10 +41,6 @@ const EmailTemplatesPage = ({ data }) => {
 
 EmailTemplatesPage.propTypes = {
   data: PropTypes.arrayOf(EmailTemplateShape),
-};
-
-EmailTemplatesPage.defaultProps = {
-  data: [],
 };
 
 export default withAuth(EmailTemplatesPage, [Permission.ADMIN]);

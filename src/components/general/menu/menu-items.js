@@ -32,7 +32,7 @@ const LinkSC = styled(Link)`
 //
 // Button
 //
-const MenuItemButton = ({ icon: Icon, onClick, children, className }) => (
+const MenuItemButton = ({ icon: Icon, onClick, children, className = '' }) => (
   <ItemSC className={className}>
     { Icon && <Icon className="menu-icon" /> }
     <ButtonSC
@@ -51,16 +51,10 @@ MenuItemButton.propTypes = {
   className: PropTypes.string,
 };
 
-MenuItemButton.defaultProps = {
-  icon: undefined,
-  children: null,
-  className: '',
-};
-
 //
 // NextLink
 //
-const MenuItemLink = ({ icon: Icon, href, children, className }) => (
+const MenuItemLink = ({ icon: Icon, href, children, className = '' }) => (
   <ItemSC className={className}>
     { Icon && <Icon className="menu-icon" /> }
     <LinkSC href={href}>
@@ -74,12 +68,6 @@ MenuItemLink.propTypes = {
   href: PropTypes.string.isRequired,
   children: PropTypes.node,
   className: PropTypes.string,
-};
-
-MenuItemLink.defaultProps = {
-  icon: undefined,
-  children: null,
-  className: '',
 };
 
 export { MenuItemButton, MenuItemLink };

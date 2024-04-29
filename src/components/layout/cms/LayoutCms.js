@@ -31,7 +31,7 @@ const MainSC = styled.main`
   overflow-y:auto;
 `;
 
-const LayoutCms = ({ title, children }) => {
+const LayoutCms = ({ title = 'Skippit', children }) => {
   const { isAuthenticated, authorities } = useAuthenticated();
   return (
     <LayoutCmsSC>
@@ -54,9 +54,6 @@ const LayoutCms = ({ title, children }) => {
 LayoutCms.propTypes = {
   title: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
-};
-LayoutCms.defaultProps = {
-  title: 'Skippit',
 };
 
 export default LayoutCms;

@@ -26,7 +26,7 @@ const NavLinkSC = styled(NavLink)`
   }
 `;
 
-const AsideCms = ({ className }) => (
+const AsideCms = ({ className = '' }) => (
   <AsideCmsSC className={className}>
     <ul>
       <MenuItemSC><NavLinkSC activeClassName="active" href={ROUTES.CMS_LANGUAGES}>Languages</NavLinkSC></MenuItemSC>
@@ -45,9 +45,6 @@ const AsideCms = ({ className }) => (
 
 AsideCms.propTypes = {
   className: PropTypes.string,
-};
-AsideCms.defaultProps = {
-  className: '',
 };
 
 export default AsideCms;
