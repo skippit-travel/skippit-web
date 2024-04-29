@@ -16,9 +16,24 @@ const theme = {
       light: 'rgb(71, 157, 149)',
       main: '#19857b',
     },
+    // error: {
+    //   main: '#ff1744',
+    //   dark: darken(0.05, '#ff1744'),
+    // },
     error: {
-      main: '#ff1744',
-      dark: darken(0.05, '#ff1744'),
+      main: '#d32f2f',
+      light: '#ef5350',
+      dark: '#c62828',
+    },
+    warning: {
+      main: '#ed6c02',
+      light: '#ff9800',
+      dark: '#e65100',
+    },
+    success: {
+      main: '#2e7d32',
+      light: '#4caf50',
+      dark: '#1b5e20',
     },
     background: {
       default: '#fff',

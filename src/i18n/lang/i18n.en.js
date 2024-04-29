@@ -1,5 +1,8 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import BookingStatus from 'utils/vars/bookings/BookingStatus';
+import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
+import BusinessBookingTeaser from "../../components/business/booking/BusinessBookingTeaser";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -18,6 +21,14 @@ export default {
   // Licence Types
   [LicenceType.SAILBOAT]: 'Sailboat',
   [LicenceType.POWERBOAT]: 'Motorboat',
+  // Booking Status
+  [BookingStatus.APPROVAL_PENDING]: 'Pending approval',
+  [BookingStatus.APPROVED]: 'Approved',
+  [BookingStatus.REJECTED]: 'Rejected',
+  [BookingStatus.CANCELED]: 'Cancelled',
+  // Payment Status
+  [PaymentStatus.PAYMENT_PENDING]: 'Pending payment',
+  [PaymentStatus.PAYMENT_CONFIRMED]: 'Payment confirmed',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
@@ -550,6 +561,13 @@ export default {
   'settings.payout.add.bank.account.submit': 'Add',
 
   //
+  // Booking
+  //
+  'BusinessBookingTeaser.guests': '%{smart_count} guest |||| %{smart_count} guests',
+  'BusinessBookingTeaser.approve': 'Approve',
+  'BusinessBookingTeaser.reject': 'Reject',
+
+  //
   // Public
   //
   // Home mini search widget
@@ -600,7 +618,6 @@ export default {
   'OverviewOffer.skippit.fees': 'Skippit fees',
   'OverviewOffer.vat': 'VAT',
   'OverviewOffer.total': 'Total',
-
   //
   // Newsletter
   //
