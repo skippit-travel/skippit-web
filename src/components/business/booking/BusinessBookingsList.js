@@ -43,7 +43,7 @@ const BusinessBookingsList = ({ data = [], onApprove, onReject }) => {
             id={item.id}
             client={item.user.name}
             guests={item.guests}
-            amount={item.total / 100}
+            amount={item.total ? item.total / 100 : 0}
             bookStatus={item.bookStatus}
             paymentStatus={item.paymentStatus}
             onApprove={() => _onApprove(item.id)}

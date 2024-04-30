@@ -87,7 +87,7 @@ const BusinessBookingTeaser = ({ id, client, guests, amount, bookStatus, payment
     <ContainerSC>
       <ColumnSC $width={8} $area='id'>#{id}</ColumnSC>
       <ColumnSC $width={15} $area='client'>{client}</ColumnSC>
-      <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests })}</ColumnSC>
+      <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
       <ColumnSC $width={14} $area='amount'>&euro; {amount}</ColumnSC>
       {
         BookingStatus.APPROVAL_PENDING !== bookStatus && (
