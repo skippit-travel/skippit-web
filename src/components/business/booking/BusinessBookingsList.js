@@ -53,36 +53,6 @@ const BusinessBookingsList = ({ data = [], onApprove, onReject }) => {
       }
     </ContainerSC>
   );
-  // return (
-  //   <List>
-  //     <ListHeader hasMenu>
-  //       <ListCell>{t('BusinessBookingsList.id')}</ListCell>
-  //       <ListCell>{t('BusinessBookingsList.client')}</ListCell>
-  //       <ListCell>{t('BusinessBookingsList.guests')}</ListCell>
-  //       <ListCell>{t('BusinessBookingsList.eurocents')}</ListCell>
-  //       <ListCell>{t('BusinessBookingsList.bookStatus')}</ListCell>
-  //       <ListCell>{t('BusinessBookingsList.paymentStatus')}</ListCell>
-  //     </ListHeader>
-  //     {
-  //       data.map(item => (
-  //         <ListItem key={item.id} hasMenu>
-  //           <ListItemLink href={`${ROUTES.BUSINESS_BOOKINGS}/${item.id}`}>
-  //             <ListCell>{item.id}</ListCell>
-  //             <ListCell>{item.user.name}</ListCell>
-  //             <ListCell>{item.guests ?? 'N/A'}</ListCell>
-  //             <ListCell>&euro; {item.total / 100}</ListCell>
-  //             <ListCell>{item.bookStatus}</ListCell>
-  //             <ListCell>{item.paymentStatus}</ListCell>
-  //           </ListItemLink>
-  //           <BusinessBookingsItemMenu
-  //             onApprove={() => _onApprove(item.id)}
-  //             onReject={() => _onReject(item.id)}
-  //           />
-  //         </ListItem>
-  //       ))
-  //     }
-  //   </List>
-  // );
 };
 
 BusinessBookingsList.propTypes = {
