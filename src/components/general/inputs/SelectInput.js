@@ -16,7 +16,23 @@ const PlaceholderSC = styled.em`
     color: ${({ theme }) => theme.palette.primary.light};
 `;
 
-const SelectInput = ({ id, name, label, options, placeholder, labelProp, valueProp, value, error, onBlur, onChange, multiple, className, variant, style }) => (
+const SelectInput = ({
+  id,
+  name,
+  label,
+  options,
+  placeholder,
+  labelProp = 'label',
+  valueProp = 'value',
+  value,
+  error = '',
+  onBlur = () => {},
+  onChange,
+  multiple = false,
+  variant = 'outlined',
+  style,
+  className = '',
+}) => (
   <FormControl
     variant={variant}
     error={!!error}
@@ -96,19 +112,6 @@ SelectInput.propTypes = {
   className: PropTypes.string,
   variant: PropTypes.string,
   style: PropTypes.object,
-};
-
-SelectInput.defaultProps = {
-  id: undefined,
-  label: undefined,
-  placeholder: undefined,
-  labelProp: 'label',
-  valueProp: 'value',
-  error: '',
-  onBlur: () => {},
-  multiple: false,
-  className: '',
-  variant: 'outlined',
 };
 
 export default SelectInput;

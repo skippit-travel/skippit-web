@@ -7,7 +7,6 @@ export default function useEmailTemplateForm() {
   const router = useRouter();
   const [error, setError] = useState(undefined);
   const [locales, setLocales] = useState([]);
-  const [events, setEvents] = useState([]);
   const [template, setTemplate] = useState(undefined);
 
   const onSubmit = useCallback(values => {
@@ -20,9 +19,6 @@ export default function useEmailTemplateForm() {
     ajaxService.get(Backend.COMMONS_LOCALES)
       .then(res => setLocales(res.data));
 
-    ajaxService.get(Backend.CMS_EMAIL_EVENTS, { filter: 'nonset' })
-      .then(res => setEvents(res.data.map(event => ({ label: event, value: event }))));
-
     if (router.query.id) {
       ajaxService.get(Backend.CMS_EMAIL_TEMPLATES, router.query.id)
         .then(res => setTemplate(res.data));
@@ -32,7 +28,6 @@ export default function useEmailTemplateForm() {
   return {
     error,
     locales,
-    events,
     template,
     onSubmit,
   };

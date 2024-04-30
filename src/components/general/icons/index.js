@@ -23,6 +23,7 @@ import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 
@@ -53,6 +54,7 @@ export {
   BusinessCenterIcon,
   EventAvailableIcon,
   NavigateBeforeIcon,
+  KeyboardArrowDownIcon,
   FileUploadOutlinedIcon,
   PriorityHighRoundedIcon
 };

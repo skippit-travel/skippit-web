@@ -7,10 +7,10 @@ import Status from 'utils/vars/commons/Status';
 import { Formik, Form } from 'formik';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import Link from 'components/general/link/Link';
 import Button from 'components/general/button';
-import AddIcon from '@mui/icons-material/Add';
-import DeleteIcon from '@mui/icons-material/Delete';
+import Link from 'components/general/link/Link';
+import { AddIcon, DeleteIcon } from 'components/general/icons';
+import Typography from 'components/general/typography/Typography';
 import { TextField, SelectField } from 'components/general/fields';
 import styled from 'styled-components';
 
@@ -31,6 +31,11 @@ const FormSC = styled(Form)`
     display: flex;
     gap: ${props => props.theme.space.small};
     margin-bottom: ${props => props.theme.space.small};
+  }
+`;
+const TitleSC = styled(Typography)`
+  && {
+    margin-bottom: ${props => props.theme.space.medium};
   }
 `;
 const LanguageContainerSC = styled.div`
@@ -117,13 +122,13 @@ const InitialTranslations = {
   subject: '',
   body: '',
 };
-const InitialValues = {
-  event: '',
+const InitialValues = event => ({
+  event: event ?? '',
   status: Status.ACTIVE,
   translations: {
     en: InitialTranslations,
   },
-};
+});
 
 function validate(values) {
   const errors = {};
@@ -147,7 +152,7 @@ function validate(values) {
   return errors;
 }
 
-const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
+const EmailTemplateForm = ({ locales, template, onSubmit }) => {
   const router = useRouter();
   const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
   const [addOpen, setAddOpen] = useState(false);
@@ -172,7 +177,7 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
 
   return (
     <Formik
-      initialValues={template ? { ...InitialValues, ...template } : InitialValues}
+      initialValues={template ? { ...InitialValues(router.query.event), ...template } : InitialValues(router.query.event)}
       validate={validate}
       onSubmit={onSubmit}
       enableReinitialize
@@ -180,13 +185,8 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
       {
         ({ values, setFieldValue }) => (
           <FormSC>
+            <TitleSC variant="h3">{`Email template for: ${values.event}`}</TitleSC>
             <div className="field">
-              <SelectField
-                name="event"
-                label="Event"
-                options={events}
-                required
-              />
               <SelectField
                 name="status"
                 label="Status"
@@ -318,10 +318,6 @@ const EmailTemplateForm = ({ locales, events, template, onSubmit }) => {
 
 EmailTemplateForm.propTypes = {
   locales: PropTypes.arrayOf(PropTypes.string).isRequired,
-  events: PropTypes.arrayOf(PropTypes.shape({
-    label: PropTypes.string.isRequired,
-    value: PropTypes.string.isRequired,
-  })).isRequired,
   template: PropTypes.object,
   onSubmit: PropTypes.func.isRequired,
 };

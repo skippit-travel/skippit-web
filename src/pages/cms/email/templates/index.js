@@ -17,8 +17,13 @@ import EmailTemplates from 'components/cms/email/EmailTemplates';
 
 const EmailTemplatesPage = ({ data = [] }) => {
   const { t } = useI18n();
+  const [events, setEvents] = useState([]);
   const [templates, setTemplates] = useState(data);
+
   useEffect(() => {
+    ajaxService.get(Backend.CMS_EMAIL_EVENTS, { filter: 'nonset' })
+      .then(res => setEvents(res.data));
+
     ajaxService.get(Backend.CMS_EMAIL_TEMPLATES)
       .then(res => setTemplates(res.data));
   }, []);
@@ -31,6 +36,7 @@ const EmailTemplatesPage = ({ data = [] }) => {
   return (
     <LayoutCms>
       <EmailTemplates
+        events={events}
         templates={templates}
         onDelete={onDelete}
         t={t}

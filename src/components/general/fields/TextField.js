@@ -10,7 +10,7 @@ const TextFieldSC = styled(TextFieldMUI)`
   }
 `;
 
-const FormikText = ({ field, form: { touched, errors }, ...props }) => {
+const FormikText = ({ field, form: { touched, errors }, noborder = 'false', ...props }) => {
   const { t } = useI18n();
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
@@ -22,6 +22,7 @@ const FormikText = ({ field, form: { touched, errors }, ...props }) => {
       inputProps={{
         variant: "outlined"
       }}
+      noborder={noborder}
     />
   );
 };
@@ -30,10 +31,6 @@ FormikText.propTypes = {
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,
   noborder: PropTypes.string,
-};
-
-FormikText.defaultProps = {
-  noborder: 'false',
 };
 
 const TextField = props => (
