@@ -1,16 +1,15 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import ROUTES from 'utils/vars/routes';
-import Permission, { PermissionShape } from 'auth/Permission';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
-import MenuIcon from '@mui/icons-material/Menu';
 import Link from 'components/general/link/Link';
+import { Menu, MenuItem } from 'components/general/menu';
+import Permission, { PermissionShape } from 'auth/Permission';
 import {
-  ListAltIcon,
+  MenuIcon,
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,
+  EventNoteIcon,
   AccountCircleIcon
 } from 'components/general/icons';
 import styled from 'styled-components';
@@ -97,19 +96,9 @@ const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
             </MenuItem>
           )
         }
-        {
-          authorities.includes(Permission.BUSINESS) && (
-            <MenuItem onClick={handleClose}>
-              <MenuLinkSC href={ROUTES.LISTINGS}>
-                <ListAltIcon />
-                {t('header.user.menu.listings')}
-              </MenuLinkSC>
-            </MenuItem>
-          )
-        }
         <MenuItem onClick={handleClose}>
           <MenuLinkSC href={ROUTES.BOOKINGS}>
-            <SettingsIcon />
+            <EventNoteIcon />
             {t('header.user.menu.bookings')}
           </MenuLinkSC>
         </MenuItem>

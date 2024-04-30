@@ -165,7 +165,8 @@ export default {
   'header.become.skipper': 'Become a Skipper',
   'header.login': 'Login',
   'header.register': 'Signup',
-  'header.listings': 'Listings',
+  'Header.dashboard': 'Dashboard',
+  'Header.listings': 'My listings',
   // User Menu
   'header.user.menu.dashboard': 'My Dashboard',
   'header.user.menu.listings': 'My Listings',

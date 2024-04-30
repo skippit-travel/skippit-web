@@ -67,7 +67,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   }, []);
 
   return (
-    <LayoutDefault>
+    <LayoutDefault isBusinessView>
       <AvailabilityOptionsForm
         data={availability}
         onSubmit={onSubmitAvailability}

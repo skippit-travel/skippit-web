@@ -36,7 +36,7 @@ const MainSC = styled.main`
   `};
 `;
 
-const LayoutDefault = ({ title = 'Skippit', fullwidth, className = '', children }) => {
+const LayoutDefault = ({ title = 'Skippit', isBusinessView = false, fullwidth, className = '', children }) => {
   const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
     <DefaultLayoutSC className={className}>
@@ -47,6 +47,7 @@ const LayoutDefault = ({ title = 'Skippit', fullwidth, className = '', children 
         <Header
           isAuthenticated={isAuthenticated}
           authorities={authorities}
+          isBusinessView={isBusinessView}
         />
       </HeaderContainerSC>
       <MainSC $fullwidth={fullwidth}>
@@ -59,6 +60,7 @@ const LayoutDefault = ({ title = 'Skippit', fullwidth, className = '', children 
 
 LayoutDefault.propTypes = {
   title: PropTypes.string,
+  isBusinessView: PropTypes.bool,
   fullwidth: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,

@@ -36,7 +36,7 @@ const BusinessDashboard = () => {
   }, []);
 
   return (
-    <LayoutDefault>
+    <LayoutDefault isBusinessView>
       <Typography variant="h5" component="h3" gutterBottom>{t('BusinessDashboard.title')}</Typography>
       <BookingsSC>
         {

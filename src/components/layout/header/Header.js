@@ -6,10 +6,12 @@ import NextLink from 'next/link';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
+import Link from 'components/general/link/Link';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import styled from 'styled-components';
+import {DashboardIcon, ListAltIcon} from "../../general/icons";
 
 const ContainerSC = styled.div`
   position: relative;
@@ -44,27 +46,43 @@ const HeaderSC = styled.header`
     }
   }
 `;
-
-const MenuUl = styled.ul`
+const LogoSC = styled(NextLink)`
+  font-size: 1.5em;
+  text-decoration: none;
+`;
+const MenuCentralSC = styled.ul`
+  margin: 0 auto;
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.space.small};
 `;
-
-const MenuItem = styled.li`
-  padding: 0 5px;
+const MenuRightSC = styled.ul`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.small};
+`;
+const MenuItemSC = styled.li`
   a {
     text-decoration: none;
   }
 `;
-
-const BecomeASkipperMenuItemSC = styled(MenuItem)`
+const MenuLinkSC = styled(Link)`
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+  svg {
+    margin-right: 5px;
+  }
+`;
+const BecomeASkipperMenuItemSC = styled(MenuItemSC)`
   display: none;
   ${(props) => props.theme.media.tablet`
     display: block;
   `}
 `;
-
 const ShadowSC = styled.div`
   position: absolute;
   height: 7px;
@@ -78,7 +96,7 @@ const ShadowSC = styled.div`
   background-size: 1px 7px;
 `;
 
-const Header = ({ isAuthenticated = false, authorities = [], className = '' }) => {
+const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, className = '' }) => {
   const { t } = useI18n();
   const logout = useLogout();
   const [modalVisibility, setModalVisibility] = useState(false);
@@ -94,75 +112,71 @@ const Header = ({ isAuthenticated = false, authorities = [], className = '' }) =
   return (
     <ContainerSC className={className}>
       <HeaderSC>
-        <div className="header__logo">
-          <NextLink href={ROUTES.HOME}>
-            Skippit
-          </NextLink>
-        </div>
-        <div className="header__menu">
-          <MenuUl>
-            {/* { */}
-            {/*  authorities.includes(Permission.BUSINESS) && ( */}
-            {/*    <MenuItem> */}
-            {/*      <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}> */}
-            {/*        {t('header.listings')} */}
-            {/*      </MenuLinkSC> */}
-            {/*    </MenuItem> */}
-            {/*  ) */}
-            {/* } */}
-            {/* { */}
-            {/*  authorities.includes(Permission.BUSINESS) && ( */}
-            {/*    <MenuItem> */}
-            {/*      <MenuLinkSC href="/business/profile/listing/availability"> */}
-            {/*        Availability */}
-            {/*      </MenuLinkSC> */}
-            {/*    </MenuItem> */}
-            {/*  ) */}
-            {/* } */}
-            {
-              (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
-                <BecomeASkipperMenuItemSC>
-                  <NextLink
-                    passHref
-                    style={{ textDecoration: 'none' }}
-                    href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW_LICENCE}
-                  >
-                    {t('header.become.skipper')}
-                  </NextLink>
-                </BecomeASkipperMenuItemSC>
-              )
-            }
-            {
-              !isAuthenticated
-              && (
-                <>
-                  <MenuItem>
-                    <NextLink href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
-                      <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
-                        {t('header.login')}
-                      </Button>
-                    </NextLink>
-                  </MenuItem>
-                  <MenuItem>
-                    <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
-                      {t('header.register')}
+        <LogoSC href={ROUTES.HOME}>
+          Skippit
+        </LogoSC>
+        <MenuCentralSC>
+          {
+            authorities.includes(Permission.BUSINESS) && isBusinessView && (
+              <>
+                <MenuItemSC>
+                  <MenuLinkSC href={ROUTES.DASHBOARD}>
+                    <DashboardIcon />
+                    {t('Header.dashboard')}
+                  </MenuLinkSC>
+                </MenuItemSC>
+                <MenuItemSC>
+                  <MenuLinkSC href={ROUTES.LISTINGS}>
+                    <ListAltIcon />
+                    {t('Header.listings')}
+                  </MenuLinkSC>
+                </MenuItemSC>
+              </>
+            )
+          }
+        </MenuCentralSC>
+        <MenuRightSC>
+          {
+            (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
+              <BecomeASkipperMenuItemSC>
+                <NextLink
+                  passHref
+                  style={{ textDecoration: 'none' }}
+                  href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW_LICENCE}
+                >
+                  {t('header.become.skipper')}
+                </NextLink>
+              </BecomeASkipperMenuItemSC>
+            )
+          }
+          {
+            !isAuthenticated && (
+              <>
+                <MenuItemSC>
+                  <NextLink href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
+                    <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
+                      {t('header.login')}
                     </Button>
-                  </MenuItem>
-                </>
-              )
-            }
-            {
-              isAuthenticated
-              && (
-                <UserMenuDropdown
-                  authorities={authorities}
-                  onLogout={logout}
-                  t={t}
-                />
-              )
-            }
-          </MenuUl>
-        </div>
+                  </NextLink>
+                </MenuItemSC>
+                <MenuItemSC>
+                  <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
+                    {t('header.register')}
+                  </Button>
+                </MenuItemSC>
+              </>
+            )
+          }
+          {
+            isAuthenticated && (
+              <UserMenuDropdown
+                authorities={authorities}
+                onLogout={logout}
+                t={t}
+              />
+            )
+          }
+        </MenuRightSC>
         <SignUpModal visible={modalVisibility} handleClose={handleClose} />
       </HeaderSC>
       <ShadowSC />
@@ -173,6 +187,7 @@ const Header = ({ isAuthenticated = false, authorities = [], className = '' }) =
 Header.propTypes = {
   isAuthenticated: PropTypes.bool,
   authorities: PropTypes.arrayOf(PermissionShape),
+  isBusinessView: PropTypes.bool,
   className: PropTypes.string,
 };
 

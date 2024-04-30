@@ -36,7 +36,7 @@ const ListingsPage = () => {
   const crewTeaser = useCrewListingTeaser();
   const [yachts, setYachts] = useState([]);
   return (
-    <LayoutDefault>
+    <LayoutDefault isBusinessView>
       <Breadcrumb
         homeCrumb={DashboardHomeCrumb}
       />

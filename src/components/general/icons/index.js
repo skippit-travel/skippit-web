@@ -2,6 +2,7 @@ import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
 import LockIcon from '@mui/icons-material/Lock';
+import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import EventIcon from '@mui/icons-material/Event';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -9,6 +10,7 @@ import ListAltIcon from '@mui/icons-material/ListAlt';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import EventNoteIcon from '@mui/icons-material/EventNote';
 import AttachFileIcon from '@mui/icons-material/AttachFile';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
@@ -33,6 +35,7 @@ export {
   AddIcon,
   EditIcon,
   LockIcon,
+  MenuIcon,
   CloseIcon,
   EventIcon,
   DeleteIcon,
@@ -40,6 +43,7 @@ export {
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,
+  EventNoteIcon,
   AttachFileIcon,
   AccountBoxIcon,
   CreditCardIcon,

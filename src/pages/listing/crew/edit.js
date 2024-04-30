@@ -45,7 +45,7 @@ const BusinessProfileEditPage = () => {
 
   if (!crew?.id) return null;
   return (
-    <LayoutDefault>
+    <LayoutDefault isBusinessView>
       <BusinessProfileEdit
         commons={commons}
         profile={crew}

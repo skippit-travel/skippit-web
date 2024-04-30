@@ -21,7 +21,7 @@ function getClassForPaymentStatus(status) {
 }
 
 const ContainerSC = styled.div`
-  padding: ${props => props.theme.space.xxsmall} ${props => props.theme.space.xsmall};
+  padding: ${props => props.theme.space.small};
   border-radius: ${props => props.theme.border.radius.small};
   box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
   &:hover {
@@ -49,11 +49,11 @@ const ColumnSC = styled.span`
   `}
 `;
 const StatusSC = styled.div`
+  justify-self: end;
   color: ${props => props.theme.palette[props.$status].main};
   ${props => props.$isMarginLeft ? 'margin-left: auto;' : ''}
 `;
 const StatusContainerSC = styled.div`
-  text-align: right;
   position: relative;
   ${props => props.$isMarginLeft ? 'margin-left: auto;' : ''}
 `;
