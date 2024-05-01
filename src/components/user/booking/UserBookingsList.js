@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
 
 const UserBookingsList = ({ data = [] }) => {
@@ -22,7 +23,7 @@ const UserBookingsList = ({ data = [] }) => {
               <ListCell>{item.id}</ListCell>
               <ListCell>{item.crew.name}</ListCell>
               <ListCell>{item.guests ?? 'N/A'}</ListCell>
-              <ListCell>&euro; {item.total / 100}</ListCell>
+              <ListCell>{formatCurrency(item.total ? item.total / 100 : 0)}</ListCell>
               <ListCell>{item.bookStatus}</ListCell>
               <ListCell>{item.paymentStatus}</ListCell>
             </ListItemLink>

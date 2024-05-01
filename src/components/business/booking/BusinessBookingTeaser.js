@@ -5,6 +5,7 @@ import useOpenState from 'hooks/general/useOpenState';
 import { MenuItemButton } from 'components/general/menu';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import DropDownMenu from 'components/general/menu/DropDownMenu';
 
 function getClassForBookingStatus(status) {
@@ -88,7 +89,7 @@ const BusinessBookingTeaser = ({ id, client, guests, amount, bookStatus, payment
       <ColumnSC $width={8} $area='id'>#{id}</ColumnSC>
       <ColumnSC $width={15} $area='client'>{client}</ColumnSC>
       <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
-      <ColumnSC $width={14} $area='amount'>&euro; {amount}</ColumnSC>
+      <ColumnSC $width={14} $area='amount'>{formatCurrency(amount)}</ColumnSC>
       {
         BookingStatus.APPROVAL_PENDING !== bookStatus && (
           <StatusSC $status={getClassForBookingStatus(bookStatus)} $isMarginLeft>{t(bookStatus)}</StatusSC>
