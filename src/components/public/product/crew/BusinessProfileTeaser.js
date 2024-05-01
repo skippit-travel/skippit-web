@@ -3,6 +3,7 @@ import React from 'react';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import OfferShape from 'utils/shapes/OfferShape';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
 import Link from 'components/general/link/Link';
 import Rating from 'components/general/Rating';
@@ -102,10 +103,7 @@ const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall
           />
           {
             offer && (
-              <InfoCostSC variant="span">
-                {offer?.total}
-                &nbsp;&euro;
-              </InfoCostSC>
+              <InfoCostSC variant="span">{formatCurrency(offer?.total)}</InfoCostSC>
             )
           }
         </InfoBottomSC>

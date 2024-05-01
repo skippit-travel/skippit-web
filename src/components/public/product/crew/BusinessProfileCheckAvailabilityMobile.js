@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { format, equalDateNoTime } from 'utils/date';
 import useI18n from 'i18n/useI18n';
 import OfferShape from 'utils/shapes/OfferShape';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import Dialog from '@mui/material/Dialog';
 import Button from 'components/general/button';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
@@ -96,10 +97,7 @@ const Field = forwardRef(({ from, to, offer, setOpen }, ref) => {
       {
         offer && (
           <OfferSC>
-            <CostSC>
-              &euro;
-              {offer?.total}
-            </CostSC>
+            <CostSC>{formatCurrency(offer?.total)}</CostSC>
             {
               from && to && (
                 <DatesSC>
@@ -113,18 +111,24 @@ const Field = forwardRef(({ from, to, offer, setOpen }, ref) => {
     </button>
   )
 });
+Field.propTypes = {
+  from: PropTypes.string,
+  to: PropTypes.string,
+  offer: OfferShape,
+  setOpen: PropTypes.func.isRequired,
+};
 
 const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook }) => {
   const { t } = useI18n();
   const router = useRouter();
-  const [isOpen, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   function onBookLocal() {
     if (from && to) {
       onBook();
       return;
     }
-    setOpen(true);
+    setIsOpen(true);
   }
 
   function onRangeChange([rangeFrom, rangeTo]) {
@@ -141,7 +145,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
     <CheckAvailabilitySC>
       <DateRangePicker
         open={isOpen}
-        onClose={() => setOpen(false)}
+        onClose={() => setIsOpen(false)}
         value={[
           from ? new Date(from) : null,
           to ? new Date(to) : null,
@@ -158,7 +162,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
             from,
             to,
             offer,
-            setOpen,
+            setOpen: setIsOpen,
           },
         }}
       />

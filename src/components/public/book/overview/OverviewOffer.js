@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { getDateRangeExclusive } from 'utils/date';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
 import Divider from 'components/general/Divider';
 import Typography from 'components/general/typography/Typography';
@@ -42,7 +43,7 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, total }) => {
+const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, total }) => {
   const { t } = useI18n();
   return (
     <OverviewOfferSC>
@@ -57,25 +58,20 @@ const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, total 
       <OfferSC>
         <OfferItemSC>
           <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-          <span>
-            &euro;
-            {eurocents}
-          </span>
+          <span>{formatCurrency(eurocents)}</span>
         </OfferItemSC>
         <OfferItemSC>
           <span>{t('OverviewOffer.skippit.fees')}</span>
-          <span>
-            &euro;
-            {commission}
-          </span>
+          <span>{formatCurrency(commission)}</span>
+        </OfferItemSC>
+        <OfferItemSC>
+          <span>{t('OverviewOffer.vat')}</span>
+          <span>{formatCurrency(vat)}</span>
         </OfferItemSC>
         <Divider />
         <OfferTotalSC>
           <span>{t('OverviewOffer.total')}</span>
-          <span>
-            &euro;
-            {total}
-          </span>
+          <span>{formatCurrency(total)}</span>
         </OfferTotalSC>
       </OfferSC>
     </OverviewOfferSC>
@@ -89,6 +85,7 @@ OverviewOffer.propTypes = {
   crewHref: PropTypes.string.isRequired,
   eurocents: PropTypes.number.isRequired,
   commission: PropTypes.number.isRequired,
+  vat: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
 };
 

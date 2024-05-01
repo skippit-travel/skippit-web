@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import OfferShape from 'utils/shapes/OfferShape';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
 import Button from 'components/general/button';
 import Divider from 'components/general/Divider';
@@ -178,32 +179,20 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           <OfferSC>
             <OfferItemSC>
               <span>{t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-              <span>
-                &euro;
-                {offer?.eurocents}
-              </span>
+              <span>{formatCurrency(offer?.eurocents)}</span>
             </OfferItemSC>
             <OfferItemSC>
               <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
-              <span>
-                &euro;
-                {offer?.commission}
-              </span>
+              <span>{formatCurrency(offer?.commission)}</span>
             </OfferItemSC>
             <OfferItemSC>
               <span>{t('BusinessProfileCheckAvailability.vat')}</span>
-              <span>
-                &euro;
-                {offer?.vat}
-              </span>
+              <span>{formatCurrency(offer?.vat)}</span>
             </OfferItemSC>
             <Divider />
             <OfferTotalSC>
               <span>{t('BusinessProfileCheckAvailability.total')}</span>
-              <span>
-                &euro;
-                {offer?.total}
-              </span>
+              <span>{formatCurrency(offer?.total)}</span>
             </OfferTotalSC>
           </OfferSC>
         )

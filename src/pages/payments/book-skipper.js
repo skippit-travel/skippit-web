@@ -2,7 +2,6 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/router';
 import { withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
-import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformBookSkipperOverview } from 'utils/transform/book/transform-book-overview';
@@ -83,7 +82,6 @@ const BackSC = styled(Link)`
 `;
 
 const BookSkipperPage = () => {
-  const { t } = useI18n();
   const router = useRouter();
   const back = useMemo(() => {
     const { id, ...query } = router.query;
@@ -183,6 +181,7 @@ const BookSkipperPage = () => {
                 crewHref={crewHref}
                 eurocents={overview.offer.eurocents}
                 commission={overview.offer.commission}
+                vat={overview.offer.vat}
                 total={overview.offer.total}
               />
             )
