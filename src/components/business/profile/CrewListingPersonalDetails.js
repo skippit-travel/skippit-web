@@ -108,6 +108,7 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
           name="languages"
           placeholder={t('listing.crew.personal.language.select')}
           options={languagesOptions}
+          displayEmpty
           multiple
         />
       </ListingSection>

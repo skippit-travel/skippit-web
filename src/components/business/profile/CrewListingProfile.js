@@ -101,6 +101,7 @@ const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto,
           placeholder={t('listing.crew.profile.working-area.select')}
           options={areaGroupsOptions}
           onChange={setFieldValue}
+          displayEmpty
         />
       </ListingSection>
       <ListingSection>
@@ -113,6 +114,7 @@ const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto,
           placeholder={t('listing.crew.profile.tags.select')}
           options={tagsOptions}
           onChange={setFieldValue}
+          displayEmpty
         />
       </ListingSection>
     </>

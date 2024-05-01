@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
 import { useMemo, useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import Chip from '@mui/material/Chip';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
+import InputLabel from '@mui/material/InputLabel';
+import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import styled from 'styled-components';
 
@@ -33,14 +33,15 @@ const SelectInput = ({
   label,
   options,
   placeholder,
-  labelProp,
-  valueProp,
+  labelProp = 'label',
+  valueProp = 'value',
   value,
-  error,
-  onBlur,
+  error = '',
+  onBlur = () => {},
   onChange,
-  className,
-  variant
+  displayEmpty = false,
+  variant = 'outlined',
+  className = '',
 }) => {
   const { t } = useI18n();
   const isAllSelected = useMemo(() => options.length === value.length, [value, options]);
@@ -62,7 +63,7 @@ const SelectInput = ({
   }, [name, valueProp, options, isAllSelected, onChange]);
 
   return (
-    <FormControl variant={variant} error={!!error} style={{ width: '100%' }} className={className}>
+    <FormControl variant={variant} error={!!error} className={className} fullWidth>
       {
         label && <InputLabel htmlFor={name}>{label}</InputLabel>
       }
@@ -76,7 +77,7 @@ const SelectInput = ({
           PaperProps: { style: { maxHeight: 400 } },
         }}
         multiple
-        displayEmpty
+        displayEmpty={displayEmpty}
         renderValue={(
           selected => {
             if (selected.length === 0 && placeholder) {
@@ -129,20 +130,9 @@ SelectInput.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func.isRequired,
+  displayEmpty: PropTypes.bool,
   className: PropTypes.string,
   variant: PropTypes.string,
-};
-
-SelectInput.defaultProps = {
-  id: undefined,
-  label: undefined,
-  placeholder: undefined,
-  labelProp: 'label',
-  valueProp: 'value',
-  error: '',
-  onBlur: () => {},
-  className: '',
-  variant: 'outlined',
 };
 
 export default SelectInput;

@@ -4,15 +4,15 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 
 const DatePickerInput = ({
   name,
-  label,
-  value,
+  label = '',
+  value = '',
   error,
   openTo,
   maxDate,
-  disablePast,
-  onBlur,
-  onChange,
-  variant,
+  disablePast = false,
+  onBlur = () => {},
+  onChange = () => {},
+  variant = 'outlined',
 }) => {
   const [datePickerOpen, setDatePickerOpen] = useState(false);
   return (
@@ -53,16 +53,6 @@ DatePickerInput.propTypes = {
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
   variant: PropTypes.oneOf(["standard", "outlined", "filled"]),
-};
-
-DatePickerInput.defaultProps = {
-  label: "",
-  value: "",
-  error: undefined,
-  disablePast: false,
-  onBlur: () => {},
-  onChange: () => {},
-  variant: "outlined",
 };
 
 export default DatePickerInput;

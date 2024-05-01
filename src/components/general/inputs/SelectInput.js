@@ -1,11 +1,11 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import InputLabel from '@mui/material/InputLabel';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
 import Chip from '@mui/material/Chip';
+import Select from '@mui/material/Select';
+import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
+import InputLabel from '@mui/material/InputLabel';
+import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import styled from 'styled-components';
 
@@ -28,6 +28,7 @@ const SelectInput = ({
   error = '',
   onBlur = () => {},
   onChange,
+  displayEmpty = false,
   multiple = false,
   variant = 'outlined',
   style,
@@ -37,7 +38,8 @@ const SelectInput = ({
     variant={variant}
     error={!!error}
     className={className}
-    style={style ?? { width: '100%' }}
+    style={style}
+    fullWidth
   >
     {
       label && <InputLabel htmlFor={name}>{label}</InputLabel>
@@ -52,7 +54,7 @@ const SelectInput = ({
       MenuProps={{
         PaperProps: { style: { maxHeight: 400 } },
       }}
-      displayEmpty
+      displayEmpty={displayEmpty}
       renderValue={
         !multiple
           ? undefined
@@ -108,6 +110,7 @@ SelectInput.propTypes = {
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func.isRequired,
+  displayEmpty: PropTypes.bool,
   multiple: PropTypes.bool,
   className: PropTypes.string,
   variant: PropTypes.string,
