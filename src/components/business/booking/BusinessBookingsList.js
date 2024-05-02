@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import { useState, useCallback } from 'react';
+import { useCallback } from 'react';
 import Button from 'components/general/button/Button';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 import BusinessBookingTeaser from 'components/business/booking/BusinessBookingTeaser';
@@ -40,9 +40,8 @@ const FilterButtonSC = styled.button`
   }
 `;
 
-const BusinessBookingsList = ({ data = [], pagination, onFilterChange, loadMore, onApprove, onReject }) => {
+const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, loadMore, onApprove, onReject }) => {
   const { t } = useI18n();
-  const [filter, setFilter] = useState('pending');
 
   const _onApprove = useCallback(id => {
     showConfirmationModal({
@@ -124,6 +123,7 @@ BusinessBookingsList.propTypes = {
     hasMore: PropTypes.bool.isRequired,
     page: PropTypes.number.isRequired,
   }).isRequired,
+  filter: PropTypes.string.isRequired,
   onFilterChange: PropTypes.func.isRequired,
   loadMore: PropTypes.func.isRequired,
   onApprove: PropTypes.func.isRequired,

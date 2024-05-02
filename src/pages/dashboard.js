@@ -14,7 +14,7 @@ const BookingsSC = styled.div`
 
 const BusinessDashboard = () => {
   const { t } = useI18n();
-  const { bookings, pagination, onFilterChange, loadMore } = useBusinessBookings();
+  const { bookings, pagination, filter, onFilterChange, loadMore } = useBusinessBookings();
 
   const onApprove = useCallback(async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
@@ -33,6 +33,7 @@ const BusinessDashboard = () => {
         <BusinessBookingsList
           data={bookings}
           pagination={pagination}
+          filter={filter}
           onFilterChange={onFilterChange}
           loadMore={loadMore}
           onApprove={onApprove}

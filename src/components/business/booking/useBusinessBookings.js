@@ -22,6 +22,7 @@ export default function useBusinessBookings() {
   return {
     bookings,
     pagination,
+    filter,
     onFilterChange: setFilter,
     loadMore: () => loadPage(filter, pagination.page + 1)
   };
