@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
+import { useCallback } from 'react';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
+import useBusinessBookings from 'components/business/booking/useBusinessBookings';
 import BusinessBookingsList from 'components/business/booking/BusinessBookingsList';
 import styled from 'styled-components';
 
@@ -13,17 +14,7 @@ const BookingsSC = styled.div`
 
 const BusinessDashboard = () => {
   const { t } = useI18n();
-  const [bookings, setBookings] = useState([]);
-
-  useEffect(() => {
-    const fetchBookings = async () => {
-      const response = ajaxService.get(Backend.BUSINESS_BOOKINGS);
-      const { data: bookingData } = await response;
-      setBookings(bookingData);
-    };
-
-    fetchBookings();
-  }, []);
+  const { bookings, pagination, onFilterChange, loadMore } = useBusinessBookings();
 
   const onApprove = useCallback(async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
@@ -39,20 +30,14 @@ const BusinessDashboard = () => {
     <LayoutDefault isBusinessView>
       <Typography variant="h5" component="h3" gutterBottom>{t('BusinessDashboard.title')}</Typography>
       <BookingsSC>
-        {
-          !!bookings?.length && (
-            <BusinessBookingsList
-              data={bookings}
-              onApprove={onApprove}
-              onReject={onReject}
-            />
-          )
-        }
-        {
-          !bookings?.length && (
-            <p>You have no bookings yet, when guests book you the bookings will show up here.</p>
-          )
-        }
+        <BusinessBookingsList
+          data={bookings}
+          pagination={pagination}
+          onFilterChange={onFilterChange}
+          loadMore={loadMore}
+          onApprove={onApprove}
+          onReject={onReject}
+        />
       </BookingsSC>
     </LayoutDefault>
   );

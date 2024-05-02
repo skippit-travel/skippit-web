@@ -3,6 +3,7 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import BusinessBookingTeaser from "../../components/business/booking/BusinessBookingTeaser";
+import BusinessBookingsList from "../../components/business/booking/BusinessBookingsList";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -285,6 +286,10 @@ export default {
   'BusinessBookingsList.eurocents': 'Amount',
   'BusinessBookingsList.bookStatus': 'Book Status',
   'BusinessBookingsList.paymentStatus': 'Payment Status',
+  'BusinessBookingsList.filters.pending': 'Pending approval',
+  'BusinessBookingsList.filters.current': 'Currently on trip',
+  'BusinessBookingsList.filters.Upcoming': 'Upcoming',
+  'BusinessBookingsList.empty': 'Nothing to show',
   'BusinessBookingsList.approve.confirm': 'You are about to approve this book request. Are you sure?',
   'BusinessBookingsList.approve.reject': 'You are about to reject this book request. Are you sure?',
   'BusinessBookingsItemMenu.approve': 'Approve',
