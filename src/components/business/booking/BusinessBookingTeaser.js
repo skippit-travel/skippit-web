@@ -4,22 +4,9 @@ import styled from 'styled-components';
 import useOpenState from 'hooks/general/useOpenState';
 import { MenuItemButton } from 'components/general/menu';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
-import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import DropDownMenu from 'components/general/menu/DropDownMenu';
-
-function getClassForBookingStatus(status) {
-  if (BookingStatus.APPROVAL_PENDING === status) return 'warning';
-  if (BookingStatus.APPROVED === status) return 'success';
-  if (BookingStatus.REJECTED === status || BookingStatus.CANCELED === status) return 'error';
-  return 'primary';
-}
-
-function getClassForPaymentStatus(status) {
-  if (PaymentStatus.PAYMENT_PENDING === status) return 'warning';
-  if (PaymentStatus.PAYMENT_CONFIRMED === status) return 'success';
-  return 'primary';
-}
+import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
 
 const ContainerSC = styled.div`
   padding: ${props => props.theme.space.small};
