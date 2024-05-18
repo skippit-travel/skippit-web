@@ -25,18 +25,27 @@ const MainSC = styled.main`
   flex-direction: column;
   width: 100%;
   margin: 0 auto;
-  ${({ $fullwidth, theme }) => !$fullwidth && `
+  ${({ $fullwidth, $hideFooter, theme }) => !$fullwidth && `
     max-width: ${theme.width.desktop};
     padding: ${theme.space.medium};
+    padding-bottom: ${$hideFooter ? 0 : theme.space.large};
   `};
-  ${({ fullwidth, theme }) => theme.media.desktop`
+  ${({ fullwidth, $hideFooter, theme }) => theme.media.desktop`
     ${!fullwidth && `
       padding: ${theme.space.medium} 0;
+      padding-bottom: ${$hideFooter ? 0 : theme.space.large};
     `}
   `};
 `;
 
-const LayoutDefault = ({ title = 'Skippit', isBusinessView = false, fullwidth, className = '', children }) => {
+const LayoutDefault = ({
+  title = 'Skippit',
+  isBusinessView = false,
+  hideFooter = false,
+  fullwidth,
+  className = '',
+  children
+}) => {
   const { initialized, isAuthenticated, authorities } = useAuthenticated();
   return (
     <DefaultLayoutSC className={className}>
@@ -50,10 +59,12 @@ const LayoutDefault = ({ title = 'Skippit', isBusinessView = false, fullwidth, c
           isBusinessView={isBusinessView}
         />
       </HeaderContainerSC>
-      <MainSC $fullwidth={fullwidth}>
+      <MainSC $fullwidth={fullwidth} $hideFooter={hideFooter}>
         {initialized && children}
       </MainSC>
-      <FooterSC isAuthenticated={isAuthenticated} />
+      {!hideFooter &&
+        <FooterSC isAuthenticated={isAuthenticated} />
+      }
     </DefaultLayoutSC>
   );
 };
@@ -61,6 +72,7 @@ const LayoutDefault = ({ title = 'Skippit', isBusinessView = false, fullwidth, c
 LayoutDefault.propTypes = {
   title: PropTypes.string,
   isBusinessView: PropTypes.bool,
+  hideFooter: PropTypes.bool,
   fullwidth: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,

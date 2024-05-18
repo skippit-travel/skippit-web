@@ -1,0 +1,22 @@
+.content {
+  height: 100%;
+  display: flex;
+  gap: var(--space-small);
+}
+.details {
+  width: 300px
+}
+.chat {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-color-light);
+}
+.messages {
+  flex: 1;
+}
+.input {
+  width: 100%;
+  margin-top: auto;
+}
