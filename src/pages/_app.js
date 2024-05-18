@@ -8,11 +8,12 @@ import useInitializeI18n from 'i18n/useInitializeI18n';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
 import theme from 'styles/theme';
-import GlobalStyle from 'styles/globalStyles';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
 import { NotificationProvider } from 'components/general/Notification';
+import 'styles/variables.css';
+import 'styles/global.css';
 
 export default function App({ Component, pageProps }) {
   const i18n = useInitializeI18n();
@@ -41,7 +42,6 @@ export default function App({ Component, pageProps }) {
           <ThemeProvider theme={theme}>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
               <NotificationProvider>
-                <GlobalStyle />
                 <Component {...pageProps} />
                 <Loading />
               </NotificationProvider>

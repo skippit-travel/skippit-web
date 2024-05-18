@@ -1,0 +1,53 @@
+:root {
+  /* Colors */
+  --palette-primary-extra-light: #ddd;
+  --palette-primary-light: #69696a;
+  --palette-primary-main: #28282a;
+  --palette-primary-dark: #1e1e1f;
+  --palette-secondary-contrast-text: #ffffff;
+  --palette-secondary-dark: rgb(17,93,86);
+  --palette-secondary-light: rgb(71, 157, 149);
+  --palette-secondary-main: #19857b;
+  --palette-error-main: #d32f2f;
+  --palette-error-light: #ef5350;
+  --palette-error-dark: #c62828;
+  --palette-warning-main: #ed6c02;
+  --palette-warning-light: #ff9800;
+  --palette-warning-dark: #e65100;
+  --palette-success-main: #2e7d32;
+  --palette-success-light: #4caf50;
+  --palette-success-dark: #1b5e20;
+  --palette-background-default: #fff;
+  --palette-background-aside: rgb(247, 247, 247);
+  --palette-rating-score: #FFB400;
+  --palette-rating-total-reviews: #858585;
+
+  /* Typography */
+  --font-size-xxsmall: 10px;
+  --font-size-xsmall: 12px;
+  --font-size-small: 14px;
+  --font-size-medium: 16px;
+  --font-size-large: 20px;
+  --font-size-xlarge: 24px;
+  --font-size-xxlarge: 28px;
+  --font-size-xxxlarge: 32px;
+
+  /* Breakpoints */
+  --width-desktop: 1280px;
+
+  /* Spacing */
+  --space-xxxlarge: calc(4.8vw + 10px);
+  --space-xxlarge: calc(3vw + 10px);
+  --space-xlarge: calc(2.4vw + 10px);
+  --space-large: calc(1.8vw + 10px);
+  --space-medium: calc(1.2vw + 10px);
+  --space-small: calc(0.6vw + 10px);
+  --space-xsmall: calc(0.2vw + 10px);
+  --space-xxsmall: 10px;
+  --space-xxxsmall: 5px;
+
+  /* Border */
+  --border-color-primary: rgb(221, 221, 221);
+  --border-radius-primary: 14px;
+  --border-radius-small: 4px;
+}
