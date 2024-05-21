@@ -2,6 +2,7 @@ import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
+import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import BusinessBookingTeaser from "../../components/business/booking/BusinessBookingTeaser";
 import BusinessBookingsList from "../../components/business/booking/BusinessBookingsList";
 
@@ -168,9 +169,11 @@ export default {
   'header.register': 'Signup',
   'Header.dashboard': 'Dashboard',
   'Header.listings': 'My listings',
+  'Header.messages': 'Messages',
   // User Menu
   'header.user.menu.dashboard': 'My Dashboard',
   'header.user.menu.listings': 'My Listings',
+  'header.user.menu.messages': 'My Messages',
   'header.user.menu.bookings': 'My bookings',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
@@ -624,6 +627,15 @@ export default {
   'OverviewOffer.skippit.fees': 'Skippit fees',
   'OverviewOffer.vat': 'VAT',
   'OverviewOffer.total': 'Total',
+
+  //
+  // Messaging
+  //
+  [MessageStatus.SENT]: 'Sent',
+  [MessageStatus.DELIVERED]: 'Delivered',
+  [MessageStatus.READ]: 'Read',
+  'ChatBox.input.placeholder': 'Type a message',
+
   //
   // Newsletter
   //

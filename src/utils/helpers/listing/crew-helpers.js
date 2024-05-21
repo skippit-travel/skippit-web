@@ -30,7 +30,7 @@ export const ProfileListingSteps = {
     label: 'listing.crew.aside.company',
     path: ROUTES.LISTING_CREW_COMPANY,
     back: ROUTES.LISTING_CREW_LICENCE,
-    next: ROUTES.LISTINGS,
+    next: ROUTES.BUSINESS_LISTINGS,
     isLast: true,
   },
 };

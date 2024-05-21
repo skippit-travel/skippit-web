@@ -1,0 +1,26 @@
+.container {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+}
+.message {
+  width: 70%;
+  padding: var(--space-small) var(--space-xsmall);
+  background: #3f3f3f;
+  color: #fff;
+  border-top-left-radius: var(--border-radius-primary);
+  border-top-right-radius: var(--border-radius-primary);
+  border-bottom-left-radius: var(--border-radius-primary);
+}
+.timestamp {
+  margin-right: var(--space-xsmall);
+  margin-bottom: var(--space-xxsmall);
+  color: #6A6A6A;
+  font-size: var(--font-size-xsmall);
+}
+.status {
+  margin-top: var(--space-xxsmall);
+  margin-right: var(--space-xsmall);
+  color: #6A6A6A;
+  font-size: var(--font-size-xsmall);
+}

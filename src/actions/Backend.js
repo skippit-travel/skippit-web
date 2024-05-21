@@ -104,9 +104,16 @@ export default class Backend {
 	static BOOKINGS_OVERVIEW													= {url: `${Globals.API_URL}/bookings/overview`};
   static BOOKINGS_APPROVE                                       = id => ({ url: `${Globals.API_URL}/bookings/${id}/approve` });
   static BOOKINGS_REJECT                                        = id => ({ url: `${Globals.API_URL}/bookings/${id}/reject` });
-  static USER_BOOKINGS															= {url: `${Globals.API_URL}/user/bookings`};
+  static USER_BOOKINGS															= { url: `${Globals.API_URL}/user/bookings`};
   static BUSINESS_BOOKINGS                           = { url: `${Globals.API_URL}/business/bookings` };
-
+  //
+  // Messaging
+  //
+  static CONVERSATIONS                               = {url: `${Globals.API_URL}/conversations`};
+  static CONVERSATIONS_READ                                      = id => ({url: `${Globals.API_URL}/conversations/${id}/read`});
+  static CONVERSATIONS_MESSAGES                                  = id => ({ url: `${Globals.API_URL}/conversations/${id}/messages` });
+  static CLIENT_CONVERSATIONS                        = {url: `${Globals.API_URL}/client/conversations`};
+  static BUSINESS_CONVERSATIONS                      = {url: `${Globals.API_URL}/business/conversations`};
 	//
 	// Braintree
 	//

@@ -1,0 +1,36 @@
+@import "src/styles/breakpoints";
+
+.container {
+  display: flex;
+  height: 100%;
+}
+.historySection {
+  width: 20%;
+  height: 100%;
+  @media (min-width: $desktop) {
+    width: 25%;
+  }
+  @media (min-width: $desktopLarge) {
+    width: 350px;
+  }
+  @media (min-width: $desktopXLarge) {
+    width: 450px;
+  }
+}
+.chatSection {
+  flex: 1;
+  height: 100%;
+}
+.detailsSection {
+  width: 20%;
+  height: 100%;
+  @media (min-width: $desktop) {
+    width: 25%;
+  }
+  @media (min-width: $desktopLarge) {
+    width: 350px;
+  }
+  @media (min-width: $desktopXLarge) {
+    width: 450px;
+  }
+}

@@ -1,8 +1,10 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import styled from 'styled-components';
+import routes from 'utils/vars/routes';
+import Link from 'components/general/link/Link';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   padding: ${props => props.theme.space.small};
@@ -42,7 +44,7 @@ const UserBookingTeaser = ({ id, crew, guests, amount, bookStatus, paymentStatus
   const { t } = useI18n();
   return (
     <ContainerSC>
-      <ColumnSC $width={8} $area='id'>#{id}</ColumnSC>
+      <ColumnSC $width={8} $area='id'><Link href={`${routes.BOOKINGS}/${id}`}>#{id}</Link></ColumnSC>
       <ColumnSC $width={15} $area='crew'>{crew}</ColumnSC>
       <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
       <ColumnSC $width={14} $area='amount'>{formatCurrency(amount)}</ColumnSC>

@@ -10,7 +10,8 @@ import {
   ExitToAppIcon,
   DashboardIcon,
   EventNoteIcon,
-  AccountCircleIcon
+  AccountCircleIcon,
+  EmailOutlinedIcon,
 } from 'components/general/icons';
 import styled from 'styled-components';
 
@@ -89,13 +90,19 @@ const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href={ROUTES.DASHBOARD}>
+              <MenuLinkSC href={ROUTES.BUSINESS_DASHBOARD}>
                 <DashboardIcon />
                 {t('header.user.menu.dashboard')}
               </MenuLinkSC>
             </MenuItem>
           )
         }
+        <MenuItem onClick={handleClose}>
+          <MenuLinkSC href={ROUTES.MESSAGES}>
+            <EmailOutlinedIcon />
+            {t('header.user.menu.messages')}
+          </MenuLinkSC>
+        </MenuItem>
         <MenuItem onClick={handleClose}>
           <MenuLinkSC href={ROUTES.BOOKINGS}>
             <EventNoteIcon />

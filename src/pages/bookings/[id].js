@@ -1,26 +1,17 @@
-import { useState, useEffect } from 'react';
+import { withAuth } from 'auth';
 import { useParams } from 'next/navigation';
+import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import styles from 'pages/bookings/BookingDetailsPage.module.css';
 
-// export async function getServerSideProps(context) {
-//   const { id } = context.params;
-//   const res = await ajaxService.get(Backend.BUSINESS_BOOKINGS, id);
-//   return {
-//     props: {
-//       data: res.data,
-//     },
-//   }
-// }
-
-const BookingDetailsPage = () => {
+const UserBookingDetailsPage = () => {
   const { id } = useParams();
   const [booking, setBooking] = useState();
 
   useEffect(() => {
     const fetchBooking = async () => {
-      const response = await ajaxService.get(Backend.BUSINESS_BOOKINGS, id);
+      const response = await ajaxService.get(Backend.BOOKINGS, id);
       const { data: bookingData } = await response;
       setBooking(bookingData);
     };
@@ -35,12 +26,9 @@ const BookingDetailsPage = () => {
           <strong>Skipper: </strong>
           <span>{booking?.crew?.name}</span>
         </div>
-        <div className={styles.chat}>
-          <input type="text" className={styles.input} />
-        </div>
       </div>
     </LayoutDefault>
   );
 };
 
-export default BookingDetailsPage;
+export default withAuth(UserBookingDetailsPage);

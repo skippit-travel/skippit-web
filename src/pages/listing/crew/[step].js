@@ -62,7 +62,7 @@ const BusinessProfileListingPage = () => {
               steps={steps}
               currentStep={currentStep}
               lastVisitedStep={values.step}
-              onSaveExit={() => onDraftSave(values, { redirectPath: ROUTES.LISTINGS })}
+              onSaveExit={() => onDraftSave(values, { redirectPath: ROUTES.BUSINESS_LISTINGS })}
               onDraftSave={options => onDraftSave(values, options)}
             >
               {

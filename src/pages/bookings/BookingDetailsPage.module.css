@@ -6,7 +6,7 @@
 .details {
   width: 300px
 }
-.chat {
+.chatBox {
   flex: 1;
   height: 100%;
   display: flex;
@@ -16,7 +16,16 @@
 .messages {
   flex: 1;
 }
-.input {
+.message {
+
+}
+.inputField {
   width: 100%;
   margin-top: auto;
+}
+.input {
+  padding: 10px;
+}
+.sendButton {
+
 }

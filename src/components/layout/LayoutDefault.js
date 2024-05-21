@@ -25,15 +25,29 @@ const MainSC = styled.main`
   flex-direction: column;
   width: 100%;
   margin: 0 auto;
+  height: ${({ $fullHeight }) => $fullHeight ? '100%' : 'initial'};
+  overflow: ${({ $fullHeight }) => $fullHeight ? 'hidden' : 'initial'};
   ${({ $fullwidth, $hideFooter, theme }) => !$fullwidth && `
     max-width: ${theme.width.desktop};
     padding: ${theme.space.medium};
+    padding-top: ${$hideFooter ? 0 : theme.space.large};
     padding-bottom: ${$hideFooter ? 0 : theme.space.large};
   `};
-  ${({ fullwidth, $hideFooter, theme }) => theme.media.desktop`
-    ${!fullwidth && `
+  ${({ $fullwidth, $hideFooter, theme }) => theme.media.desktop`
+    ${!$fullwidth && `
       padding: ${theme.space.medium} 0;
+      padding-top: ${$hideFooter ? 0 : theme.space.large};
       padding-bottom: ${$hideFooter ? 0 : theme.space.large};
+    `}
+  `};
+  ${({ $fullwidth, $hideFooter, theme }) => theme.media.desktopLarge`
+    ${!$fullwidth && `
+      max-width: ${theme.width.desktopLarge};
+    `}
+  `};
+  ${({ $fullwidth, $hideFooter, theme }) => theme.media.desktopXLarge`
+    ${!$fullwidth && `
+      max-width: ${theme.width.desktopXLarge};
     `}
   `};
 `;
@@ -43,6 +57,7 @@ const LayoutDefault = ({
   isBusinessView = false,
   hideFooter = false,
   fullwidth,
+  fullHeight = false,
   className = '',
   children
 }) => {
@@ -59,7 +74,7 @@ const LayoutDefault = ({
           isBusinessView={isBusinessView}
         />
       </HeaderContainerSC>
-      <MainSC $fullwidth={fullwidth} $hideFooter={hideFooter}>
+      <MainSC $fullwidth={fullwidth} $fullHeight={fullHeight} $hideFooter={hideFooter}>
         {initialized && children}
       </MainSC>
       {!hideFooter &&
@@ -74,6 +89,7 @@ LayoutDefault.propTypes = {
   isBusinessView: PropTypes.bool,
   hideFooter: PropTypes.bool,
   fullwidth: PropTypes.bool,
+  fullHeight: PropTypes.bool,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
 };

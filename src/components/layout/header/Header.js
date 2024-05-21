@@ -1,17 +1,16 @@
 import PropTypes from 'prop-types';
 import { useState } from 'react';
-import useLogout from 'auth/useLogout';
-import { Permission, PermissionShape } from 'auth';
 import NextLink from 'next/link';
 import useI18n from 'i18n/useI18n';
+import useLogout from 'auth/useLogout';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
+import { Permission, PermissionShape } from 'auth';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
-import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
+import { DashboardIcon, ListAltIcon, EmailOutlinedIcon, PersonOutlineOutlinedIcon } from 'components/general/icons';
 import styled from 'styled-components';
-import {DashboardIcon, ListAltIcon} from "../../general/icons";
 
 const ContainerSC = styled.div`
   position: relative;
@@ -120,15 +119,21 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
             authorities.includes(Permission.BUSINESS) && isBusinessView && (
               <>
                 <MenuItemSC>
-                  <MenuLinkSC href={ROUTES.DASHBOARD}>
+                  <MenuLinkSC href={ROUTES.BUSINESS_DASHBOARD}>
                     <DashboardIcon />
                     {t('Header.dashboard')}
                   </MenuLinkSC>
                 </MenuItemSC>
                 <MenuItemSC>
-                  <MenuLinkSC href={ROUTES.LISTINGS}>
+                  <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
                     <ListAltIcon />
                     {t('Header.listings')}
+                  </MenuLinkSC>
+                </MenuItemSC>
+                <MenuItemSC>
+                  <MenuLinkSC href={ROUTES.BUSINESS_MESSAGES}>
+                    <EmailOutlinedIcon />
+                    {t('Header.messages')}
                   </MenuLinkSC>
                 </MenuItemSC>
               </>

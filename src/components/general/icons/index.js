@@ -16,18 +16,22 @@ import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import DirectionsBoat from '@mui/icons-material/DirectionsBoat';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
 import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
+import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 
 
 export {
@@ -49,16 +53,20 @@ export {
   CreditCardIcon,
   PhotoCameraIcon,
   CheckCircleIcon,
+  SendRoundedIcon,
   DirectionsBoat,
   NavigateNextIcon,
   CheckRoundedIcon,
+  SendOutlinedIcon,
   AccountCircleIcon,
-  ClassOutlinedIcon,
   BadgeOutlinedIcon,
+  ClassOutlinedIcon,
+  EmailOutlinedIcon,
   BusinessCenterIcon,
   EventAvailableIcon,
   NavigateBeforeIcon,
   KeyboardArrowDownIcon,
   FileUploadOutlinedIcon,
-  PriorityHighRoundedIcon
+  PriorityHighRoundedIcon,
+  PersonOutlineOutlinedIcon,
 };

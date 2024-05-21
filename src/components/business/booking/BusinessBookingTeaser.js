@@ -1,12 +1,14 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import styled from 'styled-components';
+import routes from 'utils/vars/routes';
+import Link from 'components/general/link/Link';
 import useOpenState from 'hooks/general/useOpenState';
 import { MenuItemButton } from 'components/general/menu';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import DropDownMenu from 'components/general/menu/DropDownMenu';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
+import styled from 'styled-components';
 
 const ContainerSC = styled.div`
   padding: ${props => props.theme.space.small};
@@ -73,7 +75,7 @@ const BusinessBookingTeaser = ({ id, client, guests, amount, bookStatus, payment
   const { elementRef, isOpen, setOpen } = useOpenState(false);
   return (
     <ContainerSC>
-      <ColumnSC $width={8} $area='id'>#{id}</ColumnSC>
+      <ColumnSC $width={8} $area='id'><Link href={`${routes.BUSINESS_BOOKINGS}/${id}`}>#{id}</Link></ColumnSC>
       <ColumnSC $width={15} $area='client'>{client}</ColumnSC>
       <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
       <ColumnSC $width={14} $area='amount'>{formatCurrency(amount)}</ColumnSC>

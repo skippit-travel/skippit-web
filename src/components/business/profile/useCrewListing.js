@@ -136,7 +136,7 @@ export default function useCrewListing(getIds = true) {
     formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
 
     return ajaxService.post(Backend.BUSINESS_LISTING_CREW, formData, config)
-      .then(() => router.push(ROUTES.LISTINGS))
+      .then(() => router.push(ROUTES.BUSINESS_LISTINGS))
       .catch(err => {
         if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(err.response.data);
