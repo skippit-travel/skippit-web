@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import { Formik } from 'formik';
+import useI18n from 'i18n/useI18n';
 import Link from 'components/general/link/Link'
 import Button from 'components/general/button';
 import Alert from 'components/general/alert/Alert';
@@ -8,12 +9,6 @@ import { TextField, PasswordField, CheckboxField } from 'components/general/fiel
 import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
 import styled from 'styled-components';
 
-// const RegisterPageSC = styled.div`
-//   width: 100%;
-//   ${(props) => props.theme.media.tablet`
-//     width: 500px;
-//   `}
-// `;
 const FieldSC = styled.div`
   width: 100%;
   height: 85px;
@@ -47,101 +42,99 @@ const validate = (values) => {
   return errors;
 };
 
-const RegisterForm = ({ title, errors, onSubmit, t }) => (
-  <div>
-    <Typography color="inherit" align="center" variant="h3" marked="center">{t(title)}</Typography>
-    <Formik
-      initialValues={InitialValues}
-      validate={validate}
-      onSubmit={onSubmit}
-    >
-      {
-        ({ isSubmitting }) => (
-          <AuthForm>
-            <FieldSC
-              type="email"
-              name="email"
-              label={t('auth.register.email')}
-              placeholder={t('auth.register.email')}
-              variant="outlined"
-              as={TextField}
-            />
-            <FieldSC
-              name="firstName"
-              label={t('auth.register.firstName')}
-              placeholder={t('auth.register.firstName')}
-              variant="outlined"
-              as={TextField}
-            />
-            <FieldSC
-              name="lastName"
-              label={t('auth.register.lastName')}
-              placeholder={t('auth.register.lastName')}
-              variant="outlined"
-              autoComplete="username"
-              as={TextField}
-            />
-            <FieldSC
-              name="password"
-              label={t('auth.register.password')}
-              placeholder={t('auth.register.password')}
-              variant="outlined"
-              autoComplete="new-password"
-              as={PasswordField}
-            />
-            <FieldSC
-              name="passwordRepeat"
-              label={t('auth.register.passwordRepeat')}
-              placeholder={t('auth.register.passwordRepeat')}
-              variant="outlined"
-              autoComplete="new-password"
-              as={PasswordField}
-            />
-            <FieldSC
-              name="acceptTerms"
-              label={<span>{t('auth.register.accept')} <Link href="/legal/terms" target="_blank">{t('auth.register.terms')}</Link></span>}
-              variant="outlined"
-              as={CheckboxField}
-            />
-            {
-              errors?.length && (
-                <ErrorSC>
-                  {
-                    errors.map(error => (
-                      <Alert key={error} severity="error">{t(error)}</Alert>
-                    ))
-                  }
-                </ErrorSC>
-              )
-            }
-            <AuthFormActions>
-              <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                size="large"
-                fullWidth
-                disabled={isSubmitting}
-              >
-                {t('auth.register.register')}
-              </Button>
-            </AuthFormActions>
-          </AuthForm>
-        )
-      }
-    </Formik>
-  </div>
-);
+const RegisterForm = ({ title, errors, onSubmit }) => {
+  const { t } = useI18n();
+  return (
+    <div>
+      <Typography color="inherit" align="center" variant="h3" marked="center">{t(title)}</Typography>
+      <Formik
+        initialValues={InitialValues}
+        validate={validate}
+        onSubmit={onSubmit}
+      >
+        {
+          ({ isSubmitting }) => (
+            <AuthForm>
+              <FieldSC
+                type="email"
+                name="email"
+                label={t('auth.register.email')}
+                placeholder={t('auth.register.email')}
+                variant="outlined"
+                as={TextField}
+              />
+              <FieldSC
+                name="firstName"
+                label={t('auth.register.firstName')}
+                placeholder={t('auth.register.firstName')}
+                variant="outlined"
+                as={TextField}
+              />
+              <FieldSC
+                name="lastName"
+                label={t('auth.register.lastName')}
+                placeholder={t('auth.register.lastName')}
+                variant="outlined"
+                autoComplete="username"
+                as={TextField}
+              />
+              <FieldSC
+                name="password"
+                label={t('auth.register.password')}
+                placeholder={t('auth.register.password')}
+                variant="outlined"
+                autoComplete="new-password"
+                as={PasswordField}
+              />
+              <FieldSC
+                name="passwordRepeat"
+                label={t('auth.register.passwordRepeat')}
+                placeholder={t('auth.register.passwordRepeat')}
+                variant="outlined"
+                autoComplete="new-password"
+                as={PasswordField}
+              />
+              <FieldSC
+                name="acceptTerms"
+                label={<span>{t('auth.register.accept')} <Link href="/legal/terms" target="_blank">{t('auth.register.terms')}</Link></span>}
+                variant="outlined"
+                as={CheckboxField}
+              />
+              {
+                errors?.length && (
+                  <ErrorSC>
+                    {
+                      errors.map(error => (
+                        <Alert key={error} severity="error">{t(error)}</Alert>
+                      ))
+                    }
+                  </ErrorSC>
+                )
+              }
+              <AuthFormActions>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  color="primary"
+                  size="large"
+                  fullWidth
+                  disabled={isSubmitting}
+                >
+                  {t('auth.register.register')}
+                </Button>
+              </AuthFormActions>
+            </AuthForm>
+          )
+        }
+      </Formik>
+    </div>
+  );
+}
 
 RegisterForm.propTypes = {
   title: PropTypes.string.isRequired,
   errors: PropTypes.arrayOf(PropTypes.string),
   onSubmit: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
-};
-
-RegisterForm.defaultProps = {
-  errors: undefined,
 };
 
 export default RegisterForm;

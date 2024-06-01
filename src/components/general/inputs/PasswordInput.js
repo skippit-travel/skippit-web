@@ -9,7 +9,16 @@ const TextFieldSC = styled(TextField)`
 `;
 
 const PasswordInput = ({
-  name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, className,
+  name,
+  label = '',
+  placeholder = '',
+  value,
+  error,
+  onBlur = () => {},
+  onChange = () => {},
+  variant,
+  autoComplete,
+  className = '',
 }) => (
   <TextFieldSC
     type="password"
@@ -38,17 +47,6 @@ PasswordInput.propTypes = {
   variant: PropTypes.string,
   autoComplete: PropTypes.string,
   className: PropTypes.string,
-};
-
-PasswordInput.defaultProps = {
-  label: '',
-  placeholder: '',
-  error: undefined,
-  onBlur: () => {},
-  onChange: () => {},
-  variant: undefined,
-  autoComplete: null,
-  className: '',
 };
 
 export default PasswordInput;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import axios from 'axios';
+import Role from 'auth/Role';
 import ROUTES from 'utils/vars/routes';
 import Backend from 'actions/Backend';
 import { HttpResponseCode } from 'utils/vars/commons/http';
@@ -26,7 +27,9 @@ export default function useRegister(roles) {
     return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
-          router.push(ROUTES.LISTING_CREW_PERSONAL);
+          router.push(roles.includes(Role.USER)
+            ? ROUTES.REGISTER_PHOTO
+            : ROUTES.LISTING_CREW_PERSONAL);
         }
       })
       .catch(err => {

@@ -1,5 +1,4 @@
 import { withRedirectAuthenticated } from 'auth';
-import useI18n from 'i18n/useI18n';
 import useRegister from 'hooks/auth/useRegister';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import RegisterForm from 'components/auth/register/RegisterForm';
@@ -17,7 +16,6 @@ const SkipperRegisterLayoutSC = styled(LayoutDefault)`
 `;
 
 const BusinessRegisterPage = () => {
-  const { t } = useI18n();
   const { errors, onSubmit, onFacebook, onTwitter, onGoogle } = useRegister(['role.user', 'role.business']);
   return (
     <SkipperRegisterLayoutSC>
@@ -25,7 +23,6 @@ const BusinessRegisterPage = () => {
         title="auth.register.business.title"
         errors={errors}
         onSubmit={onSubmit}
-        t={t}
       />
       <SocialDivider />
       <SocialButtons
