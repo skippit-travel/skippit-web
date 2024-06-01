@@ -168,13 +168,13 @@ export default {
   'header.login': 'Login',
   'header.register': 'Signup',
   'Header.dashboard': 'Dashboard',
-  'Header.listings': 'My listings',
+  'Header.listings': 'Listings',
   'Header.messages': 'Messages',
   // User Menu
-  'header.user.menu.dashboard': 'My Dashboard',
-  'header.user.menu.listings': 'My Listings',
-  'header.user.menu.messages': 'My Messages',
-  'header.user.menu.bookings': 'My bookings',
+  'header.user.menu.dashboard': 'Dashboard',
+  'header.user.menu.listings': 'Listings',
+  'header.user.menu.messages': 'Messages',
+  'header.user.menu.bookings': 'Bookings',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
