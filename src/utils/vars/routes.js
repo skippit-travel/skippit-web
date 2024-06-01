@@ -25,9 +25,9 @@ const ROUTES = {
   // Business
   //
   BUSINESS_DASHBOARD: '/business/dashboard',
-  BUSINESS_BOOKINGS: '/business/bookings',
   BUSINESS_MESSAGES: '/business/messages',
   BUSINESS_LISTINGS: '/business/listings',
+  BUSINESS_BOOKINGS: '/business/bookings',
   LISTING_CREW_EDIT: '/listing/crew/edit',
   LISTING_CREW_PERSONAL: '/listing/crew/personal',
   LISTING_CREW_PROFILE: '/listing/crew/profile',

@@ -168,8 +168,9 @@ export default {
   'header.login': 'Login',
   'header.register': 'Signup',
   'Header.dashboard': 'Dashboard',
-  'Header.listings': 'Listings',
   'Header.messages': 'Messages',
+  'Header.listings': 'Listings',
+  'Header.bookings': 'Bookings',
   // User Menu
   'header.user.menu.dashboard': 'Dashboard',
   'header.user.menu.listings': 'Listings',
@@ -275,14 +276,15 @@ export default {
   // Business Area (My Account)
   //
   // My dashboard
-  'mydashboard.title': 'My Dashboard',
-  'mydashboard.listing.title': 'My Listing',
+  'mydashboard.title': 'Dashboard',
+  'mydashboard.listing.title': 'Listing',
   'mydashboard.listing.description': 'Update and edit your profile details',
   'mydashboard.availability.title': 'Availability',
   'mydashboard.availability.description': 'Review and change your availability dates or price\n',
-  'mydashboard.profile.title': 'My Profile',
+  'mydashboard.profile.title': 'Profile',
   'mydashboard.profile.description': 'Check how your profile is being presented to customers',
-  'BusinessDashboard.title': 'My Bookings',
+  'BusinessDashboard.title': 'Bookings',
+  'BusinessBookingsPage.title': 'Bookings',
   'BusinessBookingsList.id': 'ID',
   'BusinessBookingsList.client': 'Client',
   'BusinessBookingsList.guests': 'Guests',

@@ -4,6 +4,7 @@ import NextLink from 'next/link';
 import useI18n from 'i18n/useI18n';
 import useLogout from 'auth/useLogout';
 import ROUTES from 'utils/vars/routes';
+import { usePathname } from 'next/navigation';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
 import { Permission, PermissionShape } from 'auth';
@@ -61,17 +62,36 @@ const MenuRightSC = styled.ul`
   gap: ${({ theme }) => theme.space.small};
 `;
 const MenuItemSC = styled.li`
-  a {
-    text-decoration: none;
+  color: #6A6A6A;
+  padding: 10px 16px;
+  border-radius: 40px;
+  &:hover {
+    background: #F7F7F7;
+    cursor: pointer;
+  }
+  &.is-active {
+    color: #222222;
+  }
+  &.is-active a > span {
+    position: relative;
+  }
+  &.is-active a > span::before {
+    content: '';
+    width: 15px;
+    height: 3px;
+    background-color: #000;
+    border-radius: 10px;
+    position: absolute;
+    bottom: -6px;
+    left: 45%;
+    transform: translateX(-45%);
   }
 `;
 const MenuLinkSC = styled(Link)`
   display: flex;
   align-items: center;
+  font-size: 15px;
   text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
   svg {
     margin-right: 5px;
   }
@@ -98,6 +118,7 @@ const ShadowSC = styled.div`
 const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, className = '' }) => {
   const { t } = useI18n();
   const logout = useLogout();
+  const pathname = usePathname();
   const [modalVisibility, setModalVisibility] = useState(false);
 
   const handleSignupClick = () => {
@@ -118,22 +139,28 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
           {
             authorities.includes(Permission.BUSINESS) && isBusinessView && (
               <>
-                <MenuItemSC>
+                <MenuItemSC className={ROUTES.BUSINESS_DASHBOARD === pathname ? 'is-active' : ''}>
                   <MenuLinkSC href={ROUTES.BUSINESS_DASHBOARD}>
                     <DashboardIcon />
-                    {t('Header.dashboard')}
+                    <span>{t('Header.dashboard')}</span>
                   </MenuLinkSC>
                 </MenuItemSC>
-                <MenuItemSC>
-                  <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
-                    <ListAltIcon />
-                    {t('Header.listings')}
-                  </MenuLinkSC>
-                </MenuItemSC>
-                <MenuItemSC>
+                <MenuItemSC className={pathname.startsWith(ROUTES.BUSINESS_MESSAGES) ? 'is-active' : ''}>
                   <MenuLinkSC href={ROUTES.BUSINESS_MESSAGES}>
                     <EmailOutlinedIcon />
-                    {t('Header.messages')}
+                    <span>{t('Header.messages')}</span>
+                  </MenuLinkSC>
+                </MenuItemSC>
+                <MenuItemSC className={ROUTES.BUSINESS_LISTINGS === pathname ? 'is-active' : ''}>
+                  <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
+                    <ListAltIcon />
+                    <span>{t('Header.listings')}</span>
+                  </MenuLinkSC>
+                </MenuItemSC>
+                <MenuItemSC className={pathname.startsWith(ROUTES.BUSINESS_BOOKINGS) ? 'is-active' : ''}>
+                  <MenuLinkSC href={ROUTES.BUSINESS_BOOKINGS}>
+                    <EmailOutlinedIcon />
+                    <span>{t('Header.bookings')}</span>
                   </MenuLinkSC>
                 </MenuItemSC>
               </>
