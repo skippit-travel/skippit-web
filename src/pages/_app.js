@@ -11,6 +11,7 @@ import theme from 'styles/theme';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
+import StyledEngineProvider from '@mui/material/StyledEngineProvider';
 import { NotificationProvider } from 'components/general/Notification';
 import 'styles/variables.css';
 import 'styles/global.css';
@@ -40,12 +41,14 @@ export default function App({ Component, pageProps }) {
       <I18nContext.Provider value={i18n}>
         <AuthContext.Provider value={auth}>
           <ThemeProvider theme={theme}>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <NotificationProvider>
-                <Component {...pageProps} />
-                <Loading />
-              </NotificationProvider>
-            </LocalizationProvider>
+            <StyledEngineProvider injectFirst>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <NotificationProvider>
+                  <Component {...pageProps} />
+                  <Loading />
+                </NotificationProvider>
+              </LocalizationProvider>
+            </StyledEngineProvider>
           </ThemeProvider>
         </AuthContext.Provider>
       </I18nContext.Provider>

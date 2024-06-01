@@ -8,7 +8,6 @@ import Link from 'components/general/link/Link';
 import { AddIcon } from 'components/general/icons';
 import Company from 'components/settings/companies/Company';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import styled from 'styled-components';
 
@@ -54,7 +53,6 @@ const CompaniesSettingsPage = () => {
   return (
     <LayoutDefault>
       <Breadcrumb />
-      <Typography variant="h4">{t('settings.companies.title')}</Typography>
       <ContainerSC>
         {
           companies?.map(company => (

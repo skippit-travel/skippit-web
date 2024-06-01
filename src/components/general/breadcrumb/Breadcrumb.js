@@ -5,6 +5,7 @@ import useI18n from 'i18n/useI18n';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Crumb from 'components/general/breadcrumb/Crumb';
 import { DefaultHomeCrumb } from 'utils/breadcrumb-utils';
+import styles from 'components/general/breadcrumb/Breadcrumb.module.css';
 
 const _defaultGetTextGenerator = (param, query) => null;
 const _defaultGetDefaultTextGenerator = paths => `crumb.${paths.join('.')}`;
@@ -47,7 +48,7 @@ const Breadcrumb = ({
 	}, [hideHomeCrumb, homeCrumb, router.asPath, router.pathname, router.query, getTextGenerator, getDefaultTextGenerator]);
 
 	return (
-		<Breadcrumbs aria-label="breadcrumb">
+		<Breadcrumbs aria-label="breadcrumb" className={styles.breadcrumb}>
 			{breadcrumbs.map((crumb, index) => (
 				<Crumb
 					key={crumb.label}

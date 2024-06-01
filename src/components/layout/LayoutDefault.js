@@ -36,8 +36,8 @@ const MainSC = styled.main`
   ${({ $fullwidth, $hideFooter, theme }) => theme.media.desktop`
     ${!$fullwidth && `
       padding: ${theme.space.medium} 0;
-      padding-top: ${$hideFooter ? 0 : theme.space.large};
-      padding-bottom: ${$hideFooter ? 0 : theme.space.large};
+      padding-top: ${$hideFooter ? 0 : theme.space.medium};
+      padding-bottom: ${$hideFooter ? 0 : theme.space.medium};
     `}
   `};
   ${({ $fullwidth, $hideFooter, theme }) => theme.media.desktopLarge`

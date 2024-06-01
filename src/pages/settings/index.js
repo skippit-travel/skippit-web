@@ -3,7 +3,6 @@ import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import SettingsItem from 'components/settings/SettingsItem';
-import Typography from 'components/general/typography/Typography';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import {
   LockIcon,
@@ -31,7 +30,6 @@ const SettingsPage = () => {
   return (
     <LayoutDefault>
       <Breadcrumb />
-      <Typography variant="h4">{t('settings.title')}</Typography>
       <ContainerSC>
         <SettingsItem
           href={ROUTES.SETTINGS_PERSONAL}

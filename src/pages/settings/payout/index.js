@@ -54,7 +54,6 @@ const PayoutSettingsPage = () => {
   return (
     <LayoutDefault>
       <Breadcrumb />
-      <Typography variant="h4">{t('settings.payout.title')}</Typography>
       <ContainerSC>
         {
           payouts?.map(payout => (
