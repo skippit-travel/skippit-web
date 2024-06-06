@@ -3,8 +3,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import BusinessBookingTeaser from "../../components/business/booking/BusinessBookingTeaser";
-import BusinessBookingsList from "../../components/business/booking/BusinessBookingsList";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
