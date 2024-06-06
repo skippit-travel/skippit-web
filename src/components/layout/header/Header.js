@@ -98,6 +98,7 @@ const MenuLinkSC = styled(Link)`
 `;
 const BecomeASkipperMenuItemSC = styled(MenuItemSC)`
   display: none;
+  color: #222222;
   ${(props) => props.theme.media.tablet`
     display: block;
   `}
@@ -184,18 +185,18 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
           {
             !isAuthenticated && (
               <>
-                <MenuItemSC>
+                {/*<MenuItemSC>*/}
                   <NextLink href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
                     <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
                       {t('header.login')}
                     </Button>
                   </NextLink>
-                </MenuItemSC>
-                <MenuItemSC>
+                {/*</MenuItemSC>*/}
+                {/*<MenuItemSC>*/}
                   <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
                     {t('header.register')}
                   </Button>
-                </MenuItemSC>
+                {/*</MenuItemSC>*/}
               </>
             )
           }
