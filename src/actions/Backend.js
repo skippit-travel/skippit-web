@@ -70,16 +70,16 @@ export default class Backend {
   // BUSINESS
   //
   // Crew Listing
-  static BUSINESS_LISTING_CREW								      = { url: `${Globals.API_URL}/business/listing/crew` }
-  static BUSINESS_LISTING_CREW_TEASER				        = { url: `${Globals.API_URL}/business/listing/crew/teaser` }
-  static BUSINESS_LISTING_CREW_QUALIFICATIONS			  = { url: `${Globals.API_URL}/business/listing/crew/qualifications` }
-  static BUSINESS_LISTING_CREW_STATUS  						  = { url: `${Globals.API_URL}/business/listing/crew/status` }
-  static BUSINESS_LISTING_CREW_BIO 							    = { url: `${Globals.API_URL}/business/listing/crew/bio` }
-  static BUSINESS_LISTING_CREW_LANGUAGES						= { url: `${Globals.API_URL}/business/listing/crew/languages` }
-  static BUSINESS_LISTING_CREW_WORKING_AREAS 	      = { url: `${Globals.API_URL}/business/listing/crew/areas` }
-  static BUSINESS_LISTING_CREW_TAGS           		  = { url: `${Globals.API_URL}/business/listing/crew/tags` }
-  static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listing/crew/phone` }
-  static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listing/crew/birth` }
+  static BUSINESS_LISTING_CREW								      = { url: `${Globals.API_URL}/business/listings/crew` }
+  static BUSINESS_LISTING_CREW_STATUS					                  = id => ({ url: `${Globals.API_URL}/business/listings/crew/${id}/status` })
+  static BUSINESS_LISTING_CREW_GET						      = { url: `${Globals.API_URL}/business/listings/crew/get` }
+  static BUSINESS_LISTING_CREW_QUALIFICATIONS			  = { url: `${Globals.API_URL}/business/listings/crew/qualifications` }
+  static BUSINESS_LISTING_CREW_BIO 							    = { url: `${Globals.API_URL}/business/listings/crew/bio` }
+  static BUSINESS_LISTING_CREW_LANGUAGES						= { url: `${Globals.API_URL}/business/listings/crew/languages` }
+  static BUSINESS_LISTING_CREW_WORKING_AREAS 	      = { url: `${Globals.API_URL}/business/listings/crew/areas` }
+  static BUSINESS_LISTING_CREW_TAGS           		  = { url: `${Globals.API_URL}/business/listings/crew/tags` }
+  static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listings/crew/phone` }
+  static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listings/crew/birth` }
 
   //
   // PUBLIC

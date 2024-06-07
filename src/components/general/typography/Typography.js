@@ -4,6 +4,7 @@ import MuiTypography from '@mui/material/Typography';
 import styled from 'styled-components';
 
 const TypographySC = styled(MuiTypography)`
+  color: ${props => props.theme.palette.primary.main};
   &.MuiTypography-h3 {
     font-weight: 500;
     font-size: ${props => props.theme.font.size.large};

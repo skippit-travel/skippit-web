@@ -38,6 +38,7 @@ const ROUTES = {
   LISTING_YACHT_AVAILABILITY: id => `/listing/yacht/availability/${id}`,
   YACHTS: '/yachts',
   PROFILES: '/profiles',
+  PROFILES_ID: id => `/profiles/${id}`,
   PAYMENTS_BOOK_SKIPPER: '/payments/book-skipper',
   PAYMENTS_BOOK_BOAT: '/payments/book/boat',
   PAYMENTS_BANK: '/payments/bank',

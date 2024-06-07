@@ -1,0 +1,39 @@
+import useI18n from 'i18n/useI18n';
+import { HttpStatusCode } from 'axios';
+import { Backend, ajaxService } from 'actions';
+import {useState, useEffect, useCallback} from 'react';
+import { transformCrewListings } from 'utils/transform/transform-crew-listing';
+import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
+
+export default function useCrewListings() {
+  const { t } = useI18n();
+  const [crews, setCrews] = useState([]);
+
+  useEffect(() => {
+    let mounted = true;
+    ajaxService.get(Backend.BUSINESS_LISTING_CREW)
+      .then(res => mounted && setCrews(transformCrewListings(res.data.content)));
+    return () => {
+      mounted = false;
+    }
+  }, []);
+
+  const onChangeStatus = useCallback(async (id, status) => {
+    await showConfirmationModal({
+      message: t('useCrewListings.confirm.message'),
+      confirmLabel: t('useCrewListings.confirm'),
+      cancelLabel: t('useCrewListings.cancel'),
+    })
+    const res = await ajaxService.put(Backend.BUSINESS_LISTING_CREW_STATUS(id), { status });
+    if (res.status !== HttpStatusCode.Ok) return;
+
+    setCrews(state => state.map(crew => {
+      if (crew.id === id) {
+        crew.status = status;
+      }
+      return crew;
+    }));
+  }, [t]);
+
+  return [crews, onChangeStatus];
+}

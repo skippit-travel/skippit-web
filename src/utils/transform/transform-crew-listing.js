@@ -32,8 +32,13 @@ export function transformCrewListingTeaser(data) {
   return {
     id: data.id,
     status: data.status,
+    name: data.name,
     userPhoto: transformImage(data.userPhoto) ?? getUserPlaceholderImage(),
   }
+}
+
+export function transformCrewListings(data) {
+  return data.map(crew => transformCrewListingTeaser(crew));
 }
 
 export default function transformCrewListing(data, getIds = true, t) {

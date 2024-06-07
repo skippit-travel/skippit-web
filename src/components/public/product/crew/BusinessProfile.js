@@ -22,9 +22,11 @@ import ProductContainer from 'components/public/product/ProductContainer';
 import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
+import Status from "../../../../utils/vars/commons/Status";
+import ROUTES from "../../../../utils/vars/routes";
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
-const EditListingUrl = Object.values(ProfileListingSteps)
+const CrewListingUrl = Object.values(ProfileListingSteps)
   .filter(step => step.isFirst)[0]
   .path;
 
@@ -214,7 +216,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                   <InfoItemSC>15 Completed trips</InfoItemSC>
                   {
                     userInfo?.isViewerProfileOwner && (
-                      <EditLinkSC href={EditListingUrl}>
+                      <EditLinkSC href={profile.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}>
                         {t('public.profile.edit')}
                       </EditLinkSC>
                     )

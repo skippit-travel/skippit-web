@@ -1,0 +1,103 @@
+.draft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxxsmall);
+  .dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin-bottom: 1px;
+    background-color: #858585;
+    border-radius: 50%;
+  }
+  .label {
+    font-style: italic;
+    color: var(--palette-primary-light);
+  }
+}
+.switch {
+  width: 42px;
+  height: 26px;
+  padding: 0;
+
+  & :global .MuiSwitch-switchBase {
+    padding: 0;
+    margin: 2px;
+    transition-duration: 300ms;
+    &.Mui-checked {
+      transform: translateX(16px);
+      color: #fff;
+
+      & + .MuiSwitch-track {
+        background-color: var(--palette-success-light);
+        opacity: 1;
+        border: 0;
+      }
+
+      &.Mui-disabled + .MuiSwitch-track {
+        opacity: 0.5;
+      }
+    }
+    &.Mui-focusVisible .MuiSwitch-thumb {
+      color: #33cf4d;
+      border: 6px solid #fff;
+    }
+    &.Mui-disabled .MuiSwitch-thumb {
+      color: #E9E9EA;
+    }
+    &.Mui-disabled + .MuiSwitch-track {
+      opacity: 0.3;
+    }
+  }
+  & :global .MuiSwitch-thumb {
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
+  }
+  & :global .MuiSwitch-track {
+    border-radius: 13px;
+    background-color: var(--palette-error-main);
+    opacity: 1;
+    transition: background-color 500ms;
+  }
+}
+
+//.switch {
+//  width: 28px;
+//  height: 16px;
+//  padding: 0;
+//  display: flex;
+//
+//  &:active {
+//    & .MuiSwitch-thumb {
+//      width: 15px;
+//    }
+//    & .MuiSwitch-switchBase.Mui-checked {
+//      transform: translateX(9px);
+//    }
+//  }
+//  & :global .MuiSwitch-switchBase {
+//    padding: 2px !important;
+//    &.Mui-checked {
+//      transform: translateX(12px);
+//      color: #fff;
+//      & + .MuiSwitch-track {
+//        opacity: 1;
+//        background-color: #1890ff;
+//      }
+//    }
+//  }
+//  & :global .MuiSwitch-thumb {
+//    width: 12px;
+//    height: 12px;
+//    border-radius: 6px;
+//    transition: width 200ms;
+//    box-shadow: 0 2px 4px 0 rgb(0 35 11 / 20%);
+//  }
+//  & :global .MuiSwitch-track {
+//    border-radius: 16 / 2;
+//    opacity: 1;
+//    background-color: rgba(0,0,0,.25);
+//    box-sizing: border-box;
+//  }
+//}

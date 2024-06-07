@@ -57,9 +57,9 @@ const theme = {
     },
   },
   width: {
-    desktop: '1200px',
-    desktopLarge: '1400px',
-    desktopXLarge: '2000px',
+    desktop: '1160px',
+    desktopLarge: '1350px',
+    desktopXLarge: '1940px',
   },
   space: {
     xxxlarge: 'calc(4.8vw + 10px)',

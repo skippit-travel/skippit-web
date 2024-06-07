@@ -1,5 +1,6 @@
 const Status = {
   ACTIVE: 'ACTIVE',
+  HIDDEN: 'HIDDEN',
   DISABLED: 'DISABLED',
   DELETED: 'DELETED',
   DRAFT: 'DRAFT',

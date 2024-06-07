@@ -152,7 +152,7 @@ export default function useCrewListing(getIds = true) {
       .then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.SETTINGS_COMPANIES)
       .then(res => setCompanies(transformCrewListingCompanies(res.data)));
-    ajaxService.get(Backend.BUSINESS_LISTING_CREW)
+    ajaxService.get(Backend.BUSINESS_LISTING_CREW_GET)
       .then(res => {
         res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
         res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));

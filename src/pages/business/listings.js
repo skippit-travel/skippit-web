@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { Permission, withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
+import { Permission, withAuth } from 'auth';
 import Status from 'utils/vars/commons/Status';
+import { DirectionsBoat } from 'components/general/icons';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import ListingsItem from 'components/business/ListingsItem';
 import Typography from 'components/general/typography/Typography';
+import CrewListingTeaser from 'components/business/CrewListingTeaser';
 import { ProfileListingSteps } from 'utils/helpers/listing/crew-helpers';
-import { AccountBoxIcon, DirectionsBoat } from 'components/general/icons';
-import useCrewListingTeaser from 'components/business/profile/useCrewListingTeaser';
+import useCrewListings from 'components/business/profile/useCrewListings';
 import styled from 'styled-components';
 
 const ContainerSC = styled.div`
@@ -21,7 +21,13 @@ const ContainerSC = styled.div`
     grid-template-columns: 1fr 1fr;
   `}
   ${({ theme }) => theme.media.laptop`
+    grid-template-columns: 1fr 1fr;
+  `}
+  ${({ theme }) => theme.media.desktop`
     grid-template-columns: 1fr 1fr 1fr;
+  `}
+  ${({ theme }) => theme.media.desktopXLarge`
+    grid-template-columns: 1fr 1fr 1fr 1fr;
   `}
 `;
 
@@ -31,32 +37,32 @@ const CrewListingUrl = Object.values(ProfileListingSteps)
 
 const ListingsPage = () => {
   const { t } = useI18n();
-  const crewTeaser = useCrewListingTeaser();
+  const [crews, onChangeStatus] = useCrewListings();
   const [yachts, setYachts] = useState([]);
   return (
     <LayoutDefault isBusinessView>
       <Typography variant="h5" component="h3" gutterBottom>{t('business.listings.title')}</Typography>
       <ContainerSC>
         {
-          crewTeaser.id && (
-            <ListingsItem
-              icon={<AccountBoxIcon fontSize="large" />}
-              userPhoto={crewTeaser.userPhoto.small}
-              title={t('business.listings.profile.title')}
-              description={t('business.listings.profile.description')}
-              preview={`/profiles/${crewTeaser.id}`}
-              edit={crewTeaser.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}
+          crews.map(crew => (
+            <CrewListingTeaser
+              key={crew.id}
+              status={crew.status}
+              name={crew.name}
+              userPhoto={crew.userPhoto.small}
+              edit={crew.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}
               availability={ROUTES.LISTING_CREW_AVAILABILITY}
+              preview={ROUTES.PROFILES_ID(crew.id)}
+              onChangeStatus={status => onChangeStatus(crew.id, status)}
             />
-          )
+          ))
         }
         {
           yachts.map(yacht => (
-            <ListingsItem
+            <CrewListingTeaser
               key={yacht.id}
               icon={<DirectionsBoat fontSize="large" />}
               title={yacht.title}
-              description={t('business.listings.yacht.description')}
               preview={`yachts/${yacht.id}`}
               edit={ROUTES.LISTING_YACHT(yacht.id)}
               availability={ROUTES.LISTING_YACHT_AVAILABILITY(yacht.id)}

@@ -3,6 +3,8 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
+import CrewListingTeaser from "../../components/business/CrewListingTeaser";
+import useCrewListings from "../../components/business/profile/useCrewListings";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -300,12 +302,13 @@ export default {
 
   // Business Listings
   'business.listings.title': 'Listings',
-  'business.listings.item.user-photo-alt': 'Profile',
-  'business.listings.item.edit': 'Edit',
-  'business.listings.item.availability': 'Availability',
-  'business.listings.profile.title': 'My Profile',
-  'business.listings.profile.description': 'Update and edit your profile details',
-  'business.listings.yacht.description': 'Update and edit your yacht details',
+  'useCrewListings.confirm.message':'Are you sure?',
+  'useCrewListings.confirm': 'Confirm',
+  'useCrewListings.cancel': 'Cancel',
+  'CrewListingTeaser.user-photo-alt': 'Profile',
+  'CrewListingTeaser.edit': 'Edit',
+  'CrewListingTeaser.availability': 'Availability',
+  'CrewListingTeaser.preview': 'Preview listing',
 
   //
   // Crew Listing
