@@ -1,3 +1,4 @@
+import Status from 'utils/vars/commons/Status';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
@@ -31,6 +32,10 @@ export default {
   // Payment Status
   [PaymentStatus.PAYMENT_PENDING]: 'Pending payment',
   [PaymentStatus.PAYMENT_CONFIRMED]: 'Payment confirmed',
+  // Listing Status
+  [Status.DRAFT]: 'Draft',
+  [Status.ACTIVE]: 'Active',
+  [Status.HIDDEN]: 'Hidden',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
