@@ -1,3 +1,4 @@
+import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import { useState, useCallback } from 'react';
 import Button from 'components/general/button';
@@ -32,6 +33,7 @@ const ActionsSC = styled.div`
 `;
 
 const CostModal = ({ isOpen, isMobile, handleClose, handleSubmit }) => {
+  const { t } = useI18n();
   const [amount, setAmount] = useState('');
   const [discount, setDiscount] = useState('');
 
@@ -44,26 +46,26 @@ const CostModal = ({ isOpen, isMobile, handleClose, handleSubmit }) => {
   return (
     <Modal visible={isOpen} handleClose={handleClose}>
       <ContainerSC $isMobile={isMobile}>
-        <Typography variant="h5">Enter Cost</Typography>
+        <Typography variant="h5">{t('CostModal.title')}</Typography>
         <FieldsSC $isMobile={isMobile}>
           <NumberField
             name="amount"
-            label="Cost"
+            label={t('CostModal.amount')}
             variant="outlined"
             value={amount}
             onChange={e => setAmount(e.target.value)}
           />
           <NumberField
             name="discount"
-            label="Discount"
+            label={t('CostModal.discount')}
             variant="outlined"
             value={discount}
             onChange={e => setDiscount(e.target.value)}
           />
         </FieldsSC>
         <ActionsSC>
-          <Button color="error" variant="contained" onClick={handleClose}>Cancel</Button>
-          <Button color="primary" variant="contained" onClick={_handleSubmit}>Done</Button>
+          <Button color="error" variant="contained" onClick={handleClose}>{t('CostModal.cancel')}</Button>
+          <Button color="primary" variant="contained" onClick={_handleSubmit}>{t('CostModal.done')}</Button>
         </ActionsSC>
       </ContainerSC>
     </Modal>

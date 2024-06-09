@@ -6,6 +6,7 @@ import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import CrewListingTeaser from "../../components/business/CrewListingTeaser";
 import useCrewListings from "../../components/business/profile/useCrewListings";
+import CostModal from "../../components/general/availability/calendar/CostModal";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -524,6 +525,11 @@ export default {
   'Month.initial': 'Initial: ',
   'Month.discount': 'Discount: ',
   'Month.final': 'Final: ',
+  'CostModal.title': 'Daily price',
+  'CostModal.amount': 'Amount',
+  'CostModal.discount': 'Discount',
+  'CostModal.done': 'Done',
+  'CostModal.cancel': 'Cancel',
 
   //
   // User
