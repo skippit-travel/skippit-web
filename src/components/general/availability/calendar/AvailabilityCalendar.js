@@ -60,7 +60,8 @@ const MonthContainerSC = styled.div`
 const AvailabilityCalendar = ({ data, onSubmit, onClear }) => {
   const { t } = useI18n();
   const { screen } = useWindowSize();
-  const isMobile = !!screen?.check(ScreenSize.mobile, ScreenSize.tablet);
+  console.log()
+  const isMobile = !!screen?.check(ScreenSize.mobileSmall, ScreenSize.mobile, ScreenSize.tablet);
   const {
     hoverRef,
     currentMonth,
