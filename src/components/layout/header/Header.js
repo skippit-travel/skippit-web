@@ -63,12 +63,6 @@ const MenuRightSC = styled.ul`
 `;
 const MenuItemSC = styled.li`
   color: #6A6A6A;
-  padding: 10px 16px;
-  border-radius: 40px;
-  &:hover {
-    background: #F7F7F7;
-    cursor: pointer;
-  }
   &.is-active {
     color: #222222;
   }
@@ -88,10 +82,16 @@ const MenuItemSC = styled.li`
   }
 `;
 const MenuLinkSC = styled(Link)`
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   font-size: 15px;
   text-decoration: none;
+  border-radius: 40px;
+  &:hover {
+    background: #F7F7F7;
+    cursor: pointer;
+  }
   svg {
     margin-right: 5px;
   }
