@@ -84,7 +84,7 @@ const Footer = ({ isAuthenticated = false, className = '' }) => {
                 href={
                   !isAuthenticated
                     ? ROUTES.REGISTER_SKIPPER
-                    : ROUTES.LISTING_CREW_LICENCE
+                    : ROUTES.LISTING_CREW
                 }
                 legacyBehavior>
                 {t('header.become.skipper')}

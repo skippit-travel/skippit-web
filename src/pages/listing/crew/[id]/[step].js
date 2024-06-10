@@ -1,17 +1,18 @@
-import useI18n from 'i18n/useI18n';
 import { withAuth } from 'auth';
 import { Formik } from 'formik';
-import useUpload from 'hooks/file/useUpload';
+import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
+import { useParams } from 'next/navigation';
+import useUpload from 'hooks/file/useUpload';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
-import { ProfileListingSteps, getValidate } from 'utils/helpers/listing/crew-helpers';
-import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
 import useListing from 'components/layout/listing/useListing';
+import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
 import CrewListingLicence from 'components/business/profile/CrewListingLicence';
+import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
 
@@ -24,6 +25,7 @@ function initializeTouched(errors = {}) {
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
+  const { id } = useParams();
   const { onUpload, onDelete } = useUpload();
   const {
     errors,
@@ -36,10 +38,10 @@ const BusinessProfileListingPage = () => {
     draftSave,
     submit,
     identityCard
-  } = useCrewListing();
+  } = useCrewListing(id);
   const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
   const { steps, currentStep, onDraftSave, onSubmit } = useListing({
-    steps: ProfileListingSteps,
+    steps: getSkipperListingSteps(id),
     draftSave,
     submit,
   });

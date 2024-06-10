@@ -1,16 +1,16 @@
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { withAuth, useAuthenticated } from 'auth';
-import Permission from 'auth/Permission';
-import useUpload from 'hooks/file/useUpload';
 import ROUTES from 'utils/vars/routes';
-import { UploadType } from 'utils/vars/commons/file-vars';
-import { SIZE, getImageUrl, getUserPlaceholderImage } from 'utils/media-utils';
+import { useRouter } from 'next/router';
+import Permission from 'auth/Permission';
+import { useState, useEffect } from 'react';
+import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
+import { withAuth, useAuthenticated } from 'auth';
+import { UploadType } from 'utils/vars/commons/file-vars';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
+import { SIZE, getImageUrl, getUserPlaceholderImage } from 'utils/media-utils';
 import styled from 'styled-components';
 
 const OverlaySC = styled.div`
@@ -92,7 +92,7 @@ const RegisterUploadPhotoPage = () => {
   const { onUpload, onDelete } = useUpload();
 
   const href = authorities.includes(Permission.BUSINESS)
-    ? ROUTES.LISTING_CREW_LICENCE
+    ? ROUTES.LISTING_CREW
     : router.query.from ?? ROUTES.HOME;
 
   function onUploadLocal(acceptedFiles) {

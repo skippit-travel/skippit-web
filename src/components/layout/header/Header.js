@@ -152,7 +152,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
                     <span>{t('Header.messages')}</span>
                   </MenuLinkSC>
                 </MenuItemSC>
-                <MenuItemSC className={ROUTES.BUSINESS_LISTINGS === pathname ? 'is-active' : ''}>
+                <MenuItemSC className={pathname.startsWith(ROUTES.BUSINESS_LISTINGS) ? 'is-active' : ''}>
                   <MenuLinkSC href={ROUTES.BUSINESS_LISTINGS}>
                     <ListAltIcon />
                     <span>{t('Header.listings')}</span>
@@ -175,7 +175,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
                 <NextLink
                   passHref
                   style={{ textDecoration: 'none' }}
-                  href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW_LICENCE}
+                  href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW}
                 >
                   {t('header.become.skipper')}
                 </NextLink>

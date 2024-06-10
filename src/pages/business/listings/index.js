@@ -7,7 +7,7 @@ import { DirectionsBoat } from 'components/general/icons';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import CrewListingTeaser from 'components/business/CrewListingTeaser';
-import { ProfileListingSteps } from 'utils/helpers/listing/crew-helpers';
+import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import useCrewListings from 'components/business/profile/useCrewListings';
 import styled from 'styled-components';
 
@@ -31,10 +31,6 @@ const ContainerSC = styled.div`
   `}
 `;
 
-const CrewListingUrl = Object.values(ProfileListingSteps)
-  .filter(step => step.isFirst)[0]
-  .path;
-
 const ListingsPage = () => {
   const { t } = useI18n();
   const [crews, onChangeStatus] = useCrewListings();
@@ -50,8 +46,8 @@ const ListingsPage = () => {
               status={crew.status}
               name={crew.name}
               userPhoto={crew.userPhoto.small}
-              edit={crew.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}
-              availability={ROUTES.LISTING_CREW_AVAILABILITY}
+              edit={crew.status === Status.DRAFT ? getSkipperListingUrl(crew.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(crew.id)}
+              availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
               preview={ROUTES.PROFILES_ID(crew.id)}
               onChangeStatus={status => onChangeStatus(crew.id, status)}
             />

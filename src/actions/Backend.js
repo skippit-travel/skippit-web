@@ -70,16 +70,16 @@ export default class Backend {
   // BUSINESS
   //
   // Crew Listing
-  static BUSINESS_LISTING_CREW								      = { url: `${Globals.API_URL}/business/listings/crew` }
-  static BUSINESS_LISTING_CREW_STATUS					                  = id => ({ url: `${Globals.API_URL}/business/listings/crew/${id}/status` })
-  static BUSINESS_LISTING_CREW_GET						      = { url: `${Globals.API_URL}/business/listings/crew/get` }
-  static BUSINESS_LISTING_CREW_QUALIFICATIONS			  = { url: `${Globals.API_URL}/business/listings/crew/qualifications` }
-  static BUSINESS_LISTING_CREW_BIO 							    = { url: `${Globals.API_URL}/business/listings/crew/bio` }
-  static BUSINESS_LISTING_CREW_LANGUAGES						= { url: `${Globals.API_URL}/business/listings/crew/languages` }
-  static BUSINESS_LISTING_CREW_WORKING_AREAS 	      = { url: `${Globals.API_URL}/business/listings/crew/areas` }
-  static BUSINESS_LISTING_CREW_TAGS           		  = { url: `${Globals.API_URL}/business/listings/crew/tags` }
-  static BUSINESS_LISTING_CREW_PHONE          			= { url: `${Globals.API_URL}/business/listings/crew/phone` }
-  static BUSINESS_LISTING_CREW_BIRTH         			  = { url: `${Globals.API_URL}/business/listings/crew/birth` }
+  static BUSINESS_LISTINGS_SKIPPERS								  = { url: `${Globals.API_URL}/business/listings/skippers` }
+  static BUSINESS_LISTINGS_SKIPPERS_ID								          = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}` })
+  static BUSINESS_LISTINGS_SKIPPERS_STATUS					            = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/status` })
+  static BUSINESS_LISTINGS_SKIPPERS_BIO 						            = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/bio` })
+  static BUSINESS_LISTINGS_SKIPPERS_LANGUAGES						        = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/languages` })
+  static BUSINESS_LISTINGS_SKIPPERS_WORKING_AREAS 	            = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/areas` })
+  static BUSINESS_LISTINGS_SKIPPERS_TAGS           		          = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/tags` })
+  static BUSINESS_LISTINGS_SKIPPERS_PHONE          			        = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/phone` })
+  static BUSINESS_LISTINGS_SKIPPERS_BIRTH         			        = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/birth` })
+  static BUSINESS_LISTINGS_SKIPPERS_QUALIFICATIONS			        = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/qualifications` })
 
   //
   // PUBLIC
@@ -95,8 +95,8 @@ export default class Backend {
   //
   static AVAILABILITY                                = {url: `${Globals.API_URL}/availability`};
   static AVAILABILITY_CHECK													= {url: `${Globals.API_URL}/availability/check`};
-  static BUSINESS_AVAILABILITY                      = { url: `${Globals.API_URL}/business/availability` };
-  static BUSINESS_AVAILABILITY_DATES                = { url: `${Globals.API_URL}/business/availability/dates` };
+  static BUSINESS_AVAILABILITY                                  = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/availability` });
+  static BUSINESS_AVAILABILITY_DATES                            = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/availability/dates` });
 	//
 	// Bookings
 	//

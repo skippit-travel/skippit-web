@@ -1,34 +1,31 @@
 import PropTypes from 'prop-types';
 import dynamic from 'next/dynamic';
-import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
+import ROUTES from 'utils/vars/routes';
+import { useRouter } from 'next/router';
 import { getDocUrl } from 'utils/media-utils';
+import Status from 'utils/vars/commons/Status';
+import Sticky from 'components/general/Sticky';
+import Rating from 'components/general/Rating';
+import Link from 'components/general/link/Link';
+import Divider from 'components/general/Divider';
 import OfferShape from 'utils/shapes/OfferShape';
+import { AttachFileIcon } from 'components/general/icons';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
 import { UserInfoShape } from 'utils/shapes/UserInfoShape';
-import { ProfileListingSteps } from 'utils/helpers/listing/crew-helpers';
-import Link from 'components/general/link/Link';
-import Sticky from 'components/general/Sticky';
-import Rating from 'components/general/Rating';
-import Divider from 'components/general/Divider';
-import { AttachFileIcon } from 'components/general/icons';
-import Typography from 'components/general/typography/Typography';
 import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
+import Typography from 'components/general/typography/Typography';
 import ProductSection from 'components/public/product/ProductSection';
 import ProductContainer from 'components/public/product/ProductContainer';
+import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
-import Status from "../../../../utils/vars/commons/Status";
-import ROUTES from "../../../../utils/vars/routes";
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
-const CrewListingUrl = Object.values(ProfileListingSteps)
-  .filter(step => step.isFirst)[0]
-  .path;
 
 const LayoutLinkSC = styled(Link)`
   ${({ theme }) => theme.media.laptop`
@@ -216,7 +213,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                   <InfoItemSC>15 Completed trips</InfoItemSC>
                   {
                     userInfo?.isViewerProfileOwner && (
-                      <EditLinkSC href={profile.status === Status.DRAFT ? CrewListingUrl : ROUTES.LISTING_CREW_EDIT}>
+                      <EditLinkSC href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}>
                         {t('public.profile.edit')}
                       </EditLinkSC>
                     )

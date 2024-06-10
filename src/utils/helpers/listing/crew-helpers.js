@@ -2,58 +2,44 @@ import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 
-export const ProfileListingSteps = {
-  [CrewStep.STEP_1]: {
-    order: 1,
-    label: 'listing.crew.aside.personal',
-    path: ROUTES.LISTING_CREW_PERSONAL,
-    back: undefined,
-    next: ROUTES.LISTING_CREW_PROFILE,
-    isFirst: true,
-  },
-  [CrewStep.STEP_2]: {
-    order: 2,
-    label: 'listing.crew.aside.profile',
-    path: ROUTES.LISTING_CREW_PROFILE,
-    back: ROUTES.LISTING_CREW_PERSONAL,
-    next: ROUTES.LISTING_CREW_LICENCE,
-  },
-  [CrewStep.STEP_3]: {
-    order: 3,
-    label: 'listing.crew.aside.licence',
-    path: ROUTES.LISTING_CREW_LICENCE,
-    back: ROUTES.LISTING_CREW_PROFILE,
-    next: ROUTES.LISTING_CREW_COMPANY,
-  },
-  [CrewStep.STEP_4]: {
-    order: 4,
-    label: 'listing.crew.aside.company',
-    path: ROUTES.LISTING_CREW_COMPANY,
-    back: ROUTES.LISTING_CREW_LICENCE,
-    next: ROUTES.BUSINESS_LISTINGS,
-    isLast: true,
-  },
-};
-
-export const getStepData = (data, step) => {
-  const { fields } = ProfileListingSteps[step];
-  const stepData = {};
-  Object.keys(fields).forEach(field => {
-    stepData[field] = data[field];
-  });
-  const stepValidate = values => {
-    const errors = {};
-    Object.keys(fields).forEach(field => {
-      const error = fields[field](values);
-      if (error) errors[field] = error;
-    });
-    return errors;
-  };
+export function getSkipperListingSteps(id) {
   return {
-    data: stepData,
-    validate: stepValidate,
+    [CrewStep.STEP_1]: {
+      order: 1,
+      label: 'listing.crew.aside.personal',
+      path: ROUTES.LISTING_CREW_PERSONAL(id),
+      back: undefined,
+      next: ROUTES.LISTING_CREW_PROFILE(id),
+      isFirst: true,
+    },
+    [CrewStep.STEP_2]: {
+      order: 2,
+      label: 'listing.crew.aside.profile',
+      path: ROUTES.LISTING_CREW_PROFILE(id),
+      back: ROUTES.LISTING_CREW_PERSONAL(id),
+      next: ROUTES.LISTING_CREW_LICENCE(id),
+    },
+    [CrewStep.STEP_3]: {
+      order: 3,
+      label: 'listing.crew.aside.licence',
+      path: ROUTES.LISTING_CREW_LICENCE(id),
+      back: ROUTES.LISTING_CREW_PROFILE(id),
+      next: ROUTES.LISTING_CREW_COMPANY(id),
+    },
+    [CrewStep.STEP_4]: {
+      order: 4,
+      label: 'listing.crew.aside.company',
+      path: ROUTES.LISTING_CREW_COMPANY(id),
+      back: ROUTES.LISTING_CREW_LICENCE(id),
+      next: ROUTES.BUSINESS_LISTINGS,
+      isLast: true,
+    }
   };
-};
+}
+
+export const getSkipperListingUrl = id => Object.values(getSkipperListingSteps(id))
+  .filter(step => step.isFirst)[0]
+  .path;
 
 export const CrewInitialValues = {
   id: undefined,

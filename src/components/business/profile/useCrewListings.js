@@ -11,7 +11,7 @@ export default function useCrewListings() {
 
   useEffect(() => {
     let mounted = true;
-    ajaxService.get(Backend.BUSINESS_LISTING_CREW)
+    ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS)
       .then(res => mounted && setCrews(transformCrewListings(res.data.content)));
     return () => {
       mounted = false;
@@ -24,7 +24,7 @@ export default function useCrewListings() {
       confirmLabel: t('useCrewListings.confirm'),
       cancelLabel: t('useCrewListings.cancel'),
     })
-    const res = await ajaxService.put(Backend.BUSINESS_LISTING_CREW_STATUS(id), { status });
+    const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
     if (res.status !== HttpStatusCode.Ok) return;
 
     setCrews(state => state.map(crew => {

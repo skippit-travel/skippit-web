@@ -1,5 +1,5 @@
-import { useMemo, useCallback } from 'react';
 import { useRouter } from 'next/router';
+import { useMemo, useCallback } from 'react';
 import { AuthUtils, Permission, refreshToken, useAuthenticated } from 'auth';
 
 function getLastVisitedStep(values, steps, currentStep, navigation, redirectStep) {

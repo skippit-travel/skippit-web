@@ -24,7 +24,7 @@ function transformListingErrors(errors, product) {
   return errorsTransformed;
 }
 
-export default function useCrewListing(getIds = true) {
+export default function useCrewListing(id, getIds = true) {
   const { t } = useI18n();
   const router = useRouter();
   const isMounted = useRef(true);
@@ -67,36 +67,36 @@ export default function useCrewListing(getIds = true) {
       other: values.other
     });
 
-    const res = await ajaxService.post(Backend.BUSINESS_LISTING_CREW_QUALIFICATIONS, formData, config);
+    const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS_QUALIFICATIONS(id), formData, config);
     setFieldValue('qualifications', res.data.map(qualification => transformQualification(qualification)));
-  }, []);
+  }, [id]);
 
   //
   // Draft save
   //
   const draftSave = useCallback(values => {
-    return ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values))
+    return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values))
       .then(res => {
         if (isMounted.current) {
           setCrew(state => ({ ...state, ...values, id: res.data.values.id }));
           setErrors(res.data.errors);
         }
       });
-  }, []);
+  }, [id]);
 
   //
   // On step submit
   //
   const submit = useCallback(async values => {
     try {
-      const res = await ajaxService.put(Backend.BUSINESS_LISTING_CREW, transformValues(values));
+      const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
       if (isMounted.current) {
         if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
         else setErrors(res.data.errors);
       }
     }
     catch (e) {}
-  }, []);
+  }, [id]);
 
   //
   // On close ID modal
@@ -135,14 +135,14 @@ export default function useCrewListing(getIds = true) {
     formData.append('backFile', values.back);
     formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
 
-    return ajaxService.post(Backend.BUSINESS_LISTING_CREW, formData, config)
+    return ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), formData, config)
       .then(() => router.push(ROUTES.BUSINESS_LISTINGS))
       .catch(err => {
         if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(err.response.data);
         }
       });
-  }, [router]);
+  }, [id, router]);
 
   //
   // Load on mount
@@ -152,7 +152,7 @@ export default function useCrewListing(getIds = true) {
       .then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.SETTINGS_COMPANIES)
       .then(res => setCompanies(transformCrewListingCompanies(res.data)));
-    ajaxService.get(Backend.BUSINESS_LISTING_CREW_GET)
+    ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id))
       .then(res => {
         res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
         res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));
@@ -160,7 +160,7 @@ export default function useCrewListing(getIds = true) {
     return () => {
       isMounted.current = false;
     };
-  }, [getIds, t]);
+  }, [id, getIds, t]);
 
   return {
     errors,
