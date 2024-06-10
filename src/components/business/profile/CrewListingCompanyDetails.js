@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import { useState, useCallback } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
+import { useState, useCallback } from 'react';
 import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
 import { SelectField } from 'components/general/fields';
@@ -108,7 +108,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
         )
       }
       {
-        !!selectedCompany.id && (
+        !formActive && (
           <CrewListingCompanyPreviewSC company={transformCompanyDetails(selectedCompany)} />
         )
       }
