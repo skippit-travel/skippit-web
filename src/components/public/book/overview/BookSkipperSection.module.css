@@ -1,0 +1,18 @@
+.container {
+  margin-top: var(--space-medium);
+  padding-top: var(--space-medium);
+  padding-left: var(--space-xsmall);
+  padding-right: var(--space-xsmall);
+
+  &:not(:first-child) {
+    border-top: 1px solid var(--border-color-primary);
+  }
+}
+.title {
+  font-weight: 600;
+  font-size: var(--font-size-large);
+  margin-bottom: var(--space-xsmall);
+}
+.content {
+
+}

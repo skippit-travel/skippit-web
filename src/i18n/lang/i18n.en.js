@@ -586,6 +586,11 @@ export default {
   //
   // Booking
   //
+  'BookSkipperPage.details.title': 'Your trip details',
+  'BookSkipperPage.messageSkipper.title': 'Send a message to your skipper',
+  'BookSkipperPage.messageSkipper.description': 'Ask your Skipper questions and describe why you are visiting and if have any specifics for your trip.',
+  'BookSkipperPage.messageSkipper.placeholder': 'Hello, I am travelling to Greece with my friends and would love to visit Paros nd Naxos.',
+  'BookSkipperPage.cancellation.title': 'Cancellation policy',
   'BusinessBookingTeaser.guests': '%{smart_count} guest |||| %{smart_count} guests',
   'BusinessBookingTeaser.approve': 'Approve',
   'BusinessBookingTeaser.reject': 'Reject',

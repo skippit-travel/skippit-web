@@ -1,18 +1,22 @@
 import { useMemo, useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/router';
+import qs from 'query-string';
 import { withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import useI18n from 'i18n/useI18n';
+import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
-import { getUserPlaceholderImage } from 'utils/media-utils';
-import { transformBookSkipperOverview } from 'utils/transform/book/transform-book-overview';
+import { useRouter } from 'next/router';
+import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
+import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
+import { transformBookSkipperOverview } from 'utils/transform/book/transform-book-overview';
+import styles from 'pages/payments/BookSkipperPage.module.css';
 import styled from 'styled-components';
-import qs from 'query-string';
 
 const userPlaceholder = getUserPlaceholderImage();
 
@@ -35,7 +39,9 @@ const SectionSC = styled.div`
   padding-top: ${({ theme }) => theme.space.medium};
   padding-left: ${({ theme }) => theme.space.xsmall};
   padding-right: ${({ theme }) => theme.space.xsmall};
-  border-top: 1px solid ${props => props.theme.border.color.primary};
+  &:not(:first-child) {
+    border-top: 1px solid ${props => props.theme.border.color.primary};
+  }
   &.request-explanation {
     display: flex;
     gap: ${({ theme }) => theme.space.medium};
@@ -82,12 +88,14 @@ const BackSC = styled(Link)`
 `;
 
 const BookSkipperPage = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const back = useMemo(() => {
     const { id, ...query } = router.query;
     return { pathname: `${ROUTES.PROFILES}/${id}`, query };
   }, [router]);
   const [overview, setOverview] = useState({});
+  const [message, setMessage] = useState('');
 
   const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
 
@@ -106,6 +114,7 @@ const BookSkipperPage = () => {
       from: router.query.from,
       to: router.query.to,
       guests: router.query.guests,
+      message
     })
       .then(res => {
         router.push({
@@ -113,30 +122,43 @@ const BookSkipperPage = () => {
           query: { order: res.data.order }
         });
       });
-  }, [router]);
+  }, [message, router]);
 
   return (
     <LayoutDefault>
       <BookSkipperSC>
         <ContentSC>
-          <SkipperSC>
-            <ImageSC
-              alt="profile"
-              src={overview?.crew?.userPhoto?.thumbnail ?? userPlaceholder.thumbnail}
+          <BookSkipperSection title={t('BookSkipperPage.details.title')}>
+            <div className={styles.detailItem}>
+              <span className={styles.detailItemLabel}>Check in:</span>
+              <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
+            </div>
+            <div className={styles.detailItem}>
+              <span className={styles.detailItemLabel}>Check out:</span>
+              <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
+            </div>
+            <div className={styles.detailItem}>
+              <span className={styles.detailItemLabel}>Guests:</span>
+              <span className={styles.detailItemValue}>{router.query.guests}</span>
+            </div>
+          </BookSkipperSection>
+          <BookSkipperSection title={t('BookSkipperPage.messageSkipper.title')}>
+            <p className={styles.messageDescription}>{t('BookSkipperPage.messageSkipper.description')}</p>
+            <textarea
+              value={message}
+              autoComplete="off"
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder={t('BookSkipperPage.messageSkipper.placeholder')}
+              className={styles.messageInput}
             />
-            <SkipperInfoSC>
-              <span>{overview?.crew?.name}</span>
-            </SkipperInfoSC>
-          </SkipperSC>
-          <SectionSC>
-            <SectionTitleSC variant="h3">
-              Cancellation policy
-            </SectionTitleSC>
-          </SectionSC>
+          </BookSkipperSection>
+          <BookSkipperSection title={t('BookSkipperPage.cancellation.title')}>
+
+          </BookSkipperSection>
           <SectionSC className="request-explanation">
-            <EventIcon />
+            <EventIcon/>
             <div className="info">
-              <span className="title">Your reservation won’t be confirmed until the host accepts your request (within 24 hours).</span>
+            <span className="title">Your reservation won’t be confirmed until the host accepts your request (within 24 hours).</span>
               <span className="charge">You won’t be charged until then.</span>
             </div>
           </SectionSC>
