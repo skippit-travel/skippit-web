@@ -1,4 +1,3 @@
-import { useMemo, useState, useEffect, useCallback } from 'react';
 import qs from 'query-string';
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
@@ -8,9 +7,8 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
-import { getUserPlaceholderImage } from 'utils/media-utils';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import { useMemo, useState, useEffect, useCallback } from 'react';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
@@ -18,21 +16,12 @@ import { transformBookSkipperOverview } from 'utils/transform/book/transform-boo
 import styles from 'pages/payments/BookSkipperPage.module.css';
 import styled from 'styled-components';
 
-const userPlaceholder = getUserPlaceholderImage();
-
-
 const BookSkipperSC = styled.div`
   display: flex;
   gap: ${({ theme }) => theme.space.large};
 `;
 const ContentSC = styled.div`
   flex: 1;
-`;
-const SkipperSC = styled.div`
-  padding-left: ${({ theme }) => theme.space.xsmall};
-  padding-right: ${({ theme }) => theme.space.xsmall};
-  display: flex;
-  gap: ${({ theme }) => theme.space.medium};
 `;
 const SectionSC = styled.div`
   margin-top: ${({ theme }) => theme.space.medium};
@@ -61,22 +50,6 @@ const SectionSC = styled.div`
     display: flex;
     justify-content: space-between;
   }
-`;
-const SectionTitleSC = styled(Typography)`
-  font-weight: 600;
-  font-size: ${({ theme }) => theme.font.size.large};
-`;
-const SkipperInfoSC = styled.div`
-  padding: ${({ theme }) => theme.space.small} 0;
-`;
-const ImageSC = styled.img`
-  width: 100%;
-  object-fit: cover;
-  border-radius: 44px;
-  ${({ theme }) => theme.media.desktop`
-    width: 125px;
-    height: 125px;
-  `}
 `;
 const BackSC = styled(Link)`
   display: flex;
