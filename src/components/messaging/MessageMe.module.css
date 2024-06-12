@@ -8,6 +8,7 @@
   padding: var(--space-small) var(--space-xsmall);
   background: #3f3f3f;
   color: #fff;
+  line-height: 1.5;
   border-top-left-radius: var(--border-radius-primary);
   border-top-right-radius: var(--border-radius-primary);
   border-bottom-left-radius: var(--border-radius-primary);

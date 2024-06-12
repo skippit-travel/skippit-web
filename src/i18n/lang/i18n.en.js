@@ -7,6 +7,7 @@ import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import CrewListingTeaser from "../../components/business/CrewListingTeaser";
 import useCrewListings from "../../components/business/profile/useCrewListings";
 import CostModal from "../../components/general/availability/calendar/CostModal";
+import ConversationsHistory from "../../components/messaging/ConversationsHistory";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -653,6 +654,7 @@ export default {
   [MessageStatus.SENT]: 'Sent',
   [MessageStatus.DELIVERED]: 'Delivered',
   [MessageStatus.READ]: 'Read',
+  'ConversationsHistory.title': 'Messages',
   'ChatBox.input.placeholder': 'Type a message',
 
   //

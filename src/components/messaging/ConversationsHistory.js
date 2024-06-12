@@ -1,19 +1,26 @@
 import PropTypes from 'prop-types';
-import routes from 'utils/vars/routes';
-import Link from 'components/general/link/Link';
+import useI18n from 'i18n/useI18n';
+import Typography from 'components/general/typography/Typography';
 import ConversationShape from 'utils/shapes/messaging/ConversationShape';
+import ConversationTeaser from 'components/messaging/ConversationTeaser';
 import styles from 'components/messaging/ConversationsHistory.module.css';
 
-const ConversationsHistory = ({ conversations, isBusiness = false }) => {
+const ConversationsHistory = ({ conversations, selected }) => {
+  const { t } = useI18n();
   return (
     <div className={styles.container}>
+      <Typography variant="h3" className={styles.title}>
+        {t('ConversationsHistory.title')}
+      </Typography>
       {conversations.map((conversation) => (
-        <div key={conversation.id}>
-          <Link href={`${isBusiness ? routes.BUSINESS_MESSAGES : routes.MESSAGES}/${conversation.id}`}>
-            <h3>{ isBusiness ? conversation.participant1.name : conversation.participant2.name }</h3>
-            {/*<p>{conversation.lastMessage}</p>*/}
-          </Link>
-        </div>
+        <ConversationTeaser
+          key={conversation.id}
+          id={conversation.id}
+          participant={conversation.participant}
+          lastMessage={conversation.lastMessage}
+          booking={conversation.booking}
+          isSelected={conversation.id === selected}
+        />
       ))}
     </div>
   );
@@ -21,7 +28,7 @@ const ConversationsHistory = ({ conversations, isBusiness = false }) => {
 
 ConversationsHistory.propTypes = {
   conversations: PropTypes.arrayOf(ConversationShape).isRequired,
-  isBusiness: PropTypes.bool,
+  selected: PropTypes.number,
 };
 
 export default ConversationsHistory;

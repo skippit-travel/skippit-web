@@ -1,4 +1,13 @@
+.title {
+  margin-bottom: var(--space-xsmall);
+  && {
+    font-size: var(--font-size-xlarge);
+  }
+}
 .container {
   height: 100%;
   padding: var(--space-small) var(--space-medium);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxsmall);
 }

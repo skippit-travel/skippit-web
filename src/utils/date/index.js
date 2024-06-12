@@ -7,6 +7,7 @@ import {
   isBefore,
   isSameDay,
   isSameMonth,
+  isToday,
   isWithinInterval,
   startOfWeek,
   endOfWeek,
@@ -23,6 +24,7 @@ export {
   isBefore,
   isSameDay,
   isSameMonth,
+  isToday,
   isWithinInterval,
   startOfWeek,
   endOfWeek,
@@ -132,4 +134,14 @@ export function getMaxAllowedBirth() {
   const maxBirth = new Date();
   maxBirth.setFullYear(maxBirth.getFullYear() - 18);
   return maxBirth;
+}
+
+export function formatBookDates(from, to) {
+  const dateFrom = new Date(from);
+  const dateTo = new Date(to);
+  const fromFormatted = isSameMonth(dateFrom, dateTo)
+    ? format(dateFrom, 'dd')
+    : format(dateFrom, 'dd MMM');
+  const toFormatted = format(dateTo, 'dd MMM, yyyy');
+  return `${fromFormatted} - ${toFormatted}`;
 }

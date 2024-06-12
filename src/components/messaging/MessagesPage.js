@@ -11,6 +11,7 @@ const MessagesPage = ({ conversation, conversations, messages, sendMessage, isBu
     <section className={styles.historySection}>
       <ConversationsHistory
         conversations={conversations}
+        selected={conversation?.id}
         isBusiness={isBusiness}
       />
     </section>
@@ -18,7 +19,7 @@ const MessagesPage = ({ conversation, conversations, messages, sendMessage, isBu
       {
         conversation && (
           <ChatBox
-            conversation={conversation}
+            participant={conversation.participant}
             messages={messages}
             isBusiness={isBusiness}
             sendMessage={sendMessage}

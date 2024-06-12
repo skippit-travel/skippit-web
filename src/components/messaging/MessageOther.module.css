@@ -15,34 +15,6 @@
   display: flex;
   flex-direction: column;
 }
-.sender {
-  position: relative;
-}
-.sender::after {
-  content: "";
-  display: block;
-  padding-bottom: 100%;
-}
-.anonymous {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: var(--font-size-xsmall);
-  background: #232323;
-}
-.img {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-  border-radius: 50%;
-}
 .timestamp {
   margin-left: var(--space-xsmall);
   margin-bottom: var(--space-xxsmall);
@@ -54,6 +26,7 @@
   padding: var(--space-small) var(--space-xsmall);
   background: #F7F7F7;
   color: #222;
+  line-height: 1.5;
   border-top-left-radius: var(--border-radius-primary);
   border-top-right-radius: var(--border-radius-primary);
   border-bottom-right-radius: var(--border-radius-primary);

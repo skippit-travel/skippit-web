@@ -50,5 +50,6 @@
   --border-color-light: #EBEBEB;
   --border-color-primary: rgb(221, 221, 221);
   --border-radius-primary: 14px;
+  --border-radius-medium: 10px;
   --border-radius-small: 4px;
 }

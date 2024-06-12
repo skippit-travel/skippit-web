@@ -7,7 +7,7 @@ import { WSTopic, WSEndpoint } from 'utils/ws-utils';
 import { checkAndRefreshToken } from 'auth/auth-actions';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { transformMessages } from 'utils/transform/transform-message';
+import { transformMessages } from 'utils/transform/transform-messaging';
 
 export default function useChatBox(conversationId) {
   const idToken = useIdToken();
@@ -18,7 +18,6 @@ export default function useChatBox(conversationId) {
 
     async function fetchMessages() {
       const res = await ajaxService.get(Backend.CONVERSATIONS_MESSAGES(conversationId));
-
       setMessages(transformMessages(res.data.content.reverse()));
     }
 

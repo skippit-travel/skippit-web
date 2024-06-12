@@ -4,13 +4,16 @@ import useI18n from 'i18n/useI18n';
 import Button from 'components/general/button';
 import { useRef, useState, useEffect } from 'react';
 import MessageMe from 'components/messaging/MessageMe';
+import UserShape from 'utils/shapes/commons/UserShape';
 import { SendRoundedIcon } from 'components/general/icons';
+import MessageImage from 'components/messaging/MessageImage';
 import MessageOther from 'components/messaging/MessageOther';
 import MessageShape from 'utils/shapes/messaging/MessageShape';
-import ConversationShape from 'utils/shapes/messaging/ConversationShape';
-import styles from 'components/messaging/ChatBox.module.scss';
+import Typography from 'components/general/typography/Typography';
+import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
+import styles from 'components/messaging/ChatBox.module.css';
 
-const ChatBox = ({ conversation, messages, isBusiness, sendMessage }) => {
+const ChatBox = ({ participant, messages, sendMessage }) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const messagesEndRef = useRef(null);
@@ -38,7 +41,8 @@ const ChatBox = ({ conversation, messages, isBusiness, sendMessage }) => {
   return (
     <div className={styles.chatBox}>
       <div className={styles.header}>
-        <h3>{isBusiness ? conversation.participant1.name : conversation.participant2.name}</h3>
+        <MessageImage name={participant.name} photo={participant.photo} />
+        <Typography variant="h3">{participant.name}</Typography>
       </div>
       <div ref={messagesEndRef} className={styles.messages}>
         {
@@ -51,13 +55,13 @@ const ChatBox = ({ conversation, messages, isBusiness, sendMessage }) => {
       </div>
       <div className={styles.inputField}>
         <form onSubmit={_sendMessage} className={styles.form}>
-          <textarea
+          <AutoGrowTextarea
             value={message}
             autoComplete="off"
-            onChange={(e) => setMessage(e.target.value)}
-            className={styles.input}
             onKeyDown={handleKeyPress}
+            onChange={(e) => setMessage(e.target.value)}
             placeholder={t('ChatBox.input.placeholder')}
+            className={styles.input}
           />
           <Button type="submit" className={styles.sendButton} disabled={disableSend}>
             <SendRoundedIcon/>
@@ -69,9 +73,8 @@ const ChatBox = ({ conversation, messages, isBusiness, sendMessage }) => {
 }
 
 ChatBox.propTypes = {
-  conversation: ConversationShape.isRequired,
+  participant: UserShape.isRequired,
   messages: PropTypes.arrayOf(MessageShape).isRequired,
-  isBusiness: PropTypes.bool,
   sendMessage: PropTypes.func.isRequired,
 };
 
