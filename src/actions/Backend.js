@@ -112,8 +112,6 @@ export default class Backend {
   static CONVERSATIONS                               = {url: `${Globals.API_URL}/conversations`};
   static CONVERSATIONS_READ                                      = id => ({url: `${Globals.API_URL}/conversations/${id}/read`});
   static CONVERSATIONS_MESSAGES                                  = id => ({ url: `${Globals.API_URL}/conversations/${id}/messages` });
-  static CLIENT_CONVERSATIONS                        = {url: `${Globals.API_URL}/client/conversations`};
-  static BUSINESS_CONVERSATIONS                      = {url: `${Globals.API_URL}/business/conversations`};
 	//
 	// Braintree
 	//
