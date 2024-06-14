@@ -38,10 +38,10 @@ function useChat(conversationId) {
   async function fetchMessages(conversationId, cursor = null) {
     const res = await ajaxService.get(Backend.CONVERSATIONS_MESSAGES(conversationId), { cursor });
     const newMessages = transformMessages(res.data.content.reverse());
-    setMessages(state => [...newMessages, ...(res.data.first ? [] : state)]);
+    setMessages(state => [...newMessages, ...(!cursor ? [] : state)]);
     setPagination({
       hasMore: !res.data.last,
-      cursor: newMessages[0]?.insertedAt,
+      cursor: newMessages[0]?.insertedAt
     });
   }
 
@@ -83,7 +83,7 @@ function useChat(conversationId) {
           const messageExists = state.some(m => m.uuid === messageBody.uuid);
           if (messageExists) {
             // I'm the sender. Update the existing messages with the one coming from backend.
-            return state.map(m => m.uuid === messageBody.uuid ? messageBody : m)
+            return state.map(m => m.uuid === messageBody.uuid ? transformMessage(messageBody) : m)
           }
           else {
             // I'm the receiver. Add the message to the list.
