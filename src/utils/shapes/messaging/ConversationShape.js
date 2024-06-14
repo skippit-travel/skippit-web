@@ -6,7 +6,7 @@ const ConversationShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
   participant1: UserShape,
   participant2: UserShape,
-  lastMessage: MessageShape.isRequired,
+  lastMessage: MessageShape,
   // booking: BookingShape.isRequired,
   booking: PropTypes.object.isRequired,
   updatedAt: PropTypes.string.isRequired,

@@ -1,11 +1,12 @@
 import { format } from 'utils/date';
+import RefShape from 'utils/shapes/general/RefShape';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageShape from 'utils/shapes/messaging/MessageShape';
 import styles from 'components/messaging/MessageOther.module.css';
 
-const MessageOther = ({ message }) => {
+const MessageOther = ({ message, sentinel }) => {
   return (
-    <div key={message.id ?? message.uuid} className={styles.container}>
+    <div ref={sentinel} className={styles.container}>
       <div className={styles.left}>
         <MessageImage
           name={message.sender.name}
@@ -22,6 +23,7 @@ const MessageOther = ({ message }) => {
 
 MessageOther.propTypes = {
   message: MessageShape.isRequired,
+  sentinel: RefShape,
 };
 
 export default MessageOther;

@@ -3,20 +3,25 @@ import { transformUser } from 'utils/transform/transform-user';
 
 export function transformConversation(conversation, meId) {
   if (!conversation) return null;
-  return {
+  const transformed = {
     id: conversation.id,
     booking: conversation.order,
-    lastMessage: {
-      ...transformMessage(conversation.lastMessage),
-      timestamp: isToday(new Date(conversation.lastMessage.insertedAt))
-        ? format(new Date(conversation.lastMessage.insertedAt), 'HH:mm')
-        : format(new Date(conversation.lastMessage.insertedAt), 'dd/MM/yyyy')
-    },
     updatedAt: conversation.updatedAt,
     // participant1: transformUser(conversation.participant1),
     // participant2: transformUser(conversation.participant2),
     participant: transformUser(meId !== conversation.participant1.id ? conversation.participant1 : conversation.participant2),
   };
+
+  if (conversation.lastMessage) {
+    transformed.lastMessage = {
+      ...transformMessage(conversation.lastMessage),
+        timestamp: isToday(new Date(conversation.lastMessage.insertedAt))
+          ? format(new Date(conversation.lastMessage.insertedAt), 'HH:mm')
+          : format(new Date(conversation.lastMessage.insertedAt), 'dd/MM/yyyy')
+    }
+  }
+
+  return transformed;
 }
 
 export function transformConversations(conversations, meId) {

@@ -4,12 +4,11 @@ import { UploadType } from 'utils/vars/commons/file-vars';
 const ImageShape = PropTypes.shape({
   uploadType: PropTypes.oneOf(Object.values(UploadType)),
   alt: PropTypes.string,
-  // src: PropTypes.string.isRequired,
-  original: PropTypes.string.isRequired,
-  small: PropTypes.string.isRequired,
-  medium: PropTypes.string.isRequired,
-  large: PropTypes.string.isRequired,
-  thumbnail: PropTypes.string.isRequired,
+  original: PropTypes.string,
+  small: PropTypes.string,
+  medium: PropTypes.string,
+  large: PropTypes.string,
+  thumbnail: PropTypes.string,
 });
 
 export default ImageShape;

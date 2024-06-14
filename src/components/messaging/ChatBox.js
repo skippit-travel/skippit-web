@@ -1,24 +1,31 @@
 import { useIdToken } from 'auth';
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
+import { Fragment, useState } from 'react';
 import Button from 'components/general/button';
-import { useRef, useState, useEffect } from 'react';
+import useChat from 'components/messaging/useChat';
 import MessageMe from 'components/messaging/MessageMe';
-import UserShape from 'utils/shapes/commons/UserShape';
 import { SendRoundedIcon } from 'components/general/icons';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageOther from 'components/messaging/MessageOther';
-import MessageShape from 'utils/shapes/messaging/MessageShape';
 import Typography from 'components/general/typography/Typography';
+import useFetchConversation from 'hooks/messaging/useFetchConversation';
 import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
 import styles from 'components/messaging/ChatBox.module.css';
 
-const ChatBox = ({ participant, messages, sendMessage }) => {
+function getMessageSentinel(index, length, topMessageRef, bottomMessageRef) {
+  if (index === 0) return topMessageRef;
+  else if (index === length - 1) return bottomMessageRef;
+  return undefined;
+}
+
+const ChatBox = ({ conversationId }) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
-  const messagesEndRef = useRef(null);
   const [message, setMessage] = useState('');
   const disableSend = !message.length || message.trim() === '';
+  const conversation = useFetchConversation(conversationId);
+  const { chatRef, topRef, bottomRef, messages, sendMessage } = useChat(conversationId);
 
   function _sendMessage() {
     sendMessage(message);
@@ -32,26 +39,40 @@ const ChatBox = ({ participant, messages, sendMessage }) => {
     }
   }
 
-  useEffect(() => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollTop = messagesEndRef.current.scrollHeight;
-    }
-  }, [messages]);
-
+  if (!conversation) return null;
   return (
     <div className={styles.chatBox}>
       <div className={styles.header}>
-        <MessageImage name={participant.name} photo={participant.photo} />
-        <Typography variant="h3">{participant.name}</Typography>
+        <MessageImage name={conversation.participant.name} photo={conversation.participant.photo} />
+        <Typography variant="h3">{conversation.participant.name}</Typography>
       </div>
-      <div ref={messagesEndRef} className={styles.messages}>
+      <div ref={chatRef} className={styles.messages}>
         {
           messages.map((message, index) => (
-            me !== message.sender.id
-              ? <MessageOther key={message.id ?? message.uuid} message={message} />
-              : <MessageMe key={message.id ?? message.uuid} message={message} isLast={messages.length === index + 1} />
+            <Fragment key={message.id ?? message.uuid}>
+              {
+                me === message.sender.id && (
+                  <MessageMe
+                    key={message.id ?? message.uuid}
+                    message={message}
+                    isLast={messages.length === index + 1}
+                    sentinel={index === 0 ? topRef : undefined}
+                  />
+                )
+              }
+              {
+                me !== message.sender.id && (
+                  <MessageOther
+                    key={message.id ?? message.uuid}
+                    message={message}
+                    sentinel={index === 0 ? topRef : undefined}
+                  />
+                )
+              }
+            </Fragment>
           ))
         }
+        <div ref={bottomRef}></div>
       </div>
       <div className={styles.inputField}>
         <form onSubmit={_sendMessage} className={styles.form}>
@@ -73,9 +94,7 @@ const ChatBox = ({ participant, messages, sendMessage }) => {
 }
 
 ChatBox.propTypes = {
-  participant: UserShape.isRequired,
-  messages: PropTypes.arrayOf(MessageShape).isRequired,
-  sendMessage: PropTypes.func.isRequired,
+  conversationId: PropTypes.number.isRequired,
 };
 
 export default ChatBox;

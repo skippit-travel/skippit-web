@@ -1,31 +1,21 @@
 import PropTypes from 'prop-types';
 import ChatBox from 'components/messaging/ChatBox';
-import MessageShape from 'utils/shapes/messaging/MessageShape';
 import BookingDetails from 'components/messaging/BookingDetails';
 import ConversationShape from 'utils/shapes/messaging/ConversationShape';
 import ConversationsHistory from 'components/messaging/ConversationsHistory';
 import styles from 'components/messaging/MessagesPage.module.scss';
 
-const MessagesPage = ({ conversation, conversations, messages, sendMessage, isBusiness = false }) => (
+const MessagesPage = ({ conversationId, conversations, loadConversations }) => (
   <div className={styles.container}>
     <section className={styles.historySection}>
       <ConversationsHistory
+        selected={conversationId}
         conversations={conversations}
-        selected={conversation?.id}
-        isBusiness={isBusiness}
+        loadConversations={loadConversations}
       />
     </section>
     <section className={styles.chatSection}>
-      {
-        conversation && (
-          <ChatBox
-            participant={conversation.participant}
-            messages={messages}
-            isBusiness={isBusiness}
-            sendMessage={sendMessage}
-          />
-        )
-      }
+      { conversationId && <ChatBox conversationId={conversationId} /> }
     </section>
     <section className={styles.detailsSection}>
       <BookingDetails />
@@ -34,11 +24,9 @@ const MessagesPage = ({ conversation, conversations, messages, sendMessage, isBu
 );
 
 MessagesPage.propTypes = {
-  conversation: ConversationShape,
+  conversationId: PropTypes.number,
   conversations: PropTypes.arrayOf(ConversationShape).isRequired,
-  messages: PropTypes.arrayOf(MessageShape).isRequired,
-  sendMessage: PropTypes.func.isRequired,
-  isBusiness: PropTypes.bool,
+  loadConversations: PropTypes.func.isRequired,
 };
 
 export default MessagesPage;

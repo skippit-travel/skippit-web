@@ -6,8 +6,8 @@ const MessageShape = PropTypes.shape({
   uuid: PropTypes.string,
   content: PropTypes.string.isRequired,
   conversationId: PropTypes.number,
-  sender: UserShape.isRequired,
-  status: PropTypes.string.isRequired,
+  sender: UserShape,
+  status: PropTypes.string,
   insertedAt: PropTypes.string.isRequired
 });
 
