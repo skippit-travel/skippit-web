@@ -12,7 +12,7 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
-import { transformBookSkipperOverview } from 'utils/transform/book/transform-book-overview';
+import { transformBookSkipperOverview } from 'utils/transform/book/transform-booking';
 import styles from 'pages/payments/BookSkipperPage.module.css';
 import styled from 'styled-components';
 
@@ -103,15 +103,15 @@ const BookSkipperPage = () => {
         <ContentSC>
           <BookSkipperSection title={t('BookSkipperPage.details.title')}>
             <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>Check in:</span>
+              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
               <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
             </div>
             <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>Check out:</span>
+              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkOut')}</span>
               <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
             </div>
             <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>Guests:</span>
+              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.guests')}</span>
               <span className={styles.detailItemValue}>{router.query.guests}</span>
             </div>
           </BookSkipperSection>
@@ -131,7 +131,7 @@ const BookSkipperPage = () => {
           <SectionSC className="request-explanation">
             <EventIcon/>
             <div className="info">
-            <span className="title">Your reservation won’t be confirmed until the host accepts your request (within 24 hours).</span>
+              <span className="title">Your reservation won’t be confirmed until the host accepts your request (within 24 hours).</span>
               <span className="charge">You won’t be charged until then.</span>
             </div>
           </SectionSC>

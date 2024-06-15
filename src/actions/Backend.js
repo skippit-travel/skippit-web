@@ -104,6 +104,7 @@ export default class Backend {
 	static BOOKINGS_OVERVIEW													= {url: `${Globals.API_URL}/bookings/overview`};
   static BOOKINGS_APPROVE                                       = id => ({ url: `${Globals.API_URL}/bookings/${id}/approve` });
   static BOOKINGS_REJECT                                        = id => ({ url: `${Globals.API_URL}/bookings/${id}/reject` });
+  static BOOKINGS_CANCEL                                        = id => ({ url: `${Globals.API_URL}/bookings/${id}/cancel` });
   static USER_BOOKINGS															= { url: `${Globals.API_URL}/user/bookings`};
   static BUSINESS_BOOKINGS                           = { url: `${Globals.API_URL}/business/bookings` };
   //

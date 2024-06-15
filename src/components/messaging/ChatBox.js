@@ -4,12 +4,12 @@ import useI18n from 'i18n/useI18n';
 import { Fragment, useState } from 'react';
 import Button from 'components/general/button';
 import useChat from 'components/messaging/useChat';
+import UserShape from 'utils/shapes/commons/UserShape';
 import MessageMe from 'components/messaging/MessageMe';
 import { SendRoundedIcon } from 'components/general/icons';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageOther from 'components/messaging/MessageOther';
 import Typography from 'components/general/typography/Typography';
-import useFetchConversation from 'hooks/messaging/useFetchConversation';
 import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
 import styles from 'components/messaging/ChatBox.module.css';
 
@@ -19,12 +19,11 @@ function getMessageSentinel(index, length, topMessageRef, bottomMessageRef) {
   return undefined;
 }
 
-const ChatBox = ({ conversationId }) => {
+const ChatBox = ({ conversationId, participant }) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
   const disableSend = !message.length || message.trim() === '';
-  const conversation = useFetchConversation(conversationId);
   const { chatRef, topRef, bottomRef, messages, sendMessage } = useChat(conversationId);
 
   function _sendMessage() {
@@ -39,12 +38,12 @@ const ChatBox = ({ conversationId }) => {
     }
   }
 
-  if (!conversation) return null;
+  if (!conversationId) return null;
   return (
     <div className={styles.chatBox}>
       <div className={styles.header}>
-        <MessageImage name={conversation.participant.name} photo={conversation.participant.photo} />
-        <Typography variant="h3">{conversation.participant.name}</Typography>
+        <MessageImage name={participant.name} photo={participant.photo} />
+        <Typography variant="h3">{participant.name}</Typography>
       </div>
       <div ref={chatRef} className={styles.messages}>
         {
@@ -94,6 +93,7 @@ const ChatBox = ({ conversationId }) => {
 }
 
 ChatBox.propTypes = {
+  participant: UserShape.isRequired,
   conversationId: PropTypes.number.isRequired,
 };
 

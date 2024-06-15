@@ -1,11 +1,12 @@
 import { format, isToday } from 'utils/date';
 import { transformUser } from 'utils/transform/transform-user';
+import { transformBooking } from 'utils/transform/book/transform-booking';
 
 export function transformConversation(conversation, meId) {
   if (!conversation) return null;
   const transformed = {
     id: conversation.id,
-    booking: conversation.order,
+    booking: transformBooking(conversation.order),
     updatedAt: conversation.updatedAt,
     // participant1: transformUser(conversation.participant1),
     // participant2: transformUser(conversation.participant2),

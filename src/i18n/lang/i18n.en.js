@@ -8,6 +8,8 @@ import CrewListingTeaser from "../../components/business/CrewListingTeaser";
 import useCrewListings from "../../components/business/profile/useCrewListings";
 import CostModal from "../../components/general/availability/calendar/CostModal";
 import ConversationsHistory from "../../components/messaging/ConversationsHistory";
+import BookingDetails from "../../components/messaging/BookingDetails";
+import BusinessBookingActions from "../../components/messaging/BusinessBookingActions";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -588,6 +590,9 @@ export default {
   // Booking
   //
   'BookSkipperPage.details.title': 'Your trip details',
+  'BookSkipperPage.details.checkIn': 'Check in:',
+  'BookSkipperPage.details.checkOut': 'Check out:',
+  'BookSkipperPage.details.guests': 'Guests',
   'BookSkipperPage.messageSkipper.title': 'Send a message to your skipper',
   'BookSkipperPage.messageSkipper.description': 'Ask your Skipper questions and describe why you are visiting and if have any specifics for your trip.',
   'BookSkipperPage.messageSkipper.placeholder': 'Hello, I am travelling to Greece with my friends and would love to visit Paros nd Naxos.',
@@ -656,6 +661,20 @@ export default {
   [MessageStatus.READ]: 'Read',
   'ConversationsHistory.title': 'Messages',
   'ChatBox.input.placeholder': 'Type a message',
+  'BookingDetails.title': 'Details',
+  'BookingDetails.checkIn': 'Check in:',
+  'BookingDetails.checkOut': 'Check out:',
+  'BookingDetails.guests': 'Guests:',
+
+  [`BusinessBookingActions.${BookingStatus.APPROVED}`]: 'Approved',
+  [`BusinessBookingActions.${BookingStatus.REJECTED}`]: 'Rejected',
+  [`BusinessBookingActions.${BookingStatus.CANCELED}`]: 'Canceled',
+  'BusinessBookingActions.approve': 'Approve',
+  'BusinessBookingActions.approve.confirm': 'You are about to approve this book request. Are you sure?',
+  'BusinessBookingActions.reject': 'Reject',
+  'BusinessBookingActions.reject.confirm': 'You are about to reject this book request. Are you sure?',
+  'BusinessBookingActions.cancel': 'Cancel',
+  'BusinessBookingActions.cancel.confirm': 'You are about to cancel this book request. Are you sure?',
 
   //
   // Newsletter

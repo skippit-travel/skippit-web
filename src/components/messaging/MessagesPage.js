@@ -1,32 +1,52 @@
 import PropTypes from 'prop-types';
 import ChatBox from 'components/messaging/ChatBox';
 import BookingDetails from 'components/messaging/BookingDetails';
-import ConversationShape from 'utils/shapes/messaging/ConversationShape';
+import useFetchConversation from 'hooks/messaging/useFetchConversation';
+import useFetchConversations from 'hooks/messaging/useFetchConversations';
 import ConversationsHistory from 'components/messaging/ConversationsHistory';
+import useBusinessBookingActions from 'hooks/messaging/useBusinessBookingActions';
 import styles from 'components/messaging/MessagesPage.module.scss';
 
-const MessagesPage = ({ conversationId, conversations, loadConversations }) => (
-  <div className={styles.container}>
-    <section className={styles.historySection}>
-      <ConversationsHistory
-        selected={conversationId}
-        conversations={conversations}
-        loadConversations={loadConversations}
-      />
-    </section>
-    <section className={styles.chatSection}>
-      { conversationId && <ChatBox conversationId={conversationId} /> }
-    </section>
-    <section className={styles.detailsSection}>
-      <BookingDetails />
-    </section>
-  </div>
-);
+const MessagesPage = ({ conversationId }) => {
+  const { conversation, booking, updateBooking } = useFetchConversation(conversationId);
+  const [onApprove, onReject, onCancel] = useBusinessBookingActions(booking?.id, updateBooking);
+  const [conversations, loadConversations] = useFetchConversations(conversationId);
+  return (
+    <div className={styles.container}>
+      <section className={styles.historySection}>
+        <ConversationsHistory
+          selected={conversationId}
+          conversations={conversations}
+          loadConversations={loadConversations}
+        />
+      </section>
+      <section className={styles.chatSection}>
+        { conversation && (
+          <ChatBox
+            conversationId={conversation.id}
+            participant={conversation.participant}
+          />
+        )}
+      </section>
+      <section className={styles.detailsSection}>
+        {
+          conversation && (
+            <BookingDetails
+              product={booking.crew}
+              booking={booking}
+              onApprove={onApprove}
+              onReject={onReject}
+              onCancel={onCancel}
+            />
+          )
+        }
+      </section>
+    </div>
+  );
+}
 
 MessagesPage.propTypes = {
   conversationId: PropTypes.number,
-  conversations: PropTypes.arrayOf(ConversationShape).isRequired,
-  loadConversations: PropTypes.func.isRequired,
 };
 
 export default MessagesPage;
