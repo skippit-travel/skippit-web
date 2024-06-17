@@ -311,13 +311,16 @@ export default {
 
   // Business Listings
   'business.listings.title': 'Listings',
-  'useCrewListings.confirm.message':'Are you sure?',
+  [`useCrewListings.${Status.ACTIVE}.message`]:'Are you sure you want to make this listing online?',
+  [`useCrewListings.${Status.HIDDEN}.message`]:'Are you sure you want to hide this listing?',
+  'useCrewListings.delete.message':'Are you sure you want to delete this listing?',
   'useCrewListings.confirm': 'Confirm',
   'useCrewListings.cancel': 'Cancel',
   'CrewListingTeaser.user-photo-alt': 'Profile',
   'CrewListingTeaser.edit': 'Edit',
   'CrewListingTeaser.availability': 'Availability',
   'CrewListingTeaser.preview': 'Preview listing',
+  'CrewListingTeaser.delete': 'Delete listing',
 
   //
   // Crew Listing

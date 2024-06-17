@@ -20,7 +20,7 @@ export default function useCrewListings() {
 
   const onChangeStatus = useCallback(async (id, status) => {
     await showConfirmationModal({
-      message: t('useCrewListings.confirm.message'),
+      message: t(`useCrewListings.${status}.message`),
       confirmLabel: t('useCrewListings.confirm'),
       cancelLabel: t('useCrewListings.cancel'),
     })
@@ -35,5 +35,15 @@ export default function useCrewListings() {
     }));
   }, [t]);
 
-  return [crews, onChangeStatus];
+  const onDelete = useCallback(async id => {
+    await showConfirmationModal({
+      message: t('useCrewListings.delete.message'),
+      confirmLabel: t('useCrewListings.confirm'),
+      cancelLabel: t('useCrewListings.cancel'),
+    })
+    await ajaxService.delete(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id));
+    setCrews(state => state.filter(crew => crew.id !== id));
+  }, [t]);
+
+  return { crews, onChangeStatus, onDelete };
 }

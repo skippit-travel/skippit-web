@@ -33,7 +33,7 @@ const ContainerSC = styled.div`
 
 const ListingsPage = () => {
   const { t } = useI18n();
-  const [crews, onChangeStatus] = useCrewListings();
+  const { crews, onChangeStatus, onDelete } = useCrewListings();
   const [yachts, setYachts] = useState([]);
   return (
     <LayoutDefault isBusinessView>
@@ -50,6 +50,7 @@ const ListingsPage = () => {
               availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
               preview={ROUTES.PROFILES_ID(crew.id)}
               onChangeStatus={status => onChangeStatus(crew.id, status)}
+              onDelete={() => onDelete(crew.id)}
             />
           ))
         }
