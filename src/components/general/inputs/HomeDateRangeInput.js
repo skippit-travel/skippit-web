@@ -85,19 +85,19 @@ const Separator = props => {
 const DateRangeInput = ({
   open,
   value,
-  errors,
-  variant,
-  disablePast,
-  shouldDisableDate,
+  errors = {},
+  variant = "outlined",
+  disablePast = false,
+  shouldDisableDate = () => {},
   onOpen,
   onClose,
-  onBlur,
-  onChange,
-  className,
+  onBlur = () => {},
+  onChange = () => {},
   startName,
   endName,
   startLabel,
   endLabel,
+  className = "",
 }) => {
   return (
     <DateRangePickerSC
@@ -134,6 +134,7 @@ const DateRangeInput = ({
 };
 
 DateRangeInput.propTypes = {
+  open: PropTypes.bool,
   value: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   errors: PropTypes.shape({
     start: PropTypes.string,
@@ -142,21 +143,15 @@ DateRangeInput.propTypes = {
   variant: PropTypes.oneOf(["standard", "outlined", "filled"]),
   disablePast: PropTypes.bool,
   shouldDisableDate: PropTypes.func,
+  onOpen: PropTypes.func,
+  onClose: PropTypes.func,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
-  className: PropTypes.string,
   startName: PropTypes.string.isRequired,
   endName: PropTypes.string.isRequired,
-};
-
-DateRangeInput.defaultProps = {
-  errors: {},
-  variant: "outlined",
-  disablePast: false,
-  shouldDisableDate: () => {},
-  onBlur: () => {},
-  onChange: () => {},
-  className: "",
+  startLabel: PropTypes.string,
+  endLabel: PropTypes.string,
+  className: PropTypes.string,
 };
 
 export default DateRangeInput;

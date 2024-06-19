@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Button from '@mui/material/Button';
 import SearchIcon from '@mui/icons-material/Search';
 
-const SearchButton = ({ type, variant, onClick, className, children, size }) => (
+const SearchButton = ({ type = "button", variant = "contained", size = "medium", onClick, children, className = '' }) => (
   <Button
     type={type}
     size={size}
@@ -22,14 +22,6 @@ SearchButton.propTypes = {
   onClick: PropTypes.func,
   className: PropTypes.string,
   children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
-};
-
-SearchButton.defaultProps = {
-  type: 'button',
-  size: 'medium',
-  variant: 'contained',
-  onClick: () => {},
-  className: '',
 };
 
 export default SearchButton;
