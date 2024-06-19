@@ -2,6 +2,7 @@ import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import Divider from 'components/general/Divider';
+import { Permission, useAuthenticated } from 'auth';
 import BookingShape from 'utils/shapes/BookingShape';
 import {format, getDateRangeExclusive} from 'utils/date';
 import SkipperShape from 'utils/shapes/product/SkipperShape';
@@ -13,6 +14,7 @@ import styles from 'components/messaging/BookingDetails.module.css';
 
 const BookingDetails = ({ product, booking, onApprove, onReject, onCancel }) => {
   const { t } = useI18n();
+  const { authorities } = useAuthenticated();
   return (
     <div className={styles.container}>
       <Typography variant="h3" className={styles.title}>
@@ -57,13 +59,17 @@ const BookingDetails = ({ product, booking, onApprove, onReject, onCancel }) => 
           <span>{formatCurrency(booking.total)}</span>
         </div>
       </div>
-      <BusinessBookingActions
-        status={booking.bookStatus}
-        onApprove={onApprove}
-        onReject={onReject}
-        onCancel={onCancel}
-        className={styles.businessBookingActions}
-      />
+      {
+        authorities.includes(Permission.BUSINESS) && (
+          <BusinessBookingActions
+            status={booking.bookStatus}
+            onApprove={onApprove}
+            onReject={onReject}
+            onCancel={onCancel}
+            className={styles.businessBookingActions}
+          />
+        )
+      }
     </div>
   );
 };
