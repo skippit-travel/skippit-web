@@ -1,12 +1,12 @@
 import PropTypes from 'prop-types';
-import { useState, forwardRef } from 'react';
-import { useRouter } from 'next/router';
-import { format, equalDateNoTime } from 'utils/date';
 import useI18n from 'i18n/useI18n';
-import OfferShape from 'utils/shapes/OfferShape';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { useRouter } from 'next/router';
 import Dialog from '@mui/material/Dialog';
+import { useState, forwardRef } from 'react';
 import Button from 'components/general/button';
+import OfferShape from 'utils/shapes/OfferShape';
+import { format, equalDateNoTime } from 'utils/date';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
@@ -166,30 +166,14 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
           },
         }}
       />
-      {
-        !requireApproval && (
-          <SubmitButtonSC
-            type="button"
-            color="primary"
-            variant="contained"
-            onClick={onBookLocal}
-          >
-            {t('BusinessProfileCheckAvailabilityMobile.book')}
-          </SubmitButtonSC>
-        )
-      }
-      {
-        requireApproval && (
-          <SubmitButtonSC
-            type="button"
-            color="primary"
-            variant="contained"
-            onClick={onBookLocal}
-          >
-            {t('BusinessProfileCheckAvailabilityMobile.request')}
-          </SubmitButtonSC>
-        )
-      }
+      <SubmitButtonSC
+        type="button"
+        color="primary"
+        variant="contained"
+        onClick={onBookLocal}
+      >
+        {t('BusinessProfileCheckAvailabilityMobile.request')}
+      </SubmitButtonSC>
     </CheckAvailabilitySC>
   );
 };

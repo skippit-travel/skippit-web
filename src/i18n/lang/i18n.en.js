@@ -632,6 +632,7 @@ export default {
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
+  'BusinessProfileCheckAvailability.no-charge': 'You won\'t be charged yet',
   'BusinessProfileCheckAvailability.ask': 'Ask something',
   'BusinessProfileCheckAvailability.contact': 'Contact',
   'BusinessProfileCheckAvailability.add-dates': 'Add dates for prices',
@@ -647,7 +648,6 @@ export default {
   'BusinessProfileCheckAvailability.total': 'Total',
   'BusinessProfileCheckAvailabilityMobile.add-dates': 'Add dates for prices',
   'BusinessProfileCheckAvailabilityMobile.not-available': 'Not available',
-  'BusinessProfileCheckAvailabilityMobile.book': 'Book',
   'BusinessProfileCheckAvailabilityMobile.request': 'Request to Book',
   // Book
   'OverviewOffer.offer': 'Price details',

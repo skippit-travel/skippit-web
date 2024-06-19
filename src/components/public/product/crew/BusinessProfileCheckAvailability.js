@@ -1,15 +1,15 @@
 import PropTypes from 'prop-types';
-import { useRef, useState } from 'react';
-import { useRouter } from 'next/router';
 import useI18n from 'i18n/useI18n';
-import OfferShape from 'utils/shapes/OfferShape';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
-import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
+import { useRouter } from 'next/router';
+import { useRef, useState } from 'react';
 import Button from 'components/general/button';
 import Divider from 'components/general/Divider';
+import OfferShape from 'utils/shapes/OfferShape';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
+import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
 import styled from 'styled-components';
 
 const CheckAvailabilitySC = styled.div`
@@ -83,25 +83,21 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-weight: 600;
   font-size: ${props => props.theme.font.size.large};
 `;
-const SubmitButtonSC = styled(Button)`
-  && {
-    width: 100%;
-    margin-top: ${props => props.theme.space.small};
-  }
-`;
-const ContactContainerSC = styled.div`
+const SubmitContainerSC = styled.div`
   display: flex;
   flex-direction: column;
   margin-top: ${props => props.theme.space.small};
 `;
-const ContactAskSC = styled(Typography)`
+const NoChargeSC = styled(Typography)`
   && {
     text-align: center;
+    color: ${props => props.theme.palette.primary.light};
     font-size: ${props => props.theme.font.size.small};
   }
 `;
-const ContactButtonSC = styled(Button)`
+const SubmitButtonSC = styled(Button)`
   && {
+    width: 100%;
     margin-top: ${props => props.theme.space.xxsmall};
   }
 `;
@@ -109,7 +105,7 @@ const ContactButtonSC = styled(Button)`
 const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, requireApproval, onBook, className = '' }) => {
   const { t } = useI18n();
   const router = useRouter();
-  const [isDateOpen, setDateOpen] = useState(false);
+  const [isDateOpen, setIsDateOpen] = useState(false);
   const dateRangeRef = useRef();
 
   async function onBookLocal() {
@@ -117,7 +113,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
       onBook();
     }
     else {
-      setDateOpen(true);
+      setIsDateOpen(true);
     }
     // dateRangeRef.current.querySelector('input').focus();
   }
@@ -158,8 +154,8 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
         }}
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
-        onOpen={() => setDateOpen(true)}
-        onClose={() => setDateOpen(false)}
+        onOpen={() => setIsDateOpen(true)}
+        onClose={() => setIsDateOpen(false)}
         onChange={onRangeChange}
       />
       <NumberInputSC
@@ -197,34 +193,17 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           </OfferSC>
         )
       }
-      {
-        !requireApproval && (
-          <SubmitButtonSC
-            type="button"
-            color="primary"
-            variant="contained"
-            onClick={onBookLocal}
-          >
-            {t('BusinessProfileCheckAvailability.book')}
-          </SubmitButtonSC>
-        )
-      }
-      {
-        requireApproval && (
-          <SubmitButtonSC
-            type="button"
-            color="primary"
-            variant="contained"
-            onClick={onBookLocal}
-          >
-            {t('BusinessProfileCheckAvailability.request')}
-          </SubmitButtonSC>
-        )
-      }
-      <ContactContainerSC>
-        <ContactAskSC variant="span">{t('BusinessProfileCheckAvailability.ask')}</ContactAskSC>
-        <ContactButtonSC variant="outlined">{t('BusinessProfileCheckAvailability.contact')}</ContactButtonSC>
-      </ContactContainerSC>
+      <SubmitContainerSC>
+        <NoChargeSC variant="span">{t('BusinessProfileCheckAvailability.no-charge')}</NoChargeSC>
+        <SubmitButtonSC
+          type="button"
+          color="primary"
+          variant="contained"
+          onClick={onBookLocal}
+        >
+          {t('BusinessProfileCheckAvailability.request')}
+        </SubmitButtonSC>
+      </SubmitContainerSC>
     </CheckAvailabilitySC>
   );
 };
