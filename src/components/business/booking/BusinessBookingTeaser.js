@@ -95,10 +95,8 @@ const BusinessBookingTeaser = ({ id, client, guests, amount, bookStatus, payment
               {t(bookStatus)}
             </StatusTriggerSC>
             <StatusMenuSC isOpen={isOpen}>
-              <li>
-                <StatusMenuItemSC onClick={onApprove}>{t('BusinessBookingTeaser.approve')}</StatusMenuItemSC>
-                <StatusMenuItemSC onClick={onReject}>{t('BusinessBookingTeaser.reject')}</StatusMenuItemSC>
-              </li>
+              <StatusMenuItemSC onClick={onApprove}>{t('BusinessBookingTeaser.approve')}</StatusMenuItemSC>
+              <StatusMenuItemSC onClick={onReject}>{t('BusinessBookingTeaser.reject')}</StatusMenuItemSC>
             </StatusMenuSC>
           </StatusContainerSC>
         )
