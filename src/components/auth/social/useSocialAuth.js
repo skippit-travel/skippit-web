@@ -32,9 +32,9 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
         localStorage.setItem('authRoles', JSON.stringify(roles));
         localStorage.setItem('twitterToken', res.data.token);
         localStorage.setItem('twitterTokenSecret', res.data.tokenSecret);
-        const authFrom = router.query.from;
-        if (authFrom) {
-          localStorage.setItem('authFrom', authFrom);
+        const authRedirect = router.query.redirect;
+        if (authRedirect) {
+          localStorage.setItem('authRedirect', authRedirect);
         }
         window.location.href = res.data.authUrl;
       });
@@ -47,9 +47,9 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
     return ajaxService.post(Backend.AUTHENTICATION_GOOGLE_URL, null, { params: { context } })
       .then(res => {
         localStorage.setItem('authRoles', JSON.stringify(roles));
-        const authFrom = router.query.from;
-        if (authFrom) {
-          localStorage.setItem('authFrom', authFrom);
+        const authRedirect = router.query.redirect;
+        if (authRedirect) {
+          localStorage.setItem('authRedirect', authRedirect);
         }
         window.location.href = res.data;
       });

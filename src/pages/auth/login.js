@@ -13,8 +13,9 @@ import Typography from 'components/general/typography/Typography';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
 import SocialDivider from 'components/auth/social/SocialDivider';
 import SocialButtons from 'components/auth/social/SocialButtons';
-import { AuthForm, AuthFormActions } from 'components/auth/auth-components';
+import { AuthForm, AuthFormActions, AuthFormActionsLinks } from 'components/auth/auth-components';
 import styled from 'styled-components';
+import {useRouter} from "next/router";
 
 const LoginPageSC = styled.div`
   flex: 1;
@@ -46,6 +47,7 @@ function validate(values) {
 function Login() {
   const { t } = useI18n();
   const login = useLogin();
+  const router = useRouter();
   const [errors, setErrors] = useState(undefined);
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({});
 
@@ -119,7 +121,10 @@ function Login() {
                     >
                       {t('auth.login.login')}
                     </Button>
-                    <Link href={ROUTES.AUTH_FORGOT}>Forgot password?</Link>
+                    <AuthFormActionsLinks>
+                      <Link href={{ pathname: ROUTES.AUTH_REGISTER.user, query: router.query }}>Sign up</Link>
+                      <Link href={ROUTES.AUTH_FORGOT}>Forgot password?</Link>
+                    </AuthFormActionsLinks>
                   </AuthFormActions>
                 </AuthForm>
               )

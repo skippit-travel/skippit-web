@@ -10,7 +10,7 @@ const AuthTwitterLoginLanding = () => {
   const router = useRouter();
   const {
     denied,
-    authFrom,
+    authRedirect,
     roles,
     token,
     tokenSecret,
@@ -25,11 +25,11 @@ const AuthTwitterLoginLanding = () => {
           if (res.status === HttpResponseCode.CREATED) {
             router.push(ROUTES.REGISTER_PHOTO);
           } else {
-            router.push(authFrom ?? ROUTES.HOME);
+            router.push(authRedirect ?? ROUTES.HOME);
           }
         });
     }
-  }, [authFrom, denied, oauthToken, oauthVerifier, roles, router, token, tokenSecret]);
+  }, [authRedirect, denied, oauthToken, oauthVerifier, roles, router, token, tokenSecret]);
 
   if (denied) {
     return (

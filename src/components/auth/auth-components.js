@@ -8,11 +8,19 @@ const AuthForm = styled(Form)`
 `;
 
 const AuthFormActions = styled.div`
-  text-align: right;
   a {
     display: inline-block;
+    text-decoration: none;
     margin: ${({ theme }) => theme.space.small} 0 0;
   }
+  a:hover {
+    text-decoration: underline;
+  }
+`;
+const AuthFormActionsLinks = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 `;
 
-export { AuthForm, AuthFormActions };
+export { AuthForm, AuthFormActions, AuthFormActionsLinks };

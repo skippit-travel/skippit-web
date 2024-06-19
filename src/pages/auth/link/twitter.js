@@ -10,12 +10,12 @@ const AuthTwitterLinkLanding = () => {
   const data = useTwitterLanding(router);
 
   useEffect(() => {
-    const { denied, authFrom, ...other } = data;
+    const { denied, authRedirect, ...other } = data;
     if (!denied) {
       twitterLogin(other, 'link')
         .then(() => router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS));
     } else {
-      router.push(authFrom ?? ROUTES.HOME);
+      router.push(authRedirect ?? ROUTES.HOME);
     }
   }, [data, router]);
 

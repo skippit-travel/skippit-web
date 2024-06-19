@@ -7,6 +7,7 @@ import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
 import { withAuth, useAuthenticated } from 'auth';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import { getRedirect } from 'utils/helpers/router-helpers';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
@@ -93,7 +94,7 @@ const RegisterUploadPhotoPage = () => {
 
   const href = authorities.includes(Permission.BUSINESS)
     ? ROUTES.LISTING_CREW
-    : router.query.from ?? ROUTES.HOME;
+    : getRedirect(router.query, ROUTES.HOME);
 
   function onUploadLocal(acceptedFiles) {
     onUpload({

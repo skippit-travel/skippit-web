@@ -1,18 +1,18 @@
 export default function useTwitterLanding(router) {
   const { denied, oauth_token, oauth_verifier } = router.query;
   const roles = localStorage.getItem('authRoles');
-  const authFrom = localStorage.getItem('authFrom');
+  const authRedirect = localStorage.getItem('authRedirect');
   const token = localStorage.getItem('twitterToken');
   const tokenSecret = localStorage.getItem('twitterTokenSecret');
 
   localStorage.removeItem('authRoles');
-  localStorage.removeItem('authFrom');
+  localStorage.removeItem('authRedirect');
   localStorage.removeItem('twitterToken');
   localStorage.removeItem('twitterTokenSecret');
 
   return {
     roles: JSON.parse(roles),
-    authFrom,
+    authRedirect,
     token,
     tokenSecret,
     denied,

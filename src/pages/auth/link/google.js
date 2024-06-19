@@ -10,12 +10,12 @@ const AuthGoogleLinkLanding = () => {
   const data = useGoogleLanding(router);
 
   useEffect(() => {
-    const { error, authFrom, ...other } = data;
+    const { error, authRedirect, ...other } = data;
     if (!error) {
       googleLogin(other)
         .then(() => router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS));
     } else {
-      router.push(authFrom ?? ROUTES.HOME);
+      router.push(authRedirect ?? ROUTES.HOME);
     }
   }, [data, router]);
 

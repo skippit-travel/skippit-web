@@ -8,7 +8,7 @@ import useGoogleLanding from 'components/auth/social/google/useGoogleLanding';
 
 const AuthGoogleLoginLanding = () => {
   const router = useRouter();
-  const { error, authFrom, roles, authenticationCode } = useGoogleLanding(router);
+  const { error, authRedirect, roles, authenticationCode } = useGoogleLanding(router);
 
   useEffect(() => {
     if (!error && roles?.length && authenticationCode) {
@@ -17,11 +17,11 @@ const AuthGoogleLoginLanding = () => {
           if (res.status === HttpResponseCode.CREATED) {
             router.push(ROUTES.REGISTER_PHOTO);
           } else {
-            router.push(authFrom ?? ROUTES.HOME);
+            router.push(authRedirect ?? ROUTES.HOME);
           }
         });
     }
-  }, [authFrom, authenticationCode, error, roles, router]);
+  }, [authRedirect, authenticationCode, error, roles, router]);
 
   if (error) {
     return (

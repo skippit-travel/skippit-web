@@ -4,6 +4,7 @@ import axios from 'axios';
 import Role from 'auth/Role';
 import ROUTES from 'utils/vars/routes';
 import Backend from 'actions/Backend';
+import { getRedirect } from 'utils/helpers/router-helpers';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { loadingService } from 'components/general/loading';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
@@ -27,9 +28,9 @@ export default function useRegister(roles) {
     return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
-          router.push(roles.includes(Role.BUSINESS)
+          router.replace(roles.includes(Role.BUSINESS)
             ? ROUTES.LISTING_CREW
-            : ROUTES.REGISTER_PHOTO
+            : { pathname: ROUTES.REGISTER_PHOTO, query: router.query }
           );
         }
       })
@@ -48,9 +49,12 @@ export default function useRegister(roles) {
     try {
       const res = await facebookSuccess(token);
       if (res.status === HttpResponseCode.CREATED) {
-        router.push(ROUTES.REGISTER_PHOTO);
+        router.push(roles.includes(Role.BUSINESS)
+          ? ROUTES.LISTING_CREW
+          : { pathname: ROUTES.REGISTER_PHOTO, query: router.query }
+        );
       } else {
-        router.push(router.query.from ?? ROUTES.HOME);
+        router.replace(getRedirect(router.query, ROUTES.HOME));
       }
     } catch (err) {
       setErrors([err.response.status]);
