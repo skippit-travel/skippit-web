@@ -13,6 +13,10 @@ export function transformBookSkipperOverview(overview) {
 export function transformBooking(booking) {
   return {
     ...booking,
+    eurocents: booking.eurocents / 100,
+    commission: booking.commission / 100,
+    vat: booking.vat / 100,
+    total: booking.total / 100,
     crew: transformSkipper(booking.crew),
   }
 }
