@@ -1,10 +1,10 @@
 .container {
-  margin-top: var(--space-medium);
-  padding-top: var(--space-medium);
   padding-left: var(--space-xsmall);
   padding-right: var(--space-xsmall);
 
   &:not(:first-child) {
+    margin-top: var(--space-medium);
+    padding-top: var(--space-medium);
     border-top: 1px solid var(--border-color-primary);
   }
 }

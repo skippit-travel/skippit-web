@@ -126,7 +126,7 @@ const BookSkipperPage = () => {
             />
           </BookSkipperSection>
           <BookSkipperSection title={t('BookSkipperPage.cancellation.title')}>
-
+            <span>The cancellation policy here</span>
           </BookSkipperSection>
           <SectionSC className="request-explanation">
             <EventIcon/>
