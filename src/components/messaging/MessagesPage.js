@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import ChatBox from 'components/messaging/ChatBox';
+import useBookingMeInfo from 'hooks/me/useBookingMeInfo';
 import BookingDetails from 'components/messaging/BookingDetails';
 import useFetchConversation from 'hooks/messaging/useFetchConversation';
 import useFetchConversations from 'hooks/messaging/useFetchConversations';
@@ -9,6 +10,7 @@ import styles from 'components/messaging/MessagesPage.module.scss';
 
 const MessagesPage = ({ conversationId }) => {
   const { conversation, booking, updateBooking } = useFetchConversation(conversationId);
+  const bookingMeInfo = useBookingMeInfo(booking?.id);
   const [onApprove, onReject, onCancel] = useBusinessBookingActions(booking?.id, updateBooking);
   const [conversations, loadConversations] = useFetchConversations(conversationId);
   return (
@@ -34,6 +36,7 @@ const MessagesPage = ({ conversationId }) => {
             <BookingDetails
               product={booking.crew}
               booking={booking}
+              bookingMeInfo={bookingMeInfo}
               onApprove={onApprove}
               onReject={onReject}
               onCancel={onCancel}
