@@ -1,7 +1,7 @@
-import PropTypes from 'prop-types';
-import { useState } from 'react';
 import Image from 'next/image';
+import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
+import PropTypes from 'prop-types';
 import { useDropzone } from 'react-dropzone';
 import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
@@ -90,6 +90,12 @@ const CancelSC = styled(Button)`
     margin-right: ${props => props.theme.space.small};
   }
 `;
+const SubmitSC = styled(Button)`
+  &.Mui-disabled {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+`;
 
 const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualification, close }) => {
   const { t } = useI18n();
@@ -160,7 +166,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
           >
             Cancel
           </CancelSC>
-          <Button
+          <SubmitSC
             type="button"
             color="primary"
             variant="contained"
@@ -175,7 +181,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             }}
           >
             OK
-          </Button>
+          </SubmitSC>
         </ButtonsSC>
       </ContainerSC>
     </Modal>

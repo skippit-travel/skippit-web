@@ -8,14 +8,15 @@ import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
+import useSkipperMeInfo from "../../hooks/me/useSkipperMeInfo";
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {
   const router = useRouter();
   const { id } = router.query;
+  const userInfo = useSkipperMeInfo(id);
   const [error, setError] = useState(undefined);
   const [profile, setProfile] = useState(undefined);
-  const [userInfo, setUserInfo] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
   const { from, to, guests, availableDates, offer } = useCheckAvailability(id);
 
@@ -24,9 +25,6 @@ const ProfileAccountPage = () => {
       ajaxService.get(Backend.PRODUCT_CREW, id)
         .then(res => setProfile(transformProfile(res.data)))
         .catch(err => setError(err.response.status));
-      ajaxService.get(Backend.PRODUCT_CREW_USER_INFO(id))
-        .then(res => setUserInfo(res.data))
-        .catch(() => {});
       // ajaxService.get(Backend.REVIEWS, {profile:id})
       //   .then(res => setReviews(res));
     }

@@ -20,6 +20,7 @@ export function transformProfileTeaser(teaser) {
 export function transformProfile(profile) {
   const transformation = {
     id: profile.id,
+    status: profile.status,
     insertedAt: profile.insertedAt,
     name: profile.name,
     bio: profile.bio,

@@ -163,6 +163,8 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
     ?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
     // ?.map(image => image.medium) ?? [];
 
+  console.log(profile?.status)
+
   if (!profile) return null;
   return (
     <ProfileSC $layout={layout}>
