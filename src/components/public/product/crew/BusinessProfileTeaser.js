@@ -86,7 +86,16 @@ const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall
               </InfoHeadingSC>
             )
           }
-          <InfoItemSC $isSmall={isSmall}>15 Completed trips</InfoItemSC>
+          {
+            account.completedTrips && (
+              <InfoItemSC $isSmall={isSmall}>{t('BusinessProfileTeaser.completedTrips', { smart_count: account.completedTrips })}</InfoItemSC>
+            )
+          }
+          {
+            !account.completedTrips && (
+              <InfoItemSC $isSmall={isSmall}>{t('BusinessProfileTeaser.newMember')}</InfoItemSC>
+            )
+          }
           {
             account?.insertedAt && (
               <InfoItemSC $isSmall={isSmall}>

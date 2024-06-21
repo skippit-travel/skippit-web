@@ -10,6 +10,8 @@ import CostModal from "../../components/general/availability/calendar/CostModal"
 import ConversationsHistory from "../../components/messaging/ConversationsHistory";
 import BookingDetails from "../../components/messaging/BookingDetails";
 import BusinessBookingActions from "../../components/messaging/BusinessBookingActions";
+import BusinessProfileTeaser from "../../components/public/product/crew/BusinessProfileTeaser";
+import BusinessProfile from "../../components/public/product/crew/BusinessProfile";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -619,16 +621,20 @@ export default {
   'public.search.filters.languages': 'Languages',
   'public.search.teaser.account.member.since': 'Member since',
   'public.search.no.result': 'Couldn\'t find any results for the selected dates',
+  'BusinessProfileTeaser.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
+  'BusinessProfileTeaser.newMember': 'New member',
   // Business Profile
-  'public.profile.edit': 'edit',
-  'public.profile.about': 'About me',
-  'public.profile.speaks': 'Speaks',
-  'public.profile.travels': 'Travels to',
-  'public.profile.member.since': 'Member since',
-  'public.profile.licence-types': 'Licences types',
-  'public.profile.tags': 'What I like',
-  'public.profile.qualifications': 'Qualifications',
-  'public.profile.cv': 'Download CV',
+  'BusinessProfile.edit': 'edit',
+  'BusinessProfile.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
+  'BusinessProfile.newMember': 'New member',
+  'BusinessProfile.about': 'About me',
+  'BusinessProfile.speaks': 'Speaks',
+  'BusinessProfile.travels': 'Travels to',
+  'BusinessProfile.member.since': 'Member since',
+  'BusinessProfile.licence-types': 'Licences types',
+  'BusinessProfile.tags': 'What I like',
+  'BusinessProfile.qualifications': 'Qualifications',
+  'BusinessProfile.cv': 'Download CV',
   [`public.profile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`public.profile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`public.profile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',

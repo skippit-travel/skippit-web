@@ -9,6 +9,7 @@ export function transformProfileTeaser(teaser) {
     name: teaser.name,
     types: teaser.types,
     insertedAt: teaser.insertedAt,
+    completedTrips: teaser.completedTrips,
     offer: transformOffer(teaser.offer),
   };
   if (teaser.userPhoto) {
@@ -31,6 +32,7 @@ export function transformProfile(profile) {
     licenceTypes: profile.licenceTypes,
     userPhoto: transformImage(profile.userPhoto) ?? getUserPlaceholderImage(),
     galleryPhotos: transformImages(profile.galleryPhotos),
+    completedTrips: profile.completedTrips,
     requireApproval: profile.requireApproval,
   };
   if (profile.qualifications?.length) {

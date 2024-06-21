@@ -24,6 +24,7 @@ import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
+import React from "react";
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 
@@ -163,8 +164,6 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
     ?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
     // ?.map(image => image.medium) ?? [];
 
-  console.log(profile?.status)
-
   if (!profile) return null;
   return (
     <ProfileSC $layout={layout}>
@@ -201,10 +200,10 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
               <InfoBottomSC>
                 <InfoBottomLeftSC>
                   <InfoItemSC>
-                    <span>{profile?.types?.map(type => t(`public.profile.type.${type}`))}</span>
+                    <span>{profile?.types?.map(type => t(`BusinessProfile.type.${type}`))}</span>
                   </InfoItemSC>
                   <InfoItemSC>
-                    <span>{`${t('public.profile.member.since')}:`}</span>
+                    <span>{`${t('BusinessProfile.member.since')}:`}</span>
                     <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
                   </InfoItemSC>
                   <InfoItemSC>
@@ -212,11 +211,20 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                   </InfoItemSC>
                 </InfoBottomLeftSC>
                 <InfoBottomRightSC>
-                  <InfoItemSC>15 Completed trips</InfoItemSC>
+                  {
+                    profile.completedTrips && (
+                      <InfoItemSC>{t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips })}</InfoItemSC>
+                    )
+                  }
+                  {
+                    !profile.completedTrips && (
+                      <InfoItemSC>{t('BusinessProfile.newMember')}</InfoItemSC>
+                    )
+                  }
                   {
                     userInfo?.isViewerProfileOwner && (
                       <EditLinkSC href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}>
-                        {t('public.profile.edit')}
+                        {t('BusinessProfile.edit')}
                       </EditLinkSC>
                     )
                   }
@@ -227,7 +235,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
 
           <Divider />
 
-          <ProfileBioSC title={t('public.profile.about')}>
+          <ProfileBioSC title={t('BusinessProfile.about')}>
             {profile.bio}
           </ProfileBioSC>
 
@@ -249,7 +257,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
 
           <DetailsSC>
             <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('public.profile.speaks')}</DetailsSectionTitleSC>
+              <DetailsSectionTitleSC>{t('BusinessProfile.speaks')}</DetailsSectionTitleSC>
               <ul>
                 {
                   profile?.languages?.map(language => (
@@ -261,7 +269,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
               </ul>
             </DetailsSectionSC>
             <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('public.profile.licence-types')}</DetailsSectionTitleSC>
+              <DetailsSectionTitleSC>{t('BusinessProfile.licence-types')}</DetailsSectionTitleSC>
               <ul>
                 {
                   profile?.licenceTypes?.map(type => (
@@ -273,7 +281,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
               </ul>
             </DetailsSectionSC>
             <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('public.profile.travels')}</DetailsSectionTitleSC>
+              <DetailsSectionTitleSC>{t('BusinessProfile.travels')}</DetailsSectionTitleSC>
               <ul>
                 {
                   profile?.areaGroups?.map(areaGroup => (
@@ -285,7 +293,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
               </ul>
             </DetailsSectionSC>
             <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('public.profile.tags')}</DetailsSectionTitleSC>
+              <DetailsSectionTitleSC>{t('BusinessProfile.tags')}</DetailsSectionTitleSC>
               <ul>
                 {
                   profile?.tags?.map(tag => (
@@ -302,7 +310,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
 
           <DetailsSC>
             <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('public.profile.qualifications')}</DetailsSectionTitleSC>
+              <DetailsSectionTitleSC>{t('BusinessProfile.qualifications')}</DetailsSectionTitleSC>
               <ul>
                 {
                   profile?.qualifications?.map(assoc => (
@@ -327,7 +335,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                       target="_blank"
                     >
                       <AttachFileIcon />
-                      {t('public.profile.cv')}
+                      {t('BusinessProfile.cv')}
                     </DownloadCVSC>
                   </DetailsSectionSC>
                 </DetailsSC>
