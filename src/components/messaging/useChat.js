@@ -23,17 +23,19 @@ function useChat(conversationId) {
   const prevScrollPosition = useRef(null);
   const prevScrollHeight = useRef(null);
   const [updatingChatbox, setUpdatingChatbox] = useState(false);
+  const [isScrollToBottom, setIsScrollToBottom] = useState(false);
 
   function setupPrevPosition() {
     prevScrollPosition.current = chatRef.current.scrollTop;
     prevScrollHeight.current = chatRef.current.scrollHeight;
   }
 
-  function scrollToBottom() {
+  const scrollToBottom = useCallback(() => {
     followingChatRef.current = true;
     adjustScrollRef.current = false;
+    setIsScrollToBottom(false);
     chatRef.current.scrollTop = chatRef.current.scrollHeight;
-  }
+  }, []);
 
   async function fetchMessages(conversationId, cursor = null) {
     const res = await ajaxService.get(Backend.CONVERSATIONS_MESSAGES(conversationId), { cursor });
@@ -56,7 +58,7 @@ function useChat(conversationId) {
     setMessages(state => [...state, messageWithUUID]);
     scrollToBottom();
     stompClient.current.send(WSEndpoint.CHAT(conversationId), {}, JSON.stringify(messageWithUUID));
-  }, [idToken, conversationId]);
+  }, [idToken, conversationId, scrollToBottom]);
 
   //
   // Fetch initial messages for conversation id
@@ -88,6 +90,10 @@ function useChat(conversationId) {
           else {
             // I'm the receiver. Add the message to the list.
             markConversationRead();
+            if (!followingChatRef.current) {
+              // Only show scroll to bottom if we're not already following chat
+              setIsScrollToBottom({ isNew: true });
+            }
             return [...state, transformMessage(messageBody)];
           }
         });
@@ -96,8 +102,8 @@ function useChat(conversationId) {
 
     function subscribeToMessageUpdates() {
       stompClient.current.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), (message) => {
-        const messageBody = JSON.parse(message.body);
         setupPrevPosition();
+        const messageBody = JSON.parse(message.body);
         setMessages(state => state.map(m => m.id === messageBody.id ? transformMessage(messageBody) : m));
       });
     }
@@ -136,7 +142,7 @@ function useChat(conversationId) {
     }
 
     setUpdatingChatbox(false);
-  }, [messages.length]);
+  }, [messages.length, scrollToBottom]);
 
   //
   // Setup observers for infinite scroll and follow chat
@@ -154,10 +160,10 @@ function useChat(conversationId) {
       const intersectionCallback = async ([entry]) => {
         if (!entry.isIntersecting) return;
 
+        setupPrevPosition();
         setUpdatingChatbox(true);
         followingChatRef.current = false;
         adjustScrollRef.current = true;
-        setupPrevPosition();
         pagination.hasMore && await fetchMessages(conversationId, pagination.cursor);
       };
       topObserver = new IntersectionObserver(intersectionCallback, intersectionOptions);
@@ -165,7 +171,14 @@ function useChat(conversationId) {
     }
 
     if (bottomRef.current) {
-      const intersectionCallback = ([entry]) => followingChatRef.current = entry.isIntersecting;
+      const intersectionCallback = ([entry]) => {
+        // If we're already following and already intersecting, do not update isScrollToBottom
+        if (followingChatRef.current !== entry.isIntersecting) {
+          setIsScrollToBottom(!entry.isIntersecting);
+        }
+
+        followingChatRef.current = entry.isIntersecting;
+      }
       bottomObserver = new IntersectionObserver(intersectionCallback, intersectionOptions);
       bottomObserver.observe(bottomRef.current);
     }
@@ -182,6 +195,8 @@ function useChat(conversationId) {
     bottomRef,
     messages,
     sendMessage,
+    isScrollToBottom,
+    scrollToBottom
   };
 }
 

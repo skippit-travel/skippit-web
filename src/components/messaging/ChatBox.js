@@ -9,6 +9,7 @@ import MessageMe from 'components/messaging/MessageMe';
 import { SendRoundedIcon } from 'components/general/icons';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageOther from 'components/messaging/MessageOther';
+import ScrollToBottom from 'components/messaging/ScrollToBottom';
 import Typography from 'components/general/typography/Typography';
 import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
 import styles from 'components/messaging/ChatBox.module.css';
@@ -24,7 +25,15 @@ const ChatBox = ({ conversationId, participant }) => {
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
   const disableSend = !message.length || message.trim() === '';
-  const { chatRef, topRef, bottomRef, messages, sendMessage } = useChat(conversationId);
+  const {
+    chatRef,
+    topRef,
+    bottomRef,
+    messages,
+    sendMessage,
+    isScrollToBottom,
+    scrollToBottom
+  } = useChat(conversationId);
 
   function _sendMessage() {
     sendMessage(message);
@@ -73,6 +82,11 @@ const ChatBox = ({ conversationId, participant }) => {
         }
         <div ref={bottomRef}></div>
       </div>
+      <ScrollToBottom
+        show={!!isScrollToBottom}
+        isNew={isScrollToBottom?.isNew}
+        scrollToBottom={scrollToBottom}
+      />
       <div className={styles.inputField}>
         <form onSubmit={_sendMessage} className={styles.form}>
           <AutoGrowTextarea

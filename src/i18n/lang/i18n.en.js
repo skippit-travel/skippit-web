@@ -664,6 +664,7 @@ export default {
   [MessageStatus.READ]: 'Read',
   'ConversationsHistory.title': 'Messages',
   'ChatBox.input.placeholder': 'Type a message',
+  'ScrollToBottom.new': 'New messages',
   'BookingDetails.title': 'Details',
   'BookingDetails.checkIn': 'Check in:',
   'BookingDetails.checkOut': 'Check out:',

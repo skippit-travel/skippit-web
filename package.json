@@ -1,6 +1,6 @@
 {
   "name": "skippit-next",
-  "version": "0.6.1-alpha21",
+  "version": "0.6.1-alpha22",
   "private": true,
   "scripts": {
     "dev": "next dev",
