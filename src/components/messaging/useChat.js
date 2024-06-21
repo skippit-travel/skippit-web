@@ -142,6 +142,13 @@ function useChat(conversationId) {
     }
 
     setUpdatingChatbox(false);
+
+    // Handle follow chat on window resize
+    const resizeListener = () => followingChatRef.current && scrollToBottom();
+    window.addEventListener('resize', resizeListener);
+    return () => {
+      window.removeEventListener('resize', resizeListener);
+    }
   }, [messages.length, scrollToBottom]);
 
   //

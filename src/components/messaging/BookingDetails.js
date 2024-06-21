@@ -10,9 +10,12 @@ import Typography from 'components/general/typography/Typography';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styles from 'components/messaging/BookingDetails.module.css';
+import useWindowSize from "../../hooks/general/useWindowSize";
+import {ScreenSize} from "../../utils/media-queries";
 
 const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, onCancel }) => {
   const { t } = useI18n();
+  const { screen } = useWindowSize();
   return (
     <div className={styles.container}>
       <Typography variant="h3" className={styles.title}>
@@ -22,6 +25,7 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
         account={product}
         target="_blank"
         href={`${ROUTES.PROFILES}/${product.id}`}
+        isSmall={screen?.width <= ScreenSize.desktopLarge.width}
       />
       <Divider className={styles.divider}/>
       <div className={styles.detailItem}>
