@@ -35,7 +35,7 @@ const BankPage = () => {
             },
           })
             .then(res => router.push({
-              pathname: ROUTES.PAYMENTS_SUCCESS,
+              pathname: ROUTES.BOOK_SUCCESS,
               query: router.query,
             }))
             .catch(err => alert('Error bitch!!'));

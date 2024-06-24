@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
+import useBookDisabled from 'hooks/book/useBookDisabled';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useMemo, useState, useEffect, useCallback } from 'react';
@@ -14,7 +15,7 @@ import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
 import { transformBookSkipperOverview } from 'utils/transform/book/transform-booking';
-import styles from 'pages/payments/BookSkipperPage.module.css';
+import styles from 'pages/book/skippers/BookSkipperPage.module.css';
 import styled from 'styled-components';
 
 const BookSkipperSC = styled.div`
@@ -80,10 +81,7 @@ const BookSkipperPage = () => {
   const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
 
   const meInfo = useSkipperMeInfo(router.query.id);
-  let isSubmitDisabled = true;
-  if (meInfo?.isOwner === false) {
-    isSubmitDisabled = false;
-  }
+  const isBookDisabled = useBookDisabled(meInfo);
 
   useEffect(() => {
     ajaxService.get(Backend.BOOKINGS_OVERVIEW, {
@@ -104,7 +102,7 @@ const BookSkipperPage = () => {
     })
       .then(res => {
         router.push({
-          pathname: res.data.skipPayment ? ROUTES.PAYMENTS_SUCCESS : ROUTES.PAYMENTS_BANK,
+          pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
           query: { order: res.data.order }
         });
       });
@@ -153,15 +151,15 @@ const BookSkipperPage = () => {
               <NavigateBeforeIcon />
               {t('BookSkipperPage.back')}
             </BackSC>
-              <SubmitButtonSC
-                type="button"
-                color="primary"
-                variant="contained"
-                onClick={onBook}
-                disabled={isSubmitDisabled}
-              >
-                {t('BookSkipperPage.submit')}
-              </SubmitButtonSC>
+            <SubmitButtonSC
+              type="button"
+              color="primary"
+              variant="contained"
+              onClick={onBook}
+              disabled={isBookDisabled}
+            >
+              {t('BookSkipperPage.submit')}
+            </SubmitButtonSC>
           </SectionSC>
         </ContentSC>
         <aside>

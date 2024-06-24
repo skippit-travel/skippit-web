@@ -6,6 +6,7 @@ import Button from 'components/general/button';
 import Divider from 'components/general/Divider';
 import OfferShape from 'utils/shapes/OfferShape';
 import { MeInfoShape } from 'utils/shapes/MeInfoShape';
+import useBookDisabled from 'hooks/book/useBookDisabled';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
@@ -110,13 +111,9 @@ const SubmitButtonSC = styled(Button)`
 const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, meInfo, onBook, className = '' }) => {
   const { t } = useI18n();
   const router = useRouter();
+  const isBookDisabled = useBookDisabled(meInfo);
   const [isDateOpen, setIsDateOpen] = useState(false);
   const dateRangeRef = useRef();
-
-  let isSubmitDisabled = true;
-  if (meInfo?.isOwner === false) {
-    isSubmitDisabled = false;
-  }
 
   async function onBookLocal() {
     if (from && to) {
@@ -209,7 +206,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           color="primary"
           variant="contained"
           onClick={onBookLocal}
-          disabled={isSubmitDisabled}
+          disabled={isBookDisabled}
         >
           {t('BusinessProfileCheckAvailability.request')}
         </SubmitButtonSC>

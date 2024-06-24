@@ -4,7 +4,7 @@ import ROUTES from 'utils/vars/routes';
 import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Yacht from 'components/public/product/yacht/Yacht';
-import useCheckAvailability from 'hooks/buy/useCheckAvailability';
+import useCheckAvailability from 'hooks/book/useCheckAvailability';
 import { transformYacht } from 'utils/transform/transform-yacht';
 
 function transformDummyYachtImages(images) {
@@ -31,7 +31,7 @@ const BoatPage = () => {
 
   const onBook = useCallback(() => {
     router.push({
-      pathname: ROUTES.PAYMENTS_BOOK_BOAT,
+      pathname: ROUTES.BOOK_YACHTS(router.query.id),
       query: router.query,
     });
   }, [router]);

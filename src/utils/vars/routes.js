@@ -40,10 +40,13 @@ const ROUTES = {
   YACHTS: '/yachts',
   PROFILES: '/profiles',
   PROFILES_ID: id => `/profiles/${id}`,
-  PAYMENTS_BOOK_SKIPPER: '/payments/book-skipper',
-  PAYMENTS_BOOK_BOAT: '/payments/book/boat',
+  //
+  // Book
+  //
+  BOOK_SKIPPERS: id => `/book/skippers/${id}`,
+  BOOK_YACHTS: id => `/book/yachts/${id}`,
+  BOOK_SUCCESS: '/book/success',
   PAYMENTS_BANK: '/payments/bank',
-  PAYMENTS_SUCCESS: '/payments/success',
   //
   // CMS
   //

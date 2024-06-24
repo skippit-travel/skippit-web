@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { ajaxService, Backend } from 'actions';
-import ROUTES from 'utils/vars/routes';
+import { useState, useEffect, useCallback } from 'react';
+import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import { transformProfile } from 'utils/transform/transform-profile';
-import useCheckAvailability from 'hooks/buy/useCheckAvailability';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import useCheckAvailability from 'hooks/book/useCheckAvailability';
+import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
-import useSkipperMeInfo from "../../hooks/me/useSkipperMeInfo";
 // import { Reviews } from 'components/review';
 
 const ProfileAccountPage = () => {
@@ -32,8 +32,8 @@ const ProfileAccountPage = () => {
 
   const onBook = useCallback(() => {
     router.push({
-      pathname: ROUTES.PAYMENTS_BOOK_SKIPPER,
-      query: { id, from, to, guests },
+      pathname: ROUTES.BOOK_SKIPPERS(id),
+      query: { from, to, guests },
     });
   }, [id, from, to, guests, router]);
 
@@ -60,9 +60,6 @@ const ProfileAccountPage = () => {
       {/*}*/}
     </LayoutDefault>
   );
-};
-
-ProfileAccountPage.propTypes = {
 };
 
 export default ProfileAccountPage;
