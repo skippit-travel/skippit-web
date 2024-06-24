@@ -6,6 +6,7 @@ import { useState, forwardRef } from 'react';
 import Button from 'components/general/button';
 import OfferShape from 'utils/shapes/OfferShape';
 import { format, equalDateNoTime } from 'utils/date';
+import { MeInfoShape } from 'utils/shapes/MeInfoShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
@@ -76,6 +77,10 @@ const NotAvailableSC = styled.span`
 `;
 const SubmitButtonSC = styled(Button)`
   font-size: 13px;
+  &.Mui-disabled {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
 `;
 
 
@@ -118,10 +123,15 @@ Field.propTypes = {
   setOpen: PropTypes.func.isRequired,
 };
 
-const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, requireApproval, onBook }) => {
+const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, meInfo, onBook }) => {
   const { t } = useI18n();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+
+  let isSubmitDisabled = true;
+  if (meInfo?.isOwner === false) {
+    isSubmitDisabled = false;
+  }
 
   function onBookLocal() {
     if (from && to) {
@@ -171,6 +181,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
         color="primary"
         variant="contained"
         onClick={onBookLocal}
+        disabled={isSubmitDisabled}
       >
         {t('BusinessProfileCheckAvailabilityMobile.request')}
       </SubmitButtonSC>
@@ -184,7 +195,7 @@ BusinessProfileCheckAvailabilityMobile.propTypes = {
   to: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
-  requireApproval: PropTypes.bool.isRequired,
+  meInfo: MeInfoShape,
   onBook: PropTypes.func.isRequired,
 };
 

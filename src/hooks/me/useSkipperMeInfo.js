@@ -8,7 +8,7 @@ export default function useSkipperMeInfo(skipperId) {
 
   useEffect(() => {
     if (initialized && isAuthenticated && skipperId) {
-      ajaxService.get(Backend.PRODUCT_CREW_USER_INFO(skipperId))
+      ajaxService.get(Backend.PRODUCT_CREW_ME_INFO(skipperId), null, { showLoading: false })
         .then(res => setSkipperMeInfo(res.data))
         .catch(() => {});
     }

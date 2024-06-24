@@ -88,8 +88,8 @@ export default class Backend {
   static SEARCH_YACHTS											        = {url: `${Globals.API_URL}/search/yachts`};
   static PRODUCT_CREW                                = {url: `${Globals.API_URL}/product/crew`};
   static PRODUCT_YACHTS                              = {url: `${Globals.API_URL}/product/yachts`};
-  static PRODUCT_CREW_USER_INFO                                   = id => ({ url: `${Globals.API_URL}/product/crew/${id}/user-info` });
-  static REVIEWS																			= {url: `${Globals.API_URL}/reviews`};
+  static PRODUCT_CREW_ME_INFO                                   = id => ({ url: `${Globals.API_URL}/product/crew/${id}/me-info` });
+  static REVIEWS																		= {url: `${Globals.API_URL}/reviews`};
   //
   // Availability
   //

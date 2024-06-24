@@ -14,7 +14,7 @@ import useSkipperMeInfo from "../../hooks/me/useSkipperMeInfo";
 const ProfileAccountPage = () => {
   const router = useRouter();
   const { id } = router.query;
-  const userInfo = useSkipperMeInfo(id);
+  const meInfo = useSkipperMeInfo(id);
   const [error, setError] = useState(undefined);
   const [profile, setProfile] = useState(undefined);
   // const [reviews, setReviews] = useState(undefined);
@@ -45,7 +45,7 @@ const ProfileAccountPage = () => {
       {!error && (
         <BusinessProfile
           profile={profile}
-          userInfo={userInfo}
+          meInfo={meInfo}
           from={from}
           to={to}
           guests={guests}

@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
+import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
@@ -59,6 +60,12 @@ const BackSC = styled(Link)`
     text-decoration: underline;
   }
 `;
+const SubmitButtonSC = styled(Button)`
+  &.Mui-disabled {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+`;
 
 const BookSkipperPage = () => {
   const { t } = useI18n();
@@ -71,6 +78,12 @@ const BookSkipperPage = () => {
   const [message, setMessage] = useState('');
 
   const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
+
+  const meInfo = useSkipperMeInfo(router.query.id);
+  let isSubmitDisabled = true;
+  if (meInfo?.isOwner === false) {
+    isSubmitDisabled = false;
+  }
 
   useEffect(() => {
     ajaxService.get(Backend.BOOKINGS_OVERVIEW, {
@@ -131,39 +144,24 @@ const BookSkipperPage = () => {
           <SectionSC className="request-explanation">
             <EventIcon/>
             <div className="info">
-              <span className="title">Your reservation won’t be confirmed until the host accepts your request (within 24 hours).</span>
-              <span className="charge">You won’t be charged until then.</span>
+              <span className="title">{t('BookSkipperPage.request-explanation.title')}</span>
+              <span className="charge">{t('BookSkipperPage.request-explanation.charge')}</span>
             </div>
           </SectionSC>
           <SectionSC className="actions">
             <BackSC href={back}>
               <NavigateBeforeIcon />
-              Back
+              {t('BookSkipperPage.back')}
             </BackSC>
-            {
-              !overview.requireApproval && (
-                <Button
-                  type="button"
-                  color="primary"
-                  variant="contained"
-                  onClick={onBook}
-                >
-                  Book
-                </Button>
-              )
-            }
-            {
-              overview.requireApproval && (
-                <Button
-                  type="button"
-                  color="primary"
-                  variant="contained"
-                  onClick={onBook}
-                >
-                  Request to Book
-                </Button>
-              )
-            }
+              <SubmitButtonSC
+                type="button"
+                color="primary"
+                variant="contained"
+                onClick={onBook}
+                disabled={isSubmitDisabled}
+              >
+                {t('BookSkipperPage.submit')}
+              </SubmitButtonSC>
           </SectionSC>
         </ContentSC>
         <aside>

@@ -14,7 +14,7 @@ import OfferShape from 'utils/shapes/OfferShape';
 import { AttachFileIcon } from 'components/general/icons';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ProfileShape } from 'utils/shapes/ProfileShapes';
-import { UserInfoShape } from 'utils/shapes/UserInfoShape';
+import { MeInfoShape } from 'utils/shapes/MeInfoShape';
 import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import Typography from 'components/general/typography/Typography';
@@ -24,7 +24,6 @@ import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import BusinessProfileCheckAvailability from 'components/public/product/crew/BusinessProfileCheckAvailability';
 import BusinessProfileCheckAvailabilityMobile from 'components/public/product/crew/BusinessProfileCheckAvailabilityMobile';
 import styled from 'styled-components';
-import React from "react";
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 
@@ -155,7 +154,7 @@ const DownloadCVSC = styled.a`
   }
 `;
 
-const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, offer, onBook }) => {
+const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   const router = useRouter();
   // const layout = router.query.layout ?? '1';
@@ -222,7 +221,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                     )
                   }
                   {
-                    userInfo?.isViewerProfileOwner && (
+                    meInfo?.isOwner && (
                       <EditLinkSC href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}>
                         {t('BusinessProfile.edit')}
                       </EditLinkSC>
@@ -354,7 +353,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
                   guests={guests}
                   availableDates={availableDates}
                   offer={offer}
-                  requireApproval={profile.requireApproval}
+                  meInfo={meInfo}
                   onBook={onBook}
                 />
               )
@@ -367,7 +366,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
             guests={guests}
             availableDates={availableDates}
             offer={offer}
-            requireApproval={profile.requireApproval}
+            meInfo={meInfo}
             onBook={onBook}
           />
         </ProductAside>
@@ -378,7 +377,7 @@ const BusinessProfile = ({ profile, userInfo, from, to, guests, availableDates, 
 
 BusinessProfile.propTypes = {
   profile: ProfileShape,
-  userInfo: UserInfoShape,
+  meInfo: MeInfoShape,
   from: PropTypes.string,
   to: PropTypes.string,
   guests: PropTypes.string,

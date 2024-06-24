@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import Button from 'components/general/button';
 import Divider from 'components/general/Divider';
 import OfferShape from 'utils/shapes/OfferShape';
+import { MeInfoShape } from 'utils/shapes/MeInfoShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
@@ -100,13 +101,22 @@ const SubmitButtonSC = styled(Button)`
     width: 100%;
     margin-top: ${props => props.theme.space.xxsmall};
   }
+  &.Mui-disabled {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
 `;
 
-const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, requireApproval, onBook, className = '' }) => {
+const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, meInfo, onBook, className = '' }) => {
   const { t } = useI18n();
   const router = useRouter();
   const [isDateOpen, setIsDateOpen] = useState(false);
   const dateRangeRef = useRef();
+
+  let isSubmitDisabled = true;
+  if (meInfo?.isOwner === false) {
+    isSubmitDisabled = false;
+  }
 
   async function onBookLocal() {
     if (from && to) {
@@ -115,7 +125,6 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
     else {
       setIsDateOpen(true);
     }
-    // dateRangeRef.current.querySelector('input').focus();
   }
 
   function onRangeChange([rangeFrom, rangeTo]) {
@@ -200,6 +209,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           color="primary"
           variant="contained"
           onClick={onBookLocal}
+          disabled={isSubmitDisabled}
         >
           {t('BusinessProfileCheckAvailability.request')}
         </SubmitButtonSC>
@@ -214,7 +224,7 @@ BusinessProfileCheckAvailability.propTypes = {
   guests: PropTypes.string,
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
-  requireApproval: PropTypes.bool.isRequired,
+  meInfo: MeInfoShape,
   onBook: PropTypes.func.isRequired,
   className: PropTypes.string,
 };
