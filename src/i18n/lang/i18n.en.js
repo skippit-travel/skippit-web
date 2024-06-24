@@ -12,6 +12,7 @@ import BookingDetails from "../../components/messaging/BookingDetails";
 import BusinessBookingActions from "../../components/messaging/BusinessBookingActions";
 import BusinessProfileTeaser from "../../components/public/product/crew/BusinessProfileTeaser";
 import BusinessProfile from "../../components/public/product/crew/BusinessProfile";
+import StatusSwitch from "../../components/general/StatusSwitch";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -323,6 +324,10 @@ export default {
   'CrewListingTeaser.availability': 'Availability',
   'CrewListingTeaser.preview': 'Preview listing',
   'CrewListingTeaser.delete': 'Delete listing',
+  [`StatusSwitch.${Status.DRAFT}`]: 'Draft',
+  [`StatusSwitch.${Status.PENDING}`]: 'Pending confirmation',
+  [`StatusSwitch.${Status.ACTIVE}`]: 'Active',
+  [`StatusSwitch.${Status.HIDDEN}`]: 'Hidden',
 
   //
   // Crew Listing

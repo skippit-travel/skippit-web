@@ -14,22 +14,30 @@ const StatusSwitch = ({ status = Status.DRAFT, onChange, className = '', ...prop
         status === Status.DRAFT && (
           <div className={styles.draft}>
             <span className={styles.dot}></span>
-            <Typography variant="span" className={styles.label}>{t(Status.DRAFT)}</Typography>
+            <Typography variant="span" className={styles.label}>{t(`StatusSwitch.${Status.DRAFT}`)}</Typography>
           </div>
         )
       }
       {
-        status !== Status.DRAFT && (
+        status === Status.PENDING && (
+          <div className={styles.draft}>
+            <span className={styles.dot}></span>
+            <Typography variant="span" className={styles.label}>{t(`StatusSwitch.${Status.PENDING}`)}</Typography>
+          </div>
+        )
+      }
+      {
+        (status === Status.ACTIVE || status === Status.HIDDEN) && (
           <Stack direction="row" spacing={1} alignItems="center">
             {/*<Switch defaultChecked inputProps={{ 'aria-label': 'ant design' }} className={styles.switch} />*/}
             {
               status === Status.ACTIVE && (
-                <Typography>{t(Status.ACTIVE)}</Typography>
+                <Typography>{t(`StatusSwitch.${Status.ACTIVE}`)}</Typography>
               )
             }
             {
               status === Status.HIDDEN && (
-                <Typography>{t(Status.HIDDEN)}</Typography>
+                <Typography>{t(`StatusSwitch.${Status.HIDDEN}`)}</Typography>
               )
             }
             <Switch
