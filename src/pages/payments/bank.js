@@ -26,10 +26,10 @@ const BankPage = () => {
       // Send the nonce to your server
       instance.requestPaymentMethod()
         .then(({ nonce }) => {
-          const { order, requireApproval } = router.query;
+          const { bookingId, requireApproval } = router.query;
           ajaxService.post(Backend.BRAINTREE_CHECKOUT, {}, {
             params: {
-              order,
+              bookingId,
               nonce,
               settle: !requireApproval || requireApproval === 'false',
             },

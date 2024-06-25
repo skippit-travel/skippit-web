@@ -28,11 +28,11 @@ const DividerSC = styled.div`
 const TitleSC = styled.h1`
     margin-bottom: 20px;
 `;
-const OrderNumberSC = styled.span`
+const BookingNumberSC = styled.span`
     font-weight: 500;
     font-size: ${props => props.theme.font.size.large};
 `;
-const OrderAmountSC = styled.span`
+const BookingAmountSC = styled.span`
     font-weight: 500;
     font-size: ${props => props.theme.font.size.xlarge};
 `;
@@ -42,15 +42,15 @@ const PaymentSuccessPage = () => {
   const [booking, setBooking] = useState(undefined);
 
   useEffect(() => {
-    if (router.query.order) {
-      ajaxService.get(Backend.BOOKINGS, router.query.order)
+    if (router.query.bookingId) {
+      ajaxService.get(Backend.BOOKINGS, router.query.bookingId)
         .then(res => setBooking(res.data))
         .catch(() => setBooking(null));
     }
-  }, [router.query.order]);
+  }, [router.query.bookingId]);
 
   if (booking === undefined) return null;
-  if (!router.query.order || booking === null) return (
+  if (!router.query.bookingId || booking === null) return (
     <LayoutDefault>
       <NotFoundComponent />
     </LayoutDefault>
@@ -60,9 +60,9 @@ const PaymentSuccessPage = () => {
       <ContainerSC>
         <SuccessIconSC color="success" />
         <TitleSC>Book request successful!</TitleSC>
-        <OrderNumberSC>{`Order: #${router.query.order}`}</OrderNumberSC>
+        <BookingNumberSC>{`Order: #${router.query.bookingId}`}</BookingNumberSC>
         <DividerSC />
-        <OrderAmountSC>{`Amount: ${String.fromCharCode(8364)}${booking.total / 100}`}</OrderAmountSC>
+        <BookingAmountSC>{`Amount: ${String.fromCharCode(8364)}${booking.total / 100}`}</BookingAmountSC>
       </ContainerSC>
     </LayoutDefault>
   );

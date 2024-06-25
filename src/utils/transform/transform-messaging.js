@@ -6,7 +6,7 @@ export function transformConversation(conversation, meId) {
   if (!conversation) return null;
   const transformed = {
     id: conversation.id,
-    booking: transformBooking(conversation.order),
+    booking: transformBooking(conversation.booking),
     updatedAt: conversation.updatedAt,
     // participant1: transformUser(conversation.participant1),
     // participant2: transformUser(conversation.participant2),

@@ -103,7 +103,7 @@ const BookSkipperPage = () => {
       .then(res => {
         router.push({
           pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
-          query: { order: res.data.order }
+          query: { bookingId: res.data.bookingId }
         });
       });
   }, [message, router]);
