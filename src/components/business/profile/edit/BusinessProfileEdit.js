@@ -1,8 +1,8 @@
-import PropTypes from 'prop-types';
 import { useState } from 'react';
+import PropTypes from 'prop-types';
+import Link from 'components/general/link/Link';
 import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import Link from 'components/general/link/Link';
 import TextInput from 'components/general/inputs/TextInput';
 import PhoneInput from 'components/general/inputs/PhoneInput';
 import Typography from 'components/general/typography/Typography';
@@ -72,6 +72,7 @@ const BusinessProfileEdit = ({
 
   function onDropImageLocal(acceptedFiles) {
     return onDropImage({
+      owner: profile.id,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
     })

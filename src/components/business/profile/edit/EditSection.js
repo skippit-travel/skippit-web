@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import useOpenState from 'hooks/general/useOpenState';
 import EditIcon from '@mui/icons-material/Edit';
-import WarningIcon from '@mui/icons-material/ErrorOutline';
+import useOpenState from 'hooks/general/useOpenState';
 import Button from 'components/general/button/Button';
+import WarningIcon from '@mui/icons-material/ErrorOutline';
 import Typography from 'components/general/typography/Typography';
 import styled from 'styled-components';
 
@@ -58,7 +58,7 @@ const TipTextSC = styled.span`
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
 `;
 
-const EditSection = ({ title, editing, onEdit, onDone, onCancel, children, disableEditing, tip }) => {
+const EditSection = ({ title, editing = false, onEdit, onDone, onCancel, children, disableEditing = false, tip }) => {
   const { elementRef, isOpen, setOpen } = useOpenState();
   return (
     <SectionSC>
@@ -122,15 +122,6 @@ EditSection.propTypes = {
   children: PropTypes.node.isRequired,
   disableEditing: PropTypes.bool,
   tip: PropTypes.string,
-};
-
-EditSection.defaultProps = {
-  editing: false,
-  onEdit: () => {},
-  onDone: () => {},
-  onCancel: () => {},
-  disableEditing: false,
-  tip: undefined,
 };
 
 export default EditSection;

@@ -77,6 +77,7 @@ const BusinessProfileListingPage = () => {
               {
                 currentStep === CrewStep.STEP_2 && (
                   <CrewListingProfile
+                    skipperId={values.id}
                     areaGroupsOptions={commons.areaGroups}
                     tagsOptions={commons.tags}
                     onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}

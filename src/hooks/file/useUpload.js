@@ -3,12 +3,13 @@ import { Backend, ajaxService } from 'actions';
 import { extractExif } from 'utils/media-utils';
 
 export default function useUpload() {
-  const onUpload = useCallback(({ uploadType, files }) => {
+  const onUpload = useCallback(({ owner, uploadType, files }) => {
     return files.map(file => {
       return extractExif(file)
         .then(exif => {
           const formData = new FormData();
 
+          owner && formData.append("owner", owner);
           formData.append('uploadType', uploadType);
           formData.append('file', file);
           formData.append('meta', JSON.stringify({ orientation: exif.orientation }));

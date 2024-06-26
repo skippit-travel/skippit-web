@@ -19,7 +19,7 @@ const BioFieldSC = styled(TextField)`
   width: 100%;
 `;
 
-const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete }) => {
+const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete }) => {
   const { t } = useI18n();
   const initialized = useRef(false);
   const { values, errors, touched, setFieldValue } = useFormikContext();
@@ -39,11 +39,12 @@ const CrewListingProfile = ({ areaGroupsOptions, tagsOptions, onUploadUserPhoto,
 
   const onDropImage = useCallback((acceptedFiles, rejectedFiles, event) => {
     return onUpload({
+      owner: skipperId,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
     })
       .forEach(p => p.then(res => setImages(state => [...state, res.data])));
-  }, [onUpload]);
+  }, [skipperId, onUpload]);
 
   const onDeleteImage = useCallback(id => {
     onDelete(id)
