@@ -20,6 +20,7 @@ RUN \
 
 # Rebuild the source code only when needed
 FROM base AS builder
+RUN corepack enable
 WORKDIR /app
 
 ARG DOT_ENV
