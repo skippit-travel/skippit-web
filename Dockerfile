@@ -2,14 +2,14 @@ FROM node:20-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-RUN corepack enable
+RUN corepack enable # yarn 4 needs that
 # Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#nodealpine to understand why libc6-compat might be needed.
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json yarn.lock* package-lock.json* pnpm-lock.yaml* ./
-RUN echo 'nodeLinker: "node-modules"' > ./.yarnrc.yml
+RUN echo 'nodeLinker: "node-modules"' > ./.yarnrc.yml # yarn 4 needs that
 RUN \
   if [ -f yarn.lock ]; then yarn --immutable; \
   elif [ -f package-lock.json ]; then npm ci; \
@@ -20,7 +20,7 @@ RUN \
 
 # Rebuild the source code only when needed
 FROM base AS builder
-RUN corepack enable
+RUN corepack enable # yarn 4 needs that
 WORKDIR /app
 
 ARG DOT_ENV
