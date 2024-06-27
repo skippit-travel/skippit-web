@@ -6,7 +6,7 @@ import I18nContext from 'i18n/i18n-context';
 import useInitializeAuth from 'auth/useInitializeAuth';
 import useInitializeI18n from 'i18n/useInitializeI18n';
 import { LocalizationProvider } from '@mui/x-date-pickers';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFns';
+import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import theme from 'styles/theme';
 import Loading from 'components/general/loading';
 import { ThemeProvider } from 'styled-components';

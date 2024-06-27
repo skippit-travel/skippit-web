@@ -5,9 +5,10 @@
 /* eslint-disable no-console */
 const express = require('express');
 const next = require('next');
+const {createProxyMiddleware} = require("http-proxy-middleware");
 
 const localProxy = {
-  target: 'http://localhost:8080/',
+  target: 'http://localhost:8080',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
@@ -18,7 +19,7 @@ const localProxy = {
 };
 
 const herokuProxy = {
-  target: 'https://skippit-api.herokuapp.com/',
+  target: 'https://skippit-api.herokuapp.com',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
@@ -28,8 +29,8 @@ const herokuProxy = {
   changeOrigin: true,
 };
 
-const liveAPI = {
-  target: 'https://skippit.travel/',
+const stagingProxy = {
+  target: 'https://stg.skippit.gr',
   pathRewrite: {
     '/api': '/api',
     '/oauth': '/oauth',
@@ -59,25 +60,24 @@ app
     // Set up the local proxy.
     if (dev && proxy === 'local') {
       const { createProxyMiddleware } = require('http-proxy-middleware');
-      server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(localProxy));
-      // Object.keys(localProxy).forEach(function (context) {
-      // 	console.log(context)
-      // 	server.use(context, createProxyMiddleware(localProxy[context]))
-      // })
+      Object.keys(localProxy.pathRewrite).forEach(path => {
+        server.use(path, createProxyMiddleware({ target: `${localProxy.target}${path}`, changeOrigin: true }));
+      })
     }
 
     // Set up the heroku proxy.
     if (proxy === 'heroku') {
       const { createProxyMiddleware } = require('http-proxy-middleware');
-      server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(herokuProxy));
-      // Object.keys(herokuProxy).forEach(function (context) {
-      // 	server.use(context, createProxyMiddleware(herokuProxy[context]))
-      // })
+      Object.keys(herokuProxy.pathRewrite).forEach(path => {
+        server.use(path, createProxyMiddleware({ target: `${herokuProxy.target}${path}`, changeOrigin: true }));
+      })
     }
 
     if (proxy === 'stag') {
       const { createProxyMiddleware } = require('http-proxy-middleware');
-      server.use(['/api', '/oauth', '/images', '/docs'], createProxyMiddleware(liveAPI));
+      Object.keys(stagingProxy.pathRewrite).forEach(path => {
+        server.use(path, createProxyMiddleware({ target: `${stagingProxy.target}${path}`, changeOrigin: true }));
+      })
     }
 
     // Default catch-all handler to allow Next.js to handle all other routes
