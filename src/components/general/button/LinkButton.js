@@ -5,9 +5,16 @@ import styled from 'styled-components';
 const LinkButtonSC = styled(Button)`
   margin: 0;
   padding: 0;
+  min-width: 0;
+  min-height: 0;
   background: none;
   border: none;
   outline: 0;
+  font-size: 16px;
+  font-weight: 400;
+  text-transform: none;
+  vertical-align: initial;
+  line-height: initial;
   &:hover {
     background: none;
   }
@@ -18,6 +25,7 @@ const LinkButton = ({ type, onClick, className, children }) => (
     type={type}
     onClick={onClick}
     className={className}
+    disableRipple
   >
     {children}
   </LinkButtonSC>

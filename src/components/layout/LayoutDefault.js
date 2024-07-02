@@ -78,7 +78,7 @@ const LayoutDefault = ({
         {initialized && children}
       </MainSC>
       {!hideFooter &&
-        <FooterSC isAuthenticated={isAuthenticated} />
+        <FooterSC isAuthenticated={isAuthenticated} authorities={authorities} />
       }
     </DefaultLayoutSC>
   );

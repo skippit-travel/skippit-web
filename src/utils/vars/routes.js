@@ -29,7 +29,7 @@ const ROUTES = {
   BUSINESS_LISTINGS: '/business/listings',
   BUSINESS_BOOKINGS: '/business/bookings',
   BUSINESS_LISTINGS_SKIPPERS: id => `/business/listings/skippers/${id}`,
-  LISTING_CREW: '/listing/crew',
+  LISTING_CREW_FIRST_STEP: id => ROUTES.LISTING_CREW_PERSONAL(id),
   LISTING_CREW_PERSONAL: id => `/listing/crew/${id}/personal`,
   LISTING_CREW_PROFILE: id => `/listing/crew/${id}/profile`,
   LISTING_CREW_LICENCE: id => `/listing/crew/${id}/licence`,

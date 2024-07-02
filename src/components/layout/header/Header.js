@@ -5,10 +5,11 @@ import useI18n from 'i18n/useI18n';
 import useLogout from 'auth/useLogout';
 import ROUTES from 'utils/vars/routes';
 import { usePathname } from 'next/navigation';
-import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
 import { Permission, PermissionShape } from 'auth';
 import SignUpModal from 'components/auth/register/SignUpModal';
+import Button, { LinkButton } from 'components/general/button';
+import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
 import { DashboardIcon, ListAltIcon, EmailOutlinedIcon, PersonOutlineOutlinedIcon } from 'components/general/icons';
 import styled from 'styled-components';
@@ -120,6 +121,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   const { t } = useI18n();
   const logout = useLogout();
   const pathname = usePathname();
+  const createDraftSkipper = useCreateDraftSkipper();
   const [modalVisibility, setModalVisibility] = useState(false);
 
   const handleSignupClick = () => {
@@ -172,13 +174,20 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
           {
             (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
               <BecomeASkipperMenuItemSC>
-                <NextLink
-                  passHref
-                  style={{ textDecoration: 'none' }}
-                  href={!isAuthenticated ? ROUTES.REGISTER_SKIPPER : ROUTES.LISTING_CREW}
-                >
-                  {t('header.become.skipper')}
-                </NextLink>
+                {isAuthenticated &&
+                  <LinkButton onClick={createDraftSkipper}>
+                    {t('header.become.skipper')}
+                  </LinkButton>
+                }
+                {!isAuthenticated &&
+                  <NextLink
+                    passHref
+                    style={{ textDecoration: 'none' }}
+                    href={ROUTES.REGISTER_SKIPPER}
+                  >
+                    {t('header.become.skipper')}
+                  </NextLink>
+                }
               </BecomeASkipperMenuItemSC>
             )
           }

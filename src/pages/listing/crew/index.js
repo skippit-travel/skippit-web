@@ -9,7 +9,7 @@ const BusinessProfileListingPage = () => {
   useEffect(() => {
     (async () => {
       const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS);
-      await router.push(ROUTES.LISTING_CREW_PERSONAL(res.data.id));
+      await router.replace(ROUTES.LISTING_CREW_PERSONAL(res.data.id));
     })();
   }, [router]);
 

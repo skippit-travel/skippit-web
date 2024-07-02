@@ -1,10 +1,13 @@
-import PropTypes from 'prop-types';
 import Link from 'next/link';
 import useI18n from 'i18n/useI18n';
-import ROUTES from 'utils/vars/routes';
+import PropTypes from 'prop-types';
 import Grid from '@mui/material/Grid';
+import ROUTES from 'utils/vars/routes';
+import { Permission, PermissionShape } from 'auth';
+import { LinkButton } from 'components/general/button';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
+import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 import styled from 'styled-components';
 
 const FooterContainer = styled.footer`
@@ -52,8 +55,9 @@ const FooterContainer = styled.footer`
   }
 `;
 
-const Footer = ({ isAuthenticated = false, className = '' }) => {
+const Footer = ({ isAuthenticated = false, authorities = [], className = '' }) => {
   const { t } = useI18n();
+  const createDraftSkipper = useCreateDraftSkipper();
   return (
     <FooterContainer className={`footer ${className}`}>
       <Grid container spacing={3}>
@@ -79,17 +83,26 @@ const Footer = ({ isAuthenticated = false, className = '' }) => {
             <li>
               <Link href="/legal/cookies">Cookie Policy</Link>
             </li>
-            <li>
-              <Link
-                href={
-                  !isAuthenticated
-                    ? ROUTES.REGISTER_SKIPPER
-                    : ROUTES.LISTING_CREW
-                }
-                legacyBehavior>
-                {t('header.become.skipper')}
-              </Link>
-            </li>
+            {
+              (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
+                <li>
+                  {isAuthenticated &&
+                    <LinkButton onClick={createDraftSkipper}>
+                      {t('header.become.skipper')}
+                    </LinkButton>
+                  }
+                  {!isAuthenticated &&
+                    <Link
+                      passHref
+                      style={{textDecoration: 'none'}}
+                      href={ROUTES.REGISTER_SKIPPER}
+                    >
+                      {t('header.become.skipper')}
+                    </Link>
+                  }
+                </li>
+              )
+            }
           </ul>
         </Grid>
       </Grid>
@@ -99,6 +112,7 @@ const Footer = ({ isAuthenticated = false, className = '' }) => {
 
 Footer.propTypes = {
   isAuthenticated: PropTypes.bool.isRequired,
+  authorities: PropTypes.arrayOf(PermissionShape),
   className: PropTypes.string,
 };
 

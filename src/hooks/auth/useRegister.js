@@ -1,18 +1,29 @@
-import { useState } from 'react';
-import { useRouter } from 'next/router';
 import axios from 'axios';
 import Role from 'auth/Role';
-import ROUTES from 'utils/vars/routes';
+import { useState } from 'react';
 import Backend from 'actions/Backend';
+import ROUTES from 'utils/vars/routes';
+import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { loadingService } from 'components/general/loading';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
+import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 
 export default function useRegister(roles) {
   const router = useRouter();
+  const createDraftSkipper = useCreateDraftSkipper();
   const [errors, setErrors] = useState(undefined);
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({ roles });
+
+  function doRegisterRedirect() {
+    if (roles.includes(Role.BUSINESS)) {
+      createDraftSkipper();
+    }
+    else {
+      router.push({ pathname: ROUTES.REGISTER_PHOTO, query: router.query });
+    }
+  }
 
   function onSubmit(values, { setSubmitting }) {
     loadingService.show();
@@ -28,10 +39,7 @@ export default function useRegister(roles) {
     return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
-          router.replace(roles.includes(Role.BUSINESS)
-            ? ROUTES.LISTING_CREW
-            : { pathname: ROUTES.REGISTER_PHOTO, query: router.query }
-          );
+          doRegisterRedirect();
         }
       })
       .catch(err => {
@@ -49,10 +57,7 @@ export default function useRegister(roles) {
     try {
       const res = await facebookSuccess(token);
       if (res.status === HttpResponseCode.CREATED) {
-        router.push(roles.includes(Role.BUSINESS)
-          ? ROUTES.LISTING_CREW
-          : { pathname: ROUTES.REGISTER_PHOTO, query: router.query }
-        );
+        doRegisterRedirect();
       } else {
         router.replace(getRedirect(router.query, ROUTES.HOME));
       }

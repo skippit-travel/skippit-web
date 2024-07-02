@@ -1,11 +1,10 @@
+import { withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import Permission from 'auth/Permission';
 import { useState, useEffect } from 'react';
 import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
-import { withAuth, useAuthenticated } from 'auth';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { getRedirect } from 'utils/helpers/router-helpers';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -87,14 +86,10 @@ const DoneSC = styled(Link)`
 `;
 
 const RegisterUploadPhotoPage = () => {
-  const { authorities } = useAuthenticated();
   const router = useRouter();
-  const [photo, setPhoto] = useState();
   const { onUpload, onDelete } = useUpload();
-
-  const href = authorities.includes(Permission.BUSINESS)
-    ? ROUTES.LISTING_CREW
-    : getRedirect(router.query, ROUTES.HOME);
+  const [photo, setPhoto] = useState();
+  const href = getRedirect(router.query, ROUTES.HOME);
 
   function onUploadLocal(acceptedFiles) {
     onUpload({
