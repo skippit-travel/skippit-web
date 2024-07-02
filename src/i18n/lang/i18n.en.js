@@ -614,6 +614,11 @@ export default {
   'BusinessBookingTeaser.guests': '%{smart_count} guest |||| %{smart_count} guests',
   'BusinessBookingTeaser.approve': 'Approve',
   'BusinessBookingTeaser.reject': 'Reject',
+  'BookingDetailsSide.booking': 'Booking #%{bookingId}',
+  [`BookingDetailsSide.${BookingStatus.APPROVED}`]: 'Approved',
+  [`BookingDetailsSide.${BookingStatus.REJECTED}`]: 'Rejected',
+  [`BookingDetailsSide.${BookingStatus.CANCELED}`]: 'Canceled',
+  [`BookingDetailsSide.${BookingStatus.APPROVAL_PENDING}`]: 'Pending approval',
 
   //
   // Public

@@ -2,16 +2,16 @@ import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import Divider from 'components/general/Divider';
+import { ScreenSize } from 'utils/media-queries';
 import BookingShape from 'utils/shapes/BookingShape';
-import {format, getDateRangeExclusive} from 'utils/date';
+import useWindowSize from 'hooks/general/useWindowSize';
+import { format, getDateRangeExclusive } from 'utils/date';
 import SkipperShape from 'utils/shapes/product/SkipperShape';
-import {formatCurrency} from 'utils/helpers/locale-helpers';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import Typography from 'components/general/typography/Typography';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styles from 'components/messaging/BookingDetails.module.css';
-import useWindowSize from "../../hooks/general/useWindowSize";
-import {ScreenSize} from "../../utils/media-queries";
 
 const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, onCancel }) => {
   const { t } = useI18n();

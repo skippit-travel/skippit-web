@@ -1,6 +1,6 @@
 import { useIdToken } from 'auth';
 import { useState, useEffect } from 'react';
-import { Backend, ajaxService} from 'actions';
+import { Backend, ajaxService } from 'actions';
 import { transformConversation } from 'utils/transform/transform-messaging';
 
 export default function useFetchConversation(id) {

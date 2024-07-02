@@ -1,8 +1,11 @@
-.content {
+.container {
   height: 100%;
   display: flex;
-  gap: var(--space-small);
+  gap: var(--space-large);
 }
-.details {
+.aside {
+
+}
+.content {
   width: 300px
 }
