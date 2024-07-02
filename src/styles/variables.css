@@ -32,8 +32,11 @@
   --font-size-xxlarge: 28px;
   --font-size-xxxlarge: 32px;
 
-  /* Breakpoints */
-  --width-desktop: 1280px;
+  /* Widths */
+  /*--width-desktop: 1280px;*/
+  --width-desktop: 1160px;
+  --width-desktopLarge: 1350px;
+  --width-desktopXLarge: 1940px;
 
   /* Spacing */
   --space-xxxlarge: calc(4.8vw + 10px);

@@ -3,15 +3,26 @@
 .container {
   display: flex;
   height: 100%;
+  //@media (min-width: $desktopLarge) {
+  //  margin: 0 auto;
+  //  width: var(--width-desktopLarge);
+  //}
+  @media (min-width: $desktopXLarge) {
+    margin: 0 auto;
+    width: var(--width-desktopXLarge);
+  }
 }
 .historySection {
   width: 20%;
   height: 100%;
+  @media (min-width: $laptop) {
+    width: 25%;
+  }
   @media (min-width: $desktop) {
     width: 25%;
   }
   @media (min-width: $desktopLarge) {
-    width: 350px;
+    width: 450px;
   }
   @media (min-width: $desktopXLarge) {
     width: 500px;
@@ -24,11 +35,14 @@
 .detailsSection {
   width: 20%;
   height: 100%;
+  @media (min-width: $laptop) {
+    width: 30%;
+  }
   @media (min-width: $desktop) {
     width: 30%;
   }
   @media (min-width: $desktopLarge) {
-    width: 350px;
+    width: 450px;
   }
   @media (min-width: $desktopXLarge) {
     width: 500px;

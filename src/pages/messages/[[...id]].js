@@ -6,7 +6,7 @@ import MessagesPage from 'components/messaging/MessagesPage';
 const ClientMessagesPage = () => {
   const { id } = useParams();
   return (
-    <LayoutDefault fullHeight hideFooter>
+    <LayoutDefault fullwidth fullHeight hideFooter>
       <MessagesPage conversationId={Number(id?.[0])} />
     </LayoutDefault>
   );
