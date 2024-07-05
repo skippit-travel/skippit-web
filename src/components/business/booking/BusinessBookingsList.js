@@ -68,7 +68,8 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
       <QuickFiltersSC>
         <FilterButtonSC $isSelected={filter === 'pending'} onClick={() => onFilterChange('pending')}>{t('BusinessBookingsList.filters.pending')}</FilterButtonSC>
         <FilterButtonSC $isSelected={filter === 'current'} onClick={() => onFilterChange('current')}>{t('BusinessBookingsList.filters.current')}</FilterButtonSC>
-        <FilterButtonSC $isSelected={filter === 'upcoming'} onClick={() => onFilterChange('upcoming')}>{t('BusinessBookingsList.filters.Upcoming')}</FilterButtonSC>
+        <FilterButtonSC $isSelected={filter === 'upcoming'} onClick={() => onFilterChange('upcoming')}>{t('BusinessBookingsList.filters.upcoming')}</FilterButtonSC>
+        <FilterButtonSC $isSelected={filter === 'all'} onClick={() => onFilterChange('all')}>{t('BusinessBookingsList.filters.all')}</FilterButtonSC>
       </QuickFiltersSC>
       {
         data.length === 0 && (
@@ -90,6 +91,8 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
                   client={item.user.name}
                   guests={item.guests}
                   amount={item.offer.total ? item.offer.total / 100 : 0}
+                  from={item.from}
+                  to={item.to}
                   bookStatus={item.bookStatus}
                   paymentStatus={item.paymentStatus}
                   onApprove={() => _onApprove(item.id)}

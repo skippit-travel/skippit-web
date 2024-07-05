@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const NoResultsSC = styled.div`
   flex: 1;
-  height: 100%;
+  height: 80%;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -12,7 +12,7 @@ export const NoResultTextSC = styled.span`
   color: #c3c3c3;
   text-align: center;
   line-height: 1.5;
-  font-size: ${({ theme }) => theme.font.size.large};
+  font-size: ${({ theme }) => theme.font.size.xxlarge};
   //text-shadow: 1px 1px 5px #ddd;
 `;
 export const ResultsSC = styled.div`

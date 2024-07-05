@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
+import { format } from 'utils/date';
 import routes from 'utils/vars/routes';
 import Link from 'components/general/link/Link';
 import useOpenState from 'hooks/general/useOpenState';
@@ -23,7 +24,8 @@ const ContainerSC = styled.div`
   grid-template-areas:
     'id bookStatus'
     'client paymentStatus'
-    'guests amount';
+    'guests amount'
+    'dates dates';
   ${(props) => props.theme.media.tablet`
     display: flex;
     gap: ${props => props.theme.space.medium};
@@ -70,15 +72,16 @@ const StatusMenuItemSC = styled(MenuItemButton)`
   }
 `;
 
-const BusinessBookingTeaser = ({ id, client, guests, amount, bookStatus, paymentStatus, onApprove, onReject }) => {
+const BusinessBookingTeaser = ({ id, client, guests, amount, from, to, bookStatus, paymentStatus, onApprove, onReject }) => {
   const { t } = useI18n();
   const { elementRef, isOpen, setOpen } = useOpenState(false);
   return (
     <ContainerSC>
       <ColumnSC $width={8} $area='id'><Link href={`${routes.BUSINESS_BOOKINGS}/${id}`}>#{id}</Link></ColumnSC>
-      <ColumnSC $width={15} $area='client'>{client}</ColumnSC>
-      <ColumnSC $width={10} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
-      <ColumnSC $width={14} $area='amount'>{formatCurrency(amount)}</ColumnSC>
+      <ColumnSC $width={12} $area='client'>{client}</ColumnSC>
+      <ColumnSC $width={12} $area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</ColumnSC>
+      <ColumnSC $width={12} $area='amount'>{formatCurrency(amount)}</ColumnSC>
+      <ColumnSC $width={12} $area='dates'>{`${format(new Date(from), 'dd MMMM')} - ${format(new Date(to), 'dd MMMM')}`}</ColumnSC>
       {
         BookingStatus.APPROVAL_PENDING !== bookStatus && (
           <StatusSC $status={getClassForBookingStatus(bookStatus)} $isMarginLeft>{t(bookStatus)}</StatusSC>
@@ -111,6 +114,8 @@ BusinessBookingTeaser.propTypes = {
   client: PropTypes.string.isRequired,
   guests: PropTypes.number.isRequired,
   amount: PropTypes.number.isRequired,
+  from: PropTypes.string.isRequired,
+  to: PropTypes.string.isRequired,
   bookStatus: PropTypes.string.isRequired,
   paymentStatus: PropTypes.string.isRequired,
   onApprove: PropTypes.func.isRequired,
