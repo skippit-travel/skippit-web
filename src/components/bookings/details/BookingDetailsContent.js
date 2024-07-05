@@ -26,14 +26,18 @@ const BookingDetailsContent = ({ user, conversationId, bookingDate, isHighSeason
           <span className={styles.name}>{user.name}</span>
           <span className={styles.type}>{t(`BookingDetailsContent.${user.isClient ? 'client' : 'skipper'}`)}</span>
         </div>
-        <div className={styles.actions}>
-          <Button href={messageHref} variant="outlined" className={styles.message}>Message</Button>
-        </div>
+        {
+          conversationId && (
+            <div className={styles.actions}>
+              <Button href={messageHref} variant="outlined" className={styles.message}>Message</Button>
+            </div>
+          )
+        }
       </div>
 
       <Divider className={styles.divider}/>
 
-      <Link href="javascript::void(0);" className={styles.invoice}>
+      <Link href="javascript:void(0);" className={styles.invoice}>
         <PictureAsPdfIcon/>
         <span>{t('BookingDetailsContent.invoice')}</span>
       </Link>

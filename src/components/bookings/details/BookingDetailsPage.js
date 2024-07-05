@@ -40,7 +40,7 @@ const BookingDetailsPage = ({ apiPath }) => {
       <div className={styles.content}>
         <BookingDetailsContent
           user={detailsUser}
-          conversationId={booking.conversation.id}
+          conversationId={booking.conversation?.id}
           bookingDate={booking.from}
           isHighSeason={booking.isHighSeason}
           cancellation={booking.cancellation}

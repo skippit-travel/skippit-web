@@ -14,16 +14,18 @@ const BookingsSC = styled.div`
 
 const BusinessDashboard = () => {
   const { t } = useI18n();
-  const { bookings, pagination, filter, onFilterChange, loadMore } = useBusinessBookings();
+  const { bookings, pagination, filter, onFilterChange, updateBookings, loadMore } = useBusinessBookings();
 
   const onApprove = useCallback(async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
-    setBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
+    // updateBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
+    updateBookings(state => state.filter(booking => booking.id !== id));
   }, []);
 
   const onReject = useCallback(async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_REJECT(id));
-    setBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
+    // updateBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
+    updateBookings(state => state.filter(booking => booking.id !== id));
   }, []);
 
   return (

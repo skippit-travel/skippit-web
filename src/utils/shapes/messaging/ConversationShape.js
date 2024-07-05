@@ -8,9 +8,9 @@ const ConversationShape = PropTypes.shape({
   participant2: UserShape,
   lastMessage: MessageShape,
   // booking: BookingShape.isRequired,
-  booking: PropTypes.object.isRequired,
-  updatedAt: PropTypes.string.isRequired,
-  participant: UserShape.isRequired,
+  booking: PropTypes.object,
+  updatedAt: PropTypes.string,
+  participant: UserShape,
 });
 
 export default ConversationShape;
