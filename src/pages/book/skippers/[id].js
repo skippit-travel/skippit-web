@@ -16,57 +16,6 @@ import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
 import { transformBookSkipperOverview } from 'utils/transform/booking/transform-booking';
 import styles from 'pages/book/skippers/BookSkipperPage.module.css';
-import styled from 'styled-components';
-
-const BookSkipperSC = styled.div`
-  display: flex;
-  gap: ${({ theme }) => theme.space.large};
-`;
-const ContentSC = styled.div`
-  flex: 1;
-`;
-const SectionSC = styled.div`
-  margin-top: ${({ theme }) => theme.space.medium};
-  padding-top: ${({ theme }) => theme.space.medium};
-  padding-left: ${({ theme }) => theme.space.xsmall};
-  padding-right: ${({ theme }) => theme.space.xsmall};
-  &:not(:first-child) {
-    border-top: 1px solid ${props => props.theme.border.color.primary};
-  }
-  &.request-explanation {
-    display: flex;
-    gap: ${({ theme }) => theme.space.medium};
-    .info {
-      display: flex;
-      flex-direction: column;
-      gap: ${({ theme }) => theme.space.xxxsmall};
-    }
-    .title {
-      font-weight: 600;
-    }
-    .charge {
-      color: ${({ theme }) => theme.palette.primary.light};
-    }
-  }
-  &.actions {
-    display: flex;
-    justify-content: space-between;
-  }
-`;
-const BackSC = styled(Link)`
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  &:hover {
-    text-decoration: underline;
-  }
-`;
-const SubmitButtonSC = styled(Button)`
-  &.Mui-disabled {
-    color: #FFF;
-    background-color: rgba(0, 0, 0, 0.12);
-  }
-`;
 
 const BookSkipperPage = () => {
   const { t } = useI18n();
@@ -79,6 +28,8 @@ const BookSkipperPage = () => {
   const [message, setMessage] = useState('');
 
   const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
+  const fullRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.fullRefundDate), 'MMMM dd') : null;
+  const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 
   const meInfo = useSkipperMeInfo(router.query.id);
   const isBookDisabled = useBookDisabled(meInfo);
@@ -110,8 +61,8 @@ const BookSkipperPage = () => {
 
   return (
     <LayoutDefault>
-      <BookSkipperSC>
-        <ContentSC>
+      <div className={styles.container}>
+        <div className={styles.content}>
           <BookSkipperSection title={t('BookSkipperPage.details.title')}>
             <div className={styles.detailItem}>
               <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
@@ -137,31 +88,34 @@ const BookSkipperPage = () => {
             />
           </BookSkipperSection>
           <BookSkipperSection title={t('BookSkipperPage.cancellation.title')}>
-            <span>The cancellation policy here</span>
+            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.full', {date: fullRefundDate})}</div>
+            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.partial', {dateAfter: fullRefundDate, dateBefore: partialRefundDate})}</div>
+            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.no', {date: partialRefundDate})}</div>
           </BookSkipperSection>
-          <SectionSC className="request-explanation">
+          <div className={`${styles.section} ${styles.requestExplanation}`}>
             <EventIcon/>
-            <div className="info">
-              <span className="title">{t('BookSkipperPage.request-explanation.title')}</span>
-              <span className="charge">{t('BookSkipperPage.request-explanation.charge')}</span>
+            <div className={styles.requestExplanationInfo}>
+              <span className={styles.requestExplanationTitle}>{t('BookSkipperPage.request-explanation.title')}</span>
+              <span className={styles.requestExplanationCharge}>{t('BookSkipperPage.request-explanation.charge')}</span>
             </div>
-          </SectionSC>
-          <SectionSC className="actions">
-            <BackSC href={back}>
+          </div>
+          <div className={`${styles.section} ${styles.actions}`}>
+            <Link href={back} className={styles.back}>
               <NavigateBeforeIcon />
               {t('BookSkipperPage.back')}
-            </BackSC>
-            <SubmitButtonSC
+            </Link>
+            <Button
               type="button"
               color="primary"
               variant="contained"
               onClick={onBook}
               disabled={isBookDisabled}
+              className={styles.submit}
             >
               {t('BookSkipperPage.submit')}
-            </SubmitButtonSC>
-          </SectionSC>
-        </ContentSC>
+            </Button>
+          </div>
+        </div>
         <aside>
           {
             overview.offer && (
@@ -178,7 +132,7 @@ const BookSkipperPage = () => {
             )
           }
         </aside>
-      </BookSkipperSC>
+      </div>
     </LayoutDefault>
   );
 };

@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import { CheckCircleIcon } from 'components/general/icons';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NotFoundComponent from 'components/general/NotFoundComponent';
 import styled from 'styled-components';
 
@@ -62,7 +63,7 @@ const PaymentSuccessPage = () => {
         <TitleSC>Book request successful!</TitleSC>
         <BookingNumberSC>{`Order: #${router.query.bookingId}`}</BookingNumberSC>
         <DividerSC />
-        <BookingAmountSC>{`Amount: ${String.fromCharCode(8364)}${booking.total / 100}`}</BookingAmountSC>
+        <BookingAmountSC>{`Amount: ${formatCurrency(booking.offer.total / 100)}`}</BookingAmountSC>
       </ContainerSC>
     </LayoutDefault>
   );
