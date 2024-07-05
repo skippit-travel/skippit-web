@@ -124,7 +124,7 @@ const BookSkipperPage = () => {
                 to={router.query.to}
                 crew={overview.crew}
                 crewHref={crewHref}
-                eurocents={overview.offer.eurocents}
+                amount={overview.offer.amount}
                 commission={overview.offer.commission}
                 vat={overview.offer.vat}
                 total={overview.offer.total}

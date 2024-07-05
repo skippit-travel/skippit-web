@@ -98,14 +98,14 @@
       "id": 1,
       "code": "early.ckeck-in",
       "label": "Early check-in",
-      "eurocents": 12500,
+      "amount": 12500,
       "priceUnit": "per booking"
     },
     {
       "id": 2,
       "code": "extra.bedding",
       "label": "Extra bedding",
-      "eurocents": 1000,
+      "amount": 1000,
       "priceUnit": "per person"
     }
   ],

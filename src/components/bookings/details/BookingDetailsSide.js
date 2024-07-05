@@ -45,7 +45,7 @@ const BookingDetailsSide = ({ product, booking }) => {
       <div className={styles.offer}>
         <div className={styles.offerItem}>
           <span>{t('OverviewOffer.days', {smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length})}</span>
-          <span>{formatCurrency(booking.offer.eurocents)}</span>
+          <span>{formatCurrency(booking.offer.amount)}</span>
         </div>
         <div className={styles.offerItem}>
           <span>{t('OverviewOffer.skippit.fees')}</span>

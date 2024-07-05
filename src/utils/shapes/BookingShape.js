@@ -8,7 +8,7 @@ const BookingShape = PropTypes.shape({
   paymentStatus: PropTypes.string,
   insertedAt: PropTypes.string,
   crew: PropTypes.object,
-  eurocents: PropTypes.number,
+  amount: PropTypes.number,
   commission: PropTypes.number,
   vat: PropTypes.number,
   total: PropTypes.number,

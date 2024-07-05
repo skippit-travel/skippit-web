@@ -178,7 +178,6 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                       <OptionsItemSC key={item.id}>
                         <span className="label">{item.label}</span>
                         <span className="price">€ {item.amount} {item.priceMeasure}</span>
-                        {/*<span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>*/}
                       </OptionsItemSC>
                     ))
                   }
@@ -200,7 +199,6 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                       <OptionsItemSC key={item.id}>
                         <span className="label">{item.label}</span>
                         <span className="price">€ {item.amount} {item.priceMeasure}</span>
-                        {/*<span className="price">€ {item.eurocents / 100} {item.priceUnit}</span>*/}
                       </OptionsItemSC>
                     ))
                   }

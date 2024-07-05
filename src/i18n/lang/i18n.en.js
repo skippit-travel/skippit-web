@@ -281,7 +281,7 @@ export default {
   'UserBookingsList.id': 'ID',
   'UserBookingsList.crew': 'Skipper',
   'UserBookingsList.guests': 'Guests',
-  'UserBookingsList.eurocents': 'Amount',
+  'UserBookingsList.amount': 'Amount',
   'UserBookingsList.bookStatus': 'Book Status',
   'UserBookingsList.paymentStatus': 'Payment Status',
 
@@ -301,7 +301,7 @@ export default {
   'BusinessBookingsList.id': 'ID',
   'BusinessBookingsList.client': 'Client',
   'BusinessBookingsList.guests': 'Guests',
-  'BusinessBookingsList.eurocents': 'Amount',
+  'BusinessBookingsList.amount': 'Amount',
   'BusinessBookingsList.bookStatus': 'Book Status',
   'BusinessBookingsList.paymentStatus': 'Payment Status',
   'BusinessBookingsList.filters.pending': 'Pending approval',

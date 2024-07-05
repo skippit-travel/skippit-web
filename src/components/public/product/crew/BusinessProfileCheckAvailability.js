@@ -181,7 +181,7 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
           <OfferSC>
             <OfferItemSC>
               <span>{t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-              <span>{formatCurrency(offer?.eurocents)}</span>
+              <span>{formatCurrency(offer?.amount)}</span>
             </OfferItemSC>
             <OfferItemSC>
               <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>

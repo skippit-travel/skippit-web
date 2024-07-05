@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
+import Divider from 'components/general/Divider';
 import { getDateRangeExclusive } from 'utils/date';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
-import Divider from 'components/general/Divider';
 import Typography from 'components/general/typography/Typography';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styled from 'styled-components';
@@ -43,7 +43,7 @@ const OfferTotalSC = styled(OfferItemSC)`
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, total }) => {
+const OverviewOffer = ({ from ,to, crew, crewHref, amount, commission, vat, total }) => {
   const { t } = useI18n();
   return (
     <OverviewOfferSC>
@@ -58,7 +58,7 @@ const OverviewOffer = ({ from ,to, crew, crewHref, eurocents, commission, vat, t
       <OfferSC>
         <OfferItemSC>
           <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-          <span>{formatCurrency(eurocents)}</span>
+          <span>{formatCurrency(amount)}</span>
         </OfferItemSC>
         <OfferItemSC>
           <span>{t('OverviewOffer.skippit.fees')}</span>
@@ -83,7 +83,7 @@ OverviewOffer.propTypes = {
   to: PropTypes.string.isRequired,
   crew: ProfileTeaserShape.isRequired,
   crewHref: PropTypes.string.isRequired,
-  eurocents: PropTypes.number.isRequired,
+  amount: PropTypes.number.isRequired,
   commission: PropTypes.number.isRequired,
   vat: PropTypes.number.isRequired,
   total: PropTypes.number.isRequired,
