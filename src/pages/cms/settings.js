@@ -1,8 +1,8 @@
-import {useState, useEffect, useCallback} from 'react';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
-import CommissionType from 'utils/vars/admin/CommissionType';
 import LayoutCms from 'components/layout/cms/LayoutCms';
+import { useState, useEffect, useCallback } from 'react';
+import CommissionType from 'utils/vars/admin/CommissionType';
 import SkippitSettings from 'components/cms/SkippitSettings';
 import { useNotification } from 'components/general/Notification';
 
@@ -11,6 +11,12 @@ const InitialSettings = {
   commission: '',
   commissionType: CommissionType.FIXED,
   skipPayment: false,
+  highSeasonDateFrom: null,
+  highSeasonDateTo: null,
+  lowSeasonFullRefundDays: '',
+  lowSeasonPartialRefundDays: '',
+  highSeasonFullRefundDays: '',
+  highSeasonPartialRefundDays: ''
 };
 
 const SkippitSettingsPage = () => {
@@ -20,11 +26,15 @@ const SkippitSettingsPage = () => {
   useEffect(() => {
     ajaxService.get(Backend.ADMIN_SKIPPIT_SETTINGS)
       .then(res => setSettings({
+        ...InitialSettings,
         ...res.data,
         // Convert cents to float amount
         commission: CommissionType.FIXED === res.data.commissionType
           ? res.data.commission / 100
           : res.data.commission,
+        // Convert to dates
+        highSeasonDateFrom: new Date(res.data.highSeasonDateFrom),
+        highSeasonDateTo: new Date(res.data.highSeasonDateTo),
       }));
   }, []);
 

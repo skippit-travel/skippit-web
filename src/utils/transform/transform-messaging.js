@@ -1,6 +1,6 @@
 import { format, isToday } from 'utils/date';
 import { transformUser } from 'utils/transform/transform-user';
-import { transformBooking } from 'utils/transform/book/transform-booking';
+import { transformBooking } from 'utils/transform/booking/transform-booking';
 
 export function transformConversation(conversation, meId) {
   if (!conversation) return null;

@@ -1,6 +1,7 @@
-import transformOffer from 'utils/transform/transform-offer';
+import transformOffer from 'utils/transform/booking/transform-offer';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import { transformSkipper } from 'utils/transform/product/transform-skipper';
+import {transformUser} from "../transform-user";
 
 export function transformBookSkipperOverview(overview) {
   return {
@@ -13,10 +14,8 @@ export function transformBookSkipperOverview(overview) {
 export function transformBooking(booking) {
   return {
     ...booking,
-    eurocents: booking.eurocents / 100,
-    commission: booking.commission / 100,
-    vat: booking.vat / 100,
-    total: booking.total / 100,
+    offer: transformOffer(booking.offer),
     crew: transformSkipper(booking.crew),
+    user: transformUser(booking.user),
   }
 }

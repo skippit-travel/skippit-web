@@ -1,8 +1,8 @@
-import { transformImage } from 'utils/transform/transform-image';
+import { transformUser } from 'utils/transform/transform-user';
 
 export function transformSkipper(skipper) {
   return {
     ...skipper,
-    userPhoto: transformImage(skipper.userPhoto),
+    user: transformUser(skipper.user),
   };
 }

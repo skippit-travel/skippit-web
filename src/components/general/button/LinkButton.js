@@ -20,7 +20,7 @@ const LinkButtonSC = styled(Button)`
   }
 `;
 
-const LinkButton = ({ type, onClick, className, children }) => (
+const LinkButton = ({ type = 'button', onClick, className = '', children }) => (
   <LinkButtonSC
     type={type}
     onClick={onClick}
@@ -36,12 +36,6 @@ LinkButton.propTypes = {
   onClick: PropTypes.func,
   className: PropTypes.string,
   children: PropTypes.node.isRequired,
-};
-
-LinkButton.defaultProps = {
-  type: 'button',
-  onClick: () => {},
-  className: '',
 };
 
 export default LinkButton;

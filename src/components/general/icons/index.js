@@ -22,6 +22,7 @@ import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import SendOutlinedIcon from '@mui/icons-material/SendOutlined';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
 import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
@@ -61,6 +62,7 @@ export {
   CheckRoundedIcon,
   SendOutlinedIcon,
   RemoveRedEyeIcon,
+  PictureAsPdfIcon,
   AccountCircleIcon,
   BadgeOutlinedIcon,
   ClassOutlinedIcon,

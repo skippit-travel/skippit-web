@@ -14,7 +14,7 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
-import { transformBookSkipperOverview } from 'utils/transform/book/transform-booking';
+import { transformBookSkipperOverview } from 'utils/transform/booking/transform-booking';
 import styles from 'pages/book/skippers/BookSkipperPage.module.css';
 import styled from 'styled-components';
 

@@ -1,21 +1,18 @@
-import transformOffer from 'utils/transform/transform-offer';
-import { getUserPlaceholderImage } from 'utils/media-utils';
-import { transformImage, transformImages } from 'utils/transform/transform-image';
+import { transformUser } from 'utils/transform/transform-user';
+import { transformImages } from 'utils/transform/transform-image';
+import transformOffer from 'utils/transform/booking/transform-offer';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
 export function transformProfileTeaser(teaser) {
-  const transformation = {
+  return {
     id: teaser.id,
     name: teaser.name,
     types: teaser.types,
     insertedAt: teaser.insertedAt,
     completedTrips: teaser.completedTrips,
     offer: transformOffer(teaser.offer),
+    user: transformUser(teaser.user),
   };
-  if (teaser.userPhoto) {
-    transformation.userPhoto = transformImage(teaser.userPhoto, 'Profile');
-  }
-  return transformation;
 }
 
 export function transformProfile(profile) {
@@ -30,8 +27,8 @@ export function transformProfile(profile) {
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
-    userPhoto: transformImage(profile.userPhoto) ?? getUserPlaceholderImage(),
     galleryPhotos: transformImages(profile.galleryPhotos),
+    user: transformUser(profile.user),
     completedTrips: profile.completedTrips,
     requireApproval: profile.requireApproval,
   };

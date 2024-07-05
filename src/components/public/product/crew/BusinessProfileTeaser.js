@@ -74,7 +74,7 @@ const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall
       <PhotoContainerSC $isSmall={isSmall}>
         <ImgSC
           alt="profile"
-          src={account?.userPhoto?.thumbnail ?? userPlaceholder}
+          src={account?.user?.photo?.thumbnail ?? userPlaceholder}
         />
       </PhotoContainerSC>
       <InfoSC $isSmall={isSmall}>

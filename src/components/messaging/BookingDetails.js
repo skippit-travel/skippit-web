@@ -27,7 +27,7 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
         href={`${ROUTES.PROFILES}/${product.id}`}
         isSmall={screen?.width <= ScreenSize.desktopLarge.width}
       />
-      <Divider className={styles.divider}/>
+      <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>
         <span className={styles.detailItemValue}>{`${format(new Date(booking.from), 'dd MMMM')} 15:30`}</span>
@@ -40,25 +40,25 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
         <span className={styles.detailItemLabel}>{t('BookingDetails.guests')}</span>
         <span className={styles.detailItemValue}>{booking.guests}</span>
       </div>
-      <Divider className={styles.divider}/>
+      <Divider className={styles.divider} />
       <Typography variant="h3">{t('OverviewOffer.offer')}</Typography>
       <div className={styles.offer}>
         <div className={styles.offerItem}>
           <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length })}</span>
-          <span>{formatCurrency(booking.eurocents)}</span>
+          <span>{formatCurrency(booking.offer.eurocents)}</span>
         </div>
         <div className={styles.offerItem}>
           <span>{t('OverviewOffer.skippit.fees')}</span>
-          <span>{formatCurrency(booking.commission)}</span>
+          <span>{formatCurrency(booking.offer.commission)}</span>
         </div>
         <div className={styles.offerItem}>
           <span>{t('OverviewOffer.vat')}</span>
-          <span>{formatCurrency(booking.vat)}</span>
+          <span>{formatCurrency(booking.offer.vat)}</span>
         </div>
         <Divider />
         <div className={`${styles.offerItem} ${styles.offerTotal}`}>
           <span>{t('OverviewOffer.total')}</span>
-          <span>{formatCurrency(booking.total)}</span>
+          <span>{formatCurrency(booking.offer.total)}</span>
         </div>
       </div>
       {

@@ -1,0 +1,72 @@
+.container {
+
+}
+.divider {
+  margin: var(--space-medium) 0;
+}
+.detailItem {
+  display: flex;
+  gap: 5px;
+}
+.detailItem:not(:last-child) {
+  margin-bottom: var(--space-xxsmall);
+}
+.detailItemLabel {
+  color: var(--palette-primary-main);
+  font-size: var(--font-size-large);
+}
+.detailItemValue {
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-large);
+}
+.user {
+  display: grid;
+  align-items: center;
+  row-gap: var(--space-xsmall);
+  column-gap: var(--space-xsmall);
+  grid-template-columns: 80px 1fr;
+  grid-template-rows: 80px 1fr;
+}
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+}
+.name {
+  font-weight: 600;
+  font-size: var(--font-size-xlarge);
+  color: var(--palette-primary-main);
+}
+.type {
+  font-size: var(--font-size-large);
+  color: var(--palette-primary-light);
+}
+.actions {
+  grid-column: 1 / 3;
+}
+.message {
+  padding: 10px 25px;
+}
+.invoice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xsmall);
+  font-size: var(--font-size-large);
+  text-decoration: none;
+}
+.invoice:hover {
+  text-decoration: underline;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}
+.cancellationItem {
+  font-weight: 500;
+  color: var(--palette-primary-main);
+  font-size: var(--font-size-large);
+}
+.cancellationItem:not(:last-child) {
+  margin-bottom: 8px;
+}

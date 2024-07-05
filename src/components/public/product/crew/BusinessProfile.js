@@ -186,7 +186,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
           <HeaderSC>
             <PhotoSC
               alt=""
-              src={profile?.userPhoto?.small}
+              src={profile?.user?.photo?.small}
             />
             <InfoSC>
               <InfoTopSC>

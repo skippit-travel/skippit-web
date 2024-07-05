@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
-import transformOffer from 'utils/transform/transform-offer';
+import transformOffer from 'utils/transform/booking/transform-offer';
 
 export default function useCheckAvailability(id) {
   const router = useRouter();

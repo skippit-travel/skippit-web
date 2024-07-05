@@ -1,3 +1,4 @@
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
 
 export function transformUser(user) {
@@ -5,7 +6,7 @@ export function transformUser(user) {
   return {
     id: user.id,
     name: user.name,
-    photo: transformImage(user.photo),
+    photo: transformImage(user.photo, 'Profile') ?? getUserPlaceholderImage(),
   };
 }
 

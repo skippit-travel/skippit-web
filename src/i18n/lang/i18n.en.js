@@ -13,6 +13,7 @@ import BusinessBookingActions from "../../components/messaging/BusinessBookingAc
 import BusinessProfileTeaser from "../../components/public/product/crew/BusinessProfileTeaser";
 import BusinessProfile from "../../components/public/product/crew/BusinessProfile";
 import StatusSwitch from "../../components/general/StatusSwitch";
+import BookingDetailsContent from "../../components/bookings/details/BookingDetailsContent";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -619,6 +620,18 @@ export default {
   [`BookingDetailsSide.${BookingStatus.REJECTED}`]: 'Rejected',
   [`BookingDetailsSide.${BookingStatus.CANCELED}`]: 'Canceled',
   [`BookingDetailsSide.${BookingStatus.APPROVAL_PENDING}`]: 'Pending approval',
+  'BookingDetailsContent.client': 'Client',
+  'BookingDetailsContent.skipper': 'Skipper',
+  'BookingDetailsContent.invoice': 'Download invoice',
+  'BookingDetailsContent.booking.date': 'Reservation date:',
+  'BookingDetailsContent.total.paid': 'Total amount paid:',
+  'BookingDetailsContent.payment.date': 'Payment date:',
+  'BookingDetailsContent.cancellation': 'Cancellation:',
+  'BookingDetailsContent.season.high': 'High season',
+  'BookingDetailsContent.season.low': 'Low season',
+  'BookingDetailsContent.refund.full': 'Full refund before %{date}',
+  'BookingDetailsContent.refund.partial': 'Partial refund after %{dateAfter} and before %{dateBefore}',
+  'BookingDetailsContent.refund.no': 'No refund after %{date}',
 
   //
   // Public
