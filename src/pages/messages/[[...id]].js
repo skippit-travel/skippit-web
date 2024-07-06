@@ -1,13 +1,13 @@
 import { withAuth } from 'auth';
-import { useParams } from 'next/navigation';
+import { useRouter } from 'next/router';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import MessagesPage from 'components/messaging/MessagesPage';
 
 const ClientMessagesPage = () => {
-  const { id } = useParams();
+  const { query } = useRouter();
   return (
     <LayoutDefault fullwidth fullHeight hideFooter>
-      <MessagesPage conversationId={Number(id?.[0])} />
+      <MessagesPage conversationId={Number(query.id?.[0])} />
     </LayoutDefault>
   );
 };

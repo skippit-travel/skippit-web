@@ -1,13 +1,13 @@
+import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
-import { useParams } from 'next/navigation';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import MessagesPage from 'components/messaging/MessagesPage';
 
 const BusinessMessagesPage = () => {
-  const { id } = useParams();
+  const { query } = useRouter();
   return (
     <LayoutDefault isBusinessView fullHeight hideFooter>
-      <MessagesPage conversationId={Number(id?.[0])} />
+      <MessagesPage conversationId={Number(query.id?.[0])} />
     </LayoutDefault>
   );
 };

@@ -8,14 +8,14 @@ export default function useFetchConversations(id) {
   const tokenId = useIdToken();
   const router = useRouter();
   const [conversations, setConversations] = useState([]);
-  const [pagination, setPagination] = useState({ hasMore: false, page: 0 });
+  const [pagination, setPagination] = useState({ page: 0, hasMore: false });
 
   async function fetchConversations(meId, page = 0) {
     const res = await ajaxService.get(Backend.CONVERSATIONS, { page });
     setConversations(state => [...(page === 0 ? [] : state), ...transformConversations(res.data.content, meId)]);
     setPagination({
-      hasMore: !res.data.last,
-      page: res.data.number,
+      page: res.data.page.number,
+      hasMore: res.data.page.number < res.data.page.totalPages - 1,
     });
   }
 
