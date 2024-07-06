@@ -269,7 +269,7 @@ export default {
   //
   // User Area
   //
-  'UserBookingsPage.title': 'My Bookings',
+  'UserBookingsPage.title': 'Trips',
   'UserBookingsList.id': 'ID',
   'UserBookingsList.crew': 'Skipper',
   'UserBookingsList.guests': 'Guests',
