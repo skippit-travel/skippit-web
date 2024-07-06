@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
-import { useSearchFilters } from 'components/public/search/search-hooks';
+import { useSearchFilters } from 'hooks/search-hooks';
 
 export default function useSearchCrew() {
   const filters = useSearchFilters();

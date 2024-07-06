@@ -1,37 +1,26 @@
-import { withAuth } from 'auth';
+import {Permission, withAuth} from 'auth';
 import useI18n from 'i18n/useI18n';
-import { useCallback } from 'react';
-import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
-import useBusinessBookings from 'components/business/booking/useBusinessBookings';
-import BusinessBookingsList from 'components/business/booking/BusinessBookingsList';
-import styled from 'styled-components';
-
-const BookingsSC = styled.div`
-  width: 100%;
-`;
+import useBusinessBookings from 'hooks/booking/useBusinessBookings';
+import BusinessBookingsList from 'components/bookings/list/BusinessBookingsList';
+import styles from 'pages/business/BusinessDashboard.module.css';
 
 const BusinessDashboard = () => {
   const { t } = useI18n();
-  const { bookings, pagination, filter, onFilterChange, updateBookings, loadMore } = useBusinessBookings();
-
-  const onApprove = useCallback(async id => {
-    const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
-    // updateBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
-    updateBookings(state => state.filter(booking => booking.id !== id));
-  }, []);
-
-  const onReject = useCallback(async id => {
-    const res = await ajaxService.put(Backend.BOOKINGS_REJECT(id));
-    // updateBookings(state => state.map((booking) => booking.id === id ? res.data : booking));
-    updateBookings(state => state.filter(booking => booking.id !== id));
-  }, []);
-
+  const {
+    bookings,
+    pagination,
+    filter,
+    onApprove,
+    onReject,
+    onFilterChange,
+    loadMore
+  } = useBusinessBookings();
   return (
     <LayoutDefault isBusinessView>
       <Typography variant="h5" component="h3" gutterBottom>{t('BusinessDashboard.title')}</Typography>
-      <BookingsSC>
+      <div className={styles.container}>
         <BusinessBookingsList
           data={bookings}
           pagination={pagination}
@@ -41,9 +30,9 @@ const BusinessDashboard = () => {
           onApprove={onApprove}
           onReject={onReject}
         />
-      </BookingsSC>
+      </div>
     </LayoutDefault>
   );
 };
 
-export default withAuth(BusinessDashboard);
+export default withAuth(BusinessDashboard, [Permission.BUSINESS]);

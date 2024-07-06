@@ -1,0 +1,22 @@
+@import "src/styles/breakpoints";
+
+.container {
+  padding: var(--space-small);
+  border-radius: var(--border-radius-small);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  display: grid;
+  gap: var(--space-xxsmall);
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    'id bookStatus'
+    'client paymentStatus'
+    'guests amount'
+    'dates dates';
+  @media (min-width: $tablet) {
+    display: flex;
+    gap: var(--space-medium);
+  }
+}
+.container:hover {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0,0,0,.24);
+}

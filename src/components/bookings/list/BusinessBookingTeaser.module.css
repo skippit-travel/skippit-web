@@ -1,0 +1,39 @@
+.statusContainer {
+  position: relative;
+}
+.statusContainer.isMarginLeft {
+  margin-left: auto;
+}
+
+.statusTrigger {
+  font-size: var(--font-size-medium);
+  cursor: pointer;
+}
+.statusTrigger:hover {
+  text-decoration: underline;
+}
+.statusTrigger.primary {
+  color: var(--palette-primary-main);
+}
+.statusTrigger.success {
+  color: var(--palette-success-main);
+}
+.statusTrigger.warning {
+  color: var(--palette-warning-main);
+}
+.statusTrigger.error {
+  color: var(--palette-error-main);
+}
+
+.statusMenu {
+  top: calc(100% + 5px);
+  z-index: 99;
+}
+.statusMenu ul {
+  padding: var(--space-xsmall);
+}
+.statusMenuItem button {
+  display: block;
+  width: 100%;
+  text-align: left;
+}

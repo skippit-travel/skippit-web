@@ -4,16 +4,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import CrewListingTeaser from "../../components/business/CrewListingTeaser";
-import useCrewListings from "../../components/business/profile/useCrewListings";
-import CostModal from "../../components/general/availability/calendar/CostModal";
-import ConversationsHistory from "../../components/messaging/ConversationsHistory";
-import BookingDetails from "../../components/messaging/BookingDetails";
-import BusinessBookingActions from "../../components/messaging/BusinessBookingActions";
-import BusinessProfileTeaser from "../../components/public/product/crew/BusinessProfileTeaser";
-import BusinessProfile from "../../components/public/product/crew/BusinessProfile";
-import StatusSwitch from "../../components/general/StatusSwitch";
-import BookingDetailsContent from "../../components/bookings/details/BookingDetailsContent";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -188,7 +178,7 @@ export default {
   'header.user.menu.dashboard': 'Dashboard',
   'header.user.menu.listings': 'Listings',
   'header.user.menu.messages': 'Messages',
-  'header.user.menu.bookings': 'Bookings',
+  'header.user.menu.trips': 'Trips',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
 
@@ -232,6 +222,8 @@ export default {
   //
   'general.not.found': 'Not Found',
   'general.upload.gallery.add': 'Add Photo',
+  // Pagination
+  'Pagination.more': 'Load More',
 
   //
   // Auth
@@ -284,6 +276,7 @@ export default {
   'UserBookingsList.amount': 'Amount',
   'UserBookingsList.bookStatus': 'Book Status',
   'UserBookingsList.paymentStatus': 'Payment Status',
+  'UserBookingsList.empty': 'Nothing to show',
 
   //
   // Business Area (My Account)

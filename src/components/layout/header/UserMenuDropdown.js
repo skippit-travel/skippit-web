@@ -1,77 +1,38 @@
-import PropTypes from 'prop-types';
 import { useState } from 'react';
+import useI18n from 'i18n/useI18n';
+import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import Link from 'components/general/link/Link';
 import { Menu, MenuItem } from 'components/general/menu';
 import Permission, { PermissionShape } from 'auth/Permission';
 import {
   MenuIcon,
+  SailingIcon,
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,
-  EventNoteIcon,
   AccountCircleIcon,
   EmailOutlinedIcon,
 } from 'components/general/icons';
-import styled from 'styled-components';
+import styles from 'components/layout/header/UserMenuDropdown.module.css';
 
-const TriggerSC = styled.button`
-  background-color: #fff;
-  border: 1px solid #DDDDDD;
-  border-radius: 21px;
-  cursor: pointer;
-  display: flex;
-  padding: 5px 10px;
-  outline: 0;
-`;
-const MenuSC = styled(Menu)`
-  & .MuiPopover-paper {
-    margin-top: 5px;
-  }
-  & .MuiMenuItem-gutters {
-    padding: 0;
-  }
-`;
-const MenuLinkSC = styled(Link)`
-  width: 100%;
-  padding: 0.5em 0.7em;
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  svg {
-    margin-right: 5px;
-  }
-`;
-const LogoutButtonSC = styled.button`
-  width: 100%;
-  padding: 0.5em 0.7em;
-  display: flex;
-  align-items: center;
-  font-size: 1rem;
-  cursor: pointer;
-  svg {
-    margin-right: 5px;
-  }
-`;
-
-const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
+const UserMenuDropdown = ({ authorities = [], onLogout }) => {
+  const { t } = useI18n();
   const [anchorEl, setAnchorEl] = useState(null);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
+  const handleClick = event => setAnchorEl(event.currentTarget);
+  const handleClose = () => setAnchorEl(null);
   return (
     <>
-      <TriggerSC aria-controls="my-account-dropdown" aria-haspopup="true" onClick={handleClick}>
+      <button
+        aria-controls="my-account-dropdown"
+        aria-haspopup="true"
+        onClick={handleClick}
+        className={styles.trigger}
+      >
         <MenuIcon />
         <AccountCircleIcon />
-      </TriggerSC>
-      <MenuSC
+      </button>
+      <Menu
         id="my-account-dropdown"
         anchorOrigin={{
           vertical: 'bottom',
@@ -85,43 +46,44 @@ const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
         keepMounted
         open={Boolean(anchorEl)}
         onClose={handleClose}
+        className={styles.menu}
         disableScrollLock
       >
         {
           authorities.includes(Permission.BUSINESS) && (
             <MenuItem onClick={handleClose}>
-              <MenuLinkSC href={ROUTES.BUSINESS_DASHBOARD}>
+              <Link href={ROUTES.BUSINESS_DASHBOARD} className={styles.menuLink}>
                 <DashboardIcon />
                 {t('header.user.menu.dashboard')}
-              </MenuLinkSC>
+              </Link>
             </MenuItem>
           )
         }
         <MenuItem onClick={handleClose}>
-          <MenuLinkSC href={ROUTES.MESSAGES}>
+          <Link href={ROUTES.MESSAGES} className={styles.menuLink}>
             <EmailOutlinedIcon />
             {t('header.user.menu.messages')}
-          </MenuLinkSC>
+          </Link>
         </MenuItem>
         <MenuItem onClick={handleClose}>
-          <MenuLinkSC href={ROUTES.BOOKINGS}>
-            <EventNoteIcon />
-            {t('header.user.menu.bookings')}
-          </MenuLinkSC>
+          <Link href={ROUTES.TRIPS} className={styles.menuLink}>
+            <SailingIcon />
+            {t('header.user.menu.trips')}
+          </Link>
         </MenuItem>
         <MenuItem onClick={handleClose}>
-          <MenuLinkSC href={ROUTES.SETTINGS}>
+          <Link href={ROUTES.SETTINGS} className={styles.menuLink}>
             <SettingsIcon />
             {t('header.user.menu.settings')}
-          </MenuLinkSC>
+          </Link>
         </MenuItem>
         <MenuItem>
-          <LogoutButtonSC type="button" tabIndex={0} onClick={onLogout}>
+          <button type="button" tabIndex={0} onClick={onLogout} className={styles.logout}>
             <ExitToAppIcon />
             {t('header.user.menu.logout')}
-          </LogoutButtonSC>
+          </button>
         </MenuItem>
-      </MenuSC>
+      </Menu>
     </>
   );
 };
@@ -129,7 +91,6 @@ const UserMenuDropdown = ({ authorities = [], onLogout, t }) => {
 UserMenuDropdown.propTypes = {
   authorities: PropTypes.arrayOf(PermissionShape),
   onLogout: PropTypes.func.isRequired,
-  t: PropTypes.func.isRequired,
 };
 
 export default UserMenuDropdown;

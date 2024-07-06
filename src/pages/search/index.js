@@ -1,12 +1,12 @@
+import qs from 'query-string';
 import useI18n from 'i18n/useI18n';
-import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
-import Button from 'components/general/button/Button';
+import { useRouter } from 'next/router';
+import NoResults from 'components/general/search/NoResults';
+import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
 import useSearchCrew from 'components/public/search/useSearchCrew';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
-import { GridContainerSC, NoResultsSC, NoResultTextSC, PaginationSC, ResultsSC } from 'components/public/search/search-styled';
-import qs from "query-string";
 
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();
@@ -16,43 +16,22 @@ const SearchBusinessAccounts = () => {
   return (
     <SearchLayout>
       {
-        results?.length === 0 && (
-          <NoResultsSC>
-            <NoResultTextSC>
-              {t('public.search.no.result')}
-            </NoResultTextSC>
-          </NoResultsSC>
-        )
+        results?.length === 0 && <NoResults label={t('public.search.no.result')} />
       }
       {
         !!results?.length && (
-          <ResultsSC>
-            <GridContainerSC>
-              {
-                results?.map(item => (
-                  <BusinessProfileTeaser
-                    key={item.id}
-                    account={item}
-                    offer={item.offer}
-                    href={getProfileHref(item.id)}
-                  />
-                ))
-              }
-            </GridContainerSC>
+          <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
             {
-              pagination.hasMore && (
-                <PaginationSC>
-                  <Button
-                    color="primary"
-                    variant="contained"
-                    onClick={loadMore}
-                  >
-                    {t('search.load.more')}
-                  </Button>
-                </PaginationSC>
-              )
+              results?.map(item => (
+                <BusinessProfileTeaser
+                  key={item.id}
+                  account={item}
+                  offer={item.offer}
+                  href={getProfileHref(item.id)}
+                />
+              ))
             }
-          </ResultsSC>
+          </ResultsGrid>
         )
       }
     </SearchLayout>

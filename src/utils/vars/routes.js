@@ -19,7 +19,7 @@ const ROUTES = {
   SETTINGS_COMPANIES_ADD: '/settings/companies/add',
   SETTINGS_PAYOUT: '/settings/payout',
   SETTINGS_PAYOUT_ADD: '/settings/payout/add',
-  BOOKINGS: '/bookings',
+  TRIPS: '/trips',
   MESSAGES: '/messages',
   //
   // Business

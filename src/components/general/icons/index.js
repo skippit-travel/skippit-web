@@ -7,6 +7,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import EventIcon from '@mui/icons-material/Event';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListAltIcon from '@mui/icons-material/ListAlt';
+import SailingIcon from '@mui/icons-material/Sailing';
 import SettingsIcon from '@mui/icons-material/Settings';
 import ExitToAppIcon from '@mui/icons-material/ExitToApp';
 import DashboardIcon from '@mui/icons-material/Dashboard';
@@ -47,6 +48,7 @@ export {
   EventIcon,
   DeleteIcon,
   ListAltIcon,
+  SailingIcon,
   SettingsIcon,
   ExitToAppIcon,
   DashboardIcon,

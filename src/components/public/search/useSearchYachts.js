@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
-import { useSearchFilters } from 'components/public/search/search-hooks';
+import { useSearchFilters } from 'hooks/search-hooks';
 
 export default function useSearchYachts() {
   const filters = useSearchFilters();

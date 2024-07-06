@@ -4,7 +4,7 @@ import { Formik, Form } from 'formik';
 import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { DateRangeField, SelectField } from 'components/general/fields';
-import { useSearch, useSearchOptions, useSearchFilters } from 'components/public/search/search-hooks';
+import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
 import styled from 'styled-components';
 
 const SearchContainerSC = styled.div`

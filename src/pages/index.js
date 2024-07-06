@@ -3,7 +3,7 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import InfoBanners from 'components/layout/infobanners/InfoBanners';
 import LaunchNewsletterClientPage from 'pages/newsletter/launch/client';
 import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
-import { useSearchFilters, useSearchOptions, useSearch } from 'components/public/search/search-hooks';
+import { useSearchFilters, useSearchOptions, useSearch } from 'hooks/search-hooks';
 
 export default function Home() {
   const options = useSearchOptions();

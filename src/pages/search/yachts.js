@@ -1,10 +1,10 @@
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
-import Button from 'components/general/button/Button';
+import NoResults from 'components/general/search/NoResults';
+import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import useSearchYachts from 'components/public/search/useSearchYachts';
-import { GridContainerSC, NoResultsSC, NoResultTextSC, PaginationSC, ResultsSC } from 'components/public/search/search-styled';
 
 const SearchYachtsPage = () => {
   const { t } = useI18n();
@@ -13,42 +13,21 @@ const SearchYachtsPage = () => {
   return (
     <SearchLayout>
       {
-        results?.length === 0 && (
-          <NoResultsSC>
-            <NoResultTextSC>
-              {t('public.search.no.result')}
-            </NoResultTextSC>
-          </NoResultsSC>
-        )
+        results?.length === 0 && <NoResults label={t('public.search.no.result')} />
       }
       {
         !!results?.length && (
-          <ResultsSC>
-            <GridContainerSC>
-              {
-                results?.map(item => (
-                  <YachtTeaser
-                    key={item.id}
-                    yacht={item}
-                    params={router.query}
-                  />
-                ))
-              }
-            </GridContainerSC>
+          <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
             {
-              pagination.hasMore && (
-                <PaginationSC>
-                  <Button
-                    color="primary"
-                    variant="contained"
-                    onClick={loadMore}
-                  >
-                    {t('search.load.more')}
-                  </Button>
-                </PaginationSC>
-              )
+              results?.map(item => (
+                <YachtTeaser
+                  key={item.id}
+                  yacht={item}
+                  params={router.query}
+                />
+              ))
             }
-          </ResultsSC>
+          </ResultsGrid>
         )
       }
     </SearchLayout>

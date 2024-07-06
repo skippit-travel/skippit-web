@@ -1,0 +1,36 @@
+.trigger {
+  background-color: #fff;
+  border: 1px solid #DDDDDD;
+  border-radius: 21px;
+  cursor: pointer;
+  display: flex;
+  padding: 5px 10px;
+  outline: 0;
+}
+.menu :global .MuiPopover-paper {
+  margin-top: 5px;
+}
+.menu :global .MuiMenuItem-gutters {
+  padding: 0;
+}
+.menuLink {
+  width: 100%;
+  padding: 0.5em 0.7em;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.menuLink svg {
+  margin-right: 5px;
+}
+.logout {
+  width: 100%;
+  padding: 0.5em 0.7em;
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.logout svg {
+  margin-right: 5px;
+}

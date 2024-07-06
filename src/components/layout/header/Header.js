@@ -214,7 +214,6 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
               <UserMenuDropdown
                 authorities={authorities}
                 onLogout={logout}
-                t={t}
               />
             )
           }

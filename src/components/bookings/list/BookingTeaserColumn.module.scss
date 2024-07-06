@@ -1,0 +1,37 @@
+@import "src/styles/breakpoints";
+
+.column {
+  width: auto;
+  display: inline-block;
+}
+.id {
+  grid-area: id;
+  justify-self: start;
+  @media (min-width: $tablet) {
+    width: 8%;
+  }
+}
+.client {
+  grid-area: client;
+  justify-self: start;
+}
+.guests {
+  grid-area: guests;
+  justify-self: start;
+}
+.amount {
+  grid-area: amount;
+  justify-self: end;
+}
+.dates {
+  grid-area: dates;
+  justify-self: start;
+}
+.client,
+.guests,
+.amount,
+.dates {
+  @media (min-width: $tablet) {
+    width: 12%;
+  }
+}

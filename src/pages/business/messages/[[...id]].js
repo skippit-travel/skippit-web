@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import { Permission, withAuth } from 'auth';
 import { useParams } from 'next/navigation';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import MessagesPage from 'components/messaging/MessagesPage';
@@ -12,4 +12,4 @@ const BusinessMessagesPage = () => {
   );
 };
 
-export default withAuth(BusinessMessagesPage);
+export default withAuth(BusinessMessagesPage, [Permission.BUSINESS]);

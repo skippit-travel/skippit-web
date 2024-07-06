@@ -1,14 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
 
-export default function useBusinessBookings() {
-  const [filter, setFilter] = useState('pending');
+export default function useUserBookings() {
   const [bookings, setBookings] = useState([]);
   const [pagination, setPagination] = useState({ hasMore: false, page: 0 });
 
-  async function loadPage(quickFilter, page = 0) {
+  async function loadPage(page = 0) {
     const headers = { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone };
-    const res = await ajaxService.get(Backend.BUSINESS_BOOKINGS, { quickFilter, page }, { headers });
+    const res = await ajaxService.get(Backend.USER_BOOKINGS, { page }, { headers });
     setBookings(state => [...(page === 0 ? [] : state), ...res.data.content]);
     setPagination({
       hasMore: !res.data.last,
@@ -17,15 +16,12 @@ export default function useBusinessBookings() {
   }
 
   useEffect(() => {
-    loadPage(filter);
-  }, [filter]);
+    loadPage();
+  }, []);
 
   return {
     bookings,
     pagination,
-    filter,
-    onFilterChange: setFilter,
-    updateBookings: setBookings,
-    loadMore: () => loadPage(filter, pagination.page + 1)
+    loadMore: () => loadPage(pagination.page + 1)
   };
 }
