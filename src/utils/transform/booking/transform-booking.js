@@ -8,7 +8,7 @@ export function transformBooking(booking) {
     ...booking,
     offer: transformOffer(booking.offer),
     crew: transformSkipper(booking.crew),
-    user: transformUser(booking.user),
+    user: transformUser(booking.user, false),
   }
 }
 

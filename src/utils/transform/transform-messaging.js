@@ -10,7 +10,7 @@ export function transformConversation(conversation, meId) {
     updatedAt: conversation.updatedAt,
     // participant1: transformUser(conversation.participant1),
     // participant2: transformUser(conversation.participant2),
-    participant: transformUser(meId !== conversation.participant1.id ? conversation.participant1 : conversation.participant2),
+    participant: transformUser(meId !== conversation.participant1.id ? conversation.participant1 : conversation.participant2, false),
   };
 
   if (conversation.lastMessage) {
@@ -34,7 +34,7 @@ export function transformMessage(message) {
   if (!message) return null;
   return {
     ...message,
-    sender: transformUser(message.sender),
+    sender: transformUser(message.sender, false),
   };
 }
 
