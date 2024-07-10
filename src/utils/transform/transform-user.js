@@ -3,10 +3,11 @@ import { transformImage } from 'utils/transform/transform-image';
 
 export function transformUser(user, showImagePlaceholder = true) {
   if (!user) return null;
+  const imagePlaceholder = showImagePlaceholder ? getUserPlaceholderImage() : undefined;
   return {
     id: user.id,
     name: user.name,
-    photo: transformImage(user.photo, 'Profile') ?? (showImagePlaceholder && getUserPlaceholderImage()),
+    photo: transformImage(user.photo, 'Profile') ?? imagePlaceholder,
   };
 }
 
