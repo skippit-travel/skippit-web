@@ -7,7 +7,7 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
-import useBookDisabled from 'hooks/book/useBookDisabled';
+import useBookEnabled from 'hooks/book/useBookEnabled';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useMemo, useState, useEffect, useCallback } from 'react';
@@ -32,18 +32,23 @@ const BookSkipperPage = () => {
   const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 
   const meInfo = useSkipperMeInfo(router.query.id);
-  const isBookDisabled = useBookDisabled(meInfo);
+  const isBookEnabled = useBookEnabled(!!overview.offer, meInfo);
 
   useEffect(() => {
-    ajaxService.get(Backend.BOOKINGS_OVERVIEW, {
-      crew: router.query.id,
-      from: router.query.from,
-      to: router.query.to,
-    })
-      .then(res => setOverview(transformBookSkipperOverview(res.data)));
+    if (router.query.id && router.query.from && router.query.to) {
+      ajaxService.get(Backend.BOOKINGS_OVERVIEW, {
+        crew: router.query.id,
+        from: router.query.from,
+        to: router.query.to,
+      })
+        .then(res => setOverview(transformBookSkipperOverview(res.data)));
+    }
   }, [router.query]);
 
   const onBook = useCallback(() => {
+    if (!router.query.id || !router.query.from || !router.query.to || !router.query.guests) {
+      return;
+    }
     ajaxService.post(Backend.BOOKINGS, {
       crew: router.query.id,
       from: router.query.from,
@@ -64,18 +69,30 @@ const BookSkipperPage = () => {
       <div className={styles.container}>
         <div className={styles.content}>
           <BookSkipperSection title={t('BookSkipperPage.details.title')}>
-            <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
-              <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
-            </div>
-            <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkOut')}</span>
-              <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
-            </div>
-            <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.guests')}</span>
-              <span className={styles.detailItemValue}>{router.query.guests}</span>
-            </div>
+            {
+              router.query.from && (
+                <div className={styles.detailItem}>
+                  <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
+                  <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
+                </div>
+              )
+            }
+            {
+              router.query.to && (
+                <div className={styles.detailItem}>
+                  <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkOut')}</span>
+                  <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
+                </div>
+              )
+            }
+            {
+              router.query.guests && (
+                <div className={styles.detailItem}>
+                  <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.guests')}</span>
+                  <span className={styles.detailItemValue}>{router.query.guests}</span>
+                </div>
+              )
+            }
           </BookSkipperSection>
           <BookSkipperSection title={t('BookSkipperPage.messageSkipper.title')}>
             <p className={styles.messageDescription}>{t('BookSkipperPage.messageSkipper.description')}</p>
@@ -109,7 +126,7 @@ const BookSkipperPage = () => {
               color="primary"
               variant="contained"
               onClick={onBook}
-              disabled={isBookDisabled}
+              disabled={!isBookEnabled}
               className={styles.submit}
             >
               {t('BookSkipperPage.submit')}

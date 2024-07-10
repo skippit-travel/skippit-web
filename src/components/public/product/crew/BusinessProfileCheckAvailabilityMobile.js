@@ -7,7 +7,7 @@ import Button from 'components/general/button';
 import OfferShape from 'utils/shapes/OfferShape';
 import { format, equalDateNoTime } from 'utils/date';
 import { MeInfoShape } from 'utils/shapes/MeInfoShape';
-import useBookDisabled from 'hooks/book/useBookDisabled';
+import useBookEnabled from 'hooks/book/useBookEnabled';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
@@ -127,7 +127,7 @@ Field.propTypes = {
 const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, meInfo, onBook }) => {
   const { t } = useI18n();
   const router = useRouter();
-  const isBookDisabled = useBookDisabled(meInfo);
+  const isBookEnabled = useBookEnabled(!!offer, meInfo);
   const [isOpen, setIsOpen] = useState(false);
 
   function onBookLocal() {
@@ -178,7 +178,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
         color="primary"
         variant="contained"
         onClick={onBookLocal}
-        disabled={isBookDisabled}
+        disabled={!isBookEnabled}
       >
         {t('BusinessProfileCheckAvailabilityMobile.request')}
       </SubmitButtonSC>
