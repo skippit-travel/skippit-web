@@ -21,6 +21,7 @@ const BookingDetailsContent = ({ user, conversationId, bookingDate, isHighSeason
         <UserImageOrInitial
           name={user.name}
           photo={user.photo}
+          size="large"
         />
         <div className={styles.userDetails}>
           <span className={styles.name}>{user.name}</span>

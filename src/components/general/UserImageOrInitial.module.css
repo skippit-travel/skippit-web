@@ -17,6 +17,16 @@
   color: #fff;
   font-size: var(--font-size-xsmall);
   background: #232323;
+  cursor: default;
+}
+.anonymous.small {
+  font-size: var(--font-size-xsmall);
+}
+.anonymous.medium {
+  font-size: var(--font-size-medium);
+}
+.anonymous.large {
+  font-size: var(--font-size-xlarge);
 }
 .img {
   position: absolute;

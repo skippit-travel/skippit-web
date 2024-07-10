@@ -3,34 +3,48 @@ import PropTypes from 'prop-types';
 import ImageShape from 'utils/shapes/general/ImageShape';
 import styles from 'components/general/UserImageOrInitial.module.css';
 
-const UserImageOrInitial = ({ width = 54, height = 54, name, photo }) => (
-  <div className={styles.photo}>
-    {
-      photo && (
-        <Image
-          width={width}
-          height={height}
-          src={photo.thumbnail}
-          alt={name}
-          className={styles.img}
-        />
-      )
-    }
-    {
-      !photo && (
-        <div className={styles.anonymous}>
-          {name.slice(0, 1)}
-        </div>
-      )
-    }
-  </div>
-);
+const UserImageOrInitial = ({ name, photo, size = 'small' }) => {
+  let width = '38';
+  let height = '38';
+  let sizeClass = styles.small;
+  if (size === 'medium') {
+    width = '48';
+    height = '48';
+    sizeClass = styles.medium;
+  }
+  else if (size === 'large') {
+    width = '54';
+    height = '54';
+    sizeClass = styles.large;
+  }
+  return (
+    <div className={styles.photo}>
+      {
+        photo && (
+          <Image
+            width={width}
+            height={height}
+            src={photo.thumbnail}
+            alt={name}
+            className={styles.img}
+          />
+        )
+      }
+      {
+        !photo && (
+          <span className={`${styles.anonymous} ${sizeClass}`}>
+            {name.slice(0, 1)}
+          </span>
+        )
+      }
+    </div>
+  );
+}
 
 UserImageOrInitial.propTypes = {
-  width: PropTypes.number,
-  height: PropTypes.number,
   name: PropTypes.string.isRequired,
-  photo: ImageShape
+  photo: ImageShape,
+  size: PropTypes.oneOf(['small', 'medium', 'large']),
 };
 
 export default UserImageOrInitial;
