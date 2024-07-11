@@ -105,19 +105,19 @@ const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploa
           displayEmpty
         />
       </ListingSection>
-      <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.profile.tags.title')}
-          description={t('listing.crew.profile.tags.description')}
-        />
-        <SelectWithAllOptionField
-          name="tags"
-          placeholder={t('listing.crew.profile.tags.select')}
-          options={tagsOptions}
-          onChange={setFieldValue}
-          displayEmpty
-        />
-      </ListingSection>
+      {/*<ListingSection>*/}
+      {/*  <ListingQuestion*/}
+      {/*    title={t('listing.crew.profile.tags.title')}*/}
+      {/*    description={t('listing.crew.profile.tags.description')}*/}
+      {/*  />*/}
+      {/*  <SelectWithAllOptionField*/}
+      {/*    name="tags"*/}
+      {/*    placeholder={t('listing.crew.profile.tags.select')}*/}
+      {/*    options={tagsOptions}*/}
+      {/*    onChange={setFieldValue}*/}
+      {/*    displayEmpty*/}
+      {/*  />*/}
+      {/*</ListingSection>*/}
     </>
   )
 };

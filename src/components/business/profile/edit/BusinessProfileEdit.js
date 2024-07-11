@@ -183,32 +183,32 @@ const BusinessProfileEdit = ({
           )
         }
       </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.tags')}
-        editing={editing === 'tags'}
-        onEdit={() => setEditing('tags')}
-        onDone={() => onTagsSubmit(tags)}
-        onCancel={() => {
-          setTags(profile.tags);
-          setEditing(undefined);
-        }}
-      >
-        {
-          editing !== 'tags' && (
-            tags?.map(tag => tag.label).join(', ')
-          )
-        }
-        {
-          editing === 'tags' && (
-            <AutocompleteEdit
-              values={tags}
-              options={commons?.tags}
-              enableAllOption
-              onChange={value => setTags(value)}
-            />
-          )
-        }
-      </EditSection>
+      {/*<EditSection*/}
+      {/*  title={t('business.listing.profile.edit.tags')}*/}
+      {/*  editing={editing === 'tags'}*/}
+      {/*  onEdit={() => setEditing('tags')}*/}
+      {/*  onDone={() => onTagsSubmit(tags)}*/}
+      {/*  onCancel={() => {*/}
+      {/*    setTags(profile.tags);*/}
+      {/*    setEditing(undefined);*/}
+      {/*  }}*/}
+      {/*>*/}
+      {/*  {*/}
+      {/*    editing !== 'tags' && (*/}
+      {/*      tags?.map(tag => tag.label).join(', ')*/}
+      {/*    )*/}
+      {/*  }*/}
+      {/*  {*/}
+      {/*    editing === 'tags' && (*/}
+      {/*      <AutocompleteEdit*/}
+      {/*        values={tags}*/}
+      {/*        options={commons?.tags}*/}
+      {/*        enableAllOption*/}
+      {/*        onChange={value => setTags(value)}*/}
+      {/*      />*/}
+      {/*    )*/}
+      {/*  }*/}
+      {/*</EditSection>*/}
       <EditSection
         title={t('business.listing.profile.edit.phone')}
         editing={editing === 'phone'}
