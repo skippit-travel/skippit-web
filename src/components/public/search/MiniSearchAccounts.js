@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { useRef, useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
+import { isBefore } from 'utils/date';
 import { Formik, Form, Field } from 'formik';
 import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
@@ -129,7 +130,9 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
 
   useEffect(() => {
     if (dates.from && dates.to && !locationValue) {
-      locationRef.current.focus();
+      if (isBefore(dates.from, dates.to)) {
+        locationRef.current.focus();
+      }
     }
     else if (dates.from && dates.to && locationValue && !licenceValue) {
       licenceRef.current.focus();

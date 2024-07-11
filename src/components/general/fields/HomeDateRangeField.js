@@ -14,16 +14,11 @@ const FormikDateRange = ({ startName, endName, field, form, setValues, ...props 
       endName={endName}
       value={[valueStart, valueEnd]}
       onChange={([startValue, endValue]) => {
-        if (startValue) {
-          form.setFieldTouched(startName, true);
-          form.setFieldValue(startName, startValue);
-          setValues(state => ({ ...state, from: startValue}));
-        }
-        if (endValue) {
-          form.setFieldTouched(endName, true);
-          form.setFieldValue(endName, endValue);
-          setValues(state => ({ ...state, to: endValue}));
-        }
+        form.setFieldTouched(startName, true);
+        form.setFieldTouched(endName, true);
+        form.setFieldValue(startName, startValue);
+        form.setFieldValue(endName, endValue);
+        setValues({ from: startValue, to: endValue });
       }}
     />
   );
