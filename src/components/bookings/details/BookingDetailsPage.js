@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 import BookingDetailsSide from 'components/bookings/details/BookingDetailsSide';
 import BookingDetailsContent from 'components/bookings/details/BookingDetailsContent';
-import styles from 'components/bookings/details/BookingDetailsPage.module.css';
+import styles from 'components/bookings/details/BookingDetailsPage.module.scss';
 
 const BookingDetailsPage = ({ apiPath }) => {
   const { id } = useParams();
