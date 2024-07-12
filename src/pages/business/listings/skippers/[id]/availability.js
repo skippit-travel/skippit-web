@@ -54,8 +54,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   useEffect(() => {
     async function fetchData() {
-      const headers = { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone };
-      const res = await ajaxService.get(Backend.BUSINESS_AVAILABILITY(id), null, { headers });
+      const res = await ajaxService.get(Backend.BUSINESS_AVAILABILITY(id), null);
       if (isMounted.current) {
         // setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
         setAvailabilityDates(transformAvailabilityDates(res.data.dates))

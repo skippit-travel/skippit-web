@@ -7,8 +7,7 @@ export default function useBusinessBookings() {
   const [pagination, setPagination] = useState({ page: 0, hasMore: false });
 
   async function loadPage(quickFilter, page = 0) {
-    const headers = { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone };
-    const res = await ajaxService.get(Backend.BUSINESS_BOOKINGS, { quickFilter, page }, { headers });
+    const res = await ajaxService.get(Backend.BUSINESS_BOOKINGS, { quickFilter, page });
     setBookings(state => [...(page === 0 ? [] : state), ...res.data.content]);
     setPagination({
       page: res.data.page.number,
