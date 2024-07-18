@@ -1,14 +1,14 @@
-import { useRef, useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
-import useUpload from 'hooks/file/useUpload';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
+import { useRouter } from 'next/router';
+import useUpload from 'hooks/file/useUpload';
+import { Backend, ajaxService } from 'actions';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
 import { transformImage } from 'utils/transform/transform-image';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import transformCommons from 'utils/transform/commons/transform-commons';
 import { CrewInitialValues, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
@@ -51,6 +51,7 @@ export default function useCrewListing(id, getIds = true) {
 
   const onDeleteUserPhoto = useCallback(
     setFieldValue => () => {
+      if (!crew?.userPhoto?.id) return;
       onDelete(crew?.userPhoto?.id).then(() => setFieldValue('userPhoto', undefined));
     },
     [crew?.userPhoto?.id, onDelete]
@@ -61,6 +62,8 @@ export default function useCrewListing(id, getIds = true) {
   //
   const onAddQualification = useCallback(
     setFieldValue => async values => {
+      if (!id) return;
+
       const config = {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -86,9 +89,10 @@ export default function useCrewListing(id, getIds = true) {
   //
   const draftSave = useCallback(
     values => {
+      if (!id) return;
       return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
         if (isMounted.current) {
-          setCrew(state => ({ ...state, ...values, id: res.data.values.id }));
+          setCrew(state => ({ ...state, ...values }));
           setErrors(transformListingErrors(res.data.errors, 'crew'));
         }
       });
@@ -101,6 +105,7 @@ export default function useCrewListing(id, getIds = true) {
   //
   const submit = useCallback(
     async values => {
+      if (!id) return;
       try {
         const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
         if (isMounted.current) {
@@ -129,6 +134,8 @@ export default function useCrewListing(id, getIds = true) {
   //
   const onUploadIdentityCard = useCallback(
     async values => {
+      if (!id) return;
+
       const _identityCardErrors = validateIdentityCard(values);
       if (Object.keys(_identityCardErrors).length) {
         setIdentityCardErrors(_identityCardErrors);
@@ -168,10 +175,12 @@ export default function useCrewListing(id, getIds = true) {
   useEffect(() => {
     ajaxService.get(Backend.COMMONS).then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.SETTINGS_COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));
-    ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
-      res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
-      res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));
-    });
+    if (id) {
+      ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
+        res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
+        res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));
+      });
+    }
     return () => {
       isMounted.current = false;
     };

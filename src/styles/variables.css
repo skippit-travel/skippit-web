@@ -19,6 +19,7 @@
   --palette-success-dark: #1b5e20;
   --palette-background-default: #fff;
   --palette-background-aside: rgb(247, 247, 247);
+  --palette-background-aside-hover: #eaeaea;
   --palette-rating-score: #FFB400;
   --palette-rating-total-reviews: #858585;
 
@@ -48,6 +49,7 @@
   --space-xsmall: calc(0.2vw + 10px);
   --space-xxsmall: 10px;
   --space-xxxsmall: 5px;
+  --space-external: var(--space-small);
 
   /* Border */
   --border-color-light: #EBEBEB;

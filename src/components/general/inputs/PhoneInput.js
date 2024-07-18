@@ -3,6 +3,7 @@ import ReactPhoneInput from 'react-phone-input-2';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import 'react-phone-input-2/lib/material.css';
+import styles from 'components/general/inputs/PhoneInput.module.css';
 
 const PhoneInput = ({
   name,
@@ -15,7 +16,7 @@ const PhoneInput = ({
   onBlur = () => {},
   onChange = () => {},
   isValid = () => true,
-  className = ''
+  className = '',
 }) => (
   <FormControl error={!!error} className={className}>
     <ReactPhoneInput
@@ -30,7 +31,7 @@ const PhoneInput = ({
       inputStyle={{ width: '100%' }}
       isValid={isValid}
     />
-    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
+    {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
   </FormControl>
 );
 

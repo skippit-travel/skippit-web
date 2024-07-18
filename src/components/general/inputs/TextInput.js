@@ -3,18 +3,15 @@ import Input from '@mui/material/OutlinedInput';
 import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
+import styles from 'components/general/inputs/TextInput.module.css';
 
-const TextInput = ({
-  type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className,
-}) => (
+const TextInput = ({ type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className }) => (
   <FormControl error={!!error} className={className}>
-    {
-      label && (
-        <InputLabel htmlFor={name} variant={variant}>
-          {label}
-        </InputLabel>
-      )
-    }
+    {label && (
+      <InputLabel htmlFor={name} variant={variant}>
+        {label}
+      </InputLabel>
+    )}
     <Input
       type={type}
       name={name}
@@ -30,8 +27,8 @@ const TextInput = ({
         maxLength,
       }}
     />
-    { maxLength && <FormHelperText error={false}>{`${value.length}/${maxLength}`}</FormHelperText> }
-    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
+    {maxLength && <FormHelperText error={false} className={styles.error}>{`${value.length}/${maxLength}`}</FormHelperText>}
+    {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
   </FormControl>
 );
 

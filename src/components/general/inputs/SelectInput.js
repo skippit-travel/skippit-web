@@ -65,11 +65,7 @@ const SelectInput = ({
         </MenuItem>
       ))}
     </Select>
-    {error && (
-      <FormHelperText id="component-error-text" className={styles.error}>
-        {error}
-      </FormHelperText>
-    )}
+    {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
   </FormControl>
 );
 

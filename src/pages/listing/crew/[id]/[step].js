@@ -12,19 +12,14 @@ import useCrewListing from 'components/business/profile/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
 import CrewListingLicence from 'components/business/profile/CrewListingLicence';
-import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
-
-function initializeTouched(errors = {}) {
-  const touched = {};
-  Object.keys(errors).forEach(key => (touched[key] = true));
-  return touched;
-}
+import { getValidate, getSkipperListingSteps, initializeTouched } from 'utils/helpers/listing/crew-helpers';
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();
   const { id } = useRouter().query;
+  const skipperId = Number(id);
   const { onUpload, onDelete } = useUpload();
   // prettier-ignore
   const {
@@ -38,10 +33,10 @@ const BusinessProfileListingPage = () => {
     draftSave,
     submit,
     identityCard
-  } = useCrewListing(id);
+  } = useCrewListing(skipperId);
   const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
   const { steps, currentStep, onDraftSave, onSubmit } = useListing({
-    steps: getSkipperListingSteps(id),
+    steps: getSkipperListingSteps(skipperId),
     draftSave,
     submit,
   });
@@ -57,8 +52,8 @@ const BusinessProfileListingPage = () => {
       {({ values, touched, setFieldValue }) => (
         <ListingFormSC>
           <LayoutListingWizard
-            tabTitle={t(`listing.crew.title.${currentStep}`)}
-            headerTitle={t(steps[currentStep]?.label)}
+            tabTitle={currentStep ? t(`listing.crew.title.${currentStep}`) : t('listing.crew.title')}
+            headerTitle={currentStep ? t(steps[currentStep]?.label) : undefined}
             errors={errors}
             steps={steps}
             currentStep={currentStep}
@@ -69,7 +64,7 @@ const BusinessProfileListingPage = () => {
             {currentStep === CrewStep.STEP_1 && <CrewListingPersonalDetails languagesOptions={commons.languages} />}
             {currentStep === CrewStep.STEP_2 && (
               <CrewListingProfile
-                skipperId={values.id}
+                skipperId={skipperId ?? null}
                 areaGroupsOptions={commons.areaGroups}
                 tagsOptions={commons.tags}
                 onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}

@@ -339,6 +339,7 @@ export default {
   //
   // Crew Listing
   //
+  'listing.crew.title': 'Listing',
   'listing.crew.title.STEP_1': 'Listing | Personal Details',
   'listing.crew.title.STEP_2': 'Listing | Profile',
   'listing.crew.title.STEP_3': 'Listing | Licence',
@@ -363,7 +364,8 @@ export default {
   'listing.crew.personal.phone.title': 'Mobile number',
   'listing.crew.personal.phone.description':
     'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
-  'listing.crew.STEP_1.phone.value.null': 'Phone is required',
+  'listing.crew.STEP_1.phone.null': 'Phone is required',
+  'listing.crew.STEP_1.phone.invalid': 'Phone is wrong',
   'listing.crew.personal.language.title': 'What languages do you speak?',
   'listing.crew.personal.language.description':
     'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',

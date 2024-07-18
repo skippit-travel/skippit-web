@@ -1,0 +1,26 @@
+.navItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xsmall) var(--space-external);
+  text-decoration: none;
+  border: none;
+  outline: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1em;
+}
+.navItem:hover {
+  background: var(--palette-background-aside-hover);
+}
+.navItem.active {
+  border-right: 4px solid #333;
+  background: var(--palette-background-aside-hover);
+}
+.checkIcon {
+  color: var(--palette-secondary-main);
+}
+.errorIcon {
+  color: var(--palette-error-main);
+}

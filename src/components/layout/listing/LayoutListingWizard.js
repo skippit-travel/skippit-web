@@ -10,16 +10,18 @@ const ContainerSc = styled.div`
   display: grid;
   grid-template-columns: 250px 1fr;
   grid-template-rows: auto 1fr auto;
-  grid-template-areas: 
-          'aside header'
-          'aside main'
-          'aside footer';
+  grid-template-areas:
+    'aside header'
+    'aside main'
+    'aside footer';
   height: 100vh;
-  
-  ${({ $isAsideHidden }) => $isAsideHidden && `
+
+  ${({ $isAsideHidden }) =>
+    $isAsideHidden &&
+    `
     grid-template-columns: 0 1fr;
   `}
-  ${(props) => props.theme.media.desktop`
+  ${props => props.theme.media.desktop`
     grid-template-columns: 300px 1fr;
   `}
 `;
@@ -28,10 +30,12 @@ const AsideSC = styled.aside`
   padding-bottom: ${props => props.theme.space.external};
   background: ${props => props.theme.palette.background.aside};
   box-shadow: rgba(0, 0, 0, 0.05) -4px 0px 20px inset;
-  ${({ $isAsideHidden }) => $isAsideHidden && `
+  ${({ $isAsideHidden }) =>
+    $isAsideHidden &&
+    `
     margin-left: -300px;
   `}
-  ${(props) => props.theme.media.desktop`
+  ${props => props.theme.media.desktop`
     margin-left: 0;
   `}
 `;
@@ -44,7 +48,7 @@ const AsideHeaderSC = styled.header`
 const FooterSC = styled.footer`
   grid-area: footer;
   padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.external};
-  border-top: 2px solid #EBEBEB;
+  border-top: 2px solid #ebebeb;
   background: rgb(254, 254, 254);
 `;
 const HeaderSC = styled.header`
@@ -78,7 +82,7 @@ const BurgerButton = styled.button`
   cursor: pointer;
   padding: 4px 6px;
   margin-right: 1em;
-  ${(props) => props.theme.media.desktop`
+  ${props => props.theme.media.desktop`
     display: none;
   `}
   &:active, &:focus {
@@ -87,7 +91,17 @@ const BurgerButton = styled.button`
   }
 `;
 
-const LayoutListingWizard = ({ tabTitle, headerTitle = '', errors, steps, currentStep, lastVisitedStep, onSaveExit = undefined, onDraftSave, children }) => {
+const LayoutListingWizard = ({
+  tabTitle,
+  headerTitle = '',
+  errors,
+  steps,
+  currentStep,
+  lastVisitedStep,
+  onSaveExit = undefined,
+  onDraftSave,
+  children,
+}) => {
   const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
     <ContainerSc $isAsideHidden={isAsideHidden}>
@@ -101,13 +115,7 @@ const LayoutListingWizard = ({ tabTitle, headerTitle = '', errors, steps, curren
         <AsideHeaderSC>
           <span>Logo</span>
         </AsideHeaderSC>
-        <ListingNav
-          steps={steps}
-          currentStep={currentStep}
-          lastVisitedStep={lastVisitedStep}
-          errors={errors}
-          onSubmit={onDraftSave}
-        />
+        <ListingNav steps={steps} currentStep={currentStep} lastVisitedStep={lastVisitedStep} errors={errors} onSubmit={onDraftSave} />
       </AsideSC>
       <HeaderSC>
         <BurgerButton type="button" onClick={() => setIsAsideHidden(!isAsideHidden)}>
@@ -116,15 +124,12 @@ const LayoutListingWizard = ({ tabTitle, headerTitle = '', errors, steps, curren
         {headerTitle}
       </HeaderSC>
       <MainSc onClick={() => setIsAsideHidden(true)}>
-        <CenterSC>
-          {children}
-        </CenterSC>
+        <CenterSC>{children}</CenterSC>
       </MainSc>
       <FooterSC>
         <ListingButtons
-          back={steps[currentStep].back}
-          next={steps[currentStep].next}
-          isLastStep={steps[currentStep].isLast}
+          isFirstStep={steps[currentStep]?.isFirst}
+          isLastStep={steps[currentStep]?.isLast}
           onSubmit={onDraftSave}
           onSaveExit={onSaveExit}
         />
@@ -138,7 +143,7 @@ LayoutListingWizard.propTypes = {
   headerTitle: PropTypes.string,
   errors: PropTypes.object,
   steps: PropTypes.object.isRequired,
-  currentStep: PropTypes.string.isRequired,
+  currentStep: PropTypes.string,
   lastVisitedStep: PropTypes.string.isRequired,
   onSaveExit: PropTypes.func,
   onDraftSave: PropTypes.func.isRequired,

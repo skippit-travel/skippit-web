@@ -1,0 +1,14 @@
+.buttons {
+  display: flex;
+  justify-content: space-between;
+}
+.buttonsLeft {
+  display: flex;
+  gap: var(--space-small);
+  justify-content: flex-start;
+}
+.buttonsRight {
+  display: flex;
+  gap: var(--space-small);
+  justify-content: flex-end;
+}

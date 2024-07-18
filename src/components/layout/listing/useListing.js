@@ -6,25 +6,18 @@ function getLastVisitedStep(steps, currentLastVisitedStep, currentStep, redirect
   let lastVisitedStep;
 
   if (redirectStep) {
-    lastVisitedStep = Object.keys(steps).filter(
-      stepKey => steps[stepKey].path === steps[redirectStep].back
-    )[0];
+    lastVisitedStep = Object.keys(steps).filter(stepKey => steps[stepKey].path === steps[redirectStep].back)[0];
   } else {
     lastVisitedStep = currentStep;
   }
 
-  return steps[lastVisitedStep]?.order > (steps[currentLastVisitedStep]?.order ?? 0)
-    ? lastVisitedStep
-    : currentLastVisitedStep;
+  return steps[lastVisitedStep]?.order > (steps[currentLastVisitedStep]?.order ?? 0) ? lastVisitedStep : currentLastVisitedStep;
 }
 
 export default function useListing({ steps, draftSave, submit }) {
   const router = useRouter();
   const { authorities } = useAuthenticated();
-  const currentStep = useMemo(
-    () => Object.keys(steps).filter(stepKey => steps[stepKey].path === router.asPath)[0],
-    [steps, router.asPath]
-  );
+  const currentStep = useMemo(() => Object.keys(steps).filter(stepKey => steps[stepKey].path === router.asPath)[0], [steps, router.asPath]);
 
   //
   // Draft save

@@ -70,6 +70,12 @@ export const CrewInitialValues = {
   company: CompanyEmpty,
 };
 
+export function initializeTouched(errors = {}) {
+  const touched = {};
+  Object.keys(errors).forEach(key => (touched[key] = true));
+  return touched;
+}
+
 export function getValidate(step) {
   if (CrewStep.STEP_1 === step) {
     return values => {
@@ -78,7 +84,11 @@ export function getValidate(step) {
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
       if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
       else if (!isAdult(values.birthday)) errors['birthday'] = 'listing.crew.STEP_1.birthday.not.adult';
-      if (!values['phone.value']) errors['phone.value'] = 'listing.crew.STEP_1.phone.null';
+      if (!values['phone']?.['rawValue']) {
+        errors['phone'] = {
+          value: 'listing.crew.STEP_1.phone.null',
+        };
+      }
       if (!values.languages.length) errors['languages'] = 'listing.crew.STEP_1.languages.null';
       return errors;
     };

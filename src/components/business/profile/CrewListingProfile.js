@@ -31,6 +31,7 @@ const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploa
 
   const onDropImage = useCallback(
     (acceptedFiles, rejectedFiles, event) => {
+      if (!skipperId) return;
       return onUpload({
         owner: skipperId,
         uploadType: UploadType.GALLERY,
