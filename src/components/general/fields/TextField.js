@@ -2,27 +2,22 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { Field, getIn } from 'formik';
 import TextFieldMUI from '@mui/material/TextField';
-import styled from 'styled-components';
+import styles from 'components/general/fields/TextField.module.css';
 
-const TextFieldSC = styled(TextFieldMUI)`
-  .Mui-error {
-    margin-left: 0;
-  }
-`;
-
-const FormikText = ({ field, form: { touched, errors }, noborder = 'false', ...props }) => {
+const FormikText = ({ field, form: { touched, errors }, noborder = 'false', className, ...props }) => {
   const { t } = useI18n();
-  const error = (getIn(touched, field.name) && getIn(errors, field.name));
+  const error = getIn(touched, field.name) && getIn(errors, field.name);
   return (
-    <TextFieldSC
+    <TextFieldMUI
       {...field}
       {...props}
       error={!!error}
       helperText={error ? t(error) : undefined}
       inputProps={{
-        variant: "outlined"
+        variant: 'outlined',
       }}
       noborder={noborder}
+      className={`${styles.root} ${className}`}
     />
   );
 };
@@ -33,8 +28,6 @@ FormikText.propTypes = {
   noborder: PropTypes.string,
 };
 
-const TextField = props => (
-  <Field component={FormikText} {...props} />
-);
+const TextField = props => <Field component={FormikText} {...props} />;
 
 export default TextField;

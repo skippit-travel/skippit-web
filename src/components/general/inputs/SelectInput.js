@@ -7,14 +7,7 @@ import Checkbox from '@mui/material/Checkbox';
 import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
-import styled from 'styled-components';
-
-const SelectSC = styled(Select)`
-    background-color: #fff;
-`;
-const PlaceholderSC = styled.em`
-    color: ${({ theme }) => theme.palette.primary.light};
-`;
+import styles from 'components/general/inputs/SelectInput.module.css';
 
 const SelectInput = ({
   id,
@@ -34,17 +27,9 @@ const SelectInput = ({
   style,
   className = '',
 }) => (
-  <FormControl
-    variant={variant}
-    error={!!error}
-    className={className}
-    style={style}
-    fullWidth
-  >
-    {
-      label && <InputLabel htmlFor={name}>{label}</InputLabel>
-    }
-    <SelectSC
+  <FormControl variant={variant} error={!!error} className={className} style={style} fullWidth>
+    {label && <InputLabel htmlFor={name}>{label}</InputLabel>}
+    <Select
       label={label}
       value={value}
       onBlur={onBlur}
@@ -55,46 +40,36 @@ const SelectInput = ({
         PaperProps: { style: { maxHeight: 400 } },
       }}
       displayEmpty={displayEmpty}
+      className={styles.select}
       renderValue={
         !multiple
           ? undefined
-          : (
-            selected => {
+          : selected => {
               if (selected.length === 0 && placeholder) {
-                return (
-                  <PlaceholderSC>{placeholder}</PlaceholderSC>
-                );
+                return <em className={styles.placeholder}>{placeholder}</em>;
               }
               return (
-                <div>
-                  {
-                    selected.map(selectValue => (
-                      <Chip
-                        key={selectValue}
-                        label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
-                        variant="outlined"
-                      />
-                    ))
-                  }
+                <div className={styles.selected}>
+                  {selected.map(selectValue => (
+                    <Chip key={selectValue} label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]} variant="outlined" />
+                  ))}
                 </div>
               );
             }
-          )
       }
     >
-      {
-        options.map(option => (
-          <MenuItem
-            key={option[valueProp]}
-            value={option[valueProp]}
-          >
-            { multiple && <Checkbox checked={value.includes(option[valueProp])} /> }
-            {option[labelProp]}
-          </MenuItem>
-        ))
-      }
-    </SelectSC>
-    { error && <FormHelperText id="component-error-text">{error}</FormHelperText> }
+      {options.map(option => (
+        <MenuItem key={option[valueProp]} value={option[valueProp]}>
+          {multiple && <Checkbox checked={value.includes(option[valueProp])} />}
+          {option[labelProp]}
+        </MenuItem>
+      ))}
+    </Select>
+    {error && (
+      <FormHelperText id="component-error-text" className={styles.error}>
+        {error}
+      </FormHelperText>
+    )}
   </FormControl>
 );
 

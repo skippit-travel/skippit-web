@@ -1,4 +1,7 @@
+import Tag from 'utils/vars/commons/Tag';
 import Status from 'utils/vars/commons/Status';
+import Country from 'utils/vars/commons/Country';
+import Language from 'utils/vars/commons/Language';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
@@ -7,7 +10,6 @@ import MessageStatus from 'utils/vars/messaging/MessageStatus';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
-
   //
   // Commons
   //
@@ -34,6 +36,16 @@ export default {
   [Status.DRAFT]: 'Draft',
   [Status.ACTIVE]: 'Active',
   [Status.HIDDEN]: 'Hidden',
+  // Tags
+  [Tag.PARTY]: 'Party',
+  [Tag.RELAX]: 'Relax',
+  [Tag.ADVENTURE]: 'Adventure',
+  [Tag.NIGHT_SAILING]: 'Night Sailing',
+  // Countries
+  [Country.GREECE]: 'Greece',
+  // Languages
+  [Language.ENGLISH]: 'English',
+  [Language.GREEK]: 'Greek',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
@@ -309,9 +321,9 @@ export default {
 
   // Business Listings
   'business.listings.title': 'Listings',
-  [`useCrewListings.${Status.ACTIVE}.message`]:'Are you sure you want to make this listing online?',
-  [`useCrewListings.${Status.HIDDEN}.message`]:'Are you sure you want to hide this listing?',
-  'useCrewListings.delete.message':'Are you sure you want to delete this listing?',
+  [`useCrewListings.${Status.ACTIVE}.message`]: 'Are you sure you want to make this listing online?',
+  [`useCrewListings.${Status.HIDDEN}.message`]: 'Are you sure you want to hide this listing?',
+  'useCrewListings.delete.message': 'Are you sure you want to delete this listing?',
   'useCrewListings.confirm': 'Confirm',
   'useCrewListings.cancel': 'Cancel',
   'CrewListingTeaser.user-photo-alt': 'Profile',
@@ -346,12 +358,15 @@ export default {
   'listing.crew.personal.displayName': 'Display name on public profile:',
   'listing.crew.personal.dob.title': 'Date of birth',
   'listing.crew.personal.dob.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
-  'listing.crew.STEP_1.birthday.not.adult': 'Date of birth is required',
+  'listing.crew.STEP_1.birthday.null': 'Date of birth is required',
+  'listing.crew.STEP_1.birthday.not.adult': 'You should be at least 18 years old',
   'listing.crew.personal.phone.title': 'Mobile number',
-  'listing.crew.personal.phone.description': 'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
+  'listing.crew.personal.phone.description':
+    'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
   'listing.crew.STEP_1.phone.value.null': 'Phone is required',
   'listing.crew.personal.language.title': 'What languages do you speak?',
-  'listing.crew.personal.language.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'listing.crew.personal.language.description':
+    'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
   'listing.crew.personal.language.select': 'Select language',
   'listing.crew.STEP_1.languages.null': 'Language is required',
 
@@ -360,30 +375,38 @@ export default {
   'listing.crew.profile.image.description': 'Upload a clear picture of yourself.',
   'listing.crew.STEP_2.userPhoto.null': 'The profile photo is required',
   'listing.crew.profile.bio.title': 'Tell us about yourself',
-  'listing.crew.profile.bio.description': 'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
-  'listing.crew.profile.bio.placeholder': 'Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
+  'listing.crew.profile.bio.description':
+    'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
+  'listing.crew.profile.bio.placeholder':
+    "Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
   'listing.crew.STEP_2.bio.null': 'A short description of yourself is required',
   'listing.crew.profile.gallery.title': 'Upload your gallery photos',
-  'listing.crew.profile.gallery.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
+  'listing.crew.profile.gallery.description':
+    'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'listing.crew.STEP_2.galleryPhotos.null': 'Upload at least one photo',
   'listing.crew.profile.working-area.title': 'Working areas',
-  'listing.crew.profile.working-area.description': 'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
+  'listing.crew.profile.working-area.description':
+    'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
   'listing.crew.profile.working-area.select': 'Select working areas',
   'listing.crew.STEP_2.areaGroups.null': 'Working areas is required',
   'listing.crew.profile.tags.title': 'What do you like to do?',
-  'listing.crew.profile.tags.description': 'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
+  'listing.crew.profile.tags.description':
+    'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
   'listing.crew.profile.tags.select': 'Select tags',
   'listing.crew.STEP_2.tags.null': 'Tags are required',
 
   // Licence Step
   'listing.crew.licence.type.title': 'Licence Type',
-  'listing.crew.licence.type.description': 'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
+  'listing.crew.licence.type.description':
+    'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
   'listing.crew.STEP_3.licenceTypes.null': 'Please select your licence type',
   'listing.crew.licence.qualifications.title': 'Licences & Qualifications',
-  'listing.crew.licence.qualifications.description': 'Select all the qualifications you have from the list below. If your licence is not listed choose the “other” option and fill out the name manually, you can keep it short if the name of the licence is too long. The qualifications you have selected must prove that you can navigate the types you selected on the previous step. If you hold any qualification like “first aid” add them on the “add qualification option”.',
+  'listing.crew.licence.qualifications.description':
+    'Select all the qualifications you have from the list below. If your licence is not listed choose the “other” option and fill out the name manually, you can keep it short if the name of the licence is too long. The qualifications you have selected must prove that you can navigate the types you selected on the previous step. If you hold any qualification like “first aid” add them on the “add qualification option”.',
   'listing.crew.STEP_3.qualifications.null': 'At least one qualification is required',
   'listing.crew.licence.photos.title': 'Licence photos',
-  'listing.crew.licence.photos.description': 'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
+  'listing.crew.licence.photos.description':
+    'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
   'listing.crew.licence.add-licence': 'Add Licence',
   'listing.crew.licence.add-licence-form.select': 'Licence',
   'listing.crew.licence.add-licence-form.other': 'Custom licence title',
@@ -406,7 +429,8 @@ export default {
   'listing.crew.company.new.button': 'Add new company',
   'listing.crew.company.new.title': 'Adding new company',
   'listing.crew.company.name.title': 'Company Name',
-  'listing.crew.company.name.description': 'Please enter in registered name the official name of the company. In the brand name enter how you would like the name to be displayed on the website',
+  'listing.crew.company.name.description':
+    'Please enter in registered name the official name of the company. In the brand name enter how you would like the name to be displayed on the website',
   'listing.crew.company.registeredName': 'Registered name',
   'listing.crew.company.brandName': 'Brand name',
   'listing.crew.company.location.title': 'Location details',
@@ -452,34 +476,44 @@ export default {
   'listing.crew.identity.card.extensions': 'JPG or PNG',
 
   'business.listing.profile.licence.type.title': 'Licence Type',
-  'business.listing.profile.licence.type.description': 'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
+  'business.listing.profile.licence.type.description':
+    'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
   'business.listing.profile.licence.qualifications.title': 'Licences & Qualifications',
-  'business.listing.profile.licence.qualifications.description': 'Select all the qualifications you have from the list below. If your licence is not listed choose the “other” option and fill out the name manually, you can keep it short if the name of the licence is too long. The qualifications you have selected must prove that you can navigate the types you selected on the previous step. If you hold any qualification like “first aid” add them on the “add qualification option”.',
+  'business.listing.profile.licence.qualifications.description':
+    'Select all the qualifications you have from the list below. If your licence is not listed choose the “other” option and fill out the name manually, you can keep it short if the name of the licence is too long. The qualifications you have selected must prove that you can navigate the types you selected on the previous step. If you hold any qualification like “first aid” add them on the “add qualification option”.',
   'business.listing.profile.licence.photos.title': 'Licence photos',
-  'business.listing.profile.licence.photos.description': 'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
+  'business.listing.profile.licence.photos.description':
+    'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
   'business.listing.profile.licence.add-licence': 'Add Licence',
   'business.listing.profile.licence.add-licence-form.select': 'Licence',
   'business.listing.profile.licence.add-licence-form.other': 'Custom licence title',
   'business.listing.profile.licence.add-qualification': 'Add Qualification',
   'business.listing.profile.licence.add-qualification.field': 'Qualification',
   'business.listing.profile.basics.bio.title': 'Tell us about yourself',
-  'business.listing.profile.basics.bio.description': 'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
-  'business.listing.profile.basics.bio.placeholder': 'Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.',
+  'business.listing.profile.basics.bio.description':
+    'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
+  'business.listing.profile.basics.bio.placeholder':
+    "Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
   'business.listing.profile.basics.phone.title': 'Phone number',
-  'business.listing.profile.basics.phone.description': 'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
+  'business.listing.profile.basics.phone.description':
+    'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
   'business.listing.profile.basics.birth.title': 'Date of birth',
   'business.listing.profile.basics.birth.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
   'business.listing.profile.details.language.title': 'What languages do you speak?',
-  'business.listing.profile.details.language.description': 'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
+  'business.listing.profile.details.language.description':
+    'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
   'business.listing.profile.details.language.select': 'Select language',
   'business.listing.profile.details.working-area.title': 'Working areas',
-  'business.listing.profile.details.working-area.description': 'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
+  'business.listing.profile.details.working-area.description':
+    'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
   'business.listing.profile.details.working-area.select': 'Select working areas',
   'business.listing.profile.details.tags.title': 'What do you like to do?',
-  'business.listing.profile.details.tags.description': 'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
+  'business.listing.profile.details.tags.description':
+    'Select emotions and characteristics that describe you and your trip styles. We always try to find the perfect match and your selections will help our customers find the ideal Skipper for their adventure.',
   'business.listing.profile.details.tags.select': 'Select tags',
   'business.listing.profile.photos.title': 'Upload your gallery photos',
-  'business.listing.profile.photos.description': 'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
+  'business.listing.profile.photos.description':
+    'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'business.listing.profile.back': 'Back',
   'business.listing.profile.save.exit': 'Save & Exit',
   'business.listing.profile.next': 'Next',
@@ -504,18 +538,23 @@ export default {
   'business.listing.profile.edit.workingAreas': 'Travels to',
   'business.listing.profile.edit.tags': 'What I like',
   'business.listing.profile.edit.licenceTypes': 'Licence Types',
-  'business.listing.profile.edit.licenceTypes.tip': 'If you want to edit the types of your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
+  'business.listing.profile.edit.licenceTypes.tip':
+    'If you want to edit the types of your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
   'business.listing.profile.edit.qualifications': 'Qualifications',
-  'business.listing.profile.edit.qualifications.tip': 'If you want to edit your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
+  'business.listing.profile.edit.qualifications.tip':
+    'If you want to edit your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
   'business.listing.profile.edit.phone': 'Phone',
   'business.listing.profile.edit.birth': 'Date of Birth',
   // Availabilities Form
   'business.listing.profile.availability.minDays': 'Minimum days',
-  'business.listing.profile.availability.minDays.description': 'Minimum days is the minimum length (in days) for the bookings you are interested. i.e if you put 3days then you will only be available for bookings that are 3days or more',
+  'business.listing.profile.availability.minDays.description':
+    'Minimum days is the minimum length (in days) for the bookings you are interested. i.e if you put 3days then you will only be available for bookings that are 3days or more',
   'business.listing.profile.availability.maxDays': 'Maximum days',
-  'business.listing.profile.availability.maxDays.description': 'Maximum days is the maximum length (in days) for the bookings you are interested. i.e if you put 7days then you will only be available for bookings that are 7days or less',
+  'business.listing.profile.availability.maxDays.description':
+    'Maximum days is the maximum length (in days) for the bookings you are interested. i.e if you put 7days then you will only be available for bookings that are 7days or less',
   'business.listing.profile.availability.periods': 'Availability periods',
-  'business.listing.profile.availability.periods.description': 'Select the dates and set a price for the periods you will be working. If a date is not selected or a price is not set then you will be shown as unavailable. You can create different calendar periods with different prices by selecting “add pricing period”.',
+  'business.listing.profile.availability.periods.description':
+    'Select the dates and set a price for the periods you will be working. If a date is not selected or a price is not set then you will be shown as unavailable. You can create different calendar periods with different prices by selecting “add pricing period”.',
   'business.account.book.config.form.requireApproval': 'Require approval',
   'business.account.book.config.form.minDays': 'Minimum days',
   'business.account.book.config.form.maxDays': 'Maximum days',
@@ -571,7 +610,7 @@ export default {
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
   // Company
-  'settings.company.add':'Add company',
+  'settings.company.add': 'Add company',
   'settings.company.name': 'Company name',
   'settings.company.name.required': 'Company name is required',
   'settings.company.address': 'Company address',
@@ -603,7 +642,8 @@ export default {
   'BookSkipperPage.back': 'Back',
   'BookSkipperPage.submit': 'Request to Book',
   'BookSkipperPage.messageSkipper.title': 'Send a message to your skipper',
-  'BookSkipperPage.messageSkipper.description': 'Ask your Skipper questions and describe why you are visiting and if have any specifics for your trip.',
+  'BookSkipperPage.messageSkipper.description':
+    'Ask your Skipper questions and describe why you are visiting and if have any specifics for your trip.',
   'BookSkipperPage.messageSkipper.placeholder': 'Hello, I am travelling to Greece with my friends and would love to visit Paros nd Naxos.',
   'BookSkipperPage.cancellation.title': 'Cancellation policy',
   'BusinessBookingTeaser.guests': '%{smart_count} guest |||| %{smart_count} guests',
@@ -641,7 +681,7 @@ export default {
   'public.search.filters.licence-type': 'Type of Boat',
   'public.search.filters.languages': 'Languages',
   'public.search.teaser.account.member.since': 'Member since',
-  'public.search.no.result': 'Couldn\'t find any results for the selected dates',
+  'public.search.no.result': "Couldn't find any results for the selected dates",
   'BusinessProfileTeaser.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
   'BusinessProfileTeaser.newMember': 'New member',
   // Business Profile
@@ -659,7 +699,7 @@ export default {
   [`BusinessProfile.type.${AccountType.SKIPPER}`]: 'Professional Skipper',
   [`BusinessProfile.type.${AccountType.DECKHAND}`]: 'Professional Deckhand',
   [`BusinessProfile.type.${AccountType.HOSTESS}`]: 'Professional Hostess',
-  'BusinessProfileCheckAvailability.no-charge': 'You won\'t be charged yet',
+  'BusinessProfileCheckAvailability.no-charge': "You won't be charged yet",
   'BusinessProfileCheckAvailability.ask': 'Ask something',
   'BusinessProfileCheckAvailability.contact': 'Contact',
   'BusinessProfileCheckAvailability.add-dates': 'Add dates for prices',
@@ -718,23 +758,29 @@ export default {
   'newsletter.launch.business.form.types.placeholder': 'Select the accounts your interested in',
   'newsletter.launch.business.form.email': 'Email',
   'newsletter.launch.business.form.submit': 'Keep me updated',
-  'newsletter.launch.business.form.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
+  'newsletter.launch.business.form.success': "Thanks for registering your interest to Skippit! We'll be in touch!",
   'newsletter.launch.business.form.400': 'Something went wrong',
   'newsletter.launch.business.form.409': 'You have already registered your interest!',
   'newsletter.launch.client.form.title': 'Give us your email to stay updated of our progress!',
   'newsletter.launch.client.form.email': 'Email',
   'newsletter.launch.client.form.submit': 'Keep me updated',
-  'newsletter.launch.client.form.success': 'Thanks for registering your interest to Skippit! We\'ll be in touch!',
+  'newsletter.launch.client.form.success': "Thanks for registering your interest to Skippit! We'll be in touch!",
   'newsletter.launch.client.form.400': 'Something went wrong',
   'newsletter.launch.client.form.409': 'You have already registered your interest!',
 
   //
   // Legal
   //
-  'legal.cookies.p1': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'legal.cookies.p2': 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
-  'legal.privacy.p1': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'legal.privacy.p2': 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
-  'legal.terms.p1': 'Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.',
-  'legal.terms.p2': 'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
+  'legal.cookies.p1':
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+  'legal.cookies.p2':
+    'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
+  'legal.privacy.p1':
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+  'legal.privacy.p2':
+    'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
+  'legal.terms.p1':
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
+  'legal.terms.p2':
+    'Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.',
 };

@@ -14,25 +14,25 @@ import CrewListingIdentityCardModal from 'components/business/profile/CrewListin
 import styled from 'styled-components';
 
 const DividerSC = styled.span`
-    display: flex;
-    align-items: center;
-    padding-top: ${({ theme }) => theme.space.medium};
-    padding-bottom: ${({ theme }) => theme.space.medium};
-    &:before {
-        content: ' ';
-        width: 100%;
-        margin-right: 10px;
-        border-bottom: 1px solid ${props => props.theme.border.color.primary};
-    }
-    &:after {
-        content: ' ';
-        width: 100%;
-        margin-left: 10px;
-        border-bottom: 1px solid ${props => props.theme.border.color.primary};
-    }
+  display: flex;
+  align-items: center;
+  padding-top: ${({ theme }) => theme.space.medium};
+  padding-bottom: ${({ theme }) => theme.space.medium};
+  &:before {
+    content: ' ';
+    width: 100%;
+    margin-right: 10px;
+    border-bottom: 1px solid ${props => props.theme.border.color.primary};
+  }
+  &:after {
+    content: ' ';
+    width: 100%;
+    margin-left: 10px;
+    border-bottom: 1px solid ${props => props.theme.border.color.primary};
+  }
 `;
 const CrewListingCompanyPreviewSC = styled(CrewListingCompanyPreview)`
-    margin-top: ${props => props.theme.space.medium};
+  margin-top: ${props => props.theme.space.medium};
 `;
 
 const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }) => {
@@ -45,73 +45,57 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   else if (values.company.status) selectedCompany = values.company;
 
   const selectActive = !!companies.length;
-  const formActive = (
-    (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
-    (Status.DRAFT === selectedCompany.status && selectedCompany.id) ||
-    isNew
-  );
+  const formActive = !companies.length || selectedCompany.status === Status.DRAFT || isNew;
+  // (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
+  // (Status.DRAFT === selectedCompany.status && selectedCompany.id) ||
+  // isNew;
+  const previewActive = selectedCompany.id && selectedCompany.status === Status.ACTIVE;
 
-  const onCompanySelect = useCallback(e => {
-    const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
-    setIsNew(false);
-    setFieldValue("company", selected.status === Status.ACTIVE
-      ? { id: e.target.value }
-      : { ...CompanyInitialValues, ...selected }
-    );
-  }, [companies, setFieldValue]);
+  const onCompanySelect = useCallback(
+    e => {
+      const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
+      setIsNew(false);
+      setFieldValue('company', selected.status === Status.ACTIVE ? { id: e.target.value } : { ...CompanyInitialValues, ...selected });
+    },
+    [companies, setFieldValue]
+  );
 
   if (!values.id || values.id === '') return null;
   return (
     <div>
-      {
-        selectActive && (
-          <>
-            <SelectField
-              name="company.id"
-              label={t('listing.crew.company')}
-              variant="outlined"
-              options={companies}
-              onChange={onCompanySelect}
-              required
-            />
-            <DividerSC>{t('listing.crew.company.or')}</DividerSC>
-          </>
-        )
-      }
-      {
-        !formActive && (
-          <Button
-            type="button"
+      {selectActive && (
+        <>
+          <SelectField
+            name="company.id"
+            label={t('listing.crew.company')}
             variant="outlined"
-            style={{ width: '100%' }}
-            onClick={() => {
-              setIsNew(true);
-              setFieldValue('company', CompanyInitialValues);
-            }}
-          >
-            {t('listing.crew.company.new.button')}
-          </Button>
-        )
-      }
-      {
-        selectActive && formActive && (
-          <Typography variant="h4" sx={{ textAlign: 'center' }}>{t('listing.crew.company.new.title')}</Typography>
-        )
-      }
-      {
-        formActive && (
-          <CompanyFormFields
-            countries={countries}
-            onUploadLogo={onUploadLogo}
-            onDeleteLogo={onDeleteLogo}
+            options={companies}
+            onChange={onCompanySelect}
+            required
           />
-        )
-      }
-      {
-        !formActive && (
-          <CrewListingCompanyPreviewSC company={transformCompanyDetails(selectedCompany)} />
-        )
-      }
+          <DividerSC>{t('listing.crew.company.or')}</DividerSC>
+        </>
+      )}
+      {!formActive && (
+        <Button
+          type="button"
+          variant="outlined"
+          style={{ width: '100%' }}
+          onClick={() => {
+            setIsNew(true);
+            setFieldValue('company', CompanyInitialValues);
+          }}
+        >
+          {t('listing.crew.company.new.button')}
+        </Button>
+      )}
+      {selectActive && formActive && (
+        <Typography variant="h4" sx={{ textAlign: 'center' }}>
+          {t('listing.crew.company.new.title')}
+        </Typography>
+      )}
+      {formActive && <CompanyFormFields countries={countries} onUploadLogo={onUploadLogo} onDeleteLogo={onDeleteLogo} />}
+      {previewActive && <CrewListingCompanyPreviewSC company={transformCompanyDetails(selectedCompany)} />}
       <CrewListingIdentityCardModal
         isOpen={identityCard.isIdentityCardModalOpen}
         errors={identityCard.identityCardErrors}
@@ -134,7 +118,7 @@ CrewListingCompanyDetails.propTypes = {
     updateIdentityCardErrors: PropTypes.func.isRequired,
     closeIdentityCardModal: PropTypes.func.isRequired,
     onUploadIdentityCard: PropTypes.func.isRequired,
-  })
+  }),
 };
 
 export default CrewListingCompanyDetails;

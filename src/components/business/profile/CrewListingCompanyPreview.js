@@ -11,7 +11,7 @@ const ContainerSC = styled.div`
   border-radius: 4px;
 `;
 const Title = styled(Typography)`
-  &&{
+  && {
     text-align: center;
     margin-bottom: ${props => props.theme.space.xsmall};
   }
@@ -30,35 +30,36 @@ const SectionSC = styled.section`
 
 const CrewListingCompanyPreview = ({ company, className }) => {
   const { t } = useI18n();
-  console.log(company)
   return (
     <ContainerSC className={className}>
       <Title variant="h3">{t('CrewListingCompanyPreview.title', { company: company.registeredName })}</Title>
       <SectionSC>
-        { company.registeredName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.registeredName')} value={company.registeredName} /> }
-        { company.brandName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.brandName')} value={company.brandName} /> }
+        {company.registeredName && (
+          <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.registeredName')} value={company.registeredName} />
+        )}
+        {company.brandName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.brandName')} value={company.brandName} />}
       </SectionSC>
       <SectionSC>
-        { company.country && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.country')} value={company.country.name} /> }
-        { company.city && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.city')} value={company.city} /> }
-        { company.state && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.state')} value={company.state} /> }
-        { company.zip && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.zip')} value={company.zip} /> }
-        { company.address && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.address')} value={company.address} /> }
+        {company.country && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.country')} value={company.country.name} />}
+        {company.city && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.city')} value={company.city} />}
+        {company.state && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.state')} value={company.state} />}
+        {company.zip && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.zip')} value={company.zip} />}
+        {company.address && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.address')} value={company.address} />}
       </SectionSC>
       <SectionSC>
-        { company.phone && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.phone')} value={company.phone.value} /> }
-        { company.email && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.email')} value={company.email} /> }
+        {company.phone && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.phone')} value={company.phone.value} />}
+        {company.email && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.email')} value={company.email} />}
       </SectionSC>
       <SectionSC>
-        { company.vatCode && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatCode')} value={company.vatCode} /> }
-        { company.vatNumber && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatNumber')} value={company.vatNumber} /> }
+        {company.vatCode && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatCode')} value={company.vatCode} />}
+        {company.vatNumber && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatNumber')} value={company.vatNumber} />}
       </SectionSC>
       <SectionSC>
-        { company.directorName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.directorName')} value={company.directorName} /> }
+        {company.directorName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.directorName')} value={company.directorName} />}
       </SectionSC>
     </ContainerSC>
   );
-}
+};
 
 CrewListingCompanyPreview.propTypes = {
   company: CompanyShape.isRequired,

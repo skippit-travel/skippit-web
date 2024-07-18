@@ -1,3 +1,4 @@
+import { isAdult } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
@@ -33,13 +34,11 @@ export function getSkipperListingSteps(id) {
       back: ROUTES.LISTING_CREW_LICENCE(id),
       next: ROUTES.BUSINESS_LISTINGS,
       isLast: true,
-    }
+    },
   };
 }
 
-export const getSkipperListingUrl = id => Object.values(getSkipperListingSteps(id))
-  .filter(step => step.isFirst)[0]
-  .path;
+export const getSkipperListingUrl = id => Object.values(getSkipperListingSteps(id)).filter(step => step.isFirst)[0].path;
 
 export const CrewInitialValues = {
   id: undefined,
@@ -77,11 +76,12 @@ export function getValidate(step) {
       const errors = {};
       if (!values.firstName) errors['firstName'] = 'listing.crew.STEP_1.firstName.null';
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
-      if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
+      if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
+      else if (!isAdult(values.birthday)) errors['birthday'] = 'listing.crew.STEP_1.birthday.not.adult';
       if (!values['phone.value']) errors['phone.value'] = 'listing.crew.STEP_1.phone.null';
       if (!values.languages.length) errors['languages'] = 'listing.crew.STEP_1.languages.null';
       return errors;
-    }
+    };
   }
   if (CrewStep.STEP_2 === step) {
     return values => {
@@ -92,7 +92,7 @@ export function getValidate(step) {
       if (!values.areaGroups.length) errors['areaGroups'] = 'listing.crew.STEP_2.areaGroups.null';
       // if (!values.tags) errors['tags'] = 'listing.crew.STEP_2.tags.null';
       return errors;
-    }
+    };
   }
   if (CrewStep.STEP_3 === step) {
     return values => {
@@ -100,7 +100,7 @@ export function getValidate(step) {
       if (!values.licenceTypes?.length) errors['licenceTypes'] = 'listing.crew.STEP_3.licenceTypes.null';
       if (!values.qualifications?.length) errors['qualifications'] = 'listing.crew.STEP_3.qualifications.null';
       return errors;
-    }
+    };
   }
 }
 

@@ -1,0 +1,18 @@
+.name {
+  display: flex;
+  gap: var(--space-small);
+}
+.textField {
+  width: 100%;
+}
+.displayNameLabel {
+  display: inline-block;
+  margin-top: var(--space-xsmall);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}
+.displayName {
+  font-weight: 600;
+}

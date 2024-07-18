@@ -1,0 +1,14 @@
+.select {
+  background-color: #fff;
+}
+.selected {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xxxsmall);
+}
+.placeholder {
+  color: var(--palette-primary-light);
+}
+.error {
+  margin: 5px 0 0;
+}

@@ -13,6 +13,7 @@ import {
   endOfWeek,
   startOfMonth,
   endOfMonth,
+  differenceInYears,
 } from 'date-fns';
 
 export {
@@ -44,6 +45,7 @@ export function getNoTime(date) {
   return dateLocal;
 }
 
+// prettier-ignore
 export function equalDateNoTime(date1, date2) {
   if (!date1 || !date2) return false;
   return (
@@ -70,11 +72,7 @@ export function isAfterNoTime(date1, date2) {
 }
 
 export function isWithinIntervalClosed(date, { start, end }) {
-  return (
-    isWithinInterval(date, { start, end }) ||
-    equalDateNoTime(date, start) ||
-    equalDateNoTime(date, end)
-  );
+  return isWithinInterval(date, { start, end }) || equalDateNoTime(date, start) || equalDateNoTime(date, end);
 }
 
 export function getDateRangeInclusive(startDate, stopDate) {
@@ -123,6 +121,7 @@ export function getMonthDates(month, year) {
   return getDateRangeInclusive(firstOfMonth, lastOfMonth);
 }
 
+// prettier-ignore
 export function getAllDaysInMonth(month, year) {
   return Array.from(
     { length: new Date(year, month, 0).getDate() },
@@ -136,6 +135,7 @@ export function getMaxAllowedBirth() {
   return maxBirth;
 }
 
+// prettier-ignore
 export function formatBookDates(from, to) {
   const dateFrom = new Date(from);
   const dateTo = new Date(to);
@@ -144,4 +144,11 @@ export function formatBookDates(from, to) {
     : format(dateFrom, 'dd MMM');
   const toFormatted = format(dateTo, 'dd MMM, yyyy');
   return `${fromFormatted} - ${toFormatted}`;
+}
+
+export function isAdult(dob) {
+  const today = new Date();
+  const dateOfBirth = new Date(dob);
+  const age = differenceInYears(today, dateOfBirth);
+  return age >= 18;
 }

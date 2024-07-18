@@ -1,6 +1,7 @@
-import PropTypes from 'prop-types';
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import styles from 'components/general/inputs/DatePickerInput.module.css';
 
 const DatePickerInput = ({
   name,
@@ -35,9 +36,10 @@ const DatePickerInput = ({
           error: !!error,
           helperText: error,
           onClick: () => setDatePickerOpen(true),
-          onKeyDown: () => setDatePickerOpen(true)
-        }
+          onKeyDown: () => setDatePickerOpen(true),
+        },
       }}
+      className={styles.root}
     />
   );
 };
@@ -52,7 +54,7 @@ DatePickerInput.propTypes = {
   disablePast: PropTypes.bool,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
-  variant: PropTypes.oneOf(["standard", "outlined", "filled"]),
+  variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
 };
 
 export default DatePickerInput;

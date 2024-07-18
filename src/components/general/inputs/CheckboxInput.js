@@ -1,16 +1,11 @@
 import PropTypes from 'prop-types';
-import FormControl from '@mui/material/FormControl';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
+import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
-import styled from 'styled-components';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import styles from 'components/general/inputs/CheckboxInput.module.css';
 
-const FormHelperTextSC = styled(FormHelperText)`
-  &.Mui-error {
-    margin-left: 0;
-  }
-`;
-
+// prettier-ignore
 const CheckboxInput = ({
   name,
   label = '',
@@ -26,7 +21,7 @@ const CheckboxInput = ({
       error={error}
       control={(
         <Checkbox
-          id={name}
+          // id={name}
           name={name}
           value={value}
           checked={value ?? false}
@@ -37,7 +32,7 @@ const CheckboxInput = ({
       )}
       label={label}
     />
-    {!disableError && error && <FormHelperTextSC>{error}</FormHelperTextSC>}
+    {!disableError && error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
   </FormControl>
 );
 
