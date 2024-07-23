@@ -46,6 +46,11 @@ export default {
   // Languages
   [Language.ENGLISH]: 'English',
   [Language.GREEK]: 'Greek',
+  [Language.SPANISH]: 'Spanish',
+  [Language.FRENCH]: 'French',
+  [Language.GERMAN]: 'German',
+  [Language.TURKISH]: 'Turkish',
+  [Language.ITALIAN]: 'Italian',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
