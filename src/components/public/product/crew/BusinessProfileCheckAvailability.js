@@ -6,8 +6,8 @@ import Button from 'components/general/button';
 import Divider from 'components/general/Divider';
 import OfferShape from 'utils/shapes/OfferShape';
 import { MeInfoShape } from 'utils/shapes/MeInfoShape';
-import useBookEnabled from 'hooks/book/useBookEnabled';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
@@ -20,7 +20,7 @@ const CheckAvailabilitySC = styled.div`
   padding: ${props => props.theme.space.small};
   border-radius: ${props => props.theme.border.radius.primary};
   border: 1px solid ${props => props.theme.border.color.primary};
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
   ${({ theme }) => theme.media.desktop`
     display: block;
     width: 370px;
@@ -60,8 +60,8 @@ const DateRangeInputSC = styled(DateRangeInput)`
 `;
 const NumberInputSC = styled(NumberInput)`
   && {
-      width: 100%;
-      margin-top: ${props => props.theme.space.xsmall};
+    width: 100%;
+    margin-top: ${props => props.theme.space.xsmall};
   }
 `;
 const NotAvailableSC = styled.div`
@@ -103,7 +103,7 @@ const SubmitButtonSC = styled(Button)`
     margin-top: ${props => props.theme.space.xxsmall};
   }
   &.Mui-disabled {
-    color: #FFF;
+    color: #fff;
     background-color: rgba(0, 0, 0, 0.12);
   }
 `;
@@ -111,15 +111,14 @@ const SubmitButtonSC = styled(Button)`
 const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, offer, meInfo, onBook, className = '' }) => {
   const { t } = useI18n();
   const router = useRouter();
-  const isBookEnabled = useBookEnabled(!!offer, meInfo);
+  const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const [isDateOpen, setIsDateOpen] = useState(false);
   const dateRangeRef = useRef();
 
   async function onBookLocal() {
     if (from && to) {
       onBook();
-    }
-    else {
+    } else {
       setIsDateOpen(true);
     }
   }
@@ -136,27 +135,20 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
 
   function onGuestsChange(e) {
     router.push({
-      query: { ...router.query, guests: e.target.value }
+      query: { ...router.query, guests: e.target.value },
     });
   }
 
   return (
     <CheckAvailabilitySC className={`BusinessProfileCheckAvailability ${className}`}>
-      {
-        offer === undefined && (
-          <AddDatesSC>{t('BusinessProfileCheckAvailability.add-dates')}</AddDatesSC>
-        )
-      }
+      {offer === undefined && <AddDatesSC>{t('BusinessProfileCheckAvailability.add-dates')}</AddDatesSC>}
       <DateRangeInputSC
         open={isDateOpen}
         startRef={dateRangeRef}
-        value={[
-          from ? new Date(from) : null,
-          to ? new Date(to) : null,
-        ]}
+        value={[from ? new Date(from) : null, to ? new Date(to) : null]}
         labels={{
           start: t('BusinessProfileCheckAvailability.check-in'),
-          end: t('BusinessProfileCheckAvailability.check-out')
+          end: t('BusinessProfileCheckAvailability.check-out'),
         }}
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
@@ -164,50 +156,32 @@ const BusinessProfileCheckAvailability = ({ from, to, guests, availableDates, of
         onClose={() => setIsDateOpen(false)}
         onChange={onRangeChange}
       />
-      <NumberInputSC
-        name="guests"
-        label={t('BusinessProfileCheckAvailability.guests')}
-        value={guests}
-        onChange={onGuestsChange}
-        variant="outlined"
-      />
-      {
-        offer === null && (
-          <NotAvailableSC>{t('BusinessProfileCheckAvailability.not-available')}</NotAvailableSC>
-        )
-      }
-      {
-        offer && (
-          <OfferSC>
-            <OfferItemSC>
-              <span>{t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-              <span>{formatCurrency(offer?.amount)}</span>
-            </OfferItemSC>
-            <OfferItemSC>
-              <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
-              <span>{formatCurrency(offer?.commission)}</span>
-            </OfferItemSC>
-            <OfferItemSC>
-              <span>{t('BusinessProfileCheckAvailability.vat')}</span>
-              <span>{formatCurrency(offer?.vat)}</span>
-            </OfferItemSC>
-            <Divider />
-            <OfferTotalSC>
-              <span>{t('BusinessProfileCheckAvailability.total')}</span>
-              <span>{formatCurrency(offer?.total)}</span>
-            </OfferTotalSC>
-          </OfferSC>
-        )
-      }
+      <NumberInputSC name="guests" label={t('BusinessProfileCheckAvailability.guests')} value={guests} onChange={onGuestsChange} variant="outlined" />
+      {offer === null && <NotAvailableSC>{t('BusinessProfileCheckAvailability.not-available')}</NotAvailableSC>}
+      {offer && (
+        <OfferSC>
+          <OfferItemSC>
+            <span>{t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
+            <span>{formatCurrency(offer?.amount)}</span>
+          </OfferItemSC>
+          <OfferItemSC>
+            <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
+            <span>{formatCurrency(offer?.commission)}</span>
+          </OfferItemSC>
+          <OfferItemSC>
+            <span>{t('BusinessProfileCheckAvailability.vat')}</span>
+            <span>{formatCurrency(offer?.vat)}</span>
+          </OfferItemSC>
+          <Divider />
+          <OfferTotalSC>
+            <span>{t('BusinessProfileCheckAvailability.total')}</span>
+            <span>{formatCurrency(offer?.total)}</span>
+          </OfferTotalSC>
+        </OfferSC>
+      )}
       <SubmitContainerSC>
         <NoChargeSC variant="span">{t('BusinessProfileCheckAvailability.no-charge')}</NoChargeSC>
-        <SubmitButtonSC
-          type="button"
-          color="primary"
-          variant="contained"
-          onClick={onBookLocal}
-          disabled={!isBookEnabled}
-        >
+        <SubmitButtonSC type="button" color="primary" variant="contained" onClick={onBookLocal} disabled={!isBookEnabled}>
           {t('BusinessProfileCheckAvailability.request')}
         </SubmitButtonSC>
       </SubmitContainerSC>

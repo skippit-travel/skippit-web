@@ -7,8 +7,8 @@ import Button from 'components/general/button';
 import OfferShape from 'utils/shapes/OfferShape';
 import { format, equalDateNoTime } from 'utils/date';
 import { MeInfoShape } from 'utils/shapes/MeInfoShape';
-import useBookEnabled from 'hooks/book/useBookEnabled';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import { DateRangePicker } from '@mui/x-date-pickers-pro/DateRangePicker';
 import styled from 'styled-components';
 
@@ -48,9 +48,9 @@ const CheckAvailabilitySC = styled.div`
   bottom: 0;
   padding: ${props => props.theme.space.medium} calc(1em + ${props => props.theme.space.xxsmall});
   border-top: 1px solid ${props => props.theme.border.color.primary};
-  box-shadow: 0 0 7px rgba(0, 0, 0, .15);
+  box-shadow: 0 0 7px rgba(0, 0, 0, 0.15);
   background: white;
-  ${(props) => props.theme.media.desktop`
+  ${props => props.theme.media.desktop`
     display: none;
   `}
 `;
@@ -79,43 +79,26 @@ const NotAvailableSC = styled.span`
 const SubmitButtonSC = styled(Button)`
   font-size: 13px;
   &.Mui-disabled {
-    color: #FFF;
+    color: #fff;
     background-color: rgba(0, 0, 0, 0.12);
   }
 `;
-
 
 // eslint-disable-next-line react/display-name
 const Field = forwardRef(({ from, to, offer, setOpen }, ref) => {
   const { t } = useI18n();
   return (
     <button ref={ref} onClick={() => setOpen(state => !state)}>
-      {
-        offer === undefined && (
-          <AddDatesSC>{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</AddDatesSC>
-        )
-      }
-      {
-        offer === null && (
-          <NotAvailableSC>{t('BusinessProfileCheckAvailabilityMobile.not-available')}</NotAvailableSC>
-        )
-      }
-      {
-        offer && (
-          <OfferSC>
-            <CostSC>{formatCurrency(offer?.total)}</CostSC>
-            {
-              from && to && (
-                <DatesSC>
-                  {`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}
-                </DatesSC>
-              )
-            }
-          </OfferSC>
-        )
-      }
+      {offer === undefined && <AddDatesSC>{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</AddDatesSC>}
+      {offer === null && <NotAvailableSC>{t('BusinessProfileCheckAvailabilityMobile.not-available')}</NotAvailableSC>}
+      {offer && (
+        <OfferSC>
+          <CostSC>{formatCurrency(offer?.total)}</CostSC>
+          {from && to && <DatesSC>{`${format(new Date(from), 'LLL d')} - ${format(new Date(to), 'LLL d')}`}</DatesSC>}
+        </OfferSC>
+      )}
     </button>
-  )
+  );
 });
 Field.propTypes = {
   from: PropTypes.string,
@@ -127,7 +110,7 @@ Field.propTypes = {
 const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, offer, meInfo, onBook }) => {
   const { t } = useI18n();
   const router = useRouter();
-  const isBookEnabled = useBookEnabled(!!offer, meInfo);
+  const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const [isOpen, setIsOpen] = useState(false);
 
   function onBookLocal() {
@@ -153,10 +136,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
       <DateRangePicker
         open={isOpen}
         onClose={() => setIsOpen(false)}
-        value={[
-          from ? new Date(from) : null,
-          to ? new Date(to) : null,
-        ]}
+        value={[from ? new Date(from) : null, to ? new Date(to) : null]}
         disablePast
         shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
         onChange={onRangeChange}
@@ -173,13 +153,7 @@ const BusinessProfileCheckAvailabilityMobile = ({ id, from, to, availableDates, 
           },
         }}
       />
-      <SubmitButtonSC
-        type="button"
-        color="primary"
-        variant="contained"
-        onClick={onBookLocal}
-        disabled={!isBookEnabled}
-      >
+      <SubmitButtonSC type="button" color="primary" variant="contained" onClick={onBookLocal} disabled={!isBookEnabled}>
         {t('BusinessProfileCheckAvailabilityMobile.request')}
       </SubmitButtonSC>
     </CheckAvailabilitySC>

@@ -13,3 +13,10 @@ export function getClassForPaymentStatus(status) {
   if (PaymentStatus.PAYMENT_CONFIRMED === status) return 'success';
   return 'primary';
 }
+
+export function getBookEnabled(hasOffer, isOwner) {
+  if (isOwner) {
+    return false;
+  }
+  return hasOffer;
+}
