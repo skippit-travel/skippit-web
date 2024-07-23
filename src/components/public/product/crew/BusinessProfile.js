@@ -35,14 +35,18 @@ const LayoutLinkSC = styled(Link)`
 `;
 const ProfileSC = styled.div`
   width: 100%;
-  ${({ $layout, theme }) => $layout === '2' && `
+  ${({ $layout, theme }) =>
+    $layout === '2' &&
+    `
     display: flex;
     flex-direction: column;
     gap: ${theme.space.large};
   `}
 `;
 const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
-  ${({ isSticky }) => isSticky && `
+  ${({ isSticky }) =>
+    isSticky &&
+    `
     position: fixed;
     top: ${props => props.theme.space.medium};
   `}
@@ -82,8 +86,7 @@ const InfoBottomSC = styled.div`
   display: flex;
   justify-content: space-between;
 `;
-const InfoBottomLeftSC = styled.div`
-`;
+const InfoBottomLeftSC = styled.div``;
 const InfoBottomRightSC = styled.div`
   display: flex;
   flex-direction: column;
@@ -136,21 +139,18 @@ const DetailsSectionItemSC = styled.li`
   }
 `;
 const DownloadCVSC = styled.a`
-  padding:
-          ${({ theme }) => theme.space.xsmall}
-          ${({ theme }) => theme.space.small}
-          ${({ theme }) => theme.space.xsmall}
-          ${({ theme }) => theme.space.xsmall};
+  padding: ${({ theme }) => theme.space.xsmall} ${({ theme }) => theme.space.small} ${({ theme }) => theme.space.xsmall}
+    ${({ theme }) => theme.space.xsmall};
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: ${({ theme }) => theme.space.xsmall};
   text-decoration: none;
-  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
   border-radius: ${({ theme }) => theme.border.radius.small};
   &:hover {
     text-decoration: underline;
-    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.2);
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
   }
 `;
 
@@ -159,9 +159,8 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
   const router = useRouter();
   // const layout = router.query.layout ?? '1';
   const layout = '1'; // We decided to force layout 1 for the moment. There is a chance we change our mind later on.
-  const images = profile?.galleryPhotos
-    ?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
-    // ?.map(image => image.medium) ?? [];
+  const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
+  // ?.map(image => image.medium) ?? [];
 
   if (!profile) return null;
   return (
@@ -176,25 +175,15 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
       {/*    <LayoutLinkSC href={{ pathname: router.pathname, query: { ...router.query, layout: 1 } }}>Try layout 1</LayoutLinkSC>*/}
       {/*  )*/}
       {/*}*/}
-      {
-        layout === '2' && (
-          <Gallery images={images} />
-        )
-      }
+      {layout === '2' && <Gallery images={images} />}
       <ProductContainer>
         <ProductMain>
           <HeaderSC>
-            <PhotoSC
-              alt=""
-              src={profile?.user?.photo?.small}
-            />
+            <PhotoSC alt="" src={profile?.user?.photo?.small} />
             <InfoSC>
               <InfoTopSC>
                 <NameSC variant="h1">{profile.name}</NameSC>
-                <Rating
-                  score={4.9}
-                  totalReviews={345}
-                />
+                <Rating score={4.9} totalReviews={345} />
               </InfoTopSC>
               <InfoBottomSC>
                 <InfoBottomLeftSC>
@@ -210,23 +199,15 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
                   </InfoItemSC>
                 </InfoBottomLeftSC>
                 <InfoBottomRightSC>
-                  {
-                    profile.completedTrips && (
-                      <InfoItemSC>{t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips })}</InfoItemSC>
-                    )
-                  }
-                  {
-                    !profile.completedTrips && (
-                      <InfoItemSC>{t('BusinessProfile.newMember')}</InfoItemSC>
-                    )
-                  }
-                  {
-                    meInfo?.isOwner && (
-                      <EditLinkSC href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}>
-                        {t('BusinessProfile.edit')}
-                      </EditLinkSC>
-                    )
-                  }
+                  {profile.completedTrips && <InfoItemSC>{t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips })}</InfoItemSC>}
+                  {!profile.completedTrips && <InfoItemSC>{t('BusinessProfile.newMember')}</InfoItemSC>}
+                  {meInfo?.isOwner && (
+                    <EditLinkSC
+                      href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}
+                    >
+                      {t('BusinessProfile.edit')}
+                    </EditLinkSC>
+                  )}
                 </InfoBottomRightSC>
               </InfoBottomSC>
             </InfoSC>
@@ -234,23 +215,19 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
 
           <Divider />
 
-          <ProfileBioSC title={t('BusinessProfile.about')}>
-            {profile.bio}
-          </ProfileBioSC>
+          <ProfileBioSC title={t('BusinessProfile.about')}>{profile.bio}</ProfileBioSC>
 
-          {
-            layout === '1' && (
-              <>
-                <Divider />
+          {layout === '1' && (
+            <>
+              <Divider />
 
-                <DetailsSC>
-                  <DetailsSectionSC>
-                    <Gallery images={images} />
-                  </DetailsSectionSC>
-                </DetailsSC>
-              </>
-            )
-          }
+              <DetailsSC>
+                <DetailsSectionSC>
+                  <Gallery images={images} />
+                </DetailsSectionSC>
+              </DetailsSC>
+            </>
+          )}
 
           <Divider />
 
@@ -258,51 +235,39 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('BusinessProfile.speaks')}</DetailsSectionTitleSC>
               <ul>
-                {
-                  profile?.languages?.map(language => (
-                    <DetailsSectionItemSC key={language.id}>
-                      {language.description}
-                    </DetailsSectionItemSC>
-                  ))
-                }
+                {profile?.languages?.map(language => (
+                  <DetailsSectionItemSC key={language.id}>{language.description}</DetailsSectionItemSC>
+                ))}
               </ul>
             </DetailsSectionSC>
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('BusinessProfile.licence-types')}</DetailsSectionTitleSC>
               <ul>
-                {
-                  profile?.licenceTypes?.map(type => (
-                    <DetailsSectionItemSC key={type}>
-                      {t(type)}
-                    </DetailsSectionItemSC>
-                  ))
-                }
+                {profile?.licenceTypes?.map(type => (
+                  <DetailsSectionItemSC key={type}>{t(type)}</DetailsSectionItemSC>
+                ))}
               </ul>
             </DetailsSectionSC>
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('BusinessProfile.travels')}</DetailsSectionTitleSC>
               <ul>
-                {
-                  profile?.areaGroups?.map(areaGroup => (
-                    <DetailsSectionItemSC key={areaGroup.id}>
-                      {t(areaGroup.code)}
-                    </DetailsSectionItemSC>
-                  ))
-                }
+                {profile?.areaGroups?.map(areaGroup => (
+                  <DetailsSectionItemSC key={areaGroup.id}>{t(areaGroup.code)}</DetailsSectionItemSC>
+                ))}
               </ul>
             </DetailsSectionSC>
-            <DetailsSectionSC>
-              <DetailsSectionTitleSC>{t('BusinessProfile.tags')}</DetailsSectionTitleSC>
-              <ul>
-                {
-                  profile?.tags?.map(tag => (
-                    <DetailsSectionItemSC key={tag.id}>
-                      {tag.title}
-                    </DetailsSectionItemSC>
-                  ))
-                }
-              </ul>
-            </DetailsSectionSC>
+            {/*<DetailsSectionSC>*/}
+            {/*  <DetailsSectionTitleSC>{t('BusinessProfile.tags')}</DetailsSectionTitleSC>*/}
+            {/*  <ul>*/}
+            {/*    {*/}
+            {/*      profile?.tags?.map(tag => (*/}
+            {/*        <DetailsSectionItemSC key={tag.id}>*/}
+            {/*          {tag.title}*/}
+            {/*        </DetailsSectionItemSC>*/}
+            {/*      ))*/}
+            {/*    }*/}
+            {/*  </ul>*/}
+            {/*</DetailsSectionSC>*/}
           </DetailsSC>
 
           <Divider />
@@ -311,53 +276,42 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
             <DetailsSectionSC>
               <DetailsSectionTitleSC>{t('BusinessProfile.qualifications')}</DetailsSectionTitleSC>
               <ul>
-                {
-                  profile?.qualifications?.map(assoc => (
-                    <DetailsSectionItemSC key={assoc.id}>
-                      {assoc.qualification?.title ?? assoc.other}
-                    </DetailsSectionItemSC>
-                  ))
-                }
+                {profile?.qualifications?.map(assoc => (
+                  <DetailsSectionItemSC key={assoc.id}>{assoc.qualification?.title ?? assoc.other}</DetailsSectionItemSC>
+                ))}
               </ul>
             </DetailsSectionSC>
           </DetailsSC>
 
-          {
-            profile?.cv?.filename && (
-              <>
-                <Divider />
+          {profile?.cv?.filename && (
+            <>
+              <Divider />
 
-                <DetailsSC>
-                  <DetailsSectionSC>
-                    <DownloadCVSC
-                      href={getDocUrl(profile.cv.filename)}
-                      target="_blank"
-                    >
-                      <AttachFileIcon />
-                      {t('BusinessProfile.cv')}
-                    </DownloadCVSC>
-                  </DetailsSectionSC>
-                </DetailsSC>
-              </>
-            )
-          }
+              <DetailsSC>
+                <DetailsSectionSC>
+                  <DownloadCVSC href={getDocUrl(profile.cv.filename)} target="_blank">
+                    <AttachFileIcon />
+                    {t('BusinessProfile.cv')}
+                  </DownloadCVSC>
+                </DetailsSectionSC>
+              </DetailsSC>
+            </>
+          )}
         </ProductMain>
         <ProductAside>
           <Sticky offset={layout === '1' ? 0 : -88}>
-            {
-              isSticky => (
-                <CheckAvailabilityDesktopSC
-                  isSticky={isSticky || layout === '1'}
-                  from={from}
-                  to={to}
-                  guests={guests}
-                  availableDates={availableDates}
-                  offer={offer}
-                  meInfo={meInfo}
-                  onBook={onBook}
-                />
-              )
-            }
+            {isSticky => (
+              <CheckAvailabilityDesktopSC
+                isSticky={isSticky || layout === '1'}
+                from={from}
+                to={to}
+                guests={guests}
+                availableDates={availableDates}
+                offer={offer}
+                meInfo={meInfo}
+                onBook={onBook}
+              />
+            )}
           </Sticky>
           <BusinessProfileCheckAvailabilityMobile
             id={profile.id}
