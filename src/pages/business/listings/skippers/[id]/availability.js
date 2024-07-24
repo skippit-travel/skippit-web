@@ -18,7 +18,8 @@ import AvailabilityCalendar from 'components/general/availability/calendar/Avail
 
 const BusinessProfileListingAvailabilitiesPage = () => {
   // const { t } = useI18n();
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id;
   // const { enqueueNotification } = useNotification();
   const isMounted = useRef(true);
   // const [availability, setAvailability] = useState(InitialValuesDefaults);
@@ -30,38 +31,43 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   //   enqueueNotification(t('Availability.options.save.success'), { variant: 'success' });
   // }, [id, enqueueNotification, t]);
 
-  const onSubmitAvailabilityDates = useCallback(async (startDate, endDate, amount, discount) => {
-    const res = await ajaxService.post(Backend.BUSINESS_AVAILABILITY_DATES(id), null, {
-      headers: { 'Timezone': Intl.DateTimeFormat().resolvedOptions().timeZone },
-      params: {
-        startDate: format(startDate, 'yyyy-MM-dd'),
-        endDate: format(endDate, 'yyyy-MM-dd'),
-        amount: amount * 100,
-        discount
-      }
-    });
-    setAvailabilityDates(prevState => [
-      ...prevState.filter(avail => isBeforeNoTime(avail.date, startDate)),
-      ...transformAvailabilityDates(res.data),
-      ...prevState.filter(avail => isAfterNoTime(avail.date, endDate)),
-    ]);
-  }, [id]);
+  const onSubmitAvailabilityDates = useCallback(
+    async (startDate, endDate, amount, discount) => {
+      if (!id) return;
+      const res = await ajaxService.post(Backend.BUSINESS_AVAILABILITY_DATES(id), null, {
+        headers: { Timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+        params: {
+          startDate: format(startDate, 'yyyy-MM-dd'),
+          endDate: format(endDate, 'yyyy-MM-dd'),
+          amount: amount * 100,
+          discount,
+        },
+      });
+      setAvailabilityDates(prevState => [
+        ...prevState.filter(avail => isBeforeNoTime(avail.date, startDate)),
+        ...transformAvailabilityDates(res.data),
+        ...prevState.filter(avail => isAfterNoTime(avail.date, endDate)),
+      ]);
+    },
+    [id]
+  );
 
   const onClearAvailabilityDates = useCallback(async () => {
+    if (!id) return;
     await ajaxService.delete(Backend.BUSINESS_AVAILABILITY(id));
     setAvailabilityDates([]);
   }, [id]);
 
   useEffect(() => {
-    async function fetchData() {
-      const res = await ajaxService.get(Backend.BUSINESS_AVAILABILITY(id), null);
-      if (isMounted.current) {
-        // setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
-        setAvailabilityDates(transformAvailabilityDates(res.data.dates))
+    (async () => {
+      if (id) {
+        const res = await ajaxService.get(Backend.BUSINESS_AVAILABILITY(id), null);
+        if (isMounted.current) {
+          // setAvailability(transformAvailability(res.data) ?? InitialValuesDefaults);
+          setAvailabilityDates(transformAvailabilityDates(res.data.dates));
+        }
       }
-    }
-
-    fetchData();
+    })();
     return () => {
       isMounted.current = false;
     };
@@ -73,11 +79,7 @@ const BusinessProfileListingAvailabilitiesPage = () => {
       {/*  data={availability}*/}
       {/*  onSubmit={onSubmitAvailability}*/}
       {/*/>*/}
-      <AvailabilityCalendar
-        data={availabilityDates}
-        onSubmit={onSubmitAvailabilityDates}
-        onClear={onClearAvailabilityDates}
-      />
+      <AvailabilityCalendar data={availabilityDates} onSubmit={onSubmitAvailabilityDates} onClear={onClearAvailabilityDates} />
     </LayoutDefault>
   );
 };

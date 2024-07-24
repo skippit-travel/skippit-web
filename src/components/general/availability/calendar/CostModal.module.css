@@ -1,0 +1,30 @@
+.container {
+  width: 500px;
+  padding: var(--space-external);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}
+.container.isMobile {
+  width: 100%;
+}
+.fields {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-xsmall);
+}
+.fields.isMobile {
+  flex-direction: column;
+}
+.actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.submit:global.Mui-disabled {
+  && {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+}
