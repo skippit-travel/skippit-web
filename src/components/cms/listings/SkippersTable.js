@@ -1,13 +1,21 @@
+import Link from 'next/link';
 import PropTypes from 'prop-types';
+import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
-import Button from 'components/general/button/Button';
 import CmsTable from 'components/cms/table/CmsTable';
+import Button from 'components/general/button/Button';
+import styles from 'components/cms/listings/SkippersTable.module.css';
 
 function doFilter(filter, row) {
   return row[filter.id]?.toLowerCase()?.includes(filter.value.toLowerCase());
 }
 
-const ProfilesTable = ({ profiles, onStatus }) => {
+const SkippersTable = ({ profiles, onStatus }) => {
+  const renderId = cellInfo => (
+    <Link href={`${ROUTES.ADMIN_LISTINGS_SKIPPERS}/${cellInfo.original.id}`} className={styles.id}>
+      {cellInfo.original.id}
+    </Link>
+  )
   const renderTypes = cellInfo => (
     <div>
       { cellInfo.original.types?.join(', ') }
@@ -58,6 +66,7 @@ const ProfilesTable = ({ profiles, onStatus }) => {
     {
       Header: 'ID',
       accessor: 'id',
+      Cell: renderId,
       width: 70,
       style: { justifyContent: 'center' },
     },
@@ -105,9 +114,9 @@ const ProfilesTable = ({ profiles, onStatus }) => {
   );
 };
 
-ProfilesTable.propTypes = {
+SkippersTable.propTypes = {
   profiles: PropTypes.array.isRequired,
   onStatus: PropTypes.func.isRequired,
 };
 
-export default ProfilesTable;
+export default SkippersTable;

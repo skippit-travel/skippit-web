@@ -1,0 +1,10 @@
+.item {
+    display: flex;
+    gap: var(--space-xxsmall);
+}
+.item .label {
+    font-weight: 600;
+}
+.item .value {
+
+}

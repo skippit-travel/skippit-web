@@ -1,0 +1,9 @@
+.title {
+    margin-bottom: var(--space-small);
+}
+.step {
+    padding: var(--space-xsmall);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xsmall);
+}

@@ -32,6 +32,8 @@ export default class Backend {
 	static CMS_EMAIL_TEMPLATES                          = {url: `${Globals.ADMIN_URL}/email/templates`};
 	static CMS_EMAIL_TEMPLATES_TEST                     = {url: `${Globals.ADMIN_URL}/email/templates/test`};
 	static CMS_CREW                                     = {url: `${Globals.ADMIN_URL}/crew`};
+  static ADMIN_LISTINGS_SKIPPERS                      = ({url: `${Globals.ADMIN_URL}/listings/skippers`});
+  static ADMIN_LISTINGS_SKIPPERS_ID                              = id => ({url: `${Globals.ADMIN_URL}/listings/skippers/${id}`});
 
   //
   // COMMONS

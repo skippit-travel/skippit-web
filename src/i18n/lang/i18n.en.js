@@ -7,6 +7,8 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
+import AdminSkipperListing from "components/cms/listings/AdminSkipperListing";
+import AdminListingsSkipperPage from "pages/cms/listings/skippers/[id]";
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -282,6 +284,35 @@ export default {
   'admin.email.templates.event': 'Event',
   'admin.email.templates.subject': 'Subject',
   'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
+  // AdminSkipperListing
+  'AdminSkipperListing.title': 'Review Skipper',
+  'AdminSkipperListing.step1': 'Step 1 (Personal Details)',
+  'AdminSkipperListing.step2': 'Step 2 (Profile)',
+  'AdminSkipperListing.step3': 'Step 3 (Licence)',
+  'AdminSkipperListing.step4': 'Step 4 (Company Details)',
+  'AdminSkipperListing.firstName': 'First name:',
+  'AdminSkipperListing.lastName': 'Last name:',
+  'AdminSkipperListing.dob': 'Date of birth:',
+  'AdminSkipperListing.mobile': 'Mobile:',
+  'AdminSkipperListing.languages': 'Languages:',
+  'AdminSkipperListing.bio': 'Bio:',
+  'AdminSkipperListing.areaGroups': 'Area groups:',
+  'AdminSkipperListing.licenceTypes': 'Licence types:',
+  'AdminSkipperListing.qualifications': 'Qualifications:',
+  'AdminSkipperListing.companyRegisteredName': 'Registered name:',
+  'AdminSkipperListing.companyBrandName': 'Brand name:',
+  'AdminSkipperListing.companyCountry': 'Country:',
+  'AdminSkipperListing.companyState': 'State:',
+  'AdminSkipperListing.companyCity': 'City:',
+  'AdminSkipperListing.companyZip': 'ZIP Code:',
+  'AdminSkipperListing.companyMainAddress': 'Main address:',
+  'AdminSkipperListing.companySecondaryAddress': 'Secondary address:',
+  'AdminSkipperListing.companyPhone': 'Phone:',
+  'AdminSkipperListing.companyEmail': 'Email:',
+  'AdminSkipperListing.companyWebsite': 'Website:',
+  'AdminSkipperListing.companyVatCode': 'VAT Code:',
+  'AdminSkipperListing.companyVatNumber': 'VAT Number:',
+  'AdminSkipperListing.companyDirectorName': 'Director name:',
 
   //
   // User Area

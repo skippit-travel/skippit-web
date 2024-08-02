@@ -1,34 +1,31 @@
-import React, { useState, useEffect } from 'react';
-import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
+import React, { useState, useEffect } from 'react';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import ProfilesTable from 'components/cms/ProfilesTable';
+import SkippersTable from 'components/cms/listings/SkippersTable';
 
-const ProfilesPage = () => {
-  const { t } = useI18n();
+const AdminListingsSkippersPage = () => {
   const [profiles, setProfiles] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.CMS_CREW)
+    ajaxService.get(Backend.ADMIN_LISTINGS_SKIPPERS)
       .then(res => setProfiles(res.data));
   }, []);
 
   function onStatus(id, status) {
     const params = { id, status };
-    ajaxService.put(Backend.CMS_CREW, null, { params })
+    ajaxService.put(Backend.ADMIN_LISTINGS_SKIPPERS, null, { params })
       .then(res => setProfiles(state => state.map(prof => (prof.id === res.data.id ? res.data : prof))));
   }
 
   return (
     <LayoutCms>
-      <ProfilesTable
+      <SkippersTable
         profiles={profiles}
         onStatus={onStatus}
-        t={t}
       />
     </LayoutCms>
   );
 };
 
-export default withAuth(ProfilesPage, [Permission.ADMIN]);
+export default withAuth(AdminListingsSkippersPage, [Permission.ADMIN]);

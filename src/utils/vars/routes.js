@@ -59,9 +59,9 @@ const ROUTES = {
   CMS_EMAIL_TEMPLATES: '/cms/email/templates',
   CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',
   CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
-  CMS_PROFILES: '/cms/profiles',
   CMS_NEWSLETTER: '/cms/newsletter',
   CMS_SETTINGS: '/cms/settings',
+  ADMIN_LISTINGS_SKIPPERS: '/cms/listings/skippers'
 };
 
 export default ROUTES;
