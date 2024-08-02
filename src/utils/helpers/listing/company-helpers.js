@@ -80,7 +80,7 @@ export function getCompanyTextGenerator(t) {
   return(param, query) => {
     return {
       "id": async () => {
-        const res = await ajaxService.get(Backend.SETTINGS_COMPANY_NAME(query.id));
+        const res = await ajaxService.get(Backend.COMPANIES_NAME(query.id));
         return t('crumb.settings.companies.edit', { name: res.data });
       }
     }[param];

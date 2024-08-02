@@ -17,8 +17,8 @@ export default function useCompanyForm(id) {
   const onSubmit = useCallback(async values => {
     try {
       !values.company.id
-        ? await ajaxService.post(Backend.SETTINGS_COMPANIES, values.company)
-        : await ajaxService.put(Backend.SETTINGS_COMPANIES, values.company);
+        ? await ajaxService.post(Backend.COMPANIES, values.company)
+        : await ajaxService.put(Backend.COMPANIES, values.company);
     } finally {
       router.push(ROUTES.SETTINGS_COMPANIES);
     }
@@ -26,7 +26,7 @@ export default function useCompanyForm(id) {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.SETTINGS_COMPANIES, id)
+      ajaxService.get(Backend.COMPANIES, id)
         .then(res => res.data && setCompany(transformCompanyDetails(res.data)))
         .catch(() => {})
     }

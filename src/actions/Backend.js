@@ -61,9 +61,9 @@ export default class Backend {
   static SETTINGS_PERSONAL_NAME                       = { url: `${Globals.API_URL}/settings/personal/name` };
   static SETTINGS_PERSONAL_EMAIL                      = { url: `${Globals.API_URL}/settings/personal/email` };
   static SETTINGS_PERSONAL_PASSWORD                   = { url: `${Globals.API_URL}/settings/personal/password` };
-  static SETTINGS_COMPANIES                           = { url: `${Globals.API_URL}/settings/companies` }
-  static SETTINGS_COMPANY_NAME                                    = id => ({ url: `${Globals.API_URL}/settings/companies/${id}/name` });
-  static SETTINGS_COMPANY_LOGO                                    = id => ({ url: !id ? `${Globals.API_URL}/settings/companies/logo` : `${Globals.API_URL}/settings/companies/${id}/logo` });
+  static COMPANIES                                    = { url: `${Globals.API_URL}/companies` }
+  static COMPANIES_NAME                                          = id => ({ url: `${Globals.API_URL}/companies/${id}/name` });
+  static COMPANY_LOGO                                            = id => ({ url: !id ? `${Globals.API_URL}/companies/logo` : `${Globals.API_URL}/companies/${id}/logo` });
   static SETTINGS_PAYMENTS_PAYOUTS                    = { url: `${Globals.API_URL}/settings/payouts` };
 
   //

@@ -174,7 +174,7 @@ export default function useCrewListing(id, getIds = true) {
   //
   useEffect(() => {
     ajaxService.get(Backend.COMMONS).then(res => setCommons(transformCommons(res.data, t)));
-    ajaxService.get(Backend.SETTINGS_COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));
+    ajaxService.get(Backend.COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));
     if (id) {
       ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
         res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));

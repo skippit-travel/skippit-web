@@ -15,7 +15,7 @@ export default function useUploadCompanyLogo() {
 
     const formData = await getFormData(acceptedFiles[0], { crewId: !companyId && crewId });
 
-    const res = await ajaxService.post(Backend.SETTINGS_COMPANY_LOGO(companyId), formData, config);
+    const res = await ajaxService.post(Backend.COMPANY_LOGO(companyId), formData, config);
     if (companyId) { // if companyId IS NOT null the response is the uploaded logo
       setFieldValue('company.logo', transformImage(res.data));
     }
@@ -26,7 +26,7 @@ export default function useUploadCompanyLogo() {
   }, []);
 
   const onDelete = useCallback((companyId, setFieldValue) => async () => {
-    await ajaxService.delete(Backend.SETTINGS_COMPANY_LOGO(companyId));
+    await ajaxService.delete(Backend.COMPANY_LOGO(companyId));
     setFieldValue('company', CompanyInitialValues);
   }, []);
 

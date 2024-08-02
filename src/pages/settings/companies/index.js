@@ -41,12 +41,12 @@ const CompaniesSettingsPage = () => {
   const [companies, setCompanies] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.SETTINGS_COMPANIES)
+    ajaxService.get(Backend.COMPANIES)
       .then(res => setCompanies(res.data));
   }, []);
 
   const onDelete = useCallback(id => () => {
-    ajaxService.delete(Backend.SETTINGS_COMPANIES, id)
+    ajaxService.delete(Backend.COMPANIES, id)
       .then(() => setCompanies(state => state.filter(s => s.id !== id)));
   }, []);
 
