@@ -44,7 +44,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   if (values.company.id) selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? CompanyEmpty;
   else if (values.company.status) selectedCompany = values.company;
 
-  const selectActive = !!companies.length;
+  const selectActive = companies.length > 1 || (companies.length === 1 && companies[0].status !== Status.DRAFT);
   const formActive = !companies.length || selectedCompany.status === Status.DRAFT || isNew;
   // (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
   // (Status.DRAFT === selectedCompany.status && selectedCompany.id) ||
