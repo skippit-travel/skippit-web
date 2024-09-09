@@ -48,13 +48,13 @@ const CapacitySpecsSC = styled.ul`
 const SpecificationsSC = styled.ul`
   display: grid;
   grid-gap: ${props => props.theme.space.medium};
-  grid-template-columns: repeat(auto-fill,minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   .item {
     display: flex;
     flex-direction: column;
     gap: ${props => props.theme.space.xsmall};
     padding: ${props => props.theme.space.xsmall};
-    box-shadow: 0 0 2px 0 rgba(0,0,0,0.2);
+    box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2);
     border-radius: 4px;
   }
   .label {
@@ -69,7 +69,9 @@ const SpecificationsSC = styled.ul`
   }
 `;
 const CheckAvailabilityDesktopSC = styled(BusinessProfileCheckAvailability)`
-  ${({ isSticky }) => isSticky && `
+  ${({ isSticky }) =>
+    isSticky &&
+    `
     position: fixed;
     top: ${props => props.theme.space.medium};
   `}
@@ -101,9 +103,9 @@ const OptionsItemSC = styled.li`
   display: flex;
   justify-content: space-between;
   padding: ${props => props.theme.space.xsmall};
-  box-shadow: 0 0 2px 0 rgba(0,0,0,0.2);
+  box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2);
   border-radius: 4px;
-  
+
   .price {
     color: ${props => props.theme.palette.primary.light};
   }
@@ -112,110 +114,116 @@ const OptionsItemSC = styled.li`
 const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
   const { t } = useI18n();
   const now = format(new Date(), 'yyyy-MM-dd');
-  const checkIn = format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa');
-  const checkOut = format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa');
+  const checkIn = data.checkInTime ? format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
+  const checkOut = data.checkOutTime ? format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
   return (
     <ProductContainer>
       <ProductMain>
-
-        {
-          !!data.images?.length && (
-            <ProductSection>
-              <Gallery images={data.images} />
-            </ProductSection>
-          )
-        }
+        {!!data.images?.length && (
+          <ProductSection>
+            <Gallery images={data.images} />
+          </ProductSection>
+        )}
 
         <ProductSection>
           <NameSpecsSC>
             <NameSC variant="h1">{data.name}</NameSC>
-            <LocationSC variant="span"><PinIcon fontSize="small" />{data.base.location.name}</LocationSC>
+            <LocationSC variant="span">
+              <PinIcon fontSize="small" />
+              {data.base.location.name}
+            </LocationSC>
             <CapacitySpecsSC>
-              { data.maxPersons && <li>{data.maxPersons} people</li> }
-              { data.berths && <li>{data.berths} beds</li> }
-              { data.cabins && <li>{data.cabins} cabins</li> }
-              { data.wc && <li>{data.wc} bathrooms</li> }
+              {data.maxPersons && <li>{data.maxPersons} people</li>}
+              {data.berths && <li>{data.berths} beds</li>}
+              {data.cabins && <li>{data.cabins} cabins</li>}
+              {data.wc && <li>{data.wc} bathrooms</li>}
             </CapacitySpecsSC>
           </NameSpecsSC>
         </ProductSection>
 
-        {
-          !!data.equipmentCategories?.length && (
-            <>
-              <Divider />
+        {!!data.equipmentCategories?.length && (
+          <>
+            <Divider />
 
-              <ProductSection title="Equipment onboard">
-                <EquipmentContainerSC>
-                  {
-                    data.equipmentCategories.map(cat => (
-                      <EquipmentCategorySC key={cat.name}>
-                        <EquipmentCategoryTitleSC>{cat.name}</EquipmentCategoryTitleSC>
-                        <ul>
-                          {
-                            cat.equipment.map(item => (
-                              <EquipmentItemSC key={item.id}>{item.name}</EquipmentItemSC>
-                            ))
-                          }
-                        </ul>
-                      </EquipmentCategorySC>
-                    ))
-                  }
-                </EquipmentContainerSC>
-              </ProductSection>
-            </>
-          )
-        }
+            <ProductSection title="Equipment onboard">
+              <EquipmentContainerSC>
+                {data.equipmentCategories.map(cat => (
+                  <EquipmentCategorySC key={cat.name}>
+                    <EquipmentCategoryTitleSC>{cat.name}</EquipmentCategoryTitleSC>
+                    <ul>
+                      {cat.equipment.map(item => (
+                        <EquipmentItemSC key={item.id}>{item.name}</EquipmentItemSC>
+                      ))}
+                    </ul>
+                  </EquipmentCategorySC>
+                ))}
+              </EquipmentContainerSC>
+            </ProductSection>
+          </>
+        )}
 
-        {
-          !!data.extraServices?.length && (
-            <>
-              <Divider />
+        {!!data.extraServices?.length && (
+          <>
+            <Divider />
 
-              <ProductSection title="Extra Services">
-                <OptionsSC>
-                  {
-                    data.extraServices.map(item => (
-                      <OptionsItemSC key={item.id}>
-                        <span className="label">{item.label}</span>
-                        <span className="price">€ {item.amount} {item.priceMeasure}</span>
-                      </OptionsItemSC>
-                    ))
-                  }
-                </OptionsSC>
-              </ProductSection>
-            </>
-          )
-        }
+            <ProductSection title="Extra Services">
+              <OptionsSC>
+                {data.extraServices.map(item => (
+                  <OptionsItemSC key={item.id}>
+                    <span className="label">{item.label}</span>
+                    <span className="price">
+                      € {item.amount} {item.priceMeasure}
+                    </span>
+                  </OptionsItemSC>
+                ))}
+              </OptionsSC>
+            </ProductSection>
+          </>
+        )}
 
-        {
-          !!data.extraEquipment?.length && (
-            <>
-              <Divider />
+        {!!data.extraEquipment?.length && (
+          <>
+            <Divider />
 
-              <ProductSection title="Extra Options">
-                <OptionsSC>
-                  {
-                    data.extraEquipment.map(item => (
-                      <OptionsItemSC key={item.id}>
-                        <span className="label">{item.label}</span>
-                        <span className="price">€ {item.amount} {item.priceMeasure}</span>
-                      </OptionsItemSC>
-                    ))
-                  }
-                </OptionsSC>
-              </ProductSection>
-            </>
-          )
-        }
+            <ProductSection title="Extra Options">
+              <OptionsSC>
+                {data.extraEquipment.map(item => (
+                  <OptionsItemSC key={item.id}>
+                    <span className="label">{item.label}</span>
+                    <span className="price">
+                      € {item.amount} {item.priceMeasure}
+                    </span>
+                  </OptionsItemSC>
+                ))}
+              </OptionsSC>
+            </ProductSection>
+          </>
+        )}
 
         <Divider />
 
         <ProductSection title="Check-in & check-out">
           <ul>
-            <li><span>Check-in time:</span><span>{checkIn}</span></li>
-            <li><span>Check-out time:</span><span>{checkOut}</span></li>
-            <li><span>Check-in days:</span><span>{data.checkInDays.join(", ")}</span></li>
-            <li><span>Check-out days:</span><span>{data.checkOutDays.join(", ")}</span></li>
+            {checkIn && (
+              <li>
+                <span>Check-in time:</span>
+                <span>{checkIn}</span>
+              </li>
+            )}
+            {checkOut && (
+              <li>
+                <span>Check-out time:</span>
+                <span>{checkOut}</span>
+              </li>
+            )}
+            <li>
+              <span>Check-in days:</span>
+              <span>{data.checkInDays.join(', ')}</span>
+            </li>
+            <li>
+              <span>Check-out days:</span>
+              <span>{data.checkOutDays.join(', ')}</span>
+            </li>
           </ul>
         </ProductSection>
 
@@ -223,8 +231,8 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
 
         <ProductSection title="Location">
           <Map
-            center={{lat: data.base.latitude, lng: data.base.longitude}}
-            style={{width:'100%', height:'500px'}}
+            center={{ lat: data.base.latitude, lng: data.base.longitude }}
+            style={{ width: '100%', height: '500px' }}
             // config={config}
           >
             <Marker
@@ -232,7 +240,7 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
               // icon={place}
               position={{
                 lat: data.base.latitude,
-                lng: data.base.longitude
+                lng: data.base.longitude,
               }}
             />
           </Map>
@@ -242,32 +250,30 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
 
         <ProductSection title="Specifications">
           <SpecificationsSC>
-            { data.model?.['length'] && <SpecificationItem label="Length" value={data.model['length']} /> }
-            { data.model?.beam && <SpecificationItem label="Beam" value={data.model.beam} /> }
-            { data.draught && <SpecificationItem label="Draught" value={data.draught} /> }
-            { data.sailType?.name && <SpecificationItem label="Main sail type" value={data.sailType.name} /> }
-            { data.enginePower && <SpecificationItem label="Engine" value={data.enginePower} /> }
-            { data.fuelTank && <SpecificationItem label="Fuel tank" value={data.fuelTank} /> }
-            { data.waterTank && <SpecificationItem label="Water tank" value={data.waterTank} /> }
+            {data.model?.['length'] && <SpecificationItem label="Length" value={data.model['length']} />}
+            {data.model?.beam && <SpecificationItem label="Beam" value={data.model.beam} />}
+            {data.draught && <SpecificationItem label="Draught" value={data.draught} />}
+            {data.sailType?.name && <SpecificationItem label="Main sail type" value={data.sailType.name} />}
+            {data.enginePower && <SpecificationItem label="Engine" value={data.enginePower} />}
+            {data.fuelTank && <SpecificationItem label="Fuel tank" value={data.fuelTank} />}
+            {data.waterTank && <SpecificationItem label="Water tank" value={data.waterTank} />}
           </SpecificationsSC>
         </ProductSection>
       </ProductMain>
       <ProductAside>
         <Sticky>
-          {
-            isSticky => (
-              <CheckAvailabilityDesktopSC
-                isSticky={true}
-                id={data.id}
-                from={from}
-                to={to}
-                availableDates={availableDates}
-                offer={offer}
-                requireApproval={true}
-                onBook={onBook}
-              />
-            )
-          }
+          {isSticky => (
+            <CheckAvailabilityDesktopSC
+              isSticky={true}
+              id={data.id}
+              from={from}
+              to={to}
+              availableDates={availableDates}
+              offer={offer}
+              requireApproval={true}
+              onBook={onBook}
+            />
+          )}
         </Sticky>
         <BusinessProfileCheckAvailabilityMobile
           id={data.id}
@@ -281,7 +287,7 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
       </ProductAside>
     </ProductContainer>
   );
-}
+};
 
 Yacht.propTypes = {
   data: YachtShape,
@@ -290,6 +296,6 @@ Yacht.propTypes = {
   availableDates: PropTypes.arrayOf(PropTypes.instanceOf(Date)).isRequired,
   offer: OfferShape,
   onBook: PropTypes.func.isRequired,
-}
+};
 
 export default Yacht;
