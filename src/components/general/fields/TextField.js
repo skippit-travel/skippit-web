@@ -26,6 +26,7 @@ FormikText.propTypes = {
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,
   noborder: PropTypes.string,
+  className: PropTypes.string,
 };
 
 const TextField = props => <Field component={FormikText} {...props} />;

@@ -41,6 +41,7 @@ const SelectInput = ({
       }}
       displayEmpty={displayEmpty}
       className={styles.select}
+      variant={variant}
       renderValue={
         !multiple
           ? undefined
@@ -84,8 +85,8 @@ SelectInput.propTypes = {
   displayEmpty: PropTypes.bool,
   multiple: PropTypes.bool,
   className: PropTypes.string,
-  variant: PropTypes.string,
   style: PropTypes.object,
+  variant: PropTypes.oneOf(['standard', 'outlined', 'filled']),
 };
 
 export default SelectInput;

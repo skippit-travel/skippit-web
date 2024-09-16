@@ -17,14 +17,12 @@ const FlexWrapperSC = styled.div`
 
 const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
   const { t } = useI18n();
-  const { values, touched, setFieldValue } = useFormikContext();
+  const { values, errors, touched, setFieldValue } = useFormikContext();
+  const countryError = getIn(touched, 'company.country') && getIn(errors, 'company.country');
   return (
     <>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.name.title')}
-          description={t('listing.crew.company.name.description')}
-        />
+        <ListingQuestion title={t('listing.crew.company.name.title')} description={t('listing.crew.company.name.description')} />
         <FlexWrapperSC>
           <TextField
             name="company.registeredName"
@@ -34,20 +32,11 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
             maxLength={50}
             required
           />
-          <TextField
-            name="company.brandName"
-            label={t('listing.crew.company.brandName')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
+          <TextField name="company.brandName" label={t('listing.crew.company.brandName')} variant="outlined" minLength={2} maxLength={50} required />
         </FlexWrapperSC>
       </ListingSection>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.location.title')}
-        />
+        <ListingQuestion title={t('listing.crew.company.location.title')} />
         <FlexWrapperSC>
           <SelectField
             name="company.country.id"
@@ -57,52 +46,18 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
             maxLength={50}
             options={countries}
             required
+            error={countryError}
             style={{ width: '230px' }}
           />
-          <TextField
-            name="company.state"
-            label={t('listing.crew.company.state')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-          />
-          <TextField
-            name="company.city"
-            label={t('listing.crew.company.city')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
-          <TextField
-            name="company.zip"
-            label={t('listing.crew.company.zip')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
-          <TextField
-            name="company.address"
-            label={t('listing.crew.company.address')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
-          <TextField
-            name="company.address2"
-            label={t('listing.crew.company.address2')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-          />
+          <TextField name="company.state" label={t('listing.crew.company.state')} variant="outlined" minLength={2} maxLength={50} />
+          <TextField name="company.city" label={t('listing.crew.company.city')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.zip" label={t('listing.crew.company.zip')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.address" label={t('listing.crew.company.address')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.address2" label={t('listing.crew.company.address2')} variant="outlined" minLength={2} maxLength={50} />
         </FlexWrapperSC>
       </ListingSection>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.contact.title')}
-        />
+        <ListingQuestion title={t('listing.crew.company.contact.title')} />
         <FlexWrapperSC>
           <PhoneField
             name="company.phone.value"
@@ -119,50 +74,19 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
             }}
             isValid={(inputNumber, country, countries) => !(getIn(touched, 'company.phone') && !isPhoneValid(inputNumber, country))}
           />
-          <TextField
-            name="company.email"
-            label={t('listing.crew.company.email')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
-          <TextField
-            name="company.website"
-            label={t('listing.crew.company.website')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-          />
+          <TextField name="company.email" label={t('listing.crew.company.email')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.website" label={t('listing.crew.company.website')} variant="outlined" minLength={2} maxLength={50} />
         </FlexWrapperSC>
       </ListingSection>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.vat.title')}
-        />
+        <ListingQuestion title={t('listing.crew.company.vat.title')} />
         <FlexWrapperSC>
-          <TextField
-            name="company.vatCode"
-            label={t('listing.crew.company.vatCode')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
-          <TextField
-            name="company.vatNumber"
-            label={t('listing.crew.company.vatNumber')}
-            variant="outlined"
-            minLength={2}
-            maxLength={50}
-            required
-          />
+          <TextField name="company.vatCode" label={t('listing.crew.company.vatCode')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.vatNumber" label={t('listing.crew.company.vatNumber')} variant="outlined" minLength={2} maxLength={50} required />
         </FlexWrapperSC>
       </ListingSection>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.directorName.title')}
-        />
+        <ListingQuestion title={t('listing.crew.company.directorName.title')} />
         <TextField
           name="company.directorName"
           label={t('listing.crew.company.directorName.title')}
@@ -173,9 +97,7 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
         />
       </ListingSection>
       <ListingSection>
-        <ListingQuestion
-          title={t('listing.crew.company.logo.title')}
-        />
+        <ListingQuestion title={t('listing.crew.company.logo.title')} />
         <UploadPhoto
           value={values.company?.logo?.small}
           placeholder={getLogoPlaceholderImage().small}

@@ -2,6 +2,7 @@ import { isAdult } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
+import { values } from 'lodash';
 
 export function getSkipperListingSteps(id) {
   return {
@@ -70,12 +71,6 @@ export const CrewInitialValues = {
   company: CompanyEmpty,
 };
 
-export function initializeTouched(errors = {}) {
-  const touched = {};
-  Object.keys(errors).forEach(key => (touched[key] = true));
-  return touched;
-}
-
 export function getValidate(step) {
   if (CrewStep.STEP_1 === step) {
     return values => {
@@ -109,6 +104,23 @@ export function getValidate(step) {
       const errors = {};
       if (!values.licenceTypes?.length) errors['licenceTypes'] = 'listing.crew.STEP_3.licenceTypes.null';
       if (!values.qualifications?.length) errors['qualifications'] = 'listing.crew.STEP_3.qualifications.null';
+      return errors;
+    };
+  }
+  if (CrewStep.STEP_4 === step) {
+    return values => {
+      const errors = { company: {} };
+      if (!values.company.registeredName) errors['company']['registeredName'] = 'listing.crew.STEP_4.company.registeredName.null';
+      if (!values.company.brandName) errors['company']['brandName'] = 'listing.crew.STEP_4.company.brandName.null';
+      if (!values.company.country?.id) errors['company']['country'] = 'listing.crew.STEP_4.company.country.null';
+      if (!values.company.city) errors['company']['city'] = 'listing.crew.STEP_4.company.city.null';
+      if (!values.company.zip) errors['company']['zip'] = 'listing.crew.STEP_4.company.zip.null';
+      if (!values.company.address) errors['company']['address'] = 'listing.crew.STEP_4.company.address.null';
+      if (!values.company.phone) errors['company']['phone'] = 'listing.crew.STEP_4.company.phone.null';
+      if (!values.company.email) errors['company']['email'] = 'listing.crew.STEP_4.company.email.null';
+      if (!values.company.vatCode) errors['company']['vatCode'] = 'listing.crew.STEP_4.company.vatCode.null';
+      if (!values.company.vatNumber) errors['company']['vatNumber'] = 'listing.crew.STEP_4.company.vatNumber.null';
+      if (!values.company.directorName) errors['company']['directorName'] = 'listing.crew.STEP_4.company.directorName.null';
       return errors;
     };
   }

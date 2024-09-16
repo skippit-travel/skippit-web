@@ -7,8 +7,8 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import AdminSkipperListing from "components/cms/listings/AdminSkipperListing";
-import AdminListingsSkipperPage from "pages/cms/listings/skippers/[id]";
+import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
+import AdminListingsSkipperPage from 'pages/cms/listings/skippers/[id]';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -490,6 +490,19 @@ export default {
   'listing.crew.company.directorName.description': '',
   'listing.crew.company.logo.title': 'Logo',
   'listing.crew.company.logo.description': '',
+
+  'listing.crew.STEP_4.company.registeredName.null': 'Registered name is required',
+  'listing.crew.STEP_4.company.brandName.null': 'Brand name is required',
+  'listing.crew.STEP_4.company.country.null': 'Country is required',
+  'listing.crew.STEP_4.company.city.null': 'City is required',
+  'listing.crew.STEP_4.company.zip.null': 'Zip code is required',
+  'listing.crew.STEP_4.company.address.null': 'Address is required',
+  'listing.crew.STEP_4.company.phone.null': 'Phone is required',
+  'listing.crew.STEP_4.company.email.null': 'Email is required',
+  'listing.crew.STEP_4.company.vatCode.null': 'Vat code is required',
+  'listing.crew.STEP_4.company.vatNumber.null': 'Vat number is required',
+  'listing.crew.STEP_4.company.directorName.null': 'Director name is required',
+
   // Company preview
   'CrewListingCompanyPreview.title': 'Preview company details (%{company})',
   'CrewListingCompanyPreview.registeredName': 'Registered name',

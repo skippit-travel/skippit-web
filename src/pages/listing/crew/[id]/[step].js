@@ -5,6 +5,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
+import { initializeTouched } from 'utils/listing-helpers';
 import useListing from 'components/layout/listing/useListing';
 import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
 import ListingFormSC from 'components/layout/listing/ListingFormSC';
@@ -12,9 +13,9 @@ import useCrewListing from 'components/business/profile/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
 import CrewListingLicence from 'components/business/profile/CrewListingLicence';
+import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
-import { getValidate, getSkipperListingSteps, initializeTouched } from 'utils/helpers/listing/crew-helpers';
 
 const BusinessProfileListingPage = () => {
   const { t } = useI18n();

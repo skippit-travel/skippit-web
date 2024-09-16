@@ -3,6 +3,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
+import { transformErrors } from 'utils/listing-helpers';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
@@ -93,7 +94,7 @@ export default function useCrewListing(id, getIds = true) {
       return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
         if (isMounted.current) {
           setCrew(state => ({ ...state, ...values }));
-          setErrors(transformListingErrors(res.data.errors, 'crew'));
+          setErrors(transformErrors(res.data.errors, 'crew'));
         }
       });
     },
@@ -110,7 +111,7 @@ export default function useCrewListing(id, getIds = true) {
         const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
         if (isMounted.current) {
           if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
-          else setErrors(transformListingErrors(res.data.errors, 'crew'));
+          else setErrors(transformErrors(res.data.errors, 'crew'));
         }
       } catch (e) {}
     },
@@ -162,7 +163,7 @@ export default function useCrewListing(id, getIds = true) {
         .then(() => router.push(ROUTES.BUSINESS_LISTINGS))
         .catch(err => {
           if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
-            setErrors(transformListingErrors(err.response.data, 'crew'));
+            setErrors(transformErrors(err.response.data, 'crew'));
           }
         });
     },
@@ -178,7 +179,7 @@ export default function useCrewListing(id, getIds = true) {
     if (id) {
       ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
         res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
-        res.data.errors && setErrors(transformListingErrors(res.data.errors, 'crew'));
+        res.data.errors && setErrors(transformErrors(res.data.errors, 'crew'));
       });
     }
     return () => {
