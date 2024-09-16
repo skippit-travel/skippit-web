@@ -3,15 +3,16 @@ import useI18n from 'i18n/useI18n';
 import { Field, getIn } from 'formik';
 import { PhoneInput } from 'components/general/inputs';
 
-const FormikPhone = ({ field, form: { touched, errors }, ...props }) => {
+const FormikPhone = ({ field, form: { touched, errors }, error, ...props }) => {
   const { t } = useI18n();
-  const error = getIn(touched, field.name.split('.')) && getIn(errors, field.name.split('.'));
-  return <PhoneInput {...field} {...props} error={error ? t(error) : undefined} />;
+  const _error = error ?? (getIn(touched, field.name) && getIn(errors, field.name));
+  return <PhoneInput {...field} {...props} error={_error ? t(_error) : undefined} />;
 };
 
 FormikPhone.propTypes = {
   field: PropTypes.object.isRequired,
   form: PropTypes.object.isRequired,
+  error: PropTypes.string,
 };
 
 const PhoneField = props => <Field component={FormikPhone} {...props} />;

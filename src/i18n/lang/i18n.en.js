@@ -401,7 +401,7 @@ export default {
   'listing.crew.personal.phone.description':
     'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
   'listing.crew.STEP_1.phone.null': 'Phone is required',
-  'listing.crew.STEP_1.phone.invalid': 'Phone is wrong',
+  'listing.crew.STEP_1.phone.invalid': 'Phone is not valid',
   'listing.crew.personal.language.title': 'What languages do you speak?',
   'listing.crew.personal.language.description':
     'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
@@ -498,6 +498,7 @@ export default {
   'listing.crew.STEP_4.company.zip.null': 'Zip code is required',
   'listing.crew.STEP_4.company.address.null': 'Address is required',
   'listing.crew.STEP_4.company.phone.null': 'Phone is required',
+  'listing.crew.STEP_4.company.phone.invalid': 'Phone is not valid',
   'listing.crew.STEP_4.company.email.null': 'Email is required',
   'listing.crew.STEP_4.company.vatCode.null': 'Vat code is required',
   'listing.crew.STEP_4.company.vatNumber.null': 'Vat number is required',

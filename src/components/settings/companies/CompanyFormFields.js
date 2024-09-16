@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { useFormikContext, getIn } from 'formik';
-import { isPhoneValid } from 'utils/helpers/phone-helpers';
 import { getLogoPlaceholderImage } from 'utils/media-utils';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
@@ -19,6 +18,7 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
   const { t } = useI18n();
   const { values, errors, touched, setFieldValue } = useFormikContext();
   const countryError = getIn(touched, 'company.country') && getIn(errors, 'company.country');
+  const phoneError = getIn(touched, 'company.phone') && getIn(errors, 'company.phone');
   return (
     <>
       <ListingSection>
@@ -63,7 +63,6 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
             name="company.phone.value"
             label={t('listing.crew.company.phone')}
             variant="outlined"
-            // value={values.phone.value}
             onChange={(value, country) => {
               setFieldValue('company.phone', {
                 dialCode: country.dialCode,
@@ -72,7 +71,8 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }) => {
                 country,
               });
             }}
-            isValid={(inputNumber, country, countries) => !(getIn(touched, 'company.phone') && !isPhoneValid(inputNumber, country))}
+            error={phoneError}
+            isValid={() => !phoneError}
           />
           <TextField name="company.email" label={t('listing.crew.company.email')} variant="outlined" minLength={2} maxLength={50} required />
           <TextField name="company.website" label={t('listing.crew.company.website')} variant="outlined" minLength={2} maxLength={50} />

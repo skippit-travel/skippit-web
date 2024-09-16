@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { getMaxAllowedBirth } from 'utils/date';
 import { useFormikContext, getIn } from 'formik';
-import { isPhoneValid } from 'utils/helpers/phone-helpers';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import { TextField, PhoneField, DatePickerField, SelectField } from 'components/general/fields';
@@ -10,11 +9,13 @@ import styles from 'components/business/profile/CrewListingPersonalDetails.modul
 
 const CrewListingPersonalDetails = ({ languagesOptions }) => {
   const { t } = useI18n();
-  const { values, touched, setFieldValue } = useFormikContext();
+  const { values, errors, touched, setFieldValue } = useFormikContext();
 
   let displayName = '';
   if (values.firstName) displayName += `${values.firstName}`;
   if (values.lastName) displayName += ` ${values.lastName.slice(0, 1)}.`;
+
+  const phoneError = getIn(touched, 'phone') && getIn(errors, 'phone');
 
   return (
     <>
@@ -64,7 +65,8 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
               value,
             });
           }}
-          isValid={(inputNumber, country, countries) => !(getIn(touched, 'phone') && !isPhoneValid(inputNumber, country))}
+          error={phoneError}
+          isValid={() => !phoneError}
         />
       </ListingSection>
       <ListingSection>

@@ -1,6 +1,5 @@
 import { Backend, ajaxService } from 'actions';
 import Status from 'utils/vars/commons/Status';
-import { isPhoneValid } from 'utils/helpers/phone-helpers';
 
 export const CompanyEmpty = {
   id: '',
@@ -77,12 +76,12 @@ export function validateCompany(values) {
 }
 
 export function getCompanyTextGenerator(t) {
-  return(param, query) => {
+  return (param, query) => {
     return {
-      "id": async () => {
+      id: async () => {
         const res = await ajaxService.get(Backend.COMPANIES_NAME(query.id));
         return t('crumb.settings.companies.edit', { name: res.data });
-      }
+      },
     }[param];
   };
 }

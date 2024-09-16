@@ -1,6 +1,6 @@
 {
   "name": "skippit-next",
-  "version": "0.6.2-alpha19",
+  "version": "0.6.2-alpha20",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -25,6 +25,7 @@
     "@mui/x-license-pro": "^6.10.2",
     "@stomp/stompjs": "^7.0.0",
     "ace-builds": "^1.35.1",
+    "awesome-phonenumber": "^7.0.1",
     "axios": "^1.7.2",
     "braintree-web-drop-in-react": "^1.2.1",
     "cross-env": "^7.0.3",

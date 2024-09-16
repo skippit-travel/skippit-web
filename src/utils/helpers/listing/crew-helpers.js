@@ -1,8 +1,8 @@
 import { isAdult } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
+import { parsePhoneNumber } from 'awesome-phonenumber';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
-import { values } from 'lodash';
 
 export function getSkipperListingSteps(id) {
   return {
@@ -79,10 +79,11 @@ export function getValidate(step) {
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
       if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
       else if (!isAdult(values.birthday)) errors['birthday'] = 'listing.crew.STEP_1.birthday.not.adult';
-      if (!values['phone']?.['rawValue']) {
-        errors['phone'] = {
-          value: 'listing.crew.STEP_1.phone.null',
-        };
+      if (!values.phone?.rawValue) {
+        errors['phone'] = 'listing.crew.STEP_1.phone.null';
+      } else {
+        const pn = parsePhoneNumber(`+${values.phone.value}`);
+        if (!pn.valid) errors['phone'] = 'listing.crew.STEP_1.phone.invalid';
       }
       if (!values.languages.length) errors['languages'] = 'listing.crew.STEP_1.languages.null';
       return errors;
@@ -116,7 +117,12 @@ export function getValidate(step) {
       if (!values.company.city) errors['company']['city'] = 'listing.crew.STEP_4.company.city.null';
       if (!values.company.zip) errors['company']['zip'] = 'listing.crew.STEP_4.company.zip.null';
       if (!values.company.address) errors['company']['address'] = 'listing.crew.STEP_4.company.address.null';
-      if (!values.company.phone) errors['company']['phone'] = 'listing.crew.STEP_4.company.phone.null';
+      if (!values.company.phone?.rawValue) {
+        errors['company']['phone'] = 'listing.crew.STEP_4.company.phone.null';
+      } else {
+        const pn = parsePhoneNumber(`+${values.company.phone.value}`);
+        if (!pn.valid) errors['company']['phone'] = 'listing.crew.STEP_4.company.phone.invalid';
+      }
       if (!values.company.email) errors['company']['email'] = 'listing.crew.STEP_4.company.email.null';
       if (!values.company.vatCode) errors['company']['vatCode'] = 'listing.crew.STEP_4.company.vatCode.null';
       if (!values.company.vatNumber) errors['company']['vatNumber'] = 'listing.crew.STEP_4.company.vatNumber.null';
