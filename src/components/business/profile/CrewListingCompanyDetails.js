@@ -16,8 +16,8 @@ import styled from 'styled-components';
 const DividerSC = styled.span`
   display: flex;
   align-items: center;
-  padding-top: ${({ theme }) => theme.space.medium};
-  padding-bottom: ${({ theme }) => theme.space.medium};
+  margin-top: ${({ theme }) => theme.space.medium};
+  margin-bottom: ${({ theme }) => theme.space.medium};
   &:before {
     content: ' ';
     width: 100%;
@@ -34,6 +34,10 @@ const DividerSC = styled.span`
 const CrewListingCompanyPreviewSC = styled(CrewListingCompanyPreview)`
   margin-top: ${props => props.theme.space.medium};
 `;
+const TitleSC = styled(Typography)`
+  text-align: center;
+  margin-top: ${({ theme }) => theme.space.medium};
+`;
 
 const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }) => {
   const { t } = useI18n();
@@ -44,11 +48,9 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   if (values.company.id) selectedCompany = companies.filter(company => company.id === values.company.id)?.[0] ?? CompanyEmpty;
   else if (values.company.status) selectedCompany = values.company;
 
-  const selectActive = companies.length > 1 || (companies.length === 1 && companies[0].status !== Status.DRAFT);
+  const selectActive = companies.length > 1 || (companies.length === 1 && companies[0].status === Status.ACTIVE);
   const formActive = !companies.length || selectedCompany.status === Status.DRAFT || isNew;
-  // (!companies.length && (!selectedCompany.id || selectedCompany.id === '')) ||
-  // (Status.DRAFT === selectedCompany.status && selectedCompany.id) ||
-  // isNew;
+  const dividerActive = selectActive && !formActive;
   const previewActive = selectedCompany.id && selectedCompany.status === Status.ACTIVE;
 
   const onCompanySelect = useCallback(
@@ -64,18 +66,9 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   return (
     <div>
       {selectActive && (
-        <>
-          <SelectField
-            name="company.id"
-            label={t('listing.crew.company')}
-            variant="outlined"
-            options={companies}
-            onChange={onCompanySelect}
-            required
-          />
-          <DividerSC>{t('listing.crew.company.or')}</DividerSC>
-        </>
+        <SelectField name="company.id" label={t('listing.crew.company')} variant="outlined" options={companies} onChange={onCompanySelect} required />
       )}
+      {dividerActive && <DividerSC>{t('listing.crew.company.or')}</DividerSC>}
       {!formActive && (
         <Button
           type="button"
@@ -89,11 +82,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
           {t('listing.crew.company.new.button')}
         </Button>
       )}
-      {selectActive && formActive && (
-        <Typography variant="h4" sx={{ textAlign: 'center' }}>
-          {t('listing.crew.company.new.title')}
-        </Typography>
-      )}
+      {selectActive && isNew && <TitleSC variant="h4">{t('listing.crew.company.new.title')}</TitleSC>}
       {formActive && <CompanyFormFields countries={countries} onUploadLogo={onUploadLogo} onDeleteLogo={onDeleteLogo} />}
       {previewActive && <CrewListingCompanyPreviewSC company={transformCompanyDetails(selectedCompany)} />}
       <CrewListingIdentityCardModal

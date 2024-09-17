@@ -21,12 +21,12 @@ export function transformErrors(errorObject, product) {
       if (typeof value === 'object' && value !== null) {
         const nestedObj = {};
         // Add nested structure to the result object
-        setNestedValue(result, parentKeys.concat([key]), nestedObj);
+        // setNestedValue(result, parentKeys.concat([key]), nestedObj);
         // Recurse into the nested object
         transformRecursive(value, parentKeys.concat([key]));
       } else {
         // Set the final transformed value
-        setNestedValue(result, parentKeys.concat(keys), `listing.${product}.${fullPath}.null`);
+        setNestedValue(result, parentKeys.concat(keys), `listing.${product}.${fullPath}.${value}`);
       }
     }
   }
