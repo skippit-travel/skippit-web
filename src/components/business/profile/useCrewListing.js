@@ -93,12 +93,13 @@ export default function useCrewListing(id, getIds = true) {
       if (!id) return;
       return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
         if (isMounted.current) {
-          setCrew(state => ({ ...state, ...values }));
+          const newValues = transformCrewListing(res.data.values, t, getIds);
+          res.data.values && setCrew(state => ({ ...state, ...newValues }));
           setErrors(transformErrors(res.data.errors, 'crew'));
         }
       });
     },
-    [id]
+    [id, getIds, t]
   );
 
   //
@@ -178,7 +179,7 @@ export default function useCrewListing(id, getIds = true) {
     ajaxService.get(Backend.COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));
     if (id) {
       ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
-        res.data.values && setCrew(transformCrewListing(res.data.values, getIds, t));
+        res.data.values && setCrew(transformCrewListing(res.data.values, t, getIds));
         res.data.errors && setErrors(transformErrors(res.data.errors, 'crew'));
       });
     }
