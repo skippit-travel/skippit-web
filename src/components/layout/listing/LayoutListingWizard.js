@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
-import { useState } from 'react';
 import Head from 'next/head';
+import { useState } from 'react';
+import useI18n from 'i18n/useI18n';
+import routes from 'utils/vars/routes';
+import Button from 'components/general/button';
 import MenuIcon from '@mui/icons-material/Menu';
 import ListingNav from 'components/layout/listing/ListingNav';
 import ListingButtons from 'components/layout/listing/ListingButtons';
@@ -57,6 +60,13 @@ const HeaderSC = styled.header`
   display: flex;
   align-items: center;
   font-weight: bold;
+  border-bottom: 1px solid #ebebeb;
+`;
+const HeaderButtonsSC = styled.div`
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xsmall};
 `;
 const MainSc = styled.main`
   grid-area: main;
@@ -102,6 +112,7 @@ const LayoutListingWizard = ({
   onDraftSave,
   children,
 }) => {
+  const { t } = useI18n();
   const [isAsideHidden, setIsAsideHidden] = useState(true);
   return (
     <ContainerSc $isAsideHidden={isAsideHidden}>
@@ -122,6 +133,14 @@ const LayoutListingWizard = ({
           <MenuIcon />
         </BurgerButton>
         {headerTitle}
+        <HeaderButtonsSC>
+          <Button href={routes.BUSINESS_LISTINGS} size="small" color="error" variant="outlined">
+            Cancel
+          </Button>
+          <Button onClick={onSaveExit} size="small" color="success" variant="outlined">
+            {t('business.listing.profile.save.exit')}
+          </Button>
+        </HeaderButtonsSC>
       </HeaderSC>
       <MainSc onClick={() => setIsAsideHidden(true)}>
         <CenterSC>{children}</CenterSC>
