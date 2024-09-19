@@ -53,6 +53,7 @@ export default {
   [Language.GERMAN]: 'German',
   [Language.TURKISH]: 'Turkish',
   [Language.ITALIAN]: 'Italian',
+  [Language.RUSSIAN]: 'Russian',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',

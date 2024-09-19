@@ -6,5 +6,6 @@ const Language = {
   GERMAN: 'lang.german',
   TURKISH: 'lang.turkish',
   ITALIAN: 'lang.italian',
+  RUSSIAN: 'lang.russian',
 };
 export default Language;
