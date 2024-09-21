@@ -291,6 +291,7 @@ export default {
   'AdminSkipperListing.step2': 'Step 2 (Profile)',
   'AdminSkipperListing.step3': 'Step 3 (Licence)',
   'AdminSkipperListing.step4': 'Step 4 (Company Details)',
+  'AdminSkipperListing.media': 'Media',
   'AdminSkipperListing.firstName': 'First name:',
   'AdminSkipperListing.lastName': 'Last name:',
   'AdminSkipperListing.dob': 'Date of birth:',
@@ -314,6 +315,8 @@ export default {
   'AdminSkipperListing.companyVatCode': 'VAT Code:',
   'AdminSkipperListing.companyVatNumber': 'VAT Number:',
   'AdminSkipperListing.companyDirectorName': 'Director name:',
+  'AdminSkipperListing.profilePhoto': 'Profile Photo',
+  'AdminSkipperListing.gallery': 'Gallery',
 
   //
   // User Area
