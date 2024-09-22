@@ -5,6 +5,7 @@ import LockIcon from '@mui/icons-material/Lock';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import EventIcon from '@mui/icons-material/Event';
+import PhotoIcon from '@mui/icons-material/Photo';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import SailingIcon from '@mui/icons-material/Sailing';
@@ -37,7 +38,6 @@ import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 
-
 export {
   PinIcon,
   AddIcon,
@@ -46,6 +46,7 @@ export {
   MenuIcon,
   CloseIcon,
   EventIcon,
+  PhotoIcon,
   DeleteIcon,
   ListAltIcon,
   SailingIcon,

@@ -7,8 +7,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
-import AdminListingsSkipperPage from 'pages/cms/listings/skippers/[id]';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -317,6 +315,9 @@ export default {
   'AdminSkipperListing.companyDirectorName': 'Director name:',
   'AdminSkipperListing.profilePhoto': 'Profile Photo',
   'AdminSkipperListing.gallery': 'Gallery',
+  'AdminSkipperListing.id': 'Identification Card',
+  'AdminSkipperListing.confirm.message': 'You are about to ACCEPT this skipper. Are you sure?',
+  'AdminSkipperListing.reject.message': 'You are about to REJECT this skipper. Are you sure?',
 
   //
   // User Area

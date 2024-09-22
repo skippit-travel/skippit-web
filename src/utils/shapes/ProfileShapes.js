@@ -29,4 +29,5 @@ export const ProfileShape = PropTypes.shape({
   areaGroups: PropTypes.arrayOf(AreaGroupShape),
   licenceTypes: PropTypes.arrayOf(PropTypes.oneOf(Object.values(LicenceType))),
   qualifications: PropTypes.arrayOf(QualificationShape),
+  idPhotos: PropTypes.arrayOf(ImageShape),
 });

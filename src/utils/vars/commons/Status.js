@@ -9,6 +9,7 @@ const Status = {
   COMPLETED: 'COMPLETED',
   AVAILABLE: 'AVAILABLE',
   BOOKED: 'BOOKED',
+  REJECTED: 'REJECTED',
 };
 
 export default Status;
