@@ -1,5 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
+import Product from 'utils/vars/Product';
 import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
@@ -11,25 +12,15 @@ const SearchYachtsPage = () => {
   const router = useRouter();
   const { results, pagination, loadMore } = useSearchYachts();
   return (
-    <SearchLayout>
-      {
-        results?.length === 0 && <NoResults label={t('public.search.no.result')} />
-      }
-      {
-        !!results?.length && (
-          <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
-            {
-              results?.map(item => (
-                <YachtTeaser
-                  key={item.id}
-                  yacht={item}
-                  params={router.query}
-                />
-              ))
-            }
-          </ResultsGrid>
-        )
-      }
+    <SearchLayout product={Product.YACHT}>
+      {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}
+      {!!results?.length && (
+        <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
+          {results?.map(item => (
+            <YachtTeaser key={item.id} yacht={item} params={router.query} />
+          ))}
+        </ResultsGrid>
+      )}
     </SearchLayout>
   );
 };

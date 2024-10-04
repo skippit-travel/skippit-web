@@ -128,10 +128,12 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
         <ProductSection>
           <NameSpecsSC>
             <NameSC variant="h1">{data.name}</NameSC>
-            <LocationSC variant="span">
-              <PinIcon fontSize="small" />
-              {data.base.location.name}
-            </LocationSC>
+            {data.location && (
+              <LocationSC variant="span">
+                <PinIcon fontSize="small" />
+                {data.location.name}
+              </LocationSC>
+            )}
             <CapacitySpecsSC>
               {data.maxPersons && <li>{data.maxPersons} people</li>}
               {data.berths && <li>{data.berths} beds</li>}
@@ -216,35 +218,41 @@ const Yacht = ({ data, from, to, availableDates, offer, onBook }) => {
                 <span>{checkOut}</span>
               </li>
             )}
-            <li>
-              <span>Check-in days:</span>
-              <span>{data.checkInDays.join(', ')}</span>
-            </li>
-            <li>
-              <span>Check-out days:</span>
-              <span>{data.checkOutDays.join(', ')}</span>
-            </li>
+            {data.checkInDays && (
+              <li>
+                <span>Check-in days:</span>
+                <span>{data.checkInDays.join(', ')}</span>
+              </li>
+            )}
+            {data.checkOutDays && (
+              <li>
+                <span>Check-out days:</span>
+                <span>{data.checkOutDays.join(', ')}</span>
+              </li>
+            )}
           </ul>
         </ProductSection>
 
         <Divider />
 
-        <ProductSection title="Location">
-          <Map
-            center={{ lat: data.base.latitude, lng: data.base.longitude }}
-            style={{ width: '100%', height: '500px' }}
-            // config={config}
-          >
-            <Marker
-              title={data.base.location.name}
-              // icon={place}
-              position={{
-                lat: data.base.latitude,
-                lng: data.base.longitude,
-              }}
-            />
-          </Map>
-        </ProductSection>
+        {data.location && (
+          <ProductSection title="Location">
+            <Map
+              center={{ lat: data.location.latitude, lng: data.location.longitude }}
+              style={{ width: '100%', height: '500px' }}
+              // config={config}
+            >
+              <Marker
+                title={data.location.name}
+                // icon={place}
+                position={{
+                  lat: data.location.latitude,
+                  lng: data.location.longitude,
+                }}
+              />
+            </Map>
+          </ProductSection>
+        )}
 
         <Divider />
 

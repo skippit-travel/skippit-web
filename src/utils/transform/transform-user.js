@@ -1,5 +1,4 @@
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import { transformImage } from 'utils/transform/transform-image';
 
 export function transformUser(user, showImagePlaceholder = true) {
   if (!user) return null;
@@ -7,7 +6,8 @@ export function transformUser(user, showImagePlaceholder = true) {
   return {
     id: user.id,
     name: user.name,
-    photo: transformImage(user.photo, 'Profile') ?? imagePlaceholder,
+    photo: user.photo ?? imagePlaceholder,
+    // photo: transformImage(user.photo, 'Profile') ?? imagePlaceholder,
   };
 }
 

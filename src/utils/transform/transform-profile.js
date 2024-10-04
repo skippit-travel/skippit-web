@@ -1,5 +1,4 @@
 import { transformUser } from 'utils/transform/transform-user';
-import { transformImages } from 'utils/transform/transform-image';
 import transformOffer from 'utils/transform/booking/transform-offer';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
@@ -27,7 +26,8 @@ export function transformProfile(profile) {
     languages: profile.languages,
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
-    galleryPhotos: transformImages(profile.galleryPhotos),
+    galleryPhotos: profile.galleryPhotos,
+    // galleryPhotos: transformImages(profile.galleryPhotos),
     user: transformUser(profile.user),
     completedTrips: profile.completedTrips,
     requireApproval: profile.requireApproval,

@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
@@ -43,9 +44,9 @@ const UpdateSC = styled(Button)`
   width: 100%;
 `;
 
-const SearchLayout = ({ children }) => {
+const SearchLayout = ({ product, children }) => {
   const { t } = useI18n();
-  const onSearch = useSearch();
+  const onSearch = useSearch(product);
   const filters = useSearchFilters();
   const options = useSearchOptions();
   const [isDateOpen, setDateOpen] = useState(false);
@@ -65,69 +66,47 @@ const SearchLayout = ({ children }) => {
               onSubmit={onSearch}
               enableReinitialize
             >
-              {
-                () => (
-                  <Form>
-                    <DateRangeFieldSC>
-                      <DateRangeField
-                        startName="from"
-                        endName="to"
-                        startLabel={t('public.search.filters.check-in')}
-                        endLabel={t('public.search.filters.check-out')}
-                        disablePast
-                        open={isDateOpen}
-                        onOpen={() => setDateOpen(true)}
-                        onClose={() => setDateOpen(false)}
-                      />
-                    </DateRangeFieldSC>
-                    {
-                      options?.locations?.length > 0 && (
-                        <SelectFieldSC
-                          name="locations"
-                          label={t('public.search.filters.location')}
-                          options={options.locations}
-                        />
-                      )
-                    }
-                    {
-                      options?.licenceTypes?.length > 0 && (
-                        <SelectFieldSC
-                          multiple
-                          name="licenceTypes"
-                          label={t('public.search.filters.licence-type')}
-                          options={options.licenceTypes}
-                        />
-                      )
-                    }
-                    {
-                      options?.languages?.length > 0 && (
-                        <SelectFieldSC
-                          multiple
-                          name="languages"
-                          label={t('public.search.filters.languages')}
-                          options={options.languages}
-                        />
-                      )
-                    }
-                    <UpdateSC
-                      type="submit"
-                      color="primary"
-                      variant="contained"
-                    >
-                      {t('search.filters.submit')}
-                    </UpdateSC>
-                  </Form>
-                )
-              }
+              {() => (
+                <Form>
+                  <DateRangeFieldSC>
+                    <DateRangeField
+                      startName="from"
+                      endName="to"
+                      startLabel={t('public.search.filters.check-in')}
+                      endLabel={t('public.search.filters.check-out')}
+                      disablePast
+                      open={isDateOpen}
+                      onOpen={() => setDateOpen(true)}
+                      onClose={() => setDateOpen(false)}
+                    />
+                  </DateRangeFieldSC>
+                  {options?.locations?.length > 0 && (
+                    <SelectFieldSC name="locations" label={t('public.search.filters.location')} options={options.locations} />
+                  )}
+                  {options?.licenceTypes?.length > 0 && (
+                    <SelectFieldSC multiple name="licenceTypes" label={t('public.search.filters.licence-type')} options={options.licenceTypes} />
+                  )}
+                  {options?.languages?.length > 0 && (
+                    <SelectFieldSC multiple name="languages" label={t('public.search.filters.languages')} options={options.languages} />
+                  )}
+                  <UpdateSC type="submit" color="primary" variant="contained">
+                    {t('search.filters.submit')}
+                  </UpdateSC>
+                </Form>
+              )}
             </Formik>
           </FiltersSC>
         </AsideSC>
 
-        { children }
-
+        {children}
       </SearchContainerSC>
     </LayoutDefault>
   );
+};
+
+SearchLayout.propTypes = {
+  product: PropTypes.string.isRequired,
+  children: PropTypes.node.isRequired,
 };
 
 export default SearchLayout;

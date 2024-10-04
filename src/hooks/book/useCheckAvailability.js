@@ -11,19 +11,18 @@ export default function useCheckAvailability(id) {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.AVAILABILITY, { crew: id })
-        .then(res => (Array.isArray(res.data) && !!res.data.length) ? res.data : [])
-        .then(availableDates => setAvailableDates(availableDates
-          ?.map(date => new Date(date))
-          ?.sort((a, b) => new Date(a) - new Date(b))
-        ))
+      ajaxService
+        .get(Backend.AVAILABILITY, { product: id })
+        .then(res => (Array.isArray(res.data) && !!res.data.length ? res.data : []))
+        .then(availableDates => setAvailableDates(availableDates?.map(date => new Date(date))?.sort((a, b) => new Date(a) - new Date(b))))
         .catch(() => {});
     }
   }, [id]);
 
   useEffect(() => {
     if (id && from && to) {
-      ajaxService.get(Backend.AVAILABILITY_CHECK, { path: id, from, to })
+      ajaxService
+        .get(Backend.AVAILABILITY_CHECK, { path: id, from, to })
         .then(res => setOffer(transformOffer(res.data.offer)))
         .catch(() => {});
     } else {

@@ -10,7 +10,6 @@ import Typography from 'components/general/typography/Typography';
 import AdminListingItem from 'components/cms/listings/AdminListingItem';
 import QualificationItem from 'components/cms/listings/QualificationItem';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
-import { transformImage, transformImages } from 'utils/transform/transform-image';
 import 'react-image-lightbox/style.css';
 import styles from 'components/cms/listings/AdminSkipperListing.module.css';
 
@@ -19,9 +18,12 @@ const AdminSkipperListing = ({ skipper, changeStatus }) => {
   const [isUserOpen, setIsUserOpen] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState(-1);
   const [idPhotoIndex, setIdPhotoIndex] = useState(-1);
-  const userPhoto = transformImage(skipper?.userPhoto, 'Profile');
-  const galleryPhotos = transformImages(skipper?.galleryPhotos);
-  const idPhotos = transformImages(skipper?.idPhotos);
+  // const userPhoto = transformImage(skipper?.userPhoto, 'Profile');
+  // const galleryPhotos = transformImages(skipper?.galleryPhotos);
+  // const idPhotos = transformImages(skipper?.idPhotos);
+  const userPhoto = skipper?.userPhoto;
+  const galleryPhotos = skipper?.galleryPhotos;
+  const idPhotos = skipper?.idPhotos;
 
   const handleApprove = useCallback(() => {
     showConfirmationModal({
@@ -89,7 +91,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }) => {
         <AdminListingItem
           label={t('AdminSkipperListing.qualifications')}
           value={skipper.qualifications?.map(qual => (
-            <QualificationItem key={qual.id} image={transformImage(qual.photo)} title={t(qual.qualification.title)} />
+            <QualificationItem key={qual.id} image={qual.photo} title={t(qual.qualification.title)} />
           ))}
         />
       </div>
@@ -123,7 +125,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }) => {
         </Typography>
         {userPhoto && (
           <button type="button" onClick={() => setIsUserOpen(true)} className={styles.imageButton}>
-            <Image width={150} height={150} src={userPhoto.small} alt={userPhoto.alt} className={styles.image} />
+            <Image width={150} height={150} src={userPhoto.small} alt="Skipper" className={styles.image} />
           </button>
         )}
         {isUserOpen && <Lightbox enableZoom={false} imagePadding={70} mainSrc={userPhoto.original} onCloseRequest={() => setIsUserOpen(false)} />}

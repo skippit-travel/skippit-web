@@ -25,8 +25,9 @@ const BoatPage = () => {
   const { from, to, availableDates, offer } = useCheckAvailability(router.query.id);
 
   useEffect(() => {
-    ajaxService.get(Backend.PRODUCT_YACHTS, { path: id, from, to })
-      .then(res => setData(transformYacht(res.data)))
+    if (id) {
+      ajaxService.get(Backend.PRODUCT_YACHTS, { path: id, from, to }).then(res => setData(transformYacht(res.data)));
+    }
   }, [id, from, to]);
 
   const onBook = useCallback(() => {
@@ -39,14 +40,7 @@ const BoatPage = () => {
   if (!data) return null;
   return (
     <LayoutDefault>
-      <Yacht
-        data={data}
-        from={from}
-        to={to}
-        availableDates={availableDates}
-        offer={offer}
-        onBook={onBook}
-      />
+      <Yacht data={data} from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
     </LayoutDefault>
   );
 };
