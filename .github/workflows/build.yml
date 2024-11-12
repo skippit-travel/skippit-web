@@ -103,7 +103,7 @@ jobs:
             docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ needs.build.outputs.version }}
             docker stop ${{ env.STAGING_CONTAINER_NAME }} || true
             docker rm ${{ env.STAGING_CONTAINER_NAME }} || true
-            docker run --name ${{ env.STAGING_CONTAINER_NAME }} -d --publish 3001:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker run --name ${{ env.STAGING_CONTAINER_NAME }} -d --publish 127.0.0.1:3001:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ needs.build.outputs.version }}
 
       - name: SSH Deploy (Production)
         uses: appleboy/ssh-action@master
@@ -118,4 +118,4 @@ jobs:
             docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
             docker stop ${{ env.PRODUCTION_CONTAINER_NAME }} || true
             docker rm ${{ env.PRODUCTION_CONTAINER_NAME }} || true
-            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 3000:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 127.0.0.1:3000:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
