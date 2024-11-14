@@ -7,27 +7,32 @@ import styled from 'styled-components';
 
 const DashboardSC = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(360px, 1fr));
+  grid-gap: ${props => props.theme.space.small};
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
 `;
 const LastUpdateSC = styled.span`
   display: block;
   color: ${props => props.theme.palette.primary.light};
   font-size: ${props => props.theme.font.size.small};
   margin-bottom: ${props => props.theme.space.small};
-`
+`;
 
 const CmsDashboard = () => {
-  const [nausysSync, doNausysSync] = useNausysSync();
+  const [nausysSync, doCommonsSync, doYachtsSYnc] = useNausysSync();
   return (
     <LayoutCms>
       <DashboardSC>
-        <CmsDashboardPaper title="Nausys last sync">
-          { !!nausysSync && <LastUpdateSC>{nausysSync}</LastUpdateSC> }
-          <Button
-            color="primary"
-            variant="contained"
-            onClick={doNausysSync}
-          >Sync Now</Button>
+        <CmsDashboardPaper title="Nausys commons last sync">
+          {!!nausysSync.commons && <LastUpdateSC>{nausysSync.commons}</LastUpdateSC>}
+          <Button color="primary" variant="contained" onClick={doCommonsSync}>
+            Sync Now
+          </Button>
+        </CmsDashboardPaper>
+        <CmsDashboardPaper title="Nausys yachts last sync">
+          {!!nausysSync.yachts && <LastUpdateSC>{nausysSync.yachts}</LastUpdateSC>}
+          <Button color="primary" variant="contained" onClick={doYachtsSYnc}>
+            Sync Now
+          </Button>
         </CmsDashboardPaper>
       </DashboardSC>
     </LayoutCms>
