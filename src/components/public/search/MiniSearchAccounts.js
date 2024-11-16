@@ -1,109 +1,21 @@
 import PropTypes from 'prop-types';
-import { useRef, useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
+import Tab from '@mui/material/Tab';
+import Tabs from '@mui/material/Tabs';
 import { isBefore } from 'utils/date';
 import { Formik, Form, Field } from 'formik';
+import { useRef, useState, useEffect } from 'react';
 import { Autocomplete, TextField } from '@mui/material';
 import { SearchButton } from 'components/general/button';
 import BorderSpacer from 'components/general/BorderSpacer';
 import Typography from 'components/general/typography/Typography';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
 import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
-import styled from 'styled-components';
-
-const SectionSC = styled.section`
-  width: 100%;
-  min-height: 70vh;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  object-fit: cover;
-  background-image: url("/img/home-480.webp");
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  ${({ theme }) => theme.media.tablet`
-    background-image: url("/img/home-960.webp");
-  `}
-  ${({ theme }) => theme.media.desktopLarge`
-    background-image: url("/img/home-1920.webp");
-  `}
-  ${({ theme }) => theme.media.desktopXLarge`
-    background-image: url("/img/home-2560.webp");
-  `}
-`;
-
-const MiniSearchSC = styled.div`
-  display: grid;
-  grid-gap: 1em;
-  justify-items: stretch;
-  overflow: hidden;
-  max-width: 850px;
-  background-color: rgba(255,255,255,0.25);
-  padding: 1em;
-  border-radius: 8px;
-
-  ${({ theme }) => theme.media.desktop`
-    padding: 0;
-    border-radius: 32px;
-    grid-template-columns: 3fr 2fr 2fr 2fr;
-    grid-gap: 0;
-    background-color: #fff;
-    box-shadow: 0px 16px 32px rgb(0 0 0 / 15%), 0px 3px 8px rgb(0 0 0 / 10%);
-  `}
-`;
-
-const FormWrapperSC = styled.div`
-  border-radius: 8px;
-  display: flex;
-  justify-content: center;
-`;
-
-const CopyContainer = styled.div`
-  width: 100%;
-  margin-bottom: 4em;
-  padding: 0 1em;
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: column;
-  ${({ theme }) => theme.media.tablet`
-    margin-top: -5rem;
-  `}
-`;
-
-const AutoCompleteSC = styled(Autocomplete)`
-  display: flex;
-`;
-
-const TextFieldAutoComplete = styled(TextField)`
-  .MuiOutlinedInput-root {
-    background-color: #fff;
-  }
-
-  ${({ theme }) => theme.media.desktop`
-    .MuiOutlinedInput-notchedOutline {
-      border: 0;
-    }
-
-    .MuiFormLabel-filled {
-      display: none;
-    }
-  `}
-`;
-
-const MiniSearchButtonSC = styled(SearchButton)`
-  && {
-    ${({ theme }) => theme.media.desktop`
-    border-radius: 32px;
-  `}
-  }
-`;
+import styles from 'components/public/search/MiniSearchAccounts.module.scss';
 
 const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, className }) => {
   const { t } = useI18n();
+  const [tab, setTab] = useState(0);
   const formikRef = useRef(null);
   const locationRef = useRef(null);
   const licenceRef = useRef(null);
@@ -124,7 +36,7 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
     onSearch({
       ...values,
       locations: values.locations?.value,
-      licenceTypes: values.licenceTypes?.value
+      licenceTypes: values.licenceTypes?.value,
     });
   };
 
@@ -133,23 +45,27 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
       if (isBefore(dates.from, dates.to)) {
         locationRef.current.focus();
       }
-    }
-    else if (dates.from && dates.to && locationValue && !licenceValue) {
+    } else if (dates.from && dates.to && locationValue && !licenceValue) {
       licenceRef.current.focus();
     }
   }, [dates, locationValue, licenceValue]);
 
   return (
-    <SectionSC className={className}>
-      <CopyContainer>
+    <section className={`${styles.wrapper} ${className ?? ''}`}>
+      <div className={styles.copyWrapper}>
         <Typography color="inherit" align="center" variant="h2" component="h2" sx={{ fontWeight: 'bold' }}>
           Find your skipper
         </Typography>
         <Typography color="inherit" align="center" variant="subtitle1" component="p">
           Through our list of skippers find the professional you need for your travels.
         </Typography>
-      </CopyContainer>
-      <FormWrapperSC>
+      </div>
+      <div className={styles.searchWrapper}>
+        <Tabs value={tab} onChange={(e, selected) => setTab(selected)} variant="standard" className={styles.tabs}>
+          <Tab value={0} label="Skippers" className={styles.tab}></Tab>
+          <Tab value={1} label="Yachts" className={styles.tab}></Tab>
+          <Tab value={2} label="Planner" className={styles.tab}></Tab>
+        </Tabs>
         <Formik
           innerRef={formikRef}
           initialValues={{
@@ -162,10 +78,9 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
           enableReinitialize
           // validate={validate}
         >
-          {
-          () => (
+          {() => (
             <Form>
-              <MiniSearchSC>
+              <div className={styles.content}>
                 <HomeDateRangeField
                   open={isDateOpen}
                   startName="from"
@@ -178,91 +93,86 @@ const MiniSearchAccounts = ({ locations, licenceTypes, filters, onSearch, classN
                   variant="outlined"
                   disablePast
                 />
-                {
-                  locations?.length > 0 && (
-                    <Field name="locations">
-                      {
-                        ({ field, form }) => (
-                          <AutoCompleteSC
-                            value={field.value}
-                            options={locations}
-                            onChange={(_, value) => {
-                              setLocationValue(value ? value.label : '');
-                              form.setFieldValue(field.name, value);
-                            }}
-                            openOnFocus
-                            isOptionEqualToValue={(option, val) => option.value === val.value}
-                            inputValue={locationValue}
-                            renderInput={(params) => (
-                              <>
-                                <BorderSpacer hideOnMobile />
-                                <TextFieldAutoComplete
-                                  {...params}
-                                  inputRef={locationRef}
-                                  name="locations"
-                                  label={t('public.search.filters.location')}
-                                  variant="outlined"
-                                  onChange={({ target }) => setLocationValue(target.value)}
-                                  InputLabelProps={{
-                                    shrink: false,
-                                  }}
-                                />
-                              </>
-                            )}
-                          />
-                        )
-                      }
-                    </Field>
-                  )
-                }
-                {
-                  licenceTypes?.length > 0 && (
-                    <Field name="licenceTypes">
-                      {
-                        ({ field, form }) => (
-                          <AutoCompleteSC
-                            value={field.value}
-                            options={licenceTypes}
-                            onChange={(_, value) => {
-                              setLicenceValue(value ? value.label : '');
-                              form.setFieldValue(field.name, value);
-                            }}
-                            openOnFocus
-                            isOptionEqualToValue={(option, val) => option.value === val.value}
-                            inputValue={licenceValue}
-                            renderInput={(params) => (
-                              <>
-                                <BorderSpacer hideOnMobile />
-                                <TextFieldAutoComplete
-                                  {...params}
-                                  inputRef={licenceRef}
-                                  name="licenseType"
-                                  label={t('public.search.filters.licence-type')}
-                                  variant="outlined"
-                                  onChange={({ target }) => setLicenceValue(target.value)}
-                                  InputLabelProps={{
-                                    shrink: false,
-                                  }}
-                                />
-                              </>
-                            )}
-                          />
-                        )
-                      }
-                    </Field>
-                  )
-                }
-                <MiniSearchButtonSC type="submit" size="large">
+                {locations?.length > 0 && (
+                  <Field name="locations">
+                    {({ field, form }) => (
+                      <Autocomplete
+                        value={field.value}
+                        options={locations}
+                        onChange={(_, value) => {
+                          setLocationValue(value ? value.label : '');
+                          form.setFieldValue(field.name, value);
+                        }}
+                        openOnFocus
+                        isOptionEqualToValue={(option, val) => option.value === val.value}
+                        inputValue={locationValue}
+                        className={styles.autocomplete}
+                        renderInput={params => (
+                          <>
+                            <BorderSpacer hideOnMobile />
+                            <TextField
+                              {...params}
+                              inputRef={locationRef}
+                              name="locations"
+                              label={t('public.search.filters.location')}
+                              variant="outlined"
+                              className={styles.autocompleteInput}
+                              onChange={({ target }) => setLocationValue(target.value)}
+                              InputLabelProps={{
+                                shrink: false,
+                              }}
+                            />
+                          </>
+                        )}
+                      />
+                    )}
+                  </Field>
+                )}
+                {licenceTypes?.length > 0 && (
+                  <Field name="licenceTypes">
+                    {({ field, form }) => (
+                      <Autocomplete
+                        value={field.value}
+                        options={licenceTypes}
+                        onChange={(_, value) => {
+                          setLicenceValue(value ? value.label : '');
+                          form.setFieldValue(field.name, value);
+                        }}
+                        openOnFocus
+                        isOptionEqualToValue={(option, val) => option.value === val.value}
+                        inputValue={licenceValue}
+                        className={styles.autocomplete}
+                        renderInput={params => (
+                          <>
+                            <BorderSpacer hideOnMobile />
+                            <TextField
+                              {...params}
+                              inputRef={licenceRef}
+                              name="licenseType"
+                              label={t('public.search.filters.licence-type')}
+                              variant="outlined"
+                              className={styles.autocompleteInput}
+                              onChange={({ target }) => setLicenceValue(target.value)}
+                              InputLabelProps={{
+                                shrink: false,
+                              }}
+                            />
+                          </>
+                        )}
+                      />
+                    )}
+                  </Field>
+                )}
+                <SearchButton type="submit" size="large" className={styles.submit}>
                   {t('mini.search.widget.submit')}
-                </MiniSearchButtonSC>
-              </MiniSearchSC>
+                </SearchButton>
+              </div>
               <OnErrorFocusToTheMessage />
             </Form>
-          )
-        }
+          )}
         </Formik>
-      </FormWrapperSC>
-    </SectionSC>
+      </div>
+    </section>
   );
 };
 
