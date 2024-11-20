@@ -2,7 +2,7 @@ import { HomeLandingPageMode } from 'utils/env-vars';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import InfoBanners from 'components/layout/infobanners/InfoBanners';
 import LaunchNewsletterClientPage from 'pages/newsletter/launch/client';
-import MiniSearchAccounts from 'components/public/search/MiniSearchAccounts';
+import SearchWidget from 'components/public/search/SearchWidget';
 import { useSearchFilters, useSearchOptions, useSearch } from 'hooks/search-hooks';
 
 export default function Home() {
@@ -16,12 +16,7 @@ export default function Home() {
         <LaunchNewsletterClientPage />
       ) : (
         <LayoutDefault fullwidth>
-          <MiniSearchAccounts
-            locations={options.locations}
-            licenceTypes={options.licenceTypes}
-            filters={filters}
-            onSearch={onSearch}
-          />
+          <SearchWidget locations={options.locations} licenceTypes={options.licenceTypes} filters={filters} onSearch={onSearch} />
           <InfoBanners />
         </LayoutDefault>
       )}

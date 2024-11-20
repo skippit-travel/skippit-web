@@ -1,0 +1,42 @@
+@import "src/styles/breakpoints";
+
+.container {
+  display: grid;
+  grid-gap: 1em;
+  justify-items: stretch;
+  padding: 1em;
+
+  @media (min-width: $desktop) {
+    padding: 0;
+    grid-template-columns: 3fr 2fr 2fr 2fr;
+    grid-gap: 0;
+  }
+}
+
+.autocomplete {
+  display: flex;
+}
+
+.autocompleteInput :global {
+  .MuiOutlinedInput-root {
+    background-color: #fff;
+  }
+  @media (min-width: $desktop) {
+    .MuiOutlinedInput-notchedOutline {
+      border: 0;
+    }
+    .MuiFormLabel-filled {
+      display: none;
+    }
+  }
+}
+
+
+.submit {
+  @media (min-width: $desktop) {
+    margin-right: -1px;
+    border-radius: 26px;
+    position: relative;
+    right: -1px;
+  }
+}
