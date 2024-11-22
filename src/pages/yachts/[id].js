@@ -1,22 +1,11 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
+import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import { useState, useEffect, useCallback } from 'react';
 import Yacht from 'components/public/product/yacht/Yacht';
-import useCheckAvailability from 'hooks/book/useCheckAvailability';
+import LayoutDefault from 'components/layout/LayoutDefault';
 import { transformYacht } from 'utils/transform/transform-yacht';
-
-function transformDummyYachtImages(images) {
-  return images.map(image => ({
-    alt: image.alt,
-    src: image.filename,
-    small: image.filename,
-    medium: image.filename,
-    large: image.filename,
-    thumbnail: image.filename,
-  }));
-}
+import useCheckAvailability from 'hooks/book/useCheckAvailability';
 
 const BoatPage = () => {
   const [data, setData] = useState(null);

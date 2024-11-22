@@ -10,6 +10,7 @@ import QualificationShape from 'utils/shapes/commons/QualificationShape';
 
 export const ProfileTeaserShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
+  type: PropTypes.string,
   name: PropTypes.string.isRequired,
   types: PropTypes.arrayOf(AccountTypeShape).isRequired,
   profilePhoto: ImageShape,
@@ -19,6 +20,7 @@ export const ProfileTeaserShape = PropTypes.shape({
 
 export const ProfileShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
+  type: PropTypes.string,
   insertedAt: PropTypes.string,
   name: PropTypes.string.isRequired,
   bio: PropTypes.string.isRequired,

@@ -5,6 +5,7 @@ import { transformQualificationAssocs } from 'utils/transform/commons/transform-
 export function transformProfileTeaser(teaser) {
   return {
     id: teaser.id,
+    type: teaser.type,
     name: teaser.name,
     types: teaser.types,
     insertedAt: teaser.insertedAt,
@@ -17,6 +18,7 @@ export function transformProfileTeaser(teaser) {
 export function transformProfile(profile) {
   const transformation = {
     id: profile.id,
+    type: profile.type,
     status: profile.status,
     insertedAt: profile.insertedAt,
     name: profile.name,

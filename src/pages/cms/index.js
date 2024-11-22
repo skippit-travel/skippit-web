@@ -3,38 +3,33 @@ import Button from 'components/general/button';
 import useNausysSync from 'hooks/cms/useNausysSync';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import CmsDashboardPaper from 'components/cms/general/CmsDashboardPaper';
-import styled from 'styled-components';
-
-const DashboardSC = styled.div`
-  display: grid;
-  grid-gap: ${props => props.theme.space.small};
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-`;
-const LastUpdateSC = styled.span`
-  display: block;
-  color: ${props => props.theme.palette.primary.light};
-  font-size: ${props => props.theme.font.size.small};
-  margin-bottom: ${props => props.theme.space.small};
-`;
+import useNausysDeleteAvailabilities from 'hooks/cms/useNausysDeleteAvailabilities';
+import styles from 'pages/cms/CmsDashboard.module.css';
 
 const CmsDashboard = () => {
+  const deleteAvailabilities = useNausysDeleteAvailabilities();
   const [nausysSync, doCommonsSync, doYachtsSYnc] = useNausysSync();
   return (
     <LayoutCms>
-      <DashboardSC>
+      <div className={styles.dashboard}>
         <CmsDashboardPaper title="Nausys commons last sync">
-          {!!nausysSync.commons && <LastUpdateSC>{nausysSync.commons}</LastUpdateSC>}
+          {!!nausysSync.commons && <span className={styles.lastUpdate}>{nausysSync.commons}</span>}
           <Button color="primary" variant="contained" onClick={doCommonsSync}>
             Sync Now
           </Button>
         </CmsDashboardPaper>
         <CmsDashboardPaper title="Nausys yachts last sync">
-          {!!nausysSync.yachts && <LastUpdateSC>{nausysSync.yachts}</LastUpdateSC>}
-          <Button color="primary" variant="contained" onClick={doYachtsSYnc}>
-            Sync Now
-          </Button>
+          {!!nausysSync.yachts && <span className={styles.lastUpdate}>{nausysSync.yachts}</span>}
+          <div className={styles.buttons}>
+            <Button color="primary" variant="contained" onClick={doYachtsSYnc}>
+              Sync Now
+            </Button>
+            <Button color="error" variant="contained" onClick={deleteAvailabilities}>
+              Delete availabilities
+            </Button>
+          </div>
         </CmsDashboardPaper>
-      </DashboardSC>
+      </div>
     </LayoutCms>
   );
 };

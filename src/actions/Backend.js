@@ -21,6 +21,7 @@ export default class Backend {
   //
   static CMS_NAUSYS_SYNC = { url: `${Globals.ADMIN_URL}/nausys/sync` };
   static CMS_NAUSYS_SYNC_TYPE = type => ({ url: `${Globals.ADMIN_URL}/nausys/sync/${type}` });
+  static CMS_NAUSYS_AVAILABILITIES = { url: `${Globals.ADMIN_URL}/nausys/availabilities` };
   static ADMIN_SKIPPIT_SETTINGS = { url: `${Globals.ADMIN_URL}/settings` };
   static USERS = { url: `${Globals.API_URL}/users` };
   static AREAS = { url: `${Globals.ADMIN_URL}/areas` };

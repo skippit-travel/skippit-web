@@ -1,0 +1,16 @@
+.dashboard {
+  display: grid;
+  grid-gap: var(--space-small);
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+.lastUpdate {
+  display: block;
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+  margin-bottom: var(--space-small);
+}
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

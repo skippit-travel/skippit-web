@@ -13,7 +13,7 @@ const EquipmentShape = PropTypes.shape({
 const EquipmentCategoryShape = PropTypes.shape({
   id: PropTypes.number,
   name: PropTypes.string.isRequired,
-  equipment: PropTypes.arrayOf(EquipmentShape)
+  equipment: PropTypes.arrayOf(EquipmentShape),
 });
 
 const OptionItemShape = PropTypes.shape({
@@ -65,6 +65,7 @@ export const SteeringTypeShape = PropTypes.shape({
 
 export const YachtTeaserShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
+  type: PropTypes.string,
   name: PropTypes.string.isRequired,
   image: ImageShape.isRequired,
   base: CharterBaseShape,
@@ -72,6 +73,7 @@ export const YachtTeaserShape = PropTypes.shape({
 
 export const YachtShape = PropTypes.shape({
   id: PropTypes.number.isRequired,
+  type: PropTypes.string,
   name: PropTypes.string.isRequired,
 
   draught: PropTypes.number,

@@ -1,13 +1,7 @@
 import PropTypes from 'prop-types';
-import styled from 'styled-components';
+import styles from 'components/general/Divider.module.css';
 
-const DividerSC = styled.div`
-  border-top: 1px solid ${props => props.theme.border.color.primary};
-`;
-
-const Divider = ({ className }) => (
-  <DividerSC className={className} />
-);
+const Divider = ({ className }) => <div className={`${styles.divider} ${className}`} />;
 
 Divider.propTypes = {
   className: PropTypes.string,

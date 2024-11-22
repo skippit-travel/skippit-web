@@ -27,7 +27,7 @@ const BookSkipperPage = () => {
   const [overview, setOverview] = useState({});
   const [message, setMessage] = useState('');
 
-  const crewHref = `${ROUTES.PROFILES}/${overview?.crew?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
+  const productHref = `${ROUTES.PROFILES}/${overview?.product?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
   const fullRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.fullRefundDate), 'MMMM dd') : null;
   const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 
@@ -38,7 +38,7 @@ const BookSkipperPage = () => {
     if (router.query.id && router.query.from && router.query.to) {
       ajaxService
         .get(Backend.BOOKINGS_OVERVIEW, {
-          crew: router.query.id,
+          product: router.query.id,
           from: router.query.from,
           to: router.query.to,
         })
@@ -129,8 +129,8 @@ const BookSkipperPage = () => {
             <OverviewOffer
               from={router.query.from}
               to={router.query.to}
-              crew={overview.crew}
-              crewHref={crewHref}
+              product={overview.product}
+              productHref={productHref}
               amount={overview.offer.amount}
               commission={overview.offer.commission}
               vat={overview.offer.vat}

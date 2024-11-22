@@ -18,9 +18,11 @@ const ContainerSC = styled(Link)`
   overflow: hidden;
   text-decoration: none;
   border-radius: ${props => props.theme.border.radius.primary};
-  box-shadow: 0 2px 7px rgba(0, 0, 0, .15);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
   &:hover {
-    box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 1px 2px rgba(0,0,0,.24);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.12),
+      0 1px 2px rgba(0, 0, 0, 0.24);
   }
 `;
 const PhotoContainerSC = styled.div`
@@ -64,27 +66,18 @@ const InfoCostSC = styled(Typography)`
   font-size: ${props => props.theme.font.size.large};
 `;
 
-const YachtTeaser = ({ yacht, params }) => {
+const YachtTeaser = ({ yacht, params, target = '_self' }) => {
   const { t } = useI18n();
   const { from, to } = params;
   const search = qs.stringify({ from, to });
   return (
-    <ContainerSC href={`${ROUTES.YACHTS}/${yacht?.id}?${search}`}>
+    <ContainerSC href={`${ROUTES.YACHTS}/${yacht?.id}?${search}`} target={target}>
       <PhotoContainerSC>
-        <ImgSC
-          alt={yacht?.name}
-          src={yacht?.image?.thumbnail ?? userPlaceholder}
-        />
+        <ImgSC alt={yacht?.name} src={yacht?.image?.thumbnail ?? userPlaceholder} />
       </PhotoContainerSC>
       <InfoSC>
         <InfoTopSC>
-          {
-            yacht?.name && (
-              <InfoHeadingSC variant="h5">
-                {yacht.name}
-              </InfoHeadingSC>
-            )
-          }
+          {yacht?.name && <InfoHeadingSC variant="h5">{yacht.name}</InfoHeadingSC>}
           <InfoItemSC>15 Completed trips</InfoItemSC>
           {/*{*/}
           {/*  yacht?.insertedAt && (*/}
@@ -96,10 +89,7 @@ const YachtTeaser = ({ yacht, params }) => {
           {/*}*/}
         </InfoTopSC>
         <InfoBottomSC>
-          <Rating
-            score={4.9}
-            totalReviews={345}
-          />
+          <Rating score={4.9} totalReviews={345} />
           {/*<InfoCostSC variant="span">*/}
           {/*  {account?.offer?.total}*/}
           {/*  &nbsp;&euro;*/}
@@ -113,6 +103,7 @@ const YachtTeaser = ({ yacht, params }) => {
 YachtTeaser.propTypes = {
   yacht: YachtTeaserShape.isRequired,
   params: PropTypes.object.isRequired,
+  target: PropTypes.string,
 };
 
 export default YachtTeaser;
