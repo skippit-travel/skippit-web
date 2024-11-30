@@ -127,7 +127,7 @@ export function getValidate(step) {
       if (!values.company.vatCode) errors['company']['vatCode'] = 'listing.crew.STEP_4.company.vatCode.null';
       if (!values.company.vatNumber) errors['company']['vatNumber'] = 'listing.crew.STEP_4.company.vatNumber.null';
       if (!values.company.directorName) errors['company']['directorName'] = 'listing.crew.STEP_4.company.directorName.null';
-      return errors;
+      return Object.keys(errors.company).length ? errors : {};
     };
   }
 }
