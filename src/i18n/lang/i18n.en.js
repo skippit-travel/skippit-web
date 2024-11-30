@@ -239,7 +239,9 @@ export default {
   // General
   //
   'general.not.found': 'Not Found',
-  'general.upload.gallery.add': 'Add Photo',
+  // UploadGallery
+  'UploadGallery.add': 'Add Photo',
+  'UploadGallery.alt': 'Gallery %{index}',
   // Pagination
   'Pagination.more': 'Load More',
 

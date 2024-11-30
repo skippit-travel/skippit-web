@@ -1,7 +1,6 @@
 import AccountType from 'utils/vars/commons/AccountType';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import { transformImage } from 'utils/transform/transform-image';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 
@@ -16,7 +15,7 @@ export function transformQualification(data, getIds = true) {
     id: data.id,
     qualification: getIds ? data.qualification?.id : data.qualification,
     other: data.other,
-    photo: transformImage(data.photo),
+    photo: data.photo,
   };
 }
 
@@ -33,7 +32,7 @@ export function transformCrewListingTeaser(data) {
     id: data.id,
     status: data.status,
     name: data.name,
-    userPhoto: transformImage(data.userPhoto) ?? getUserPlaceholderImage(),
+    userPhoto: data.userPhoto ?? getUserPlaceholderImage(),
   };
 }
 
@@ -59,7 +58,7 @@ export default function transformCrewListing(data, t, getIds = true) {
     tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) }))) ?? [],
     languages: (getIds ? data.languages?.map(lang => lang.id) : data.languages?.map(lang => ({ value: lang.id, label: t(lang.description) }))) ?? [],
     areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))) ?? [],
-    userPhoto: transformImage(data.userPhoto),
+    userPhoto: data.userPhoto,
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
     company: transformCompanyDetails(data.company) ?? CompanyInitialValues,
   };

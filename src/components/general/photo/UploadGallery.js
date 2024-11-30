@@ -1,60 +1,8 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
-import { SIZE, getImageUrl } from 'utils/media-utils';
 import { AddIcon, CloseIcon } from 'components/general/icons';
-import styled from 'styled-components';
-
-const GallerySC = styled.div`
-  display: grid;
-  grid-gap: ${({ theme }) => theme.space.small};
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-`;
-const GalleryPhotoSC = styled.div`
-  width: 100%;
-  position: relative;
-  aspect-ratio: 1/1;
-`;
-const GalleryImgSC = styled.img`
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: ${({ theme }) => theme.border.radius.primary};
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 4px 18px rgba(0, 0, 0, 0.2);
-`;
-const AddSC = styled.div`
-  height: 98%;
-  aspect-ratio: 1/1;
-  display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: ${({ theme }) => theme.space.xsmall};
-  text-align: center;
-  border: 2px dashed ${({ theme }) => theme.border.color.primary};
-  border-radius: ${({ theme }) => theme.border.radius.primary};
-  cursor: pointer;
-`;
-const DeleteSC = styled.button`
-  width: 22px;
-  height: 22px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: black;
-  border-radius: 50%;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1), 0 16px 28px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-`;
-const DeleteIconSC = styled(CloseIcon)`
-  && {
-    color: white;
-    font-size: 18px;
-  }
-`;
+import styles from 'components/general/photo/UploadGallery.module.css';
 
 const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) => {
   const { t } = useI18n();
@@ -62,42 +10,30 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) =
     accept: {
       'image/jpeg': ['.jpg', '.jpeg'],
       'image/pjpeg': ['.pjpeg'],
-      'image/png': ['.png']
+      'image/png': ['.png'],
     },
     onDrop: onUpload,
   });
   return (
-    <GallerySC>
-      {
-        values.map(photo => (
-          <GalleryPhotoSC key={photo.id}>
-            <GalleryImgSC
-              alt={photo.alt}
-              src={getImageUrl(photo.filename, SIZE.small)}
-            />
-            {
-              !disableEditing && (
-                <DeleteSC
-                  type="button"
-                  onClick={() => onDelete(photo.id)}
-                >
-                  <DeleteIconSC />
-                </DeleteSC>
-              )
-            }
-          </GalleryPhotoSC>
-        ))
-      }
-      {
-        !disableEditing && (
-          <AddSC {...getRootProps()}>
-            <input {...getInputProps()} />
-            <AddIcon />
-            {t('general.upload.gallery.add')}
-          </AddSC>
-        )
-      }
-    </GallerySC>
+    <div className={styles.wrapper}>
+      {values.map((photo, index) => (
+        <div key={photo.id} className={styles.photo}>
+          <img alt={t('UploadGallery.alt', { index: index + 1 })} src={photo.small} className={styles.img} />
+          {!disableEditing && (
+            <button type="button" onClick={() => onDelete(photo.id)} className={styles.delete}>
+              <CloseIcon className={styles.deleteIcon} />
+            </button>
+          )}
+        </div>
+      ))}
+      {!disableEditing && (
+        <div {...getRootProps()} className={styles.add}>
+          <input {...getInputProps()} />
+          <AddIcon />
+          {t('UploadGallery.add')}
+        </div>
+      )}
+    </div>
   );
 };
 
