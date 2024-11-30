@@ -52,7 +52,7 @@ const BookSkipperPage = () => {
     }
     ajaxService
       .post(Backend.BOOKINGS, {
-        crew: router.query.id,
+        product: router.query.id,
         from: router.query.from,
         to: router.query.to,
         guests: router.query.guests,
