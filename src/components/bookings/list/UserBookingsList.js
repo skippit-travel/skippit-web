@@ -9,15 +9,13 @@ const UserBookingsList = ({ data = [], pagination, loadMore }) => {
   const { t } = useI18n();
   return (
     <div className={styles.container}>
-      {
-        data.length === 0 && <NoResults label={t('UserBookingsList.empty')} />
-      }
-      {
-        !!data.length && data.map(item => (
+      {data.length === 0 && <NoResults label={t('UserBookingsList.empty')} />}
+      {!!data.length &&
+        data.map(item => (
           <UserBookingTeaser
             key={item.id}
             id={item.id}
-            crew={item.crew.name}
+            productName={item?.product?.name}
             guests={item.guests}
             amount={item.offer.total ? item.offer.total / 100 : 0}
             from={item.from}
@@ -25,11 +23,8 @@ const UserBookingsList = ({ data = [], pagination, loadMore }) => {
             bookStatus={item.bookStatus}
             paymentStatus={item.paymentStatus}
           />
-        ))
-      }
-      {
-        pagination.hasMore && <Pagination loadMore={loadMore} />
-      }
+        ))}
+      {pagination.hasMore && <Pagination loadMore={loadMore} />}
     </div>
   );
 };

@@ -9,16 +9,20 @@ import BookingTeaserStatus from 'components/bookings/list/BookingTeaserStatus';
 import BookingTeaserContainer from 'components/bookings/list/BookingTeaserContainer';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
 
-const UserBookingTeaser = ({ id, crew, guests, amount, from, to, bookStatus, paymentStatus }) => {
+const UserBookingTeaser = ({ id, productName, guests, amount, from, to, bookStatus, paymentStatus }) => {
   const { t } = useI18n();
   return (
     <BookingTeaserContainer>
-      <BookingTeaserColumn area='id'><Link href={`${routes.TRIPS}/${id}`}>#{id}</Link></BookingTeaserColumn>
-      <BookingTeaserColumn area='crew'>{crew}</BookingTeaserColumn>
-      <BookingTeaserColumn area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</BookingTeaserColumn>
-      <BookingTeaserColumn area='amount'>{formatCurrency(amount)}</BookingTeaserColumn>
-      <BookingTeaserColumn area='dates'>{`${format(new Date(from), 'dd MMMM')} - ${format(new Date(to), 'dd MMMM')}`}</BookingTeaserColumn>
-      <BookingTeaserStatus status={getClassForBookingStatus(bookStatus)} isMarginLeft>{t(bookStatus)}</BookingTeaserStatus>
+      <BookingTeaserColumn area="id">
+        <Link href={`${routes.TRIPS}/${id}`}>#{id}</Link>
+      </BookingTeaserColumn>
+      <BookingTeaserColumn area="productName">{productName}</BookingTeaserColumn>
+      <BookingTeaserColumn area="guests">{t('BusinessBookingTeaser.guests', { smart_count: guests ?? 0 })}</BookingTeaserColumn>
+      <BookingTeaserColumn area="amount">{formatCurrency(amount)}</BookingTeaserColumn>
+      <BookingTeaserColumn area="dates">{`${format(new Date(from), 'dd MMMM')} - ${format(new Date(to), 'dd MMMM')}`}</BookingTeaserColumn>
+      <BookingTeaserStatus status={getClassForBookingStatus(bookStatus)} isMarginLeft>
+        {t(bookStatus)}
+      </BookingTeaserStatus>
       <BookingTeaserStatus status={getClassForPaymentStatus(paymentStatus)}>{t(paymentStatus)}</BookingTeaserStatus>
     </BookingTeaserContainer>
   );
@@ -26,7 +30,7 @@ const UserBookingTeaser = ({ id, crew, guests, amount, from, to, bookStatus, pay
 
 UserBookingTeaser.propTypes = {
   id: PropTypes.number.isRequired,
-  crew: PropTypes.string.isRequired,
+  productName: PropTypes.string.isRequired,
   guests: PropTypes.number.isRequired,
   amount: PropTypes.number.isRequired,
   from: PropTypes.string.isRequired,

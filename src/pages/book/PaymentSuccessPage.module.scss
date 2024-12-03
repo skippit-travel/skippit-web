@@ -1,0 +1,29 @@
+@import "src/styles/breakpoints";
+
+.container {
+  text-align: center;
+  @media (min-width: $tablet) {
+    width: 500px;
+    margin: 0 auto;
+  }
+}
+.successIcon {
+  margin: 6vh 0;
+  color: #22bf79;
+  font-size: 160px;
+}
+.divider {
+  margin: 20px 0;
+  border-top: 3px solid var(--border-color-primary);
+}
+.title {
+  margin-bottom: 20px;
+}
+.bookingNumber {
+  font-weight: 500;
+  font-size: var(--font-size-large);
+}
+.bookingAmount {
+  font-weight: 500;
+  font-size: var(--font-size-xlarge);
+}

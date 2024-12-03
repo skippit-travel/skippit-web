@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import Product from 'utils/vars/Product';
 import Divider from 'components/general/Divider';
+import { getYachtHref } from 'utils/url-helpers';
 import { getDateRangeExclusive } from 'utils/date';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { ProfileTeaserShape } from 'utils/shapes/ProfileShapes';
@@ -16,7 +17,7 @@ const OverviewOffer = ({ from, to, product, productHref, amount, commission, vat
   return (
     <div className={styles.container}>
       {Product.SKIPPER === product.type && <BusinessProfileTeaser account={product} href={productHref} target="_blank" isSmall />}
-      {Product.YACHT === product.type && <YachtTeaser yacht={product} params={{ from, to }} target="_blank" />}
+      {Product.YACHT === product.type && <YachtTeaser yacht={product} href={getYachtHref(product.id, from, to)} target="_blank" />}
       <Divider className={styles.divider} />
       <Typography variant="h3" className={styles.title}>
         {t('OverviewOffer.offer')}

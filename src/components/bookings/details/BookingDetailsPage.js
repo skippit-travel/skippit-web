@@ -9,33 +9,33 @@ import BookingDetailsContent from 'components/bookings/details/BookingDetailsCon
 import styles from 'components/bookings/details/BookingDetailsPage.module.scss';
 
 const BookingDetailsPage = ({ apiPath }) => {
-  const { id } = useParams();
+  const params = useParams();
   const { id: me } = useIdToken();
   const [booking, setBooking] = useState(null);
 
   let detailsUser;
   if (booking) {
-    detailsUser = me === booking.crew.user.id
-      ? { name: booking.user.name, photo: booking.user.photo, isClient: true }
-      : { name: booking.crew.name, photo: booking.crew.user.photo, isClient: false };
+    detailsUser =
+      me === booking.product?.user?.id
+        ? { name: booking.user.name, photo: booking.user.photo, isClient: true }
+        : { name: booking.product?.name, photo: booking.product?.user?.photo, isClient: false };
   }
 
   useEffect(() => {
-    id && (async () => {
-      const response = await ajaxService.get(apiPath, id);
-      const { data: bookingData } = await response;
-      setBooking(transformBooking(bookingData));
-    })();
-  }, [id]);
+    if (params.id) {
+      (async () => {
+        const response = await ajaxService.get(apiPath, params.id);
+        const { data: bookingData } = await response;
+        setBooking(transformBooking(bookingData));
+      })();
+    }
+  }, [params.id, apiPath]);
 
   if (!booking) return null;
   return (
     <div className={styles.container}>
       <aside>
-        <BookingDetailsSide
-          product={booking?.crew}
-          booking={booking}
-        />
+        <BookingDetailsSide product={booking?.product} booking={booking} />
       </aside>
       <div className={styles.content}>
         <BookingDetailsContent
@@ -51,7 +51,7 @@ const BookingDetailsPage = ({ apiPath }) => {
 };
 
 BookingDetailsPage.propTypes = {
-  apiPath: PropTypes.shape({ url: PropTypes.string.isRequired, }).isRequired
+  apiPath: PropTypes.shape({ url: PropTypes.string.isRequired }).isRequired,
 };
 
 export default BookingDetailsPage;

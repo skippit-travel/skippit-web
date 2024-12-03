@@ -9,7 +9,7 @@
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
     'id bookStatus'
-    'client paymentStatus'
+    'productName paymentStatus'
     'guests amount'
     'dates dates';
   @media (min-width: $tablet) {

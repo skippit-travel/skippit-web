@@ -1,14 +1,18 @@
+import Product from 'utils/vars/Product';
 import { transformUser } from 'utils/transform/transform-user';
 import transformOffer from 'utils/transform/booking/transform-offer';
+import { transformYachtTeaser } from 'utils/transform/transform-yacht';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import { transformSkipper } from 'utils/transform/product/transform-skipper';
-import { transformYachtTeaser } from '../transform-yacht';
 
 export function transformBooking(booking) {
+  let product = {};
+  if (Product.SKIPPER === booking.product.type) product = transformSkipper(booking.product);
+  else if (Product.YACHT === booking.product.type) product = transformYachtTeaser(booking.product);
   return {
     ...booking,
+    product,
     offer: transformOffer(booking.offer),
-    crew: transformSkipper(booking.crew),
     user: transformUser(booking.user, false),
   };
 }

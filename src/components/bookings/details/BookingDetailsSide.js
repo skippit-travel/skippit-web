@@ -1,13 +1,16 @@
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
+import Product from 'utils/vars/Product';
 import Divider from 'components/general/Divider';
 import { ScreenSize } from 'utils/media-queries';
+import { getYachtHref } from 'utils/url-helpers';
 import BookingShape from 'utils/shapes/BookingShape';
 import { format, getDateRangeExclusive } from 'utils/date';
 import SkipperShape from 'utils/shapes/product/SkipperShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import Typography from 'components/general/typography/Typography';
+import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import styles from 'components/bookings/details/BookingDetailsSide.module.css';
 
@@ -21,12 +24,15 @@ const BookingDetailsSide = ({ product, booking }) => {
       {booking.bookStatus && (
         <span className={`${styles.status} ${booking.bookStatus.toLowerCase()}`}>{t(`BookingDetailsSide.${booking.bookStatus}`)}</span>
       )}
-      <BusinessProfileTeaser
-        account={product}
-        target="_blank"
-        href={`${ROUTES.PROFILES}/${product.id}`}
-        isSmall={screen?.width <= ScreenSize.desktopLarge.width}
-      />
+      {Product.SKIPPER === product.type && (
+        <BusinessProfileTeaser
+          account={product}
+          target="_blank"
+          href={`${ROUTES.PROFILES}/${product.id}`}
+          isSmall={screen?.width <= ScreenSize.desktopLarge.width}
+        />
+      )}
+      {Product.YACHT === product.type && <YachtTeaser yacht={product} href={getYachtHref(product.id)} target="_blank" />}
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>
@@ -44,7 +50,7 @@ const BookingDetailsSide = ({ product, booking }) => {
       <Typography variant="h3">{t('OverviewOffer.offer')}</Typography>
       <div className={styles.offer}>
         <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.days', {smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length})}</span>
+          <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length })}</span>
           <span>{formatCurrency(booking.offer.amount)}</span>
         </div>
         <div className={styles.offerItem}>
