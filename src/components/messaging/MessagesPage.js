@@ -34,7 +34,7 @@ const MessagesPage = ({ conversationId }) => {
         {
           conversation && (
             <BookingDetails
-              product={booking.crew}
+              product={booking.product}
               booking={booking}
               bookingMeInfo={bookingMeInfo}
               onApprove={onApprove}
