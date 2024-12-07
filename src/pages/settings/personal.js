@@ -4,13 +4,13 @@ import { withAuth } from 'auth';
 import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
 import { UploadType } from 'utils/vars/commons/file-vars';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import EditName from 'components/settings/personal/EditName';
 import EditEmail from 'components/settings/personal/EditEmail';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ChangePassword from 'components/settings/personal/ChangePassword';
-import { SIZE, getImageUrl, getUserPlaceholderImage } from 'utils/media-utils';
 import styled from 'styled-components';
 
 const SettingsPageSC = styled.div`
@@ -74,7 +74,7 @@ const PersonalSettingsPage = () => {
       <Breadcrumb />
       <SettingsPageSC>
         <UploadPhoto
-          value={getImageUrl(photo?.filename, SIZE.small)}
+          value={photo?.small}
           placeholder={getUserPlaceholderImage().small}
           onUpload={onUploadLocal}
           onDelete={onDeleteLocal}

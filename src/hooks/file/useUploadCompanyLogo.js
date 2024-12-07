@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
-import { Backend, ajaxService } from 'actions';
+import { ajaxService, Backend } from 'actions';
 import { getFormData } from 'utils/media-utils';
-import { transformImage } from 'utils/transform/transform-image';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 
 export default function useUploadCompanyLogo() {
@@ -17,11 +16,11 @@ export default function useUploadCompanyLogo() {
 
     const res = await ajaxService.post(Backend.COMPANY_LOGO(companyId), formData, config);
     if (companyId) { // if companyId IS NOT null the response is the uploaded logo
-      setFieldValue('company.logo', transformImage(res.data));
+      setFieldValue('company.logo', res.data);
     }
     else { // if companyId IS null the response is the new company with the uploaded logo
       setFieldValue('company.id', res.data.id);
-      setFieldValue('company.logo', transformImage(res.data.logo));
+      setFieldValue('company.logo', res.data.logo);
     }
   }, []);
 
