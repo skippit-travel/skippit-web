@@ -1,0 +1,74 @@
+import { Slider } from '@mui/material';
+import PriceInput from 'components/general/inputs/PriceInput';
+import styles from 'components/general/inputs/PriceRange.module.css';
+
+const PriceRange = ({ name, value = [], max = 1000, minDistance = 50, labelMin, labelMax, setFieldValue }) => {
+
+  const _value = [value[0] ? Number(value[0]) : 0, value[1] ? Number(value[1]) : max];
+
+  const handleChange = (event, newValue, activeThumb) => {
+    if (!Array.isArray(newValue)) return;
+    if (activeThumb === 0) {
+      setFieldValue(name, [Math.min(newValue[0], _value[1] - minDistance), _value[1]]);
+    } else {
+      setFieldValue(name, [_value[0], Math.max(newValue[1], _value[0] + minDistance)])
+    }
+  };
+
+  const handleInputChange = valueIndex => event => {
+    const newValue = event.target.value === '' ? 0 : Number(event.target.value);
+    if (valueIndex === 0) {
+      setFieldValue(name, [newValue, _value[1]]);
+    } else if (valueIndex === 1) {
+      setFieldValue(name, [_value[0], newValue]);
+    }
+  }
+
+  const handleInputBlur = (valueIndex) => {
+    if (_value[valueIndex] < 0) {
+      setFieldValue(name,[0, _value[1]]);
+    } else if (_value[valueIndex] > max) {
+      setFieldValue(name, [_value[0], max]);
+    }
+  }
+
+  return (
+    <div>
+      <Slider
+        value={_value}
+        min={0}
+        max={max}
+        step={5}
+        onChange={handleChange}
+        // valueLabelDisplay="auto"
+        disableSwap
+      />
+      <div className={styles.inputs}>
+        <PriceInput
+          label={labelMin}
+          name={name}
+          value={_value[0]}
+          size="small"
+          variant='outlined'
+          decimalScale={0}
+          onChange={handleInputChange(0)}
+          onBlur={() => handleInputBlur(0)}
+          sx={{ width: '130px' }}
+        />
+        <PriceInput
+          label={labelMax}
+          name={name}
+          value={_value[1]}
+          size="small"
+          variant='outlined'
+          decimalScale={0}
+          onChange={handleInputChange(1)}
+          onBlur={() => handleInputBlur(1)}
+          sx={{ width: '130px' }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default PriceRange;

@@ -1,6 +1,6 @@
 {
   "name": "skippit-next",
-  "version": "0.7.4-alpha10",
+  "version": "0.7.4-alpha11",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -50,6 +50,7 @@
     "react-dom": "^18.3.1",
     "react-dropzone": "^14.2.3",
     "react-image-lightbox": "^5.1.4",
+    "react-number-format": "^5.4.2",
     "react-phone-input-2": "^2.15.1",
     "react-table-6": "^6.11.0",
     "sockjs-client": "^1.6.1",

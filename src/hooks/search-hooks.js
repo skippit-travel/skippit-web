@@ -8,7 +8,7 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 export function useSearchFilters() {
-  const { from, to, locations, licenceTypes, languages } = useRouter().query;
+  const { from, to, locations, licenceTypes, languages, priceFrom, priceTo } = useRouter().query;
   return useMemo(
     () => ({
       from,
@@ -17,8 +17,9 @@ export function useSearchFilters() {
       locations: locations && (Array.isArray(locations) ? locations : [locations]),
       licenceTypes: licenceTypes && (Array.isArray(licenceTypes) ? licenceTypes : [licenceTypes]),
       languages: languages && (Array.isArray(languages) ? languages : [languages]),
+      priceFrom, priceTo
     }),
-    [from, to, locations, licenceTypes, languages]
+    [from, to, locations, licenceTypes, languages, priceFrom, priceTo]
   );
 }
 
@@ -68,7 +69,7 @@ export function useSearchOptions() {
   );
 }
 
-export function useSearch(product) {
+export function useSearch(product, { priceFromDefault = 0, priceToDefault = 1000 }) {
   const router = useRouter();
   return useCallback(
     searchFilters => {
@@ -78,8 +79,11 @@ export function useSearch(product) {
       if (searchFilters.locations) query.locations = searchFilters.locations;
       if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
       if (searchFilters.languages) query.languages = searchFilters.languages;
+      if (searchFilters.accountTypes) query.accountTypes = searchFilters.accountTypes;
+      if (searchFilters.price[0] > priceFromDefault) query.priceFrom = searchFilters.price[0];
+      if (searchFilters.price[1] < priceToDefault) query.priceTo = searchFilters.price[1];
       router.push({ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query });
     },
-    [router]
+    [product, priceFromDefault, priceToDefault, router]
   );
 }

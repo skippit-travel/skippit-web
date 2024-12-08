@@ -1,0 +1,35 @@
+@import "src/styles/breakpoints";
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  @media (min-width: $laptop) {
+    height: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-large);
+  }
+}
+.aside {
+  @media (min-width: $laptop) {
+    width: 300px;
+  }
+}
+.filters {
+  @media (min-width: $laptop) {
+    width: 300px;
+    position: fixed;
+  }
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}
+.update {
+  width: 100%;
+  margin-top: var(--space-xsmall);
+}

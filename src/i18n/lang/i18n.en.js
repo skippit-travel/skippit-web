@@ -7,6 +7,7 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
+import SearchLayout from '../../components/public/search/SearchLayout';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
@@ -753,8 +754,11 @@ export default {
   'public.search.filters.location': 'Where',
   'public.search.filters.licence-type': 'Type of Boat',
   'public.search.filters.languages': 'Languages',
-  'public.search.teaser.account.member.since': 'Member since',
+  'SearchLayout.priceFrom': 'Min price per day',
+  'SearchLayout.priceTo': 'Max price per day',
   'public.search.no.result': "Couldn't find any results for the selected dates",
+  // Skipper Teaser
+  'public.search.teaser.account.member.since': 'Member since',
   'BusinessProfileTeaser.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
   'BusinessProfileTeaser.newMember': 'New member',
   // Business Profile

@@ -11045,6 +11045,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-number-format@npm:^5.4.2":
+  version: 5.4.2
+  resolution: "react-number-format@npm:5.4.2"
+  peerDependencies:
+    react: ^0.14 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
+    react-dom: ^0.14 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0
+  checksum: 10c0/5e0500156added2f4dc5ecc72bee0b59545bc1f2c05a059a3a321a014b9e6519a5b4b8b0fa32dfede240ce4b501c1c742deeb0f02d1bfb534b46269d2faae50a
+  languageName: node
+  linkType: hard
+
 "react-phone-input-2@npm:^2.15.1":
   version: 2.15.1
   resolution: "react-phone-input-2@npm:2.15.1"
@@ -11830,6 +11840,7 @@ __metadata:
     react-dropzone: "npm:^14.2.3"
     react-image-lightbox: "npm:^5.1.4"
     react-is: "npm:^18.3.1"
+    react-number-format: "npm:^5.4.2"
     react-phone-input-2: "npm:^2.15.1"
     react-table-6: "npm:^6.11.0"
     sass: "npm:^1.77.6"
