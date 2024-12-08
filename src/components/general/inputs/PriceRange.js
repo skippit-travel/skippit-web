@@ -1,8 +1,9 @@
 import { Slider } from '@mui/material';
 import PriceInput from 'components/general/inputs/PriceInput';
+import { PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
 import styles from 'components/general/inputs/PriceRange.module.css';
 
-const PriceRange = ({ name, value = [], max = 1000, minDistance = 50, labelMin, labelMax, setFieldValue }) => {
+const PriceRange = ({ name, value = [], max = PRICE_TO_DEFAULT, minDistance = 50, labelMin, labelMax, setFieldValue }) => {
 
   const _value = [value[0] ? Number(value[0]) : 0, value[1] ? Number(value[1]) : max];
 

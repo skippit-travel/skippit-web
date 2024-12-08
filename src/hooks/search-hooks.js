@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 export function useSearchFilters() {
@@ -69,7 +70,7 @@ export function useSearchOptions() {
   );
 }
 
-export function useSearch(product, { priceFromDefault = 0, priceToDefault = 1000 }) {
+export function useSearch(product, { priceFromDefault, priceToDefault } = DEFAULT_SEARCH_OPTIONS) {
   const router = useRouter();
   return useCallback(
     searchFilters => {
@@ -80,8 +81,8 @@ export function useSearch(product, { priceFromDefault = 0, priceToDefault = 1000
       if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
       if (searchFilters.languages) query.languages = searchFilters.languages;
       if (searchFilters.accountTypes) query.accountTypes = searchFilters.accountTypes;
-      if (searchFilters.price[0] > priceFromDefault) query.priceFrom = searchFilters.price[0];
-      if (searchFilters.price[1] < priceToDefault) query.priceTo = searchFilters.price[1];
+      if (searchFilters.price?.[0] > priceFromDefault) query.priceFrom = searchFilters.price[0];
+      if (searchFilters.price?.[1] < priceToDefault) query.priceTo = searchFilters.price[1];
       router.push({ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query });
     },
     [product, priceFromDefault, priceToDefault, router]

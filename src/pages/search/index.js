@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
-import { useRouter } from 'next/router';
 import Product from 'utils/vars/Product';
+import { useSearchParams } from 'next/navigation';
 import { getSkipperHref } from 'utils/url-helpers';
 import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
@@ -10,7 +10,7 @@ import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfil
 
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();
-  const { from, to } = useRouter()?.query ?? {};
+  const params = useSearchParams();
   const { results, pagination, loadMore } = useSearchCrew();
   return (
     <SearchLayout product={Product.SKIPPER}>
@@ -18,7 +18,7 @@ const SearchBusinessAccounts = () => {
       {!!results?.length && (
         <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
           {results?.map(item => (
-            <BusinessProfileTeaser key={item.id} account={item} offer={item.offer} href={getSkipperHref(item.id, from, to)} />
+            <BusinessProfileTeaser key={item.id} account={item} offer={item.offer} href={getSkipperHref(item.id, params.get("from"), params.get("to"))} />
           ))}
         </ResultsGrid>
       )}

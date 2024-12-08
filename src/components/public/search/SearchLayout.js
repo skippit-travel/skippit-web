@@ -4,16 +4,14 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import { DateRangeField, SelectField, PriceRangeField } from 'components/general/fields';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
+import { PRICE_FROM_DEFAULT, PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
+import { DateRangeField, SelectField, PriceRangeField } from 'components/general/fields';
 import styles from 'components/public/search/SearchLayout.module.scss';
-
-const PRICE_FROM_DEFAULT = 0;
-const PRICE_TO_DEFAULT = 1000;
 
 const SearchLayout = ({ product, children }) => {
   const { t } = useI18n();
-  const onSearch = useSearch(product, { priceFromDefault: PRICE_FROM_DEFAULT, priceToDefault: PRICE_TO_DEFAULT });
+  const onSearch = useSearch(product);
   const filters = useSearchFilters();
   const options = useSearchOptions();
   const [isDateOpen, setIsDateOpen] = useState(false);
