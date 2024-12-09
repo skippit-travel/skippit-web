@@ -6,7 +6,6 @@ import SelectInput from 'components/general/inputs/SelectInput';
 import CheckboxInput from 'components/general/inputs/CheckboxInput';
 import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
-import SelectDay from 'components/general/inputs/SelectDay';
 
 export {
   TextInput,
@@ -17,5 +16,4 @@ export {
   CheckboxInput,
   DatePickerInput,
   DateRangeInput,
-  SelectDay,
 };

@@ -171,7 +171,7 @@ function useChat(conversationId) {
         setUpdatingChatbox(true);
         followingChatRef.current = false;
         adjustScrollRef.current = true;
-        pagination.hasMore && await fetchMessages(conversationId, pagination.cursor);
+        pagination.hasMore && (await fetchMessages(conversationId, pagination.cursor));
       };
       topObserver = new IntersectionObserver(intersectionCallback, intersectionOptions);
       topObserver.observe(topRef.current);

@@ -168,17 +168,17 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
   });
 
   return (
-    <AutocompleteEditSC>
+    (<AutocompleteEditSC>
       <div {...getRootProps()}>
         <InputWrapperSC ref={setAnchorEl} className={focused ? 'focused' : ''}>
           {
             value.map((option, index) => (
-              <Chip
+              (<Chip
                 key={index}
                 variant="outlined"
                 label={option[labelKey]}
                 {...getTagProps({ index })}
-              />
+              />)
               // <Tag
               //   label={option[labelKey]}
               //   {...getTagProps({ index })}
@@ -201,7 +201,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
           </ListboxSC>
         ) : null
       }
-    </AutocompleteEditSC>
+    </AutocompleteEditSC>)
   );
 };
 

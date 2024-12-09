@@ -32,6 +32,10 @@ const nextConfig = {
 				pathname: '**',
 			}
 		]
+	},
+	sassOptions: {
+		implementation: 'sass-embedded',
+		additionalData: `@use "src/styles/breakpoints" as *;`,
 	}
 }
 

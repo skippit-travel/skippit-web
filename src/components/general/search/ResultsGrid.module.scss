@@ -1,5 +1,3 @@
-@import "src/styles/breakpoints";
-
 .container {
   @media (min-width: $laptop) {
     flex: 1;
