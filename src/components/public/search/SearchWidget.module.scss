@@ -49,7 +49,7 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   text-transform: capitalize;
-  :global .MuiTabs-flexContainer {
+  :global(.MuiTabs-flexContainer) {
     justify-content: space-around;
   }
   @media (min-width: $desktop) {
@@ -58,7 +58,7 @@
     border-top-left-radius: 26px;
     border-top-right-radius: 26px;
     box-shadow: 0 16px 32px rgb(0 0 0 / 15%), 0 3px 8px rgb(0 0 0 / 10%);
-    :global .MuiTabs-flexContainer {
+    :global(.MuiTabs-flexContainer) {
       justify-content: start;
     }
   }
@@ -89,20 +89,19 @@
   display: flex;
 }
 
-.autocompleteInput :global {
-  .MuiOutlinedInput-root {
+.autocompleteInput {
+  :global(.MuiOutlinedInput-root) {
     background-color: #fff;
   }
   @media (min-width: $desktop) {
-    .MuiOutlinedInput-notchedOutline {
+    :global(.MuiOutlinedInput-notchedOutline) {
       border: 0;
     }
-    .MuiFormLabel-filled {
+    :global(.MuiFormLabel-filled) {
       display: none;
     }
   }
 }
-
 
 .submit {
   @media (min-width: $desktop) {

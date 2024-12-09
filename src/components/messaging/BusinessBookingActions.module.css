@@ -8,11 +8,11 @@
   font-weight: 600;
   font-size: var(--font-size-large);
 }
-.status:global.approved {
+.status:global(.approved) {
   color: var(--palette-success-main);
 }
-.status:global.rejected,
-.status:global.canceled {
+.status:global(.rejected),
+.status:global(.canceled) {
   color: var(--palette-error-main);
 }
 .action {

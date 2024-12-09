@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	output: 'standalone',
+	compiler: {
+		styledComponents: true,
+	},
 	images: {
 		remotePatterns: [
 			{
@@ -28,8 +32,7 @@ const nextConfig = {
 				pathname: '**',
 			}
 		]
-	},
-	output: 'standalone'
+	}
 }
 
 module.exports = nextConfig

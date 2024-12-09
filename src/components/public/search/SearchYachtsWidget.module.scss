@@ -17,15 +17,15 @@
   display: flex;
 }
 
-.autocompleteInput :global {
-  .MuiOutlinedInput-root {
+.autocompleteInput {
+  :global(.MuiOutlinedInput-root) {
     background-color: #fff;
   }
   @media (min-width: $desktop) {
-    .MuiOutlinedInput-notchedOutline {
+    :global(.MuiOutlinedInput-notchedOutline) {
       border: 0;
     }
-    .MuiFormLabel-filled {
+    :global(.MuiFormLabel-filled) {
       display: none;
     }
   }
