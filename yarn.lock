@@ -1398,6 +1398,32 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@mui/x-data-grid@npm:^7.23.1":
+  version: 7.23.1
+  resolution: "@mui/x-data-grid@npm:7.23.1"
+  dependencies:
+    "@babel/runtime": "npm:^7.25.7"
+    "@mui/utils": "npm:^5.16.6 || ^6.0.0"
+    "@mui/x-internals": "npm:7.23.0"
+    clsx: "npm:^2.1.1"
+    prop-types: "npm:^15.8.1"
+    reselect: "npm:^5.1.1"
+  peerDependencies:
+    "@emotion/react": ^11.9.0
+    "@emotion/styled": ^11.8.1
+    "@mui/material": ^5.15.14 || ^6.0.0
+    "@mui/system": ^5.15.14 || ^6.0.0
+    react: ^17.0.0 || ^18.0.0 || ^19.0.0
+    react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@emotion/react":
+      optional: true
+    "@emotion/styled":
+      optional: true
+  checksum: 10c0/b5ea3e17adc07bda0d2156c652e2bbd49431bc4a17c2b484ba9bd9e5b468bf77b455c240600649f955e28dbb530cc905ff384cb2e9db4b440c588fc50822f96d
+  languageName: node
+  linkType: hard
+
 "@mui/x-date-pickers-pro@npm:^7.23.1":
   version: 7.23.1
   resolution: "@mui/x-date-pickers-pro@npm:7.23.1"
@@ -3390,6 +3416,13 @@ __metadata:
   version: 0.0.29
   resolution: "@types/json5@npm:0.0.29"
   checksum: 10c0/6bf5337bc447b706bb5b4431d37686aa2ea6d07cfd6f79cc31de80170d6ff9b1c7384a9c0ccbc45b3f512bae9e9f75c2e12109806a15331dc94e8a8db6dbb4ac
+  languageName: node
+  linkType: hard
+
+"@types/lodash@npm:^4.17.13":
+  version: 4.17.13
+  resolution: "@types/lodash@npm:4.17.13"
+  checksum: 10c0/c3d0b7efe7933ac0369b99f2f7bff9240d960680fdb74b41ed4bd1b3ca60cca1e31fe4046d9abbde778f941a41bc2a75eb629abf8659fa6c27b66efbbb0802a9
   languageName: node
   linkType: hard
 
@@ -9290,6 +9323,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"reselect@npm:^5.1.1":
+  version: 5.1.1
+  resolution: "reselect@npm:5.1.1"
+  checksum: 10c0/219c30da122980f61853db3aebd173524a2accd4b3baec770e3d51941426c87648a125ca08d8c57daa6b8b086f2fdd2703cb035dd6231db98cdbe1176a71f489
+  languageName: node
+  linkType: hard
+
 "resolve-from@npm:^4.0.0":
   version: 4.0.0
   resolution: "resolve-from@npm:4.0.0"
@@ -10000,6 +10040,7 @@ __metadata:
     "@mui/icons-material": "npm:^6.1.10"
     "@mui/material": "npm:^6.1.10"
     "@mui/styled-engine-sc": "npm:^6.1.10"
+    "@mui/x-data-grid": "npm:^7.23.1"
     "@mui/x-date-pickers": "npm:^7.23.1"
     "@mui/x-date-pickers-pro": "npm:^7.23.1"
     "@mui/x-license-pro": "npm:^6.10.2"
@@ -10010,6 +10051,7 @@ __metadata:
     "@storybook/addon-styling": "npm:^1.3.7"
     "@storybook/react": "npm:^8.4.7"
     "@storybook/react-webpack5": "npm:^8.4.7"
+    "@types/lodash": "npm:^4.17.13"
     ace-builds: "npm:^1.36.5"
     awesome-phonenumber: "npm:^7.2.0"
     axios: "npm:^1.7.9"

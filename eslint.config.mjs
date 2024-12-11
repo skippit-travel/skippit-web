@@ -54,7 +54,7 @@ export default [
             "react/jsx-props-no-spreading": [0],
 
             "react/jsx-filename-extension": [1, {
-                extensions: [".js", ".jsx"],
+                extensions: [".js", ".jsx", ".ts", ".tsx"],
             }],
 
             "max-len": "off",

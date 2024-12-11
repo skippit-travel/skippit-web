@@ -35,6 +35,7 @@ export default class Backend {
   static CMS_CREW = { url: `${Globals.ADMIN_URL}/crew` };
   static ADMIN_LISTINGS_SKIPPERS = { url: `${Globals.ADMIN_URL}/listings/skippers` };
   static ADMIN_LISTINGS_SKIPPERS_ID = id => ({ url: `${Globals.ADMIN_URL}/listings/skippers/${id}` });
+  static ADMIN_NAUSYS_LOCATIONS = { url: `${Globals.ADMIN_URL}/nausys/locations` };
 
   //
   // COMMONS
@@ -42,6 +43,9 @@ export default class Backend {
   static COMMONS = { url: `${Globals.API_URL}/commons` };
   static COMMONS_LOCALES = { url: `${Globals.API_URL}/commons/locales` };
   static COMMONS_COUNTRIES = { url: `${Globals.API_URL}/commons/countries` };
+  static COMMONS_REGIONS = { url: `${Globals.API_URL}/commons/regions` };
+  static COMMONS_LOCATIONS = { url: `${Globals.API_URL}/commons/locations` };
+  static COMMONS_LOCATIONS_ID = id => ({ url: `${Globals.API_URL}/commons/locations/${id}` });
   static COMMONS_AREAS = { url: `${Globals.API_URL}/commons/areas` };
   static COMMONS_AREA_GROUPS = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES = { url: `${Globals.API_URL}/commons/languages` };

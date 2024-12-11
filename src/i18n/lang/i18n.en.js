@@ -7,7 +7,6 @@ import LicenceType from 'utils/vars/commons/LicenceType';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import SearchLayout from '../../components/public/search/SearchLayout';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {

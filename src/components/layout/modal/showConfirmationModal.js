@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import { ThemeProvider } from 'styled-components';
 import ConfirmModal from 'components/layout/modal/ConfirmModal';
 
+const RESOLVE_RESPONSE = { ok: true, status: 'confirmed' };
+const REJECT_RESPONSE = { ok: false, status: 'rejected' };
+
 function showConfirmationModal(options = {}) {
   return new Promise((resolve, reject) => {
     const container = document.createElement('div');
@@ -11,7 +14,7 @@ function showConfirmationModal(options = {}) {
     const handleClose = (confirmed) => {
       root.unmount();
       document.body.removeChild(container);
-      confirmed ? resolve() : reject();
+      confirmed ? resolve(RESOLVE_RESPONSE) : reject(REJECT_RESPONSE);
     };
 
     root.render(
