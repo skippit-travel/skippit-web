@@ -5,7 +5,7 @@ import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import styles from 'components/general/inputs/TextInput.module.css';
 
-const TextInput = ({ type, name, label, placeholder, value, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, className }) => (
+const TextInput = ({ type, name, label, placeholder, value, defaultValue, error, onBlur, onChange, variant, autoComplete, multiline, maxLength, autoFocus, className }) => (
   <FormControl error={!!error} className={className}>
     {label && (
       <InputLabel htmlFor={name} variant={variant}>
@@ -17,6 +17,7 @@ const TextInput = ({ type, name, label, placeholder, value, error, onBlur, onCha
       name={name}
       placeholder={placeholder}
       value={value}
+      defaultValue={defaultValue}
       onBlur={onBlur}
       onChange={onChange}
       variant={variant}
@@ -26,6 +27,7 @@ const TextInput = ({ type, name, label, placeholder, value, error, onBlur, onCha
       inputProps={{
         maxLength,
       }}
+      autoFocus={autoFocus}
     />
     {maxLength && <FormHelperText error={false} className={styles.error}>{`${value.length}/${maxLength}`}</FormHelperText>}
     {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
@@ -38,6 +40,7 @@ TextInput.propTypes = {
   label: PropTypes.string,
   placeholder: PropTypes.string,
   value: PropTypes.string,
+  defaultValue: PropTypes.string,
   error: PropTypes.string,
   onBlur: PropTypes.func,
   onChange: PropTypes.func,
@@ -45,6 +48,7 @@ TextInput.propTypes = {
   autoComplete: PropTypes.string,
   multiline: PropTypes.bool,
   maxLength: PropTypes.number,
+  autoFocus: PropTypes.bool,
   className: PropTypes.string,
 };
 
@@ -60,6 +64,7 @@ TextInput.defaultProps = {
   autoComplete: null,
   multiline: false,
   maxLength: undefined,
+  autoFocus : false,
   className: '',
 };
 

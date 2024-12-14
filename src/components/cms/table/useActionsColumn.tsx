@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Close';
@@ -6,42 +6,37 @@ import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 import { GridActionsCellItem, type GridColDef, GridRowId, GridRowModes, GridRowModesModel } from '@mui/x-data-grid';
 
 type Props = {
-  data: any[],
+  apiRef: any,
   columns: GridColDef[],
-  showActionsColumn: boolean,
-  updateData?: React.Dispatch<React.SetStateAction<any>>
+  rowModesModel: GridRowModesModel,
+  onDeleteRow?: (id: GridRowId) => Promise<void>,
+  setRowModesModel: Dispatch<SetStateAction<GridRowModesModel>>,
+  showActionsColumn: boolean
 }
 
 type ReturnProps = {
   columns: GridColDef[],
-  rowModesModel: GridRowModesModel,
 }
 
-export default function useActionsColumn({ showActionsColumn, columns, data, updateData }: Props): ReturnProps {
-  const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
+export default function useActionsColumn({ apiRef, columns, rowModesModel, onDeleteRow, setRowModesModel, showActionsColumn }: Props): ReturnProps {
 
   const handleEditClick = (id: GridRowId) => () => {
-    setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.Edit } });
+    setRowModesModel(oldModel => ({ ...oldModel, [id]: { mode: GridRowModes.Edit } }));
   };
 
-  const handleSaveClick = (id: GridRowId) => () => {
-    setRowModesModel({ ...rowModesModel, [id]: { mode: GridRowModes.View } });
+  const handleSaveClick = (id: GridRowId) => async () => {
+    setRowModesModel(oldModel => ({ ...oldModel, [id]: { mode: GridRowModes.View } }));
   };
 
   const handleDeleteClick = (id: GridRowId) => () => {
-    updateData?.((state: any[]) => state.filter((row) => row.id !== id));
+    onDeleteRow?.(id);
   };
 
   const handleCancelClick = (id: GridRowId) => () => {
-    setRowModesModel({
-      ...rowModesModel,
-      [id]: { mode: GridRowModes.View, ignoreModifications: true },
-    });
-
-    const editedRow = data.find((row) => row.id === id);
-    if (editedRow!.isNew) {
-      updateData?.((state: any[]) => state.filter((row) => row.id !== id));
+    if (apiRef.current.getRow(id)?.isNew) {
+      apiRef.current.updateRows([{ id, _action: 'delete' }]);
     }
+    setRowModesModel(oldModel => ({ ...oldModel, [id]: { mode: GridRowModes.View, ignoreModifications: true } }));
   };
 
   const columnsWithActions: GridColDef[] = [...columns];
@@ -61,6 +56,7 @@ export default function useActionsColumn({ showActionsColumn, columns, data, upd
       headerName: 'Actions',
       width: 150,
       cellClassName: 'actions',
+
       getActions: ({ id }) => {
         const isInEditMode = rowModesModel[id]?.mode === GridRowModes.Edit;
         if (isInEditMode) {
@@ -105,6 +101,5 @@ export default function useActionsColumn({ showActionsColumn, columns, data, upd
 
   return {
     columns: columnsWithActions,
-    rowModesModel,
   };
 }

@@ -1,6 +1,18 @@
-.cellButton {
-  padding: 0 10px;
-  text-align: left;
-  font-size: 0.875rem;
+.input input {
   cursor: pointer;
+}
+.dialog :global(.MuiPaper-root) {
+  width: 60vw;
+}
+.dialogHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 24px;
+}
+.dialogContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-small);
 }

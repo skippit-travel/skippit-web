@@ -1,6 +1,7 @@
-import { Dispatch, SetStateAction } from 'react';
 import useActionsColumn from 'components/cms/table/useActionsColumn';
-import { DataGrid, GridToolbar, GridColDef, GridRowModel, GridEditMode } from '@mui/x-data-grid';
+import DataTableToolbar from 'components/cms/table/DataTableToolbar';
+import { DataGrid, GridColDef, GridRowModel, GridEditMode, GridRowId, useGridApiRef, GridRowModesModel } from '@mui/x-data-grid';
+import { useState } from 'react';
 
 const INITIAL_STATE = {
   pagination: {
@@ -15,11 +16,12 @@ const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
 const DataTable = ({
   rows,
   columns,
-  initialState = INITIAL_STATE,
+  initialState,
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   processRowUpdate,
   editMode,
-  updateData,
+  onDeleteRow,
+  emptyRow,
   showActionsColumn = false
 }: {
   rows: any[],
@@ -28,15 +30,19 @@ const DataTable = ({
   pageSizeOptions?: number[],
   processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel,
   editMode?: GridEditMode,
-  updateData?: Dispatch<SetStateAction<any>>,
+  onDeleteRow: (id: GridRowId) => Promise<void>,
+  emptyRow?: any,
   showActionsColumn?: boolean,
 }) => {
-  const { columns: _columns, rowModesModel } = useActionsColumn({ showActionsColumn, columns, data: rows, updateData });
+  const apiRef = useGridApiRef();
+  const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
+  const { columns: _columns } = useActionsColumn({ apiRef, columns, rowModesModel, onDeleteRow, setRowModesModel, showActionsColumn });
   return (
     <DataGrid
+      apiRef={apiRef}
       rows={rows}
       columns={_columns}
-      initialState={initialState}
+      initialState={{ ...INITIAL_STATE, ...(initialState ?? {}) }}
       pageSizeOptions={pageSizeOptions}
       checkboxSelection
       disableColumnFilter
@@ -44,13 +50,11 @@ const DataTable = ({
       disableDensitySelector
       disableRowSelectionOnClick
       processRowUpdate={processRowUpdate}
-      onProcessRowUpdateError={error => console.error(error)}
-      slots={{ toolbar: GridToolbar }}
+      slots={{ toolbar: DataTableToolbar }}
       slotProps={{
         toolbar: {
-          showQuickFilter: true,
-          printOptions: { disableToolbarButton: true },
-          csvOptions: { disableToolbarButton: true },
+          emptyRow,
+          setRowModesModel,
         },
       }}
       editMode={editMode}

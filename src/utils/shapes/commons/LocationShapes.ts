@@ -23,6 +23,7 @@ const LocationShape = PropTypes.shape({
 
 export type CountryDef = {
   id: number,
+  status: string,
   code: string,
   code2?: string,
   name: string,
@@ -30,6 +31,7 @@ export type CountryDef = {
 
 export type RegionDef = {
   id: number,
+  status: string,
   name: string,
   country: CountryDef,
 };
@@ -41,12 +43,17 @@ export type LocationMappingDef = {
 
 export type LocationDef = {
   id: number,
+  status: string,
   name: string,
   latitude: number,
   longitude: number,
   region: RegionDef,
   nausysLocationMapping: LocationMappingDef
-  isNew?: boolean,
 };
+
+export type NssLocationDef = {
+  nausysId: number,
+  name: string
+}
 
 export { CountryShape, RegionShape, LocationShape };

@@ -285,6 +285,9 @@ export default {
   'admin.email.templates.event': 'Event',
   'admin.email.templates.subject': 'Subject',
   'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
+  // AdminLocationsPage
+  'AdminLocationsPage.save.confirm': 'Are you sure you want to save this location?',
+  'AdminLocationsPage.delete.confirm': 'You are about to delete this location. Are you sure?',
   // AdminSkipperListing
   'AdminSkipperListing.title': 'Review Skipper',
   'AdminSkipperListing.step1': 'Step 1 (Personal Details)',

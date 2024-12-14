@@ -1,0 +1,6 @@
+.container {
+  display: flex;
+}
+.quickSearch {
+  margin-left: auto;
+}

@@ -4,80 +4,62 @@ import { Backend, ajaxService } from 'actions';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import { useState, useEffect, useCallback } from 'react';
+import { getEmptyLocation } from 'utils/helpers/location-helpers';
+import { transformLocation } from 'utils/transform/transform-location';
+import { GridColDef, GridRowModel, GridRowId } from '@mui/x-data-grid';
+import useLocationTableColumns from 'hooks/cms/location/useLocationTableColumns';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
-import TranslationEditComponent from 'components/cms/table/TranslationEditComponent';
-import { LocationDef, LocationMappingDef } from 'utils/shapes/commons/LocationShapes';
-import { GridColDef, GridRowModel, GridRenderEditCellParams } from '@mui/x-data-grid';
-
-const columns: GridColDef[] = [
-  { field: 'id', headerName: 'ID', width: 90 },
-  {
-    field: 'name',
-    headerName: 'Name',
-    width: 400,
-    editable: false,
-    renderEditCell: (params: GridRenderEditCellParams) => (
-      <TranslationEditComponent {...params} />
-    ),
-  },
-  {
-    field: 'region.name',
-    headerName: 'Region',
-    width: 300,
-    editable: false,
-    valueGetter: (value, row) => row.region.name,
-  },
-  {
-    field: 'region.country.name',
-    headerName: 'Country',
-    width: 200,
-    editable: false,
-    valueGetter: (value, row) => row.region.country.name,
-  }
-];
+import { LocationDef, NssLocationDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
 
 function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
   if (newRow.nausysLocationMapping.externalLocationId !== oldRow.nausysLocationMapping.externalLocationId) {
     return true;
   }
+  if (newRow.status !== oldRow.status) return true;
+  if (newRow.region.id !== oldRow.region.id) return true;
+  const translationsMutations = Object.keys(newRow.nameTranslations)
+    .filter(key => newRow.nameTranslations[key] !== oldRow.nameTranslations[key]);
+  if (translationsMutations.length > 0) return true;
   return false;
 }
 
-const LocationsPage = () => {
+const AdminLocationsPage = () => {
   const { t } = useI18n();
-  const [nssLocations, setNssLocations] = useState<{ nausysId: number, name: string }[]>([]);
+  const [nssLocations, setNssLocations] = useState<NssLocationDef[]>([]);
+  const [regions, setRegions] = useState<RegionDef[]>([]);
   const [locations, setLocations] = useState<LocationDef[]>([]);
   const [pagination, setPagination] = useState({});
 
-  const columnsComplete: GridColDef[] = [
-    ...columns,
-    {
-      field: 'nausysLocationMapping',
-      headerName: 'Nausys mapping',
-      width: 200,
-      type: 'singleSelect',
-      editable: true,
-      valueOptions: [{ value: '', label: 'Select Location' }, ...nssLocations.map(location => ({ value: location.nausysId, label: location.name }))],
-      valueGetter: (value: LocationMappingDef, row) => value.externalLocationId,
-      valueSetter: (value, row) => ({
-        ...row,
-        nausysLocationMapping: {
-          externalLocationId: value,
-          source: "NAUSYS"
-        }
-      }),
-    }
-  ];
+  const columns: GridColDef[] = useLocationTableColumns(regions, nssLocations);
 
   useEffect(() => {
+    ajaxService.get(Backend.COMMONS_REGIONS)
+      .then(res => setRegions(res.data.content));
     ajaxService.get(Backend.ADMIN_NAUSYS_LOCATIONS)
       .then(res => setNssLocations(res.data));
     ajaxService.get(Backend.COMMONS_LOCATIONS)
       .then(res => {
-        setLocations(res.data.content);
+        setLocations(res.data.content.map((location: LocationDef) => transformLocation(location)));
         setPagination(res.data.page);
       });
   }, []);
+
+  const onDeleteRow = useCallback(async (id: GridRowId): Promise<void> => {
+    try {
+      await showConfirmationModal({
+        message: t('AdminLocationsPage.delete.confirm'),
+        confirmLabel: t('ConfirmModal.confirm'),
+        cancelLabel: t('ConfirmModal.cancel'),
+      });
+      const res = await ajaxService.delete(Backend.COMMONS_LOCATIONS_ID(id))
+      if (res.status === 200) {
+        setLocations(state => state.filter(location => location.id !== id));
+      }
+    }
+    catch (error) {
+      return;
+    }
+  }, [t]);
 
   const processRowUpdate = useCallback(
     async (newRow: GridRowModel, oldRow: GridRowModel) => {
@@ -85,15 +67,27 @@ const LocationsPage = () => {
       if (!mutation) {
         return oldRow;
       }
-
       try {
         await showConfirmationModal({
-          message: t('BusinessBookingsList.approve.confirm'),
+          message: t('AdminLocationsPage.save.confirm'),
           confirmLabel: t('ConfirmModal.confirm'),
           cancelLabel: t('ConfirmModal.cancel'),
         });
-        await ajaxService.put(Backend.COMMONS_LOCATIONS_ID(newRow.id), { nausysLocationMapping: newRow.nausysLocationMapping });
-        return newRow;
+        if (newRow.isNew) { // This is a new row
+          const { id, isNew, ...restNewRow } = newRow; // Remove temporary properties for backend submission
+          const _newRow = {
+            ...restNewRow,
+            region: restNewRow.region.id ? restNewRow.region : null,
+            nausysLocationMapping: restNewRow.nausysLocationMapping.externalLocationId ? restNewRow.nausysLocationMapping : null
+          };
+          const res = await ajaxService.post(Backend.COMMONS_LOCATIONS, _newRow);
+          setLocations(state => [transformLocation(res.data), ...state.filter((location: GridRowModel) => !location.isNew)]);
+          return transformLocation(res.data);
+        }
+        else { // We are editing and existing row
+          const res = await ajaxService.put(Backend.COMMONS_LOCATIONS_ID(newRow.id), newRow);
+          return transformLocation(res.data);
+        }
       }
       catch (error) {
         return oldRow;
@@ -104,15 +98,21 @@ const LocationsPage = () => {
     <LayoutCms>
       <DataTable
         rows={locations}
-        columns={columnsComplete}
+        columns={columns}
         // pagination={pagination}
         processRowUpdate={processRowUpdate}
         editMode='row'
-        updateData={setLocations}
+        onDeleteRow={onDeleteRow}
+        emptyRow={getEmptyLocation()}
+        initialState={{
+          sorting: {
+            sortModel: [{ field: 'id', sort: 'asc' }],
+          },
+        }}
         showActionsColumn
       />
     </LayoutCms>
   );
 };
 
-export default withAuth(LocationsPage, [Permission.ADMIN]);
+export default withAuth(AdminLocationsPage, [Permission.ADMIN]);
