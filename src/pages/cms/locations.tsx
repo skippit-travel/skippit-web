@@ -33,11 +33,11 @@ const AdminLocationsPage = () => {
   const columns: GridColDef[] = useLocationTableColumns(regions, nssLocations);
 
   useEffect(() => {
-    ajaxService.get(Backend.COMMONS_REGIONS)
+    ajaxService.get(Backend.ADMIN_REGIONS)
       .then(res => setRegions(res.data.content));
     ajaxService.get(Backend.ADMIN_NAUSYS_LOCATIONS)
       .then(res => setNssLocations(res.data));
-    ajaxService.get(Backend.COMMONS_LOCATIONS)
+    ajaxService.get(Backend.ADMIN_LOCATIONS)
       .then(res => {
         setLocations(res.data.content.map((location: LocationDef) => transformLocation(location)));
         setPagination(res.data.page);
@@ -51,7 +51,7 @@ const AdminLocationsPage = () => {
         confirmLabel: t('ConfirmModal.confirm'),
         cancelLabel: t('ConfirmModal.cancel'),
       });
-      const res = await ajaxService.delete(Backend.COMMONS_LOCATIONS_ID(id))
+      const res = await ajaxService.delete(Backend.ADMIN_LOCATIONS_ID(id))
       if (res.status === 200) {
         setLocations(state => state.filter(location => location.id !== id));
       }
@@ -80,12 +80,12 @@ const AdminLocationsPage = () => {
             region: restNewRow.region.id ? restNewRow.region : null,
             nausysLocationMapping: restNewRow.nausysLocationMapping.externalLocationId ? restNewRow.nausysLocationMapping : null
           };
-          const res = await ajaxService.post(Backend.COMMONS_LOCATIONS, _newRow);
+          const res = await ajaxService.post(Backend.ADMIN_LOCATIONS, _newRow);
           setLocations(state => [transformLocation(res.data), ...state.filter((location: GridRowModel) => !location.isNew)]);
           return transformLocation(res.data);
         }
         else { // We are editing and existing row
-          const res = await ajaxService.put(Backend.COMMONS_LOCATIONS_ID(newRow.id), newRow);
+          const res = await ajaxService.put(Backend.ADMIN_LOCATIONS_ID(newRow.id), newRow);
           return transformLocation(res.data);
         }
       }

@@ -22,6 +22,12 @@ export default class Backend {
   static CMS_NAUSYS_SYNC = { url: `${Globals.ADMIN_URL}/nausys/sync` };
   static CMS_NAUSYS_SYNC_TYPE = type => ({ url: `${Globals.ADMIN_URL}/nausys/sync/${type}` });
   static CMS_NAUSYS_AVAILABILITIES = { url: `${Globals.ADMIN_URL}/nausys/availabilities` };
+  static ADMIN_COUNTRIES = { url: `${Globals.ADMIN_URL}/countries` };
+  static ADMIN_COUNTRIES_ID = id => ({ url: `${Globals.ADMIN_URL}/countries/${id}` });
+  static ADMIN_REGIONS = { url: `${Globals.ADMIN_URL}/regions` };
+  static ADMIN_REGIONS_ID = id => ({ url: `${Globals.ADMIN_URL}/regions/${id}` });
+  static ADMIN_LOCATIONS = { url: `${Globals.ADMIN_URL}/locations` };
+  static ADMIN_LOCATIONS_ID = id => ({ url: `${Globals.ADMIN_URL}/locations/${id}` });
   static ADMIN_SKIPPIT_SETTINGS = { url: `${Globals.ADMIN_URL}/settings` };
   static USERS = { url: `${Globals.API_URL}/users` };
   static AREAS = { url: `${Globals.ADMIN_URL}/areas` };
@@ -43,9 +49,6 @@ export default class Backend {
   static COMMONS = { url: `${Globals.API_URL}/commons` };
   static COMMONS_LOCALES = { url: `${Globals.API_URL}/commons/locales` };
   static COMMONS_COUNTRIES = { url: `${Globals.API_URL}/commons/countries` };
-  static COMMONS_REGIONS = { url: `${Globals.API_URL}/commons/regions` };
-  static COMMONS_LOCATIONS = { url: `${Globals.API_URL}/commons/locations` };
-  static COMMONS_LOCATIONS_ID = id => ({ url: `${Globals.API_URL}/commons/locations/${id}` });
   static COMMONS_AREAS = { url: `${Globals.API_URL}/commons/areas` };
   static COMMONS_AREA_GROUPS = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES = { url: `${Globals.API_URL}/commons/languages` };

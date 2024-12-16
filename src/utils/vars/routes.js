@@ -68,6 +68,8 @@ const ROUTES = {
   // CMS
   //
   CMS_LANGUAGES: '/cms/languages',
+  CMS_COUNTRIES: '/cms/countries',
+  CMS_REGIONS: '/cms/regions',
   CMS_LOCATIONS: '/cms/locations',
   CMS_AREAS: '/cms/areas',
   CMS_AREA_GROUPS: '/cms/area-groups',
