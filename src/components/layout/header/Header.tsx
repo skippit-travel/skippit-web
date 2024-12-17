@@ -1,12 +1,11 @@
-import PropTypes from 'prop-types';
 import { useState } from 'react';
+import { Permission } from 'auth';
 import NextLink from 'next/link';
 import useI18n from 'i18n/useI18n';
 import useLogout from 'auth/useLogout';
 import ROUTES from 'utils/vars/routes';
 import { usePathname } from 'next/navigation';
 import Link from 'components/general/link/Link';
-import { Permission, PermissionShape } from 'auth';
 import SignUpModal from 'components/auth/register/SignUpModal';
 import Button, { LinkButton } from 'components/general/button';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
@@ -14,7 +13,14 @@ import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
 import { DashboardIcon, ListAltIcon, EmailOutlinedIcon, PersonOutlineOutlinedIcon } from 'components/general/icons';
 import styles from 'components/layout/header/Header.module.scss';
 
-const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, className = '' }) => {
+type Props = {
+  isAuthenticated: boolean;
+  authorities?: string[];
+  isBusinessView?: boolean;
+  className?: string;
+};
+
+const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, className = '' }: Props) => {
   const { t } = useI18n();
   const logout = useLogout();
   const pathname = usePathname();
@@ -111,13 +117,6 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
       <div className={styles.shadow} />
     </div>
   );
-};
-
-Header.propTypes = {
-  isAuthenticated: PropTypes.bool,
-  authorities: PropTypes.arrayOf(PermissionShape),
-  isBusinessView: PropTypes.bool,
-  className: PropTypes.string,
 };
 
 export default Header;

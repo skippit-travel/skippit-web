@@ -1,12 +1,17 @@
 import Head from 'next/head';
-import PropTypes from 'prop-types';
+import { ReactElement } from 'react';
 import { useAuthenticated } from 'auth';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
 import AsideCms from 'components/layout/cms/AsideCms';
 import styles from 'components/layout/cms/LayoutCms.module.css';
 
-const LayoutCms = ({ title = 'Skippit', children }) => {
+type Props = {
+  title?: string;
+  children: string | ReactElement;
+};
+
+const LayoutCms = ({ title = 'Skippit', children }: Props) => {
   const { isAuthenticated, authorities } = useAuthenticated();
   return (
     <div className={styles.layout}>
@@ -25,11 +30,6 @@ const LayoutCms = ({ title = 'Skippit', children }) => {
       <Footer isAuthenticated={isAuthenticated} className={styles.footer} />
     </div>
   );
-};
-
-LayoutCms.propTypes = {
-  title: PropTypes.string,
-  children: PropTypes.oneOfType([PropTypes.element, PropTypes.string]).isRequired,
 };
 
 export default LayoutCms;

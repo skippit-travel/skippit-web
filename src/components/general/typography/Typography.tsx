@@ -1,6 +1,7 @@
-import PropTypes from 'prop-types';
+import { ReactNode, ElementType } from 'react';
 import { capitalize } from '@mui/material/utils';
 import MuiTypography from '@mui/material/Typography';
+import { Variant } from '@mui/material/styles/createTypography';
 import styles from 'components/general/typography/Typography.module.scss';
 
 const variantMapping = {
@@ -13,10 +14,32 @@ const variantMapping = {
   subtitle1: 'h3',
 };
 
-const Typography = ({ children, marked = false, variant, className, ...other }) => (
+type Props = {
+  marked?: 'center' | 'left';
+  variant?: Variant;
+  color?: 'inherit' | 'primary' | 'secondary' | 'success' | 'error' | 'info' | 'warning';
+  component?: ElementType,
+  gutterBottom?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+const Typography = ({
+  marked,
+  variant = 'body1',
+  className,
+  component,
+  gutterBottom,
+  children,
+  color,
+  ...other
+}: Props) => (
   <MuiTypography
     variant={variant}
     variantMapping={variantMapping}
+    color={color}
+    gutterBottom={gutterBottom}
+    component={component as ElementType}
     className={`${styles.typography} ${className}`}
     {...other}
   >
@@ -26,12 +49,5 @@ const Typography = ({ children, marked = false, variant, className, ...other }) 
     ) : null}
   </MuiTypography>
 );
-
-Typography.propTypes = {
-  children: PropTypes.node,
-  marked: PropTypes.oneOf([false, 'center', 'left']),
-  variant: PropTypes.string,
-  className: PropTypes.string
-};
 
 export default Typography;

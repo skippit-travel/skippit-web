@@ -1,6 +1,6 @@
 import { withAuth } from 'auth';
-import { Formik } from 'formik';
 import useI18n from 'i18n/useI18n';
+import { Form, Formik } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
@@ -8,7 +8,6 @@ import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { initializeTouched } from 'utils/listing-helpers';
 import useListing from 'components/layout/listing/useListing';
 import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
-import ListingFormSC from 'components/layout/listing/ListingFormSC';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
@@ -16,8 +15,9 @@ import CrewListingLicence from 'components/business/profile/CrewListingLicence';
 import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
+import styles from 'pages/listing/crew/[id]/SkipperListingPage.module.css';
 
-const BusinessProfileListingPage = () => {
+const SkipperListingPage = () => {
   const { t } = useI18n();
   const { id } = useRouter().query;
   const skipperId = Number(id);
@@ -51,7 +51,7 @@ const BusinessProfileListingPage = () => {
       enableReinitialize
     >
       {({ values, touched, setFieldValue }) => (
-        <ListingFormSC>
+        <Form className={styles.listingForm}>
           <LayoutListingWizard
             tabTitle={currentStep ? t(`listing.crew.title.${currentStep}`) : t('listing.crew.title')}
             headerTitle={currentStep ? t(steps[currentStep]?.label) : undefined}
@@ -87,10 +87,10 @@ const BusinessProfileListingPage = () => {
               />
             )}
           </LayoutListingWizard>
-        </ListingFormSC>
+        </Form>
       )}
     </Formik>
   );
 };
 
-export default withAuth(BusinessProfileListingPage);
+export default withAuth(SkipperListingPage);

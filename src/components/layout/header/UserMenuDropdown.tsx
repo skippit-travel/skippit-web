@@ -1,10 +1,9 @@
-import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
+import Permission from 'auth/Permission';
 import Link from 'components/general/link/Link';
+import { useState, SyntheticEvent } from 'react';
 import { Menu, MenuItem } from 'components/general/menu';
-import Permission, { PermissionShape } from 'auth/Permission';
 import {
   MenuIcon,
   SailingIcon,
@@ -16,10 +15,15 @@ import {
 } from 'components/general/icons';
 import styles from 'components/layout/header/UserMenuDropdown.module.css';
 
-const UserMenuDropdown = ({ authorities = [], onLogout }) => {
+type Props = {
+  authorities?: string[];
+  onLogout: () => void;
+};
+
+const UserMenuDropdown = ({ authorities = [], onLogout }: Props) => {
   const { t } = useI18n();
-  const [anchorEl, setAnchorEl] = useState(null);
-  const handleClick = event => setAnchorEl(event.currentTarget);
+  const [anchorEl, setAnchorEl] = useState<Element | null>(null);
+  const handleClick = (event: SyntheticEvent) => setAnchorEl(event.currentTarget);
   const handleClose = () => setAnchorEl(null);
   return (
     <>
@@ -86,11 +90,6 @@ const UserMenuDropdown = ({ authorities = [], onLogout }) => {
       </Menu>
     </>
   );
-};
-
-UserMenuDropdown.propTypes = {
-  authorities: PropTypes.arrayOf(PermissionShape),
-  onLogout: PropTypes.func.isRequired,
 };
 
 export default UserMenuDropdown;
