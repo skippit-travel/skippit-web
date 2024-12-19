@@ -1,0 +1,111 @@
+.profile {
+  width: 100%;
+}
+.header {
+  @media (min-width: $laptop) {
+    display: flex;
+    gap: var(--space-small);
+  }
+}
+.photo {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 44px;
+  @media (min-width: $laptop) {
+    width: 125px;
+    height: 125px;
+  }
+}
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+  padding: var(--space-small) var(--space-xxsmall);
+  @media (min-width: $laptop) {
+    padding: var(--space-xxsmall) 0;
+  }
+}
+.infoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.infoBottom {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+.infoBottomLeft {
+  
+}
+.infoBottomRight {
+  display: flex;
+  flex-direction: column;
+  justify-self: flex-end;
+}
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxxsmall);
+  margin-top: var(--space-xxxsmall);
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}
+.editLink {
+  margin-top: auto;
+  margin-left: auto;
+}
+.name {
+  & {
+    font-size: var(--font-size-xxlarge);
+  }
+}
+.bio {
+  line-height: 1.5;
+  word-break: break-word;
+}
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxlarge);
+  @media (min-width: $tablet) {
+    gap: 0;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+.detailsSection {
+  flex: 1 1 0;
+}
+.detailsSectionTitle {
+  margin-bottom: var(--space-xsmall);
+}
+.detailsSectionItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxxsmall);
+  margin-top: var(--space-xxxsmall);
+  &:not(:last-child) {
+    margin-bottom: var(--space-xxxsmall);
+  }
+}
+.downloadCV {
+  padding: var(--space-xsmall) var(--space-small) var(--space-xsmall) var(--space-xsmall);
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-xsmall);
+  text-decoration: none;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+  border-radius: var(--border-radius-small);
+  &:hover {
+    text-decoration: underline;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+.availabilityDesktop {
+  &:global(.isSticky) {
+    position: fixed;
+  }
+}

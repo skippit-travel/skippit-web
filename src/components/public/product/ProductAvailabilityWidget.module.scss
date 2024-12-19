@@ -1,0 +1,87 @@
+.container {
+  display: none;
+  background: white;
+  padding: var(--space-small);
+  border-radius: var(--border-radius-primary);
+  border: 1px solid var(--border-color-primary);
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+  @media (min-width: $desktop) {
+    display: block;
+    width: 370px;
+  }
+}
+.addDates {
+  display: block;
+  margin-bottom: var(--space-small);
+  color: var(--palette-primary-light);
+  font-style: italic;
+}
+.dateRangeInput {
+  :global(.MuiDateRangePickerDay-notSelectedDate) {
+    &:global(.Mui-disabled) {
+      text-decoration: line-through;
+    }
+    &:not(:global(.MuiDateRangePickerDay-dayInsideRangeInterval)) {
+      &:not(:global(.Mui-disabled)) {
+        &:after {
+          content: '';
+          width: 4px;
+          height: 4px;
+          background: green;
+          border-radius: 50%;
+          position: absolute;
+          bottom: 5px;
+          left: calc(50% - 2px);
+        }
+        &:hover {
+          &:after {
+            bottom: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+.guests {
+  width: 100%;
+  margin-top: var(--space-xsmall);
+}
+.notAvailable {
+  margin-top: var(--space-small);
+  font-weight: 600;
+  font-size: var(--font-size-large);
+}
+.offer {
+  margin-top: var(--space-small);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxsmall);
+}
+.offerItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-medium);
+}
+.offerTotal {
+  font-weight: 600;
+  font-size: var(--font-size-large);
+}
+.submitContainer {
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--space-small);
+}
+.noCharge {
+  text-align: center;
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}
+.submit {
+  width: 100%;
+  margin-top: var(--space-xxsmall);
+  &:global(.Mui-disabled) {
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+}

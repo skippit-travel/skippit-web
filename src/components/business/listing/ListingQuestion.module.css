@@ -1,0 +1,12 @@
+.title {
+  margin-bottom: var(--space-xxxsmall);
+  font-size: var(--font-size-xxxlarge);
+}
+.description {
+  display: block;
+  margin-bottom: var(--space-small);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}

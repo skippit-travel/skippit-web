@@ -1,0 +1,37 @@
+.container {
+  min-width: 150px;
+  max-width: 250px;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 20px);
+  background: white;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s cubic-bezier(0, 0, 0.2, 1);
+  opacity: 0;
+  transform: translatey(-10px);
+  overflow: hidden;
+  pointer-events: none;
+}
+.container.isOpen {
+  pointer-events: all;
+  transform: translatey(0);
+  opacity: 1;
+  overflow: visible;
+}
+.container:after {
+  position: absolute;
+  bottom: 100%;
+  right: 5px;
+  content: '';
+  height: 10px;
+  width: 10px;
+  background: white;
+  transform: rotate(45deg) translatey(60%);
+  box-shadow: -3px -3px 14px rgba(0, 0, 0, 0.15);
+  z-index: -1;
+}
+.menu {
+  padding: var(--space-small);
+  position: relative;
+  background: white;
+}

@@ -1,0 +1,13 @@
+.container {
+  position: relative;
+}
+.trigger {
+  display: inline-block;
+  font-size: 0;
+  cursor: pointer;
+}
+.menu {
+  top: calc(100% + 5px);
+  right: -2px;
+  z-index: 99;
+}

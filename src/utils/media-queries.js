@@ -1,6 +1,4 @@
-import { css } from 'styled-components';
-
-export class ScreenSize {
+class ScreenSize {
   static mobileSmall = new ScreenSize(320);
   static mobile = new ScreenSize(576);
   static tablet = new ScreenSize(768);
@@ -18,15 +16,4 @@ export class ScreenSize {
   }
 }
 
-// Iterate through the sizes and create a media template
-const media = Object.keys(ScreenSize)
-  .reduce((acc, key) => {
-    acc[key] = (...args) => css`
-        @media (min-width: ${ScreenSize[key].width}px) {
-          ${css(...args)}
-        }
-      `;
-    return acc;
-  }, {});
-
-export default media;
+export default ScreenSize;

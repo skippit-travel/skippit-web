@@ -60,6 +60,6 @@ export default function transformCrewListing(data, t, getIds = true) {
     areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))) ?? [],
     userPhoto: data.userPhoto,
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
-    company: transformCompanyDetails(data.company) ?? CompanyInitialValues,
+    company: data.company ? transformCompanyDetails(data.company) : CompanyInitialValues,
   };
 }

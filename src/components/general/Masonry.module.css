@@ -1,0 +1,20 @@
+.container {
+  height: 100%;
+  display: flex;
+  gap: 5px;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.item.forceHeight {
+  min-height: 0;
+  flex-grow: 1;
+}

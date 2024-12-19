@@ -1,6 +1,6 @@
 import { PureComponent } from 'react';
 import { loadingService } from 'components/general/loading/LoadingService';
-import { LoadingSC, EllipsisSC, EllipsisDotSC } from 'components/general/loading/loading-styled';
+import styles from 'components/general/loading/Loading.module.scss';
 
 class Loading extends PureComponent {
   constructor(props) {
@@ -37,14 +37,14 @@ class Loading extends PureComponent {
     const { isLoading, renderLoading } = this.state;
     if (!isLoading || !renderLoading) return null;
     return (
-      <LoadingSC>
-        <EllipsisSC>
-          <EllipsisDotSC />
-          <EllipsisDotSC />
-          <EllipsisDotSC />
-          <EllipsisDotSC />
-        </EllipsisSC>
-      </LoadingSC>
+      <div className={styles.loading}>
+        <div className={styles.ellipsis}>
+          <div className={styles.ellipsisDot} />
+          <div className={styles.ellipsisDot} />
+          <div className={styles.ellipsisDot} />
+          <div className={styles.ellipsisDot} />
+        </div>
+      </div>
     );
   }
 }

@@ -1,0 +1,25 @@
+.divider {
+  display: flex;
+  align-items: center;
+  margin-top: var(--space-medium);
+  margin-bottom: var(--space-medium);
+  &:before {
+    content: ' ';
+    width: 100%;
+    margin-right: 10px;
+    border-bottom: 1px solid var(--border-color-primary);
+  }
+  &:after {
+    content: ' ';
+    width: 100%;
+    margin-left: 10px;
+    border-bottom: 1px solid var(--border-color-primary);
+  }
+}
+.title {
+  text-align: center;
+  margin-top: var(--space-medium);
+}
+.companyPreview {
+  margin-top: var(--space-medium);
+}

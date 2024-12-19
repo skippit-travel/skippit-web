@@ -37,3 +37,7 @@ button {
 p {
   margin: 0;
 }
+
+.hide-overflow {
+  overflow: hidden;
+}

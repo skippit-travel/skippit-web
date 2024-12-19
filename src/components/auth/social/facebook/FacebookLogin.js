@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
-import { SocialButtonSC, SocialIconSC, SocialTextSC } from 'components/auth/social/social-styled';
+import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
 
 // eslint-disable-next-line
 const getIsMobile = () => {
@@ -39,17 +39,17 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
 
   if (!facebook) return null;
   return (
-    <SocialButtonSC onClick={onClick}>
-      <SocialIconSC
+    <SocialButton onClick={onClick}>
+      <SocialIcon
         width={25}
         height={25}
         src="/img/facebook.svg"
         alt="facebook"
       />
-      <SocialTextSC>
+      <SocialText>
         Continue with Facebook
-      </SocialTextSC>
-    </SocialButtonSC>
+      </SocialText>
+    </SocialButton>
   );
 };
 

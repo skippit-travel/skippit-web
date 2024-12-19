@@ -1,0 +1,10 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxxsmall);
+}
+.value {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--palette-primary-light);
+}

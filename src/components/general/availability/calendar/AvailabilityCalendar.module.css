@@ -1,0 +1,45 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  margin-bottom: var(--space-xsmall);
+}
+.header.isMobile {
+  align-items: stretch;
+  flex-direction: column;
+}
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+}
+.navigation.isMobile {
+  justify-content: space-between;
+}
+.navigationMonth {
+  width: 150px;
+  display: flex;
+  justify-content: center;
+}
+.navigationButton {
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+.navigationButton:hover {
+  background-color: #cadff6;
+}
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-small);
+}
+.actions.isMobile {
+  margin-left: 0;
+  justify-content: space-between;
+}
+.monthContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+}

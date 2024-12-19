@@ -1,15 +1,13 @@
 import { useState } from 'react';
-import useI18n from 'i18n/useI18n';
 import { useParams } from 'next/navigation';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
 import useUpload from 'hooks/file/useUpload';
+import { Backend, ajaxService } from 'actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
 
 const BusinessListingsSkippersPage = () => {
-  const { t } = useI18n();
   const { id } = useParams();
   const [editing, setEditing] = useState(undefined);
   const { onUpload, onDelete } = useUpload();
@@ -61,7 +59,6 @@ const BusinessListingsSkippersPage = () => {
         onTagsSubmit={onTagsSubmit}
         onPhoneSubmit={onPhoneSubmit}
         onBirthSubmit={onBirthSubmit}
-        t={t}
       />
     </LayoutDefault>
   );

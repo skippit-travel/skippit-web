@@ -1,0 +1,22 @@
+.socialButton {
+  width: 100%;
+  padding: var(--space-xxsmall);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  &:hover {
+    border: 1px solid rgba(0, 0, 0, 0.87);
+  }
+}
+.socialIcon {
+  width: 25px;
+  height: 25px;
+}
+.socialText {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-size-medium);
+  font-weight: 500;
+}

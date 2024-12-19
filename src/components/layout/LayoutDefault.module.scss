@@ -1,0 +1,56 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 56px;
+}
+.headerContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+}
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 auto;
+
+  &.fullHeight {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &:not(.fullWidth) {
+    max-width: var(--width-desktop);
+    padding: var(--space-large) var(--space-medium);
+    &.hideFooter {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    &:not(.fullWidth) {
+      padding: var(--space-medium) 0;
+      &.hideFooter {
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+    }
+  }
+
+  @media (min-width: $desktopLarge) {
+    &:not(.fullWidth) {
+      min-width: var(--width-desktopLarge);
+    }
+  }
+
+  @media (min-width: $desktopXLarge) {
+    &:not(.fullWidth) {
+      min-width: var(--width-desktopXLarge);
+    }
+  }
+}

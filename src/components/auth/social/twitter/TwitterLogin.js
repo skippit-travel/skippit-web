@@ -1,18 +1,18 @@
 import PropTypes from 'prop-types';
-import { SocialButtonSC, SocialIconSC, SocialTextSC } from 'components/auth/social/social-styled';
+import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
 
 const TwitterLogin = ({ onClick }) => (
-  <SocialButtonSC onClick={onClick}>
-    <SocialIconSC
+  <SocialButton onClick={onClick}>
+    <SocialIcon
       width={25}
       height={25}
       src="/img/twitter.svg"
       alt="twitter"
     />
-    <SocialTextSC>
+    <SocialText>
       Continue with Twitter
-    </SocialTextSC>
-  </SocialButtonSC>
+    </SocialText>
+  </SocialButton>
 );
 
 TwitterLogin.propTypes = {

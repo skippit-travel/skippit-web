@@ -1,0 +1,10 @@
+.next
+.yarn
+.github
+yarn.lock
+#.yarnrc.yml
+#eslint.config.mjs
+#jsconfig.json
+#next.config.js
+#tsconfig.json
+#server.js

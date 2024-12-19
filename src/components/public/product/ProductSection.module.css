@@ -1,0 +1,7 @@
+.section {
+  padding: 0 var(--space-xxsmall);
+}
+.title {
+  font-weight: 500;
+  margin-bottom: var(--space-small);
+}

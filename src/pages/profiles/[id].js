@@ -10,8 +10,9 @@ import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
 // import { Reviews } from 'components/review';
+import styles from 'pages/profiles/SkipperPage.module.scss';
 
-const ProfileAccountPage = () => {
+const SkipperPage = () => {
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
@@ -22,7 +23,8 @@ const ProfileAccountPage = () => {
 
   useEffect(() => {
     if (id) {
-      ajaxService.get(Backend.PRODUCT_CREW, id)
+      ajaxService
+        .get(Backend.PRODUCT_CREW, id)
         .then(res => setProfile(transformProfile(res.data)))
         .catch(err => setError(err.response.status));
       // ajaxService.get(Backend.REVIEWS, {profile:id})
@@ -38,10 +40,8 @@ const ProfileAccountPage = () => {
   }, [id, from, to, guests, router]);
 
   return (
-    <LayoutDefault>
-      {error === HttpResponseCode.NOT_FOUND && (
-        <NotFoundComponent />
-      )}
+    <LayoutDefault className={styles.skipperLayout}>
+      {error === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
       {!error && (
         <BusinessProfile
           profile={profile}
@@ -62,4 +62,4 @@ const ProfileAccountPage = () => {
   );
 };
 
-export default ProfileAccountPage;
+export default SkipperPage;

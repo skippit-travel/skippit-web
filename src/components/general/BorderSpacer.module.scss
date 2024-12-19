@@ -1,0 +1,14 @@
+.spacer {
+  height: 30px;
+  width: 1px;
+  align-self: center;
+  background-color: #DDDDDD;
+  &.hideOnMobile {
+    display: none;
+  }
+  @media (min-width: $desktop) {
+    &.hideOnMobile {
+      display: block;
+    }
+  }
+}

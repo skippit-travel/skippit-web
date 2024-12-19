@@ -1,0 +1,77 @@
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-small);
+  padding-top: 6px !important;
+  @media (min-width: $tablet) {
+    width: 600px;
+  }
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+}
+.selectField {
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+}
+.textInput {
+  display: flex;
+  flex-shrink: 0;
+  width: 100%;
+}
+.uploadContainer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-xxsmall);
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+  &.isDragActive {
+    border-width: 2px;
+    border-color: #1976d2;
+  }
+}
+.uploadImage {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 1px 0 rgba(0,0,0,0.5);
+}
+.uploadDescription {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--space-xxxsmall);
+}
+.uploadDescriptionTitle {
+  font-weight: 600;
+  font-size: var(--fons-size-medium);
+}
+.uploadDescriptionExtensions {
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}
+.uploadButton {
+  margin-left: auto;
+  padding: var(--space-xxsmall);
+  font-size: 0;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 50%;
+  cursor: pointer;
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.87);
+  }
+}
+.cancel {
+  margin-right: var(--space-small);
+}
+.submit {
+  &:global(.Mui-disabled) {
+    color: #FFF;
+    background-color: rgba(0, 0, 0, 0.12);
+  }
+}

@@ -1,0 +1,44 @@
+.container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-small);
+  padding: var(--space-xxsmall);
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+}
+.container.isDragActive {
+  border-width: 2px;
+  border-color: #1976d2;
+}
+.image {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 1px 0 rgba(0,0,0,0.5);
+}
+.description {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: var(--space-xxxsmall);
+}
+.descriptionTitle {
+  font-weight: 600;
+  font-size: var(--font-size-medium);
+}
+.descriptionExtensions {
+  color: var(--palette-primary-light);
+  font-size: var(--font-size-small);
+}
+.uploadButton {
+  margin-left: auto;
+  padding: var(--space-xxxsmall);
+  font-size: 0;
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.uploadButton:hover {
+  border-color: rgba(0, 0, 0, 0.87);
+}

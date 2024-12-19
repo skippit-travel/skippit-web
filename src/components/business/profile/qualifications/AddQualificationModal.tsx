@@ -1,0 +1,110 @@
+import Image from 'next/image';
+import { useState } from 'react';
+import useI18n from 'i18n/useI18n';
+import { useDropzone } from 'react-dropzone';
+import Button from 'components/general/button';
+import Modal from 'components/layout/modal/Modal';
+import DialogTitle from '@mui/material/DialogTitle';
+import DialogContent from '@mui/material/DialogContent';
+import { SelectInput, TextInput } from 'components/general/inputs';
+import { ClassOutlinedIcon, FileUploadOutlinedIcon } from 'components/general/icons';
+import styles from 'components/business/profile/qualifications/AddQualificationModal.module.scss';
+
+type Props = {
+  isOpen: boolean;
+  translationCode: string;
+  options: Array<any>;
+  onAddQualification: (values: any) => Promise<void>;
+  close: () => void;
+};
+
+const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualification, close }: Props) => {
+  const { t } = useI18n();
+  const [qualification, setQualification] = useState<string>('');
+  const [other, setOther] = useState('');
+  const [photo, setPhoto] = useState<File>();
+  const [blobUrl, setBlobUrl] = useState<string>();
+  const optionsLocal = [...options, { id: 'other', title: 'Other' }];
+
+  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+    noClick: true,
+    accept: {
+      'image/jpeg': ['.jpg', '.jpeg'],
+      'image/pjpeg': ['.pjpeg'],
+      'image/png': ['.png'],
+    },
+    onDrop: acceptedFiles => {
+      setPhoto(acceptedFiles[0]);
+      setBlobUrl(URL.createObjectURL(acceptedFiles[0]));
+    },
+  });
+
+  return (
+    <Modal open={isOpen} onClose={close}>
+      <DialogTitle>{t(`listing.crew.licence.${translationCode}.modal.title`)}</DialogTitle>
+      <DialogContent className={styles.container}>
+        <div className={styles.selectField}>
+          <SelectInput
+            name="qualification"
+            label={t(`listing.crew.licence.${translationCode}.modal.select`)}
+            options={optionsLocal}
+            labelProp="title"
+            valueProp="id"
+            value={qualification}
+            onChange={(sel: any) => setQualification(sel.target.value)}
+          />
+        </div>
+        {qualification === 'other' && (
+          <TextInput
+            name="other"
+            placeholder={t(`listing.crew.licence.${translationCode}.other`)}
+            label={t(`listing.crew.licence.${translationCode}.other`)}
+            variant="outlined"
+            value={other}
+            onChange={e => setOther(e.target.value)}
+            className={styles.textInput}
+          />
+        )}
+        <div {...getRootProps()} className={`${styles.uploadContainer} ${isDragActive ? styles.isDragActive : ''}`}>
+          <input {...getInputProps()} />
+          {blobUrl && <Image src={blobUrl} alt="qualification" width={50} height={50} className={styles.uploadImage} />}
+          {!blobUrl && <ClassOutlinedIcon fontSize="large" />}
+          <div className={styles.uploadDescription}>
+            <span className={styles.uploadDescriptionTitle}>{t(`listing.crew.licence.${translationCode}.modal.upload.description`)}</span>
+            <span className={styles.uploadDescriptionExtensions}>
+              {t(`listing.crew.licence.${translationCode}.modal.upload.extensions`)}
+            </span>
+          </div>
+          <button onClick={open} className={styles.uploadButton}>
+            <FileUploadOutlinedIcon fontSize="small" />
+            Upload
+          </button>
+        </div>
+        <div className={styles.buttons}>
+          <Button type="button" color="secondary" onClick={close} className={styles.cancel}>
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            color="primary"
+            variant="contained"
+            disabled={!qualification || !photo}
+            onClick={() => {
+              onAddQualification({
+                file: photo,
+                qualification: qualification !== 'other' ? qualification : undefined,
+                other: qualification === 'other' ? other : undefined,
+              });
+              close();
+            }}
+            className={styles.submit}
+          >
+            OK
+          </Button>
+        </div>
+      </DialogContent>
+    </Modal>
+  );
+};
+
+export default AddQualificationModal;

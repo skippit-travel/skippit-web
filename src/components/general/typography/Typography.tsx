@@ -1,7 +1,7 @@
-import { ReactNode, ElementType } from 'react';
+import { ElementType } from 'react';
 import { capitalize } from '@mui/material/utils';
 import MuiTypography from '@mui/material/Typography';
-import { Variant } from '@mui/material/styles/createTypography';
+import { TypographyProps } from '@mui/material/Typography/Typography';
 import styles from 'components/general/typography/Typography.module.scss';
 
 const variantMapping = {
@@ -14,15 +14,9 @@ const variantMapping = {
   subtitle1: 'h3',
 };
 
-type Props = {
+type Props = TypographyProps & {
   marked?: 'center' | 'left';
-  variant?: Variant;
-  color?: 'inherit' | 'primary' | 'secondary' | 'success' | 'error' | 'info' | 'warning';
-  component?: ElementType,
-  gutterBottom?: boolean;
-  className?: string;
-  children: ReactNode;
-};
+}
 
 const Typography = ({
   marked,

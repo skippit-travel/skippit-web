@@ -1,0 +1,6 @@
+.container {
+  width: 100%;
+  @media ( min-width: $tablet) {
+    width: 500px;
+  }
+}

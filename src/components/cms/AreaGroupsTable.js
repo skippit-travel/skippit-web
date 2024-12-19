@@ -1,16 +1,9 @@
-import PropTypes from 'prop-types';
-import cloneDeep from 'lodash/cloneDeep';
 import { STATUSES } from 'utils';
+import cloneDeep from 'lodash/cloneDeep';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
-import styled from 'styled-components';
-
-const SelectSC = styled(SelectInput)`
-  .MuiOutlinedInput-input {
-    padding: 2px 32px 2px 18px;
-  }
-`;
+import styles from 'components/cms/AreaGroupsTable.module.css';
 
 function doFilter(filter, row) {
   return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());
@@ -29,19 +22,18 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
     />
   );
   const renderStatuses = cellInfo => (
-    <SelectSC
+    <SelectInput
       name="status"
       valueProp="code"
       options={STATUSES}
       value={cellInfo.original.status}
-      onChange={
-        e => setAreaGroups(state => {
-          const stateNew = cloneDeep(state);
-          stateNew[cellInfo.index].edited = true;
-          stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
-          return stateNew;
-        })
-      }
+      onChange={e => setAreaGroups(state => {
+        const stateNew = cloneDeep(state);
+        stateNew[cellInfo.index].edited = true;
+        stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
+        return stateNew;
+      })}
+      className={styles.select}
     />
   );
 
@@ -81,13 +73,6 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
       ]}
     />
   );
-};
-
-AreaGroupsTable.propTypes = {
-  areaGroups: PropTypes.array.isRequired,
-  setAreaGroups: PropTypes.func.isRequired,
-  addRow: PropTypes.func.isRequired,
-  onSave: PropTypes.func.isRequired,
 };
 
 export default AreaGroupsTable;

@@ -1,0 +1,22 @@
+.container {
+  padding: var(--space-xsmall) var(--space-xxsmall);
+  border: 1px solid rgba(0, 0, 0, 0.23);
+  border-radius: 4px;
+}
+.section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  padding: 0 var(--space-xxsmall);
+  &:not(:last-child) {
+    margin-bottom: var(--space-xxsmall);
+    padding-bottom: var(--space-xxsmall);
+    border-bottom: 1px solid var(--border-color-primary);
+  }
+}
+.title {
+  && {
+    text-align: center;
+    margin-bottom: var(--space-xsmall);
+  }
+}

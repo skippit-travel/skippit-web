@@ -1,6 +1,7 @@
 import axios from 'axios';
 import Role from 'auth/Role';
 import { useState } from 'react';
+import useI18n from 'i18n/useI18n';
 import Backend from 'actions/Backend';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
@@ -11,6 +12,7 @@ import useSocialAuth from 'components/auth/social/useSocialAuth';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 
 export default function useRegister(roles) {
+  const { t } = useI18n();
   const router = useRouter();
   const createDraftSkipper = useCreateDraftSkipper();
   const [errors, setErrors] = useState(undefined);
@@ -44,9 +46,9 @@ export default function useRegister(roles) {
       })
       .catch(err => {
         if (err.response.status === HttpResponseCode.BAD_REQUEST) {
-          setErrors(err.response.data.validationErrors?.map(e => e.code));
+          setErrors(err.response.data.validationErrors?.map(e => t(e.code)));
         } else {
-          setErrors([`auth.register.${err.response.status}`]);
+          setErrors([t(`auth.register.${err.response.status}`)]);
         }
         setSubmitting(false);
       })
@@ -62,7 +64,7 @@ export default function useRegister(roles) {
         router.replace(getRedirect(router.query, ROUTES.HOME));
       }
     } catch (err) {
-      setErrors([err.response.status]);
+      setErrors([t(err.response.status)]);
     }
   }
 

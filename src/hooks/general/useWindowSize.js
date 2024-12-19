@@ -1,5 +1,5 @@
+import ScreenSize from 'utils/media-queries';
 import { useMemo, useState, useLayoutEffect } from 'react';
-import { ScreenSize } from 'utils/media-queries';
 
 export default function useWindowSize() {
   const [size, setSize] = useState([0, 0]);
@@ -31,6 +31,6 @@ export default function useWindowSize() {
     isMobile: !!screen?.check(ScreenSize.mobileSmall, ScreenSize.mobile),
     isTablet: !!screen?.check(ScreenSize.tablet),
     isDesktop: !!screen?.check(ScreenSize.laptop, ScreenSize.desktop, ScreenSize.desktopLarge, ScreenSize.desktopXLarge),
-  }
+  };
   // return size;
 }

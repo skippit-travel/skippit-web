@@ -1,0 +1,9 @@
+.select :global(.MuiOutlinedInput-input) {
+  padding: 2px 32px 2px 18px;
+}
+.checkbox :global(.MuiFormControl-root) {
+  justify-content: center;
+}
+.checkbox :global(.MuiFormControlLabel-root) {
+  margin: 0;
+}

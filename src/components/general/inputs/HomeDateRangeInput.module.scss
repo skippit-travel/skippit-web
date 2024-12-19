@@ -1,0 +1,36 @@
+.dateRangePicker {
+  gap: var(--space-xsmall);
+  @media (min-width: $desktop) {
+    padding-left: 1em;
+  }
+}
+:global(.MuiMultiInputDateRangeField-root) {
+  .separator {
+    margin: 0;
+  }
+}
+.textField {
+  &:global(.MuiFormControl-root) {
+    margin-left: 0;
+    background-color: #fff;
+  }
+  :global(.MuiFormLabel-filled) {
+    display: none;
+  }
+  :global(.MuiInputBase-root) {
+    background-color: #fff;
+  }
+  :global(.MuiInputBase-input) {
+    caret-color: transparent;
+  }
+  @media (min-width: $desktop) {
+    width: 100%;
+    :global(.MuiInputBase-input) {
+      background-color: #fff;
+      cursor: pointer;
+    }
+    :global(.MuiOutlinedInput-notchedOutline) {
+      border: 0;
+    }
+  }
+}

@@ -1,9 +1,9 @@
 import Head from 'next/head';
 import useI18n from 'i18n/useI18n';
 import routes from 'utils/vars/routes';
-import { useState, ReactNode } from 'react';
 import Button from 'components/general/button';
 import MenuIcon from '@mui/icons-material/Menu';
+import { useState, useEffect, ReactNode } from 'react';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import ListingNav from 'components/layout/listing/ListingNav';
 import { ListingSteps } from 'utils/helpers/listing/listing-types';
@@ -35,6 +35,14 @@ const LayoutListingWizard = ({
 }: Props) => {
   const { t } = useI18n();
   const [isAsideHidden, setIsAsideHidden] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.add('hide-overflow');
+    return () => {
+      document.body.classList.remove('hide-overflow');
+    };
+  }, []);
+
   return (
     <div className={`${styles.container} ${isAsideHidden ? 'isAsideHidden' : ''}`}>
       <Head>

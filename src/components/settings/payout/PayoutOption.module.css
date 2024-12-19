@@ -1,0 +1,9 @@
+.container {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+.delete {
+  padding: 0;
+  min-width: initial;
+}

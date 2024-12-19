@@ -6,7 +6,7 @@ import MessagesPage from 'components/messaging/MessagesPage';
 const ClientMessagesPage = () => {
   const { query } = useRouter();
   return (
-    <LayoutDefault fullwidth fullHeight hideFooter>
+    <LayoutDefault fullWidth fullHeight hideFooter>
       <MessagesPage conversationId={Number(query.id?.[0])} />
     </LayoutDefault>
   );

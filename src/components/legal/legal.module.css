@@ -1,0 +1,21 @@
+.sectionTitle {
+  margin-top: var(--space-medium);
+  color: var(--palette-primary-dark);
+  font-size: var(--font-size-medium);
+  font-weight: 600;
+}
+.sectionParagraph {
+  margin-top: var(--space-xsmall);
+  color: var(--palette-primary-main);
+  font-size: var(--font-size-medium);
+  line-height: 1.5;
+}
+.sectionUl {
+  margin-top: var(--space-xsmall);
+  margin-left: var(--space-small);
+}
+.sectionLi {
+  list-style: disc;
+  line-height: 1.5;
+  color: var(--palette-primary-main);
+}

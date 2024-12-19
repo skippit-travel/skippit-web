@@ -1,25 +1,9 @@
-import PropTypes from 'prop-types';
-import cloneDeep from 'lodash/cloneDeep';
 import { STATUSES } from 'utils';
+import cloneDeep from 'lodash/cloneDeep';
 import CmsTable from 'components/cms/table/CmsTable';
-import { CheckboxInput, SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
-import styled from 'styled-components';
-
-const SelectSC = styled(SelectInput)`
-  .MuiOutlinedInput-input {
-    padding: 2px 32px 2px 18px;
-  }
-`;
-
-const CheckboxInputSC = styled(CheckboxInput)`
-  .MuiFormControl-root {
-    justify-content: center;
-  }
-  .MuiFormControlLabel-root {
-    margin: 0;
-  }
-`;
+import { CheckboxInput, SelectInput } from 'components/general/inputs';
+import styles from 'components/cms/AreasTable.module.css';
 
 function doFilter(filter, row) {
   return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());
@@ -38,50 +22,47 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
     />
   );
   const renderAreaGroups = ({ original, index, column }) => (
-    <SelectSC
+    <SelectInput
       name="areaGroup"
       options={areaGroups}
       value={(original.areaGroup && original.areaGroup.id) || ''}
-      onChange={
-        e => setAreas(state => {
-          const stateNew = cloneDeep(state);
-          stateNew[index].edited = true;
-          stateNew[index][column.id] = { id: e.target.value };
-          return stateNew;
-        })
-      }
+      onChange={e => setAreas(state => {
+        const stateNew = cloneDeep(state);
+        stateNew[index].edited = true;
+        stateNew[index][column.id] = { id: e.target.value };
+        return stateNew;
+      })}
+      className={styles.select}
     />
   );
   const renderStatuses = cellInfo => (
-    <SelectSC
+    <SelectInput
       name="status"
       valueProp="code"
       options={STATUSES}
       value={cellInfo.original.status}
-      onChange={
-        e => setAreas(state => {
-          const stateNew = cloneDeep(state);
-          stateNew[cellInfo.index].edited = true;
-          stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
-          return stateNew;
-        })
-      }
+      onChange={e => setAreas(state => {
+        const stateNew = cloneDeep(state);
+        stateNew[cellInfo.index].edited = true;
+        stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
+        return stateNew;
+      })}
+      className={styles.select}
     />
   );
 
   const renderIsPort = cellInfo => (
-    <CheckboxInputSC
+    <CheckboxInput
       name="isPort"
       value={cellInfo.original.isPort ?? false}
       checked={cellInfo.original.isPort ?? false}
-      onChange={
-        e => setAreas(state => {
-          const stateNew = cloneDeep(state);
-          stateNew[cellInfo.index].edited = true;
-          stateNew[cellInfo.index][cellInfo.column.id] = !cellInfo.original.isPort;
-          return stateNew;
-        })
-      }
+      onChange={e => setAreas(state => {
+        const stateNew = cloneDeep(state);
+        stateNew[cellInfo.index].edited = true;
+        stateNew[cellInfo.index][cellInfo.column.id] = !cellInfo.original.isPort;
+        return stateNew;
+      })}
+      className={styles.checkbox}
     />
   );
 
@@ -151,14 +132,6 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       ]}
     />
   );
-};
-
-AreasTable.propTypes = {
-  areas: PropTypes.array.isRequired,
-  areaGroups: PropTypes.array.isRequired,
-  addRow: PropTypes.func.isRequired,
-  onSave: PropTypes.func.isRequired,
-  setAreas: PropTypes.func.isRequired,
 };
 
 export default AreasTable;

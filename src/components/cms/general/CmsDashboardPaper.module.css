@@ -1,0 +1,9 @@
+.container {
+  padding: var(--space-medium);
+  box-shadow: 0 0 2px 0 rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+.title {
+  font-weight: 500;
+  margin-bottom: var(--space-xxsmall);
+}

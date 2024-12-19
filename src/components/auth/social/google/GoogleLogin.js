@@ -1,18 +1,18 @@
 import PropTypes from 'prop-types';
-import { SocialButtonSC, SocialIconSC, SocialTextSC } from 'components/auth/social/social-styled';
+import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
 
 const GoogleLogin = ({ onClick }) => (
-  <SocialButtonSC onClick={onClick}>
-    <SocialIconSC
+  <SocialButton onClick={onClick}>
+    <SocialIcon
       width={25}
       height={25}
       src="/img/google.svg"
       alt="google"
     />
-    <SocialTextSC>
+    <SocialText>
       Continue with Google
-    </SocialTextSC>
-  </SocialButtonSC>
+    </SocialText>
+  </SocialButton>
 );
 
 GoogleLogin.propTypes = {

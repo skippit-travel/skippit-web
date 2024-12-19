@@ -248,6 +248,10 @@ export default {
   //
   // Auth
   //
+  // Sigh-up Modal
+  'SignUpModal.title': 'What kind of account do you want to create?',
+  'SignUpModal.user': 'User',
+  'SignUpModal.skipper': 'Skipper',
   // Register
   'auth.register.business.title': 'Become a Skipper',
   'auth.register.user.title': 'Sign Up',
@@ -265,7 +269,10 @@ export default {
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
   'auth.login.login': 'Login',
+  'auth.login.email.null': 'Please type your email',
+  'auth.login.password.null': 'Please choose a password',
   'auth.login.400': 'Invalid Credentials',
+  'SocialDivider.or': 'or',
   // Forgot
   'auth.forgot.title': 'Forgot Password',
   'auth.forgot.email': 'Email',

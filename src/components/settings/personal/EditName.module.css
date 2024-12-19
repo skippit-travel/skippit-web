@@ -1,0 +1,4 @@
+.textField:global(.MuiTextField-root) {
+  width: 100%;
+  margin-bottom: var(--space-small);
+}

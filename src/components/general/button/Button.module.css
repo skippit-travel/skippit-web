@@ -1,0 +1,9 @@
+.button {
+  text-transform: none;
+}
+.fullWidth {
+  width: 100%;
+}
+.primary {
+  background-color: var(--palette-primary-main)
+}

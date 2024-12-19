@@ -1,0 +1,8 @@
+.textField {
+  background-color: #fff;
+  width: 100%;
+  :global(.MuiInputBase-input) {
+    caret-color: transparent;
+    cursor: pointer;
+  }
+}

@@ -1,14 +1,16 @@
+import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import { Field, getIn } from 'formik';
 import { PasswordInput } from 'components/general/inputs';
 
 const FormikPassword = ({ field, form: { touched, errors }, ...props }) => {
+  const { t } = useI18n();
   const error = (getIn(touched, field.name) && getIn(errors, field.name));
   return (
     <PasswordInput
       {...field}
       {...props}
-      error={error}
+      error={error ? t(error) : undefined}
     />
   );
 };

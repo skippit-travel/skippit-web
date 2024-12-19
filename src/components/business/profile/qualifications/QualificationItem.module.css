@@ -1,0 +1,39 @@
+.qualificationItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-small);
+  margin: var(--space-small) 0;
+  padding: var(--space-xsmall);
+  background: #fff;
+  border-radius: max(0px,min(8px,((100vw - 4px) - 100%) * 9999)) / 8px;
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.2);
+}
+.uploadImage {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 0 1px 0 rgba(0,0,0,0.5);
+}
+.text {
+  flex: 1;
+}
+.closeIcon {
+  font-size: 14px;
+}
+.deleteItem {
+  margin: 0;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: none;
+  border: none;
+  outline: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.2);
+}
