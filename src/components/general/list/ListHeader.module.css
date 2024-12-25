@@ -4,7 +4,7 @@
   background: white;
   border-bottom: 2px solid #E4EAF3;
   color: #333;
-  font-size: var(--font-size-medium) ${props => props.theme.font.size.medium};
+  font-size: var(--font-size-medium) var(--font-size-medium);
   font-weight: 600;
 }
 .container.hasMenu {

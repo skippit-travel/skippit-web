@@ -2,14 +2,13 @@ import PropTypes from 'prop-types';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
 import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
 
-// eslint-disable-next-line
 const getIsMobile = () => {
   let isMobile = false;
   try {
     isMobile = !!(
-      (window.navigator && window.navigator.standalone)
-      || navigator.userAgent.match('CriOS')
-      || navigator.userAgent.match(/mobile/i)
+      (window.navigator && window.navigator.standalone) ||
+      navigator.userAgent.match('CriOS') ||
+      navigator.userAgent.match(/mobile/i)
     );
   } catch (ex) {
     // continue regardless of error
@@ -29,26 +28,22 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
     //     window.location.href = `//www.facebook.com/dialog/oauth${getParamsFromObject(params)}`;
     // }
     // else {
-    facebook.login(res => {
-      if (res.authResponse?.accessToken) {
-        onSuccess(res.authResponse.accessToken);
-      }
-    }, { scope });
+    facebook.login(
+      res => {
+        if (res.authResponse?.accessToken) {
+          onSuccess(res.authResponse.accessToken);
+        }
+      },
+      { scope }
+    );
     // }
   }
 
   if (!facebook) return null;
   return (
     <SocialButton onClick={onClick}>
-      <SocialIcon
-        width={25}
-        height={25}
-        src="/img/facebook.svg"
-        alt="facebook"
-      />
-      <SocialText>
-        Continue with Facebook
-      </SocialText>
+      <SocialIcon width={25} height={25} src="/img/facebook.svg" alt="facebook" />
+      <SocialText>Continue with Facebook</SocialText>
     </SocialButton>
   );
 };

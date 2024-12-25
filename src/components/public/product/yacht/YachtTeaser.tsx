@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Rating from 'components/general/Rating';
 import Link from 'components/general/link/Link';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
@@ -16,7 +17,7 @@ const YachtTeaser = ({ yacht, href, target = '_self' }: Props) => {
   return (
     <Link href={href} target={target} className={styles.container}>
       <div className={styles.photoContainer}>
-        <img alt={yacht?.name} src={yacht?.image?.thumbnail ?? userPlaceholder} className={styles.img} />
+        <Image width={200} height={200} alt={yacht?.name} src={yacht?.image?.thumbnail ?? userPlaceholder} className={styles.img} />
       </div>
       <div className={styles.info}>
         <div className={styles.infoTop}>

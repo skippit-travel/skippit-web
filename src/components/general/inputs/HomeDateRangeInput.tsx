@@ -18,7 +18,7 @@ type SeparatorProps = TypographyProps & {
   hideOnMobile?: boolean;
 };
 
-type Props = DateRangePickerProps<string | Date> & {
+type Props = DateRangePickerProps<Date> & {
   startName: string;
   endName: string;
   startLabel?: string;

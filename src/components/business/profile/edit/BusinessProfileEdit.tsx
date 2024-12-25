@@ -60,13 +60,11 @@ const BusinessProfileEdit = ({
       owner: profile.id,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
-    })
-      .forEach(p => p.then((res: any) => setGalleryPhotos(state => [...state, res.data])));
+    }).forEach(p => p.then((res: any) => setGalleryPhotos(state => [...state, res.data])));
   }
 
   function onDeleteImageLocal(id: number) {
-    return onDeleteImage(id)
-      .then(() => setGalleryPhotos(state => state.filter(image => image.id !== id)));
+    return onDeleteImage(id).then(() => setGalleryPhotos(state => state.filter(image => image.id !== id)));
   }
 
   return (
@@ -100,23 +98,17 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {
-          editing !== 'bio' && (
-            <Typography>{bio}</Typography>
-          )
-        }
-        {
-          editing === 'bio' && (
-            <TextInput
-              name="bio"
-              label={t('business.listing.profile.edit.bio')}
-              value={bio}
-              onChange={e => setBio(e.target.value)}
-              className={styles.bioField}
-              multiline
-            />
-          )
-        }
+        {editing !== 'bio' && <Typography>{bio}</Typography>}
+        {editing === 'bio' && (
+          <TextInput
+            name="bio"
+            label={t('business.listing.profile.edit.bio')}
+            value={bio}
+            onChange={e => setBio(e.target.value)}
+            className={styles.bioField}
+            multiline
+          />
+        )}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.languages')}
@@ -128,20 +120,10 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {
-          editing !== 'languages' && (
-            languages?.map(lang => lang.label).join(', ')
-          )
-        }
-        {
-          editing === 'languages' && (
-            <AutocompleteEdit
-              values={languages}
-              options={commons?.languages}
-              onChange={value => setLanguages(value)}
-            />
-          )
-        }
+        {editing !== 'languages' && languages?.map(lang => lang.label).join(', ')}
+        {editing === 'languages' && (
+          <AutocompleteEdit values={languages} options={commons?.languages} onChange={value => setLanguages(value)} />
+        )}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.workingAreas')}
@@ -153,21 +135,10 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {
-          editing !== 'workingAreas' && (
-            areaGroups?.map(areaGroup => areaGroup.label).join(', ')
-          )
-        }
-        {
-          editing === 'workingAreas' && (
-            <AutocompleteEdit
-              values={areaGroups}
-              options={commons.areaGroups}
-              enableAllOption
-              onChange={value => setAreaGroups(value)}
-            />
-          )
-        }
+        {editing !== 'workingAreas' && areaGroups?.map(areaGroup => areaGroup.label).join(', ')}
+        {editing === 'workingAreas' && (
+          <AutocompleteEdit values={areaGroups} options={commons.areaGroups} enableAllOption onChange={value => setAreaGroups(value)} />
+        )}
       </EditSection>
       {/*<EditSection*/}
       {/*  title={t('business.listing.profile.edit.tags')}*/}
@@ -205,29 +176,25 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {
-          editing !== 'phone' && (
-            <div className={styles.phoneField}>
-              <span>{`+${phone.dialCode}`}</span>
-              <span>{phone.rawValue}</span>
-            </div>
-          )
-        }
-        {
-          editing === 'phone' && (
-            <PhoneInput
-              name="phone"
-              value={phone.value}
-              onChange={(value: any, data: any) => {
-                setPhone({
-                  dialCode: data.dialCode,
-                  rawValue: value.slice(data.dialCode.length),
-                  value,
-                });
-              }}
-            />
-          )
-        }
+        {editing !== 'phone' && (
+          <div className={styles.phoneField}>
+            <span>{`+${phone.dialCode}`}</span>
+            <span>{phone.rawValue}</span>
+          </div>
+        )}
+        {editing === 'phone' && (
+          <PhoneInput
+            name="phone"
+            value={phone.value}
+            onChange={(value: any, data: any) => {
+              setPhone({
+                dialCode: data.dialCode,
+                rawValue: value.slice(data.dialCode.length),
+                value,
+              });
+            }}
+          />
+        )}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.birth')}
@@ -239,22 +206,16 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {
-          editing !== 'birth' && (
-            <span>{format(new Date((birthdate as string)), 'PP')}</span>
-          )
-        }
-        {
-          editing === 'birth' && (
-            <DatePickerInput
-              name="birthday"
-              value={birthdate}
-              openTo="year"
-              maxDate={getMaxAllowedBirth()}
-              onChange={value => setBirthdate(value as string)}
-            />
-          )
-        }
+        {editing !== 'birth' && !!birthdate && <span>{format(new Date(birthdate), 'PP')}</span>}
+        {editing === 'birth' && (
+          <DatePickerInput
+            name="birthday"
+            value={birthdate ? new Date(birthdate) : null}
+            openTo="year"
+            maxDate={getMaxAllowedBirth()}
+            onChange={value => value && setBirthdate(value.toString())}
+          />
+        )}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.licenceTypes')}
@@ -263,9 +224,7 @@ const BusinessProfileEdit = ({
         tip={t('business.listing.profile.edit.licenceTypes.tip')}
         disableEditing
       >
-        {
-          profile?.licenceTypes?.map(licenceType => t(licenceType)).join(', ')
-        }
+        {profile?.licenceTypes?.map(licenceType => t(licenceType)).join(', ')}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.qualifications')}
@@ -274,9 +233,7 @@ const BusinessProfileEdit = ({
         tip={t('business.listing.profile.edit.qualifications.tip')}
         disableEditing
       >
-        {
-          profile?.qualifications?.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')
-        }
+        {profile?.qualifications?.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')}
       </EditSection>
     </div>
   );

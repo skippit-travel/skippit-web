@@ -2,7 +2,7 @@ import dynamic from 'next/dynamic';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
-import { getDocUrl } from 'utils/media-utils';
+import { getDocUrl, getUserPlaceholderImage } from 'utils/media-utils';
 import Status from 'utils/vars/commons/Status';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
@@ -22,6 +22,7 @@ import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/ProductAvailabilityWidget';
 import ProductAvailabilityWidgetMobile from 'components/public/product/ProductAvailabilityWidgetMobile';
 import styles from 'components/public/product/crew/BusinessProfile.module.scss';
+import Image from 'next/image';
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 
@@ -39,6 +40,7 @@ type Props = {
 const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, offer, onBook }: Props) => {
   const { t } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
+  const userPhoto = profile?.user?.photo?.small ?? getUserPlaceholderImage();
 
   if (!profile) return null;
   return (
@@ -46,7 +48,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
       <ProductContainer>
         <ProductMain>
           <ProductSection className={styles.header}>
-            <img alt="" src={profile?.user?.photo?.small} className={styles.photo} />
+            <Image width={200} height={200} alt="" src={userPhoto} className={styles.photo} />
             <div className={styles.info}>
               <div className={styles.infoTop}>
                 <Typography variant="h1" className={styles.name}>

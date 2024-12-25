@@ -2,7 +2,7 @@ import { Field } from 'formik';
 import HomeDateRangeInput from 'components/general/inputs/HomeDateRangeInput';
 import { DateRangePickerProps } from '@mui/x-date-pickers-pro/DateRangePicker/DateRangePicker.types';
 
-type Props = DateRangePickerProps<string | Date> & {
+type Props = DateRangePickerProps<Date> & {
   startName: string;
   endName: string;
   field: any;

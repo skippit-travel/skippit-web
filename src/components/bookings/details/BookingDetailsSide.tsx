@@ -1,12 +1,13 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/Product';
-import Divider from 'components/general/Divider';
 import ScreenSize from 'utils/media-queries';
+import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
 import BookingDef from 'utils/shapes/BookingDef';
 import { format, getDateRangeExclusive } from 'utils/date';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from 'components/general/typography/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
@@ -14,7 +15,7 @@ import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfil
 import styles from 'components/bookings/details/BookingDetailsSide.module.css';
 
 type Props = {
-  product: SkipperTeaserDef;
+  product: SkipperTeaserDef | YachtTeaserDef;
   booking: BookingDef;
   bookingMeInfo: {
     isBusiness: boolean;
@@ -33,13 +34,13 @@ const BookingDetailsSide = ({ product, booking }: Props) => {
       )}
       {Product.SKIPPER === product.type && (
         <BusinessProfileTeaser
-          account={product}
+          account={product as SkipperTeaserDef}
           target="_blank"
           href={`${ROUTES.PROFILES}/${product.id}`}
           isSmall={screen?.width <= ScreenSize.desktopLarge.width}
         />
       )}
-      {Product.YACHT === product.type && <YachtTeaser yacht={product} href={getYachtHref(product.id)} target="_blank" />}
+      {Product.YACHT === product.type && <YachtTeaser yacht={product as YachtTeaserDef} href={getYachtHref(product.id)} target="_blank" />}
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>

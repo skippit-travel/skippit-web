@@ -31,6 +31,11 @@ const nextConfig = {
         hostname: 'stg.skippit.gr',
         pathname: '**',
       },
+      {
+        protocol: 'https',
+        hostname: 'ws.nausys.com',
+        pathname: '**',
+      },
     ],
   },
   sassOptions: {

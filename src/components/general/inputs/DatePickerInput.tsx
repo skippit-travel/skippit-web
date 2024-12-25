@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { DatePicker, DatePickerProps } from '@mui/x-date-pickers/DatePicker';
 import styles from 'components/general/inputs/DatePickerInput.module.css';
 
-type Props = DatePickerProps<string | Date> & {
+type Props = DatePickerProps<Date> & {
   error?: string;
   variant?: 'outlined' | 'standard' | 'filled';
 };
@@ -10,7 +10,7 @@ type Props = DatePickerProps<string | Date> & {
 const DatePickerInput = ({
   name,
   label = '',
-  value = '',
+  value = null,
   error,
   openTo,
   maxDate,

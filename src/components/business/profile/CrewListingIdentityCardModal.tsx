@@ -12,9 +12,9 @@ type Props = {
     front?: string;
     back?: string;
   };
-  updateErrors: (errors: object) => void;
+  updateErrors: (errors: any) => void;
   handleClose: () => void;
-  onSubmit: (values: object) => void;
+  onSubmit: (values: any) => void;
 };
 
 const CrewListingIdentityCardModal = ({ isOpen, errors, updateErrors, handleClose, onSubmit }: Props) => {

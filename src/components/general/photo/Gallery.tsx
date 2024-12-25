@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Lightbox from 'react-image-lightbox';
 import ScreenSize from 'utils/media-queries';
 import Masonry from 'components/general/Masonry';
@@ -45,7 +46,7 @@ const Gallery = ({ images }: Props) => {
       <Masonry columns={columns} forceHeight>
         {images.map((image, i) => (
           <button key={image.original} type="button" onClick={open(i)} className={styles.imageButton}>
-            <img width={200} alt="" src={image.medium} className={styles.image} />
+            <Image width={200} height={200} alt="" src={image.medium} className={styles.image} />
           </button>
         ))}
       </Masonry>

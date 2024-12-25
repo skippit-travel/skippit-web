@@ -1,6 +1,6 @@
 {
   "name": "skippit-next",
-  "version": "0.7.6-alpha2",
+  "version": "0.7.6",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -17,9 +17,9 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
-    "@mui/icons-material": "^6.2.1",
-    "@mui/material": "^6.2.1",
-    "@mui/styled-engine-sc": "^6.2.1",
+    "@mui/icons-material": "^6.3.0",
+    "@mui/material": "^6.3.0",
+    "@mui/styled-engine-sc": "^6.3.0",
     "@mui/x-data-grid": "^7.23.3",
     "@mui/x-date-pickers": "^7.23.3",
     "@mui/x-date-pickers-pro": "^7.23.3",
@@ -68,6 +68,7 @@
     "@storybook/react-webpack5": "^8.4.7",
     "@types/lodash": "^4.17.13",
     "@types/sockjs-client": "^1.5.4",
+    "@typescript-eslint/parser": "^8.18.2",
     "env-cmd": "^10.1.0",
     "eslint": "^9.17.0",
     "eslint-config-airbnb": "^19.0.4",
@@ -75,7 +76,7 @@
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react": "^7.37.3",
     "eslint-plugin-react-hooks": "^5.1.0",
     "eslint-plugin-storybook": "^0.11.1",
     "globals": "^15.14.0",

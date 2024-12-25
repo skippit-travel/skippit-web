@@ -15,17 +15,17 @@ import CrewListingIdentityCardModal from 'components/business/profile/CrewListin
 import styles from 'components/business/profile/CrewListingCompanyDetails.module.css';
 
 type Props = {
-  companies: CompanyDef[],
-  countries: CountryDef[],
-  onUploadLogo: (acceptedFiles: File[], rejectedFiles?: File[]) => Promise<void>,
-  onDeleteLogo: () => Promise<void>,
+  companies: CompanyDef[];
+  countries: CountryDef[];
+  onUploadLogo: (acceptedFiles: File[], rejectedFiles?: File[]) => Promise<void>;
+  onDeleteLogo: () => Promise<void>;
   identityCard: {
-    isIdentityCardModalOpen: boolean,
-    identityCardErrors: Object,
-    updateIdentityCardErrors: Function,
-    closeIdentityCardModal: Function,
-    onUploadIdentityCard: Function,
-  }
+    isIdentityCardModalOpen: boolean;
+    identityCardErrors: Object;
+    updateIdentityCardErrors: (errors: any) => void;
+    closeIdentityCardModal: () => void;
+    onUploadIdentityCard: (values: any) => void;
+  };
 };
 
 const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDeleteLogo, identityCard }: Props) => {
@@ -55,7 +55,14 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   return (
     <div>
       {selectActive && (
-        <SelectField name="company.id" label={t('listing.crew.company')} variant="outlined" options={companies} onChange={onCompanySelect} required />
+        <SelectField
+          name="company.id"
+          label={t('listing.crew.company')}
+          variant="outlined"
+          options={companies}
+          onChange={onCompanySelect}
+          required
+        />
       )}
       {dividerActive && <span className={styles.divider}>{t('listing.crew.company.or')}</span>}
       {!formActive && (
@@ -71,7 +78,11 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
           {t('listing.crew.company.new.button')}
         </Button>
       )}
-      {selectActive && isNew && <Typography variant="h4" className={styles.title}>{t('listing.crew.company.new.title')}</Typography>}
+      {selectActive && isNew && (
+        <Typography variant="h4" className={styles.title}>
+          {t('listing.crew.company.new.title')}
+        </Typography>
+      )}
       {formActive && <CompanyFormFields countries={countries} onUploadLogo={onUploadLogo} onDeleteLogo={onDeleteLogo} />}
       {previewActive && <CrewListingCompanyPreview company={transformCompanyDetails(selectedCompany)} className={styles.companyPreview} />}
       <CrewListingIdentityCardModal

@@ -1,10 +1,18 @@
-import PropTypes from 'prop-types';
+import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
+import { ImageDef } from 'utils/shapes/general/ImageShape';
 import { AddIcon, CloseIcon } from 'components/general/icons';
 import styles from 'components/general/photo/UploadGallery.module.css';
 
-const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) => {
+type Props = {
+  values: ImageDef[];
+  onUpload: (files: File[]) => void;
+  onDelete: (id: number) => void;
+  disableEditing?: boolean;
+};
+
+const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: Props) => {
   const { t } = useI18n();
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: {
@@ -18,7 +26,7 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) =
     <div className={styles.wrapper}>
       {values.map((photo, index) => (
         <div key={photo.id} className={styles.photo}>
-          <img alt={t('UploadGallery.alt', { index: index + 1 })} src={photo.small} className={styles.img} />
+          <Image width={200} height={200} alt={t('UploadGallery.alt', { index: index + 1 })} src={photo.small} className={styles.img} />
           {!disableEditing && (
             <button type="button" onClick={() => onDelete(photo.id)} className={styles.delete}>
               <CloseIcon className={styles.deleteIcon} />
@@ -35,13 +43,6 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }) =
       )}
     </div>
   );
-};
-
-UploadGallery.propTypes = {
-  values: PropTypes.array.isRequired,
-  onUpload: PropTypes.func.isRequired,
-  onDelete: PropTypes.func.isRequired,
-  disableEditing: PropTypes.bool,
 };
 
 export default UploadGallery;
