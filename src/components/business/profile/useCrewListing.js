@@ -7,7 +7,6 @@ import { transformErrors } from 'utils/listing-helpers';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
-import { transformImage } from 'utils/transform/transform-image';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import transformCommons from 'utils/transform/commons/transform-commons';
@@ -45,7 +44,7 @@ export default function useCrewListing(id, getIds = true) {
       onUpload({
         uploadType: UploadType.USER,
         files: acceptedFiles,
-      }).forEach(p => p.then(res => setFieldValue('userPhoto', transformImage(res.data))));
+      }).forEach(p => p.then(res => setFieldValue('userPhoto', res.data)));
     },
     [onUpload]
   );
