@@ -12,17 +12,10 @@ const BusinessRegisterPage = () => {
   const { errors, onSubmit, onFacebook, onTwitter, onGoogle } = useRegister(['role.user', 'role.business']);
   return (
     <LayoutDefault>
-      <AuthContainer title={t('auth.register.business.title')}>
-      <RegisterForm
-        errors={errors}
-        onSubmit={onSubmit}
-      />
-      <SocialDivider />
-      <SocialButtons
-        onFacebook={onFacebook}
-        onTwitter={onTwitter}
-        onGoogle={onGoogle}
-      />
+      <AuthContainer title={t('BusinessRegisterPage.title')}>
+        <RegisterForm errors={errors} onSubmit={onSubmit} />
+        <SocialDivider />
+        <SocialButtons onFacebook={onFacebook} onTwitter={onTwitter} onGoogle={onGoogle} />
       </AuthContainer>
     </LayoutDefault>
   );

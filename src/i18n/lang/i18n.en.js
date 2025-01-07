@@ -253,17 +253,27 @@ export default {
   'SignUpModal.user': 'User',
   'SignUpModal.skipper': 'Skipper',
   // Register
-  'auth.register.business.title': 'Become a Skipper',
-  'auth.register.user.title': 'Sign Up',
-  'auth.register.email': 'Email',
-  'auth.register.firstName': 'First name',
-  'auth.register.lastName': 'Last name',
-  'auth.register.password': 'Password',
-  'auth.register.passwordRepeat': 'Repeat password',
-  'auth.register.accept': 'Accept',
-  'auth.register.terms': 'terms and conditions',
-  'auth.register.register': 'Register',
-  'auth.register.409': 'There is already an account with this email',
+  'UserRegisterPage.title': 'Sign Up',
+  'BusinessRegisterPage.title': 'Become a Skipper',
+  // RegisterForm
+  'RegisterForm.email': 'Email',
+  'RegisterForm.email.required': 'Please type your email!',
+  'RegisterForm.email.invalid': 'Invalid email address!',
+  'RegisterForm.firstName': 'First name',
+  'RegisterForm.firstName.required': 'Please type your first name!',
+  'RegisterForm.lastName': 'Last name',
+  'RegisterForm.lastName.required': 'Please type your last name!',
+  'RegisterForm.password': 'Password',
+  'RegisterForm.password.required': 'Please choose a password!',
+  'RegisterForm.password.length': 'Password should be at least 8 characters',
+  'RegisterForm.passwordRepeat': 'Repeat password',
+  'RegisterForm.passwordRepeat.required': 'Please enter your password again!',
+  'RegisterForm.passwordRepeat.no.match': 'Passwords do not match',
+  'RegisterForm.accept': 'Accept',
+  'RegisterForm.terms': 'terms and conditions',
+  'RegisterForm.terms.required': 'Please accept terms and conditions',
+  'RegisterForm.register': 'Register',
+  'RegisterForm.409': 'There is already an account with this email',
   // Login
   'auth.login.title': 'Login',
   'auth.login.email': 'Email',
@@ -567,7 +577,8 @@ export default {
   'business.listing.profile.basics.phone.description':
     'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
   'business.listing.profile.basics.birth.title': 'Date of birth',
-  'business.listing.profile.basics.birth.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
+  'business.listing.profile.basics.birth.description':
+    'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
   'business.listing.profile.details.language.title': 'What languages do you speak?',
   'business.listing.profile.details.language.description':
     'Select all the languages you can speak from the list below. You do not have to be fluent as long as you can communicate with your customers.',
@@ -725,7 +736,8 @@ export default {
   'BookYachtPage.back': 'Back',
   'BookYachtPage.submit': 'Request to Book',
   'BookYachtPage.message.title': 'Send a message to the yacht owner',
-  'BookYachtPage.message.description': 'Ask the yacht owner questions and describe why you are visiting and if have any specifics for your trip.',
+  'BookYachtPage.message.description':
+    'Ask the yacht owner questions and describe why you are visiting and if have any specifics for your trip.',
   'BookYachtPage.message.placeholder': 'Hello, I am travelling to Greece with my friends and would love to visit Paros nd Naxos.',
   'BookYachtPage.cancellation.title': 'Cancellation policy',
 

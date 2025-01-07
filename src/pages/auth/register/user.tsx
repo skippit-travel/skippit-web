@@ -12,17 +12,10 @@ const UserRegisterPage = () => {
   const { errors, onSubmit, onFacebook, onTwitter, onGoogle } = useRegister(['role.user']);
   return (
     <LayoutDefault>
-      <AuthContainer title={t('auth.register.user.title')}>
-        <RegisterForm
-          errors={errors}
-          onSubmit={onSubmit}
-        />
+      <AuthContainer title={t('UserRegisterPage.title')}>
+        <RegisterForm errors={errors} onSubmit={onSubmit} />
         <SocialDivider />
-        <SocialButtons
-          onFacebook={onFacebook}
-          onTwitter={onTwitter}
-          onGoogle={onGoogle}
-        />
+        <SocialButtons onFacebook={onFacebook} onTwitter={onTwitter} onGoogle={onGoogle} />
       </AuthContainer>
     </LayoutDefault>
   );
