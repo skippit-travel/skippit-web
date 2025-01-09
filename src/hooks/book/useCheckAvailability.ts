@@ -1,20 +1,27 @@
-import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
+import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
+import { OfferDef } from 'utils/shapes/OfferShape';
 import transformOffer from 'utils/transform/booking/transform-offer';
 
-export default function useCheckAvailability(id) {
+type UseCheckAvailabilityReturn = {
+  availableDates: Date[];
+  offer: OfferDef | null | undefined;
+};
+
+export default function useCheckAvailability(id: number, from?: string, to?: string): UseCheckAvailabilityReturn {
   const router = useRouter();
-  const { from, to, guests } = router.query;
-  const [availableDates, setAvailableDates] = useState([]);
-  const [offer, setOffer] = useState(undefined);
+  const [availableDates, setAvailableDates] = useState<Date[]>([]);
+  const [offer, setOffer] = useState<OfferDef | null | undefined>(undefined);
 
   useEffect(() => {
     if (id) {
       ajaxService
         .get(Backend.AVAILABILITY, { product: id })
         .then(res => (Array.isArray(res.data) && !!res.data.length ? res.data : []))
-        .then(availableDates => setAvailableDates(availableDates?.map(date => new Date(date))?.sort((a, b) => new Date(a) - new Date(b))))
+        .then(availableDates =>
+          setAvailableDates(availableDates?.map(date => new Date(date))?.sort((a, b) => new Date(a).getTime() - new Date(b).getTime()))
+        )
         .catch(() => {});
     }
   }, [id]);
@@ -31,9 +38,6 @@ export default function useCheckAvailability(id) {
   }, [id, from, to, router]);
 
   return {
-    from,
-    to,
-    guests: guests ?? '1',
     availableDates,
     offer,
   };

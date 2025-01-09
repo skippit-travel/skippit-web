@@ -30,7 +30,7 @@ const OverviewOffer = ({ from, to, product, productHref, amount, commission, vat
         <BusinessProfileTeaser account={product as SkipperTeaserDef} href={productHref} target="_blank" isSmall />
       )}
       {Product.YACHT === product.type && (
-        <YachtTeaser yacht={product as YachtTeaserDef} href={getYachtHref(product.id, from, to)} target="_blank" />
+        <YachtTeaser yacht={product as YachtTeaserDef} href={getYachtHref(product.id, { from, to })} target="_blank" />
       )}
       <Divider className={styles.divider} />
       <Typography variant="h3" className={styles.title}>

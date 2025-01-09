@@ -1,4 +1,5 @@
 import { format } from 'utils/date';
+import Product from 'utils/vars/Product';
 import Sticky from 'components/general/Sticky';
 import Divider from 'components/general/Divider';
 import { PinIcon } from 'components/general/icons';
@@ -19,11 +20,11 @@ import styles from 'components/public/product/yacht/Yacht.module.css';
 
 type Props = {
   data: YachtDef;
-  from: string;
-  to: string;
-  guests: number
+  from?: string;
+  to?: string;
+  guests: number | '';
   availableDates: Date[];
-  offer: OfferDef;
+  offer?: OfferDef | null;
   onBook: () => void;
 };
 
@@ -42,7 +43,9 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
 
         <ProductSection>
           <div className={styles.nameSpecs}>
-            <Typography variant="h1" className={styles.name}>{data.name}</Typography>
+            <Typography variant="h1" className={styles.name}>
+              {data.name}
+            </Typography>
             {data.location && (
               <Typography variant="body2" component="span" className={styles.location}>
                 <PinIcon fontSize="small" />
@@ -69,7 +72,9 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
                     <h3 className={styles.equipmentCategoryTitle}>{cat.name}</h3>
                     <ul>
                       {cat.equipment.map(item => (
-                        <li key={item.id} className={styles.equipmentItem}>{item.name}</li>
+                        <li key={item.id} className={styles.equipmentItem}>
+                          {item.name}
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -187,26 +192,18 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
         <Sticky>
           {(isSticky: boolean) => (
             <ProductAvailabilityWidget
+              type={Product.YACHT}
               from={from}
               to={to}
               guests={guests}
               availableDates={availableDates}
               offer={offer}
-              requireApproval={true}
               onBook={onBook}
               className={`${styles.availabilityDesktop} ${styles.isSticky}`}
             />
           )}
         </Sticky>
-        <ProductAvailabilityWidgetMobile
-          id={data.id}
-          from={from}
-          to={to}
-          availableDates={availableDates}
-          offer={offer}
-          requireApproval={true}
-          onBook={onBook}
-        />
+        <ProductAvailabilityWidgetMobile id={data.id} from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
       </ProductAside>
     </ProductContainer>
   );

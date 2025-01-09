@@ -21,27 +21,27 @@ type Props = {
 const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall = false }: Props) => {
   const { t } = useI18n();
   return (
-    <Link href={href} target={target} className={`${styles.container} ${isSmall ? 'isSmall' : ''}`}>
-      <div className={`${styles.photoContainer} ${isSmall ? 'isSmall' : ''}`}>
+    <Link href={href} target={target} className={`${styles.container} ${isSmall ? styles.isSmall : ''}`}>
+      <div className={`${styles.photoContainer} ${isSmall ? styles.isSmall : ''}`}>
         <Image width={200} height={200} alt="profile" src={account?.user?.photo?.thumbnail ?? userPlaceholder} className={styles.img} />
       </div>
-      <div className={`${styles.info} ${isSmall ? 'isSmall' : ''}`}>
+      <div className={`${styles.info} ${isSmall ? styles.isSmall : ''}`}>
         <div className={styles.infoTop}>
           {account?.name && (
-            <Typography variant="h5" className={`${styles.infoHeading} ${isSmall ? 'isSmall' : ''}`}>
+            <Typography variant="h5" className={`${styles.infoHeading} ${isSmall ? styles.isSmall : ''}`}>
               {account.name}
             </Typography>
           )}
           {account.completedTrips && (
-            <div className={`${styles.infoItem} ${isSmall ? 'isSmall' : ''}`}>
+            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>
               {t('BusinessProfileTeaser.completedTrips', { smart_count: account.completedTrips })}
             </div>
           )}
           {!account.completedTrips && (
-            <div className={`${styles.infoItem} ${isSmall ? 'isSmall' : ''}`}>{t('BusinessProfileTeaser.newMember')}</div>
+            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>{t('BusinessProfileTeaser.newMember')}</div>
           )}
           {account?.insertedAt && (
-            <div className={`${styles.infoItem} ${isSmall ? 'isSmall' : ''}`}>
+            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>
               <span>{`${t('public.search.teaser.account.member.since')}:`}</span>
               <span>{format(new Date(account?.insertedAt), 'PP')}</span>
             </div>

@@ -11,15 +11,19 @@ import useSearchYachts from 'components/public/search/useSearchYachts';
 const SearchYachtsPage = () => {
   const { t } = useI18n();
   const params = useSearchParams();
+  const yachtParams = {
+    from: params.get('from') ?? undefined,
+    to: params.get('to') ?? undefined,
+    destination: params.get('destination') ?? undefined,
+    guests: params.get('guests') ?? undefined,
+  };
   const { results, pagination, loadMore } = useSearchYachts();
   return (
     <SearchLayout product={Product.YACHT}>
       {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}
       {!!results?.length && (
         <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
-          {results?.map(item => (
-            <YachtTeaser key={item.id} yacht={item} href={getYachtHref(item.id, params.get("from"), params.get("to"))} />
-          ))}
+          {results?.map(item => <YachtTeaser key={item.id} yacht={item} href={getYachtHref(item.id, yachtParams)} />)}
         </ResultsGrid>
       )}
     </SearchLayout>

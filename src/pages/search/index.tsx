@@ -11,6 +11,12 @@ import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfil
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();
   const params = useSearchParams();
+  const skipperParams = {
+    from: params.get('from') ?? undefined,
+    to: params.get('to') ?? undefined,
+    destination: params.get('destination') ?? undefined,
+    guests: params.get('guests') ?? undefined,
+  };
   const { results, pagination, loadMore } = useSearchCrew();
   return (
     <SearchLayout product={Product.SKIPPER}>
@@ -18,7 +24,7 @@ const SearchBusinessAccounts = () => {
       {!!results?.length && (
         <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
           {results?.map(item => (
-            <BusinessProfileTeaser key={item.id} account={item} offer={item.offer} href={getSkipperHref(item.id, params.get("from"), params.get("to"))} />
+            <BusinessProfileTeaser key={item.id} account={item} offer={item.offer} href={getSkipperHref(item.id, skipperParams)} />
           ))}
         </ResultsGrid>
       )}

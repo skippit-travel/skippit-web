@@ -1,8 +1,10 @@
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { ajaxService, Backend } from 'actions';
+import useBookParams from 'hooks/book/useBookParams';
 import { useState, useEffect, useCallback } from 'react';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
+import SkipperDef from 'utils/shapes/product/SkipperDef';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useCheckAvailability from 'hooks/book/useCheckAvailability';
@@ -17,9 +19,18 @@ const SkipperPage = () => {
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
   const [error, setError] = useState(undefined);
-  const [profile, setProfile] = useState(undefined);
+  const [profile, setProfile] = useState<SkipperDef | undefined>(undefined);
   // const [reviews, setReviews] = useState(undefined);
-  const { from, to, guests, availableDates, offer } = useCheckAvailability(id);
+  const { from, to, guests, departure } = useBookParams();
+  const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
+
+  const [locations, setLocations] = useState<{ label: string; value: number }[]>([]);
+
+  useEffect(() => {
+    ajaxService
+      .get(Backend.COMMONS_LOCATIONS)
+      .then(res => setLocations(res.data.map((location: any) => ({ label: location.name, value: location.id }))));
+  }, []);
 
   useEffect(() => {
     if (id) {
@@ -35,9 +46,9 @@ const SkipperPage = () => {
   const onBook = useCallback(() => {
     router.push({
       pathname: ROUTES.BOOK_SKIPPERS(id),
-      query: { from, to, guests },
+      query: { from, to, guests, departure },
     });
-  }, [id, from, to, guests, router]);
+  }, [id, from, to, guests, departure, router]);
 
   return (
     <LayoutDefault className={styles.skipperLayout}>
@@ -48,8 +59,10 @@ const SkipperPage = () => {
           meInfo={meInfo}
           from={from}
           to={to}
+          departure={departure}
           guests={guests}
           availableDates={availableDates}
+          locations={locations}
           offer={offer}
           onBook={onBook}
         />

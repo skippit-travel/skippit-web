@@ -5,6 +5,7 @@ import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import Select, { SelectProps } from '@mui/material/Select';
+import { SelectChangeEvent as MuiSelectChangeEvent } from '@mui/material';
 import styles from 'components/general/inputs/SelectInput.module.css';
 
 type Props = Omit<SelectProps<string | number | any[]>, 'error'> & {
@@ -18,6 +19,7 @@ type Props = Omit<SelectProps<string | number | any[]>, 'error'> & {
 };
 
 const SelectInput = ({
+  ref,
   id,
   name,
   label,
@@ -43,6 +45,7 @@ const SelectInput = ({
       onBlur={onBlur}
       onChange={onChange}
       multiple={multiple}
+      inputRef={ref}
       inputProps={{ id: id ?? name, name }}
       MenuProps={{
         PaperProps: { style: { maxHeight: 400 } },
@@ -60,7 +63,11 @@ const SelectInput = ({
               return (
                 <div className={styles.selected}>
                   {(selected as any[]).map((selectValue: any) => (
-                    <Chip key={selectValue} label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]} variant="outlined" />
+                    <Chip
+                      key={selectValue}
+                      label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
+                      variant="outlined"
+                    />
                   ))}
                 </div>
               );
@@ -79,3 +86,5 @@ const SelectInput = ({
 );
 
 export default SelectInput;
+
+export type SelectChangeEvent = MuiSelectChangeEvent<string | number | any[]>;

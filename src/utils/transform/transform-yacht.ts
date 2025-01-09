@@ -1,18 +1,19 @@
 import { groupBy, mapValues, omit } from 'lodash';
 import { transformBase } from 'utils/transform/commons/transform-base';
+import { YachtDef, YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 
-export function transformYachtTeaser(teaser) {
+export function transformYachtTeaser(teaser: any): YachtTeaserDef {
   return {
     id: teaser.id,
     type: teaser.type,
     name: teaser.name,
     image: teaser.image,
-    base: transformBase(teaser.base),
+    // base: transformBase(teaser.base),
     insertedAt: teaser.insertedAt,
   };
 }
 
-export function transformYacht(yacht) {
+export function transformYacht(yacht: YachtDef): YachtDef {
   // TODO: check if we can fetch the equipment grouped in categories from backend
   const grouped = mapValues(groupBy(yacht.equipment, 'equipmentCategory.name'), clist => clist.map(eq => omit(eq, 'equipmentCategory')));
 

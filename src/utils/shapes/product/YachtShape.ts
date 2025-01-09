@@ -14,8 +14,8 @@ const EquipmentShape = PropTypes.shape({
 });
 
 export type EquipmentDef = {
-  id: number;
-  name: string;
+  id?: number;
+  name?: string;
 };
 
 const EquipmentCategoryShape = PropTypes.shape({
@@ -25,7 +25,7 @@ const EquipmentCategoryShape = PropTypes.shape({
 });
 
 type EquipmentCategoryDef = {
-  id: number;
+  id?: number;
   name: string;
   equipment: EquipmentDef[];
 };
@@ -121,10 +121,11 @@ export const SteeringTypeShape = PropTypes.shape({
 
 export type YachtTeaserDef = {
   id: number;
-  status: Status;
+  status?: Status;
   type: Product;
   name: string;
   image: ImageDef;
+  insertedAt?: string;
 };
 
 export const YachtShape = PropTypes.shape({

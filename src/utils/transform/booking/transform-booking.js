@@ -19,6 +19,7 @@ export function transformBooking(booking) {
 
 export function transformBookSkipperOverview(overview) {
   return {
+    requestParams: overview.requestParams,
     product: transformProfileTeaser(overview.product),
     offer: transformOffer(overview.offer),
     cancellation: overview.cancellation,
@@ -29,6 +30,7 @@ export function transformBookSkipperOverview(overview) {
 
 export function transformBookYachtOverview(overview) {
   return {
+    requestParams: overview.requestParams,
     product: transformYachtTeaser(overview.product),
     offer: transformOffer(overview.offer),
     cancellation: overview.cancellation,

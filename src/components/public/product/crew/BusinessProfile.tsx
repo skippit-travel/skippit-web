@@ -1,8 +1,9 @@
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
-import { getDocUrl, getUserPlaceholderImage } from 'utils/media-utils';
+import Product from 'utils/vars/Product';
 import Status from 'utils/vars/commons/Status';
 import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
@@ -17,27 +18,29 @@ import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import Typography from 'components/general/typography/Typography';
 import ProductSection from 'components/public/product/ProductSection';
+import { getDocUrl, getUserPlaceholderImage } from 'utils/media-utils';
 import ProductContainer from 'components/public/product/ProductContainer';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/ProductAvailabilityWidget';
 import ProductAvailabilityWidgetMobile from 'components/public/product/ProductAvailabilityWidgetMobile';
 import styles from 'components/public/product/crew/BusinessProfile.module.scss';
-import Image from 'next/image';
 
 const Gallery = dynamic(import('components/general/photo/Gallery'));
 
 type Props = {
-  profile: SkipperDef;
-  meInfo: MeInfoDef;
-  from: string;
-  to: string;
-  guests: number;
+  profile?: SkipperDef;
+  meInfo?: MeInfoDef;
+  from?: string;
+  to?: string;
+  departure: number | '';
+  guests: number | '';
   availableDates: Array<Date>;
-  offer: OfferDef;
+  locations: { label: string; value: number }[];
+  offer?: OfferDef | null;
   onBook: (offer?: OfferDef) => void;
 };
 
-const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, offer, onBook }: Props) => {
+const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
   const { t } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
   const userPhoto = profile?.user?.photo?.small ?? getUserPlaceholderImage();
@@ -190,10 +193,13 @@ const BusinessProfile = ({ profile, meInfo, from, to, guests, availableDates, of
           <Sticky offset={0}>
             {(isSticky: boolean) => (
               <ProductAvailabilityWidget
+                type={Product.SKIPPER}
                 from={from}
                 to={to}
+                departure={departure}
                 guests={guests}
                 availableDates={availableDates}
+                locations={locations}
                 offer={offer}
                 meInfo={meInfo}
                 onBook={onBook}

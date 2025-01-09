@@ -1,17 +1,20 @@
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
+import useBookParams from 'hooks/book/useBookParams';
 import { useState, useEffect, useCallback } from 'react';
 import Yacht from 'components/public/product/yacht/Yacht';
+import { YachtDef } from 'utils/shapes/product/YachtShape';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { transformYacht } from 'utils/transform/transform-yacht';
 import useCheckAvailability from 'hooks/book/useCheckAvailability';
 
 const BoatPage = () => {
-  const [data, setData] = useState(null);
   const router = useRouter();
   const { id } = router.query;
-  const { from, to, availableDates, offer } = useCheckAvailability(router.query.id);
+  const { from, to, guests } = useBookParams();
+  const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
+  const [data, setData] = useState<YachtDef | null>(null);
 
   useEffect(() => {
     if (id) {
@@ -21,15 +24,15 @@ const BoatPage = () => {
 
   const onBook = useCallback(() => {
     router.push({
-      pathname: ROUTES.BOOK_YACHTS(router.query.id),
-      query: router.query,
+      pathname: ROUTES.BOOK_YACHTS(id),
+      query: { from, to, guests },
     });
-  }, [router]);
+  }, [id, from, to, guests, router]);
 
   if (!data) return null;
   return (
     <LayoutDefault>
-      <Yacht data={data} from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
+      <Yacht data={data} from={from} to={to} guests={guests} availableDates={availableDates} offer={offer} onBook={onBook} />
     </LayoutDefault>
   );
 };

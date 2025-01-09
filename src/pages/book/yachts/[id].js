@@ -41,6 +41,7 @@ const BookYachtPage = () => {
           product: router.query.id,
           from: router.query.from,
           to: router.query.to,
+          guests: router.query.guests,
         })
         .then(res => setOverview(transformBookYachtOverview(res.data)));
     }
@@ -71,22 +72,22 @@ const BookYachtPage = () => {
       <div className={styles.container}>
         <div className={styles.content}>
           <BookSkipperSection title={t('BookYachtPage.details.title')}>
-            {router.query.from && (
+            {overview.requestParams?.from && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.checkIn')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
+                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.from), 'dd MMMM')} 15:30`}</span>
               </div>
             )}
-            {router.query.to && (
+            {overview.requestParams?.to && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.checkOut')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
+                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.to), 'dd MMMM')} 17:30`}</span>
               </div>
             )}
-            {router.query.guests && (
+            {overview.requestParams?.guests && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.guests')}</span>
-                <span className={styles.detailItemValue}>{router.query.guests}</span>
+                <span className={styles.detailItemValue}>{overview.requestParams.guests}</span>
               </div>
             )}
           </BookSkipperSection>

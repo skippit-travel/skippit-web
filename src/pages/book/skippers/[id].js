@@ -41,6 +41,8 @@ const BookSkipperPage = () => {
           product: router.query.id,
           from: router.query.from,
           to: router.query.to,
+          guests: router.query.guests,
+          departure: router.query.departure,
         })
         .then(res => setOverview(transformBookSkipperOverview(res.data)));
     }
@@ -56,6 +58,7 @@ const BookSkipperPage = () => {
         from: router.query.from,
         to: router.query.to,
         guests: router.query.guests,
+        departure: router.query.departure,
         message,
       })
       .then(res => {
@@ -71,22 +74,28 @@ const BookSkipperPage = () => {
       <div className={styles.container}>
         <div className={styles.content}>
           <BookSkipperSection title={t('BookSkipperPage.details.title')}>
-            {router.query.from && (
+            {overview.requestParams?.from && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(router.query.from), 'dd MMMM')} 15:30`}</span>
+                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.from), 'dd MMMM')} 15:30`}</span>
               </div>
             )}
-            {router.query.to && (
+            {overview.requestParams?.to && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkOut')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(router.query.to), 'dd MMMM')} 17:30`}</span>
+                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.to), 'dd MMMM')} 17:30`}</span>
               </div>
             )}
-            {router.query.guests && (
+            {overview.requestParams?.departure && (
+              <div className={styles.detailItem}>
+                <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.departure')}</span>
+                <span className={styles.detailItemValue}>{overview.requestParams.departure?.name}</span>
+              </div>
+            )}
+            {overview.requestParams?.guests && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.guests')}</span>
-                <span className={styles.detailItemValue}>{router.query.guests}</span>
+                <span className={styles.detailItemValue}>{overview.requestParams.guests}</span>
               </div>
             )}
           </BookSkipperSection>

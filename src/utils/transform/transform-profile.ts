@@ -1,8 +1,9 @@
 import { transformUser } from 'utils/transform/transform-user';
 import transformOffer from 'utils/transform/booking/transform-offer';
+import SkipperDef, { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
-export function transformProfileTeaser(teaser) {
+export function transformProfileTeaser(teaser: any): SkipperTeaserDef {
   return {
     id: teaser.id,
     type: teaser.type,
@@ -15,8 +16,8 @@ export function transformProfileTeaser(teaser) {
   };
 }
 
-export function transformProfile(profile) {
-  const transformation = {
+export function transformProfile(profile: any): SkipperDef {
+  return {
     id: profile.id,
     type: profile.type,
     status: profile.status,
@@ -29,13 +30,9 @@ export function transformProfile(profile) {
     areaGroups: profile.areaGroups,
     licenceTypes: profile.licenceTypes,
     galleryPhotos: profile.galleryPhotos,
-    // galleryPhotos: transformImages(profile.galleryPhotos),
+    cv: profile.cv,
     user: transformUser(profile.user),
     completedTrips: profile.completedTrips,
-    requireApproval: profile.requireApproval,
+    qualifications: profile.qualifications?.length ? transformQualificationAssocs(profile.qualifications) : undefined,
   };
-  if (profile.qualifications?.length) {
-    transformation.qualifications = transformQualificationAssocs(profile.qualifications);
-  }
-  return transformation;
 }

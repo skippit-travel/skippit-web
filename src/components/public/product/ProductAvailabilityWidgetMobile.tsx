@@ -39,12 +39,11 @@ type Props = {
   from?: string;
   to?: string;
   availableDates: Date[];
-  offer?: OfferDef;
+  offer?: OfferDef | null;
   meInfo?: MeInfoDef;
-  requireApproval?: boolean;
   onBook: Function;
 };
-const ProductAvailabilityWidgetMobile = ({ id, from, to, availableDates, offer, meInfo, requireApproval, onBook }: Props) => {
+const ProductAvailabilityWidgetMobile = ({ id, from, to, availableDates, offer, meInfo, onBook }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
@@ -93,14 +92,7 @@ const ProductAvailabilityWidgetMobile = ({ id, from, to, availableDates, offer, 
           },
         }}
       />
-      <Button
-        type="button"
-        color="primary"
-        variant="contained"
-        onClick={onBookLocal}
-        disabled={!isBookEnabled}
-        className={styles.submit}
-      >
+      <Button type="button" color="primary" variant="contained" onClick={onBookLocal} disabled={!isBookEnabled} className={styles.submit}>
         {t('BusinessProfileCheckAvailabilityMobile.request')}
       </Button>
     </div>
