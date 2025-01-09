@@ -12,7 +12,7 @@ const userPlaceholder = '/img/user-placeholder-160.png';
 
 type Props = {
   account: SkipperTeaserDef;
-  offer?: OfferDef;
+  offer?: OfferDef | null;
   href: string;
   target?: string;
   isSmall?: boolean;

@@ -17,10 +17,10 @@ export type SkipperTeaserDef = {
   id: number;
   type: string;
   name: string;
-  // status: Status;
+  status?: Status;
   types: AccountType[];
   user: UserDef;
-  // userPhoto: ImageDef;
+  userPhoto?: ImageDef; // TODO: possibly remove that and use 'user' prop
   rating?: RatingDef;
   offer: OfferDef | null;
   completedTrips: number;
