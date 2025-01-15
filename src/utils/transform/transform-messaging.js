@@ -16,10 +16,10 @@ export function transformConversation(conversation, meId) {
   if (conversation.lastMessage) {
     transformed.lastMessage = {
       ...transformMessage(conversation.lastMessage),
-        timestamp: isToday(new Date(conversation.lastMessage.insertedAt))
-          ? format(new Date(conversation.lastMessage.insertedAt), 'HH:mm')
-          : format(new Date(conversation.lastMessage.insertedAt), 'dd/MM/yyyy')
-    }
+      timestamp: isToday(new Date(conversation.lastMessage.insertedAt))
+        ? format(new Date(conversation.lastMessage.insertedAt), 'HH:mm')
+        : format(new Date(conversation.lastMessage.insertedAt), 'dd/MM/yyyy'),
+    };
   }
 
   return transformed;
@@ -34,7 +34,7 @@ export function transformMessage(message) {
   if (!message) return null;
   return {
     ...message,
-    sender: transformUser(message.sender, false),
+    sender: message.sender && transformUser(message.sender, false),
   };
 }
 
