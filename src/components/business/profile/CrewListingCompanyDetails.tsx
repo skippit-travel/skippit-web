@@ -21,10 +21,10 @@ type Props = {
   onDeleteLogo: () => Promise<void>;
   identityCard: {
     isIdentityCardModalOpen: boolean;
-    identityCardErrors: Object;
+    identityCardErrors: any;
     updateIdentityCardErrors: (errors: any) => void;
     closeIdentityCardModal: () => void;
-    onUploadIdentityCard: (values: any) => void;
+    onUploadIdentityCard: (values: any) => Promise<undefined | boolean | void>;
   };
 };
 

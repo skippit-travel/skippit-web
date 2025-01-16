@@ -1,5 +1,4 @@
 import useI18n from 'i18n/useI18n';
-import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
@@ -10,7 +9,7 @@ import { extractExif, getFormData } from 'utils/media-utils';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
 import { useRef, useState, useEffect, useCallback } from 'react';
 import transformCommons from 'utils/transform/commons/transform-commons';
-import { CrewInitialValues, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
+import { CrewInitialValues, getSkipperListingLastStep, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
 
 function transformListingErrors(errors, product) {
@@ -160,7 +159,7 @@ export default function useCrewListing(id, getIds = true) {
 
       return ajaxService
         .post(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), formData, config)
-        .then(() => router.push(ROUTES.BUSINESS_LISTINGS))
+        .then(() => router.push(getSkipperListingLastStep(id).next))
         .catch(err => {
           if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
             setErrors(transformErrors(err.response.data, 'crew'));

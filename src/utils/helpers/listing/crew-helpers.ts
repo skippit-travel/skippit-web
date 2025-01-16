@@ -4,7 +4,17 @@ import { parsePhoneNumber } from 'awesome-phonenumber';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 
-export function getSkipperListingSteps(id) {
+type STEP_DEF = {
+  order: number;
+  label: string;
+  path: string;
+  back?: string;
+  next?: string;
+  isFirst?: boolean;
+  isLast?: boolean;
+};
+
+export function getSkipperListingSteps(id: number) {
   return {
     [CrewStep.STEP_1]: {
       order: 1,
@@ -33,13 +43,18 @@ export function getSkipperListingSteps(id) {
       label: 'listing.crew.aside.company',
       path: ROUTES.LISTING_CREW_COMPANY(id),
       back: ROUTES.LISTING_CREW_LICENCE(id),
-      next: ROUTES.BUSINESS_LISTINGS,
+      // next: ROUTES.BUSINESS_LISTINGS,
+      next: ROUTES.LISTING_CREW_AVAILABILITY(id),
       isLast: true,
     },
   };
 }
 
-export const getSkipperListingUrl = id => Object.values(getSkipperListingSteps(id)).filter(step => step.isFirst)[0].path;
+export const getSkipperListingUrl = (id: number): string =>
+  Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isFirst)[0].path;
+
+export const getSkipperListingLastStep = (id: number): STEP_DEF =>
+  Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isLast)[0];
 
 export const CrewInitialValues = {
   id: undefined,
@@ -71,10 +86,10 @@ export const CrewInitialValues = {
   company: CompanyEmpty,
 };
 
-export function getValidate(step) {
+export function getValidate(step: CrewStep) {
   if (CrewStep.STEP_1 === step) {
-    return values => {
-      const errors = {};
+    return (values: any) => {
+      const errors: any = {};
       if (!values.firstName) errors['firstName'] = 'listing.crew.STEP_1.firstName.null';
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
       if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
@@ -90,8 +105,8 @@ export function getValidate(step) {
     };
   }
   if (CrewStep.STEP_2 === step) {
-    return values => {
-      const errors = {};
+    return (values: any) => {
+      const errors: any = {};
       if (!values.userPhoto?.id) errors['userPhoto'] = 'listing.crew.STEP_2.userPhoto.null';
       if (!values.bio) errors['bio'] = 'listing.crew.STEP_2.bio.null';
       if (!values.galleryPhotos?.length) errors['galleryPhotos'] = 'listing.crew.STEP_2.galleryPhotos.null';
@@ -101,16 +116,16 @@ export function getValidate(step) {
     };
   }
   if (CrewStep.STEP_3 === step) {
-    return values => {
-      const errors = {};
+    return (values: any) => {
+      const errors: any = {};
       if (!values.licenceTypes?.length) errors['licenceTypes'] = 'listing.crew.STEP_3.licenceTypes.null';
       if (!values.qualifications?.length) errors['qualifications'] = 'listing.crew.STEP_3.qualifications.null';
       return errors;
     };
   }
   if (CrewStep.STEP_4 === step) {
-    return values => {
-      const errors = { company: {} };
+    return (values: any) => {
+      const errors: any = { company: {} };
       if (!values.company.registeredName) errors['company']['registeredName'] = 'listing.crew.STEP_4.company.registeredName.null';
       if (!values.company.brandName) errors['company']['brandName'] = 'listing.crew.STEP_4.company.brandName.null';
       if (!values.company.country?.id) errors['company']['country'] = 'listing.crew.STEP_4.company.country.null';
@@ -132,23 +147,23 @@ export function getValidate(step) {
   }
 }
 
-export function transformValues(values) {
+export function transformValues(values: any) {
   return {
     ...values,
-    qualifications: values.qualifications?.map(assoc => ({
+    qualifications: values.qualifications?.map((assoc: any) => ({
       id: assoc.id,
       other: assoc.other,
       qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
     })),
-    languages: values.languages?.map(id => ({ id })),
-    areaGroups: values.areaGroups?.map(id => ({ id })),
-    tags: values.tags?.map(id => ({ id })),
+    languages: values.languages?.map((id: number) => ({ id })),
+    areaGroups: values.areaGroups?.map((id: number) => ({ id })),
+    tags: values.tags?.map((id: number) => ({ id })),
     company: CrewStep.STEP_4 === values.step ? values.company : undefined,
   };
 }
 
-export function validateIdentityCard(values) {
-  const errors = {};
+export function validateIdentityCard(values: any) {
+  const errors: any = {};
   if (!values.front) errors.front = 'listing.crew.identity.card.front.required';
   if (!values.back) errors.back = 'listing.crew.identity.card.back.required';
   return errors;

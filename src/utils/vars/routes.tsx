@@ -1,6 +1,10 @@
 import Product from './Product';
 
-const ROUTES: { [K: string]: any } = {
+type ROUTES_DEF = {
+  [K: string]: any;
+};
+
+const ROUTES: ROUTES_DEF = {
   HOME: '/',
   AUTH_LOGIN: '/auth/login',
   AUTH_FORGOT: '/auth/forgot',
