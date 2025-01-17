@@ -84,6 +84,7 @@ export default class Backend {
   static BUSINESS_LISTINGS_SKIPPERS = { url: `${Globals.API_URL}/business/listings/skippers` };
   static BUSINESS_LISTINGS_SKIPPERS_ID = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}` });
   static BUSINESS_LISTINGS_SKIPPERS_STATUS = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/status` });
+  static BUSINESS_LISTINGS_SKIPPERS_NAME = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/name` });
   static BUSINESS_LISTINGS_SKIPPERS_BIO = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/bio` });
   static BUSINESS_LISTINGS_SKIPPERS_LANGUAGES = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/languages` });
   static BUSINESS_LISTINGS_SKIPPERS_WORKING_AREAS = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/areas` });

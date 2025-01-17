@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import Link from 'components/general/link/Link';
 import StatusSwitch from 'components/general/StatusSwitch';
 import Typography from 'components/general/typography/Typography';
-import { EditIcon, DeleteIcon, RemoveRedEyeIcon, EventAvailableIcon } from 'components/general/icons'
+import { EditIcon, DeleteIcon, RemoveRedEyeIcon, EventAvailableIcon } from 'components/general/icons';
 import styles from 'components/business/CrewListingTeaser.module.css';
 
 const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, preview, onChangeStatus, onDelete }) => {
@@ -12,15 +12,9 @@ const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, previe
   return (
     <div className={styles.listingItem}>
       <div className={styles.top}>
-        <Image
-          width={80}
-          height={80}
-          src={userPhoto}
-          alt={t('CrewListingTeaser.user-photo-alt')}
-          className={styles.userPhoto}
-        />
+        <Image width={80} height={80} src={userPhoto} alt={t('CrewListingTeaser.user-photo-alt')} className={styles.userPhoto} />
         <div className={styles.topRight}>
-          <Typography variant="h3">{name}</Typography>
+          <Typography variant="h5">{name}</Typography>
           <StatusSwitch status={status} onChange={onChangeStatus} className={styles.statusSwitch} />
         </div>
       </div>

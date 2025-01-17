@@ -206,6 +206,7 @@ export default {
   'crumb.home': 'Home',
   'crumb.dashboard': 'My Dashboard',
   'crumb.listings': 'My Listings',
+  'crumb.listings.availability': 'Availability',
   'crumb.settings': 'Settings',
   'crumb.settings.personal': 'Personal & Security',
   'crumb.settings.companies': 'Companies',
@@ -626,6 +627,7 @@ export default {
   'business.listing.profile.edit.phone': 'Phone',
   'business.listing.profile.edit.birth': 'Date of Birth',
   // Availabilities Form
+  'ListingAvailabilityPage.title': 'Setup Availability',
   'business.listing.profile.availability.minDays': 'Minimum days',
   'business.listing.profile.availability.minDays.description':
     'Minimum days is the minimum length (in days) for the bookings you are interested. i.e if you put 3days then you will only be available for bookings that are 3days or more',
@@ -640,7 +642,7 @@ export default {
   'business.account.book.config.form.maxDays': 'Maximum days',
   'business.account.book.config.form.add': 'Add pricing period',
   'Availability.options.save.success': 'Availability options saved successfully!',
-  'AvailabilityOptionsForm.min.days': 'Minimum days',
+  'AvailabilityOptionsForm.min.daysAvailabilityOptionsForm.min.days': 'Minimum days',
   'AvailabilityOptionsForm.max.days': 'Maximum days',
   'AvailabilityOptionsForm.require.approval': 'Require approval',
   'AvailabilityOptionsForm.save': 'Save',

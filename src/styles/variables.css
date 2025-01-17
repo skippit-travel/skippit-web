@@ -24,6 +24,12 @@
   --palette-rating-total-reviews: #858585;
 
   /* Typography */
+  --heading-1: 52px;
+  --heading-2: 42px;
+  --heading-3: 32px;
+  --heading-4: 28px;
+  --heading-5: 20px;
+  --heading-6: 14px;
   --font-size-xxsmall: 10px;
   --font-size-xsmall: 12px;
   --font-size-small: 14px;

@@ -3,7 +3,6 @@ export const DefaultHomeCrumb = {
   label: 'crumb.home',
 };
 export const DashboardHomeCrumb = {
-  href: 'dashboard',
+  href: '/business/dashboard',
   label: 'crumb.dashboard',
 };
-

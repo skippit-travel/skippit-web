@@ -1,11 +1,20 @@
+import useI18n from 'i18n/useI18n';
 import { useParams } from 'next/navigation';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
+import LayoutTitle from 'components/layout/LayoutTitle';
 import LayoutDefault from 'components/layout/LayoutDefault';
+import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
 import { useRef, useState, useEffect, useCallback } from 'react';
+import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import { format, isAfterNoTime, isBeforeNoTime } from 'utils/date';
 import { transformAvailabilityDates } from 'utils/transform/transform-availability';
 import AvailabilityCalendar from 'components/general/availability/calendar/AvailabilityCalendar';
+import {
+  getAvailabilityHrefGenerator,
+  getAvailabilityTextGenerator,
+  getAvailabilityDefaultTextGenerator,
+} from 'utils/helpers/listing/availability-helpers';
 // import useI18n from 'i18n/useI18n';
 // import { useNotification } from 'components/general/Notification';
 // import AvailabilityOptionsForm from 'components/general/availability/AvailabilityOptionsForm';
@@ -16,8 +25,8 @@ import AvailabilityCalendar from 'components/general/availability/calendar/Avail
 //   maxDays: '',
 // };
 
-const BusinessProfileListingAvailabilitiesPage = () => {
-  // const { t } = useI18n();
+const ListingAvailabilityPage = () => {
+  const { t } = useI18n();
   const params = useParams();
   const id = params?.id;
   // const { enqueueNotification } = useNotification();
@@ -75,6 +84,14 @@ const BusinessProfileListingAvailabilitiesPage = () => {
 
   return (
     <LayoutDefault isBusinessView>
+      <Breadcrumb
+        homeCrumb={DashboardHomeCrumb}
+        hideCrumbs={['business', 'skippers']}
+        getHrefGenerator={getAvailabilityHrefGenerator}
+        getTextGenerator={getAvailabilityTextGenerator}
+        getDefaultTextGenerator={getAvailabilityDefaultTextGenerator}
+      />
+      <LayoutTitle title={t('ListingAvailabilityPage.title')} />
       {/*<AvailabilityOptionsForm*/}
       {/*  data={availability}*/}
       {/*  onSubmit={onSubmitAvailability}*/}
@@ -84,4 +101,4 @@ const BusinessProfileListingAvailabilitiesPage = () => {
   );
 };
 
-export default withAuth(BusinessProfileListingAvailabilitiesPage, [Permission.BUSINESS]);
+export default withAuth(ListingAvailabilityPage, [Permission.BUSINESS]);

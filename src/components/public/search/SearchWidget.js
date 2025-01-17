@@ -13,7 +13,7 @@ const SearchWidget = ({ locations, licenceTypes, filters, onSearch, className })
   return (
     <section className={`${styles.wrapper} ${className ?? ''}`}>
       <div className={styles.copyWrapper}>
-        <Typography color="inherit" align="center" variant="h2" component="h2" sx={{ fontWeight: 'bold' }}>
+        <Typography color="inherit" align="center" variant="h2" component="h2" className={styles.title}>
           Find your skipper
         </Typography>
         <Typography color="inherit" align="center" variant="subtitle1" component="p">

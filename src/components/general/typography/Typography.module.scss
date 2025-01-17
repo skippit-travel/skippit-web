@@ -1,17 +1,29 @@
 .typography {
   color: var(--palette-primary-main);
 
+  &:global(.MuiTypography-h1) {
+    font-weight: 500;
+    font-size: var(--heading-1);
+  }
+  &:global(.MuiTypography-h2) {
+    font-weight: 500;
+    font-size: var(--heading-2);
+  }
   &:global(.MuiTypography-h3) {
     font-weight: 500;
-    font-size: var(--font-size-large);
+    font-size: var(--heading-3);
   }
   &:global(.MuiTypography-h4) {
     font-weight: 500;
     font-size: var(--font-size-medium);
   }
+  &:global(.MuiTypography-h5) {
+    font-weight: 500;
+    font-size: var(--heading-5);
+  }
   &:global(.MuiTypography-h6) {
     font-weight: 500;
-    font-size: var(--font-size-small);
+    font-size: var(--heading-6);
   }
 
   .marked {
