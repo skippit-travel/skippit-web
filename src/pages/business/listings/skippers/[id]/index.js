@@ -25,7 +25,7 @@ const BusinessListingsSkippersPage = () => {
 
   function onRegionSubmit(value) {
     ajaxService
-      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_REGIONS(id), { areaGroups: value.map(val => ({ id: val.value })) })
+      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_REGIONS(id), { regions: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
@@ -55,7 +55,7 @@ const BusinessListingsSkippersPage = () => {
         onDeleteImage={onDelete}
         onBioSubmit={onBioSubmit}
         onLanguagesSubmit={onLanguagesSubmit}
-        onAreaGroupSubmit={onRegionSubmit}
+        onRegionSubmit={onRegionSubmit}
         onTagsSubmit={onTagsSubmit}
         onPhoneSubmit={onPhoneSubmit}
         onBirthSubmit={onBirthSubmit}
