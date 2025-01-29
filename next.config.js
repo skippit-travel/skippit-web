@@ -1,8 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  compiler: {
-    styledComponents: true,
+  sassOptions: {
+    // implementation: 'sass-embedded',
+    additionalData: `@use "src/styles/breakpoints" as *;`,
+  },
+  experimental: {
+    reactCompiler: true,
   },
   images: {
     remotePatterns: [
@@ -37,10 +41,6 @@ const nextConfig = {
         pathname: '**',
       },
     ],
-  },
-  sassOptions: {
-    // implementation: 'sass-embedded',
-    additionalData: `@use "src/styles/breakpoints" as *;`,
   },
 };
 
