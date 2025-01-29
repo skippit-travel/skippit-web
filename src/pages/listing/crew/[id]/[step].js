@@ -66,6 +66,7 @@ const SkipperListingPage = () => {
             {currentStep === CrewStep.STEP_2 && (
               <CrewListingProfile
                 skipperId={skipperId ?? null}
+                regionsOptions={commons.regions}
                 areaGroupsOptions={commons.areaGroups}
                 tagsOptions={commons.tags}
                 onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}
@@ -75,7 +76,11 @@ const SkipperListingPage = () => {
               />
             )}
             {currentStep === CrewStep.STEP_3 && (
-              <CrewListingLicence licences={commons.licences} generics={commons.generics} onAddQualification={onAddQualification(setFieldValue)} />
+              <CrewListingLicence
+                licences={commons.licences}
+                generics={commons.generics}
+                onAddQualification={onAddQualification(setFieldValue)}
+              />
             )}
             {currentStep === CrewStep.STEP_4 && (
               <CrewListingCompanyDetails

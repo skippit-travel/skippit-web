@@ -1,7 +1,6 @@
+import { GridColDef } from '@mui/x-data-grid';
 import Status from 'utils/vars/commons/Status';
-import TranslationDef from 'utils/shapes/general/TranslationDef';
-import { GridColDef, GridRenderEditCellParams } from '@mui/x-data-grid';
-import TranslationEditComponent from 'components/cms/table/TranslationEditComponent';
+import { getTranslationColumn } from 'utils/helpers/admin/data-table-helpers';
 import { LocationMappingDef, NssLocationDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
 
 export default function useLocationTableColumns(regions: RegionDef[], nssLocations: NssLocationDef[]): GridColDef[] {
@@ -15,25 +14,18 @@ export default function useLocationTableColumns(regions: RegionDef[], nssLocatio
       editable: true,
       valueOptions: [
         { value: Status.ACTIVE, label: Status.ACTIVE },
-        { value: Status.DELETED, label: Status.DELETED }
+        { value: Status.DISABLED, label: Status.DISABLED },
+        { value: Status.DELETED, label: Status.DELETED },
       ],
     },
     {
-      field: 'nameTranslations',
-      headerName: 'Name',
-      width: 400,
+      field: 'code',
+      headerName: 'Code',
+      width: 300,
       editable: true,
-      valueGetter: (value: TranslationDef, row) => value?.textEN,
-      valueSetter: (value, row) => ({
-        ...row,
-        nameTranslations: {
-          ...row.nameTranslations,
-          textEN: value
-            ? typeof value === 'string' ? value : value.textEN
-            : ''
-        }
-      }),
-      renderEditCell: (params: GridRenderEditCellParams) => <TranslationEditComponent {...params} field="nameTranslations" />
+    },
+    {
+      ...getTranslationColumn(),
     },
     {
       field: 'region',
@@ -60,16 +52,16 @@ export default function useLocationTableColumns(regions: RegionDef[], nssLocatio
       editable: true,
       valueOptions: [
         { value: '', label: 'Select Location' },
-        ...nssLocations.map(location => ({ value: location.nausysId, label: location.name }))
+        ...nssLocations.map(location => ({ value: location.nausysId, label: location.name })),
       ],
       valueGetter: (value: LocationMappingDef, row) => value?.externalLocationId,
       valueSetter: (value, row) => ({
         ...row,
         nausysLocationMapping: {
           externalLocationId: value,
-          source: "NAUSYS"
-        }
+          source: 'NAUSYS',
+        },
       }),
-    }
+    },
   ];
 }

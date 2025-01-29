@@ -1,8 +1,7 @@
+import { GridColDef } from '@mui/x-data-grid';
 import Status from 'utils/vars/commons/Status';
-import TranslationDef from 'utils/shapes/general/TranslationDef';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
-import { GridColDef, GridRenderEditCellParams } from '@mui/x-data-grid';
-import TranslationEditComponent from 'components/cms/table/TranslationEditComponent';
+import { getTranslationColumn } from 'utils/helpers/admin/data-table-helpers';
 
 export default function useRegionTableColumns(countries: CountryDef[]): GridColDef[] {
   return [
@@ -15,25 +14,18 @@ export default function useRegionTableColumns(countries: CountryDef[]): GridColD
       editable: true,
       valueOptions: [
         { value: Status.ACTIVE, label: Status.ACTIVE },
-        { value: Status.DELETED, label: Status.DELETED }
+        { value: Status.DISABLED, label: Status.DISABLED },
+        { value: Status.DELETED, label: Status.DELETED },
       ],
     },
     {
-      field: 'nameTranslations',
-      headerName: 'Name',
-      width: 400,
+      field: 'code',
+      headerName: 'Code',
+      width: 300,
       editable: true,
-      valueGetter: (value: TranslationDef, row) => value?.textEN,
-      valueSetter: (value, row) => ({
-        ...row,
-        nameTranslations: {
-          ...row.nameTranslations,
-          textEN: value
-            ? typeof value === 'string' ? value : value.textEN
-            : ''
-        }
-      }),
-      renderEditCell: (params: GridRenderEditCellParams) => <TranslationEditComponent {...params} field="nameTranslations" />
+    },
+    {
+      ...getTranslationColumn(),
     },
     {
       field: 'country',
@@ -44,6 +36,6 @@ export default function useRegionTableColumns(countries: CountryDef[]): GridColD
       valueOptions: countries.map(country => ({ value: country.id, label: country.name })),
       valueGetter: (value: CountryDef, row) => value?.id,
       valueSetter: (value, row) => ({ ...row, country: { id: value } }),
-    }
+    },
   ];
 }

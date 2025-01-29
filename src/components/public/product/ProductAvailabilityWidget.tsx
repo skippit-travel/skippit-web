@@ -19,7 +19,7 @@ type Props = {
   type: Product;
   from?: string;
   to?: string;
-  departure?: number | '';
+  departure?: string;
   guests: number | '';
   availableDates: Date[];
   locations?: { label: string; value: number }[];

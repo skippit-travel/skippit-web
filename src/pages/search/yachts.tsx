@@ -14,7 +14,6 @@ const SearchYachtsPage = () => {
   const yachtParams = {
     from: params.get('from') ?? undefined,
     to: params.get('to') ?? undefined,
-    destination: params.get('destination') ?? undefined,
     guests: params.get('guests') ?? undefined,
   };
   const { results, pagination, loadMore } = useSearchYachts();

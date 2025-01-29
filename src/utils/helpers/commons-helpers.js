@@ -1,6 +1,7 @@
 const InitialCommonsValues = {
   countries: [],
   languages: [],
+  regions: [],
   areaGroups: [],
   licences: [],
   generics: [],

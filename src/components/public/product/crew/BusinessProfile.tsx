@@ -32,7 +32,7 @@ type Props = {
   meInfo?: MeInfoDef;
   from?: string;
   to?: string;
-  departure: number | '';
+  departure: string;
   guests: number | '';
   availableDates: Array<Date>;
   locations: { label: string; value: number }[];
@@ -163,7 +163,9 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
 
           <ProductSection className={styles.details}>
             <div className={styles.detailsSection}>
-              <Typography variant="h3">{t('BusinessProfile.qualifications')}</Typography>
+              <Typography variant="h3" className={styles.qualifications}>
+                {t('BusinessProfile.qualifications')}
+              </Typography>
               <ul>
                 {profile?.qualifications?.map(assoc => (
                   <li key={assoc.id} className={styles.detailsSectionItem}>

@@ -29,7 +29,7 @@ const SkipperPage = () => {
   useEffect(() => {
     ajaxService
       .get(Backend.COMMONS_LOCATIONS)
-      .then(res => setLocations(res.data.map((location: any) => ({ label: location.name, value: location.id }))));
+      .then(res => setLocations(res.data.map((location: any) => ({ label: location.name, value: location.code }))));
   }, []);
 
   useEffect(() => {

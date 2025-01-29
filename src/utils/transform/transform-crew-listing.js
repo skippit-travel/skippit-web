@@ -56,7 +56,9 @@ export default function transformCrewListing(data, t, getIds = true) {
     // TODO: Implement properly when we add more products
     types: data.types ?? [AccountType.SKIPPER],
     tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) }))) ?? [],
-    languages: (getIds ? data.languages?.map(lang => lang.id) : data.languages?.map(lang => ({ value: lang.id, label: t(lang.description) }))) ?? [],
+    languages:
+      (getIds ? data.languages?.map(lang => lang.id) : data.languages?.map(lang => ({ value: lang.id, label: t(lang.description) }))) ?? [],
+    regions: (getIds ? data.regions?.map(ag => ag.id) : data.regions?.map(region => ({ value: region.id, label: region.name }))) ?? [],
     areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))) ?? [],
     userPhoto: data.userPhoto,
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],

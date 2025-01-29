@@ -4,6 +4,7 @@ import ROUTES from 'utils/vars/routes';
 type SkipperHrefParams = {
   from?: string;
   to?: string;
+  departure?: string;
   guests?: string;
 };
 
@@ -12,6 +13,7 @@ export function getSkipperHref(id: number, params?: SkipperHrefParams): string {
     const skipperParams = {
       from: params.from,
       to: params.to,
+      departure: params.departure,
       guests: params.guests ?? 1,
     };
     return `${ROUTES.PROFILES}/${id}?${qs.stringify(skipperParams)}`;
@@ -22,7 +24,6 @@ export function getSkipperHref(id: number, params?: SkipperHrefParams): string {
 type YachtHrefParams = {
   from?: string;
   to?: string;
-  destination?: string;
   guests?: string;
 };
 
@@ -31,7 +32,6 @@ export function getYachtHref(id: number, params?: YachtHrefParams): string {
     const yachtParams = {
       from: params.from,
       to: params.to,
-      destination: params.destination,
       guests: params.guests ?? 1,
     };
     return `${ROUTES.YACHTS}/${id}?${qs.stringify(yachtParams)}`;

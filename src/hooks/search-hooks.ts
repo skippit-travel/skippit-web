@@ -15,8 +15,8 @@ type SearchFiltersReturn = {
   locations?: string | string[];
   licenceTypes?: string | string[];
   languages?: string | string[];
-  priceFrom?: string | string[]
-  priceTo?: string | string[]
+  priceFrom?: string | string[];
+  priceTo?: string | string[];
 };
 
 export function useSearchFilters(): SearchFiltersReturn {
@@ -29,7 +29,8 @@ export function useSearchFilters(): SearchFiltersReturn {
       locations: locations && (Array.isArray(locations) ? locations : [locations]),
       licenceTypes: licenceTypes && (Array.isArray(licenceTypes) ? licenceTypes : [licenceTypes]),
       languages: languages && (Array.isArray(languages) ? languages : [languages]),
-      priceFrom, priceTo
+      priceFrom,
+      priceTo,
     }),
     [from, to, locations, licenceTypes, languages, priceFrom, priceTo]
   );
@@ -41,10 +42,10 @@ export function useSearchOptions() {
   const [languageOptions, setLanguages] = useState([]);
 
   useEffect(() => {
-    ajaxService.get(Backend.COMMONS_AREAS).then(res =>
+    ajaxService.get(Backend.COMMONS_LOCATIONS).then(res =>
       setLocations(
         res.data.map((loc: any) => ({
-          label: t(loc.code),
+          label: loc.name,
           value: loc.code,
         }))
       )

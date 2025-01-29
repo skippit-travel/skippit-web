@@ -47,9 +47,10 @@ export default class Backend {
   // COMMONS
   //
   static COMMONS = { url: `${Globals.API_URL}/commons` };
-  static COMMONS_LOCATIONS = { url: `${Globals.API_URL}/commons/locations` };
   static COMMONS_LOCALES = { url: `${Globals.API_URL}/commons/locales` };
   static COMMONS_COUNTRIES = { url: `${Globals.API_URL}/commons/countries` };
+  static COMMONS_REGIONS = { url: `${Globals.API_URL}/commons/regions` };
+  static COMMONS_LOCATIONS = { url: `${Globals.API_URL}/commons/locations` };
   static COMMONS_AREAS = { url: `${Globals.API_URL}/commons/areas` };
   static COMMONS_AREA_GROUPS = { url: `${Globals.API_URL}/commons/area-groups` };
   static COMMONS_LANGUAGES = { url: `${Globals.API_URL}/commons/languages` };
@@ -87,7 +88,7 @@ export default class Backend {
   static BUSINESS_LISTINGS_SKIPPERS_NAME = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/name` });
   static BUSINESS_LISTINGS_SKIPPERS_BIO = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/bio` });
   static BUSINESS_LISTINGS_SKIPPERS_LANGUAGES = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/languages` });
-  static BUSINESS_LISTINGS_SKIPPERS_WORKING_AREAS = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/areas` });
+  static BUSINESS_LISTINGS_SKIPPERS_REGIONS = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/regions` });
   static BUSINESS_LISTINGS_SKIPPERS_TAGS = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/tags` });
   static BUSINESS_LISTINGS_SKIPPERS_PHONE = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/phone` });
   static BUSINESS_LISTINGS_SKIPPERS_BIRTH = id => ({ url: `${Globals.API_URL}/business/listings/skippers/${id}/birth` });

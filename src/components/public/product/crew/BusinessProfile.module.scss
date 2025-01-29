@@ -56,10 +56,8 @@
   margin-top: auto;
   margin-left: auto;
 }
-.name {
-  & {
-    font-size: var(--font-size-xxlarge);
-  }
+.name:global(.MuiTypography-root) {
+  font-size: var(--font-size-xxlarge);
 }
 .bio {
   line-height: 1.5;
@@ -78,8 +76,9 @@
 .detailsSection {
   flex: 1 1 0;
 }
-.detailsSectionTitle {
+.detailsSectionTitle:global(.MuiTypography-root) {
   margin-bottom: var(--space-xsmall);
+  font-size: var(--font-size-xlarge);
 }
 .detailsSectionItem {
   display: flex;
@@ -89,6 +88,9 @@
   &:not(:last-child) {
     margin-bottom: var(--space-xxxsmall);
   }
+}
+.qualifications:global(.MuiTypography-root) {
+  font-size: var(--font-size-xlarge);
 }
 .downloadCV {
   padding: var(--space-xsmall) var(--space-small) var(--space-xsmall) var(--space-xsmall);

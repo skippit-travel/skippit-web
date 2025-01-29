@@ -12,9 +12,11 @@ import showConfirmationModal from 'components/layout/modal/showConfirmationModal
 
 function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
   if (newRow.status !== oldRow.status) return true;
+  if (newRow.code !== oldRow.code) return true;
   if (newRow.iso !== oldRow.iso) return true;
-  const translationsMutations = Object.keys(newRow.nameTranslations)
-    .filter(key => newRow.nameTranslations[key] !== oldRow.nameTranslations[key]);
+  const translationsMutations = Object.keys(newRow.nameTranslations).filter(
+    key => newRow.nameTranslations[key] !== oldRow?.nameTranslations?.[key]
+  );
   if (translationsMutations.length > 0) return true;
   return false;
 }
@@ -27,29 +29,30 @@ const AdminLocationsPage = () => {
   const columns: GridColDef[] = useCountryTableColumns();
 
   useEffect(() => {
-    ajaxService.get(Backend.ADMIN_COUNTRIES)
-      .then(res => {
-        setCountries(res.data.content);
-        setPagination(res.data.page);
-      });
+    ajaxService.get(Backend.ADMIN_COUNTRIES).then(res => {
+      setCountries(res.data.content);
+      setPagination(res.data.page);
+    });
   }, []);
 
-  const onDeleteRow = useCallback(async (id: GridRowId): Promise<void> => {
-    try {
-      await showConfirmationModal({
-        message: t('AdminLocationsPage.delete.confirm'),
-        confirmLabel: t('ConfirmModal.confirm'),
-        cancelLabel: t('ConfirmModal.cancel'),
-      });
-      const res = await ajaxService.delete(Backend.ADMIN_COUNTRIES_ID(id))
-      if (res.status === 200) {
-        setCountries(state => state.filter(location => location.id !== id));
+  const onDeleteRow = useCallback(
+    async (id: GridRowId): Promise<void> => {
+      try {
+        await showConfirmationModal({
+          message: t('AdminLocationsPage.delete.confirm'),
+          confirmLabel: t('ConfirmModal.confirm'),
+          cancelLabel: t('ConfirmModal.cancel'),
+        });
+        const res = await ajaxService.delete(Backend.ADMIN_COUNTRIES_ID(id));
+        if (res.status === 200) {
+          setCountries(state => state.filter(location => location.id !== id));
+        }
+      } catch (error) {
+        return;
       }
-    }
-    catch (error) {
-      return;
-    }
-  }, [t]);
+    },
+    [t]
+  );
 
   const processRowUpdate = useCallback(
     async (newRow: GridRowModel, oldRow: GridRowModel) => {
@@ -63,21 +66,23 @@ const AdminLocationsPage = () => {
           confirmLabel: t('ConfirmModal.confirm'),
           cancelLabel: t('ConfirmModal.cancel'),
         });
-        if (newRow.isNew) { // This is a new row
+        if (newRow.isNew) {
+          // This is a new row
           const { id, isNew, ...restNewRow } = newRow; // Remove temporary properties for backend submission
           const res = await ajaxService.post(Backend.ADMIN_COUNTRIES, restNewRow);
           setCountries(state => [res.data, ...state.filter((country: GridRowModel) => !country.isNew)]);
           return res.data;
-        }
-        else { // We are editing and existing row
+        } else {
+          // We are editing and existing row
           const res = await ajaxService.put(Backend.ADMIN_COUNTRIES, newRow);
           return res.data;
         }
-      }
-      catch (error) {
+      } catch (error) {
         return oldRow;
       }
-    }, [t]);
+    },
+    [t]
+  );
 
   return (
     <LayoutCms>
@@ -86,7 +91,7 @@ const AdminLocationsPage = () => {
         columns={columns}
         // pagination={pagination}
         processRowUpdate={processRowUpdate}
-        editMode='row'
+        editMode="row"
         onDeleteRow={onDeleteRow}
         emptyRow={getEmptyCountry()}
         initialState={{

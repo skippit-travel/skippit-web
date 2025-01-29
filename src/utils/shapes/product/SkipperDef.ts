@@ -11,6 +11,7 @@ import AccountType from 'utils/vars/commons/AccountType';
 import LanguageDef from 'utils/shapes/commons/LanguageDef';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import AreaGroupDef from 'utils/shapes/commons/AreaGroupDef';
+import { RegionDef } from 'utils/shapes/commons/LocationShapes';
 import { SkipperQualificationDef } from 'utils/shapes/commons/QualificationDef';
 
 export type SkipperTeaserDef = {
@@ -61,6 +62,7 @@ export type ListingSkipperDef = {
   bio: string;
   types: AccountType[];
   languages: LanguageDef[];
+  regions: RegionDef[];
   areaGroups: AreaGroupDef[];
   licenceTypes: LicenceType[];
   qualifications: SkipperQualificationDef[];

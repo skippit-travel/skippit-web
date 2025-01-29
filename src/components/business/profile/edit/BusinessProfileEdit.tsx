@@ -23,7 +23,7 @@ type Props = {
   onDeleteImage: (id: number) => Promise<any>;
   onBioSubmit: (value: any) => void;
   onLanguagesSubmit: (value: any) => void;
-  onAreaGroupSubmit: (value: any) => void;
+  onRegionSubmit: (value: any) => void;
   onTagsSubmit: (value: any) => void;
   onPhoneSubmit: (value: any) => void;
   onBirthSubmit: (value: any) => void;
@@ -38,7 +38,7 @@ const BusinessProfileEdit = ({
   onDeleteImage,
   onBioSubmit,
   onLanguagesSubmit,
-  onAreaGroupSubmit,
+  onRegionSubmit,
   onTagsSubmit,
   onPhoneSubmit,
   onBirthSubmit,
@@ -47,7 +47,7 @@ const BusinessProfileEdit = ({
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
   const [languages, setLanguages] = useState(profile.languages);
-  const [areaGroups, setAreaGroups] = useState(profile.areaGroups);
+  const [regions, setRegions] = useState(profile.regions);
   const [tags, setTags] = useState<any[]>(profile.tags);
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
   const [birthdate, setBirthdate] = useState<string | null>(profile.birthday ?? null);
@@ -129,15 +129,15 @@ const BusinessProfileEdit = ({
         title={t('business.listing.profile.edit.workingAreas')}
         editing={editing === 'workingAreas'}
         onEdit={() => setEditing('workingAreas')}
-        onDone={() => onAreaGroupSubmit(areaGroups)}
+        onDone={() => onRegionSubmit(regions)}
         onCancel={() => {
-          setAreaGroups(profile.areaGroups);
+          setRegions(profile.regions);
           setEditing(undefined);
         }}
       >
-        {editing !== 'workingAreas' && areaGroups?.map(areaGroup => areaGroup.label).join(', ')}
+        {editing !== 'workingAreas' && regions?.map(region => region.label).join(', ')}
         {editing === 'workingAreas' && (
-          <AutocompleteEdit values={areaGroups} options={commons.areaGroups} enableAllOption onChange={value => setAreaGroups(value)} />
+          <AutocompleteEdit values={regions} options={commons.regions} onChange={value => setRegions(value)} enableAllOption />
         )}
       </EditSection>
       {/*<EditSection*/}

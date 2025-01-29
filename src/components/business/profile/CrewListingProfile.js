@@ -11,7 +11,16 @@ import ListingQuestion from 'components/business/listing/ListingQuestion';
 import { TextField, SelectWithAllOptionField } from 'components/general/fields';
 import styles from 'components/business/profile/CrewListingProfile.module.css';
 
-const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploadUserPhoto, onDeleteUserPhoto, onUpload, onDelete }) => {
+const CrewListingProfile = ({
+  skipperId,
+  regionsOptions,
+  areaGroupsOptions,
+  tagsOptions,
+  onUploadUserPhoto,
+  onDeleteUserPhoto,
+  onUpload,
+  onDelete,
+}) => {
   const { t } = useI18n();
   const initialized = useRef(false);
   const { values, errors, touched, setFieldValue } = useFormikContext();
@@ -47,7 +56,6 @@ const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploa
     },
     [onDelete]
   );
-
   return (
     <>
       <ListingSection>
@@ -75,10 +83,28 @@ const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploa
       <ListingSection>
         <ListingQuestion title={t('listing.crew.profile.gallery.title')} description={t('listing.crew.profile.gallery.description')} />
         <UploadGallery values={values.galleryPhotos} onUpload={onDropImage} onDelete={onDeleteImage} />
-        {getIn(errors, 'galleryPhotos') && getIn(touched, 'galleryPhotos') && <span className={styles.error}>{t(errors.galleryPhotos)}</span>}
+        {getIn(errors, 'galleryPhotos') && getIn(touched, 'galleryPhotos') && (
+          <span className={styles.error}>{t(errors.galleryPhotos)}</span>
+        )}
       </ListingSection>
       <ListingSection>
-        <ListingQuestion title={t('listing.crew.profile.working-area.title')} description={t('listing.crew.profile.working-area.description')} />
+        <ListingQuestion
+          title={t('listing.crew.profile.working-area.title')}
+          description={t('listing.crew.profile.working-area.description')}
+        />
+        <SelectWithAllOptionField
+          name="regions"
+          placeholder={t('listing.crew.profile.working-area.select')}
+          options={regionsOptions}
+          onChange={setFieldValue}
+          displayEmpty
+        />
+      </ListingSection>
+      <ListingSection>
+        <ListingQuestion
+          title={t('listing.crew.profile.working-area.title')}
+          description={t('listing.crew.profile.working-area.description')}
+        />
         <SelectWithAllOptionField
           name="areaGroups"
           placeholder={t('listing.crew.profile.working-area.select')}
@@ -106,6 +132,7 @@ const CrewListingProfile = ({ skipperId, areaGroupsOptions, tagsOptions, onUploa
 
 CrewListingProfile.propTypes = {
   skipperId: PropTypes.number.isRequired,
+  regionsOptions: PropTypes.array.isRequired,
   areaGroupsOptions: PropTypes.array.isRequired,
   tagsOptions: PropTypes.array.isRequired,
   onUploadUserPhoto: PropTypes.func.isRequired,

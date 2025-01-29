@@ -3,8 +3,8 @@ import { useRouter } from 'next/router';
 type UseBookParamsReturn = {
   from?: string;
   to?: string;
+  departure: string;
   guests: number | '';
-  departure: number | '';
 };
 
 export default function useBookParams(): UseBookParamsReturn {
@@ -12,7 +12,7 @@ export default function useBookParams(): UseBookParamsReturn {
   return {
     from: from as string,
     to: to as string,
+    departure: departure as string,
     guests: guests ? Number(guests) : '',
-    departure: departure ? Number(departure) : '',
   };
 }

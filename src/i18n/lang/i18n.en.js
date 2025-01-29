@@ -454,6 +454,7 @@ export default {
   'listing.crew.profile.working-area.description':
     'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
   'listing.crew.profile.working-area.select': 'Select working areas',
+  'listing.crew.STEP_2.regions.null': 'Working areas is required',
   'listing.crew.STEP_2.areaGroups.null': 'Working areas is required',
   'listing.crew.profile.tags.title': 'What do you like to do?',
   'listing.crew.profile.tags.description':

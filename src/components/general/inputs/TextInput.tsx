@@ -16,7 +16,7 @@ const TextInput = ({
   name,
   label,
   placeholder,
-  value = '',
+  value,
   defaultValue,
   error,
   onBlur,
@@ -26,7 +26,7 @@ const TextInput = ({
   multiline = false,
   maxLength,
   autoFocus,
-  className = ''
+  className = '',
 }: Props) => (
   <FormControl error={!!error} className={className}>
     {label && (

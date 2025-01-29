@@ -14,33 +14,33 @@ const BusinessListingsSkippersPage = () => {
   const { commons, crew } = useCrewListing(id, false);
 
   function onBioSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIO(id), { bio: value })
-      .then(() => setEditing(undefined));
+    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIO(id), { bio: value }).then(() => setEditing(undefined));
   }
 
   function onLanguagesSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_LANGUAGES(id), { languages: value.map(val => ({ id: val.value })) })
+    ajaxService
+      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_LANGUAGES(id), { languages: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
-  function onAreaGroupSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_WORKING_AREAS(id), { areaGroups: value.map(val => ({ id: val.value })) })
+  function onRegionSubmit(value) {
+    ajaxService
+      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_REGIONS(id), { areaGroups: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
   function onTagsSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_TAGS(id), { tags: value.map(val => ({ id: val.value })) })
+    ajaxService
+      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_TAGS(id), { tags: value.map(val => ({ id: val.value })) })
       .then(() => setEditing(undefined));
   }
 
   function onPhoneSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_PHONE(id), { phone: value })
-      .then(() => setEditing(undefined));
+    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_PHONE(id), { phone: value }).then(() => setEditing(undefined));
   }
 
   function onBirthSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIRTH(id), { birthday: value })
-      .then(() => setEditing(undefined));
+    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIRTH(id), { birthday: value }).then(() => setEditing(undefined));
   }
 
   if (!crew?.id) return null;
@@ -55,7 +55,7 @@ const BusinessListingsSkippersPage = () => {
         onDeleteImage={onDelete}
         onBioSubmit={onBioSubmit}
         onLanguagesSubmit={onLanguagesSubmit}
-        onAreaGroupSubmit={onAreaGroupSubmit}
+        onAreaGroupSubmit={onRegionSubmit}
         onTagsSubmit={onTagsSubmit}
         onPhoneSubmit={onPhoneSubmit}
         onBirthSubmit={onBirthSubmit}

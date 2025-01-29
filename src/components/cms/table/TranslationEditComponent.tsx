@@ -11,7 +11,7 @@ import TranslationDef from 'utils/shapes/general/TranslationDef';
 import { GridEditInputCell, GridRenderEditCellParams, useGridApiContext } from '@mui/x-data-grid';
 import styles from 'components/cms/table/TranslationEditComponent.module.css';
 
-function getTranslationsFromForm(queryData: FormData):TranslationDef {
+function getTranslationsFromForm(queryData: FormData): TranslationDef {
   return {
     textEN: String(queryData.get('textEN')),
     textEL: String(queryData.get('textEL')),
@@ -33,11 +33,12 @@ const TranslationEditComponent = (props: Readonly<GridRenderEditCellParams>) => 
   const { id, field, row } = props;
   const apiRef = useGridApiContext();
   const [isOpen, setIsOpen] = useState(false);
-  const [data, formAction] = useActionState<TranslationDef, FormData>(handleSubmit, row[field])
-
+  const [data, formAction] = useActionState<TranslationDef, FormData>(handleSubmit, row[field]);
   const handleCancel = () => {
     setIsOpen(false);
-  }
+  };
+
+  console.log(data, row[field]);
 
   async function handleSubmit(prevState: TranslationDef, queryData: FormData): Promise<TranslationDef> {
     setIsOpen(false);

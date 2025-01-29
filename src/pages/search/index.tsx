@@ -14,7 +14,7 @@ const SearchBusinessAccounts = () => {
   const skipperParams = {
     from: params.get('from') ?? undefined,
     to: params.get('to') ?? undefined,
-    destination: params.get('destination') ?? undefined,
+    departure: params.get('locations') ?? undefined,
     guests: params.get('guests') ?? undefined,
   };
   const { results, pagination, loadMore } = useSearchCrew();

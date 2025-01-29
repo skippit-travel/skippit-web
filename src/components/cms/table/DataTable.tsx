@@ -1,7 +1,7 @@
+import { useState } from 'react';
 import useActionsColumn from 'components/cms/table/useActionsColumn';
 import DataTableToolbar from 'components/cms/table/DataTableToolbar';
 import { DataGrid, GridColDef, GridRowModel, GridEditMode, GridRowId, useGridApiRef, GridRowModesModel } from '@mui/x-data-grid';
-import { useState } from 'react';
 
 const INITIAL_STATE = {
   pagination: {
@@ -22,17 +22,19 @@ const DataTable = ({
   editMode,
   onDeleteRow,
   emptyRow,
-  showActionsColumn = false
+  showActionsColumn = false,
+  showCheckboxSelection = false,
 }: {
-  rows: any[],
-  columns: GridColDef<(typeof rows)[number]>[],
-  initialState?: any,
-  pageSizeOptions?: number[],
-  processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel,
-  editMode?: GridEditMode,
-  onDeleteRow: (id: GridRowId) => Promise<void>,
-  emptyRow?: any,
-  showActionsColumn?: boolean,
+  rows: any[];
+  columns: GridColDef<(typeof rows)[number]>[];
+  initialState?: any;
+  pageSizeOptions?: number[];
+  processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel;
+  editMode?: GridEditMode;
+  onDeleteRow: (id: GridRowId) => Promise<void>;
+  emptyRow?: any;
+  showActionsColumn?: boolean;
+  showCheckboxSelection?: boolean;
 }) => {
   const apiRef = useGridApiRef();
   const [rowModesModel, setRowModesModel] = useState<GridRowModesModel>({});
@@ -44,7 +46,7 @@ const DataTable = ({
       columns={_columns}
       initialState={{ ...INITIAL_STATE, ...(initialState ?? {}) }}
       pageSizeOptions={pageSizeOptions}
-      checkboxSelection
+      checkboxSelection={showCheckboxSelection}
       disableColumnFilter
       disableColumnSelector
       disableDensitySelector

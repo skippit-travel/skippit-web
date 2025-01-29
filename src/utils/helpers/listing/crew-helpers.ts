@@ -76,6 +76,7 @@ export const CrewInitialValues = {
   userPhoto: null,
   bio: '',
   galleryPhotos: [],
+  regions: [],
   areaGroups: [],
   tags: [],
 
@@ -110,7 +111,8 @@ export function getValidate(step: CrewStep) {
       if (!values.userPhoto?.id) errors['userPhoto'] = 'listing.crew.STEP_2.userPhoto.null';
       if (!values.bio) errors['bio'] = 'listing.crew.STEP_2.bio.null';
       if (!values.galleryPhotos?.length) errors['galleryPhotos'] = 'listing.crew.STEP_2.galleryPhotos.null';
-      if (!values.areaGroups.length) errors['areaGroups'] = 'listing.crew.STEP_2.areaGroups.null';
+      if (!values.regions.length) errors['regions'] = 'listing.crew.STEP_2.regions.null';
+      // if (!values.areaGroups.length) errors['areaGroups'] = 'listing.crew.STEP_2.areaGroups.null';
       // if (!values.tags) errors['tags'] = 'listing.crew.STEP_2.tags.null';
       return errors;
     };
@@ -156,6 +158,7 @@ export function transformValues(values: any) {
       qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
     })),
     languages: values.languages?.map((id: number) => ({ id })),
+    regions: values.regions?.map((id: number) => ({ id })),
     areaGroups: values.areaGroups?.map((id: number) => ({ id })),
     tags: values.tags?.map((id: number) => ({ id })),
     company: CrewStep.STEP_4 === values.step ? values.company : undefined,
