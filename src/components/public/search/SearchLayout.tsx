@@ -10,8 +10,8 @@ import { DateRangeField, SelectField, PriceRangeField } from 'components/general
 import styles from 'components/public/search/SearchLayout.module.scss';
 
 type Props = {
-  product: Product,
-  children: ReactNode,
+  product: Product;
+  children: ReactNode;
 };
 
 const SearchLayout = ({ product, children }: Props) => {
@@ -27,18 +27,20 @@ const SearchLayout = ({ product, children }: Props) => {
           <div className={styles.filters}>
             <Formik
               initialValues={{
+                sort: filters.sort ?? 'insertedAt:ASC',
                 from: filters.from ? new Date(filters.from as string) : null,
                 to: filters.to ? new Date(filters.to as string) : null,
                 licenceTypes: filters.licenceTypes || [],
                 locations: filters.locations || '',
                 languages: filters.languages || [],
-                price: [filters.priceFrom ?? PRICE_FROM_DEFAULT, filters.priceTo ?? PRICE_TO_DEFAULT]
+                price: [filters.priceFrom ?? PRICE_FROM_DEFAULT, filters.priceTo ?? PRICE_TO_DEFAULT],
               }}
               onSubmit={onSearch}
               enableReinitialize
             >
               {() => (
                 <Form className={styles.form}>
+                  <SelectField name="sort" label={t('public.search.sort.title')} options={options.sortBy} />
                   <DateRangeField
                     startName="from"
                     endName="to"
@@ -53,7 +55,12 @@ const SearchLayout = ({ product, children }: Props) => {
                     <SelectField name="locations" label={t('public.search.filters.location')} options={options.locations} />
                   )}
                   {options?.licenceTypes?.length > 0 && (
-                    <SelectField multiple name="licenceTypes" label={t('public.search.filters.licence-type')} options={options.licenceTypes} />
+                    <SelectField
+                      multiple
+                      name="licenceTypes"
+                      label={t('public.search.filters.licence-type')}
+                      options={options.licenceTypes}
+                    />
                   )}
                   {options?.languages?.length > 0 && (
                     <SelectField multiple name="languages" label={t('public.search.filters.languages')} options={options.languages} />

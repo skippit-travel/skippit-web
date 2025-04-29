@@ -1,5 +1,6 @@
 import Tag from 'utils/vars/commons/Tag';
 import Status from 'utils/vars/commons/Status';
+import SortBy from 'utils/vars/commons/SortBy';
 import Country from 'utils/vars/commons/Country';
 import Language from 'utils/vars/commons/Language';
 import AccountType from 'utils/vars/commons/AccountType';
@@ -52,6 +53,10 @@ export default {
   [Language.TURKISH]: 'Turkish',
   [Language.ITALIAN]: 'Italian',
   [Language.RUSSIAN]: 'Russian',
+  // Sort By
+  [SortBy.DEFAULT]: 'Default',
+  [SortBy.PRICE_ASC]: 'Price cheap first',
+  [SortBy.PRICE_DESC]: 'Price expensive first',
   // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
@@ -774,6 +779,7 @@ export default {
   'search.filters.submit': 'Update',
   'search.load.more': 'Load More',
   // Search page
+  'public.search.sort.title': 'Sort by',
   'public.search.filters.check-in': 'Check-in',
   'public.search.filters.check-out': 'Check-out',
   'public.search.filters.location': 'Where',

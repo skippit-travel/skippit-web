@@ -4,12 +4,14 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/Product';
 import { Backend, ajaxService } from 'actions';
+import SortBy from 'utils/vars/commons/SortBy';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
 type SearchFiltersReturn = {
+  sort?: string | string[];
   from?: string | string[];
   to?: string | string[];
   locations?: string | string[];
@@ -20,9 +22,10 @@ type SearchFiltersReturn = {
 };
 
 export function useSearchFilters(): SearchFiltersReturn {
-  const { from, to, locations, licenceTypes, languages, priceFrom, priceTo } = useRouter().query;
+  const { sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo } = useRouter().query;
   return useMemo(
     () => ({
+      sort,
       from,
       to,
       types: [AccountType.SKIPPER],
@@ -32,7 +35,7 @@ export function useSearchFilters(): SearchFiltersReturn {
       priceFrom,
       priceTo,
     }),
-    [from, to, locations, licenceTypes, languages, priceFrom, priceTo]
+    [sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo]
   );
 }
 
@@ -69,6 +72,10 @@ export function useSearchOptions() {
     () => ({
       locations: locationOptions,
       languages: languageOptions,
+      sortBy: Object.values(SortBy).map(sortBy => ({
+        label: t(sortBy),
+        value: sortBy,
+      })),
       accountTypes: Object.values(AccountType).map(type => ({
         label: t(type),
         value: type,
@@ -87,6 +94,7 @@ export function useSearch(product: Product, { priceFromDefault, priceToDefault }
   return useCallback(
     (searchFilters: any) => {
       const query: any = {};
+      if (searchFilters.sort) query.sort = searchFilters.sort;
       if (searchFilters.from) query.from = format(searchFilters.from, 'yyyy-MM-dd');
       if (searchFilters.to) query.to = format(searchFilters.to, 'yyyy-MM-dd');
       if (searchFilters.locations) query.locations = searchFilters.locations;
