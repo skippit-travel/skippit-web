@@ -22,7 +22,7 @@ const SearchYachtsPage = () => {
       {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}
       {!!results?.length && (
         <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
-          {results?.map(item => <YachtTeaser key={item.id} yacht={item} href={getYachtHref(item.id, yachtParams)} />)}
+          {results?.map(item => <YachtTeaser key={item.id} yacht={item} offer={item.offer} href={getYachtHref(item.id, yachtParams)} />)}
         </ResultsGrid>
       )}
     </SearchLayout>

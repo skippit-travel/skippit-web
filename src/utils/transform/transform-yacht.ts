@@ -1,6 +1,7 @@
 import { groupBy, mapValues, omit } from 'lodash';
 import { transformBase } from 'utils/transform/commons/transform-base';
 import { YachtDef, YachtTeaserDef } from 'utils/shapes/product/YachtShape';
+import transformOffer from './booking/transform-offer';
 
 export function transformYachtTeaser(teaser: any): YachtTeaserDef {
   return {
@@ -10,6 +11,7 @@ export function transformYachtTeaser(teaser: any): YachtTeaserDef {
     image: teaser.image,
     // base: transformBase(teaser.base),
     insertedAt: teaser.insertedAt,
+    offer: transformOffer(teaser.offer),
   };
 }
 

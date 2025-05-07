@@ -6,6 +6,7 @@ import OptionType from 'utils/vars/commons/OptionType';
 import { LocationDef } from 'utils/shapes/commons/LocationShapes';
 import ImageShape, { ImageDef } from 'utils/shapes/general/ImageShape';
 import CharterBaseDef, { CharterBaseShape } from 'utils/shapes/commons/CharterBaseShape';
+import { OfferDef } from '../OfferShape';
 
 const EquipmentShape = PropTypes.shape({
   id: PropTypes.number,
@@ -126,6 +127,7 @@ export type YachtTeaserDef = {
   name: string;
   image: ImageDef;
   insertedAt?: string;
+  offer?: OfferDef | null;
 };
 
 export const YachtShape = PropTypes.shape({
