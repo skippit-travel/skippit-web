@@ -71,21 +71,22 @@ const ROUTES: ROUTES_DEF = {
   //
   // CMS
   //
-  CMS_LANGUAGES: '/cms/languages',
-  CMS_COUNTRIES: '/cms/countries',
-  CMS_REGIONS: '/cms/regions',
-  CMS_LOCATIONS: '/cms/locations',
-  CMS_AREAS: '/cms/areas',
-  CMS_AREA_GROUPS: '/cms/area-groups',
-  CMS_QUALIFICATIONS: '/cms/qualifications',
-  CMS_TAGS: '/cms/tags',
-  CMS_USERS: '/cms/users',
-  CMS_EMAIL_TEMPLATES: '/cms/email/templates',
-  CMS_EMAIL_TEMPLATES_CREATE: '/cms/email/templates/create',
-  CMS_EMAIL_TEMPLATES_TEST: '/cms/email/templates/test',
-  CMS_NEWSLETTER: '/cms/newsletter',
-  CMS_SETTINGS: '/cms/settings',
-  ADMIN_LISTINGS_SKIPPERS: '/cms/listings/skippers',
+  ADMIN_PANEL: '/admin',
+  CMS_LANGUAGES: '/admin/languages',
+  CMS_COUNTRIES: '/admin/countries',
+  CMS_REGIONS: '/admin/regions',
+  CMS_LOCATIONS: '/admin/locations',
+  CMS_AREAS: '/admin/areas',
+  CMS_AREA_GROUPS: '/admin/area-groups',
+  CMS_QUALIFICATIONS: '/admin/qualifications',
+  CMS_TAGS: '/admin/tags',
+  CMS_USERS: '/admin/users',
+  CMS_EMAIL_TEMPLATES: '/admin/email/templates',
+  CMS_EMAIL_TEMPLATES_CREATE: '/admin/email/templates/create',
+  CMS_EMAIL_TEMPLATES_TEST: '/admin/email/templates/test',
+  CMS_NEWSLETTER: '/admin/newsletter',
+  CMS_SETTINGS: '/admin/settings',
+  ADMIN_LISTINGS_SKIPPERS: '/admin/listings/skippers',
 };
 
 export default ROUTES;

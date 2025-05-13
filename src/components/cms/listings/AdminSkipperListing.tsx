@@ -13,8 +13,8 @@ import 'react-image-lightbox/style.css';
 import styles from 'components/cms/listings/AdminSkipperListing.module.css';
 
 type Props = {
-  skipper: ListingSkipperDef,
-  changeStatus: (id: number, status: string) => void,
+  skipper: ListingSkipperDef;
+  changeStatus: (id: number, status: string) => void;
 };
 
 const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
@@ -72,7 +72,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <AdminListingItem label={t('AdminSkipperListing.firstName')} value={skipper.firstName} />
         <AdminListingItem label={t('AdminSkipperListing.lastName')} value={skipper.lastName} />
         <AdminListingItem label={t('AdminSkipperListing.dob')} value={skipper.birthday} />
-        <AdminListingItem label={t('AdminSkipperListing.mobile')} value={skipper.phone.value} />
+        <AdminListingItem label={t('AdminSkipperListing.mobile')} value={skipper.phone?.value} />
         <AdminListingItem label={t('AdminSkipperListing.languages')} value={skipper.languages?.map(lang => t(lang.code))?.join(', ')} />
       </div>
 
@@ -129,7 +129,9 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
             <Image width={150} height={150} src={userPhoto.small} alt="Skipper" className={styles.image} />
           </button>
         )}
-        {isUserOpen && <Lightbox enableZoom={false} imagePadding={70} mainSrc={userPhoto.original} onCloseRequest={() => setIsUserOpen(false)} />}
+        {isUserOpen && (
+          <Lightbox enableZoom={false} imagePadding={70} mainSrc={userPhoto.original} onCloseRequest={() => setIsUserOpen(false)} />
+        )}
 
         <Typography variant="h4" color="secondary">
           {t('AdminSkipperListing.gallery')}

@@ -198,6 +198,7 @@ export default {
   'Header.listings': 'Listings',
   'Header.bookings': 'Bookings',
   // User Menu
+  'header.user.menu.admin': 'Admin Panel',
   'header.user.menu.dashboard': 'Dashboard',
   'header.user.menu.listings': 'Listings',
   'header.user.menu.messages': 'Messages',

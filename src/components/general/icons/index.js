@@ -35,6 +35,7 @@ import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 
@@ -76,6 +77,7 @@ export {
   NavigateBeforeIcon,
   KeyboardArrowDownIcon,
   FileUploadOutlinedIcon,
+  AdminPanelSettingsIcon,
   PriorityHighRoundedIcon,
   PersonOutlineOutlinedIcon,
 };

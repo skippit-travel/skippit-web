@@ -12,6 +12,7 @@ import {
   DashboardIcon,
   AccountCircleIcon,
   EmailOutlinedIcon,
+  AdminPanelSettingsIcon,
 } from 'components/general/icons';
 import styles from 'components/layout/header/UserMenuDropdown.module.css';
 
@@ -27,12 +28,7 @@ const UserMenuDropdown = ({ authorities = [], onLogout }: Props) => {
   const handleClose = () => setAnchorEl(null);
   return (
     <>
-      <button
-        aria-controls="my-account-dropdown"
-        aria-haspopup="true"
-        onClick={handleClick}
-        className={styles.trigger}
-      >
+      <button aria-controls="my-account-dropdown" aria-haspopup="true" onClick={handleClick} className={styles.trigger}>
         <MenuIcon />
         <AccountCircleIcon />
       </button>
@@ -53,16 +49,22 @@ const UserMenuDropdown = ({ authorities = [], onLogout }: Props) => {
         className={styles.menu}
         disableScrollLock
       >
-        {
-          authorities.includes(Permission.BUSINESS) && (
-            <MenuItem onClick={handleClose}>
-              <Link href={ROUTES.BUSINESS_DASHBOARD} className={styles.menuLink}>
-                <DashboardIcon />
-                {t('header.user.menu.dashboard')}
-              </Link>
-            </MenuItem>
-          )
-        }
+        {authorities.includes(Permission.ADMIN) && (
+          <MenuItem onClick={handleClose}>
+            <Link href={ROUTES.ADMIN_PANEL} className={styles.menuLink}>
+              <AdminPanelSettingsIcon />
+              {t('header.user.menu.admin')}
+            </Link>
+          </MenuItem>
+        )}
+        {authorities.includes(Permission.BUSINESS) && (
+          <MenuItem onClick={handleClose}>
+            <Link href={ROUTES.BUSINESS_DASHBOARD} className={styles.menuLink}>
+              <DashboardIcon />
+              {t('header.user.menu.dashboard')}
+            </Link>
+          </MenuItem>
+        )}
         <MenuItem onClick={handleClose}>
           <Link href={ROUTES.MESSAGES} className={styles.menuLink}>
             <EmailOutlinedIcon />
