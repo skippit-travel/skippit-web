@@ -2,26 +2,17 @@ import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
+import Option from 'utils/types/option';
 import Product from 'utils/vars/Product';
-import { Backend, ajaxService } from 'actions';
 import SortBy from 'utils/vars/commons/SortBy';
+import { Backend, ajaxService } from 'actions';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
+import { SearchFilters, SearchOptions } from 'utils/types/search';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import { useMemo, useState, useEffect, useCallback } from 'react';
 
-type SearchFiltersReturn = {
-  sort?: string | string[];
-  from?: string | string[];
-  to?: string | string[];
-  locations?: string | string[];
-  licenceTypes?: string | string[];
-  languages?: string | string[];
-  priceFrom?: string | string[];
-  priceTo?: string | string[];
-};
-
-export function useSearchFilters(): SearchFiltersReturn {
+export function useSearchFilters(): SearchFilters {
   const { sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo } = useRouter().query;
   return useMemo(
     () => ({
@@ -39,27 +30,22 @@ export function useSearchFilters(): SearchFiltersReturn {
   );
 }
 
-export function useSearchOptions() {
+export function useSearchOptions(): SearchOptions {
   const { t } = useI18n();
-  const [locationOptions, setLocations] = useState([]);
-  const [languageOptions, setLanguages] = useState([]);
+  const [locationOptions, setLocationOptions] = useState<Option[]>([]);
+  const [languageOptions, setLanguageOptions] = useState<Option[]>([]);
 
   useEffect(() => {
     ajaxService.get(Backend.COMMONS_LOCATIONS).then(res =>
-      setLocations(
+      setLocationOptions(
         res.data.map((loc: any) => ({
           label: loc.name,
           value: loc.code,
         }))
       )
     );
-    // ajaxService.get(Backend.COMMONS_AREA_GROUPS)
-    //   .then(res => setLocations(res.data.map(loc => ({
-    //     label: t(loc.code),
-    //     value: loc.code,
-    //   }))));
     ajaxService.get(Backend.COMMONS_LANGUAGES).then(res =>
-      setLanguages(
+      setLanguageOptions(
         res.data.map((lang: any) => ({
           label: lang.description,
           value: lang.code,

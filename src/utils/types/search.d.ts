@@ -1,0 +1,20 @@
+import Option from './option';
+
+export type SearchFilters = {
+  sort?: string | string[];
+  from?: string | string[];
+  to?: string | string[];
+  locations?: string | string[];
+  licenceTypes?: string | string[];
+  languages?: string | string[];
+  priceFrom?: string | string[];
+  priceTo?: string | string[];
+};
+
+export type SearchOptions = {
+  locations: Option[];
+  languages: Option[];
+  sortBy: Option[];
+  accountTypes: Option[];
+  licenceTypes: Option[];
+};

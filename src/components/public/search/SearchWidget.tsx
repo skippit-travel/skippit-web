@@ -1,14 +1,19 @@
 import { useState } from 'react';
-import PropTypes from 'prop-types';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
+import { SearchOptions } from 'utils/types/search';
 import Typography from 'components/general/typography/Typography';
 import TripPlannerWidget from 'components/public/search/TripPlannerWidget';
 import SearchYachtsWidget from 'components/public/search/SearchYachtsWidget';
 import SearchSkipperWidget from 'components/public/search/SearchSkipperWidget';
 import styles from 'components/public/search/SearchWidget.module.scss';
 
-const SearchWidget = ({ locations, licenceTypes, filters, onSearch, className }) => {
+type Props = {
+  options: SearchOptions;
+  className?: string;
+};
+
+const SearchWidget = ({ options, className }: Props) => {
   const [tab, setTab] = useState(0);
   return (
     <section className={`${styles.wrapper} ${className ?? ''}`}>
@@ -27,21 +32,13 @@ const SearchWidget = ({ locations, licenceTypes, filters, onSearch, className })
           <Tab value={2} label="Planner" className={styles.tab}></Tab>
         </Tabs>
         <div className={styles.content}>
-          {tab === 0 && <SearchSkipperWidget />}
-          {tab === 1 && <SearchYachtsWidget />}
+          {tab === 0 && <SearchSkipperWidget options={options} />}
+          {tab === 1 && <SearchYachtsWidget options={options} />}
           {tab === 2 && <TripPlannerWidget />}
         </div>
       </div>
     </section>
   );
-};
-
-SearchWidget.propTypes = {
-  locations: PropTypes.array.isRequired,
-  licenceTypes: PropTypes.array.isRequired,
-  filters: PropTypes.object.isRequired,
-  onSearch: PropTypes.func.isRequired,
-  className: PropTypes.string,
 };
 
 export default SearchWidget;
