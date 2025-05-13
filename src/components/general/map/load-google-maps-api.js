@@ -15,47 +15,49 @@ let googlePromise;
  * @returns {string}
  */
 function buildGoogleMapsUrl({ base, apiKey, client, libraries, language, version, callback }) {
-	let url = base;
+  let url = base;
 
-	if ( apiKey ) {
-		url += `?key=${apiKey}`;
-	}
-	if ( client ) {
-		url += `&client=${client}`;
-	}
-	if ( libraries && libraries.length > 0 ) {
-		url += `&libraries=${libraries.join(",")}`;
-	}
-	if ( language ) {
-		url += `&language=${language}`;
-	}
-	if ( version ) {
-		url += `&v=${version}`;
-	}
-	if ( callback ) {
-		url += `&callback=${callback}`;
-	}
+  if (apiKey) {
+    url += `?key=${apiKey}`;
+  }
+  if (client) {
+    url += `&client=${client}`;
+  }
+  if (libraries && libraries.length > 0) {
+    url += `&libraries=${libraries.join(',')}`;
+  }
+  if (language) {
+    url += `&language=${language}`;
+  }
+  if (version) {
+    url += `&v=${version}`;
+  }
+  if (callback) {
+    url += `&callback=${callback}`;
+  }
 
-	return url;
+  url += `&loading=async`;
+
+  return url;
 }
 buildGoogleMapsUrl.propTypes = PropTypes.shape({
-	base: PropTypes.string.isRequired,
-	apiKey: PropTypes.string.isRequired,
-	client: PropTypes.string,
-	libraries: PropTypes.arrayOf(PropTypes.string),
-	language: PropTypes.string,
-	version: PropTypes.string,
-	callback: PropTypes.string.isRequired
+  base: PropTypes.string.isRequired,
+  apiKey: PropTypes.string.isRequired,
+  client: PropTypes.string,
+  libraries: PropTypes.arrayOf(PropTypes.string),
+  language: PropTypes.string,
+  version: PropTypes.string,
+  callback: PropTypes.string.isRequired,
 });
 
 const LoadGoogleMapsApiShape = PropTypes.shape({
-	base: PropTypes.string,
-	apiKey: PropTypes.string.isRequired,
-	client: PropTypes.string,
-	libraries: PropTypes.arrayOf(PropTypes.string),
-	language: PropTypes.string,
-	version: PropTypes.string,
-	callback: PropTypes.string
+  base: PropTypes.string,
+  apiKey: PropTypes.string.isRequired,
+  client: PropTypes.string,
+  libraries: PropTypes.arrayOf(PropTypes.string),
+  language: PropTypes.string,
+  version: PropTypes.string,
+  callback: PropTypes.string,
 });
 
 /**
@@ -63,19 +65,19 @@ const LoadGoogleMapsApiShape = PropTypes.shape({
  * @param params
  */
 function load(params) {
-	const apiUrl = buildGoogleMapsUrl({
-		base: 'https://maps.googleapis.com/maps/api/js',
-		callback: 'googleMapAPICallback',
-		...params
-	});
+  const apiUrl = buildGoogleMapsUrl({
+    base: 'https://maps.googleapis.com/maps/api/js',
+    callback: 'googleMapAPICallback',
+    ...params,
+  });
 
-	// Asynchronously load the Google Maps script, passing in the callback reference
-	// const ref = window.document.getElementsByTagName("script")[0];
-	const script = document.createElement("script");
-	script.type = 'text/javascript';
-	script.src = apiUrl;
-	script.async = true;
-	document.querySelector('head')?.appendChild(script);
+  // Asynchronously load the Google Maps script, passing in the callback reference
+  // const ref = window.document.getElementsByTagName("script")[0];
+  const script = document.createElement('script');
+  script.type = 'text/javascript';
+  script.src = apiUrl;
+  script.async = true;
+  document.querySelector('head')?.appendChild(script);
 }
 load.propTypes = LoadGoogleMapsApiShape;
 
@@ -85,28 +87,28 @@ load.propTypes = LoadGoogleMapsApiShape;
  * @returns {Promise<Object>}
  */
 export default function loadGoogleMapsAPI(params) {
-	if ( window.google ) {
-		return Promise.resolve(window.google);
-	}
+  if (window.google) {
+    return Promise.resolve(window.google);
+  }
 
-	if ( !googlePromise ) {
-		googlePromise = new Promise((resolve, reject) => {
-			window.googleMapAPICallback = () => {
-				clearTimeout(googleTimer);
-				googleTimer = undefined;
-				resolve(window.google);
-			};
+  if (!googlePromise) {
+    googlePromise = new Promise((resolve, reject) => {
+      window.googleMapAPICallback = () => {
+        clearTimeout(googleTimer);
+        googleTimer = undefined;
+        resolve(window.google);
+      };
 
-			load(params);
+      load(params);
 
-			googleTimer = setTimeout(() => {
-				if ( !window.google ) {
-					reject(new Error('Loading google maps api over 10 seconds. Rejecting.'));
-				}
-			}, 10000);
-		});
-	}
+      googleTimer = setTimeout(() => {
+        if (!window.google) {
+          reject(new Error('Loading google maps api over 10 seconds. Rejecting.'));
+        }
+      }, 10000);
+    });
+  }
 
-	return googlePromise;
+  return googlePromise;
 }
 loadGoogleMapsAPI.propTypes = LoadGoogleMapsApiShape;
