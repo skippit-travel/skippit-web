@@ -23,13 +23,10 @@ FROM base AS builder
 RUN corepack enable # yarn 4 needs that
 WORKDIR /app
 
-ARG DOT_ENV
-
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Public settings are supplied at start time (see .env.example); never bake an env file in.
 RUN rm -f ./.env*
-# This will do the trick, use the corresponding env file for each environment.
-COPY $DOT_ENV .env
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry

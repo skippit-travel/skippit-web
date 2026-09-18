@@ -9,8 +9,6 @@
     "dev:stag-proxy": "cross-env PROXY=stag NODE_ENV=development PORT=3000 node server.js",
     "build": "next build",
     "start": "next start",
-    "start:stag": "env-cmd -f .env.staging next build && next start -p 3001 &",
-    "start:prod": "next build && next start &",
     "storybook": "storybook dev",
     "build-storybook": "storybook build"
   },

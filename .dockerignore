@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.git/
+.idea/
+.plans/
+docker_images/
+.env
+.env.*
+!.env.example
