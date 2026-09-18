@@ -1,6 +1,6 @@
 # Portable frontend runtime configuration
 
-Status: implemented, verification in progress. Branch: `feature/portable-frontend-configuration`.
+Status: implemented and verified locally; awaiting review. Branch: `feature/portable-frontend-configuration`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
@@ -54,7 +54,15 @@ The three address values are loaded and exposed through `getPublicConfig()` now;
 
 ## Verification (2026-09-18)
 
-- `tsc --noEmit` and `eslint` pass on the changed files.
-- `next build` succeeds when linting is skipped; the lint failures come from untracked logo files that are not part of this change.
-- Pending: run the standalone build twice with different environments, check the embedded configuration and screenshots, and confirm no secret reaches the public output (needs approval to start local verification servers and build the image).
+- `tsc --noEmit` and `eslint` pass on the changed files. `next build` succeeds when linting is skipped; the lint failures come from untracked logo files in the working tree that are not part of this change. `docker build` from the committed tree (`git archive HEAD`) produced `skippit/web` locally.
+- The image contains no `.env*` file, and the client bundles contain no `NEXT_PUBLIC_` names, no Google key and no OAuth client secret.
+- The same image ran twice with different `--env-file`s. Each page load embedded its own `publicConfig` (same-origin empty addresses vs `https://api.two.example.test` and `https://media.two.example.test`, different Facebook app ids, Analytics id only in the second) and was served with `Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate`.
+- Headless Chrome screenshots of the standalone build (`.plans/scratch/home-3100.png`, `home-3101.png`, not committed): the first environment renders the search home page, the second the newsletter landing page; the Analytics tag script loads only in the second.
+- Every route is now server-rendered (`ƒ` in the build output), as decided.
+- Throwaway containers and servers were stopped and removed afterwards.
 
+## Outstanding
+
+- API, chat and media consumers still use relative paths; wiring them to the address settings belongs to the services and media plans.
+- `next.config.js` `images.remotePatterns` keeps fixed hostnames (media plan).
+- The CI workflow still deploys `feature/*` pushes to staging; unchanged and outside this plan.
