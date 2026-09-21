@@ -1,6 +1,6 @@
 # Portable frontend media integration
 
-Status: proposed; implementation requires explicit approval. Branch: `portable-frontend-media`.
+Status: proposed; implementation requires explicit approval. Branch: `refactor/portable-frontend-media`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 

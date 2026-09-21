@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { GoogleMapsApiKey } from 'utils/env-vars';
+import { getPublicConfig } from 'utils/public-config';
 import loadGoogleMapsAPI from 'components/general/map/load-google-maps-api';
 
 export default function useGoogleMapsApi() {
@@ -10,7 +10,7 @@ export default function useGoogleMapsApi() {
   //
   useEffect(() => {
     let isMounted = true
-    loadGoogleMapsAPI({ apiKey: GoogleMapsApiKey, libraries: ['places'] })
+    loadGoogleMapsAPI({ apiKey: getPublicConfig().googleMapsApiKey, libraries: ['places'] })
       .then(google => isMounted && setGoogle(google))
     return () => { isMounted = false; };
   }, []);

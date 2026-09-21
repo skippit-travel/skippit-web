@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FacebookAppId, FacebookAPIVersion, FacebookSDKLanguage } from 'utils/env-vars';
+import { getPublicConfig } from 'utils/public-config';
 
 let facebookSDKPromise;
 
@@ -11,7 +11,7 @@ function createFacebookScript() {
   const script = document.createElement('script');
   script.id = 'facebook-jssdk';
   script.type = 'text/javascript';
-  script.src = `https://connect.facebook.net/${FacebookSDKLanguage}/sdk.js`;
+  script.src = `https://connect.facebook.net/${getPublicConfig().facebookSdkLanguage}/sdk.js`;
   script.async = true;
   document.querySelector('head')?.appendChild(script);
 }
@@ -29,11 +29,12 @@ function getFacebookSDK() {
     facebookSDKPromise = new Promise((resolve, reject) => {
       // Set callback for facebook in window
       window.fbAsyncInit = () => {
+        const { facebookAppId, facebookApiVersion } = getPublicConfig();
         window.FB.init({
           xfbml: false,
           cookie: false,
-          appId: FacebookAppId,
-          version: FacebookAPIVersion,
+          appId: facebookAppId,
+          version: facebookApiVersion,
         });
         facebookSDKPromise = null;
         resolve(window.FB);

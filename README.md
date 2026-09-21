@@ -1,10 +1,11 @@
 # Content
 
 - [Install Dependencies](#install-dependencies)
+- [Configuration](#configuration)
 - [Development](#development)
 - [Build & Deploy](#build--deploy)
   - [Build with Docker](#build-with-docker)
-  - [Deploy with Docker](#deploy-with-docker)
+  - [Run with Docker](#run-with-docker)
 
 
 # Install Dependencies
@@ -13,14 +14,24 @@ yarn
 ```
 
 
+# Configuration
+
+Deployment-dependent public settings (service addresses, Facebook app id,
+Google keys, feature flags) are read by the Next.js server from environment
+variables on each request and embedded in the page. The same build serves
+every environment; nothing is baked in at build time.
+
+`.env.example` documents every variable. For development copy it to
+`.env.local` (gitignored) and fill in the values. Changing a value requires a
+server restart and a full page reload in the browser.
+
+
 # Development
 
 Run the development server:
 
 ```bash
 yarn dev
-# or
-npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
@@ -30,62 +41,20 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Build With Docker
 
-Build Staging
-
 ```bash
-docker compose build staging
+docker compose build
 ```
 
-Build Production
+## Run With Docker
+
+Supply the public settings at start time with `--env-file` (see `.env.example`):
 
 ```bash
-docker compose build production
+docker run --name skippit-web -d --publish 127.0.0.1:3000:3000 --env-file /web-pub/production/web.env skippit/web:latest
 ```
 
-Up for staging
+Or locally, after copying `.env.example` to `.env`:
 
 ```bash
-docker compose up staging -d
+docker compose up -d
 ```
-
-Build Production
-
-```bash
-docker compose up production -d
-```
-
-Down staging
-
-```bash
-docker compose --profile staging down
-```
-
-Down production
-
-```bash
-docker compose --profile staging down
-```
-
-## Deploy with Docker
-
-Staging
-
-```bash
-docker run --name skippit-web-staging -d --publish 3001:3000 skippit/web-staging:latest
-```
-
-Production
-
-```bash
-docker run --name skippit-web-production -d --publish 3000:3000 skippit/web-production:latest
-```
-
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!

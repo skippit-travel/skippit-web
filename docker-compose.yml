@@ -1,24 +1,10 @@
 services:
-  staging:
-    image: skippit/web-staging
-    container_name: skippit-web-staging
+  web:
+    image: skippit/web
+    container_name: skippit-web
     build:
       dockerfile: ./Dockerfile
-      args:
-        DOT_ENV: .env.staging.sample
+    # Copy .env.example to .env and fill it in.
+    env_file: .env
     ports:
       - '3000:3000'
-    profiles:
-      - staging
-
-  production:
-    image: skippit/web-production
-    container_name: skippit-web-production
-    build:
-      dockerfile: ./Dockerfile
-      args:
-        DOT_ENV: .env.production.sample
-    ports:
-      - '3000:3000'
-    profiles:
-      - production

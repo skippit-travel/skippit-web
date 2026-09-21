@@ -23,8 +23,7 @@ on:
 env:
   REGISTRY: ghcr.io
   ORGANIZATION: skippit-travel
-  STAGING_IMAGE_NAME: web-staging
-  PRODUCTION_IMAGE_NAME: web-production
+  IMAGE_NAME: web
   STAGING_CONTAINER_NAME: skippit-web-staging
   PRODUCTION_CONTAINER_NAME: skippit-web-production
 
@@ -62,27 +61,13 @@ jobs:
           username: ${{ env.ORGANIZATION }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image (Staging)
+      - name: Build and push Docker image
         uses: docker/build-push-action@v6
-        if: github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/heads/feature/') || github.event_name == 'workflow_dispatch'
         with:
           context: .
           file: ./Dockerfile
-          build-args: |
-            DOT_ENV=.env.staging.sample
           push: true
-          tags: ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ steps.extract-version.outputs.version }}
-
-      - name: Build and push Docker image (Production)
-        uses: docker/build-push-action@v6
-        if: github.ref == 'refs/heads/master'
-        with:
-          context: .
-          file: ./Dockerfile
-          build-args: |
-            DOT_ENV=.env.production.sample
-          push: true
-          tags: ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ steps.extract-version.outputs.version }}
+          tags: ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ steps.extract-version.outputs.version }}
 
   deploy:
     name: Deploy docker image from ghcr to server
@@ -100,10 +85,10 @@ jobs:
           port: ${{ secrets.SERVER_SSH_PORT }}
           script: |
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ${{ env.REGISTRY }} -u ${{ github.repository_owner }} --password-stdin
-            docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
             docker stop ${{ env.STAGING_CONTAINER_NAME }} || true
             docker rm ${{ env.STAGING_CONTAINER_NAME }} || true
-            docker run --name ${{ env.STAGING_CONTAINER_NAME }} -d --publish 127.0.0.1:3001:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.STAGING_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker run --name ${{ env.STAGING_CONTAINER_NAME }} -d --publish 127.0.0.1:3001:3000 --env-file /web-pub/staging/web.env ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
 
       - name: SSH Deploy (Production)
         uses: appleboy/ssh-action@master
@@ -115,7 +100,7 @@ jobs:
           port: ${{ secrets.SERVER_SSH_PORT }}
           script: |
             echo ${{ secrets.GITHUB_TOKEN }} | docker login ${{ env.REGISTRY }} -u ${{ github.repository_owner }} --password-stdin
-            docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker pull ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
             docker stop ${{ env.PRODUCTION_CONTAINER_NAME }} || true
             docker rm ${{ env.PRODUCTION_CONTAINER_NAME }} || true
-            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 127.0.0.1:3000:3000 ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.PRODUCTION_IMAGE_NAME }}:${{ needs.build.outputs.version }}
+            docker run --name ${{ env.PRODUCTION_CONTAINER_NAME }} -d --publish 127.0.0.1:3000:3000 --env-file /web-pub/production/web.env ${{ env.REGISTRY }}/${{ env.ORGANIZATION }}/${{ env.IMAGE_NAME }}:${{ needs.build.outputs.version }}
