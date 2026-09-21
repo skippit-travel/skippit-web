@@ -1,6 +1,6 @@
 # Portable frontend runtime configuration
 
-Status: implemented and verified locally; awaiting review. Branch: `feature/portable-frontend-configuration`.
+Status: implemented and verified locally; awaiting review. Branch: `refactor/portable-frontend-configuration`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
@@ -47,7 +47,7 @@ Documented in `.env.example`. All values reach the browser; none is a secret.
 
 The three address values are loaded and exposed through `getPublicConfig()` now; wiring the API, chat and media consumers to them belongs to the services and media plans. `next.config.js` `images.remotePatterns` still lists fixed hostnames; the media plan owns that.
 
-## Operator actions before merge
+## Operator actions before the parent branch is merged
 
 - Create `/web-pub/staging/web.env` and `/web-pub/production/web.env` on the VM from `.env.example` with the values of the removed sample files (available in git history at commit `73c8e51`).
 - Developers: rename the variables in the local `.env.local` to the new names (see `.env.example`); `NEXT_PUBLIC_*` names are no longer read.
@@ -65,4 +65,4 @@ The three address values are loaded and exposed through `getPublicConfig()` now;
 
 - API, chat and media consumers still use relative paths; wiring them to the address settings belongs to the services and media plans.
 - `next.config.js` `images.remotePatterns` keeps fixed hostnames (media plan).
-- The CI workflow still deploys `feature/*` pushes to staging; unchanged and outside this plan.
+- The env files from the operator actions are needed only when the parent branch is merged into `develop` or `master` (see Branching in the umbrella plan).

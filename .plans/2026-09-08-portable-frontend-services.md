@@ -1,6 +1,6 @@
 # Portable frontend API, authentication, and chat
 
-Status: proposed; implementation requires explicit approval. Branch: `portable-frontend-services`.
+Status: proposed; implementation requires explicit approval. Branch: `refactor/portable-frontend-services`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
