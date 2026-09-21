@@ -38,7 +38,7 @@ Documented in `.env.example`. All values reach the browser; none is a secret.
 | `SKIPPIT_PUBLIC_API_URL` | empty (same origin) | services plan (API/auth) |
 | `SKIPPIT_PUBLIC_CHAT_URL` | empty (same origin) | services plan (chat) |
 | `SKIPPIT_PUBLIC_MEDIA_URL` | empty (same origin) | media plan |
-| `SKIPPIT_FACEBOOK_APP_ID` (same as backend) | empty | Facebook SDK |
+| `SKIPPIT_FACEBOOK_APP_ID` (same value as backend `skippit.security.provider.facebook.app-id`) | empty | Facebook SDK |
 | `SKIPPIT_FACEBOOK_API_VERSION` | `v10.0` | Facebook SDK |
 | `SKIPPIT_FACEBOOK_SDK_LANGUAGE` | `en_US` | Facebook SDK |
 | `SKIPPIT_GOOGLE_ANALYTICS_ID` | empty (disabled) | GoogleAnalytics component |
