@@ -31,7 +31,10 @@ Restore the matching frontend image on rollback. Leave storage unchanged during 
 
 Started from parent `6267a34`. Requires backend phase 3 on
 `refactor/portable-object-storage-phase-3` (based on phase-2 parent `82e362a`).
-Company logos retain backend image URLs; CV links use the backend document `url`.
+Company logos retain backend image URLs directly in `transformCompanyDetails`,
+including the existing id guard and fallback alt text. The redundant image
+transform helper is removed. CV links use the backend document `url` and explicitly
+set `rel="noopener"`.
 The frontend no longer reconstructs upload paths or forces PDF extensions.
 Existing image components and the Next resizer remain in use.
 
@@ -40,14 +43,16 @@ The existing allowlist, including Nausys, remains; README provides exact setup.
 `SKIPPIT_PUBLIC_MEDIA_URL` does not rewrite backend URLs or the allowlist.
 
 PR: https://github.com/skippit-travel/skippit-web/pull/35. Implementation is
-`1321816`; coordinated backend implementation/tests are through `c7225a6` in
+`785dd0f`; coordinated backend implementation/tests are through `a68635e` in
 https://github.com/skippit-travel/skippit-backend/pull/5.
 
 ## Verification (2026-09-22)
 
 - `./node_modules/.bin/tsc --noEmit`: passed.
 - Focused ESLint on `next.config.js`, `BusinessProfile.tsx`, `media-utils.ts`,
-  `transform-image.ts`, and `FileDef.ts`: passed.
+  `transform-company-details.ts`, and `FileDef.ts`: passed. The latest type/lint
+  checks passed after removing `transform-image.ts`. Direct executable assertions
+  verified the logo id guard, preserved URL, and fallback alt text.
 - Ran isolated Next development servers from committed copies of this branch and
   its parent. A fixture used the actual BusinessProfile and Gallery components,
   company-logo transformation, all four image variants, and an identity-card image.
@@ -65,6 +70,12 @@ https://github.com/skippit-travel/skippit-backend/pull/5.
   a component-level browser check, not a production image or full authenticated
   settings/admin UI test. Nausys's allowlist entry remains unchanged; its live
   remote service was not contacted.
+
+The latest browser check of the simplified logo transformation and CV link loaded
+all eight fixture images through Next, returned HTTP 200 for the document, and
+confirmed `rel="noopener"` with no page errors. Screenshot:
+`.plans/scratch/media-review.png`; the product UI matches the earlier screenshot
+(the only pixel difference is Next's development indicator).
 
 ## Remaining acceptance at provider cutover
 
