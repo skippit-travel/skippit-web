@@ -83,3 +83,12 @@ The owner will add actual storage hostnames and rebuild. Verify the production
 image against the selected provider/CDN, real document links, and full upload/
 settings/admin screens with migrated production-like data before cutover.
 Temporary servers were stopped. Existing uncommitted logo files were untouched.
+
+## Local Compose media integration
+
+Use the backend Compose MinIO bucket through
+`https://local.skippit.com/media/`. The existing explicit image hostname allowlist
+already admits this origin. Document backend startup and configuration, Node trust
+of the local mkcert certificate authority, and shutdown. Clarify that public
+settings are runtime values while image hostnames require a rebuild. No production
+hostname is added. Verification against isolated Compose is pending.
