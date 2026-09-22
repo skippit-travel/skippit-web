@@ -6,6 +6,8 @@
 - [Build & Deploy](#build--deploy)
   - [Build with Docker](#build-with-docker)
   - [Run with Docker](#run-with-docker)
+  - [Public media](#public-media)
+  - [Service routing and authentication](#service-routing-and-authentication)
 
 
 # Install Dependencies
@@ -111,3 +113,31 @@ No storage provider hostname has been selected yet. Add it and rebuild before
 cutover. `SKIPPIT_PUBLIC_MEDIA_URL` does not configure Next's baked image
 allowlist; the backend's `SKIPPIT_STORAGE_PUBLICURL` controls returned URLs.
 Storage credentials belong only in the backend environment.
+
+## Service routing and authentication
+
+Two arrangements are supported, with the same image. The backend README
+(**Routing and authentication**) is authoritative for cookies, request
+protection, the edge (reverse proxy) contract and provider registrations.
+
+| | Same origin | Separate backend |
+| --- | --- | --- |
+| Browser address | `https://skippit.gr` | `https://skippit.gr` |
+| `SKIPPIT_PUBLIC_API_URL` / `SKIPPIT_PUBLIC_CHAT_URL` | empty | `https://api.skippit.gr` (both) |
+| `/api`, `/authentication`, `/oauth`, `/chat` | edge forwards to Spring | browser calls Spring directly |
+
+- Next has no `/api` routes of its own: `/api` always belongs to Spring.
+- All backend calls go through `src/actions/backend-client.js`. It applies the
+  API origin, sends credentials, and adds `X-Skippit-Request: 1` to
+  authentication mutations. It refuses absolute URLs, so the bearer token never
+  goes to another host. Use plain `axios` for anything that is not Spring.
+- Social callbacks (`/auth/login/{google,twitter}`, `/auth/link/{google,twitter}`)
+  and email links stay on the canonical frontend origin in both arrangements.
+  Register them on that hostname only. A provider redirect is accepted only in
+  the browser tab that started it, within ten minutes.
+- Serve the app from one canonical origin per environment. The edge redirects
+  every alias (for example `www.skippit.gr`) with 301 before any page loads;
+  aliases are not allowed origins.
+- Frontend and backend versions deploy together: the backend rejects
+  authentication requests without the new marker. Reload old tabs after deploying.
+  In-progress social logins from before the deployment must be started again.
