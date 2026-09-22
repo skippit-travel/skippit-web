@@ -1,6 +1,6 @@
 # Portable frontend media integration
 
-Status: implementation in progress. Branch: `refactor/portable-frontend-media-phase-3`.
+Status: implemented and verified locally; production storage hosts remain pending. Branch: `refactor/portable-frontend-media-phase-3`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
@@ -39,4 +39,36 @@ The owner has not selected storage hosts and will add them and rebuild later.
 The existing allowlist, including Nausys, remains; README provides exact setup.
 `SKIPPIT_PUBLIC_MEDIA_URL` does not rewrite backend URLs or the allowlist.
 
-Verification is pending. Local logo work is excluded from this change.
+PR: https://github.com/skippit-travel/skippit-web/pull/35. Implementation is
+`1321816`; coordinated backend implementation/tests are through `c7225a6` in
+https://github.com/skippit-travel/skippit-backend/pull/5.
+
+## Verification (2026-09-22)
+
+- `./node_modules/.bin/tsc --noEmit`: passed.
+- Focused ESLint on `next.config.js`, `BusinessProfile.tsx`, `media-utils.ts`,
+  `transform-image.ts`, and `FileDef.ts`: passed.
+- Ran isolated Next development servers from committed copies of this branch and
+  its parent. A fixture used the actual BusinessProfile and Gallery components,
+  company-logo transformation, all four image variants, and an identity-card image.
+  Compared the old local paths with backend URLs from isolated MinIO storage.
+  All images loaded through `/_next/image`, the CV returned HTTP 200 at its direct
+  storage URL, and gallery lightbox opened the original. No browser page errors.
+- Parent/local and phase-3/storage screenshots were both 1440 x 1342 and had zero
+  differing pixels. Files: `.plans/scratch/media-before.png`, `media-after.png`.
+- Switched the fixture to backfilled objects on the second storage endpoint;
+  all image URLs and the CV loaded, including regenerated variants. Screenshot:
+  `.plans/scratch/media-migrated.png`. Missing variants are regenerated from the
+  stored JPEG, so recompression can differ slightly from the first upload.
+- Test-only copies of the Next config admitted the two localhost storage endpoints.
+  The committed allowlist remains unchanged except for setup guidance. This was
+  a component-level browser check, not a production image or full authenticated
+  settings/admin UI test. Nausys's allowlist entry remains unchanged; its live
+  remote service was not contacted.
+
+## Remaining acceptance at provider cutover
+
+The owner will add actual storage hostnames and rebuild. Verify the production
+image against the selected provider/CDN, real document links, and full upload/
+settings/admin screens with migrated production-like data before cutover.
+Temporary servers were stopped. Existing uncommitted logo files were untouched.
