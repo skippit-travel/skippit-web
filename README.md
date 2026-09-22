@@ -29,31 +29,40 @@ server restart and a full page reload in the browser.
 
 # Development
 
-For local media, first follow the backend repository's **Local services** setup
-in `skippit-back/README.md`. Its Compose stack starts MinIO, creates the
-`skippit-media` bucket, and serves anonymous downloads through
-`https://local.skippit.com/media/`. Run Spring on port 8080 with the updated
-`application-local.yml` storage values. Existing local configuration files must
-have the `skippit.storage` block copied from `application-dev.yml`.
-
-From this frontend repository, run the development server with the local
-certificate authority trusted by Node:
+Use Node.js and Yarn 4.3.1. First follow **Local services** in
+`../skippit-back/README.md` to start PostgreSQL, MinIO, and host-run Spring on
+port 8080. From this frontend repository:
 
 ```bash
-NODE_EXTRA_CA_CERTS="$(mkcert -CAROOT)/rootCA.pem" yarn dev
+cp -n .env.example .env.local
+yarn install --immutable
+yarn dev
 ```
 
-Open [https://local.skippit.com](https://local.skippit.com) with your browser.
-Upload a profile photo or company logo and open its page. Images should load
-through `/_next/image`; CV links should open `/media/docs/...` directly.
-The existing `local.skippit.com` image allowlist entry covers this setup.
-No production storage hostname is needed for local development.
+Open `http://localhost:3000`. Keep `SKIPPIT_PUBLIC_API_URL` and
+`SKIPPIT_PUBLIC_CHAT_URL` empty in `.env.local`. Next's development routing
+forwards `/api`, `/authentication`, `/oauth`, and `/chat` to localhost:8080,
+including WebSockets and SockJS fallback. Next's hot reload uses its own route.
+`yarn dev:turbo` uses the same configuration. Production uses standalone output
+and does not include these development rewrites.
 
-For an IDE launch, set `NODE_EXTRA_CA_CERTS` to the absolute path printed by
-`echo "$(mkcert -CAROOT)/rootCA.pem"` before starting Node. Stop Next with Ctrl+C
-(or your IDE's stop button). From `skippit-back`, stop local infrastructure with
-`docker compose -f dev_setup/docker-compose.yml down`; this preserves its data.
+For an existing `.env.local`, clear old API/chat/media addresses and preserve
+other public values. Remove `NODE_EXTRA_CA_CERTS` from the shell or IDE launch
+configuration (`unset NODE_EXTRA_CA_CERTS` in Bash). No certificates, Nginx,
+custom DNS, or production build are needed. Leave personal certificates and
+system trust entries alone. The old custom-proxy commands are replaced by
+`yarn dev`.
 
+Media URLs come directly from Spring as
+`http://localhost:9000/skippit-media/...`. The exact host, port, and bucket path
+are allowed in `next.config.js`. Upload a photo and inspect its `/_next/image`
+request; open a CV to check its direct MinIO URL. Keep localhost throughout
+browser URLs and social callbacks; 127.0.0.1 is a different browser origin.
+See the backend README for provider-console setup and unverified provider limits.
+
+Stop Next with Ctrl+C or your IDE stop button. Stop Spring separately. From
+`../skippit-back`, run `docker compose -f dev_setup/docker-compose.yml down`
+to stop infrastructure while retaining its data. Do not use `down -v`.
 
 # Build & Deploy
 

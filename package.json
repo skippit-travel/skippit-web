@@ -5,8 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbopack",
-    "dev:local-proxy": "cross-env PROXY=local NODE_ENV=development PORT=3000 node server.js",
-    "dev:stag-proxy": "cross-env PROXY=stag NODE_ENV=development PORT=3000 node server.js",
     "build": "next build",
     "start": "next start",
     "storybook": "storybook dev",
