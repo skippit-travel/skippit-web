@@ -22,17 +22,6 @@ export function getLogoPlaceholderImage() {
   return urls;
 }
 
-export const getImageUrl = (filename: string, size: number | undefined, includeDomain: boolean = false) => {
-  if (!filename) return undefined;
-  const domain = includeDomain ? `${window.location.origin}` : '';
-  const pathToken = `/images/${filename.split('', 3).join('/')}`;
-  const sizeToken = size ? `--${size}` : '';
-  const extensionToken = '.jpg';
-  return `${domain}${pathToken}/${filename}${sizeToken}${extensionToken}`;
-};
-
-export const getDocUrl = (filename: string) => `/docs/${filename.split('', 3).join('/')}/${filename}.pdf`;
-
 export function extractExif(file: any) {
   return new Promise(resolve =>
     EXIF.getData(file, function (this: any) {
