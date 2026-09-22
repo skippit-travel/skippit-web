@@ -1,6 +1,6 @@
 # Phase 3a: Frontend development on HTTP localhost
 
-Status: implementation in progress; approved 2026-09-22. Live acceptance pending.
+Status: implemented; local verification completed 2026-09-22 with the limits below.
 Implementation branch: `refactor/http-local-frontend`, from the updated
 `refactor/deployment-portability` parent after phase 3 merges.
 
@@ -77,7 +77,44 @@ example describe the localhost setup and migration of private configuration.
 
 Configuration assertions passed for development routes, production build/server
 isolation, and standalone output. `timeout 120 yarn exec tsc --noEmit` and
-`timeout 120 yarn exec eslint next.config.js` passed, as did `git diff --check`. Live transport,
-authentication, chat, media, persistence, and screenshot acceptance await permission
-to start temporary local verification services. No production build or provider
+`timeout 120 yarn exec eslint next.config.js` passed, as did `git diff --check`. The user authorized temporary isolated verification services on 2026-09-22;
+results follow below. No production build or provider
 compatibility is claimed. Existing untracked logo files were not changed.
+
+## Live verification (2026-09-22)
+
+Used `yarn dev` at localhost:3000 without NODE_EXTRA_CA_CERTS, with Spring at
+localhost:8080 and project-isolated PostgreSQL/MinIO. See the backend plan for
+service configuration, reset-email correction, and persistence details.
+
+Passed through the actual development rewrites:
+
+- Registration, login, expired-token refresh, logout, cookie attributes and
+  clearing, untrusted-Origin rejection, and localhost Google callback generation.
+- Multipart uploads for all six categories, direct documents/images, all image
+  variants through Next resizing, and replacement cleanup.
+- Two-user messages and replies over WebSocket and forced SockJS xhr-polling;
+  reconnect and message delivery after Spring restart.
+- Browser login and profile-photo upload/deletion through actual UI controls;
+  captured-email verification and password reset through browser pages.
+- Browser connection to `ws://localhost:3000/_next/webpack-hmr` alongside backend
+  proxying. A source-edit hot-reload cycle was not exercised.
+- Database/file row counts and image/document downloads after forced container
+  recreation with the same isolated volumes.
+
+Ran scratch harnesses `phase3a-auth.cjs`, `phase3a-media.cjs`, `phase3a-chat.cjs`,
+`phase3a-reconnect.cjs`, `phase3a-browser.cjs`, `phase3a-links.cjs`, and
+`phase3a-reset-delete.cjs` with explicit 60–180 second timeouts. Auth assertions
+completed, but its process remained alive until timeout. Other harnesses exited 0.
+The first links check opened reset in the session authenticated by verification,
+which correctly redirected home; reset passed in a new unauthenticated context.
+
+Compared login screenshots against a scratch checkout of parent `35090bb` served
+at localhost:3100 with identical 1440x1000 viewports. Screenshots have the same
+layout; 1,174 of 4,320,000 color channels differ. Inspected the login and uploaded
+profile-photo screenshots. Artifacts are in `.plans/scratch/phase3a-*.png`.
+No UI source was changed, including the user's untracked logo files.
+
+All task-started servers and isolated containers were stopped. Real social login,
+provider-console acceptance, other individual upload forms, and production builds
+remain unverified. All upload categories were covered through real HTTP requests.
