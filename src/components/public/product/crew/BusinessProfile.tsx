@@ -182,7 +182,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
 
               <ProductSection className={styles.details}>
                 <div className={styles.detailsSection}>
-                  <a href={profile.cv.url} target="_blank" className={styles.downloadCV}>
+                  <a href={profile.cv.url} target="_blank" rel="noopener" className={styles.downloadCV}>
                     <AttachFileIcon />
                     {t('BusinessProfile.cv')}
                   </a>

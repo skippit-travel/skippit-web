@@ -1,5 +1,4 @@
 import CompanyDef from 'utils/shapes/general/CompanyDef';
-import { transformImage } from 'utils/transform/transform-image';
 
 export default function transformCompanyDetails(data: any): CompanyDef {
   return {
@@ -19,6 +18,6 @@ export default function transformCompanyDetails(data: any): CompanyDef {
     vatCode: data.vatCode ?? '',
     vatNumber: data.vatNumber ?? '',
     directorName: data.directorName ?? '',
-    logo: transformImage(data.logo),
+    logo: data.logo?.id ? { ...data.logo, alt: data.logo.alt ?? '' } : undefined,
   }
 }
