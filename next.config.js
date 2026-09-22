@@ -1,3 +1,5 @@
+const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
@@ -12,9 +14,10 @@ const nextConfig = {
     // Add the chosen public storage hosts here before building the image.
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'local.skippit.com',
-        pathname: '**',
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '9000',
+        pathname: '/skippit-media/**',
       },
       {
         protocol: 'https',
@@ -45,4 +48,14 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+module.exports = phase => ({
+  ...nextConfig,
+  ...(phase === PHASE_DEVELOPMENT_SERVER && {
+    async rewrites() {
+      return ['/api', '/authentication', '/oauth', '/chat'].map(path => ({
+        source: `${path}/:path*`,
+        destination: `http://localhost:8080${path}/:path*`,
+      }));
+    },
+  }),
+});
