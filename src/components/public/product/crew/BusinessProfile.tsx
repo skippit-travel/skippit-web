@@ -18,7 +18,7 @@ import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
 import Typography from 'components/general/typography/Typography';
 import ProductSection from 'components/public/product/ProductSection';
-import { getDocUrl, getUserPlaceholderImage } from 'utils/media-utils';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import ProductContainer from 'components/public/product/ProductContainer';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/ProductAvailabilityWidget';
@@ -176,13 +176,13 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
             </div>
           </ProductSection>
 
-          {profile?.cv?.filename && (
+          {profile?.cv?.url && (
             <>
               <Divider />
 
               <ProductSection className={styles.details}>
                 <div className={styles.detailsSection}>
-                  <a href={getDocUrl(profile.cv.filename)} target="_blank" className={styles.downloadCV}>
+                  <a href={profile.cv.url} target="_blank" className={styles.downloadCV}>
                     <AttachFileIcon />
                     {t('BusinessProfile.cv')}
                   </a>

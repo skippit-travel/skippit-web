@@ -1,6 +1,6 @@
 # Portable frontend media integration
 
-Status: proposed; implementation requires explicit approval. Branch: `refactor/portable-frontend-media`.
+Status: implementation in progress. Branch: `refactor/portable-frontend-media-phase-3`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
@@ -26,3 +26,17 @@ Exercise uploads and display every existing variant from external storage, inclu
 ## Rollback
 
 Restore the matching frontend image on rollback. Leave storage unchanged during a frontend rollback.
+
+## Implementation (2026-09-22)
+
+Started from parent `6267a34`. Requires backend phase 3 on
+`refactor/portable-object-storage-phase-3` (based on phase-2 parent `82e362a`).
+Company logos retain backend image URLs; CV links use the backend document `url`.
+The frontend no longer reconstructs upload paths or forces PDF extensions.
+Existing image components and the Next resizer remain in use.
+
+The owner has not selected storage hosts and will add them and rebuild later.
+The existing allowlist, including Nausys, remains; README provides exact setup.
+`SKIPPIT_PUBLIC_MEDIA_URL` does not rewrite backend URLs or the allowlist.
+
+Verification is pending. Local logo work is excluded from this change.

@@ -58,3 +58,29 @@ Or locally, after copying `.env.example` to `.env`:
 ```bash
 docker compose up -d
 ```
+
+## Public media
+
+Deploy with the backend phase-3 object-storage changes. Images use the backend's
+`original`, `thumbnail`, `small`, `medium`, and `large` URLs without rebuilding
+paths from filenames. CV links use the backend's `url` field, preserving PDF,
+DOC, and DOCX extensions. Nausys images remain external.
+
+Before building for your storage provider:
+
+1. Open `next.config.js` and add a `remotePatterns` entry for the public storage
+   address. For `https://media.example.com/images/...`, use
+   `{ protocol: 'https', hostname: 'media.example.com', pathname: '/images/**' }`.
+   If the public address contains a bucket prefix, include it in `pathname`.
+2. Keep `ws.nausys.com` and any existing media hosts needed during migration.
+3. Run `yarn build`, or build the frontend Docker image, and deploy it together
+   with the matching backend. All destination storage hosts must be listed in
+   the same build if that image will move between destinations.
+4. Upload a profile photo and company logo, open their pages, and open the CV
+   link on a public skipper profile. Check that the browser requests storage
+   URLs through `/_next/image` and opens the document URL directly.
+
+No storage provider hostname has been selected yet. Add it and rebuild before
+cutover. `SKIPPIT_PUBLIC_MEDIA_URL` does not configure Next's baked image
+allowlist; the backend's `SKIPPIT_STORAGE_PUBLICURL` controls returned URLs.
+Storage credentials belong only in the backend environment.

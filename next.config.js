@@ -9,6 +9,7 @@ const nextConfig = {
     reactCompiler: true,
   },
   images: {
+    // Add the chosen public storage hosts here before building the image.
     remotePatterns: [
       {
         protocol: 'https',
