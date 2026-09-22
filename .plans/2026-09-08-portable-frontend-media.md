@@ -1,6 +1,6 @@
 # Portable frontend media integration
 
-Status: implemented and verified locally; production storage hosts remain pending. Branch: `refactor/portable-frontend-media-phase-3`.
+Status: merged into `refactor/deployment-portability` on 2026-09-22 via [PR #35](https://github.com/skippit-travel/skippit-web/pull/35). Implemented and verified locally; production storage hosts remain pending.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md)
 
