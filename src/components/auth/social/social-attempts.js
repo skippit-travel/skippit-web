@@ -1,0 +1,37 @@
+import { safeLocalPath } from 'utils/helpers/router-helpers';
+
+const MAX_AGE_MS = 10 * 60 * 1000;
+const key = (provider, context) => `skippit.social.${provider}.${context}`;
+
+/** 32 random bytes, base64url encoded (43 characters): the Google `state` value. */
+export function createState() {
+  const bytes = window.crypto.getRandomValues(new Uint8Array(32));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/**
+ * Remembers a provider redirect in this tab only. The callback page accepts the provider's
+ * answer only if it matches this attempt, so a callback started elsewhere is refused.
+ */
+export function startAttempt(provider, context, { roles, returnPath, ...correlation }) {
+  const attempt = { provider, context, roles, returnPath: safeLocalPath(returnPath), createdAt: Date.now(), ...correlation };
+  window.sessionStorage.setItem(key(provider, context), JSON.stringify(attempt));
+}
+
+/**
+ * Removes the stored attempt and returns it when it is younger than ten minutes and
+ * `matches` accepts it; otherwise null. Reading consumes it, so a callback runs once.
+ */
+export function consumeAttempt(provider, context, matches) {
+  const raw = window.sessionStorage.getItem(key(provider, context));
+  window.sessionStorage.removeItem(key(provider, context));
+  let attempt;
+  try {
+    attempt = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!attempt || attempt.provider !== provider || attempt.context !== context) return null;
+  if (!(Date.now() - attempt.createdAt < MAX_AGE_MS) || !matches(attempt)) return null;
+  return { ...attempt, returnPath: safeLocalPath(attempt.returnPath) };
+}

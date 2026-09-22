@@ -1,7 +1,6 @@
-import axios from 'axios';
 import qs from 'query-string';
+import backendClient from 'actions/backend-client';
 import { loadingService } from 'components/general/loading';
-import { setupAuthenticationInterceptor } from 'auth/authentication-interceptor';
 
 function getParams(params) {
   if (!params) return ['', {}];
@@ -14,11 +13,6 @@ function getParams(params) {
 
 class AjaxService {
 
-  constructor() {
-    // Initialize axios interceptor for refresh token
-    setupAuthenticationInterceptor();
-  }
-
   async ajax({ url, params, showLoading = true, ...config }) {
     if (showLoading) loadingService.show();
     const [pathParam, queryParams] = getParams(params);
@@ -30,7 +24,7 @@ class AjaxService {
 
     let res;
     try {
-      res = await axios(configLocal);
+      res = await backendClient(configLocal);
     } catch (error) {
       console.log(error);
       throw error;

@@ -12,6 +12,7 @@ export default {
   'header.user.menu.profile': 'Προφίλ',
   'header.user.menu.settings': 'Ρυθμίσεις',
   'header.user.menu.logout': 'Αποσύνδεση',
+  'header.logout.revoke.failed': 'Αποσυνδεθήκατε από αυτή τη συσκευή, αλλά ο διακομιστής δεν μπόρεσε να τερματίσει τη συνεδρία σας. Δοκιμάστε ξανά αργότερα.',
 
   //
   // Footer

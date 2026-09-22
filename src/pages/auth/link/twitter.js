@@ -1,25 +1,10 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { twitterLogin } from 'auth/auth-actions';
-import ROUTES from 'utils/vars/routes';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import useTwitterLanding from 'components/auth/social/twitter/useTwitterLanding';
+import useSocialLanding from 'components/auth/social/useSocialLanding';
 
 const AuthTwitterLinkLanding = () => {
-  const router = useRouter();
-  const data = useTwitterLanding(router);
+  const failed = useSocialLanding('twitter', 'link');
 
-  useEffect(() => {
-    const { denied, authRedirect, ...other } = data;
-    if (!denied) {
-      twitterLogin(other, 'link')
-        .then(() => router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS));
-    } else {
-      router.push(authRedirect ?? ROUTES.HOME);
-    }
-  }, [data, router]);
-
-  if (data.denied) {
+  if (failed) {
     return (
       <LayoutDefault>
         <div>An error occurred while trying to connect with Twitter.</div>

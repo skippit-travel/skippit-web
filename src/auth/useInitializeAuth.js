@@ -3,6 +3,8 @@ import { AuthUtils, AuthService } from 'auth';
 import { InitialAuth } from 'auth/AuthContext';
 import { refreshToken } from 'auth/auth-actions';
 
+const LEGACY_SOCIAL_KEYS = ['authRoles', 'authRedirect', 'twitterToken', 'twitterTokenSecret'];
+
 export default function useInitializeAuth() {
   const [auth, setAuth] = useState(InitialAuth);
 
@@ -13,6 +15,9 @@ export default function useInitializeAuth() {
 
     // Initialize AuthService
     AuthUtils.service = new AuthService(setAuth);
+
+    // Social login state used to live in localStorage; attempts now restart in per-tab sessionStorage
+    LEGACY_SOCIAL_KEYS.forEach(key => window.localStorage.removeItem(key));
 
     // Try refresh token in case we have an active one
     refreshToken()

@@ -7,7 +7,8 @@
  * safe to expose publicly belong here; never add server secrets.
  *
  * Address values are origins without a trailing slash. An empty string means
- * "same origin as the page" (relative paths through a reverse proxy).
+ * "same origin as the page" (relative paths through a reverse proxy). An empty
+ * chat address does not inherit the API address.
  */
 export type PublicConfig = {
   apiUrl: string;
@@ -23,11 +24,33 @@ export type PublicConfig = {
 
 const trimTrailingSlash = (value: string) => value.replace(/\/+$/, '');
 
+/**
+ * Validates a service origin: HTTPS, or HTTP on localhost for development. Paths,
+ * queries, fragments, credentials and ws(s) schemes are rejected, so existing endpoint
+ * paths can be appended at request time. Empty stays empty (the page origin).
+ */
+export function readServiceOrigin(name: string, value = ''): string {
+  if (!value) return '';
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    throw new Error(`${name} must be an absolute origin such as https://api.example.com, got "${value}"`);
+  }
+  const secure = url.protocol === 'https:';
+  const localHttp = url.protocol === 'http:' && url.hostname === 'localhost';
+  if ((!secure && !localHttp) || url.username || url.password || url.pathname !== '/' || url.search || url.hash
+    || value.includes('?') || value.includes('#') || !/^https?:\/\/[^/\\]/i.test(value)) {
+    throw new Error(`${name} must be an HTTPS origin (HTTP only for localhost) without path, query or credentials, got "${value}"`);
+  }
+  return url.origin;
+}
+
 /** Server side only: build the configuration from the process environment. */
 export function readPublicConfigFromEnv(env: NodeJS.ProcessEnv = process.env): PublicConfig {
   return {
-    apiUrl: trimTrailingSlash(env.SKIPPIT_PUBLIC_API_URL ?? ''),
-    chatUrl: trimTrailingSlash(env.SKIPPIT_PUBLIC_CHAT_URL ?? ''),
+    apiUrl: readServiceOrigin('SKIPPIT_PUBLIC_API_URL', env.SKIPPIT_PUBLIC_API_URL),
+    chatUrl: readServiceOrigin('SKIPPIT_PUBLIC_CHAT_URL', env.SKIPPIT_PUBLIC_CHAT_URL),
     mediaUrl: trimTrailingSlash(env.SKIPPIT_PUBLIC_MEDIA_URL ?? ''),
     facebookAppId: env.SKIPPIT_FACEBOOK_APP_ID ?? '',
     facebookApiVersion: env.SKIPPIT_FACEBOOK_API_VERSION ?? 'v10.0',

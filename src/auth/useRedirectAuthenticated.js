@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth';
 import ROUTES from 'utils/vars/routes';
+import { safeLocalPath } from 'utils/helpers/router-helpers';
 
 export default function useRedirectAuthenticated() {
   const router = useRouter();
@@ -9,8 +10,7 @@ export default function useRedirectAuthenticated() {
 
   useEffect(() => {
     if (initialized && isAuthenticated) {
-      const { redirect } = router.query;
-      router.push(redirect ?? ROUTES.HOME);
+      router.push(safeLocalPath(router.query.redirect) ?? ROUTES.HOME);
     }
     // isAuthenticated is not a dependency on purpose
     // When initialized changes to true, isAuthenticated also comes with the updated value.

@@ -1,12 +1,17 @@
-import axios from 'axios';
-import { AuthUtils } from 'auth';
+import AuthUtils from 'auth/AuthUtils';
 import Globals from 'utils/Globals';
 import { ajaxService, Backend } from 'actions';
+import backendClient from 'actions/backend-client';
 
 //
 // Refresh Token
 //
+// One refresh runs at a time; concurrent callers share its promise. It resolves with the new
+// access token, or null when the browser has no valid session. A logout while it is in flight
+// makes the result stale: it is discarded instead of restoring the session.
+//
 export function refreshToken(shouldLoadId = true) {
+  if (AuthUtils.refreshPromise) return AuthUtils.refreshPromise;
 
   const scopes = ["token"];
   if (shouldLoadId) scopes.push("idtoken");
@@ -16,32 +21,46 @@ export function refreshToken(shouldLoadId = true) {
     scope: scopes.join(" "),
   };
 
-  AuthUtils.refreshPromise = axios.post(Backend.AUTHENTICATION_REFRESH.url, data)
+  const session = AuthUtils.session;
+  // Cleared before the auth state changes, so re-rendered consumers never see a settled refresh as pending.
+  const settle = () => {
+    if (AuthUtils.refreshPromise === promise) AuthUtils.refreshPromise = null;
+  };
+  const promise = backendClient.post(Backend.AUTHENTICATION_REFRESH.url, data, { skipAuthRefresh: true })
+    .then(res => {
+      settle();
+      if (session !== AuthUtils.session) return null;
+      AuthUtils.load(res.data);
+      return res.data.access_token;
+    })
+    .catch(() => {
+      settle();
+      // No cookie, an expired/unknown token or an unreachable backend all mean: not logged in.
+      if (session === AuthUtils.session) AuthUtils.logout();
+      return null;
+    });
+  AuthUtils.refreshPromise = promise;
+  return promise;
 }
 
 export async function checkAndRefreshToken() {
   // If there is no access token return;
-  if (!AuthUtils.service?.accessToken) return;
+  if (!AuthUtils.service?.accessToken) return null;
 
   // If access_token is not expired, just return it
   if (!AuthUtils.isTokenExpired()) return AuthUtils.service.accessToken;
 
-  // If there is no pending refresh promise and token is expired,
-  // use refresh_token to get a new one
-  if (!AuthUtils.refreshPromise && AuthUtils.isTokenExpired()) {
-    refreshToken(false);
-  }
+  return refreshToken(false);
+}
 
-  // Wait for refresh promise to resolve
-  const token = (await AuthUtils.refreshPromise)?.data;
-
-  // Delete refresh promise
-  AuthUtils.refreshPromise = null;
-
-  // Load the new token
-  AuthUtils.load(token);
-
-  return token.access_token;
+/**
+ * A valid access token, or null when logged out. Waits for a pending restoration or refresh
+ * first. Callers must also wait for `initialized` before the first call: restoration starts
+ * in an effect of the App component, after the effects of its children.
+ */
+export async function getAccessToken() {
+  if (AuthUtils.refreshPromise) await AuthUtils.refreshPromise;
+  return checkAndRefreshToken();
 }
 
 //
