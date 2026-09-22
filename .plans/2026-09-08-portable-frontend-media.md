@@ -91,4 +91,15 @@ Use the backend Compose MinIO bucket through
 already admits this origin. Document backend startup and configuration, Node trust
 of the local mkcert certificate authority, and shutdown. Clarify that public
 settings are runtime values while image hostnames require a rebuild. No production
-hostname is added. Verification against isolated Compose is pending.
+hostname is added.
+
+Verified against the isolated backend Compose stack using the committed Next
+configuration, a trusted temporary TLS certificate, and real API-uploaded media.
+All eight fixture images loaded through the Next resizer, the direct HTTPS CV
+returned 200, `rel="noopener"` remained present, and there were no page errors.
+Screenshot `.plans/scratch/media-local-compose.png` matches the prior product UI;
+only the development indicator differs. The first fixture referenced a photo
+removed by the backend replacement tests; refreshing it via the upload endpoint
+resolved that fixture failure. No application change was needed. Backend public
+media also survived Compose container recreation. All task-started services were
+stopped; unrelated services and uncommitted logo files were untouched.
