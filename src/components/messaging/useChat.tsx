@@ -132,7 +132,8 @@ function useChat(conversationId: number): ReturnProps {
       webSocketFactory: () => new SockJS(`${getPublicConfig().chatUrl}/chat`),
       reconnectDelay: 5000,
       beforeConnect: async () => {
-        const token = await getAccessToken();
+        // Backend unreachable: retry with the current token; the next attempt refreshes again
+        const token = (await getAccessToken()) ?? AuthUtils.service?.accessToken;
         if (!token || session !== AuthUtils.session) {
           await client.deactivate();
           return;

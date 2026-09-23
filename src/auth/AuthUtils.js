@@ -24,6 +24,8 @@ export default class AuthUtils {
 	}
 	static logout = (skipRedirect) => {
 		AuthUtils.session += 1;
+		// A pending refresh belongs to the ended session; nothing may keep waiting for it
+		AuthUtils.refreshPromise = null;
 		AuthUtils.skipRedirect = skipRedirect;
 		AuthUtils.service.logout();
 	}

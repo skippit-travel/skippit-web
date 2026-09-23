@@ -7,7 +7,7 @@ import backendClient from 'actions/backend-client';
 // Refresh Token
 //
 // One refresh runs at a time; concurrent callers share its promise. It resolves with the new
-// access token, or null when the browser has no valid session. A logout while it is in flight
+// access token, or null when no new token was obtained. A logout while it is in flight
 // makes the result stale: it is discarded instead of restoring the session.
 //
 export function refreshToken(shouldLoadId = true) {
@@ -33,10 +33,13 @@ export function refreshToken(shouldLoadId = true) {
       AuthUtils.load(res.data);
       return res.data.access_token;
     })
-    .catch(() => {
+    .catch(err => {
       settle();
-      // No cookie, an expired/unknown token or an unreachable backend all mean: not logged in.
-      if (session === AuthUtils.session) AuthUtils.logout();
+      // Spring refused the token (4xx: no cookie, unknown or expired token): not logged in. When it
+      // is unreachable (network error, or a proxy's 5xx) an existing session is kept for a later
+      // retry, while a first restoration settles as logged out.
+      const refused = err.response?.status < 500;
+      if (session === AuthUtils.session && (refused || !AuthUtils.service?.accessToken)) AuthUtils.logout();
       return null;
     });
   AuthUtils.refreshPromise = promise;
