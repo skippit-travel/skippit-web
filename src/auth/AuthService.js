@@ -1,5 +1,4 @@
 import { InitialAuth } from 'auth/AuthContext';
-import { setAuthHeader } from 'utils/axios-utils';
 
 class AuthService {
 	accessToken = null;
@@ -30,9 +29,6 @@ class AuthService {
 		this.accessToken = null;
 		this.expiration = null;
 		this.setAuth(state => ({ ...state, ...InitialAuth, initialized: true }));
-
-		// Remove access_toke from axios headers
-		setAuthHeader(false);
 	}
 
 	setPrivatePath(isPrivatePath) {

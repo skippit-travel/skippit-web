@@ -205,6 +205,7 @@ export default {
   'header.user.menu.trips': 'Trips',
   'header.user.menu.settings': 'Settings',
   'header.user.menu.logout': 'Logout',
+  'header.logout.revoke.failed': 'You are logged out on this device, but the server could not end your session. Please try again later.',
 
   //
   // Breadcrumb

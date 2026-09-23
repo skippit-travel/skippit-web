@@ -4,6 +4,8 @@ import { Backend, ajaxService } from 'actions';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { facebookLogin } from 'auth/auth-actions';
+import { getRedirect } from 'utils/helpers/router-helpers';
+import { createState, startAttempt } from 'components/auth/social/social-attempts';
 
 export default function useSocialAuth({ context = 'login', roles = [Role.USER] }) {
   const router = useRouter();
@@ -12,13 +14,12 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   // Facebook Login
   //
   function facebookSuccess(token) {
-    return facebookLogin({ roles, fbAccessToken: token })
+    return facebookLogin({ roles, fbAccessToken: token }, context)
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
           router.push(ROUTES.REGISTER_PHOTO);
         } else {
-          const { redirect, ...query } = router.query;
-          router.push({ pathname: redirect ?? ROUTES.HOME, query });
+          router.push(getRedirect(router.query, ROUTES.HOME));
         }
       });
   }
@@ -29,14 +30,9 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   function twitterRedirect() {
     return ajaxService.post(Backend.AUTHENTICATION_TWITTER_URL, null, { params: { context } })
       .then(res => {
-        localStorage.setItem('authRoles', JSON.stringify(roles));
-        localStorage.setItem('twitterToken', res.data.token);
-        localStorage.setItem('twitterTokenSecret', res.data.tokenSecret);
-        const authRedirect = router.query.redirect;
-        if (authRedirect) {
-          localStorage.setItem('authRedirect', authRedirect);
-        }
-        window.location.href = res.data.authUrl;
+        const { token, tokenSecret, authUrl } = res.data;
+        startAttempt('twitter', context, { roles, returnPath: router.query.redirect, token, tokenSecret });
+        window.location.href = authUrl;
       });
   }
 
@@ -44,13 +40,10 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   // Google Login
   //
   function googleRedirect() {
-    return ajaxService.post(Backend.AUTHENTICATION_GOOGLE_URL, null, { params: { context } })
+    const state = createState();
+    return ajaxService.post(Backend.AUTHENTICATION_GOOGLE_URL, null, { params: { context, state } })
       .then(res => {
-        localStorage.setItem('authRoles', JSON.stringify(roles));
-        const authRedirect = router.query.redirect;
-        if (authRedirect) {
-          localStorage.setItem('authRedirect', authRedirect);
-        }
+        startAttempt('google', context, { roles, returnPath: router.query.redirect, state });
         window.location.href = res.data;
       });
   }
