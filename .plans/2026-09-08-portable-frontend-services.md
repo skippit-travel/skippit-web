@@ -1,6 +1,6 @@
 # Portable frontend API, authentication, and chat
 
-Status: implemented and verified locally on 2026-09-23 ([frontend PR #39](https://github.com/skippit-travel/skippit-web/pull/39), [backend PR #9](https://github.com/skippit-travel/skippit-backend/pull/9)); real provider flows and iOS Safari remain unverified. Implementation branch: `refactor/portable-frontend-services`.
+Status: done on 2026-09-23 ([frontend PR #39](https://github.com/skippit-travel/skippit-web/pull/39), [backend PR #9](https://github.com/skippit-travel/skippit-backend/pull/9)), squash-merged into `refactor/deployment-portability`. Real provider flows and iOS Safari are verified in phase 6. Implementation branch: `refactor/portable-frontend-services`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md) · [Backend contract](../../skippit-back/.plans/2026-09-08-independent-service-routing.md)
 
