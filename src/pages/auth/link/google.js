@@ -1,25 +1,10 @@
-import { useEffect } from 'react';
-import { useRouter } from 'next/router';
-import { googleLogin } from 'auth/auth-actions';
-import ROUTES from 'utils/vars/routes';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import useGoogleLanding from 'components/auth/social/google/useGoogleLanding';
+import useSocialLanding from 'components/auth/social/useSocialLanding';
 
 const AuthGoogleLinkLanding = () => {
-  const router = useRouter();
-  const data = useGoogleLanding(router);
+  const failed = useSocialLanding('google', 'link');
 
-  useEffect(() => {
-    const { error, authRedirect, ...other } = data;
-    if (!error) {
-      googleLogin(other)
-        .then(() => router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS));
-    } else {
-      router.push(authRedirect ?? ROUTES.HOME);
-    }
-  }, [data, router]);
-
-  if (data.error) {
+  if (failed) {
     return (
       <LayoutDefault>
         <div>An error occurred while trying to connect with Google.</div>

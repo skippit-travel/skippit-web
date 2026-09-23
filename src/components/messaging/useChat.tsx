@@ -1,10 +1,12 @@
 import { v4 } from 'uuid';
-import { useIdToken } from 'auth';
 import SockJS from 'sockjs-client';
-import { Stomp } from '@stomp/stompjs';
+import { Client } from '@stomp/stompjs';
+import AuthUtils from 'auth/AuthUtils';
 import { Backend, ajaxService } from 'actions';
+import { getAccessToken } from 'auth/auth-actions';
+import { useAuthenticated, useIdToken } from 'auth';
+import { getPublicConfig } from 'utils/public-config';
 import { WSTopic, WSEndpoint } from 'utils/ws-utils';
-import { checkAndRefreshToken } from 'auth/auth-actions';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import { useRef, useState, useEffect, useCallback, useLayoutEffect } from 'react';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
@@ -21,7 +23,9 @@ type ReturnProps = {
 
 function useChat(conversationId: number): ReturnProps {
   const idToken = useIdToken();
-  const stompClient = useRef<any>(null);
+  const { initialized, accessToken } = useAuthenticated();
+  const loggedIn = Boolean(accessToken);
+  const stompClient = useRef<Client | null>(null);
   const [messages, setMessages] = useState<any>([]);
   const [pagination, setPagination] = useState({ hasMore: false, cursor: null });
 
@@ -67,7 +71,7 @@ function useChat(conversationId: number): ReturnProps {
     };
     setMessages((state: any) => [...state, messageWithUUID]);
     scrollToBottom();
-    stompClient.current.send(WSEndpoint.CHAT(conversationId), {}, JSON.stringify(messageWithUUID));
+    stompClient.current?.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(messageWithUUID) });
   }, [idToken, conversationId, scrollToBottom]);
 
   //
@@ -82,14 +86,19 @@ function useChat(conversationId: number): ReturnProps {
   //
   // Setup websocket connection
   //
+  // Starts once the initial login restoration has settled and only while logged in. Every
+  // (re)connection uses a new SockJS object and a freshly checked bearer token, and restores
+  // the subscriptions. Logout (in any tab), a conversation change or unmount disposes the client.
+  //
   useEffect(() => {
+    if (!conversationId || !initialized || !loggedIn) return;
 
     async function markConversationRead() {
       await ajaxService.put(Backend.CONVERSATIONS_READ(conversationId), null, { showLoading: false });
     }
 
-    function subscribeToMessages() {
-      stompClient.current.subscribe(WSTopic.CONVERSATIONS_MESSAGES(conversationId), (message: any) => {
+    function subscribeToMessages(client: Client) {
+      client.subscribe(WSTopic.CONVERSATIONS_MESSAGES(conversationId), (message: any) => {
         const messageBody = JSON.parse(message.body);
         setMessages((state: any) => {
           const messageExists = state.some((m: any) => m.uuid === messageBody.uuid);
@@ -110,32 +119,41 @@ function useChat(conversationId: number): ReturnProps {
       });
     }
 
-    function subscribeToMessageUpdates() {
-      stompClient.current.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), (message: any) => {
+    function subscribeToMessageUpdates(client: Client) {
+      client.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), (message: any) => {
         setupPrevPosition();
         const messageBody = JSON.parse(message.body);
         setMessages((state: any) => state.map((m: any) => m.id === messageBody.id ? transformMessage(messageBody) : m));
       });
     }
 
-    async function connect() {
-      const access_token = await checkAndRefreshToken();
-      stompClient.current = Stomp.over(new SockJS('/chat'));
-      stompClient.current.connect({'Authorization': `Bearer ${access_token}`}, (frame: any) => {
-        subscribeToMessages();
-        subscribeToMessageUpdates();
-      });
-    }
-
-    if (conversationId) {
-      connect();
-      markConversationRead();
-    }
+    const session = AuthUtils.session;
+    const client = new Client({
+      webSocketFactory: () => new SockJS(`${getPublicConfig().chatUrl}/chat`),
+      reconnectDelay: 5000,
+      beforeConnect: async () => {
+        // Backend unreachable: retry with the current token; the next attempt refreshes again
+        const token = (await getAccessToken()) ?? AuthUtils.service?.accessToken;
+        if (!token || session !== AuthUtils.session) {
+          await client.deactivate();
+          return;
+        }
+        client.connectHeaders = { Authorization: `Bearer ${token}` };
+      },
+      onConnect: () => {
+        subscribeToMessages(client);
+        subscribeToMessageUpdates(client);
+      },
+    });
+    stompClient.current = client;
+    client.activate();
+    markConversationRead();
 
     return () => {
-      stompClient.current?.disconnect?.();
+      client.deactivate();
+      if (stompClient.current === client) stompClient.current = null;
     };
-  }, [conversationId]);
+  }, [conversationId, initialized, loggedIn]);
 
   //
   // Handle scroll to bottom and scroll adjustment

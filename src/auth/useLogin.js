@@ -1,6 +1,6 @@
-import axios from 'axios';
 import Globals from 'utils/Globals';
 import Backend from 'actions/Backend';
+import backendClient from 'actions/backend-client';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';
@@ -18,9 +18,8 @@ export default function useLogin() {
 
     loadingService.show();
 
-    return axios.post(Backend.AUTHENTICATION_TOKEN.url, data)
-      .then(res => {
-        const { redirect, ...query } = router.query;
+    return backendClient.post(Backend.AUTHENTICATION_TOKEN.url, data, { skipAuthRefresh: true })
+      .then(() => {
         router.replace(getRedirect(router.query, ROUTES.HOME))
       })
       .catch(err => { throw err; })

@@ -1,8 +1,8 @@
-import axios from 'axios';
 import Role from 'auth/Role';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import Backend from 'actions/Backend';
+import backendClient from 'actions/backend-client';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';
@@ -38,17 +38,17 @@ export default function useRegister(roles) {
       passwordRepeat: values.passwordRepeat,
       acceptTerms: values.acceptTerms,
     };
-    return axios.post(Backend.AUTHENTICATION_REGISTER.url, submitValues)
+    return backendClient.post(Backend.AUTHENTICATION_REGISTER.url, submitValues, { skipAuthRefresh: true })
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
           doRegisterRedirect();
         }
       })
       .catch(err => {
-        if (err.response.status === HttpResponseCode.BAD_REQUEST) {
+        if (err.response?.status === HttpResponseCode.BAD_REQUEST) {
           setErrors(err.response.data.validationErrors?.map(e => t(e.code)));
         } else {
-          setErrors([t(`auth.register.${err.response.status}`)]);
+          setErrors([t(`auth.register.${err.response?.status}`)]);
         }
         setSubmitting(false);
       })
