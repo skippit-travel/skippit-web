@@ -10,7 +10,7 @@ Support `https://skippit.gr` with same-origin backend routing, or that frontend 
 
 Reuse [runtime configuration](2026-09-08-portable-frontend-configuration.md) and [HTTP local development](2026-09-22-http-local-frontend.md). Local Next rewrites already forward `/api`, `/authentication`, `/oauth`, and `/chat`, including WebSocket upgrades and SockJS HTTP fallback. Keep those development-only rewrites and standalone production output. The backend plan is authoritative for cookie policy, request protection, route ownership, callbacks, and proxy trust.
 
-Each environment serves the application only from its canonical frontend origin. Before HTML loads, the edge redirects alias GET/HEAD navigation to that origin with 301, preserving path/query. Production uses `https://skippit.gr`, staging `https://stg.skippit.gr`; the backend plan inventories aliases and defines canonical-only HTTP/chat allowlists. An alias must never start a social attempt that returns to another origin. This is a deployment prerequisite for both routing modes, not a client-side redirect after hydration.
+Social callbacks and per-tab attempts live on the canonical frontend origin (`https://skippit.gr`, staging `https://stg.skippit.gr`). Aliases should redirect there at the edge; until they do, a social login started on an alias cannot return to it. Alias handling and the release rules are in the backend plan's [release gate](../../skippit-back/.plans/2026-09-08-independent-service-routing.md#release-gate).
 
 Next owns no public `/api` routes in either arrangement; remove the unused `src/pages/api/hello.js` sample during implementation. All `/api` traffic belongs to Spring, including local development.
 
@@ -100,9 +100,7 @@ In Chromium, Firefox and Playwright WebKit, check cookie/CORS behavior for regis
 
 ## Rollout, rollback, and evidence limits
 
-The first parent deployment keeps current production/staging cookie settings through explicit backend profile values; host-only conversion and a separate API address are later approved cutover actions. Before the deployment-triggering parent merge, operator env files, canonical alias redirects/certificates, complete routes and ingress restrictions must be ready and verified. The new request marker and addresses require matched frontend/backend versions and a full reload of old tabs; legacy in-progress social attempts restart. Cookie-host changes may require signing in again; legacy Domain-cookie cleanup and callback-registration overlap must be rehearsed before a separately approved cutover, as described in the backend plan. Restore matching previous configuration/images for rollback. No production callback, cookie or service changes are authorized by this plan.
-
-Preparation on 2026-09-23 consisted of source/library and documentation review, comparison with the phase-3a harness, coordinated plan review, Markdown-link checks and rendering. Application changes, new builds, runtime tests and real provider flows have not been performed. Independent review corrections cover canonical aliases, profile/default separation, Timezone, shared authentication readiness/logout, complete test ingress, WebKit, safe redirects across all login paths, legacy storage cleanup and Next route ownership. Domain scope and technical approach are specified; provider access is a verification prerequisite, not an unresolved hosting design choice.
+Release rules are kept once, in the backend plan's [release gate](../../skippit-back/.plans/2026-09-08-independent-service-routing.md#release-gate). No production callback, cookie or service changes are authorized by this plan.
 
 ## Implementation and verification (2026-09-23)
 
@@ -135,3 +133,10 @@ Frontend checks (the scripts are local, in `.plans/scratch/phase4/`, git-ignored
 - `flows.cjs`, `chat.cjs`, `social.cjs`, `timezone.cjs` and `compare.cjs` drive the browsers, as recorded in the backend plan.
 
 **Unverified.** Real Google/Twitter/Facebook flows, real iOS Safari, deployment to a hosting provider. Pre-existing and out of scope: the forgot-password form posts the email form-encoded, which Spring cannot read.
+
+### Review follow-up (2026-09-23)
+
+- **Unit tests committed.** `test/auth-client.test.mjs` runs with `yarn test` (Node.js 22.7+). `test/alias-hooks.mjs` resolves the app's import aliases for Node.
+- **Return paths.** `safeLocalPath` returns the normalized path and rejects paths that normalize to `//host` (for example `/..//evil.test`).
+- **Login race.** A login response starts a new session (`AuthUtils.newSession`), so a startup refresh that fails afterwards no longer logs the fresh login out.
+- **Rechecked** in Chromium, Firefox and WebKit over HTTP localhost: auth flows, chat, and social-callback wiring. Details are in the [backend record](../../skippit-back/.plans/2026-09-08-independent-service-routing.md#review-follow-up-2026-09-23).
