@@ -3,8 +3,13 @@ import { decodeJwt, isExpired } from 'auth/JwtUtils';
 export default class AuthUtils {
 	static service;
 	static refreshPromise;
-	// Increases on every logout; results of requests started in an earlier session are stale.
+	// Increases on every login and logout; results of refreshes started in an earlier session are stale.
 	static session = 0;
+	// A pending refresh belongs to the ended session; nothing may keep waiting for it
+	static newSession = () => {
+		AuthUtils.session += 1;
+		AuthUtils.refreshPromise = null;
+	}
 	static skipRedirect;
 	static load = auth => {
 		if (!auth) return;
@@ -23,9 +28,7 @@ export default class AuthUtils {
 		AuthUtils.service.setAuth(state => ({ ...state, idToken: id_token }));
 	}
 	static logout = (skipRedirect) => {
-		AuthUtils.session += 1;
-		// A pending refresh belongs to the ended session; nothing may keep waiting for it
-		AuthUtils.refreshPromise = null;
+		AuthUtils.newSession();
 		AuthUtils.skipRedirect = skipRedirect;
 		AuthUtils.service.logout();
 	}

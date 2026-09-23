@@ -62,6 +62,8 @@ request; open a CV to check its direct MinIO URL. Keep localhost throughout
 browser URLs and social callbacks; 127.0.0.1 is a different browser origin.
 See the backend README for provider-console setup and unverified provider limits.
 
+Run the unit tests with `yarn test` (Node.js 22.7 or newer; no services needed).
+
 Stop Next with Ctrl+C or your IDE stop button. Stop Spring separately. From
 `../skippit-back`, run `docker compose -f dev_setup/docker-compose.yml down`
 to stop infrastructure while retaining its data. Do not use `down -v`.
