@@ -1,6 +1,6 @@
 # Portable frontend API, authentication, and chat
 
-Status: implementation-ready proposal after preparation on 2026-09-23; application implementation still requires explicit approval. Implementation branch: `refactor/portable-frontend-services`.
+Status: implemented and verified locally on 2026-09-23 ([frontend PR #39](https://github.com/skippit-travel/skippit-web/pull/39), [backend PR #9](https://github.com/skippit-travel/skippit-backend/pull/9)); real provider flows and iOS Safari remain unverified. Implementation branch: `refactor/portable-frontend-services`.
 
 [Umbrella plan](../../skippit-back/.plans/2026-09-08-deployment-portability.md) · [Backend contract](../../skippit-back/.plans/2026-09-08-independent-service-routing.md)
 
@@ -103,3 +103,35 @@ In Chromium, Firefox and Playwright WebKit, check cookie/CORS behavior for regis
 The first parent deployment keeps current production/staging cookie settings through explicit backend profile values; host-only conversion and a separate API address are later approved cutover actions. Before the deployment-triggering parent merge, operator env files, canonical alias redirects/certificates, complete routes and ingress restrictions must be ready and verified. The new request marker and addresses require matched frontend/backend versions and a full reload of old tabs; legacy in-progress social attempts restart. Cookie-host changes may require signing in again; legacy Domain-cookie cleanup and callback-registration overlap must be rehearsed before a separately approved cutover, as described in the backend plan. Restore matching previous configuration/images for rollback. No production callback, cookie or service changes are authorized by this plan.
 
 Preparation on 2026-09-23 consisted of source/library and documentation review, comparison with the phase-3a harness, coordinated plan review, Markdown-link checks and rendering. Application changes, new builds, runtime tests and real provider flows have not been performed. Independent review corrections cover canonical aliases, profile/default separation, Timezone, shared authentication readiness/logout, complete test ingress, WebKit, safe redirects across all login paths, legacy storage cleanup and Next route ownership. Domain scope and technical approach are specified; provider access is a verification prerequisite, not an unresolved hosting design choice.
+
+## Implementation and verification (2026-09-23)
+
+Implemented as specified:
+
+- `src/actions/backend-client.js` is the single backend client.
+- Social attempts live in `src/components/auth/social/social-attempts.js`; the four callback pages share `useSocialLanding`.
+- Return paths go through `safeLocalPath` in `router-helpers.js`.
+
+Decisions made during implementation:
+
+- **Refresh semantics.** Login, register, refresh and revoke are marked `skipAuthRefresh`. Generic requests still do not wait for the initial restoration; chat and linking wait on `initialized`. A refresh that Spring refuses (4xx) logs out. An unreachable Spring (network error or a proxy's 5xx) keeps an existing session, so chat retries with its current token. A first restoration without an answer settles as logged out. Logout ends the session counter and drops the pending refresh.
+- **Revoke failure** shows `header.logout.revoke.failed` (en/el).
+- **Google `state`** is 32 Web Crypto bytes, base64url. Attempts expire after ten minutes and are consumed on first read, including on mismatch.
+
+Paired versions and the shared acceptance matrix are recorded in the [backend plan](../../skippit-back/.plans/2026-09-08-independent-service-routing.md#implementation-and-verification-2026-09-23): frontend `334afb9`, backend `72667d2`, the same image digests for both HTTPS arrangements. All three configurations passed in Chromium 143, Firefox 144 and WebKit 26, with the Firefox forced-polling caveat described there. UI screenshots were pixel-identical to `3fe6599`.
+
+Frontend checks (the scripts are local, in `.plans/scratch/phase4/`, git-ignored):
+
+- `timeout 180 yarn exec tsc --noEmit`: passed. Focused ESLint on changed files: passed.
+- `node --experimental-transform-types --no-warnings --import ./.plans/scratch/phase4/register.mjs --test .plans/scratch/phase4/unit.test.mjs`: 5/5 passed. It covers:
+  - origin validation;
+  - return paths;
+  - attempt match, consume-once, mismatch and expiry;
+  - client destination, credentials, marker placement, `Timezone` and multipart;
+  - absolute URLs refused with nothing sent;
+  - one shared refresh;
+  - stale refresh after logout discarded;
+  - unreachable backend versus refusal.
+- `flows.cjs`, `chat.cjs`, `social.cjs`, `timezone.cjs` and `compare.cjs` drive the browsers, as recorded in the backend plan.
+
+**Unverified.** Real Google/Twitter/Facebook flows, real iOS Safari, deployment to a hosting provider. Pre-existing and out of scope: the forgot-password form posts the email form-encoded, which Spring cannot read.
