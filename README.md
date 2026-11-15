@@ -6,6 +6,7 @@
 - [Build & Deploy](#build--deploy)
   - [Build with Docker](#build-with-docker)
   - [Run with Docker](#run-with-docker)
+  - [Production on yeet](#production-on-yeet)
   - [Public media](#public-media)
   - [Service routing and authentication](#service-routing-and-authentication)
 
@@ -81,7 +82,7 @@ docker compose build
 Supply the public settings at start time with `--env-file` (see `.env.example`):
 
 ```bash
-docker run --name skippit-web -d --publish 127.0.0.1:3000:3000 --env-file /web-pub/production/web.env skippit/web:latest
+docker run --name skippit-web -d --publish 127.0.0.1:3000:3000 --env-file web.env skippit-web
 ```
 
 Or locally, after copying `.env.example` to `.env`:
@@ -89,6 +90,26 @@ Or locally, after copying `.env.example` to `.env`:
 ```bash
 docker compose up -d
 ```
+
+## Production on yeet
+
+Production runs on [yeet](https://yeet.tourik.dev) as the container app
+`skippit-web`, defined in `yeet/`, at `https://skippit.gr` and
+`https://www.skippit.gr`. Its public settings are in `yeet/compose.yml`; it has
+no secrets. The backend and storage apps are described in skippit-back's README.
+
+To deploy, run the **Deploy to yeet** workflow from the repository's Actions
+tab. It builds the image from the chosen branch and runs `yeet deploy`, with
+the `YEET_TOKEN` repository secret. The same from a computer logged in with
+`yeet login`:
+
+```bash
+cd yeet
+docker compose build
+yeet deploy
+```
+
+`yeet rollback` starts the previous deploy's image again.
 
 ## Public media
 
