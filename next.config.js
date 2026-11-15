@@ -21,6 +21,11 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'media.skippit.gr',
+        pathname: '/skippit-media/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'skippitravel.com',
         pathname: '**',
       },

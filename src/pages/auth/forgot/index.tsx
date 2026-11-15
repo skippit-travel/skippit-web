@@ -13,7 +13,7 @@ function ForgotPasswordPage() {
   const [success, setSuccess] = useState<string | undefined>(undefined);
 
   const onSubmit = useCallback((values: any) => {
-    ajaxService.post(Backend.AUTHENTICATION_FORGOT_PASSWORD, values.username)
+    ajaxService.post(Backend.AUTHENTICATION_FORGOT_PASSWORD, values.username, { headers: { 'Content-Type': 'text/plain' } })
       .then(() => setSuccess(t('auth.forgot.success')));
   }, [t]);
 
