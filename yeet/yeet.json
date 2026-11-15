@@ -1,0 +1,1 @@
+{ "id": "skippit-web", "container": { "service": "frontend", "port": 3000 } }
