@@ -20,6 +20,17 @@ const nextConfig = {
         pathname: '/skippit-media/**',
       },
       {
+        protocol: 'http',
+        hostname: '192.168.56.1',
+        port: '9000',
+        pathname: '/skippit-media/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'skippit-test-media.yeet.tourik.dev',
+        pathname: '/skippit-media/**',
+      },
+      {
         protocol: 'https',
         hostname: 'skippitravel.com',
         pathname: '**',
