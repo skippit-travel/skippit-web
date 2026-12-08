@@ -3,9 +3,10 @@ import { Permission, withAuth } from 'auth';
 import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import NewsletterTable from 'components/cms/NewsletterTable';
+import NewsletterDef from 'utils/shapes/general/NewsletterDef';
 
 const AdminNewsletterPage = () => {
-  const { data: data = [] } = useSWR(paths.newsletter);
+  const { data = [] } = useSWR<NewsletterDef[]>(paths.newsletter);
 
   return (
     <LayoutCms>

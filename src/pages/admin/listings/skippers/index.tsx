@@ -2,13 +2,14 @@ import useSWR from 'swr';
 import { Permission, withAuth } from 'auth';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
+import Status from 'utils/vars/commons/Status';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import SkippersTable from 'components/cms/listings/SkippersTable';
+import SkippersTable, { SkipperRow } from 'components/cms/listings/SkippersTable';
 
 const AdminListingsSkippersPage = () => {
-  const { data: profiles = [], mutate } = useSWR(paths.adminListingsSkippers);
+  const { data: profiles = [], mutate } = useSWR<SkipperRow[]>(paths.adminListingsSkippers);
 
-  async function onStatus(id, status) {
+  async function onStatus(id: number, status: Status) {
     await api.put(paths.adminListingsSkippers, null, { params: { id, status } });
     await mutate();
   }

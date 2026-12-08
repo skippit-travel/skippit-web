@@ -1,40 +1,16 @@
-import CmsTable from 'components/cms/table/CmsTable';
-import 'react-table-6/react-table.css';
+import { GridColDef } from '@mui/x-data-grid';
+import DataTable from 'components/cms/table/DataTable';
 
-type Props = {
-  users: any[];
-};
+export type UserRow = { id: number; firstName: string; lastName: string; email: string; roles?: { description: string }[] };
 
-const UsersTable = ({ users }: Props) => {
-  const columns = [
-    {
-      Header: 'ID',
-      accessor: 'id',
-    },
-    {
-      Header: 'First Name',
-      accessor: 'firstName',
-    },
-    {
-      Header: 'Last Name',
-      accessor: 'lastName',
-    },
-    {
-      Header: 'Email',
-      accessor: 'email',
-    },
-    {
-      id: 'roles',
-      Header: 'Roles',
-      accessor: (user: any) => `${(user.roles && user.roles.map((role: any) => role.description).join(', ')) || ''}`,
-    },
-  ];
-  return (
-    <CmsTable
-      data={users}
-      columns={columns}
-    />
-  );
-};
+const columns: GridColDef<UserRow>[] = [
+  { field: 'id', headerName: 'ID', flex: 1 },
+  { field: 'firstName', headerName: 'First Name', flex: 1 },
+  { field: 'lastName', headerName: 'Last Name', flex: 1 },
+  { field: 'email', headerName: 'Email', flex: 1 },
+  { field: 'roles', headerName: 'Roles', flex: 1, valueGetter: (value: UserRow['roles']) => value?.map(role => role.description).join(', ') ?? '' },
+];
+
+const UsersTable = ({ users }: { users: UserRow[] }) => <DataTable rows={users} columns={columns} />;
 
 export default UsersTable;

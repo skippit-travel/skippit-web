@@ -1,39 +1,23 @@
-import useSWR from 'swr';
-import useDraft from 'hooks/useDraft';
 import { Permission, withAuth } from 'auth';
-import api from 'actions/api';
 import { paths } from 'actions/paths';
+import { GridColDef } from '@mui/x-data-grid';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import QualificationsTable from 'components/cms/QualificationsTable';
-import { EmptyQualificationRow, QualificationTableRowDef } from 'utils/shapes/commons/QualificationDef';
+import statusColumn from 'components/cms/table/status-column';
+import BatchEditTable from 'components/cms/table/BatchEditTable';
+import { QualificationTypeOptions } from 'utils/vars/commons/QualificationType';
 
-const AdminQualificationsPage = () => {
-  const { data = [], mutate } = useSWR<QualificationTableRowDef[]>(paths.adminQualifications);
-  const [qualifications, setQualifications, resetDraft] = useDraft(data);
+const columns: GridColDef[] = [
+  { field: 'id', headerName: 'ID', width: 70 },
+  { field: 'title', headerName: 'Title', flex: 1, editable: true },
+  { field: 'country', headerName: 'Country', width: 150, editable: true },
+  { field: 'type', headerName: 'Type', width: 150, editable: true, type: 'singleSelect', valueOptions: QualificationTypeOptions },
+  statusColumn,
+];
 
-  function addRow() {
-    setQualifications(state => [EmptyQualificationRow, ...state]);
-  }
-
-  function onSave() {
-    const editedLicences = qualifications
-      .filter(licence => licence.edited)
-      .map(({ edited, ...licence }) => licence);
-    api.put<QualificationTableRowDef[]>(paths.adminQualifications, editedLicences)
-      .then(res => mutate(res.data, { revalidate: false }))
-      .then(resetDraft);
-  }
-
-  return (
-    <LayoutCms>
-      <QualificationsTable
-        qualifications={qualifications}
-        addRow={addRow}
-        onSave={onSave}
-        setQualifications={setQualifications}
-      />
-    </LayoutCms>
-  );
-};
+const AdminQualificationsPage = () => (
+  <LayoutCms>
+    <BatchEditTable path={paths.adminQualifications} columns={columns} newRow={{ title: '', country: '' }} />
+  </LayoutCms>
+);
 
 export default withAuth(AdminQualificationsPage, [Permission.ADMIN]);
