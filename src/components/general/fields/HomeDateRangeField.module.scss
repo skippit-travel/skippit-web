@@ -1,13 +1,12 @@
-.dateRangePicker {
+.root {
   gap: var(--space-xsmall);
   @media (min-width: $desktop) {
+    gap: 0;
     padding-left: 1em;
   }
 }
-:global(.MuiMultiInputDateRangeField-root) {
-  .separator {
-    margin: 0;
-  }
+.separator {
+  margin: 0;
 }
 .textField {
   &:global(.MuiFormControl-root) {
@@ -20,15 +19,7 @@
   :global(.MuiInputBase-root) {
     background-color: #fff;
   }
-  :global(.MuiInputBase-input) {
-    caret-color: transparent;
-  }
   @media (min-width: $desktop) {
-    width: 100%;
-    :global(.MuiInputBase-input) {
-      background-color: #fff;
-      cursor: pointer;
-    }
     :global(.MuiOutlinedInput-notchedOutline) {
       border: 0;
     }

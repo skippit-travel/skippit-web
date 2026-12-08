@@ -2,6 +2,7 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import Product from 'utils/vars/Product';
 import { useState, ReactNode } from 'react';
+import { DateRangePosition } from 'components/general/inputs/DateRangeInput';
 import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
@@ -19,7 +20,7 @@ const SearchLayout = ({ product, children }: Props) => {
   const onSearch = useSearch(product);
   const filters = useSearchFilters();
   const options = useSearchOptions();
-  const [isDateOpen, setIsDateOpen] = useState(false);
+  const [openDate, setOpenDate] = useState<DateRangePosition | null>(null);
   return (
     <LayoutDefault>
       <div className={styles.container}>
@@ -47,9 +48,8 @@ const SearchLayout = ({ product, children }: Props) => {
                     startLabel={t('public.search.filters.check-in')}
                     endLabel={t('public.search.filters.check-out')}
                     disablePast
-                    open={isDateOpen}
-                    onOpen={() => setIsDateOpen(true)}
-                    onClose={() => setIsDateOpen(false)}
+                    open={openDate}
+                    onOpenChange={setOpenDate}
                   />
                   {options?.locations?.length > 0 && (
                     <SelectField name="locations" label={t('public.search.filters.location')} options={options.locations} />
