@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Permission } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import { LinkButton } from 'components/general/button';
+import LinkButton from 'components/general/button/LinkButton';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';

@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import useI18n from 'i18n/useI18n';
 import routes from 'utils/vars/routes';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useState, useEffect, ReactNode } from 'react';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
@@ -63,10 +63,10 @@ const LayoutListingWizard = ({
         </button>
         {headerTitle}
         <div className={styles.headerButtons}>
-          <Button href={routes.BUSINESS_LISTINGS} size="small" color="error" variant="outlined">
+          <Button href={routes.BUSINESS_LISTINGS} color="error" variant="outlined">
             Cancel
           </Button>
-          <Button onClick={onSaveExit} size="small" color="success" variant="outlined">
+          <Button onClick={onSaveExit} color="success" variant="outlined">
             {t('business.listing.profile.save.exit')}
           </Button>
         </div>

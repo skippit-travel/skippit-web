@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import styles from 'components/messaging/BusinessBookingActions.module.scss';
 

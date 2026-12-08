@@ -5,7 +5,7 @@ import useI18n from 'i18n/useI18n';
 import useLogin from 'auth/useLogin';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Alert from '@mui/material/Alert';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -79,7 +79,7 @@ function LoginPage() {
                     ))}
                   </div>
                 )}
-                <Button type="submit" variant="contained" color="primary" size="large" fullWidth>
+                <Button type="submit" variant="contained" color="primary" fullWidth>
                   {t('auth.login.login')}
                 </Button>
                 <AuthFormActionsLinks>

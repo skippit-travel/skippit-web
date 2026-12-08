@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import useI18n from 'i18n/useI18n';
 import useOnScreen from 'hooks/general/useOnScreen';
 import useIsScrolled from 'hooks/general/useIsScrolled';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import ConversationDef from 'utils/shapes/messaging/ConversationDef';
 import ConversationTeaser from 'components/messaging/ConversationTeaser';
 import styles from 'components/messaging/ConversationsHistory.module.scss';

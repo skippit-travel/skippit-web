@@ -11,6 +11,14 @@
     width: 500px;
   }
 }
+.title::after {
+  content: '';
+  display: block;
+  width: 55px;
+  height: 4px;
+  margin: 0 auto;
+  background-color: var(--palette-secondary-main);
+}
 .notification {
   margin: 2em 0;
 }

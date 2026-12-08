@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Link from 'next/link';
 import Divider from 'components/general/Divider';
 import ImageShape from 'utils/shapes/general/ImageShape';

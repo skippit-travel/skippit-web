@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import styles from 'components/layout/listing/ListingButtons.module.scss';
 
 const ListingButtons = ({ isFirstStep = false, isLastStep = false, onSubmit, onSaveExit }) => {
@@ -9,19 +9,19 @@ const ListingButtons = ({ isFirstStep = false, isLastStep = false, onSubmit, onS
     (<div className={styles.buttons}>
       <div className={styles.buttonsLeft}>
         {isFirstStep === false && ( // we specifically want isFirstStep to be false. if it's undefined, do not show button at all
-          (<Button type="button" size="small" variant="outlined" onClick={() => onSubmit({ navigation: 'back' })}>
+          (<Button type="button" variant="outlined" onClick={() => onSubmit({ navigation: 'back' })}>
             {t('business.listing.profile.back')}
           </Button>)
         )}
       </div>
       <div className={styles.buttonsRight}>
         {isLastStep === false && ( // we specifically want isLastStep to be false. if it's undefined, do not show button at all
-          (<Button type="button" size="medium" color="primary" variant="contained" onClick={() => onSubmit({ navigation: 'next' })}>
+          (<Button type="button" color="primary" variant="contained" onClick={() => onSubmit({ navigation: 'next' })}>
             {t('business.listing.profile.next')}
           </Button>)
         )}
         {isLastStep && (
-          <Button type="submit" size="medium" color="primary" variant="contained">
+          <Button type="submit" color="primary" variant="contained">
             {t('business.listing.profile.submit')}
           </Button>
         )}

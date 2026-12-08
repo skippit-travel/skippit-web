@@ -2,7 +2,7 @@ import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import { MouseEvent } from 'react';
 import { useDropzone } from 'react-dropzone';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import styles from 'components/settings/personal/UploadPhoto.module.scss';
 
 const imagePlaceholder = '/img/image-placeholder.jpg';

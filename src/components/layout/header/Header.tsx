@@ -6,13 +6,13 @@ import ROUTES from 'utils/vars/routes';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import SignUpModal from 'components/auth/register/SignUpModal';
-import Button, { LinkButton } from 'components/general/button';
+import Button from '@mui/material/Button';
+import LinkButton from 'components/general/button/LinkButton';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 import UserMenuDropdown from 'components/layout/header/UserMenuDropdown';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
 import styles from 'components/layout/header/Header.module.scss';
 
 type Props = {
@@ -95,7 +95,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
             !isAuthenticated && (
               <>
                 <Link href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
-                  <Button color="inherit" startIcon={<PersonOutlineOutlinedIcon />}>
+                  <Button color="inherit">
                     {t('header.login')}
                   </Button>
                 </Link>

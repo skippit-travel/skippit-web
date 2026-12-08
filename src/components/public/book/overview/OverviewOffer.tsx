@@ -4,7 +4,7 @@ import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';

@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/public/newsletter/UnsubscribeNotFound.module.scss';
 
 const UnsubscribeNotFound = () => {

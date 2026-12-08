@@ -1,8 +1,8 @@
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import { useState, MouseEvent } from 'react';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import CrewListingIdentityCardImageField from 'components/business/profile/CrewListingIdentityCardImageField';
 import styles from 'components/business/profile/CrewListingIdentityCardModal.module.scss';
 

@@ -1,4 +1,4 @@
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/public/newsletter/LaunchNewsletterDescription.module.scss';
 
 type Props = {
@@ -10,17 +10,14 @@ const LaunchNewsletterDescription = ({ className = '' }: Props) => {
     <div className={`${styles.container} ${className}`}>
       <div className={styles.background}>
         <Typography
-          color="inherit"
           align="center"
           variant="h4"
           component="h1"
-          marked="center"
-          className={styles.typography}
+          className={`${styles.typography} ${styles.marked}`}
         >
           Hire the best crew and create your own sailing adventure
         </Typography>
         <Typography
-          color="inherit"
           align="center"
           variant="subtitle1"
           component="h2"
@@ -30,7 +27,6 @@ const LaunchNewsletterDescription = ({ className = '' }: Props) => {
           customers
         </Typography>
         <Typography
-          color="inherit"
           align="center"
           variant="body1"
           className={styles.typography}
@@ -47,7 +43,6 @@ const LaunchNewsletterDescription = ({ className = '' }: Props) => {
           transparency.
         </Typography>
         <Typography
-          color="inherit"
           align="center"
           variant="body1"
           className={styles.typography}

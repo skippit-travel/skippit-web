@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 
 const TermsPage = () => {
   const { t } = useI18n();

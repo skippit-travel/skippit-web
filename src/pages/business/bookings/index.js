@@ -1,7 +1,7 @@
 import {Permission, withAuth} from 'auth';
 import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import useBusinessBookings from 'hooks/booking/useBusinessBookings';
 import BusinessBookingsList from 'components/bookings/list/BusinessBookingsList';
 import styles from 'pages/business/bookings/BusinessBookingsPage.module.scss';

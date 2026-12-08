@@ -8,7 +8,7 @@ import useSWR from 'swr';
 import { trackLoading } from 'components/general/loading/loading-store';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Link from 'next/link';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';

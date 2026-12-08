@@ -10,7 +10,7 @@ import { ImageDef } from 'utils/shapes/general/ImageShape';
 import { getRedirect } from 'utils/helpers/router-helpers';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import styles from 'pages/register/RegisterUploadPhotoPage.module.scss';
 

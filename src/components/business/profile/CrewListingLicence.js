@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import CheckboxInput from 'components/general/inputs/CheckboxInput';
 import { FieldArray, useFormikContext, getIn } from 'formik';

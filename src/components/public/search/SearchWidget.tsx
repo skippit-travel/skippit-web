@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import { SearchOptions } from 'utils/types/search';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import TripPlannerWidget from 'components/public/search/TripPlannerWidget';
 import Product from 'utils/vars/Product';
 import SearchProductWidget from 'components/public/search/SearchProductWidget';
@@ -18,10 +18,10 @@ const SearchWidget = ({ options, className }: Props) => {
   return (
     <section className={`${styles.wrapper} ${className ?? ''}`}>
       <div className={styles.copyWrapper}>
-        <Typography color="inherit" align="center" variant="h2" component="h2" className={styles.title}>
+        <Typography align="center" variant="h2" component="h2" className={styles.title}>
           Find your skipper
         </Typography>
-        <Typography color="inherit" align="center" variant="subtitle1" component="p">
+        <Typography align="center" variant="subtitle1" component="p">
           Through our list of skippers find the professional you need for your travels.
         </Typography>
       </div>

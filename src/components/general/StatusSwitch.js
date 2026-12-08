@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import Stack from '@mui/material/Stack';
 import Switch from '@mui/material/Switch';
 import Status from 'utils/vars/commons/Status';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/general/StatusSwitch.module.scss';
 
 const StatusSwitch = ({ status = Status.DRAFT, onChange, className = '', ...props }) => {

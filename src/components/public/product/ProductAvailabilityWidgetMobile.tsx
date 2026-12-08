@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { format, equalDateNoTime } from 'utils/date';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';

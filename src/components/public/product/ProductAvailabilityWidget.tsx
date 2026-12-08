@@ -1,13 +1,13 @@
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/Product';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 import { useState, ChangeEvent, useRef } from 'react';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import DateRangeInput, { DateRange, DateRangePosition } from 'components/general/inputs/DateRangeInput';
 import { format, equalDateNoTime } from 'utils/date';
 import SelectInput, { SelectChangeEvent } from 'components/general/inputs/SelectInput';

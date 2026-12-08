@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';

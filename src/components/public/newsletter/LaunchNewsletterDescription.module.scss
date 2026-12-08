@@ -10,3 +10,11 @@
 .typography:not(:last-child) {
   margin-bottom: var(--space-large);
 }
+.marked::after {
+  content: '';
+  display: block;
+  width: 55px;
+  height: 4px;
+  margin: 0 auto;
+  background-color: var(--palette-secondary-main);
+}

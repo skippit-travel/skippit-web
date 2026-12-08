@@ -1,4 +1,6 @@
 import { createRoot } from 'react-dom/client';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from 'styles/theme';
 import ConfirmModal from 'components/layout/modal/ConfirmModal';
 
 const RESOLVE_RESPONSE = { ok: true, status: 'confirmed' };
@@ -16,11 +18,13 @@ function showConfirmationModal({ message }) {
     };
 
     root.render(
-      <ConfirmModal
-        message={message}
-        onConfirm={() => handleClose(true)}
-        onCancel={() => handleClose(false)}
-      />
+      <ThemeProvider theme={theme}>
+        <ConfirmModal
+          message={message}
+          onConfirm={() => handleClose(true)}
+          onCancel={() => handleClose(false)}
+        />
+      </ThemeProvider>
     );
   });
 }

@@ -3,8 +3,8 @@ import useI18n from 'i18n/useI18n';
 import Lightbox from 'react-image-lightbox';
 import { useState } from 'react';
 import Status from 'utils/vars/commons/Status';
-import Button from 'components/general/button';
-import Typography from 'components/general/typography/Typography';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
 import { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
 import AdminListingItem from 'components/cms/listings/AdminListingItem';
 import QualificationItem from 'components/cms/listings/QualificationItem';
@@ -61,7 +61,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
           </div>
         )}
       </header>
-      <Typography variant="h3" color="secondary">
+      <Typography variant="h3">
         {t('AdminSkipperListing.step1')}
       </Typography>
       <div className={styles.step}>
@@ -72,7 +72,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <AdminListingItem label={t('AdminSkipperListing.languages')} value={skipper.languages?.map(lang => t(lang.code))?.join(', ')} />
       </div>
 
-      <Typography variant="h3" color="secondary">
+      <Typography variant="h3">
         {t('AdminSkipperListing.step2')}
       </Typography>
       <div className={styles.step}>
@@ -80,7 +80,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <AdminListingItem label={t('AdminSkipperListing.areaGroups')} value={skipper.areaGroups?.map(group => t(group.code))?.join(', ')} />
       </div>
 
-      <Typography variant="h3" color="secondary">
+      <Typography variant="h3">
         {t('AdminSkipperListing.step3')}
       </Typography>
       <div className={styles.step}>
@@ -93,7 +93,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         />
       </div>
 
-      <Typography variant="h3" color="secondary">
+      <Typography variant="h3">
         {t('AdminSkipperListing.step4')}
       </Typography>
       <div className={styles.step}>
@@ -113,11 +113,11 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <AdminListingItem label={t('AdminSkipperListing.companyDirectorName')} value={skipper.company?.directorName} />
       </div>
 
-      <Typography variant="h3" color="secondary">
+      <Typography variant="h3">
         {t('AdminSkipperListing.media')}
       </Typography>
       <div className={styles.step}>
-        <Typography variant="h4" color="secondary">
+        <Typography variant="h4">
           {t('AdminSkipperListing.profilePhoto')}
         </Typography>
         {userPhoto && (
@@ -129,7 +129,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
           <Lightbox enableZoom={false} imagePadding={70} mainSrc={userPhoto.original} onCloseRequest={() => setIsUserOpen(false)} />
         )}
 
-        <Typography variant="h4" color="secondary">
+        <Typography variant="h4">
           {t('AdminSkipperListing.gallery')}
         </Typography>
         <div className={styles.gallery}>
@@ -152,7 +152,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
           />
         )}
 
-        <Typography variant="h4" color="secondary">
+        <Typography variant="h4">
           {t('AdminSkipperListing.id')}
         </Typography>
         <div className={styles.gallery}>

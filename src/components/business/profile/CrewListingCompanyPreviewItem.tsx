@@ -1,4 +1,4 @@
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/business/profile/CrewListingCompanyPreviewItem.module.scss';
 
 type Props = {

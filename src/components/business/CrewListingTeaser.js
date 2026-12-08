@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import Link from 'next/link';
 import StatusSwitch from 'components/general/StatusSwitch';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';

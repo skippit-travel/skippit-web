@@ -1,5 +1,5 @@
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/legal/legal.module.scss';
 
 const PrivacyPolicyPage = () => {

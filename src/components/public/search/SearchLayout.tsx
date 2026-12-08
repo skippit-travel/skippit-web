@@ -3,7 +3,7 @@ import { Formik, Form } from 'formik';
 import Product from 'utils/vars/Product';
 import { useState, ReactNode } from 'react';
 import { DateRangePosition } from 'components/general/inputs/DateRangeInput';
-import Button from 'components/general/button/Button';
+import Button from '@mui/material/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
 import { PRICE_FROM_DEFAULT, PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
