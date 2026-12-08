@@ -41,8 +41,13 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
 - No `any` (ESLint rejects it); prefer inferred return types.
 - File names are kebab-case (`chat-box.tsx`, `use-chat.ts`); components and hooks inside keep
   their PascalCase and camelCase names.
-- Styles go in SCSS modules next to the component (`chat-box.module.scss`). The breakpoint
-  variables in `styles/breakpoints.scss` are available in every SCSS file.
+- New components are styled with Tailwind 4 (`src/styles/tailwind.css`, no Preflight). Its theme
+  maps the CSS variables in `styles/variables.scss` (`bg-secondary`, `p-small`, `text-heading-3`,
+  `rounded-primary`) and the SCSS breakpoints (`tablet:`, `laptop:`, …). Utilities beat MUI
+  styles.
+- Existing components keep their SCSS module (`chat-box.module.scss`) until they are migrated.
+  Tailwind utilities tie with SCSS module rules, so don't style one element with both. The
+  breakpoint variables in `styles/breakpoints.scss` are available in every SCSS file.
 - Read backend data with SWR (`useSWR(paths.x)` or `useSWR([paths.x, query])`; the global fetcher
   is set in `_app.tsx`) and write with `api.post/put/del`, then `mutate`. `axios` is banned
   outside `src/actions`.

@@ -14,6 +14,7 @@ import { NotificationProvider } from 'components/general/notification';
 import { PublicConfig, getPublicConfig, readPublicConfigFromEnv, setPublicConfig } from 'utils/public-config';
 import 'styles/variables.scss';
 import 'styles/global.scss';
+import 'styles/tailwind.css';
 
 type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 
