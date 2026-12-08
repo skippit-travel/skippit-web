@@ -37,7 +37,7 @@ export function transformCrewListingCompanies(companies: CompanyDef[]) {
   }));
 }
 
-function transformCrewListingTeaser(data: CrewListingTeaserDef): CrewListingTeaserDef {
+function transformCrewListingTeaser(data: CrewListingTeaserDef): CrewListingTeaserDef & { userPhoto: ImageUrls } {
   return {
     id: data.id,
     status: data.status,

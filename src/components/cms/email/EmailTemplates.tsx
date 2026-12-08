@@ -5,7 +5,11 @@ import MenuItem from '@mui/material/MenuItem';
 import ButtonMenu from 'components/general/menu/ButtonMenu';
 import { EmailTemplateDef } from 'utils/shapes/cms/email-shapes';
 import EmailTemplatesItemMenu from 'components/cms/email/EmailTemplatesItemMenu';
-import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
+import List from 'components/general/list/List';
+import ListHeader from 'components/general/list/ListHeader';
+import ListItem from 'components/general/list/ListItem';
+import ListItemLink from 'components/general/list/ListItemLink';
+import ListCell from 'components/general/list/ListCell';
 import styles from 'components/cms/email/EmailTemplates.module.scss';
 
 type Props = {

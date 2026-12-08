@@ -1261,6 +1261,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/google.maps@npm:3.58.1":
+  version: 3.58.1
+  resolution: "@types/google.maps@npm:3.58.1"
+  checksum: 10c0/0247c61d2aeb216d04ab9392602ef41d58328c6336ed4e9a4e9e69834002e82c116a34def2bf4ceb31c4292f14899815058da4bb8d803147295c6b47c1162621
+  languageName: node
+  linkType: hard
+
 "@types/hoist-non-react-statics@npm:^3.3.1":
   version: 3.3.6
   resolution: "@types/hoist-non-react-statics@npm:3.3.6"
@@ -1319,6 +1326,15 @@ __metadata:
   version: 15.7.14
   resolution: "@types/prop-types@npm:15.7.14"
   checksum: 10c0/1ec775160bfab90b67a782d735952158c7e702ca4502968aa82565bd8e452c2de8601c8dfe349733073c31179116cf7340710160d3836aa8a1ef76d1532893b1
+  languageName: node
+  linkType: hard
+
+"@types/react-dom@npm:19.0.2":
+  version: 19.0.2
+  resolution: "@types/react-dom@npm:19.0.2"
+  peerDependencies:
+    "@types/react": ^19.0.0
+  checksum: 10c0/3d0c7b78dbe8df64ea769f30af990a5950173a8321c745fe11094d765423f7964c3519dca6e7cd36b4be6521c8efc690bdd3b79b327b229dd1e9d5a8bad677dd
   languageName: node
   linkType: hard
 
@@ -4924,9 +4940,11 @@ __metadata:
     "@mui/x-date-pickers": "npm:^7.23.3"
     "@next/eslint-plugin-next": "npm:15.1.2"
     "@stomp/stompjs": "npm:^7.0.0"
+    "@types/google.maps": "npm:3.58.1"
     "@types/lodash": "npm:^4.17.13"
     "@types/node": "npm:^24"
     "@types/node-polyglot": "npm:2.5.0"
+    "@types/react-dom": "npm:19.0.2"
     "@types/sockjs-client": "npm:^1.5.4"
     ace-builds: "npm:^1.37.1"
     awesome-phonenumber: "npm:^7.2.0"

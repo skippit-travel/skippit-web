@@ -20,17 +20,14 @@ const axiosBan = {
 const filesWithEffects = [
   'src/auth/withAuth.tsx',
   'src/auth/withRedirectAuthenticated.tsx',
-  'src/components/auth/social/facebook/useLoadFacebook.js',
-  'src/components/auth/social/useSocialLanding.js',
-  'src/components/business/profile/CrewListingProfile.js',
+  'src/components/auth/social/facebook/useLoadFacebook.ts',
+  'src/components/auth/social/useSocialLanding.ts',
   'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
   'src/components/general/map/useGoogleMap.ts',
   'src/components/general/map/useGoogleMapMarker.ts',
   'src/components/general/map/useGoogleMapsApi.ts',
   'src/components/general/photo/Gallery.tsx',
-  'src/components/layout/listing/LayoutListingWizard.tsx',
   'src/components/messaging/useChat.tsx',
-  'src/components/settings/GoogleAnalytics.js',
   'src/hooks/general/useIsScrolled.ts',
 ];
 

@@ -2,7 +2,6 @@ import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import { getLogoPlaceholderImage } from 'utils/media-utils';
-import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
@@ -12,7 +11,7 @@ import SelectField from 'components/general/fields/SelectField';
 import styles from 'components/settings/companies/CompanyFormFields.module.scss';
 
 type Props = {
-  countries: CountryDef[],
+  countries: { value: number; label: string }[],
   onUploadLogo: (acceptedFiles: File[], rejectedFiles?: File[]) => Promise<void>,
   onDeleteLogo: () => Promise<void>,
 };

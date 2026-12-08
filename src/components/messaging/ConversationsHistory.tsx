@@ -8,9 +8,9 @@ import ConversationTeaser from 'components/messaging/ConversationTeaser';
 import styles from 'components/messaging/ConversationsHistory.module.scss';
 
 type Props = {
-  selected: number;
+  selected?: number;
   conversations: ConversationDef[];
-  loadConversations: () => void;
+  loadConversations?: () => void;
 };
 
 const ConversationsHistory = ({ selected, conversations, loadConversations }: Props) => {

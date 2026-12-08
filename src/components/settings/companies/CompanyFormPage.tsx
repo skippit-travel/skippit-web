@@ -21,7 +21,7 @@ const CompanyFormPage = () => {
     onSubmit,
     onUploadLogo,
     onDeleteLogo,
-  } = useCompanyForm(id);
+  } = useCompanyForm(typeof id === 'string' ? id : undefined);
 
   return (
     <LayoutDefault>

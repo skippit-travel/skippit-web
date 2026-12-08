@@ -3,7 +3,9 @@ import useI18n from 'i18n/useI18n';
 import routes from 'utils/vars/routes';
 import Button from '@mui/material/Button';
 import MenuIcon from '@mui/icons-material/Menu';
-import { useState, useEffect, ReactNode } from 'react';
+import { useState, ReactNode } from 'react';
+import type { NestedRecord } from 'utils/object-utils';
+import type { DraftSaveOptions } from 'components/layout/listing/useListing';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import ListingNav from 'components/layout/listing/ListingNav';
 import { ListingSteps } from 'utils/helpers/listing/listing-types';
@@ -13,12 +15,12 @@ import styles from 'components/layout/listing/LayoutListingWizard.module.scss';
 type Props = {
   tabTitle: string;
   headerTitle?: string;
-  errors?: object;
+  errors?: NestedRecord;
   steps: ListingSteps;
-  currentStep: CrewStep;
-  lastVisitedStep: string;
+  currentStep?: CrewStep;
+  lastVisitedStep: CrewStep;
   onSaveExit?: () => void;
-  onDraftSave: (data: object) => void;
+  onDraftSave: (options: DraftSaveOptions) => void;
   children: ReactNode;
 };
 
@@ -35,13 +37,6 @@ const LayoutListingWizard = ({
 }: Props) => {
   const { t } = useI18n();
   const [isAsideHidden, setIsAsideHidden] = useState(false);
-
-  useEffect(() => {
-    document.body.classList.add('hide-overflow');
-    return () => {
-      document.body.classList.remove('hide-overflow');
-    };
-  }, []);
 
   return (
     <div className={`${styles.container} ${isAsideHidden ? 'isAsideHidden' : ''}`}>
@@ -76,10 +71,9 @@ const LayoutListingWizard = ({
       </main>
       <footer className={styles.footer}>
         <ListingButtons
-          isFirstStep={steps[currentStep]?.isFirst}
-          isLastStep={steps[currentStep]?.isLast}
+          isFirstStep={currentStep && steps[currentStep].isFirst}
+          isLastStep={currentStep && steps[currentStep].isLast}
           onSubmit={onDraftSave}
-          onSaveExit={onSaveExit}
         />
       </footer>
     </div>

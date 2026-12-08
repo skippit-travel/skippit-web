@@ -23,7 +23,7 @@ export type CrewFormValues = {
   areaGroups?: number[];
   tags?: number[];
   licenceTypes?: string[];
-  qualifications?: { id?: number; qualification?: number; other?: string }[];
+  qualifications?: { id?: number; qualification?: number; other?: string; photo?: ImageDef }[];
   company: Partial<CompanyDef>;
 };
 

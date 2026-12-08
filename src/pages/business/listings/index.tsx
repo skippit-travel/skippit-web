@@ -23,7 +23,7 @@ const ListingsPage = () => {
             key={crew.id}
             status={crew.status}
             name={crew.name}
-            userPhoto={crew.userPhoto?.small}
+            userPhoto={crew.userPhoto.small}
             edit={crew.status === Status.DRAFT ? getSkipperListingUrl(crew.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(crew.id)}
             availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
             preview={ROUTES.PROFILES_ID(crew.id)}
