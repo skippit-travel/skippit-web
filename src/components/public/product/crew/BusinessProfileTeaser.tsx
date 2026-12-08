@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
-import Rating from 'components/general/Rating';
 import Link from 'next/link';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
@@ -48,7 +47,6 @@ const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall
           )}
         </div>
         <div className={styles.infoBottom}>
-          <Rating score={4.9} totalReviews={345} />
           {offer && (
             <Typography variant="body2" component="span" className={styles.infoCost}>
               {formatCurrency(offer?.total)}

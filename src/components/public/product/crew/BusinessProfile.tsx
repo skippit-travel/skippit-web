@@ -5,7 +5,6 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/Product';
 import Status from 'utils/vars/commons/Status';
-import Rating from 'components/general/Rating';
 import Link from 'next/link';
 import Divider from 'components/general/Divider';
 import { OfferDef } from 'utils/shapes/OfferShape';
@@ -56,7 +55,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
                 <Typography variant="h1" className={styles.name}>
                   {profile.name}
                 </Typography>
-                <Rating score={4.9} totalReviews={345} />
               </div>
               <div className={styles.infoBottom}>
                 <div className={styles.infoBottomLeft}>
@@ -66,9 +64,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
                   <div className={styles.infoItem}>
                     <span>{`${t('BusinessProfile.member.since')}:`}</span>
                     <span>{format(new Date(profile?.insertedAt), 'PP')}</span>
-                  </div>
-                  <div className={styles.infoItem}>
-                    <span>Usually responds withing 5 hours</span>
                   </div>
                 </div>
                 <div className={styles.infoBottomRight}>

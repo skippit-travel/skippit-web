@@ -7,8 +7,6 @@
     "dev:turbo": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "storybook": "storybook dev",
-    "build-storybook": "storybook build",
     "test": "node --experimental-transform-types --no-warnings --import ./test/register.mjs --test \"test/*.test.mjs\"",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
@@ -47,12 +45,8 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "15.1.2",
-    "@storybook/addon-essentials": "^8.4.7",
-    "@storybook/addon-links": "^8.4.7",
-    "@storybook/addon-styling": "^1.3.7",
-    "@storybook/react": "^8.4.7",
-    "@storybook/react-webpack5": "^8.4.7",
     "@types/lodash": "^4.17.13",
+    "@types/node": "^24",
     "@types/sockjs-client": "^1.5.4",
     "babel-plugin-react-compiler": "19.0.0-beta-27714ef-20250124",
     "eslint": "^9.17.0",
@@ -61,10 +55,8 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.3",
     "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-storybook": "^0.11.1",
     "prettier": "^3.4.2",
     "sass": "^1.83.0",
-    "storybook": "^8.4.7",
     "typescript": "^5.7.2",
     "typescript-eslint": "8.18.2"
   },

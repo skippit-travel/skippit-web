@@ -76,13 +76,13 @@ const BookSkipperPage = () => {
             {overview.requestParams?.from && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkIn')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.from), 'dd MMMM')} 15:30`}</span>
+                <span className={styles.detailItemValue}>{format(new Date(overview.requestParams.from), 'dd MMMM')}</span>
               </div>
             )}
             {overview.requestParams?.to && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookSkipperPage.details.checkOut')}</span>
-                <span className={styles.detailItemValue}>{`${format(new Date(overview.requestParams.to), 'dd MMMM')} 17:30`}</span>
+                <span className={styles.detailItemValue}>{format(new Date(overview.requestParams.to), 'dd MMMM')}</span>
               </div>
             )}
             {overview.requestParams?.departure && (
