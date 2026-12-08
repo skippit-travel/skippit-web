@@ -1,6 +1,8 @@
 import { OfferDef } from 'utils/shapes/OfferShape';
 
-export default function transformOffer(offer: any): OfferDef | null {
+export default function transformOffer(offer: OfferDef): OfferDef;
+export default function transformOffer(offer?: OfferDef | null): OfferDef | null;
+export default function transformOffer(offer?: OfferDef | null): OfferDef | null {
   if (!offer) return null;
   return {
     amount: offer.amount / 100,

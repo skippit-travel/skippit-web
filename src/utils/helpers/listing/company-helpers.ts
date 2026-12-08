@@ -1,13 +1,16 @@
+import type { ParsedUrlQuery } from 'querystring';
+import type { Translate } from 'i18n/useI18n';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Status from 'utils/vars/commons/Status';
+import type CompanyDef from 'utils/shapes/general/CompanyDef';
 
 export const CompanyEmpty = {
   id: '',
   status: undefined,
 };
 
-export const CompanyInitialValues = {
+export const CompanyInitialValues: CompanyDef = {
   id: '',
   status: Status.DRAFT,
   registeredName: '',
@@ -30,11 +33,11 @@ export const CompanyInitialValues = {
   vatCode: '',
   vatNumber: '',
   directorName: '',
-  logo: null,
+  logo: undefined,
 };
 
-export function validateCompany(values: any) {
-  const errors: any = {};
+export function validateCompany(values: CompanyDef) {
+  const errors: Partial<Record<keyof CompanyDef, string>> = {};
 
   if (!values.registeredName || values.registeredName === '') {
     errors.registeredName = 'settings.company.registeredName.required';
@@ -42,7 +45,7 @@ export function validateCompany(values: any) {
   if (!values.brandName || values.brandName === '') {
     errors.brandName = 'settings.company.brandName.required';
   }
-  if (!values.country || values.country === '') {
+  if (!values.country) {
     errors.country = 'settings.company.country.required';
   }
   if (!values.city || values.city === '') {
@@ -54,7 +57,7 @@ export function validateCompany(values: any) {
   if (!values.address || values.address === '') {
     errors.address = 'settings.company.address.required';
   }
-  if (!values.phone || values.phone === '' || !Object.keys(values.phone).length) {
+  if (!values.phone || !Object.keys(values.phone).length) {
     errors.phone = 'settings.company.phone.required';
   }
   if (!values.email || values.email === '') {
@@ -73,17 +76,17 @@ export function validateCompany(values: any) {
   return errors;
 }
 
-export function getCompanyTextGenerator(t: any): any {
-  return (param: string, query: any): any => {
+export function getCompanyTextGenerator(t: Translate) {
+  return (param: string, query: ParsedUrlQuery) => {
     return {
       id: async () => {
-        const res = await api.get(paths.companyName(query.id));
+        const res = await api.get<string>(paths.companyName(String(query.id)));
         return t('crumb.settings.companies.edit', { name: res.data });
       },
     }[param];
   };
 }
 
-export function getCompanyDefaultTextGenerator(paths: any[]) {
+export function getCompanyDefaultTextGenerator(paths: string[]) {
   return `crumb.${paths.filter(path => isNaN(parseInt(path))).join('.')}`;
 }

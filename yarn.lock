@@ -1292,6 +1292,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node-polyglot@npm:2.5.0":
+  version: 2.5.0
+  resolution: "@types/node-polyglot@npm:2.5.0"
+  checksum: 10c0/8d33ec428352c09a0a4f669ce1dac73ada41c1eb2096d151646cdc3bbc394790864273661f45ccb29a6275d8d6b9eaa5b962304940a44e6d6e6f4a90ca10531c
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:^24":
   version: 24.19.4
   resolution: "@types/node@npm:24.19.4"
@@ -4919,6 +4926,7 @@ __metadata:
     "@stomp/stompjs": "npm:^7.0.0"
     "@types/lodash": "npm:^4.17.13"
     "@types/node": "npm:^24"
+    "@types/node-polyglot": "npm:2.5.0"
     "@types/sockjs-client": "npm:^1.5.4"
     ace-builds: "npm:^1.37.1"
     awesome-phonenumber: "npm:^7.2.0"

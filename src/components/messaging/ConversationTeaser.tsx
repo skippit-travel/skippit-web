@@ -11,7 +11,7 @@ import styles from 'components/messaging/ConversationTeaser.module.scss';
 type Props = {
   id: number,
   participant: UserDef,
-  lastMessage: MessageDef,
+  lastMessage?: MessageDef,
   booking: BookingDef,
   isSelected?: boolean,
   sentinel?: Ref<any>

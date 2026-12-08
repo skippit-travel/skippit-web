@@ -3,14 +3,13 @@ import useI18n from 'i18n/useI18n';
 import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
 import Status from 'utils/vars/commons/Status';
-import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
-import { transformCrewListings } from 'utils/transform/transform-crew-listing';
+import { transformCrewListings, type CrewListingTeaserDef } from 'utils/transform/transform-crew-listing';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 
 export default function useCrewListings() {
   const { t } = useI18n();
-  const { data, mutate } = useSWR<Page<unknown>>(paths.businessSkippers);
-  const crews: SkipperTeaserDef[] = transformCrewListings(data?.content ?? []);
+  const { data, mutate } = useSWR<Page<CrewListingTeaserDef>>(paths.businessSkippers);
+  const crews = transformCrewListings(data?.content ?? []);
 
   const onChangeStatus = async (id: number, status: Status) => {
     await showConfirmationModal({ message: t(`useCrewListings.${status}.message`) });

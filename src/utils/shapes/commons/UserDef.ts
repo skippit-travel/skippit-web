@@ -1,9 +1,9 @@
-import { ImageDef } from 'utils/shapes/general/ImageShape';
+import type { ImageUrls } from 'utils/shapes/general/ImageShape';
 
 type UserDef = {
   id: number,
   name?: string,
-  photo?: ImageDef
+  photo?: ImageUrls
 };
 
 export default UserDef;

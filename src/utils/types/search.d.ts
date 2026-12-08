@@ -12,6 +12,17 @@ export type SearchFilters = {
   priceTo?: string | string[];
 };
 
+export type SearchFormValues = {
+  sort?: string | string[];
+  from?: Date | null;
+  to?: Date | null;
+  locations?: string | string[] | null;
+  licenceTypes?: string | string[] | null;
+  languages?: string | string[];
+  accountTypes?: string[];
+  price?: (number | string | string[])[];
+};
+
 export type SearchOptions = {
   locations: Option[];
   languages: Option[];

@@ -161,7 +161,7 @@ protection, the edge (reverse proxy) contract and provider registrations.
 | `/api`, `/authentication`, `/oauth`, `/chat` | edge forwards to Spring | browser calls Spring directly |
 
 - Next has no `/api` routes of its own: `/api` always belongs to Spring.
-- All backend calls go through `src/actions/backend-client.js`. It applies the
+- All backend calls go through `src/actions/backend-client.ts`. It applies the
   API origin, sends credentials, and adds `X-Skippit-Request: 1` to
   authentication mutations. It refuses absolute URLs, so the bearer token never
   goes to another host. Use plain `axios` for anything that is not Spring.

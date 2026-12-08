@@ -16,7 +16,7 @@ const SignUpModal = ({ visible, handleClose }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
 
-  const handleRegisterClick = (registerType: string) => {
+  const handleRegisterClick = (registerType: keyof typeof ROUTES.AUTH_REGISTER) => {
     if (router.pathname !== ROUTES.AUTH_REGISTER[registerType]) {
       router.push(ROUTES.AUTH_REGISTER[registerType]);
     }

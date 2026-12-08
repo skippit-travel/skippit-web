@@ -2,6 +2,8 @@ import { GridRenderEditCellParams } from '@mui/x-data-grid';
 import TranslationDef from 'utils/shapes/general/TranslationDef';
 import TranslationEditComponent from 'components/cms/table/TranslationEditComponent';
 
+type TranslatedRow = { nameTranslations?: TranslationDef };
+
 type Props = {
   field?: string;
   headerName?: string;
@@ -22,8 +24,8 @@ export function getTranslationColumn({
     headerName,
     width,
     editable,
-    valueGetter: (value: TranslationDef, row: any) => value?.textEN,
-    valueSetter: (value: any, row: any) => {
+    valueGetter: (value?: TranslationDef) => value?.textEN,
+    valueSetter: <R extends TranslatedRow>(value: string | Partial<TranslationDef> | undefined, row: R) => {
       if (typeof value === 'string') {
         return {
           ...row,

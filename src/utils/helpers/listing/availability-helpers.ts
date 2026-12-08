@@ -1,28 +1,31 @@
+import type { ParsedUrlQuery } from 'querystring';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 
-export function getAvailabilityHrefGenerator(param: string, query: any) {
+export function getAvailabilityHrefGenerator(param: string, query: ParsedUrlQuery) {
+  const id = String(query.id);
   return {
     listings: async () => ROUTES.BUSINESS_LISTINGS,
     id: async () => {
-      const res = await api.get(paths.businessSkipperStatus(query.id));
-      return res.data === Status.DRAFT ? getSkipperListingUrl(query.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(query.id);
+      const res = await api.get<Status>(paths.businessSkipperStatus(id));
+      return res.data === Status.DRAFT ? getSkipperListingUrl(id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(id);
     },
   }[param];
 }
 
-export function getAvailabilityTextGenerator(param: string, query: any): any {
+export function getAvailabilityTextGenerator(param: string, query: ParsedUrlQuery) {
   return {
     id: async () => {
-      const res = await api.get(paths.businessSkipperName(query.id));
+      const res = await api.get<string>(paths.businessSkipperName(String(query.id)));
       return res.data;
     },
   }[param];
 }
 
-export function getAvailabilityDefaultTextGenerator(paths: any[]) {
+export function getAvailabilityDefaultTextGenerator(paths: string[]) {
   return `crumb.${paths.filter(path => isNaN(parseInt(path))).join('.')}`;
 }
+

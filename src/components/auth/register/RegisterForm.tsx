@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import { Formik, FormikValues } from 'formik';
+import { Formik, type FormikErrors, type FormikHelpers } from 'formik';
 import Button from '@mui/material/Button';
 import Link from 'next/link';
 import {
@@ -20,8 +20,10 @@ const InitialValues = {
   acceptTerms: false,
 };
 
-const validate = (values: any) => {
-  const errors: any = {};
+export type RegisterValues = typeof InitialValues;
+
+const validate = (values: RegisterValues) => {
+  const errors: FormikErrors<RegisterValues> = {};
   if (!values.email) errors.email = 'RegisterForm.email.required';
   else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) errors.email = 'RegisterForm.email.invalid';
   if (!values.firstName) errors.firstName = 'RegisterForm.firstName.required';
@@ -38,7 +40,7 @@ const validate = (values: any) => {
 
 type Props = {
   errors?: string[];
-  onSubmit: (values: FormikValues) => void;
+  onSubmit: (values: RegisterValues, helpers: FormikHelpers<RegisterValues>) => void;
 };
 
 const RegisterForm = ({ errors, onSubmit }: Props) => {

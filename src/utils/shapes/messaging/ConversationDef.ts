@@ -7,7 +7,7 @@ type ConversationDef = {
   participant: UserDef,
   participant1?: UserDef,
   participant2?: UserDef,
-  lastMessage: MessageDef,
+  lastMessage?: MessageDef,
   booking: BookingDef,
   updatedAt?: string,
 };

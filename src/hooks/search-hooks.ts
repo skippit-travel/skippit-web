@@ -9,7 +9,8 @@ import useSWR from 'swr';
 import { paths } from 'actions/paths';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import { SearchFilters, SearchOptions } from 'utils/types/search';
+import { SearchFilters, SearchFormValues, SearchOptions } from 'utils/types/search';
+import type { ParsedUrlQueryInput } from 'querystring';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 
 export function parseSearchFilters({ sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
@@ -55,8 +56,8 @@ export function useSearchOptions(): SearchOptions {
 
 export function useSearch(product: Product, { priceFromDefault, priceToDefault } = DEFAULT_SEARCH_OPTIONS) {
   const router = useRouter();
-  return (searchFilters: any) => {
-    const query: any = {};
+  return (searchFilters: SearchFormValues) => {
+    const query: ParsedUrlQueryInput = {};
     if (searchFilters.sort) query.sort = searchFilters.sort;
     if (searchFilters.from) query.from = format(searchFilters.from, 'yyyy-MM-dd');
     if (searchFilters.to) query.to = format(searchFilters.to, 'yyyy-MM-dd');
@@ -64,8 +65,9 @@ export function useSearch(product: Product, { priceFromDefault, priceToDefault }
     if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
     if (searchFilters.languages) query.languages = searchFilters.languages;
     if (searchFilters.accountTypes) query.accountTypes = searchFilters.accountTypes;
-    if (searchFilters.price?.[0] > priceFromDefault) query.priceFrom = searchFilters.price[0];
-    if (searchFilters.price?.[1] < priceToDefault) query.priceTo = searchFilters.price[1];
+    const [priceFrom, priceTo] = (searchFilters.price ?? []).map(Number);
+    if (priceFrom > priceFromDefault) query.priceFrom = priceFrom;
+    if (priceTo < priceToDefault) query.priceTo = priceTo;
     router.push({ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query });
   };
 }
