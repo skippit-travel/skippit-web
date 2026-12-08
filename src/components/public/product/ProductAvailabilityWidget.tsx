@@ -8,7 +8,7 @@ import { useState, ChangeEvent, useRef } from 'react';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
-import DateRangeInput from 'components/general/inputs/DateRangeInput';
+import DateRangeInput, { DateRange, DateRangePosition } from 'components/general/inputs/DateRangeInput';
 import { format, equalDateNoTime } from 'utils/date';
 import SelectInput, { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import OfferBreakdown from 'components/public/book/OfferBreakdown';
@@ -46,7 +46,7 @@ const ProductAvailabilityWidget = ({
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const guestsRef = useRef<HTMLInputElement>(null);
   const locationRef = useRef<HTMLSelectElement>(null);
-  const [isDateOpen, setIsDateOpen] = useState(false);
+  const [openDate, setOpenDate] = useState<DateRangePosition | null>(null);
 
   async function onBookLocal() {
     if (Product.SKIPPER === type && !departure) {
@@ -58,13 +58,13 @@ const ProductAvailabilityWidget = ({
       return;
     }
     if (!from || !to) {
-      setIsDateOpen(true);
+      setOpenDate('start');
       return;
     }
     onBook();
   }
 
-  function onRangeChange([rangeFrom, rangeTo]: [Date | null, Date | null]) {
+  function onRangeChange([rangeFrom, rangeTo]: DateRange) {
     router.push({
       query: {
         ...router.query,
@@ -90,18 +90,17 @@ const ProductAvailabilityWidget = ({
     <div className={`${styles.container} ${className}`}>
       {offer === undefined && <span className={styles.addDates}>{t('BusinessProfileCheckAvailability.add-dates')}</span>}
       <DateRangeInput
-        open={isDateOpen}
+        open={openDate}
+        onOpenChange={setOpenDate}
         value={[from ? new Date(from) : null, to ? new Date(to) : null]}
         labels={{
           start: t('BusinessProfileCheckAvailability.check-in'),
           end: t('BusinessProfileCheckAvailability.check-out'),
         }}
         disablePast
-        shouldDisableDate={day => availableDates?.filter(avDay => equalDateNoTime(day, avDay))?.length === 0}
-        onOpen={() => setIsDateOpen(true)}
-        onClose={() => setIsDateOpen(false)}
+        shouldDisableDate={day => !availableDates.some(availableDay => equalDateNoTime(day, availableDay))}
+        markAvailableDays
         onChange={onRangeChange}
-        className={styles.dateRangeInput}
       />
       {Product.SKIPPER === type && locations && (
         <SelectInput

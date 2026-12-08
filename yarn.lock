@@ -885,56 +885,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mui/x-date-pickers-pro@npm:^7.23.3":
-  version: 7.23.3
-  resolution: "@mui/x-date-pickers-pro@npm:7.23.3"
-  dependencies:
-    "@babel/runtime": "npm:^7.25.7"
-    "@mui/utils": "npm:^5.16.6 || ^6.0.0"
-    "@mui/x-date-pickers": "npm:7.23.3"
-    "@mui/x-internals": "npm:7.23.0"
-    "@mui/x-license": "npm:7.23.2"
-    clsx: "npm:^2.1.1"
-    prop-types: "npm:^15.8.1"
-    react-transition-group: "npm:^4.4.5"
-  peerDependencies:
-    "@emotion/react": ^11.9.0
-    "@emotion/styled": ^11.8.1
-    "@mui/material": ^5.15.14 || ^6.0.0
-    "@mui/system": ^5.15.14 || ^6.0.0
-    date-fns: ^2.25.0 || ^3.2.0 || ^4.0.0
-    date-fns-jalali: ^2.13.0-0 || ^3.2.0-0
-    dayjs: ^1.10.7
-    luxon: ^3.0.2
-    moment: ^2.29.4
-    moment-hijri: ^2.1.2 || ^3.0.0
-    moment-jalaali: ^0.7.4 || ^0.8.0 || ^0.9.0 || ^0.10.0
-    react: ^17.0.0 || ^18.0.0 || ^19.0.0
-    react-dom: ^17.0.0 || ^18.0.0 || ^19.0.0
-  peerDependenciesMeta:
-    "@emotion/react":
-      optional: true
-    "@emotion/styled":
-      optional: true
-    date-fns:
-      optional: true
-    date-fns-jalali:
-      optional: true
-    dayjs:
-      optional: true
-    luxon:
-      optional: true
-    moment:
-      optional: true
-    moment-hijri:
-      optional: true
-    moment-jalaali:
-      optional: true
-  checksum: 10c0/192d7e84bc230cb66ff414146641ddcd5945601533061b15548579e48c59ea32e090ce8966f4868d2331a8dd39c82776ba94926ab4218aeb5165f02ddc79e094
-  languageName: node
-  linkType: hard
-
-"@mui/x-date-pickers@npm:7.23.3, @mui/x-date-pickers@npm:^7.23.3":
+"@mui/x-date-pickers@npm:^7.23.3":
   version: 7.23.3
   resolution: "@mui/x-date-pickers@npm:7.23.3"
   dependencies:
@@ -991,18 +942,6 @@ __metadata:
   peerDependencies:
     react: ^17.0.0 || ^18.0.0 || ^19.0.0
   checksum: 10c0/47d5efad1b58b2c316e7d9e61cfe536b3c0a16f6d3ff4f371c8a29aa7c598de136f328958f6b44f6401b2c96b5867872f631debb51fb9db6f3493181f43deb2a
-  languageName: node
-  linkType: hard
-
-"@mui/x-license@npm:7.23.2":
-  version: 7.23.2
-  resolution: "@mui/x-license@npm:7.23.2"
-  dependencies:
-    "@babel/runtime": "npm:^7.25.7"
-    "@mui/utils": "npm:^5.16.6 || ^6.0.0"
-  peerDependencies:
-    react: ^17.0.0 || ^18.0.0 || ^19.0.0
-  checksum: 10c0/35d40fb3ef7e3cba13b8fc06acf12c78439a53cd3ec8ea138a812437682568c563c3d7f734de8781f3d4974dbf83056464058dcb20a7ab841fc92b9110085a6c
   languageName: node
   linkType: hard
 
@@ -4982,7 +4921,6 @@ __metadata:
     "@mui/material": "npm:^6.3.0"
     "@mui/x-data-grid": "npm:^7.23.3"
     "@mui/x-date-pickers": "npm:^7.23.3"
-    "@mui/x-date-pickers-pro": "npm:^7.23.3"
     "@next/eslint-plugin-next": "npm:15.1.2"
     "@stomp/stompjs": "npm:^7.0.0"
     "@types/lodash": "npm:^4.17.13"

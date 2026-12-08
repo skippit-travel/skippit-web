@@ -3,13 +3,14 @@ import { isBefore } from 'utils/date';
 import Product from 'utils/vars/Product';
 import { Field, Form, Formik } from 'formik';
 import { SearchOptions } from 'utils/types/search';
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import { Autocomplete, TextField } from '@mui/material';
 import Button from '@mui/material/Button';
 import SearchIcon from '@mui/icons-material/Search';
 import BorderSpacer from 'components/general/BorderSpacer';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
+import { DateRange, DateRangePosition } from 'components/general/inputs/DateRangeInput';
 import styles from 'components/public/search/SearchProductWidget.module.scss';
 
 type Props = {
@@ -25,14 +26,13 @@ const SearchProductWidget = ({ product, options }: Props) => {
   const formikRef = useRef(null);
   const locationRef = useRef<HTMLInputElement>(null);
   const licenceRef = useRef<HTMLInputElement>(null);
-  const [isDateOpen, setIsDateOpen] = useState(false);
-  const [dates, setDates] = useState({ from: null, to: null });
+  const [openDate, setOpenDate] = useState<DateRangePosition | null>(null);
   const [locationValue, setLocationValue] = useState('');
   const [licenceValue, setLicenceValue] = useState('');
 
   const onSubmit = (values: any) => {
     if (!values.from && !values.to) {
-      setIsDateOpen(true);
+      setOpenDate('start');
       return;
     }
     if (!values.locations) {
@@ -46,15 +46,12 @@ const SearchProductWidget = ({ product, options }: Props) => {
     });
   };
 
-  useEffect(() => {
-    if (dates.from && dates.to && !locationValue) {
-      if (isBefore(dates.from, dates.to)) {
-        locationRef.current?.focus();
-      }
-    } else if (dates.from && dates.to && locationValue && !licenceValue) {
-      licenceRef.current?.focus();
-    }
-  }, [dates, locationValue, licenceValue]);
+  function onDatesChange([from, to]: DateRange) {
+    if (!from || !to || isBefore(to, from)) return;
+    const next = !locationValue ? locationRef : !licenceValue ? licenceRef : null;
+    // the closing picker puts focus back on its field in a timeout, so move focus after it
+    setTimeout(() => next?.current?.focus(), 50);
+  }
 
   return (
     <Formik
@@ -72,15 +69,13 @@ const SearchProductWidget = ({ product, options }: Props) => {
         <Form>
           <div className={styles.container}>
             <HomeDateRangeField
-              open={isDateOpen}
+              open={openDate}
+              onOpenChange={setOpenDate}
               startName="from"
               endName="to"
               startLabel={t('public.search.filters.check-in')}
               endLabel={t('public.search.filters.check-out')}
-              onOpen={() => setIsDateOpen(true)}
-              onClose={() => setIsDateOpen(false)}
-              setValues={setDates}
-              variant="outlined"
+              onChange={onDatesChange}
               disablePast
             />
             <Field name="locations">
@@ -91,6 +86,7 @@ const SearchProductWidget = ({ product, options }: Props) => {
                   onChange={(_, value) => {
                     setLocationValue(value ? value.label : '');
                     form.setFieldValue(field.name, value);
+                    if (value && form.values.from && form.values.to && !licenceValue) licenceRef.current?.focus();
                   }}
                   openOnFocus
                   isOptionEqualToValue={(option, val) => option.value === val.value}

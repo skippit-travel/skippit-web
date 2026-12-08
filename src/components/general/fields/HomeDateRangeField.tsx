@@ -1,36 +1,40 @@
-import { Field } from 'formik';
-import HomeDateRangeInput from 'components/general/inputs/HomeDateRangeInput';
-import { DateRangePickerProps } from '@mui/x-date-pickers-pro/DateRangePicker/DateRangePicker.types';
+import { useFormikContext } from 'formik';
+import { Dispatch, SetStateAction } from 'react';
+import BorderSpacer from 'components/general/BorderSpacer';
+import DateRangeInput, { DateRange, DateRangePosition } from 'components/general/inputs/DateRangeInput';
+import styles from 'components/general/fields/HomeDateRangeField.module.scss';
 
-type Props = DateRangePickerProps<Date> & {
+type Props = {
   startName: string;
   endName: string;
-  field: any;
-  form: any;
-  setValues: any;
-  onClose: any;
+  startLabel?: string;
+  endLabel?: string;
+  open: DateRangePosition | null;
+  onOpenChange: Dispatch<SetStateAction<DateRangePosition | null>>;
+  onChange?: (value: DateRange) => void;
+  disablePast?: boolean;
 };
 
-const FormikDateRange = ({ startName, endName, field, form, setValues, ...props }: Props) => {
-  const valueStart = form.values[startName] ? new Date(form.values[startName]) : null;
-  const valueEnd = form.values[endName] ? new Date(form.values[endName]) : null;
+const HomeDateRangeField = ({ startName, endName, startLabel, endLabel, onChange, ...props }: Props) => {
+  const form = useFormikContext<Record<string, Date | string | null>>();
+  const toDate = (value: Date | string | null) => (value ? new Date(value) : null);
   return (
-    <HomeDateRangeInput
-      {...field}
+    <DateRangeInput
       {...props}
-      startName={startName}
-      endName={endName}
-      value={[valueStart, valueEnd]}
-      onChange={([startValue, endValue]) => {
-        form.setFieldTouched(startName, true);
-        form.setFieldTouched(endName, true);
-        form.setFieldValue(startName, startValue);
-        form.setFieldValue(endName, endValue);
-        setValues({ from: startValue, to: endValue });
+      value={[toDate(form.values[startName]), toDate(form.values[endName])]}
+      labels={{ start: startLabel, end: endLabel }}
+      names={{ start: startName, end: endName }}
+      shrinkLabel={false}
+      separator={<BorderSpacer hideOnMobile className={styles.separator} />}
+      className={styles.root}
+      fieldClassName={styles.textField}
+      onChange={([start, end]) => {
+        form.setFieldValue(startName, start);
+        form.setFieldValue(endName, end);
+        onChange?.([start, end]);
       }}
     />
   );
 };
 
-const DateRangeField = (props: any) => <Field component={FormikDateRange} {...props} />;
-export default DateRangeField;
+export default HomeDateRangeField;

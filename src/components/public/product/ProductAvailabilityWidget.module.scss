@@ -16,32 +16,6 @@
   color: var(--palette-primary-light);
   font-style: italic;
 }
-.dateRangeInput {
-  :global(.MuiDateRangePickerDay-notSelectedDate) {
-    &:global(.Mui-disabled) {
-      text-decoration: line-through;
-    }
-    &:not(:global(.MuiDateRangePickerDay-dayInsideRangeInterval)) {
-      &:not(:global(.Mui-disabled)) {
-        &:after {
-          content: '';
-          width: 4px;
-          height: 4px;
-          background: green;
-          border-radius: 50%;
-          position: absolute;
-          bottom: 5px;
-          left: calc(50% - 2px);
-        }
-        &:hover {
-          &:after {
-            bottom: 4px;
-          }
-        }
-      }
-    }
-  }
-}
 .destination {
   margin-top: var(--space-xsmall);
 }
