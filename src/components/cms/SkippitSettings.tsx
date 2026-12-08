@@ -1,7 +1,7 @@
 import { Formik, Form } from 'formik';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import CommissionType from 'utils/vars/admin/CommissionType';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import SkippitSettingsDef from 'utils/shapes/cms/SkippitSettingsDef';
 import NumberField from 'components/general/fields/NumberField';
 import SelectField from 'components/general/fields/SelectField';

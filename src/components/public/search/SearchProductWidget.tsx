@@ -145,7 +145,7 @@ const SearchProductWidget = ({ product, options }: Props) => {
                 />
               )}
             </Field>
-            <Button type="submit" size="large" variant="contained" className={styles.submit}>
+            <Button type="submit" size="large" variant="contained" color="primary" className={styles.submit}>
               <SearchIcon />
               {t('mini.search.widget.submit')}
             </Button>

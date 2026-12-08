@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import { Formik, FormikValues } from 'formik';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Link from 'next/link';
 import {
   AuthForm,
@@ -94,7 +94,7 @@ const RegisterForm = ({ errors, onSubmit }: Props) => {
           />
           <AuthFormErrors errors={errors} />
           <AuthFormActions>
-            <Button type="submit" variant="contained" color="primary" size="large" fullWidth disabled={isSubmitting}>
+            <Button type="submit" variant="contained" color="primary" fullWidth disabled={isSubmitting}>
               {t('RegisterForm.register')}
             </Button>
           </AuthFormActions>

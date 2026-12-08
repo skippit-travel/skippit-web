@@ -1,8 +1,8 @@
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import useWindowSize from 'hooks/general/useWindowSize';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/layout/modal/ConfirmModal.module.scss';
 
 type Props = {

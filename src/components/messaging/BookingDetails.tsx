@@ -5,7 +5,7 @@ import ScreenSize from 'utils/media-queries';
 import BookingDef from 'utils/shapes/BookingDef';
 import useWindowSize from 'hooks/general/useWindowSize';
 import { format } from 'utils/date';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';

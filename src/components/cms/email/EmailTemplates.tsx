@@ -1,7 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Link from 'next/link';
-import AddIcon from '@mui/icons-material/Add';
 import MenuItem from '@mui/material/MenuItem';
 import ButtonMenu from 'components/general/menu/ButtonMenu';
 import { EmailTemplateDef } from 'utils/shapes/cms/email-shapes';
@@ -21,7 +20,6 @@ const EmailTemplates = ({ events, templates, onDelete }: Props) => {
     <div>
       <div className={styles.actions}>
         <ButtonMenu
-          startIcon={<AddIcon />}
           buttonChildren="New Template"
           buttonSx={{ marginLeft: 'auto' }}
         >

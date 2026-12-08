@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import CrewListingCompanyPreviewItem from 'components/business/profile/CrewListingCompanyPreviewItem';
 import styles from 'components/business/profile/CrewListingCompanyPreview.module.scss';
 

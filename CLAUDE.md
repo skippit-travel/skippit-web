@@ -46,7 +46,8 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
 - Formik fields live in `components/general/fields/` (one file each, no barrel) and read their
   value and translated error with `useFormField`.
 - All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.js`.
-- Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`).
+- Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`). Shared
+  MUI defaults (Button, Typography headings) live in `src/styles/theme.ts`.
 - Pages must render on the server: do not read `window` or `document` during render.
 
 ## Configuration

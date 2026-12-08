@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
 import CmsTable from 'components/cms/table/CmsTable';
-import Button from 'components/general/button/Button';
+import Button from '@mui/material/Button';
 import styles from 'components/cms/listings/SkippersTable.module.scss';
 
 function doFilter(filter, row) {

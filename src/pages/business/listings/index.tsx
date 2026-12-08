@@ -3,7 +3,7 @@ import ROUTES from 'utils/vars/routes';
 import { Permission, withAuth } from 'auth';
 import Status from 'utils/vars/commons/Status';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import CrewListingTeaser from 'components/business/CrewListingTeaser';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import useCrewListings from 'components/business/profile/useCrewListings';

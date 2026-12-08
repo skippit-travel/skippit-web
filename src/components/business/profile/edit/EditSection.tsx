@@ -1,9 +1,9 @@
 import EditIcon from '@mui/icons-material/Edit';
 import { MouseEventHandler, ReactNode } from 'react';
 import useOpenState from 'hooks/general/useOpenState';
-import Button from 'components/general/button/Button';
+import Button from '@mui/material/Button';
 import WarningIcon from '@mui/icons-material/ErrorOutline';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/business/profile/edit/EditSection.module.scss';
 
 type Props = {

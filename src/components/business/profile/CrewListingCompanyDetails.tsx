@@ -1,13 +1,13 @@
 import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
 import Status from 'utils/vars/commons/Status';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import SelectField from 'components/general/fields/SelectField';
 import { useState } from 'react';
 import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';

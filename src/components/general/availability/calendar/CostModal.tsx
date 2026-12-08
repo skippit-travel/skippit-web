@@ -1,9 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import { useState } from 'react';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import NumberField from 'components/general/inputs/NumberInput';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/general/availability/calendar/CostModal.module.scss';
 
 type Props = {

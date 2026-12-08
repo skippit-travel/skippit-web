@@ -1,5 +1,5 @@
 import ReactTable from 'react-table-6';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import 'react-table-6/react-table.css';
 import styles from 'components/cms/table/CmsTable.module.scss';
 

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import Alert from '@mui/material/Alert';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/auth/AuthContainer.module.scss';
 
 type AuthContainerProps = {
@@ -13,7 +13,7 @@ type AuthContainerProps = {
 const AuthContainer = ({ title, success, children, className = '' }: AuthContainerProps) => (
   <div className={`${styles.container} ${className ?? ''}`}>
     <div className={styles.content}>
-      <Typography color="inherit" align="center" variant="h3" marked="center">
+      <Typography align="center" variant="h3" className={styles.title}>
         {title}
       </Typography>
       {children}

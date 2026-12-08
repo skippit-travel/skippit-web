@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { useState } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { withRedirectAuthenticated } from 'auth';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -40,7 +40,7 @@ function ForgotPasswordPage() {
                       autoComplete="username"
                     />
                     <AuthFormActions>
-                      <Button type="submit" variant="contained" color="primary" size="large" fullWidth>{t('auth.forgot.submit')}</Button>
+                      <Button type="submit" variant="contained" color="primary" fullWidth>{t('auth.forgot.submit')}</Button>
                     </AuthFormActions>
                   </AuthForm>
                 )

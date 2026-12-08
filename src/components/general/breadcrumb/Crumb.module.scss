@@ -4,4 +4,6 @@
   &:hover {
     text-decoration: underline;
   }
+}.current {
+  color: var(--palette-primary-main);
 }

@@ -3,7 +3,7 @@ import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import Button from 'components/general/button/Button';
+import Button from '@mui/material/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';

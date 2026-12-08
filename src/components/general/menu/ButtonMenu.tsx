@@ -1,10 +1,9 @@
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
 import { useState, MouseEvent, ReactNode } from 'react';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 type Props = {
-  startIcon?: ReactNode;
   endIcon?: ReactNode;
   buttonChildren: ReactNode;
   buttonSx?: any;
@@ -13,7 +12,6 @@ type Props = {
 };
 
 const ButtonMenu = ({
-  startIcon,
   endIcon = <KeyboardArrowDownIcon/>,
   buttonChildren,
   buttonSx,
@@ -25,7 +23,6 @@ const ButtonMenu = ({
     <>
       <Button
         color="primary"
-        startIcon={startIcon}
         endIcon={endIcon}
         variant="contained"
         onClick={(e: MouseEvent<HTMLButtonElement>) => setAnchorEl(e.currentTarget)}

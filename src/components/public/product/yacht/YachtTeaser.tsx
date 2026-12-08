@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/public/product/yacht/YachtTeaser.module.scss';
 import { formatCurrency } from '../../../../utils/helpers/locale-helpers';
 import { OfferDef } from '../../../../utils/shapes/OfferShape';

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import TextField from 'components/general/fields/TextField';
-import Button, { LinkButton } from 'components/general/button';
+import Button from '@mui/material/Button';
+import LinkButton from 'components/general/button/LinkButton';
 import settingsStyles from 'components/settings/personal/settings-components.module.scss';
 import styles from 'components/settings/personal/ChangePassword.module.scss';
 

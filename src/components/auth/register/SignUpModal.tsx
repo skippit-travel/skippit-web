@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import DialogTitle from '@mui/material/DialogTitle';
 import Modal from 'components/layout/modal/Modal';
 import DialogActions from '@mui/material/DialogActions';

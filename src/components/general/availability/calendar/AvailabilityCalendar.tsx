@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { format, addMonths } from 'utils/date';
 import ScreenSize from 'utils/media-queries';
 import useWindowSize from 'hooks/general/useWindowSize';

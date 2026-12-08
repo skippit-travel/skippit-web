@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { FormikErrors } from 'formik/dist/types';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import TextField from 'components/general/fields/TextField';
 import SelectField from 'components/general/fields/SelectField';
 import { AccountTypeBusinessOptions } from 'utils/vars/commons/AccountType';
@@ -25,7 +25,7 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
   const { t } = useI18n();
   return (
     <div className={`${styles.container} ${className}`}>
-      <Typography color="inherit" align="center" variant="h5" className={styles.description}>
+      <Typography align="center" variant="h5" className={styles.description}>
         {t('newsletter.launch.business.form.title')}
       </Typography>
       <Formik
@@ -56,7 +56,6 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
                 type="submit"
                 variant="contained"
                 color="primary"
-                size="large"
                 fullWidth
               >
                 {t('newsletter.launch.business.form.submit')}

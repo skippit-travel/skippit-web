@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import Button from 'components/general/button/Button';
+import Button from '@mui/material/Button';
 import styles from 'components/general/search/Pagination.module.scss';
 
 type Props = {

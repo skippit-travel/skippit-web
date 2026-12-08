@@ -8,6 +8,8 @@ import { LocalizationProvider } from '@mui/x-date-pickers';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import StyledEngineProvider from '@mui/material/StyledEngineProvider';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from 'styles/theme';
 import { NotificationProvider } from 'components/general/Notification';
 import { PublicConfig, getPublicConfig, readPublicConfigFromEnv, setPublicConfig } from 'utils/public-config';
 import 'styles/variables.scss';
@@ -28,12 +30,14 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
       <PrivatePageContext.Provider value={'requiresAuth' in Component}>
         <SWRConfig value={swrConfig}>
           <StyledEngineProvider injectFirst>
-            <LocalizationProvider dateAdapter={AdapterDateFns}>
-              <NotificationProvider>
-                <Component {...pageProps} />
-                <Loading />
-              </NotificationProvider>
-            </LocalizationProvider>
+            <ThemeProvider theme={theme}>
+              <LocalizationProvider dateAdapter={AdapterDateFns}>
+                <NotificationProvider>
+                  <Component {...pageProps} />
+                  <Loading />
+                </NotificationProvider>
+              </LocalizationProvider>
+            </ThemeProvider>
           </StyledEngineProvider>
         </SWRConfig>
       </PrivatePageContext.Provider>

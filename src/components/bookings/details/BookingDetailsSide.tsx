@@ -8,7 +8,7 @@ import useWindowSize from 'hooks/general/useWindowSize';
 import BookingDef from 'utils/shapes/BookingDef';
 import { format } from 'utils/date';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';

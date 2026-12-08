@@ -14,7 +14,7 @@ import AttachFileIcon from '@mui/icons-material/AttachFile';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import ProductSection from 'components/public/product/ProductSection';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import ProductContainer from 'components/public/product/ProductContainer';

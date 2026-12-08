@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/public/product/ProductSection.module.scss';
 
 type Props = {

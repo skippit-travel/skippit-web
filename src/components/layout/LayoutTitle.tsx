@@ -1,4 +1,4 @@
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/layout/LayoutTitle.module.scss';
 
 type Props = {

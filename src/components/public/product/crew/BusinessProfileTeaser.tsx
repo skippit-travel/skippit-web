@@ -4,7 +4,7 @@ import { format } from 'utils/date';
 import Link from 'next/link';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import styles from 'components/public/product/crew/BusinessProfileTeaser.module.scss';
 const userPlaceholder = '/img/user-placeholder-160.png';

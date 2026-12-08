@@ -6,7 +6,7 @@ import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import TextInput from 'components/general/inputs/TextInput';
 import PhoneInput from 'components/general/inputs/PhoneInput';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
 import EditSection from 'components/business/profile/edit/EditSection';

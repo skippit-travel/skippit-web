@@ -2,7 +2,7 @@ import useI18n from 'i18n/useI18n';
 import { withAuth } from 'auth';
 import useUserBookings from 'hooks/booking/useUserBookings';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import UserBookingsList from 'components/bookings/list/UserBookingsList';
 
 const UserBookingsPage = () => {

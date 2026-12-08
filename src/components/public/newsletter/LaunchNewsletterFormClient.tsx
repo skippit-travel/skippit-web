@@ -1,11 +1,11 @@
 import { ReactNode } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { FormikErrors } from 'formik/dist/types';
 import TextField from 'components/general/fields/TextField';
 import AccountType from 'utils/vars/commons/AccountType';
-import Typography from 'components/general/typography/Typography';
+import Typography from '@mui/material/Typography';
 import styles from 'components/public/newsletter/LaunchNewsletterFormClient.module.scss';
 
 const InitialValues = {
@@ -24,7 +24,7 @@ const LaunchNewsletterFormClient = ({ validate, onSubmit, className = '', childr
   const { t } = useI18n();
   return (
     <div className={`${styles.container} ${className}`}>
-      <Typography color="inherit" align="center" variant="h5" className={styles.description}>
+      <Typography align="center" variant="h5" className={styles.description}>
         {t('newsletter.launch.client.form.title')}
       </Typography>
       <Formik
@@ -46,7 +46,6 @@ const LaunchNewsletterFormClient = ({ validate, onSubmit, className = '', childr
                 type="submit"
                 variant="contained"
                 color="primary"
-                size="large"
                 fullWidth
               >
                 {t('newsletter.launch.client.form.submit')}

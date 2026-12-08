@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useState } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import { withRedirectAuthenticated } from 'auth';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -51,7 +51,7 @@ function ForgotPasswordChangePage() {
                       autoComplete="repeat-password"
                     />
                     <AuthFormActions>
-                      <Button type="submit" variant="contained" color="primary" size="large" fullWidth>
+                      <Button type="submit" variant="contained" color="primary" fullWidth>
                         {t('auth.forgot.change.submit')}
                       </Button>
                     </AuthFormActions>

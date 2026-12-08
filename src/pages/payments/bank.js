@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
-import Button from 'components/general/button';
+import Button from '@mui/material/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
