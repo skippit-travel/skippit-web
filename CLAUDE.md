@@ -37,7 +37,7 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
 - No new `useEffect`/`useLayoutEffect`. ESLint bans them outside an allowlist of existing
   files in `eslint.config.mjs`; compute during render or act in event handlers instead.
 - No `useMemo`/`useCallback`: the React Compiler memoizes.
-- No `any` in new code; prefer inferred return types.
+- No `any` (ESLint rejects it); prefer inferred return types.
 - Styles go in SCSS modules next to the component (`Component.module.scss`). The breakpoint
   variables in `styles/breakpoints.scss` are available in every SCSS file.
 - Read backend data with SWR (`useSWR(paths.x)` or `useSWR([paths.x, query])`; the global fetcher

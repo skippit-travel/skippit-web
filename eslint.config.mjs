@@ -23,7 +23,6 @@ const filesWithEffects = [
   'src/components/auth/social/facebook/useLoadFacebook.ts',
   'src/components/auth/social/useSocialLanding.ts',
   'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
-  'src/components/messaging/useChat.tsx',
   'src/hooks/general/useIsScrolled.ts',
 ];
 
@@ -54,7 +53,7 @@ export default tseslint.config(
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
       'react/jsx-no-target-blank': 'off',
-      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', ignoreRestSiblings: true }],
       '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
       '@typescript-eslint/no-restricted-imports': ['error', { paths: [effectBan, axiosBan] }],

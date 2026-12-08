@@ -14,7 +14,7 @@ type Props = {
   lastMessage?: MessageDef,
   booking: BookingDef,
   isSelected?: boolean,
-  sentinel?: Ref<any>
+  sentinel?: Ref<HTMLDivElement>
 };
 
 const ConversationTeaser = ({ id, participant, lastMessage, booking, isSelected = false, sentinel }: Props) => (
