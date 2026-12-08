@@ -4,14 +4,11 @@ declare global {
   }
 }
 
-type Params = { apiKey: string; libraries?: string[] };
-
 let googleTimer: ReturnType<typeof setTimeout> | undefined;
 let googlePromise: Promise<typeof google> | undefined;
 
-function load({ apiKey, libraries }: Params) {
+function load(apiKey: string) {
   const params = new URLSearchParams({ key: apiKey, callback: 'googleMapAPICallback', loading: 'async' });
-  if (libraries?.length) params.set('libraries', libraries.join(','));
   const script = document.createElement('script');
   script.type = 'text/javascript';
   script.src = `https://maps.googleapis.com/maps/api/js?${params}`;
@@ -19,7 +16,7 @@ function load({ apiKey, libraries }: Params) {
   document.querySelector('head')?.appendChild(script);
 }
 
-export default function loadGoogleMapsAPI(params: Params) {
+export default function loadGoogleMapsAPI(apiKey: string) {
   if (window.google) {
     return Promise.resolve(window.google);
   }
@@ -32,7 +29,7 @@ export default function loadGoogleMapsAPI(params: Params) {
         resolve(window.google);
       };
 
-      load(params);
+      load(apiKey);
 
       googleTimer = setTimeout(() => {
         if (!window.google) {

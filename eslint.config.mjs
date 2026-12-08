@@ -23,9 +23,6 @@ const filesWithEffects = [
   'src/components/auth/social/facebook/useLoadFacebook.ts',
   'src/components/auth/social/useSocialLanding.ts',
   'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
-  'src/components/general/map/useGoogleMap.ts',
-  'src/components/general/map/useGoogleMapMarker.ts',
-  'src/components/general/map/useGoogleMapsApi.ts',
   'src/components/messaging/useChat.tsx',
   'src/hooks/general/useIsScrolled.ts',
 ];

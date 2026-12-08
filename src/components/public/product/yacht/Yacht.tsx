@@ -3,7 +3,6 @@ import Product from 'utils/vars/Product';
 import Divider from 'components/general/Divider';
 import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import { OfferDef } from 'utils/shapes/OfferShape';
-import Marker from 'components/general/map/Marker';
 import Gallery from 'components/general/photo/Gallery';
 import GoogleMap from 'components/general/map/GoogleMap';
 import { YachtDef } from 'utils/shapes/product/YachtShape';
@@ -157,17 +156,11 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
         {data.location && (
           <ProductSection title="Location">
             <GoogleMap
-              center={{ lat: data.location.latitude, lng: data.location.longitude }}
+              lat={data.location.latitude}
+              lng={data.location.longitude}
+              markerTitle={data.location.name}
               style={{ width: '100%', height: '500px' }}
-            >
-              <Marker
-                title={data.location.name}
-                position={{
-                  lat: data.location.latitude,
-                  lng: data.location.longitude,
-                }}
-              />
-            </GoogleMap>
+            />
           </ProductSection>
         )}
 
