@@ -1,11 +1,9 @@
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { addDays, format, startOfWeek } from 'utils/date';
 import styles from 'components/general/availability/calendar/MonthHeader.module.scss';
 
-type Props = {
-  isMobile?: boolean;
-};
-
-const MonthHeader = ({ isMobile }: Props) => {
+const MonthHeader = () => {
+  const isMobile = useMediaQuery('(max-width: 991px)');
   const currentMonth = new Date();
   const startDate = startOfWeek(currentMonth);
   const dateFormat = isMobile ? 'EEEEEE' : 'EEEE';

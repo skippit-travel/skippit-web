@@ -4,17 +4,10 @@
   gap: var(--space-small);
   margin-bottom: var(--space-xsmall);
 }
-.header.isMobile {
-  align-items: stretch;
-  flex-direction: column;
-}
 .navigation {
   display: flex;
   align-items: center;
   gap: var(--space-small);
-}
-.navigation.isMobile {
-  justify-content: space-between;
 }
 .navigationMonth {
   width: 150px;
@@ -34,12 +27,22 @@
   display: flex;
   gap: var(--space-small);
 }
-.actions.isMobile {
-  margin-left: 0;
-  justify-content: space-between;
-}
 .monthContainer {
   display: flex;
   flex-direction: column;
   gap: var(--space-small);
+}
+
+@media (max-width: $laptop - 1px) {
+  .header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .navigation {
+    justify-content: space-between;
+  }
+  .actions {
+    margin-left: 0;
+    justify-content: space-between;
+  }
 }

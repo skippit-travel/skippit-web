@@ -24,7 +24,7 @@ const OverviewOffer = ({ from, to, product, productHref, offer }: Props) => {
   return (
     <div className={styles.container}>
       {Product.SKIPPER === product.type && (
-        <BusinessProfileTeaser account={product as SkipperTeaserDef} href={productHref} target="_blank" isSmall />
+        <BusinessProfileTeaser account={product as SkipperTeaserDef} href={productHref} target="_blank" size="small" />
       )}
       {Product.YACHT === product.type && (
         <YachtTeaser yacht={product as YachtTeaserDef} href={getYachtHref(product.id, { from, to })} target="_blank" />

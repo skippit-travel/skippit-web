@@ -34,7 +34,6 @@ const filesWithEffects = [
   'src/components/settings/GoogleAnalytics.js',
   'src/hooks/general/useIsScrolled.ts',
   'src/hooks/general/useOpenState.js',
-  'src/hooks/general/useWindowSize.js',
 ];
 
 export default tseslint.config(

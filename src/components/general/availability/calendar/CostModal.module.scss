@@ -5,16 +5,10 @@
   flex-direction: column;
   gap: var(--space-small);
 }
-.container.isMobile {
-  width: 100%;
-}
 .fields {
   display: flex;
   justify-content: space-between;
   gap: var(--space-xsmall);
-}
-.fields.isMobile {
-  flex-direction: column;
 }
 .actions {
   margin-top: auto;
@@ -26,5 +20,14 @@
   &#{&} {
     color: #FFF;
     background-color: rgba(0, 0, 0, 0.12);
+  }
+}
+
+@media (max-width: $laptop - 1px) {
+  .container {
+    width: 100%;
+  }
+  .fields {
+    flex-direction: column;
   }
 }
