@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
-import { useRef, useState, useEffect, useCallback, Ref, Dispatch, SetStateAction } from 'react';
+import { useRef, useState, useEffect, Ref, Dispatch, SetStateAction } from 'react';
 import { isBefore, equalDateNoTime, addMonths, isWithinInterval, isWithinIntervalClosed, startOfMonth, endOfMonth } from 'utils/date';
 
 type SubmitHandlerProps = (startDate: Date, endDate: Date, cost: number, discount: number) => void;
@@ -31,86 +31,63 @@ type ReturnProps = {
 export default function useAvailabilityCalendar(onSubmit: SubmitHandlerProps, onClear: () => void): ReturnProps {
   const { t } = useI18n();
 
-  //
-  // State
-  //
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [startDate, setStartDate] = useState<null | Date>(null);
   const [endDate, setEndDate] = useState<null | Date>(null);
   const [hoverDate, setHoverDate] = useState<null | Date>(null);
   const [isCostOpen, setIsCostOpen] = useState<boolean>(false);
 
-  //
-  // Util functions
-  //
-  const isInRange = useCallback(
-    (date: Date) => {
-      if (!startDate || !hoverDate) return false;
-      if (isBefore(startDate, hoverDate)) return isWithinInterval(date, { start: startDate, end: hoverDate });
-      else return isWithinInterval(date, { start: hoverDate, end: startDate });
-    },
-    [startDate, hoverDate]
-  );
+  const isInRange = (date: Date) => {
+    if (!startDate || !hoverDate) return false;
+    if (isBefore(startDate, hoverDate)) return isWithinInterval(date, { start: startDate, end: hoverDate });
+    else return isWithinInterval(date, { start: hoverDate, end: startDate });
+  };
 
-  const isSelected = useCallback(
-    (date: Date) => {
-      if (startDate && endDate) return isWithinIntervalClosed(date, { start: startDate, end: endDate });
-      else if (startDate) return equalDateNoTime(date, startDate);
-      else if (endDate) return equalDateNoTime(date, endDate);
-      else return false;
-    },
-    [startDate, endDate]
-  );
+  const isSelected = (date: Date) => {
+    if (startDate && endDate) return isWithinIntervalClosed(date, { start: startDate, end: endDate });
+    else if (startDate) return equalDateNoTime(date, startDate);
+    else if (endDate) return equalDateNoTime(date, endDate);
+    else return false;
+  };
 
-  //
-  // Handler functions
-  //
-  const handleDateHover = useCallback((date: Date | null) => setHoverDate(date), []);
+  const handleDateHover = (date: Date | null) => setHoverDate(date);
 
-  const handleSelectMonth = useCallback(() => {
+  const handleSelectMonth = () => {
     setStartDate(equalDateNoTime(new Date(), currentMonth) ? currentMonth : startOfMonth(currentMonth));
     setEndDate(endOfMonth(currentMonth));
     setIsCostOpen(true);
-  }, [currentMonth]);
+  };
 
-  const handleSelectSeason = useCallback(() => {
+  const handleSelectSeason = () => {
     setStartDate(new Date());
     setEndDate(addMonths(currentMonth, 12));
     setIsCostOpen(true);
-  }, [currentMonth]);
+  };
 
-  const handleClearCalendar = useCallback(() => {
+  const handleClearCalendar = () => {
     showConfirmationModal({
       message: t('AvailabilityCalendar.confirm.message'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => onClear())
       .catch(() => {});
-  }, [onClear, t]);
+  };
 
-  const handleCostClose = useCallback(() => {
+  const handleCostClose = () => {
     setStartDate(null);
     setEndDate(null);
     setHoverDate(null);
     setIsCostOpen(false);
-  }, []);
+  };
 
-  const handleCostSubmit = useCallback(
-    (cost: number, discount: number) => {
-      if (!startDate || !endDate) return;
-      setStartDate(null);
-      setEndDate(null);
-      setHoverDate(null);
-      setIsCostOpen(false);
-      onSubmit(startDate, endDate, cost, discount);
-    },
-    [startDate, endDate, onSubmit]
-  );
+  const handleCostSubmit = (cost: number, discount: number) => {
+    if (!startDate || !endDate) return;
+    setStartDate(null);
+    setEndDate(null);
+    setHoverDate(null);
+    setIsCostOpen(false);
+    onSubmit(startDate, endDate, cost, discount);
+  };
 
-  //
-  // Handle hover mode
-  //
   const hoverRef = useRef<HTMLElement | null>(null);
   const [isHoverMode, setIsHoverMode] = useState(false);
   useEffect(() => {
@@ -127,35 +104,31 @@ export default function useAvailabilityCalendar(onSubmit: SubmitHandlerProps, on
         setIsHoverMode(false);
       }
     }
-    if (isHoverMode) {
-      document.addEventListener('mousedown', onClickOutside);
-      document.addEventListener('keydown', onEscape);
-    }
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    if (!isHoverMode) return;
+    document.addEventListener('mousedown', onClickOutside);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('mousedown', onClickOutside);
+      document.removeEventListener('keydown', onEscape);
+    };
   }, [isHoverMode]);
 
-  //
-  // Handle date click
-  //
-  const onDateClick = useCallback(
-    (date: Date) => {
-      if (startDate && !endDate) {
-        if (date > startDate) {
-          setEndDate(date);
-        } else {
-          setEndDate(startDate);
-          setStartDate(date);
-        }
-        setIsCostOpen(true);
-        setIsHoverMode(false);
+  const onDateClick = (date: Date) => {
+    if (startDate && !endDate) {
+      if (date > startDate) {
+        setEndDate(date);
       } else {
+        setEndDate(startDate);
         setStartDate(date);
-        setEndDate(null);
-        setIsHoverMode(true);
       }
-    },
-    [startDate, endDate, setIsHoverMode]
-  );
+      setIsCostOpen(true);
+      setIsHoverMode(false);
+    } else {
+      setStartDate(date);
+      setEndDate(null);
+      setIsHoverMode(true);
+    }
+  };
 
   return {
     hoverRef,

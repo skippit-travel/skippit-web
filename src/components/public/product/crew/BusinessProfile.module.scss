@@ -107,7 +107,6 @@
   }
 }
 .availabilityDesktop {
-  &:global(.isSticky) {
-    position: fixed;
-  }
+  position: sticky;
+  top: calc(56px + var(--space-medium));
 }

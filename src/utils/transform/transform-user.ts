@@ -9,8 +9,3 @@ export function transformUser(user: any, showImagePlaceholder: boolean = true): 
     photo: user.photo ?? imagePlaceholder,
   };
 }
-
-export function transformUsers(users: any[]): UserDef[] | null {
-  if (!users) return null;
-  return users.map(user => transformUser(user));
-}

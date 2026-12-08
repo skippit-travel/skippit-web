@@ -3,13 +3,9 @@ import Globals from 'utils/Globals';
 import { ajaxService, Backend } from 'actions';
 import backendClient from 'actions/backend-client';
 
-//
-// Refresh Token
-//
 // One refresh runs at a time; concurrent callers share its promise. It resolves with the new
 // access token, or null when no new token was obtained. A logout while it is in flight
 // makes the result stale: it is discarded instead of restoring the session.
-//
 export function refreshToken(shouldLoadId = true) {
   if (AuthUtils.refreshPromise) return AuthUtils.refreshPromise;
 
@@ -47,10 +43,8 @@ export function refreshToken(shouldLoadId = true) {
 }
 
 export async function checkAndRefreshToken() {
-  // If there is no access token return;
   if (!AuthUtils.service?.accessToken) return null;
 
-  // If access_token is not expired, just return it
   if (!AuthUtils.isTokenExpired()) return AuthUtils.service.accessToken;
 
   return refreshToken(false);
@@ -58,17 +52,15 @@ export async function checkAndRefreshToken() {
 
 /**
  * A valid access token, or null when logged out. Waits for a pending restoration or refresh
- * first. Callers must also wait for `initialized` before the first call: restoration starts
- * in an effect of the App component, after the effects of its children.
+ * first. Restoration starts in an effect of the App component, after the effects of its
+ * children: a synchronous caller in a child effect must wait for `initialized`. The request
+ * interceptor needs no wait, because axios runs it in a microtask after the effect flush.
  */
 export async function getAccessToken() {
   if (AuthUtils.refreshPromise) await AuthUtils.refreshPromise;
   return checkAndRefreshToken();
 }
 
-//
-// Social Authentication
-//
 export function facebookLogin(data, context = 'login') {
   return ajaxService.post(Backend.AUTHENTICATION_FACEBOOK, data, { params: context });
 }

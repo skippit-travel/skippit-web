@@ -3,11 +3,11 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import PayoutType from 'utils/vars/PayoutType';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { isValidIBAN, isValidBIC } from 'ibantools';
 import Button from 'components/general/button/Button';
 import { TextField } from 'components/general/fields';
-import { NavigateBeforeIcon } from 'components/general/icons';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/settings/payout/AddBankAccount.module.scss';
 

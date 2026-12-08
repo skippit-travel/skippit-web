@@ -1,5 +1,4 @@
 import { STATUSES } from 'utils';
-import cloneDeep from 'lodash/cloneDeep';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
@@ -14,7 +13,7 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
     <TableCellInput
       cellInfo={cellInfo}
       onBlur={value => setAreaGroups(status => {
-        const data = cloneDeep(status);
+        const data = structuredClone(status);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
@@ -28,7 +27,7 @@ const AreaGroupsTable = ({ areaGroups, addRow, onSave, setAreaGroups }) => {
       options={STATUSES}
       value={cellInfo.original.status}
       onChange={e => setAreaGroups(state => {
-        const stateNew = cloneDeep(state);
+        const stateNew = structuredClone(state);
         stateNew[cellInfo.index].edited = true;
         stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
         return stateNew;

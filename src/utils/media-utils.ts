@@ -2,7 +2,7 @@ import EXIF from 'exif-js';
 const userPlaceholder = '/img/user-placeholder-160.png';
 const logoPlaceholder = '/img/logo-placeholder-200.png';
 
-export const SIZE: Record<string, number | undefined> = {
+const SIZE: Record<string, number | undefined> = {
   ORIGINAL: undefined,
   THUMBNAIL: 160,
   SMALL: 320,

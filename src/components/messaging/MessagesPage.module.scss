@@ -1,10 +1,6 @@
 .container {
   display: flex;
   height: 100%;
-  //@media (min-width: $desktopLarge) {
-  //  margin: 0 auto;
-  //  width: var(--width-desktopLarge);
-  //}
   @media (min-width: $desktopXLarge) {
     margin: 0 auto;
     width: var(--width-desktopXLarge);

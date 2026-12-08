@@ -16,23 +16,3 @@
 .title {
   font-size: var(--font-size-xxlarge);
 }
-
-.offer {
-  margin-top: var(--space-small);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xxsmall);
-}
-.offerItem {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--font-size-medium);
-}
-.offerTotal {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-  font-size: var(--font-size-large);
-}

@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
-import { useState, useCallback, MouseEvent } from 'react';
+import { useState, MouseEvent } from 'react';
 import Typography from 'components/general/typography/Typography';
 import CrewListingIdentityCardImageField from 'components/business/profile/CrewListingIdentityCardImageField';
 import styles from 'components/business/profile/CrewListingIdentityCardModal.module.css';
@@ -22,39 +22,29 @@ const CrewListingIdentityCardModal = ({ isOpen, errors, updateErrors, handleClos
   const [idFront, setIdFront] = useState<File>();
   const [idBack, setIdBack] = useState<File>();
 
-  // MouseEventHandler<HTMLButtonElement>
-  const _handleClose = useCallback(
-    (event: MouseEvent<HTMLButtonElement>, reason?: 'backdropClick' | 'escapeKeyDown') => {
-      if (reason === 'backdropClick' || reason === 'escapeKeyDown') return;
-      setIdFront(undefined);
-      setIdBack(undefined);
-      handleClose();
-    },
-    [handleClose]
-  );
+  const _handleClose = (event: MouseEvent<HTMLButtonElement>, reason?: 'backdropClick' | 'escapeKeyDown') => {
+    if (reason === 'backdropClick' || reason === 'escapeKeyDown') return;
+    setIdFront(undefined);
+    setIdBack(undefined);
+    handleClose();
+  };
 
-  const _onSubmit = useCallback(() => {
+  const _onSubmit = () => {
     onSubmit({
       front: idFront,
       back: idBack,
     });
-  }, [idFront, idBack, onSubmit]);
+  };
 
-  const updateFront = useCallback(
-    (file: File) => {
-      setIdFront(file);
-      updateErrors({ front: undefined });
-    },
-    [updateErrors]
-  );
+  const updateFront = (file: File) => {
+    setIdFront(file);
+    updateErrors({ front: undefined });
+  };
 
-  const updateBack = useCallback(
-    (file: File) => {
-      setIdBack(file);
-      updateErrors({ back: undefined });
-    },
-    [updateErrors]
-  );
+  const updateBack = (file: File) => {
+    setIdBack(file);
+    updateErrors({ back: undefined });
+  };
 
   return (
     <Modal open={isOpen} onClose={_handleClose}>

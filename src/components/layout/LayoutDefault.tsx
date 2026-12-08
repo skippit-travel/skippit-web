@@ -24,7 +24,7 @@ const LayoutDefault = ({
   className = '',
   children
 }: Props) => {
-  const { initialized, isAuthenticated, authorities } = useAuthenticated();
+  const { isAuthenticated, authorities } = useAuthenticated();
   const fullWidthClass = fullWidth ? styles.fullWidth : '';
   const fullHeightClass = fullHeight ? styles.fullHeight : '';
   const hideFooterClass = hideFooter ? styles.hideFooter : '';
@@ -41,7 +41,7 @@ const LayoutDefault = ({
         />
       </div>
       <main className={`${styles.main} ${fullWidthClass} ${fullHeightClass} ${hideFooterClass}`}>
-        {initialized && children}
+        {children}
       </main>
       {!hideFooter &&
         <Footer isAuthenticated={isAuthenticated} authorities={authorities} />

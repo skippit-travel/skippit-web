@@ -2,13 +2,13 @@ import useI18n from 'i18n/useI18n';
 import Product from 'utils/vars/Product';
 import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
-import { getDateRangeExclusive } from 'utils/date';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { OfferDef } from 'utils/shapes/OfferShape';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from 'components/general/typography/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
+import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/public/book/overview/OverviewOffer.module.scss';
 
 type Props = {
@@ -16,13 +16,10 @@ type Props = {
   to: string;
   product: SkipperTeaserDef | YachtTeaserDef;
   productHref: string;
-  amount: number;
-  commission: number;
-  vat: number;
-  total: number;
+  offer: OfferDef;
 };
 
-const OverviewOffer = ({ from, to, product, productHref, amount, commission, vat, total }: Props) => {
+const OverviewOffer = ({ from, to, product, productHref, offer }: Props) => {
   const { t } = useI18n();
   return (
     <div className={styles.container}>
@@ -36,25 +33,7 @@ const OverviewOffer = ({ from, to, product, productHref, amount, commission, vat
       <Typography variant="h3" className={styles.title}>
         {t('OverviewOffer.offer')}
       </Typography>
-      <div className={styles.offer}>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-          <span>{formatCurrency(amount)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.skippit.fees')}</span>
-          <span>{formatCurrency(commission)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.vat')}</span>
-          <span>{formatCurrency(vat)}</span>
-        </div>
-        <Divider />
-        <div className={styles.offerTotal}>
-          <span>{t('OverviewOffer.total')}</span>
-          <span>{formatCurrency(total)}</span>
-        </div>
-      </div>
+      <OfferBreakdown from={from} to={to} offer={offer} />
     </div>
   );
 };

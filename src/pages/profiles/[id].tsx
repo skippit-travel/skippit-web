@@ -2,7 +2,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { ajaxService, Backend } from 'actions';
 import useBookParams from 'hooks/book/useBookParams';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import SkipperDef from 'utils/shapes/product/SkipperDef';
 import { HttpResponseCode } from 'utils/vars/commons/http';
@@ -11,7 +11,6 @@ import useCheckAvailability from 'hooks/book/useCheckAvailability';
 import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
-// import { Reviews } from 'components/review';
 import styles from 'pages/profiles/SkipperPage.module.scss';
 
 const SkipperPage = () => {
@@ -20,7 +19,6 @@ const SkipperPage = () => {
   const meInfo = useSkipperMeInfo(id);
   const [error, setError] = useState(undefined);
   const [profile, setProfile] = useState<SkipperDef | undefined>(undefined);
-  // const [reviews, setReviews] = useState(undefined);
   const { from, to, guests, departure } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
 
@@ -38,17 +36,15 @@ const SkipperPage = () => {
         .get(Backend.PRODUCT_CREW, id)
         .then(res => setProfile(transformProfile(res.data)))
         .catch(err => setError(err.response.status));
-      // ajaxService.get(Backend.REVIEWS, {profile:id})
-      //   .then(res => setReviews(res));
     }
   }, [id]);
 
-  const onBook = useCallback(() => {
+  const onBook = () => {
     router.push({
       pathname: ROUTES.BOOK_SKIPPERS(id),
       query: { from, to, guests, departure },
     });
-  }, [id, from, to, guests, departure, router]);
+  };
 
   return (
     <LayoutDefault className={styles.skipperLayout}>
@@ -67,10 +63,6 @@ const SkipperPage = () => {
           onBook={onBook}
         />
       )}
-      {/*{*/}
-      {/*  profile && reviews &&*/}
-      {/*  <Reviews profile={profile.id} reviews={reviews} />*/}
-      {/*}*/}
     </LayoutDefault>
   );
 };

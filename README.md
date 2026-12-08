@@ -12,8 +12,12 @@
 
 
 # Install Dependencies
+
+Use Node.js 24 and Yarn 4.3.1 through Corepack (`corepack enable`, or prefix
+commands with `corepack yarn` when a global Yarn 1.x is installed):
+
 ```bash
-yarn
+yarn install --immutable
 ```
 
 
@@ -32,7 +36,7 @@ server restart and a full page reload in the browser.
 
 # Development
 
-Use Node.js and Yarn 4.3.1. First follow **Local services** in
+First follow **Local services** in
 `../skippit-back/README.md` to start PostgreSQL, MinIO, and host-run Spring on
 port 8080. From this frontend repository:
 
@@ -63,7 +67,14 @@ request; open a CV to check its direct MinIO URL. Keep localhost throughout
 browser URLs and social callbacks; 127.0.0.1 is a different browser origin.
 See the backend README for provider-console setup and unverified provider limits.
 
-Run the unit tests with `yarn test` (Node.js 22.7 or newer; no services needed).
+Run the checks that CI runs on every pull request (no services needed):
+
+```bash
+yarn lint
+yarn typecheck
+yarn test
+yarn build
+```
 
 Stop Next with Ctrl+C or your IDE stop button. Stop Spring separately. From
 `../skippit-back`, run `docker compose -f dev_setup/docker-compose.yml down`

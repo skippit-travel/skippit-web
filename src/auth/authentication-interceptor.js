@@ -1,18 +1,18 @@
 import Globals from 'utils/Globals';
 import AuthUtils from 'auth/AuthUtils';
 import Backend from 'actions/Backend';
-import { checkAndRefreshToken } from 'auth/auth-actions';
+import { getAccessToken } from 'auth/auth-actions';
 
 /**
- * Adds the bearer token to backend requests, refreshing an expired one first, and loads
- * tokens returned by login responses. Requests marked `skipAuthRefresh` (login, register,
+ * Adds the bearer token to backend requests, waiting for a pending restoration or refresh and
+ * refreshing an expired token first, and loads tokens returned by login responses. Requests marked `skipAuthRefresh` (login, register,
  * refresh, revoke) never wait for or trigger a refresh.
  */
 export function setupAuthenticationInterceptor(client) {
   client.interceptors.request.use(async config => {
     if (config.skipAuthRefresh) return config;
 
-    const access_token = await checkAndRefreshToken();
+    const access_token = await getAccessToken();
     if (access_token) {
       config.headers.Authorization = `Bearer ${access_token}`;
     }

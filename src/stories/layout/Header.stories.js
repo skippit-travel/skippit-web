@@ -1,4 +1,3 @@
-import React from 'react';
 import { dummyFunc } from 'stories/helpers';
 import Header from 'components/layout/header/Header';
 

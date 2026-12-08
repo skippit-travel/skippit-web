@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import routes from 'utils/vars/routes';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingTeaserColumn from 'components/bookings/list/BookingTeaserColumn';
 import BookingTeaserStatus from 'components/bookings/list/BookingTeaserStatus';

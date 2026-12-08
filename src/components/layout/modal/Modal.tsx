@@ -10,7 +10,6 @@ type CustomTransitionProps = TransitionProps & {
 
 const Transition = ({ ref, children, ...rest }: CustomTransitionProps) => (
   <Fade
-    // direction="up"
     ref={ref}
     {...rest}
   >

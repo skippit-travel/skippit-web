@@ -8,9 +8,6 @@
 .week:not(:last-child) {
   border-bottom: 1px solid #eee;
 }
-/* ========== */
-/*    CELL    */
-/* ========== */
 .cell {
   height: 100px;
   flex-grow: 1;
@@ -45,9 +42,6 @@
   font-weight: 600;
   background-color: #2883e7;
 }
-/* ============== */
-/*    CELL DAY    */
-/* ============== */
 .cellDay {
   width: 100%;
   padding: 10px 15px;
@@ -66,9 +60,6 @@
 .cell.selected.end .cellDay {
   background-color: #226ccf;
 }
-/* ================== */
-/*    CELL DETAILS    */
-/* ================== */
 .cellDetails {
   flex: 1;
   width: 100%;
@@ -81,9 +72,6 @@
   padding: 10px 5px;
   align-items: flex-end;
 }
-/* ====================== */
-/*    CELL LABEL VALUE    */
-/* ====================== */
 .cellLabelValue {
   display: flex;
   align-items: center;

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import PhoneDef from 'utils/shapes/general/PhoneDef';
 import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
@@ -24,7 +24,6 @@ type Props = {
   onBioSubmit: (value: any) => void;
   onLanguagesSubmit: (value: any) => void;
   onRegionSubmit: (value: any) => void;
-  onTagsSubmit: (value: any) => void;
   onPhoneSubmit: (value: any) => void;
   onBirthSubmit: (value: any) => void;
 };
@@ -39,7 +38,6 @@ const BusinessProfileEdit = ({
   onBioSubmit,
   onLanguagesSubmit,
   onRegionSubmit,
-  onTagsSubmit,
   onPhoneSubmit,
   onBirthSubmit,
 }: Props) => {
@@ -48,12 +46,8 @@ const BusinessProfileEdit = ({
   const [bio, setBio] = useState(profile.bio);
   const [languages, setLanguages] = useState(profile.languages);
   const [regions, setRegions] = useState(profile.regions);
-  const [tags, setTags] = useState<any[]>(profile.tags);
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
   const [birthdate, setBirthdate] = useState<string | null>(profile.birthday ?? null);
-
-  // const areaGroupsOptions = commons?.areaGroups
-  //   .map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [];
 
   function onDropImageLocal(acceptedFiles: File[]) {
     return onDropImage({
@@ -140,32 +134,6 @@ const BusinessProfileEdit = ({
           <AutocompleteEdit values={regions} options={commons.regions} onChange={value => setRegions(value)} enableAllOption />
         )}
       </EditSection>
-      {/*<EditSection*/}
-      {/*  title={t('business.listing.profile.edit.tags')}*/}
-      {/*  editing={editing === 'tags'}*/}
-      {/*  onEdit={() => setEditing('tags')}*/}
-      {/*  onDone={() => onTagsSubmit(tags)}*/}
-      {/*  onCancel={() => {*/}
-      {/*    setTags(profile.tags);*/}
-      {/*    setEditing(undefined);*/}
-      {/*  }}*/}
-      {/*>*/}
-      {/*  {*/}
-      {/*    editing !== 'tags' && (*/}
-      {/*      tags?.map(tag => tag.label).join(', ')*/}
-      {/*    )*/}
-      {/*  }*/}
-      {/*  {*/}
-      {/*    editing === 'tags' && (*/}
-      {/*      <AutocompleteEdit*/}
-      {/*        values={tags}*/}
-      {/*        options={commons?.tags}*/}
-      {/*        enableAllOption*/}
-      {/*        onChange={value => setTags(value)}*/}
-      {/*      />*/}
-      {/*    )*/}
-      {/*  }*/}
-      {/*</EditSection>*/}
       <EditSection
         title={t('business.listing.profile.edit.phone')}
         editing={editing === 'phone'}

@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
-import { ArrowDownwardIcon } from 'components/general/icons';
+import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
 import styles from 'components/messaging/ScrollToBottom.module.css';
 
 const ScrollToBottom = ({ show = false, isNew = false, scrollToBottom }) => {

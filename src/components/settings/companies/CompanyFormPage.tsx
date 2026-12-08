@@ -2,10 +2,10 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useParams } from 'next/navigation';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import { NavigateBeforeIcon } from 'components/general/icons';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import useCompanyForm from 'components/settings/companies/useCompanyForm';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
@@ -30,7 +30,6 @@ const CompanyFormPage = () => {
         getDefaultTextGenerator={getCompanyDefaultTextGenerator}
       />
       <div className={styles.container}>
-        {/*<Typography variant="h4">{t('settings.company.title')}</Typography>*/}
         <Formik
           initialValues={{ company }}
           validate={validate}

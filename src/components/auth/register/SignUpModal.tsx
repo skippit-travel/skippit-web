@@ -1,5 +1,4 @@
 import useI18n from 'i18n/useI18n';
-import { useCallback } from 'react';
 import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
@@ -17,15 +16,12 @@ const SignUpModal = ({ visible, handleClose }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
 
-  const handleRegisterClick = useCallback(
-    (registerType: string) => {
-      if (router.pathname !== ROUTES.AUTH_REGISTER[registerType]) {
-        router.push(ROUTES.AUTH_REGISTER[registerType]);
-      }
-      handleClose();
-    },
-    [router, handleClose]
-  );
+  const handleRegisterClick = (registerType: string) => {
+    if (router.pathname !== ROUTES.AUTH_REGISTER[registerType]) {
+      router.push(ROUTES.AUTH_REGISTER[registerType]);
+    }
+    handleClose();
+  };
 
   return (
     <Modal open={visible} onClose={handleClose}>

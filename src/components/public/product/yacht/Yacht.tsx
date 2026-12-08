@@ -1,8 +1,7 @@
 import { format } from 'utils/date';
 import Product from 'utils/vars/Product';
-import Sticky from 'components/general/Sticky';
 import Divider from 'components/general/Divider';
-import { PinIcon } from 'components/general/icons';
+import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import Marker from 'components/general/map/Marker';
 import Gallery from 'components/general/photo/Gallery';
@@ -160,11 +159,9 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             <GoogleMap
               center={{ lat: data.location.latitude, lng: data.location.longitude }}
               style={{ width: '100%', height: '500px' }}
-              // config={config}
             >
               <Marker
                 title={data.location.name}
-                // icon={place}
                 position={{
                   lat: data.location.latitude,
                   lng: data.location.longitude,
@@ -189,21 +186,17 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
         </ProductSection>
       </ProductMain>
       <ProductAside>
-        <Sticky>
-          {(isSticky: boolean) => (
-            <ProductAvailabilityWidget
-              type={Product.YACHT}
-              from={from}
-              to={to}
-              guests={guests}
-              availableDates={availableDates}
-              offer={offer}
-              onBook={onBook}
-              className={`${styles.availabilityDesktop} ${styles.isSticky}`}
-            />
-          )}
-        </Sticky>
-        <ProductAvailabilityWidgetMobile id={data.id} from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
+        <ProductAvailabilityWidget
+          type={Product.YACHT}
+          from={from}
+          to={to}
+          guests={guests}
+          availableDates={availableDates}
+          offer={offer}
+          onBook={onBook}
+          className={styles.availabilityDesktop}
+        />
+        <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
       </ProductAside>
     </ProductContainer>
   );

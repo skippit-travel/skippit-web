@@ -50,7 +50,7 @@ const TextInput = ({
       }}
       autoFocus={autoFocus}
     />
-    {maxLength && <FormHelperText error={false} className={styles.error}>{`${(value as string).length}/${maxLength}`}</FormHelperText>}
+    {maxLength && <FormHelperText error={false} className={styles.error}>{`${String(value ?? '').length}/${maxLength}`}</FormHelperText>}
     {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
   </FormControl>
 );

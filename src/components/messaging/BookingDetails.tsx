@@ -4,12 +4,12 @@ import Divider from 'components/general/Divider';
 import ScreenSize from 'utils/media-queries';
 import BookingDef from 'utils/shapes/BookingDef';
 import useWindowSize from 'hooks/general/useWindowSize';
-import { format, getDateRangeExclusive } from 'utils/date';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { format } from 'utils/date';
 import Typography from 'components/general/typography/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
+import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/messaging/BookingDetails.module.css';
 
 type Props = {
@@ -52,27 +52,7 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
       </div>
       <Divider className={styles.divider} />
       <Typography variant="h3">{t('OverviewOffer.offer')}</Typography>
-      <div className={styles.offer}>
-        <div className={styles.offerItem}>
-          <span>
-            {t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length })}
-          </span>
-          <span>{formatCurrency(booking.offer.amount)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.skippit.fees')}</span>
-          <span>{formatCurrency(booking.offer.commission)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.vat')}</span>
-          <span>{formatCurrency(booking.offer.vat)}</span>
-        </div>
-        <Divider />
-        <div className={`${styles.offerItem} ${styles.offerTotal}`}>
-          <span>{t('OverviewOffer.total')}</span>
-          <span>{formatCurrency(booking.offer.total)}</span>
-        </div>
-      </div>
+      <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
       {bookingMeInfo.isBusiness && (
         <BusinessBookingActions
           status={booking.bookStatus}

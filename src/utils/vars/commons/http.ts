@@ -1,11 +1,3 @@
-export enum HttpResponse {
-  OK = 'OK',
-  CREATED = 'CREATED',
-  NOT_FOUND = 'NOT_FOUND',
-  NOT_ACCEPTABLE = 'NOT_ACCEPTABLE',
-  CONFLICT = 'CONFLICT',
-}
-
 export enum HttpResponseCode {
   OK = 200,
   CREATED = 201,

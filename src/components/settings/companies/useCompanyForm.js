@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
@@ -14,7 +14,7 @@ export default function useCompanyForm(id) {
   const [company, setCompany] = useState(CompanyInitialValues);
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
 
-  const onSubmit = useCallback(async values => {
+  const onSubmit = async values => {
     try {
       !values.company.id
         ? await ajaxService.post(Backend.COMPANIES, values.company)
@@ -22,7 +22,7 @@ export default function useCompanyForm(id) {
     } finally {
       router.push(ROUTES.SETTINGS_COMPANIES);
     }
-  }, [router]);
+  };
 
   useEffect(() => {
     if (id) {

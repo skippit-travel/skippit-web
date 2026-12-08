@@ -13,7 +13,7 @@ type TextFieldPropsCustom = TextFieldProps & {
 
 const TextFieldInput = (props: TextFieldPropsCustom) => {
   let value: unknown = '';
-  if ( // Check if there is a value for start or end. if yes set the value else leave it undefined
+  if (
     (props.ownerState.position === 'start' && props.ownerState.value[0] !== null) ||
     (props.ownerState.position === 'end' && props.ownerState.value[1] !== null)
   ) {
@@ -27,7 +27,6 @@ const TextFieldInput = (props: TextFieldPropsCustom) => {
     />
   )
 };
-
 
 type Props = {
   open: boolean;
@@ -79,7 +78,6 @@ const DateRangeInput = ({
     }}
     slotProps={{
       textField: (props) => ({
-        // name: props.position === 'start' ? startName : endName,
         helperText: props.position === 'start' ? errors.start : errors.end,
         variant,
       }),

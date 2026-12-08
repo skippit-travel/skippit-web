@@ -1,7 +1,7 @@
 import { useParams } from 'next/navigation';
 import { ajaxService, Backend } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
 
 const AdminListingsSkipperPage = () => {
@@ -17,10 +17,10 @@ const AdminListingsSkipperPage = () => {
     }
   }, [params?.id]);
 
-  const changeStatus = useCallback((id, status) => {
+  const changeStatus = (id, status) => {
     const params = { id, status };
     ajaxService.put(Backend.ADMIN_LISTINGS_SKIPPERS, null, { params }).then(res => setSkipper(status => ({ ...status, status: res.data.status })));
-  }, []);
+  };
 
   return <LayoutCms>{skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} />}</LayoutCms>;
 };

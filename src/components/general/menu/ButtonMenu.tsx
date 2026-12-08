@@ -1,7 +1,7 @@
 import Button from 'components/general/button';
-import { Menu } from 'components/general/menu';
+import Menu from '@mui/material/Menu';
 import { useState, MouseEvent, ReactNode } from 'react';
-import { KeyboardArrowDownIcon } from 'components/general/icons';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 type Props = {
   startIcon?: ReactNode;

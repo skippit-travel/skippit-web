@@ -7,7 +7,8 @@ import Modal from 'components/layout/modal/Modal';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import { SelectInput, TextInput } from 'components/general/inputs';
-import { ClassOutlinedIcon, FileUploadOutlinedIcon } from 'components/general/icons';
+import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
+import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import styles from 'components/business/profile/qualifications/AddQualificationModal.module.scss';
 
 type Props = {

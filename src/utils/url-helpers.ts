@@ -1,5 +1,14 @@
-import qs from 'query-string';
 import ROUTES from 'utils/vars/routes';
+
+export function toSearchParams(params: Record<string, unknown>) {
+  const searchParams = new URLSearchParams();
+  Object.entries(params).forEach(([key, value]) => {
+    (Array.isArray(value) ? value : [value]).forEach(item => {
+      if (item !== undefined && item !== null) searchParams.append(key, String(item));
+    });
+  });
+  return searchParams;
+}
 
 type SkipperHrefParams = {
   from?: string;
@@ -16,7 +25,7 @@ export function getSkipperHref(id: number, params?: SkipperHrefParams): string {
       departure: params.departure,
       guests: params.guests ?? 1,
     };
-    return `${ROUTES.PROFILES}/${id}?${qs.stringify(skipperParams)}`;
+    return `${ROUTES.PROFILES}/${id}?${toSearchParams(skipperParams)}`;
   }
   return `${ROUTES.PROFILES}/${id}`;
 }
@@ -34,7 +43,7 @@ export function getYachtHref(id: number, params?: YachtHrefParams): string {
       to: params.to,
       guests: params.guests ?? 1,
     };
-    return `${ROUTES.YACHTS}/${id}?${qs.stringify(yachtParams)}`;
+    return `${ROUTES.YACHTS}/${id}?${toSearchParams(yachtParams)}`;
   }
   return `${ROUTES.YACHTS}/${id}`;
 }

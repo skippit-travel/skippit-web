@@ -2,7 +2,7 @@ import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import Rating from 'components/general/Rating';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import Typography from 'components/general/typography/Typography';

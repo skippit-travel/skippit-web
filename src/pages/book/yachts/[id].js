@@ -1,17 +1,18 @@
-import qs from 'query-string';
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
+import { toSearchParams } from 'utils/url-helpers';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
-import { useMemo, useState, useEffect, useCallback } from 'react';
-import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
+import { useState, useEffect } from 'react';
+import EventIcon from '@mui/icons-material/Event';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
 import { transformBookYachtOverview } from 'utils/transform/booking/transform-booking';
@@ -20,14 +21,12 @@ import styles from 'pages/book/yachts/BookYachtPage.module.css';
 const BookYachtPage = () => {
   const { t } = useI18n();
   const router = useRouter();
-  const back = useMemo(() => {
-    const { id, ...query } = router.query;
-    return { pathname: `${ROUTES.YACHTS}/${id}`, query };
-  }, [router]);
+  const { id, ...backQuery } = router.query;
+  const back = { pathname: `${ROUTES.YACHTS}/${id}`, query: backQuery };
   const [overview, setOverview] = useState({});
   const [message, setMessage] = useState('');
 
-  const productHref = `${ROUTES.YACHTS}/${overview?.product?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
+  const productHref = `${ROUTES.YACHTS}/${overview?.product?.id}?${toSearchParams({ from: router.query.from, to: router.query.to })}`;
   const fullRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.fullRefundDate), 'MMMM dd') : null;
   const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 
@@ -47,7 +46,7 @@ const BookYachtPage = () => {
     }
   }, [router.query]);
 
-  const onBook = useCallback(() => {
+  const onBook = () => {
     if (!router.query.id || !router.query.from || !router.query.to || !router.query.guests) {
       return;
     }
@@ -65,7 +64,7 @@ const BookYachtPage = () => {
           query: { bookingId: res.data.bookingId },
         });
       });
-  }, [message, router]);
+  };
 
   return (
     <LayoutDefault>
@@ -132,10 +131,7 @@ const BookYachtPage = () => {
               to={router.query.to}
               product={overview.product}
               productHref={productHref}
-              amount={overview.offer.amount}
-              commission={overview.offer.commission}
-              vat={overview.offer.vat}
-              total={overview.offer.total}
+              offer={overview.offer}
             />
           )}
         </aside>

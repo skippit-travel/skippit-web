@@ -5,14 +5,13 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/Product';
 import Status from 'utils/vars/commons/Status';
-import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import Divider from 'components/general/Divider';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 import SkipperDef from 'utils/shapes/product/SkipperDef';
-import { AttachFileIcon } from 'components/general/icons';
+import AttachFileIcon from '@mui/icons-material/AttachFile';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import ProductMain from 'components/public/product/ProductMain';
 import ProductAside from 'components/public/product/ProductAside';
@@ -145,18 +144,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
                 ))}
               </ul>
             </div>
-            {/*<div className={styles.detailsSection}>*/}
-            {/*  <Typography variant="h3" className={styles.detailsSectionTitle}>{t('BusinessProfile.tags')}</Typography>*/}
-            {/*  <ul>*/}
-            {/*    {*/}
-            {/*      profile?.tags?.map(tag => (*/}
-            {/*        <li key={tag.id} className={styles.detailsSectionItem}>*/}
-            {/*          {tag.title}*/}
-            {/*        </li>*/}
-            {/*      ))*/}
-            {/*    }*/}
-            {/*  </ul>*/}
-            {/*</div>*/}
           </ProductSection>
 
           <Divider />
@@ -192,25 +179,20 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
           )}
         </ProductMain>
         <ProductAside>
-          <Sticky offset={0}>
-            {(isSticky: boolean) => (
-              <ProductAvailabilityWidget
-                type={Product.SKIPPER}
-                from={from}
-                to={to}
-                departure={departure}
-                guests={guests}
-                availableDates={availableDates}
-                locations={locations}
-                offer={offer}
-                meInfo={meInfo}
-                onBook={onBook}
-                className={`${styles.availabilityDesktop} isSticky`}
-              />
-            )}
-          </Sticky>
+          <ProductAvailabilityWidget
+            type={Product.SKIPPER}
+            from={from}
+            to={to}
+            departure={departure}
+            guests={guests}
+            availableDates={availableDates}
+            locations={locations}
+            offer={offer}
+            meInfo={meInfo}
+            onBook={onBook}
+            className={styles.availabilityDesktop}
+          />
           <ProductAvailabilityWidgetMobile
-            id={profile.id}
             from={from}
             to={to}
             availableDates={availableDates}

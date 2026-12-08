@@ -1,12 +1,10 @@
-import cloneDeep from 'lodash/cloneDeep';
 import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';
 import {
-  EmailTemplateDef,
   EmailTemplateFormDef,
   EmailTemplateTestDef,
   EmptyTemplateTest,
@@ -14,7 +12,7 @@ import {
 } from 'utils/shapes/cms/email-shapes';
 
 function transformValues(values: any) {
-  const valuesTemp: EmailTemplateTestDef = cloneDeep(values);
+  const valuesTemp: EmailTemplateTestDef = structuredClone(values);
   valuesTemp.params = valuesTemp.params.map(param => {
     if (param.value.includes('[') && param.value.includes(']')) {
       return { key: param.key, value: JSON.parse(param.value) };
@@ -26,7 +24,7 @@ function transformValues(values: any) {
 
 function transformToFormFormat(test: EmailTemplateTestDef) {
   if (!test) return {};
-  const testTmp = cloneDeep(test);
+  const testTmp = structuredClone(test);
   testTmp.params = testTmp.params.map(param =>
     param.value.constructor === Array ? { key: param.key, value: JSON.stringify(param.value) } : param
   );
@@ -40,25 +38,19 @@ const EmailTemplateTestWrapper = () => {
   const [test, setTest] = useState<EmailTemplateTestDef>();
   const [locales, setLocales] = useState<any>([]);
 
-  const onLocaleChange = useCallback(
-    (locale: string) => {
-      setTitle(template?.translations?.[locale]?.subject);
-    },
-    [template]
-  );
+  const onLocaleChange = (locale: string) => {
+    setTitle(template?.translations?.[locale]?.subject);
+  };
 
-  const onSubmit = useCallback(
-    (values: EmailTemplateTestDef, config: any) => {
-      if (!router.query.id) return;
-      if (config.context === 'save') {
-        ajaxService.put(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
-      }
-      if (config.context === 'send') {
-        ajaxService.post(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
-      }
-    },
-    [router.query.id]
-  );
+  const onSubmit = (values: EmailTemplateTestDef, config: any) => {
+    if (!router.query.id) return;
+    if (config.context === 'save') {
+      ajaxService.put(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
+    }
+    if (config.context === 'send') {
+      ajaxService.post(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
+    }
+  };
 
   useEffect(() => {
     if (router.query.id) {

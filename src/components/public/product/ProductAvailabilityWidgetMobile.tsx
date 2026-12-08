@@ -35,15 +35,14 @@ const Field = ({ ref, from, to, offer, setOpen }: FieldProps) => {
 };
 
 type Props = {
-  id: number;
   from?: string;
   to?: string;
   availableDates: Date[];
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
-  onBook: Function;
+  onBook: () => void;
 };
-const ProductAvailabilityWidgetMobile = ({ id, from, to, availableDates, offer, meInfo, onBook }: Props) => {
+const ProductAvailabilityWidgetMobile = ({ from, to, availableDates, offer, meInfo, onBook }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
@@ -60,7 +59,7 @@ const ProductAvailabilityWidgetMobile = ({ id, from, to, availableDates, offer, 
   function onRangeChange([rangeFrom, rangeTo]: [Date | null, Date | null]) {
     router.push({
       query: {
-        id,
+        ...router.query,
         from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd'),
         to: rangeTo && format(rangeTo, 'yyyy-MM-dd'),
       },

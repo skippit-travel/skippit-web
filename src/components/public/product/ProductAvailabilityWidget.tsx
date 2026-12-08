@@ -2,17 +2,16 @@ import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/Product';
 import Button from 'components/general/button';
-import Divider from 'components/general/Divider';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 import { useState, ChangeEvent, useRef } from 'react';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
-import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
+import { format, equalDateNoTime } from 'utils/date';
 import SelectInput, { SelectChangeEvent } from 'components/general/inputs/SelectInput';
+import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/public/product/ProductAvailabilityWidget.module.scss';
 
 type Props = {
@@ -48,18 +47,14 @@ const ProductAvailabilityWidget = ({
   const guestsRef = useRef<HTMLInputElement>(null);
   const locationRef = useRef<HTMLSelectElement>(null);
   const [isDateOpen, setIsDateOpen] = useState(false);
-  const [locationError, setLocationError] = useState(false);
-  const [guestsError, setGuestsError] = useState(false);
 
   async function onBookLocal() {
     if (Product.SKIPPER === type && !departure) {
       locationRef.current?.focus();
-      // setLocationError(true);
       return;
     }
     if (!guests) {
       guestsRef.current?.focus();
-      // setGuestsError(true);
       return;
     }
     if (!from || !to) {
@@ -114,7 +109,6 @@ const ProductAvailabilityWidget = ({
           value={departure}
           options={locations}
           label={t('BusinessProfileCheckAvailability.departure')}
-          error={locationError ? t('BusinessProfileCheckAvailability.departure.required') : undefined}
           onChange={onLocationChange}
           className={styles.destination}
         />
@@ -124,36 +118,12 @@ const ProductAvailabilityWidget = ({
         name="guests"
         value={guests}
         label={t('BusinessProfileCheckAvailability.guests')}
-        error={guestsError}
-        helperText={guestsError ? t('BusinessProfileCheckAvailability.guests.required') : undefined}
         onChange={onGuestsChange}
         variant="outlined"
         className={styles.guests}
       />
       {offer === null && <div className={styles.notAvailable}>{t('BusinessProfileCheckAvailability.not-available')}</div>}
-      {offer && from && to && (
-        <div className={styles.offer}>
-          <div className={styles.offerItem}>
-            <span>
-              {t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}
-            </span>
-            <span>{formatCurrency(offer?.amount)}</span>
-          </div>
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
-            <span>{formatCurrency(offer?.commission)}</span>
-          </div>
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.vat')}</span>
-            <span>{formatCurrency(offer?.vat)}</span>
-          </div>
-          <Divider />
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.total')}</span>
-            <span>{formatCurrency(offer?.total)}</span>
-          </div>
-        </div>
-      )}
+      {offer && from && to && <OfferBreakdown from={from} to={to} offer={offer} />}
       <div className={styles.submitContainer}>
         <Typography variant="body2" component="span" className={styles.noCharge}>
           {t('BusinessProfileCheckAvailability.no-charge')}

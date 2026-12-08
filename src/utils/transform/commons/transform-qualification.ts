@@ -1,6 +1,6 @@
 import QualificationDef, { SkipperQualificationDef } from 'utils/shapes/commons/QualificationDef';
 
-export function transformQualification(qualification: any): QualificationDef {
+function transformQualification(qualification: any): QualificationDef {
   return {
     id: qualification.id,
     type: qualification.type,
@@ -8,7 +8,7 @@ export function transformQualification(qualification: any): QualificationDef {
   };
 }
 
-export function transformQualificationAssoc(assoc: any): SkipperQualificationDef {
+function transformQualificationAssoc(assoc: any): SkipperQualificationDef {
   const transformation: SkipperQualificationDef = {
     id: assoc.id,
     other: assoc.other,

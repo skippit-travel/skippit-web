@@ -2,7 +2,7 @@ import { useRouter } from 'next/router';
 import AddIcon from '@mui/icons-material/Add';
 import { Formik, Form, FieldArray } from 'formik';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { useRef, useCallback, ChangeEvent } from 'react';
+import { useRef, ChangeEvent } from 'react';
 import Button, { LinkButton } from 'components/general/button';
 import Typography from 'components/general/typography/Typography';
 import { TextField, SelectField } from 'components/general/fields';
@@ -33,19 +33,19 @@ const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleCh
   const context = useRef('');
   const router = useRouter();
 
-  const onSubmitLocal = useCallback((values: any) => {
+  const onSubmitLocal = (values: any) => {
     onSubmit(values, { context: context.current });
-  }, [onSubmit]);
+  };
 
-  const onSaveLocal = useCallback((submitForm: () => void) => () => {
+  const onSaveLocal = (submitForm: () => void) => () => {
     context.current = 'save';
     submitForm();
-  }, []);
+  };
 
-  const onTestLocal = useCallback((submitForm: () => void) => () => {
+  const onTestLocal = (submitForm: () => void) => () => {
     context.current = 'send';
     submitForm();
-  }, []);
+  };
 
   return (
     <Formik

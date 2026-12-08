@@ -1,6 +1,5 @@
 import useI18n from 'i18n/useI18n';
 import Chip from '@mui/material/Chip';
-import { useMemo, useCallback } from 'react';
 import useAutocomplete from '@mui/material/useAutocomplete';
 import styles from 'components/business/profile/edit/AutocompleteEdit.module.scss';
 
@@ -15,14 +14,14 @@ type Props = {
 
 const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', valueKey = 'value', enableAllOption = false, onChange }: Props) => {
   const { t } = useI18n();
-  const isAllSelected = useMemo(() => enableAllOption && options.length === values.length, [enableAllOption, values, options]);
-  const optionsWithAll = useMemo(() => (
+  const isAllSelected = enableAllOption && options.length === values.length;
+  const optionsWithAll = (
     (enableAllOption && !isAllSelected)
       ? [{ [valueKey]: 'all', [labelKey]: t('options.all') }, ...options]
       : options
-  ), [labelKey, valueKey, enableAllOption, isAllSelected, options, t]);
+  );
 
-  const onChangeWithAll = useCallback((valuesSelected: any) => {
+  const onChangeWithAll = (valuesSelected: any) => {
     const hasAllOption = !!valuesSelected
       .map((value: any) => value[valueKey])
       .filter((value: any) => value === 'all')
@@ -33,7 +32,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
     else {
       onChange(valuesSelected);
     }
-  }, [valueKey, options, onChange]);
+  };
 
   const {
     getRootProps,

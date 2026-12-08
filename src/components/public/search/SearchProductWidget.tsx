@@ -5,21 +5,22 @@ import { Field, Form, Formik } from 'formik';
 import { SearchOptions } from 'utils/types/search';
 import { useRef, useState, useEffect } from 'react';
 import { Autocomplete, TextField } from '@mui/material';
-import { SearchButton } from 'components/general/button';
+import Button from '@mui/material/Button';
+import SearchIcon from '@mui/icons-material/Search';
 import BorderSpacer from 'components/general/BorderSpacer';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
-import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
-import styles from 'components/public/search/SearchSkipperWidget.module.scss';
+import styles from 'components/public/search/SearchProductWidget.module.scss';
 
 type Props = {
+  product: Product;
   options: SearchOptions;
 };
 
-const SearchSkipperWidget = ({ options }: Props) => {
+const SearchProductWidget = ({ product, options }: Props) => {
   const { t } = useI18n();
   const filters = useSearchFilters();
-  const onSearch = useSearch(Product.SKIPPER);
+  const onSearch = useSearch(product);
 
   const formikRef = useRef(null);
   const locationRef = useRef<HTMLInputElement>(null);
@@ -66,7 +67,6 @@ const SearchSkipperWidget = ({ options }: Props) => {
       }}
       onSubmit={onSubmit}
       enableReinitialize
-      // validate={validate}
     >
       {() => (
         <Form>
@@ -149,15 +149,15 @@ const SearchSkipperWidget = ({ options }: Props) => {
                 />
               )}
             </Field>
-            <SearchButton type="submit" size="large" className={styles.submit}>
+            <Button type="submit" size="large" variant="contained" className={styles.submit}>
+              <SearchIcon />
               {t('mini.search.widget.submit')}
-            </SearchButton>
+            </Button>
           </div>
-          <OnErrorFocusToTheMessage />
         </Form>
       )}
     </Formik>
   );
 };
 
-export default SearchSkipperWidget;
+export default SearchProductWidget;

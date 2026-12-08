@@ -1,7 +1,7 @@
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EmailTemplateFormDef, getEmptyTemplate } from 'utils/shapes/cms/email-shapes';
 
 type UseEmailTemplateFormProps = {
@@ -17,11 +17,11 @@ export default function useEmailTemplateForm(): UseEmailTemplateFormProps {
   const [locales, setLocales] = useState<string[]>([]);
   const [template, setTemplate] = useState<EmailTemplateFormDef>(getEmptyTemplate());
 
-  const onSubmit = useCallback((values: any) => {
+  const onSubmit = (values: any) => {
     ajaxService.post(Backend.CMS_EMAIL_TEMPLATES, values)
       .then(() => router.push(ROUTES.CMS_EMAIL_TEMPLATES))
       .catch(err => setError(`admin.email.template.form.error.${err?.response?.status}`));
-  }, [router]);
+  };
 
   useEffect(() => {
     ajaxService.get(Backend.COMMONS_LOCALES)

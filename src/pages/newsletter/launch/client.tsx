@@ -2,7 +2,7 @@ import Head from 'next/head';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Backend, ajaxService } from 'actions';
-import Alert from 'components/general/alert/Alert';
+import Alert from '@mui/material/Alert';
 import LaunchNewsletterFormClient from 'components/public/newsletter/LaunchNewsletterFormClient';
 import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
 import styles from 'pages/newsletter/launch/LaunchNewsletterClientPage.module.scss';

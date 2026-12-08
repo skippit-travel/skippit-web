@@ -4,6 +4,7 @@ export type SearchFilters = {
   sort?: string | string[];
   from?: string | string[];
   to?: string | string[];
+  types?: string[];
   locations?: string | string[];
   licenceTypes?: string | string[];
   languages?: string | string[];

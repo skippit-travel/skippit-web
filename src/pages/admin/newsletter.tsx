@@ -4,7 +4,7 @@ import { Backend, ajaxService } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import NewsletterTable from 'components/cms/NewsletterTable';
 
-const ProfilesPage = () => {
+const AdminNewsletterPage = () => {
   const [data, setData] = useState([]);
 
   useEffect(() => {
@@ -21,4 +21,4 @@ const ProfilesPage = () => {
   );
 };
 
-export default withAuth(ProfilesPage, [Permission.ADMIN]);
+export default withAuth(AdminNewsletterPage, [Permission.ADMIN]);

@@ -7,21 +7,10 @@ import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import transformCommons from 'utils/transform/commons/transform-commons';
 import { CrewInitialValues, getSkipperListingLastStep, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
-
-function transformListingErrors(errors, product) {
-  const errorsTransformed = {};
-  for (const step in errors) {
-    errorsTransformed[step] = {};
-    for (const key in errors[step]) {
-      errorsTransformed[step][key] = `listing.${product}.${step}.${key}.${errors[step][key]}`;
-    }
-  }
-  return errorsTransformed;
-}
 
 export default function useCrewListing(id, getIds = true) {
   const { t } = useI18n();
@@ -35,143 +24,101 @@ export default function useCrewListing(id, getIds = true) {
   const [isIdentityCardModalOpen, setIsIdentityCardModalOpen] = useState(false);
   const [identityCardErrors, setIdentityCardErrors] = useState({});
 
-  //
-  // User Photo
-  //
-  const onUploadUserPhoto = useCallback(
-    setFieldValue => acceptedFiles => {
-      onUpload({
-        uploadType: UploadType.USER,
-        files: acceptedFiles,
-      }).forEach(p => p.then(res => setFieldValue('userPhoto', res.data)));
-    },
-    [onUpload]
-  );
+  const onUploadUserPhoto = setFieldValue => acceptedFiles => {
+    onUpload({
+      uploadType: UploadType.USER,
+      files: acceptedFiles,
+    }).forEach(p => p.then(res => setFieldValue('userPhoto', res.data)));
+  };
 
-  const onDeleteUserPhoto = useCallback(
-    setFieldValue => () => {
-      if (!crew?.userPhoto?.id) return;
-      onDelete(crew?.userPhoto?.id).then(() => setFieldValue('userPhoto', undefined));
-    },
-    [crew?.userPhoto?.id, onDelete]
-  );
+  const onDeleteUserPhoto = setFieldValue => () => {
+    if (!crew?.userPhoto?.id) return;
+    onDelete(crew?.userPhoto?.id).then(() => setFieldValue('userPhoto', undefined));
+  };
 
-  //
-  // Add Qualification
-  //
-  const onAddQualification = useCallback(
-    setFieldValue => async values => {
-      if (!id) return;
+  const onAddQualification = setFieldValue => async values => {
+    if (!id) return;
 
-      const config = {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      };
+    const config = {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    };
 
-      const formData = await getFormData(values.file, {
-        qualification: values.qualification,
-        other: values.other,
-      });
+    const formData = await getFormData(values.file, {
+      qualification: values.qualification,
+      other: values.other,
+    });
 
-      const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS_QUALIFICATIONS(id), formData, config);
-      setFieldValue(
-        'qualifications',
-        res.data.map(qualification => transformQualification(qualification))
-      );
-    },
-    [id]
-  );
+    const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS_QUALIFICATIONS(id), formData, config);
+    setFieldValue(
+      'qualifications',
+      res.data.map(qualification => transformQualification(qualification))
+    );
+  };
 
-  //
-  // Draft save
-  //
-  const draftSave = useCallback(
-    values => {
-      if (!id) return;
-      return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
-        if (isMounted.current) {
-          const newValues = transformCrewListing(res.data.values, t, getIds);
-          res.data.values && setCrew(state => ({ ...state, ...newValues }));
-          setErrors(transformErrors(res.data.errors, 'crew'));
-        }
-      });
-    },
-    [id, getIds, t]
-  );
-
-  //
-  // On step submit
-  //
-  const submit = useCallback(
-    async values => {
-      if (!id) return;
-      try {
-        const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
-        if (isMounted.current) {
-          if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
-          else setErrors(transformErrors(res.data.errors, 'crew'));
-        }
-      } catch (e) {}
-    },
-    [id]
-  );
-
-  //
-  // On close ID modal
-  //
-  const closeIdentityCardModal = useCallback(() => setIsIdentityCardModalOpen(false), []);
-
-  //
-  // Update identity card errors
-  //
-  const updateIdentityCardErrors = useCallback(errors => {
-    setIdentityCardErrors(state => ({ ...state, ...errors }));
-  }, []);
-
-  //
-  // On upload identity card images
-  //
-  const onUploadIdentityCard = useCallback(
-    async values => {
-      if (!id) return;
-
-      const _identityCardErrors = validateIdentityCard(values);
-      if (Object.keys(_identityCardErrors).length) {
-        setIdentityCardErrors(_identityCardErrors);
-        return;
+  const draftSave = values => {
+    if (!id) return;
+    return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
+      if (isMounted.current) {
+        const newValues = transformCrewListing(res.data.values, t, getIds);
+        res.data.values && setCrew(state => ({ ...state, ...newValues }));
+        setErrors(transformErrors(res.data.errors, 'crew'));
       }
+    });
+  };
 
-      const config = {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      };
+  const submit = async values => {
+    if (!id) return;
+    try {
+      const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
+      if (isMounted.current) {
+        if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
+        else setErrors(transformErrors(res.data.errors, 'crew'));
+      }
+    } catch (e) {}
+  };
 
-      const exifFront = await extractExif(values.front);
-      const exifBack = await extractExif(values.back);
+  const closeIdentityCardModal = () => setIsIdentityCardModalOpen(false);
 
-      const formData = new FormData();
-      formData.append('frontFile', values.front);
-      formData.append('frontMeta', JSON.stringify({ orientation: exifFront.orientation }));
-      formData.append('backFile', values.back);
-      formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
+  const updateIdentityCardErrors = errors => {
+    setIdentityCardErrors(state => ({ ...state, ...errors }));
+  };
 
-      return ajaxService
-        .post(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), formData, config)
-        .then(() => router.push(getSkipperListingLastStep(id).next))
-        .catch(err => {
-          if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
-            setErrors(transformErrors(err.response.data, 'crew'));
-          }
-        });
-    },
-    [id, router]
-  );
+  const onUploadIdentityCard = async values => {
+    if (!id) return;
 
-  //
-  // Load on mount
-  //
+    const _identityCardErrors = validateIdentityCard(values);
+    if (Object.keys(_identityCardErrors).length) {
+      setIdentityCardErrors(_identityCardErrors);
+      return;
+    }
+
+    const config = {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    };
+
+    const exifFront = await extractExif(values.front);
+    const exifBack = await extractExif(values.back);
+
+    const formData = new FormData();
+    formData.append('frontFile', values.front);
+    formData.append('frontMeta', JSON.stringify({ orientation: exifFront.orientation }));
+    formData.append('backFile', values.back);
+    formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
+
+    return ajaxService
+      .post(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), formData, config)
+      .then(() => router.push(getSkipperListingLastStep(id).next))
+      .catch(err => {
+        if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
+          setErrors(transformErrors(err.response.data, 'crew'));
+        }
+      });
+  };
+
   useEffect(() => {
     ajaxService.get(Backend.COMMONS).then(res => setCommons(transformCommons(res.data, t)));
     ajaxService.get(Backend.COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));

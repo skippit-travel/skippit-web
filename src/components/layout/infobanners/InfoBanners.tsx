@@ -9,7 +9,6 @@ const InfoBanners = () => (
   <section className={styles.container}>
     <Grid container spacing={3}>
       <Grid size={{ sm: 12, md: 4 }} textAlign="center">
-        {/*<InfoBannerIconSC component={<ExploreSharpIcon fontSize="large" />} />*/}
         <ExploreSharpIcon fontSize="large" className={styles.infoBannerIcon} />
         <Typography color="inherit" variant="h5" component="h2" className={styles.infoBannerHeading}>
           Find the skipper you need
@@ -19,7 +18,6 @@ const InfoBanners = () => (
         </Typography>
       </Grid>
       <Grid size={{ sm: 12, md: 4 }} textAlign="center">
-        {/*<InfoBannerIconSC component={<WbSunnyIcon fontSize="large" />} />*/}
         <WbSunnyIcon fontSize="large" className={styles.infoBannerIcon} />
         <Typography color="inherit" variant="h5" component="h2" gutterBottom className={styles.infoBannerHeading}>
           Experiences
@@ -29,7 +27,6 @@ const InfoBanners = () => (
         </Typography>
       </Grid>
       <Grid size={{ sm: 12, md: 4 }} textAlign="center">
-        {/*<InfoBannerIconSC component={<BeachAccessIcon fontSize="large" />} />*/}
         <BeachAccessIcon fontSize="large" className={styles.infoBannerIcon} />
         <Typography color="inherit" variant="h5" component="h2" gutterBottom className={styles.infoBannerHeading}>
           Skipper

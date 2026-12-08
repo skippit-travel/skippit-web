@@ -2,7 +2,8 @@ import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
-import { AddIcon, CloseIcon } from 'components/general/icons';
+import AddIcon from '@mui/icons-material/Add';
+import CloseIcon from '@mui/icons-material/Close';
 import styles from 'components/general/photo/UploadGallery.module.css';
 
 type Props = {
@@ -14,7 +15,7 @@ type Props = {
 
 const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: Props) => {
   const { t } = useI18n();
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps } = useDropzone({
     accept: {
       'image/jpeg': ['.jpg', '.jpeg'],
       'image/pjpeg': ['.pjpeg'],

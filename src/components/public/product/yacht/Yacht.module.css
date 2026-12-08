@@ -27,8 +27,9 @@
   grid-gap: var(--space-medium);
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 }
-.availabilityDesktop.isSticky {
-  position: fixed;
+.availabilityDesktop {
+  position: sticky;
+  top: calc(56px + var(--space-medium));
 }
 .equipmentContainer {
   display: flex;

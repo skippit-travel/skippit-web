@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid';
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import { GridRowModes, GridRowModesModel, GridSlotProps, GridToolbarContainer, GridToolbarQuickFilter, useGridApiContext } from '@mui/x-data-grid';
@@ -16,7 +15,7 @@ declare module '@mui/x-data-grid' {
 function DataTableToolbar({ emptyRow, setRowModesModel }: GridSlotProps['toolbar']) {
   const apiRef = useGridApiContext();
   const handleClick = () => {
-    const id = uuid();
+    const id = crypto.randomUUID();
     apiRef.current.setRows([{ ...emptyRow, id, isNew: true }, ...apiRef.current.getRowModels().values()]);
     setRowModesModel((oldModel) => ({
       ...oldModel,

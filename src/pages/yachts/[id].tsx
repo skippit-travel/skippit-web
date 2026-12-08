@@ -2,7 +2,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import useBookParams from 'hooks/book/useBookParams';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import Yacht from 'components/public/product/yacht/Yacht';
 import { YachtDef } from 'utils/shapes/product/YachtShape';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -22,12 +22,12 @@ const BoatPage = () => {
     }
   }, [id, from, to]);
 
-  const onBook = useCallback(() => {
+  const onBook = () => {
     router.push({
       pathname: ROUTES.BOOK_YACHTS(id),
       query: { from, to, guests },
     });
-  }, [id, from, to, guests, router]);
+  };
 
   if (!data) return null;
   return (

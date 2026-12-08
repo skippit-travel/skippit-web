@@ -21,7 +21,6 @@ const CheckboxInput = ({
       error={error}
       control={(
         <Checkbox
-          // id={name}
           name={name}
           value={value}
           checked={value ?? false}

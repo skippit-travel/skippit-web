@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import useUpload from 'hooks/file/useUpload';
 import { Backend, ajaxService } from 'actions';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import { getRedirect } from 'utils/helpers/router-helpers';

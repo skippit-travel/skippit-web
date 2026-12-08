@@ -10,9 +10,6 @@ import { createState, startAttempt } from 'components/auth/social/social-attempt
 export default function useSocialAuth({ context = 'login', roles = [Role.USER] }) {
   const router = useRouter();
 
-  //
-  // Facebook Login
-  //
   function facebookSuccess(token) {
     return facebookLogin({ roles, fbAccessToken: token }, context)
       .then(res => {
@@ -24,9 +21,6 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
       });
   }
 
-  //
-  // Twitter Login
-  //
   function twitterRedirect() {
     return ajaxService.post(Backend.AUTHENTICATION_TWITTER_URL, null, { params: { context } })
       .then(res => {
@@ -36,9 +30,6 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
       });
   }
 
-  //
-  // Google Login
-  //
   function googleRedirect() {
     const state = createState();
     return ajaxService.post(Backend.AUTHENTICATION_GOOGLE_URL, null, { params: { context, state } })

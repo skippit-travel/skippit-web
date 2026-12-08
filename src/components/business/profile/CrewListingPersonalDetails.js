@@ -56,7 +56,6 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
         <PhoneField
           name="phone.value"
           variant="outlined"
-          // value={values.phone.value}
           onChange={(value, country) => {
             setFieldValue('phone', {
               country,

@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
 import NumberField from 'components/general/inputs/NumberInput';
@@ -18,12 +18,12 @@ const CostModal = ({ isOpen, isMobile, handleClose, handleSubmit }: Props) => {
   const [amount, setAmount] = useState('');
   const [discount, setDiscount] = useState('');
 
-  const _handleSubmit = useCallback(() => {
+  const _handleSubmit = () => {
     if (!amount || amount === '' || Number(amount) <= 0) return;
     setAmount('');
     setDiscount('');
     handleSubmit(Number(amount), Number(discount));
-  }, [amount, discount, handleSubmit]);
+  };
 
   const _handleClose = () => {
     setAmount('');

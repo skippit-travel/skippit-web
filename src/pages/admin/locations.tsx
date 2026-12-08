@@ -3,7 +3,7 @@ import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { getEmptyLocation } from 'utils/helpers/location-helpers';
 import { transformLocation } from 'utils/transform/transform-location';
 import { GridColDef, GridRowModel, GridRowId } from '@mui/x-data-grid';
@@ -30,7 +30,6 @@ const AdminLocationsPage = () => {
   const [nssLocations, setNssLocations] = useState<NssLocationDef[]>([]);
   const [regions, setRegions] = useState<RegionDef[]>([]);
   const [locations, setLocations] = useState<LocationDef[]>([]);
-  const [pagination, setPagination] = useState({});
 
   const columns: GridColDef[] = useLocationTableColumns(regions, nssLocations);
 
@@ -39,70 +38,56 @@ const AdminLocationsPage = () => {
     ajaxService.get(Backend.ADMIN_NAUSYS_LOCATIONS).then(res => setNssLocations(res.data));
     ajaxService.get(Backend.ADMIN_LOCATIONS).then(res => {
       setLocations(res.data.content.map((location: LocationDef) => transformLocation(location)));
-      setPagination(res.data.page);
     });
   }, []);
 
-  const onDeleteRow = useCallback(
-    async (id: GridRowId): Promise<void> => {
-      try {
-        await showConfirmationModal({
-          message: t('AdminLocationsPage.delete.confirm'),
-          confirmLabel: t('ConfirmModal.confirm'),
-          cancelLabel: t('ConfirmModal.cancel'),
-        });
-        const res = await ajaxService.delete(Backend.ADMIN_LOCATIONS_ID(id));
-        if (res.status === 200) {
-          setLocations(state => state.filter(location => location.id !== id));
-        }
-      } catch (error) {
-        return;
+  const onDeleteRow = async (id: GridRowId): Promise<void> => {
+    try {
+      await showConfirmationModal({
+        message: t('AdminLocationsPage.delete.confirm'),
+      });
+      const res = await ajaxService.delete(Backend.ADMIN_LOCATIONS_ID(id));
+      if (res.status === 200) {
+        setLocations(state => state.filter(location => location.id !== id));
       }
-    },
-    [t]
-  );
+    } catch (error) {
+      return;
+    }
+  };
 
-  const processRowUpdate = useCallback(
-    async (newRow: GridRowModel, oldRow: GridRowModel) => {
-      const mutation = computeMutation(newRow, oldRow);
-      if (!mutation) {
-        return oldRow;
+  const processRowUpdate = async (newRow: GridRowModel, oldRow: GridRowModel) => {
+    const mutation = computeMutation(newRow, oldRow);
+    if (!mutation) {
+      return oldRow;
+    }
+    try {
+      await showConfirmationModal({
+        message: t('AdminLocationsPage.save.confirm'),
+      });
+      if (newRow.isNew) {
+        const { id, isNew, ...restNewRow } = newRow;
+        const _newRow = {
+          ...restNewRow,
+          region: restNewRow.region.id ? restNewRow.region : null,
+          nausysLocationMapping: restNewRow.nausysLocationMapping.externalLocationId ? restNewRow.nausysLocationMapping : null,
+        };
+        const res = await ajaxService.post(Backend.ADMIN_LOCATIONS, _newRow);
+        setLocations(state => [transformLocation(res.data), ...state.filter((location: GridRowModel) => !location.isNew)]);
+        return transformLocation(res.data);
+      } else {
+        const res = await ajaxService.put(Backend.ADMIN_LOCATIONS_ID(newRow.id), newRow);
+        return transformLocation(res.data);
       }
-      try {
-        await showConfirmationModal({
-          message: t('AdminLocationsPage.save.confirm'),
-          confirmLabel: t('ConfirmModal.confirm'),
-          cancelLabel: t('ConfirmModal.cancel'),
-        });
-        if (newRow.isNew) {
-          // This is a new row
-          const { id, isNew, ...restNewRow } = newRow; // Remove temporary properties for backend submission
-          const _newRow = {
-            ...restNewRow,
-            region: restNewRow.region.id ? restNewRow.region : null,
-            nausysLocationMapping: restNewRow.nausysLocationMapping.externalLocationId ? restNewRow.nausysLocationMapping : null,
-          };
-          const res = await ajaxService.post(Backend.ADMIN_LOCATIONS, _newRow);
-          setLocations(state => [transformLocation(res.data), ...state.filter((location: GridRowModel) => !location.isNew)]);
-          return transformLocation(res.data);
-        } else {
-          // We are editing and existing row
-          const res = await ajaxService.put(Backend.ADMIN_LOCATIONS_ID(newRow.id), newRow);
-          return transformLocation(res.data);
-        }
-      } catch (error) {
-        return oldRow;
-      }
-    },
-    [t]
-  );
+    } catch (error) {
+      return oldRow;
+    }
+  };
 
   return (
     <LayoutCms>
       <DataTable
         rows={locations}
         columns={columns}
-        // pagination={pagination}
         processRowUpdate={processRowUpdate}
         editMode="row"
         onDeleteRow={onDeleteRow}

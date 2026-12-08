@@ -2,6 +2,7 @@ import PropTypes from 'prop-types';
 import { IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { SnackbarProvider, useSnackbar } from 'notistack';
+import styles from 'components/general/Notification.module.css';
 
 const DefaultPosition = {
   vertical: 'top',
@@ -29,9 +30,9 @@ const NotificationProvider = ({
     autoHideDuration={autoHideDuration}
     action={CloseAction}
     classes={{
-      root: {
-        top: '70px'
-      }
+      containerAnchorOriginTopLeft: styles.belowHeader,
+      containerAnchorOriginTopCenter: styles.belowHeader,
+      containerAnchorOriginTopRight: styles.belowHeader,
     }}
   >
     {children}

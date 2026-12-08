@@ -1,0 +1,51 @@
+# skippit-web
+
+Next.js 15 (pages router) frontend for Skippit, with React 19, MUI 6 and the React Compiler.
+The Spring backend lives in `../skippit-back`; its README explains local services and routing.
+
+## Layout
+
+- `src/pages/` routes; `_app.tsx` restores auth and loads public config.
+- `src/components/` UI, grouped by area (`auth`, `bookings`, `business`, `cms`, `general`,
+  `layout`, `messaging`, `public`, `settings`).
+- `src/actions/` all backend calls: `Backend.js` endpoints, `AjaxService.js`, `backend-client.js`.
+- `src/auth/` tokens, refresh and the auth context.
+- `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.js`).
+- `src/utils/` helpers, shapes (types) and constants. Imports are absolute from `src`
+  (`components/...`, `utils/...`).
+- `test/` Node test runner tests (`*.test.mjs`).
+
+## Commands
+
+The global `yarn` may be 1.x; use `corepack yarn` (Yarn 4.3.1) and Node 24.
+
+```bash
+corepack yarn install --immutable
+corepack yarn dev          # http://localhost:3000, proxies /api etc. to localhost:8080
+corepack yarn lint
+corepack yarn typecheck
+corepack yarn test
+corepack yarn build        # then `corepack yarn start` to run the production build
+```
+
+CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request.
+
+## Conventions
+
+- No new `useEffect`/`useLayoutEffect`. ESLint bans them outside an allowlist of existing
+  files in `eslint.config.mjs`; compute during render or act in event handlers instead.
+- No `useMemo`/`useCallback`: the React Compiler memoizes.
+- No `any` in new code; prefer inferred return types.
+- Styles go in CSS modules next to the component (`Component.module.css` or `.scss`).
+- Call the backend only through `src/actions` (`ajaxService`); `axios` is banned elsewhere.
+- All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.js`.
+- Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`).
+- Pages must render on the server: do not read `window` or `document` during render.
+
+## Configuration
+
+- Public runtime settings (API/chat/media origins, Facebook, Google keys, feature flags) come
+  from `SKIPPIT_*` environment variables. `src/utils/public-config.ts` reads them on the server
+  in `App.getInitialProps` and embeds them in the page. `.env.example` lists them all.
+- Image host allowlist and dev rewrites are in `next.config.js` (build time).
+- Never put server secrets in the frontend environment: everything there reaches the browser.

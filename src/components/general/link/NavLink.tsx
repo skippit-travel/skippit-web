@@ -1,9 +1,9 @@
 import { ReactNode } from 'react';
 import { LinkProps } from 'next/link';
 import { useRouter } from 'next/router';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 
-export interface NavLinkProps extends LinkProps {
+interface NavLinkProps extends LinkProps {
   className?: string;
   activeClassName?: string;
   children: ReactNode;

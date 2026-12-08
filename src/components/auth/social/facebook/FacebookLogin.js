@@ -1,20 +1,7 @@
 import PropTypes from 'prop-types';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
-import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
-
-const getIsMobile = () => {
-  let isMobile = false;
-  try {
-    isMobile = !!(
-      (window.navigator && window.navigator.standalone) ||
-      navigator.userAgent.match('CriOS') ||
-      navigator.userAgent.match(/mobile/i)
-    );
-  } catch (ex) {
-    // continue regardless of error
-  }
-  return isMobile;
-};
+import Image from 'next/image';
+import styles from 'components/auth/social/social-components.module.css';
 
 const SocialButtonFacebook = ({ scope, onSuccess }) => {
   const facebook = useLoadFacebook();
@@ -22,12 +9,6 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
   function onClick() {
     if (!facebook) return;
 
-    // TODO: In mobile we should redirect instead of using the popup
-    // if ( getIsMobile() ) {
-    //     // Use query-string plugin instead of custom getParamsFromObject
-    //     window.location.href = `//www.facebook.com/dialog/oauth${getParamsFromObject(params)}`;
-    // }
-    // else {
     facebook.login(
       res => {
         if (res.authResponse?.accessToken) {
@@ -36,15 +17,14 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
       },
       { scope }
     );
-    // }
   }
 
   if (!facebook) return null;
   return (
-    <SocialButton onClick={onClick}>
-      <SocialIcon width={25} height={25} src="/img/facebook.svg" alt="facebook" />
-      <SocialText>Continue with Facebook</SocialText>
-    </SocialButton>
+    <button onClick={onClick} className={styles.socialButton}>
+      <Image width={25} height={25} src="/img/facebook.svg" alt="facebook" className={styles.socialIcon} />
+      <div className={styles.socialText}>Continue with Facebook</div>
+    </button>
   );
 };
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import Lightbox from 'react-image-lightbox';
-import { PhotoIcon } from 'components/general/icons';
+import PhotoIcon from '@mui/icons-material/Photo';
 import ImageShape from 'utils/shapes/general/ImageShape';
 import styles from 'components/cms/listings/QualificationItem.module.css';
 
@@ -18,11 +18,7 @@ const QualificationItem = ({ image, title }) => {
           enableZoom={false}
           imagePadding={70}
           mainSrc={image.original}
-          // nextSrc={galleryPhotos[(isGalleryOpen + 1) % galleryPhotos.length].original}
-          // prevSrc={galleryPhotos[(isGalleryOpen + galleryPhotos.length - 1) % galleryPhotos.length].original}
           onCloseRequest={() => setIsOpen(false)}
-          // onMovePrevRequest={() => setIsGalleryOpen((isGalleryOpen + galleryPhotos.length - 1) % galleryPhotos.length)}
-          // onMoveNextRequest={() => setIsGalleryOpen((isGalleryOpen + 1) % galleryPhotos.length)}
         />
       )}
     </span>

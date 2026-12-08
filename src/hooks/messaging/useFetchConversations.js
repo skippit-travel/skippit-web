@@ -1,6 +1,6 @@
 import { useIdToken } from 'auth';
 import { useRouter } from 'next/router';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Backend, ajaxService } from 'actions';
 import { transformConversations } from 'utils/transform/transform-messaging';
 
@@ -11,7 +11,7 @@ export default function useFetchConversations(id) {
   const [conversations, setConversations] = useState([]);
   const [pagination, setPagination] = useState({ page: 0, hasMore: false });
 
-  const fetchConversations = useCallback(async (meId, page = 0) => {
+  const fetchConversations = async (meId, page = 0) => {
     if (loading.current) return;
     loading.current = true;
     const res = await ajaxService.get(Backend.CONVERSATIONS, { page });
@@ -21,21 +21,17 @@ export default function useFetchConversations(id) {
       hasMore: res.data.page.number < res.data.page.totalPages - 1,
     });
     loading.current = false;
-  }, []);
+  };
 
-  const loadMore = useCallback(
-    () => fetchConversations(tokenId.id, pagination.page + 1),
-    [tokenId.id, pagination.page, fetchConversations]
-  );
+  const loadMore = () => fetchConversations(tokenId.id, pagination.page + 1);
 
   useEffect(() => {
-    !conversations.length && fetchConversations(tokenId.id);
-  }, [id, tokenId.id, conversations.length, fetchConversations]);
+    if (!conversations.length) fetchConversations(tokenId.id);
+  }, [id, tokenId.id, conversations.length]);
 
-  // if no conversation is selected, select the first one
   if (!id && conversations.length > 0) {
     router.push({ query: { id: conversations[0].id } });
   }
 
-  return [conversations, pagination.hasMore && !loading.current ? loadMore : null];
+  return [conversations, pagination.hasMore ? loadMore : null];
 }

@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { useFormikContext, getIn } from 'formik';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import { useRef, useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
@@ -26,7 +26,6 @@ const CrewListingProfile = ({
   const { values, errors, touched, setFieldValue } = useFormikContext();
   const [images, setImages] = useState([]);
 
-  // Initialized the gallery photos
   useEffect(() => {
     if (!initialized.current && !images.length && values.galleryPhotos.length) {
       setImages(values.galleryPhotos);
@@ -38,24 +37,18 @@ const CrewListingProfile = ({
     setFieldValue('galleryPhotos', images);
   }, [images, setFieldValue]);
 
-  const onDropImage = useCallback(
-    (acceptedFiles, rejectedFiles, event) => {
-      if (!skipperId) return;
-      return onUpload({
-        owner: skipperId,
-        uploadType: UploadType.GALLERY,
-        files: acceptedFiles,
-      }).forEach(p => p.then(res => setImages(state => [...state, res.data])));
-    },
-    [skipperId, onUpload]
-  );
+  const onDropImage = (acceptedFiles, rejectedFiles, event) => {
+    if (!skipperId) return;
+    return onUpload({
+      owner: skipperId,
+      uploadType: UploadType.GALLERY,
+      files: acceptedFiles,
+    }).forEach(p => p.then(res => setImages(state => [...state, res.data])));
+  };
 
-  const onDeleteImage = useCallback(
-    id => {
-      onDelete(id).then(() => setImages(state => state.filter(image => image.id !== id)));
-    },
-    [onDelete]
-  );
+  const onDeleteImage = id => {
+    onDelete(id).then(() => setImages(state => state.filter(image => image.id !== id)));
+  };
   return (
     <>
       <ListingSection>
@@ -113,19 +106,6 @@ const CrewListingProfile = ({
           displayEmpty
         />
       </ListingSection>
-      {/*<ListingSection>*/}
-      {/*  <ListingQuestion*/}
-      {/*    title={t('listing.crew.profile.tags.title')}*/}
-      {/*    description={t('listing.crew.profile.tags.description')}*/}
-      {/*  />*/}
-      {/*  <SelectWithAllOptionField*/}
-      {/*    name="tags"*/}
-      {/*    placeholder={t('listing.crew.profile.tags.select')}*/}
-      {/*    options={tagsOptions}*/}
-      {/*    onChange={setFieldValue}*/}
-      {/*    displayEmpty*/}
-      {/*  />*/}
-      {/*</ListingSection>*/}
     </>
   );
 };

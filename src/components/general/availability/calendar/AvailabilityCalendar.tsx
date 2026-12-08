@@ -5,7 +5,8 @@ import ScreenSize from 'utils/media-queries';
 import useWindowSize from 'hooks/general/useWindowSize';
 import Month from 'components/general/availability/calendar/Month';
 import CostModal from 'components/general/availability/calendar/CostModal';
-import { NavigateBeforeIcon, NavigateNextIcon } from 'components/general/icons';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import useAvailabilityCalendar from 'components/general/availability/calendar/useAvailabilityCalendar';
 import styles from 'components/general/availability/calendar/AvailabilityCalendar.module.css';
 

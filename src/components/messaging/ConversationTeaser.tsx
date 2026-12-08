@@ -1,6 +1,6 @@
 import { Ref } from 'react';
 import { formatBookDates } from 'utils/date';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import BookingDef from 'utils/shapes/BookingDef';
 import UserDef from 'utils/shapes/commons/UserDef';
 import MessageImage from 'components/messaging/MessageImage';

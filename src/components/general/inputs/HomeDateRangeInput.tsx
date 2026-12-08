@@ -36,7 +36,6 @@ const Separator = (props: SeparatorProps) => {
 const TextFieldInput = (props: TextFieldPropsCustom) => {
   let value: unknown = '';
   if (
-    // Check if there is a value for start or end. if yes set the value else leave it undefined
     (props.ownerState.position === 'start' && props.ownerState.value[0] !== null) ||
     (props.ownerState.position === 'end' && props.ownerState.value[1] !== null)
   ) {

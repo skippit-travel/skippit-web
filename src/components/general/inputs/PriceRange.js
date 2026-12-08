@@ -41,7 +41,6 @@ const PriceRange = ({ name, value = [], max = PRICE_TO_DEFAULT, minDistance = 50
         max={max}
         step={5}
         onChange={handleChange}
-        // valueLabelDisplay="auto"
         disableSwap
       />
       <div className={styles.inputs}>

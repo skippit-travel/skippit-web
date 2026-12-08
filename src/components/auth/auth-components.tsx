@@ -1,7 +1,7 @@
 import { Form } from 'formik';
 import { ReactElement } from 'react';
 import { CheckboxProps } from '@mui/material';
-import Alert from 'components/general/alert/Alert';
+import Alert from '@mui/material/Alert';
 import { TextFieldProps } from '@mui/material/TextField/TextField';
 import CheckboxField from 'components/general/fields/CheckboxField';
 import { TextField, PasswordField } from 'components/general/fields';

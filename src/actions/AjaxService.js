@@ -1,5 +1,5 @@
-import qs from 'query-string';
 import backendClient from 'actions/backend-client';
+import { toSearchParams } from 'utils/url-helpers';
 import { loadingService } from 'components/general/loading';
 
 function getParams(params) {
@@ -19,19 +19,14 @@ class AjaxService {
     const configLocal = {
       ...config,
       url: `${url}${pathParam}`,
-      params: new URLSearchParams(qs.stringify(queryParams)),
+      params: toSearchParams(queryParams),
     };
 
-    let res;
     try {
-      res = await backendClient(configLocal);
-    } catch (error) {
-      console.log(error);
-      throw error;
+      return await backendClient(configLocal);
     } finally {
       if (showLoading) loadingService.hide();
     }
-    return res;
   }
 
   async get(call, params, config) {
@@ -52,4 +47,4 @@ class AjaxService {
 }
 
 const ajaxService = new AjaxService();
-export { AjaxService, ajaxService };
+export { ajaxService };

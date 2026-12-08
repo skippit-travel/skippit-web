@@ -19,9 +19,6 @@ export default function useLogout() {
     // Update localStorage to fire logout in other tabs
     window.localStorage.setItem('logout', Date.now().toString());
 
-    // if: current path is private
-    // then: redirect to home page
-    // else: stay on current path
     (
       isPrivatePath
         ? router.push({ pathname: ROUTES.HOME })
@@ -29,7 +26,6 @@ export default function useLogout() {
     )
       .then(() => AuthUtils.skipRedirect = false);
 
-    // Revoke the refresh token cookie on the backend
     try {
       await backendClient.post(Backend.AUTHENTICATION_REVOKE.url, null, { skipAuthRefresh: true });
     } catch {

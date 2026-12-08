@@ -1,11 +1,11 @@
 import React from 'react';
 
-export const InitialJwt = {
+const InitialJwt = {
   accessToken: null,
   expiration: null,
   authorities: [],
 };
-export const InitialIdToken = {
+const InitialIdToken = {
   id: null,
   name: null,
   username: null,

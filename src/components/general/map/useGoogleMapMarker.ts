@@ -1,55 +1,18 @@
-import { useState, useEffect, useContext } from 'react';
-import MapEvents from 'components/general/map/MapEvents';
+import { useEffect, useContext } from 'react';
 import MapContext from 'components/general/map/map-context';
-import { MapContextDef, MapEventDef, MapPositionDef } from 'components/general/map/map-shapes';
+import { MapPositionDef } from 'components/general/map/map-shapes';
 
 type UseGoogleMapMarkerProps = {
-  position: MapPositionDef,
-  icon?: string,
-  title?: string,
-  info?: string,
-  events?: MapEventDef[],
+  position: MapPositionDef;
+  title?: string;
 };
 
-export default function useGoogleMapMarker({ position, icon, title, info, events = [] }: UseGoogleMapMarkerProps) {
-  const { google, map, infoWindow } = useContext<MapContextDef>(MapContext);
-  const [initialized, setInitialized] = useState(false);
-  const [marker, setMarker] = useState<any>();
+export default function useGoogleMapMarker({ position: { lat, lng }, title }: UseGoogleMapMarkerProps) {
+  const { google, map } = useContext(MapContext);
 
   useEffect(() => {
-    icon && marker?.setIcon(icon);
-  }, [icon, marker]);
-
-  useEffect(() => {
-    title && marker?.setTitle(title);
-  }, [title, marker]);
-
-  useEffect(() => {
-    if (info && map && marker) {
-      events.push({
-        name: MapEvents.Click,
-        handler: () => {
-          infoWindow.setContent(info);
-          infoWindow.open(map, marker);
-        }
-      });
-    }
-    if (events.length > 0 && marker) {
-      google.maps.event.clearInstanceListeners(marker);
-      events.forEach(event => marker.addListener(event.name, event.handler));
-    }
-  }, [info, events, google, infoWindow, marker, map]);
-
-  //
-  // Marker Initialization
-  //
-  useEffect(() => {
-    if ( !initialized && google && map ) {
-      const marker = new google.maps.Marker({ position, map, title });
-      setMarker(marker);
-      setInitialized(true);
-    }
-  }, [initialized, google, map, title, position, events]);
-
-  return marker;
+    if (!google || !map) return;
+    const marker = new google.maps.Marker({ position: { lat, lng }, map, title });
+    return () => marker.setMap(null);
+  }, [google, map, lat, lng, title]);
 }

@@ -1,5 +1,4 @@
 import { STATUSES } from 'utils';
-import cloneDeep from 'lodash/cloneDeep';
 import { Dispatch, SetStateAction } from 'react';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
@@ -19,7 +18,7 @@ const LanguagesTable = ({ languages, addRow, onSave, setLanguages }: Props) => {
     <TableCellInput
       cellInfo={cellInfo}
       onBlur={(value: any) => setLanguages((state: any) => {
-        const data = cloneDeep(state);
+        const data = structuredClone(state);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
@@ -33,7 +32,7 @@ const LanguagesTable = ({ languages, addRow, onSave, setLanguages }: Props) => {
       options={STATUSES}
       value={cellInfo.original.status}
       onChange={e => setLanguages((state: any) => {
-        const stateNew = cloneDeep(state);
+        const stateNew = structuredClone(state);
         stateNew[cellInfo.index].edited = true;
         stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
         return stateNew;

@@ -11,12 +11,10 @@ const Masonry = ({ columns = 3, forceHeight = false, children }: Props) => {
   const columnWrapper: any = {};
   const result = [];
 
-  // create columns
   for (let i = 0; i < columns; i += 1) {
     columnWrapper[`column${i}`] = [];
   }
 
-  // divide children into columns
   for (let i = 0; i < children.length; i += 1) {
     const columnIndex = i % columns;
     columnWrapper[`column${columnIndex}`].push(
@@ -26,7 +24,6 @@ const Masonry = ({ columns = 3, forceHeight = false, children }: Props) => {
     );
   }
 
-  // wrap children in each column with a div
   for (let i = 0; i < columns; i += 1) {
     result.push(
       <div key={i} className={styles.column}>
