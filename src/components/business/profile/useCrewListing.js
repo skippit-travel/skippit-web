@@ -12,17 +12,6 @@ import transformCommons from 'utils/transform/commons/transform-commons';
 import { CrewInitialValues, getSkipperListingLastStep, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
 
-function transformListingErrors(errors, product) {
-  const errorsTransformed = {};
-  for (const step in errors) {
-    errorsTransformed[step] = {};
-    for (const key in errors[step]) {
-      errorsTransformed[step][key] = `listing.${product}.${step}.${key}.${errors[step][key]}`;
-    }
-  }
-  return errorsTransformed;
-}
-
 export default function useCrewListing(id, getIds = true) {
   const { t } = useI18n();
   const router = useRouter();

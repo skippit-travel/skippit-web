@@ -1,68 +1,135 @@
-import js from '@eslint/js';
-import path from 'node:path';
-import globals from 'globals';
+import nextPlugin from '@next/eslint-plugin-next';
+import prettier from 'eslint-config-prettier';
+import importPlugin from 'eslint-plugin-import';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import react from 'eslint-plugin-react';
-import parser from '@typescript-eslint/parser';
-import { fileURLToPath } from 'node:url';
-import { FlatCompat } from '@eslint/eslintrc';
-import { fixupConfigRules, fixupPluginRules } from '@eslint/compat';
+import reactHooks from 'eslint-plugin-react-hooks';
+import tseslint from 'typescript-eslint';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-  recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
-});
+const effectBan = {
+  name: 'react',
+  importNames: ['useEffect', 'useLayoutEffect'],
+  message: 'Compute during render, use an event handler or a data hook instead (see CLAUDE.md).',
+};
+const axiosBan = {
+  name: 'axios',
+  message: 'Call the backend through src/actions.',
+  allowTypeImports: true,
+};
 
-export default [
-  ...fixupConfigRules(compat.extends('plugin:react/recommended', 'next/core-web-vitals', 'prettier')),
+const filesWithEffects = [
+  '.storybook/decorators/PolyglotDecorator.js',
+  'src/auth/useInitializeAuth.js',
+  'src/auth/withAuth.js',
+  'src/auth/withRedirectAuthenticated.js',
+  'src/components/auth/social/facebook/useLoadFacebook.js',
+  'src/components/auth/social/useSocialLanding.js',
+  'src/components/bookings/details/BookingDetailsPage.js',
+  'src/components/business/profile/CrewListingProfile.js',
+  'src/components/business/profile/useCrewListing.js',
+  'src/components/business/profile/useCrewListings.ts',
+  'src/components/cms/email/useEmailTemplateForm.ts',
+  'src/components/cms/table/TableCellInput.tsx',
+  'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
+  'src/components/general/breadcrumb/Crumb.tsx',
+  'src/components/general/map/useGoogleMap.ts',
+  'src/components/general/map/useGoogleMapMarker.ts',
+  'src/components/general/map/useGoogleMapsApi.ts',
+  'src/components/general/photo/Gallery.tsx',
+  'src/components/layout/listing/LayoutListingWizard.tsx',
+  'src/components/messaging/useChat.tsx',
+  'src/components/public/search/SearchSkipperWidget.tsx',
+  'src/components/public/search/SearchYachtsWidget.tsx',
+  'src/components/public/search/useSearchCrew.ts',
+  'src/components/public/search/useSearchYachts.ts',
+  'src/components/settings/GoogleAnalytics.js',
+  'src/components/settings/companies/useCompanyForm.js',
+  'src/hooks/book/useCheckAvailability.ts',
+  'src/hooks/booking/useBusinessBookings.js',
+  'src/hooks/booking/useUserBookings.js',
+  'src/hooks/cms/useNausysSync.js',
+  'src/hooks/general/useIsScrolled.ts',
+  'src/hooks/general/useOpenState.js',
+  'src/hooks/general/useWindowSize.js',
+  'src/hooks/me/useBookingMeInfo.js',
+  'src/hooks/me/useSkipperMeInfo.js',
+  'src/hooks/messaging/useFetchConversation.js',
+  'src/hooks/messaging/useFetchConversations.js',
+  'src/hooks/search-hooks.ts',
+  'src/pages/admin/area-groups.js',
+  'src/pages/admin/areas.js',
+  'src/pages/admin/countries.tsx',
+  'src/pages/admin/email/templates/index.tsx',
+  'src/pages/admin/email/templates/test/\\[id\\].tsx',
+  'src/pages/admin/languages.tsx',
+  'src/pages/admin/listings/skippers/\\[id\\].js',
+  'src/pages/admin/listings/skippers/index.js',
+  'src/pages/admin/locations.tsx',
+  'src/pages/admin/newsletter.tsx',
+  'src/pages/admin/qualifications.tsx',
+  'src/pages/admin/regions.tsx',
+  'src/pages/admin/settings.tsx',
+  'src/pages/admin/tags.tsx',
+  'src/pages/admin/users.tsx',
+  'src/pages/auth/verify/\\[token\\].js',
+  'src/pages/book/skippers/\\[id\\].js',
+  'src/pages/book/success.js',
+  'src/pages/book/yachts/\\[id\\].js',
+  'src/pages/business/listings/skippers/\\[id\\]/availability.js',
+  'src/pages/newsletter/unsubscribe.tsx',
+  'src/pages/payments/bank.js',
+  'src/pages/profiles/\\[id\\].tsx',
+  'src/pages/register/photo.tsx',
+  'src/pages/settings/companies/index.tsx',
+  'src/pages/settings/payout/index.tsx',
+  'src/pages/settings/personal.tsx',
+  'src/pages/yachts/\\[id\\].tsx',
+];
+
+export default tseslint.config(
+  { ignores: ['.next/', 'node_modules/', '.yarn/', 'public/'] },
+  tseslint.configs.recommended,
+  react.configs.flat.recommended,
   {
     plugins: {
-      react: fixupPluginRules(react),
+      'react-hooks': reactHooks,
+      '@next/next': nextPlugin,
+      import: importPlugin,
+      'jsx-a11y': jsxA11y,
     },
-
-    languageOptions: {
-      globals: {
-        ...globals.browser,
-        ...globals.node,
-      },
-
-      ecmaVersion: 'latest',
-      sourceType: 'module',
-
-      parser: parser,
-      parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
-      },
-    },
-
-    settings: {
-      'import/resolver': {
-        node: {
-          paths: ['src'],
-        },
-      },
-    },
-
+    settings: { react: { version: 'detect' } },
     rules: {
-      'arrow-parens': [0],
-      'object-curly-newline': [0],
-      'react/button-has-type': [0],
-      'react/forbid-prop-types': [0],
-      'react/react-in-jsx-scope': [0],
-      'react/jsx-props-no-spreading': [0],
-
-      'react/jsx-filename-extension': [
-        1,
-        {
-          extensions: ['.js', '.jsx', '.ts', '.tsx'],
-        },
-      ],
-
-      'max-len': 'off',
+      ...reactHooks.configs.recommended.rules,
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules,
+      'import/no-anonymous-default-export': 'warn',
+      'jsx-a11y/alt-text': ['warn', { elements: ['img'], img: ['Image'] }],
+      'jsx-a11y/aria-props': 'warn',
+      'jsx-a11y/aria-proptypes': 'warn',
+      'jsx-a11y/aria-unsupported-elements': 'warn',
+      'jsx-a11y/role-has-required-aria-props': 'warn',
+      'jsx-a11y/role-supports-aria-props': 'warn',
+      'react/no-unknown-property': 'off',
+      'react/react-in-jsx-scope': 'off',
+      'react/prop-types': 'off',
+      'react/jsx-no-target-blank': 'off',
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', ignoreRestSiblings: true }],
+      '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
+      '@typescript-eslint/no-restricted-imports': ['error', { paths: [effectBan, axiosBan] }],
     },
   },
-];
+  {
+    files: filesWithEffects,
+    rules: { '@typescript-eslint/no-restricted-imports': ['error', { paths: [axiosBan] }] },
+  },
+  {
+    files: ['src/actions/**'],
+    rules: { '@typescript-eslint/no-restricted-imports': ['error', { paths: [effectBan] }] },
+  },
+  {
+    files: ['*.config.js', '.storybook/**'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  prettier,
+);

@@ -1,4 +1,4 @@
-import { AxiosResponse } from 'axios';
+import type { AxiosResponse } from 'axios';
 import { Backend, ajaxService } from 'actions';
 import { extractExif } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';

@@ -7,7 +7,7 @@ type Props = {
 
 const MonthHeader = ({ isMobile }: Props) => {
   const currentMonth = new Date();
-  let startDate = startOfWeek(currentMonth);
+  const startDate = startOfWeek(currentMonth);
   const dateFormat = isMobile ? 'EEEEEE' : 'EEEE';
 
   const titles = [];

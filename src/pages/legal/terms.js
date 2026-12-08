@@ -1,10 +1,8 @@
-import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import { SectionTitle, SectionParagraph, SectionUl, SectionLi } from 'components/legal/legal-styled';
 
 const TermsAndConditionsPage = () => {
-  const { t } = useI18n();
   return (
     <LayoutDefault title="Terms & Conditions">
       <Typography variant="h3">Terms & Conditions</Typography>

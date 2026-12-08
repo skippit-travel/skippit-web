@@ -66,7 +66,7 @@ function getWeeks(month: number | Date | undefined) {
   const _weeks: WeekDef[] = [];
   let dayIndex = startDate;
   while (dayIndex <= endDate) {
-    let weekDays: WeekDayDef[] = [];
+    const weekDays: WeekDayDef[] = [];
     for (let i = 0; i < 7; i++) {
       if (isSameMonth(dayIndex, currentMonth)) {
         if (isBeforeNoTime(dayIndex, nowNoTime())) {

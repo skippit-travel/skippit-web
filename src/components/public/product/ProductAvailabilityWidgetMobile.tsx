@@ -40,7 +40,7 @@ type Props = {
   availableDates: Date[];
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
-  onBook: Function;
+  onBook: () => void;
 };
 const ProductAvailabilityWidgetMobile = ({ from, to, availableDates, offer, meInfo, onBook }: Props) => {
   const { t } = useI18n();

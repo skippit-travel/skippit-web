@@ -2,20 +2,6 @@ import PropTypes from 'prop-types';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
 import { SocialButton, SocialIcon, SocialText } from 'components/auth/social/social-styled';
 
-const getIsMobile = () => {
-  let isMobile = false;
-  try {
-    isMobile = !!(
-      (window.navigator && window.navigator.standalone) ||
-      navigator.userAgent.match('CriOS') ||
-      navigator.userAgent.match(/mobile/i)
-    );
-  } catch (ex) {
-    // continue regardless of error
-  }
-  return isMobile;
-};
-
 const SocialButtonFacebook = ({ scope, onSuccess }) => {
   const facebook = useLoadFacebook();
 

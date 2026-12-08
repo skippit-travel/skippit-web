@@ -17,7 +17,7 @@ type ReturnProps = {
   messages: any,
   sendMessage: any,
   isScrollToBottom: any,
-  scrollToBottom: Function,
+  scrollToBottom: () => void,
 }
 
 function useChat(conversationId: number): ReturnProps {

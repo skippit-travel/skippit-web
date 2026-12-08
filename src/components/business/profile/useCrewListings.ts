@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
-import { HttpStatusCode } from 'axios';
 import { Backend, ajaxService } from 'actions';
 import Status from 'utils/vars/commons/Status';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import { useState, useEffect } from 'react';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformCrewListings } from 'utils/transform/transform-crew-listing';
@@ -32,7 +32,7 @@ export default function useCrewListings(): ReturnProps {
       cancelLabel: t('useCrewListings.cancel'),
     });
     const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
-    if (res.status !== HttpStatusCode.Ok) return;
+    if (res.status !== HttpResponseCode.OK) return;
 
     setCrews(state => state.map(crew => (crew.id === id ? { ...crew, status } : crew)));
   };
