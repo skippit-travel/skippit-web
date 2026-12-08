@@ -18,7 +18,6 @@ const axiosBan = {
 };
 
 const filesWithEffects = [
-  '.storybook/decorators/PolyglotDecorator.js',
   'src/auth/useInitializeAuth.js',
   'src/auth/withAuth.js',
   'src/auth/withRedirectAuthenticated.js',
@@ -126,7 +125,7 @@ export default tseslint.config(
     rules: { '@typescript-eslint/no-restricted-imports': ['error', { paths: [effectBan] }] },
   },
   {
-    files: ['*.config.js', '.storybook/**'],
+    files: ['*.config.js'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   prettier,
