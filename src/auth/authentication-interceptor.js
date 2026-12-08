@@ -1,6 +1,6 @@
 import Globals from 'utils/Globals';
 import AuthUtils from 'auth/AuthUtils';
-import Backend from 'actions/Backend';
+import { paths } from 'actions/api';
 import { getAccessToken } from 'auth/auth-actions';
 
 /**
@@ -22,7 +22,7 @@ export function setupAuthenticationInterceptor(client) {
   client.interceptors.response.use(res => {
     const { token_type, access_token, id_token } = res?.data ?? {};
     // Refresh responses are loaded by refreshToken, which discards results that arrive after a logout.
-    if (Globals.TOKEN_TYPE_BEARER === token_type && res.config?.url !== Backend.AUTHENTICATION_REFRESH.url) {
+    if (Globals.TOKEN_TYPE_BEARER === token_type && res.config?.url !== paths.authRefresh) {
       // A login replaces the session: a startup refresh still in flight must not log it out.
       AuthUtils.newSession();
       AuthUtils.load({ access_token, id_token });

@@ -1,11 +1,11 @@
 import { withAuth } from 'auth';
-import { Backend } from 'actions';
+import { paths } from 'actions/api';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BookingDetailsPage from 'components/bookings/details/BookingDetailsPage';
 
 const ClientBookingDetailsPage = () => (
   <LayoutDefault>
-    <BookingDetailsPage apiPath={Backend.BOOKINGS} />
+    <BookingDetailsPage path={paths.booking} />
   </LayoutDefault>
 );
 

@@ -1,0 +1,10 @@
+import useSWR from 'swr';
+import { useAuthenticated } from 'auth';
+import { paths } from 'actions/api';
+import { MeInfoDef } from 'utils/shapes/MeInfoShape';
+
+export default function useSkipperMeInfo(skipperId?: string | string[]) {
+  const { isAuthenticated } = useAuthenticated();
+  const { data } = useSWR<MeInfoDef>(isAuthenticated && typeof skipperId === 'string' ? paths.productCrewMeInfo(skipperId) : null);
+  return data;
+}

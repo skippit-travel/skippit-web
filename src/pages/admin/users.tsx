@@ -1,16 +1,11 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
 import { Permission, withAuth } from 'auth';
-import { ajaxService, Backend } from 'actions';
+import { paths } from 'actions/api';
 import UsersTable from 'components/cms/UsersTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 
 const UsersPage = () => {
-  const [users, setUsers] = useState([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.USERS)
-      .then(res => setUsers(res.data));
-  }, []);
+  const { data: users = [] } = useSWR(paths.users);
 
   return (
     <LayoutCms>

@@ -1,7 +1,7 @@
 import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
-import { useState, useEffect } from 'react';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import { paths } from 'actions/api';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
@@ -10,19 +10,11 @@ import styles from 'pages/book/PaymentSuccessPage.module.scss';
 
 const PaymentSuccessPage = () => {
   const router = useRouter();
-  const [booking, setBooking] = useState(undefined);
+  const { bookingId } = router.query;
+  const { data: booking, error, isLoading } = useSWR(bookingId ? paths.booking(bookingId) : null);
 
-  useEffect(() => {
-    if (router.query.bookingId) {
-      ajaxService
-        .get(Backend.BOOKINGS, router.query.bookingId)
-        .then(res => setBooking(res.data))
-        .catch(() => setBooking(null));
-    }
-  }, [router.query.bookingId]);
-
-  if (booking === undefined) return null;
-  if (!router.query.bookingId || booking === null) {
+  if (isLoading || (bookingId && !booking && !error)) return null;
+  if (!bookingId || error) {
     return (
       <LayoutDefault>
         <NotFoundComponent />

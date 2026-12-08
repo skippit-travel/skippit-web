@@ -1,7 +1,7 @@
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 
 export default function useNausysDeleteAvailabilities() {
   return async () => {
-    await ajaxService.delete(Backend.CMS_NAUSYS_AVAILABILITIES);
+    await api.del(paths.adminNausysAvailabilities);
   };
 }

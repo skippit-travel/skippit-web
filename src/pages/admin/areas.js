@@ -1,21 +1,17 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import useDraft from 'hooks/useDraft';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import AreasTable from 'components/cms/AreasTable';
 
 const AreasPage = () => {
   const { t } = useI18n();
-  const [areas, setAreas] = useState([]);
-  const [areaGroups, setAreaGroups] = useState([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.COMMONS_AREA_GROUPS)
-      .then(res => setAreaGroups(res.data.map(ag => ({ value: ag.id, label: t(ag.code) }))));
-    ajaxService.get(Backend.AREAS)
-      .then(res => setAreas(res.data));
-  }, [setAreaGroups, setAreas, t]);
+  const { data: areaGroupData = [] } = useSWR(paths.commonsAreaGroups);
+  const { data = [], mutate } = useSWR(paths.adminAreas);
+  const [areas, setAreas, resetDraft] = useDraft(data);
+  const areaGroups = areaGroupData.map(ag => ({ value: ag.id, label: t(ag.code) }));
 
   function addRow() {
     setAreas(state => [{ isPort: false, status: 'ACTIVE', edited: true }, ...state]);
@@ -25,8 +21,9 @@ const AreasPage = () => {
     const editedAreas = areas
       .filter(area => area.edited)
       .map(({ edited, ...area }) => area);
-    ajaxService.put(Backend.AREAS, editedAreas)
-      .then(res => setAreas(res.data));
+    api.put(paths.adminAreas, editedAreas)
+      .then(res => mutate(res.data, { revalidate: false }))
+      .then(resetDraft);
   }
 
   return (

@@ -1,5 +1,6 @@
 import type { AxiosResponse } from 'axios';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
+import { trackLoading } from 'components/general/loading/loading-store';
 import { extractExif } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';
 
@@ -28,12 +29,12 @@ export default function useUpload(): ReturnProps {
           'Content-Type': 'multipart/form-data',
         },
       };
-      return await ajaxService.post(Backend.MEDIA, formData, config);
+      return await trackLoading(api.post(paths.media, formData, config));
     });
   };
 
   const onDelete = (id: number) => {
-    return ajaxService.delete(Backend.MEDIA, id);
+    return api.del(`${paths.media}/${id}`);
   };
 
   return {

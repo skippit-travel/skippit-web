@@ -2,7 +2,7 @@ import { Formik } from 'formik';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import Button from 'components/general/button';
 import { withRedirectAuthenticated } from 'auth';
 import AuthContainer from 'components/auth/AuthContainer';
@@ -16,7 +16,7 @@ function ForgotPasswordChangePage() {
 
   const onSubmit = (values: any) => {
     const { token } = router.query;
-    ajaxService.put(Backend.AUTHENTICATION_FORGOT_PASSWORD, { token, ...values })
+    api.put(paths.authForgot, { token, ...values })
       .then(() => setSuccess(t('auth.forgot.change.success')));
   };
 

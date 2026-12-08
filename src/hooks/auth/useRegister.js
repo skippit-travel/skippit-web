@@ -1,13 +1,12 @@
 import Role from 'auth/Role';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import Backend from 'actions/Backend';
-import backendClient from 'actions/backend-client';
+import api, { paths } from 'actions/api';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import { loadingService } from 'components/general/loading';
+import { trackLoading } from 'components/general/loading/loading-store';
 import useSocialAuth from 'components/auth/social/useSocialAuth';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 
@@ -28,7 +27,6 @@ export default function useRegister(roles) {
   }
 
   function onSubmit(values, { setSubmitting }) {
-    loadingService.show();
     const submitValues = {
       roles,
       email: values.email,
@@ -38,7 +36,7 @@ export default function useRegister(roles) {
       passwordRepeat: values.passwordRepeat,
       acceptTerms: values.acceptTerms,
     };
-    return backendClient.post(Backend.AUTHENTICATION_REGISTER.url, submitValues, { skipAuthRefresh: true })
+    return trackLoading(api.post(paths.authRegister, submitValues, { skipAuthRefresh: true }))
       .then(res => {
         if (res.status === HttpResponseCode.CREATED) {
           doRegisterRedirect();
@@ -51,8 +49,7 @@ export default function useRegister(roles) {
           setErrors([t(`auth.register.${err.response?.status}`)]);
         }
         setSubmitting(false);
-      })
-      .finally(() => loadingService.hide());
+      });
   }
 
   async function onFacebookLogin(token) {

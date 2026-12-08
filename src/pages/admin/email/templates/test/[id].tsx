@@ -1,14 +1,14 @@
 import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';
 import {
   EmailTemplateFormDef,
   EmailTemplateTestDef,
   EmptyTemplateTest,
-  getEmptyTemplate,
 } from 'utils/shapes/cms/email-shapes';
 
 function transformValues(values: any) {
@@ -31,45 +31,34 @@ function transformToFormFormat(test: EmailTemplateTestDef) {
   return testTmp;
 }
 
+type TemplateWithTest = EmailTemplateFormDef & { test?: EmailTemplateTestDef };
+
 const EmailTemplateTestWrapper = () => {
   const router = useRouter();
-  const [template, setTemplate] = useState<EmailTemplateFormDef>(getEmptyTemplate());
-  const [title, setTitle] = useState<string>('');
-  const [test, setTest] = useState<EmailTemplateTestDef>();
-  const [locales, setLocales] = useState<any>([]);
+  const { id } = router.query;
+  const [locale, setLocale] = useState<string>();
+  const { data: template, mutate } = useSWR<TemplateWithTest>(typeof id === 'string' ? paths.adminEmailTemplate(id) : null);
 
-  const onLocaleChange = (locale: string) => {
-    setTitle(template?.translations?.[locale]?.subject);
-  };
-
-  const onSubmit = (values: EmailTemplateTestDef, config: any) => {
-    if (!router.query.id) return;
+  const onSubmit = async (values: EmailTemplateTestDef, config: { context: string }) => {
+    if (typeof id !== 'string') return;
     if (config.context === 'save') {
-      ajaxService.put(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
+      await api.put(`${paths.adminEmailTemplatesTest}/${id}`, transformValues(values));
+      await mutate();
     }
     if (config.context === 'send') {
-      ajaxService.post(Backend.CMS_EMAIL_TEMPLATES_TEST, transformValues(values), { params: router.query.id }).then(() => {});
+      await api.post(`${paths.adminEmailTemplatesTest}/${id}`, transformValues(values));
     }
   };
 
-  useEffect(() => {
-    if (router.query.id) {
-      ajaxService.get(Backend.CMS_EMAIL_TEMPLATES, router.query.id).then(res => {
-        setTemplate(res.data);
-        setTitle(res.data.translations[res.data.test?.locale ?? Object.keys(res.data.translations ?? {})[0]].subject);
-        setLocales(Object.keys(res.data?.translations ?? {}).map(locale => ({ label: locale, value: locale })));
+  if (!template) return null;
+  const templateLocales = Object.keys(template.translations ?? {});
+  const title = template.translations?.[locale ?? template.test?.locale ?? templateLocales[0]]?.subject;
+  const locales = templateLocales.map(locale => ({ label: locale, value: locale }));
+  const test = { ...EmptyTemplateTest, ...(template.test && transformToFormFormat(template.test)), locale: templateLocales[0] };
 
-        const testFetched = res.data.test ? { ...EmptyTemplateTest, ...transformToFormFormat(res.data.test) } : EmptyTemplateTest;
-        testFetched.locale = Object.keys(res.data.translations ?? {})[0];
-        setTest(testFetched);
-      });
-    }
-  }, [router.query.id]);
-
-  if (!test) return null;
   return (
     <LayoutCms>
-      <EmailTemplateTest title={title} locales={locales} initialValues={test} onSubmit={onSubmit} onLocaleChange={onLocaleChange} />
+      <EmailTemplateTest title={title} locales={locales} initialValues={test} onSubmit={onSubmit} onLocaleChange={setLocale} />
     </LayoutCms>
   );
 };

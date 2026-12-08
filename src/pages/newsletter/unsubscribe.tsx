@@ -1,27 +1,23 @@
+import type { AxiosError, AxiosResponse } from 'axios';
+import useSWRImmutable from 'swr/immutable';
 import { useRouter } from 'next/router';
-import { useState, useEffect } from 'react';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import UnsubscribeSuccess from 'components/public/newsletter/UnsubscribeSuccess';
 import UnsubscribeNotFound from 'components/public/newsletter/UnsubscribeNotFound';
 
+const unsubscribe = ([path, token]: [string, string]) => api.del(path, { token });
+
 const UnsubscribePage = () => {
-  const router = useRouter();
-  const [response, setResponse] = useState<HttpResponseCode | null>(null);
+  const token = useRouter().query.token;
+  const { data, error } = useSWRImmutable<AxiosResponse, AxiosError>(
+    typeof token === 'string' ? [paths.newsletter, token] : null,
+    unsubscribe
+  );
 
-  useEffect(() => {
-    ajaxService.delete(Backend.NEWSLETTER, { token: router.query.token })
-      .then(res => setResponse(HttpResponseCode.OK))
-      .catch(err => setResponse(err.response.status));
-  }, [router.query.token]);
-
-  if (HttpResponseCode.OK === response) return (
-    <UnsubscribeSuccess />
-  )
-  else if (HttpResponseCode.NOT_FOUND === response) return (
-    <UnsubscribeNotFound />
-  )
+  if (data) return <UnsubscribeSuccess />;
+  if (error?.response?.status === HttpResponseCode.NOT_FOUND) return <UnsubscribeNotFound />;
   return null;
-}
+};
 
 export default UnsubscribePage;

@@ -1,3 +1,4 @@
+import { mutate } from 'swr';
 import { decodeJwt, isExpired } from 'auth/JwtUtils';
 
 export default class AuthUtils {
@@ -9,6 +10,7 @@ export default class AuthUtils {
 	static newSession = () => {
 		AuthUtils.session += 1;
 		AuthUtils.refreshPromise = null;
+		if (AuthUtils.service?.accessToken) mutate(() => true, undefined);
 	}
 	static skipRedirect;
 	static load = auth => {

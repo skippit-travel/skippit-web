@@ -1,16 +1,13 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import useDraft from 'hooks/useDraft';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import TagsTable from 'components/cms/TagsTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 
 const TagsPage = () => {
-  const [tags, setTags] = useState<any[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.CMS_TAGS)
-      .then(res => setTags(res.data));
-  }, []);
+  const { data = [], mutate } = useSWR<any[]>(paths.adminTags);
+  const [tags, setTags, resetDraft] = useDraft(data);
 
   function addRow() {
     setTags(state => [{ status: 'ACTIVE', edited: true }, ...state]);
@@ -20,8 +17,9 @@ const TagsPage = () => {
     const editedTags = tags
       .filter(tag => tag.edited)
       .map(({ edited, ...tag }) => tag);
-    ajaxService.put(Backend.CMS_TAGS, editedTags)
-      .then(res => setTags(res.data));
+    api.put<typeof data>(paths.adminTags, editedTags)
+      .then(res => mutate(res.data, { revalidate: false }))
+      .then(resetDraft);
   }
 
   return (

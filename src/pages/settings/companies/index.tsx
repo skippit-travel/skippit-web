@@ -2,10 +2,10 @@ import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Card from 'components/general/Card';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { paths } from 'actions/api';
 import Link from 'next/link';
 import AddIcon from '@mui/icons-material/Add';
-import { useState, useEffect } from 'react';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import Company from 'components/settings/companies/Company';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -14,16 +14,10 @@ import styles from 'pages/settings/companies/SettingsCompaniesPage.module.css';
 
 const SettingsCompaniesPage = () => {
   const { t } = useI18n();
-  const [companies, setCompanies] = useState<CompanyDef[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.COMPANIES)
-      .then(res => setCompanies(res.data));
-  }, []);
+  const { data: companies, mutate } = useSWR<CompanyDef[]>(paths.companies);
 
   const onDelete = (id: number) => () => {
-    ajaxService.delete(Backend.COMPANIES, id)
-      .then(() => setCompanies(state => state.filter(s => s.id !== id)));
+    api.del(paths.company(id)).then(() => mutate());
   };
 
   return (

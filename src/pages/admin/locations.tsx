@@ -1,9 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { Page, paths } from 'actions/api';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
 import { getEmptyLocation } from 'utils/helpers/location-helpers';
 import { transformLocation } from 'utils/transform/transform-location';
 import { GridColDef, GridRowModel, GridRowId } from '@mui/x-data-grid';
@@ -27,29 +27,21 @@ function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
 
 const AdminLocationsPage = () => {
   const { t } = useI18n();
-  const [nssLocations, setNssLocations] = useState<NssLocationDef[]>([]);
-  const [regions, setRegions] = useState<RegionDef[]>([]);
-  const [locations, setLocations] = useState<LocationDef[]>([]);
+  const { data: nssLocations = [] } = useSWR<NssLocationDef[]>(paths.adminNausysLocations);
+  const { data: regionPage } = useSWR<Page<RegionDef>>(paths.adminRegions);
+  const { data, mutate } = useSWR<Page<LocationDef>>(paths.adminLocations);
+  const regions = regionPage?.content ?? [];
+  const locations = (data?.content ?? []).map(location => transformLocation(location));
 
   const columns: GridColDef[] = useLocationTableColumns(regions, nssLocations);
-
-  useEffect(() => {
-    ajaxService.get(Backend.ADMIN_REGIONS).then(res => setRegions(res.data.content));
-    ajaxService.get(Backend.ADMIN_NAUSYS_LOCATIONS).then(res => setNssLocations(res.data));
-    ajaxService.get(Backend.ADMIN_LOCATIONS).then(res => {
-      setLocations(res.data.content.map((location: LocationDef) => transformLocation(location)));
-    });
-  }, []);
 
   const onDeleteRow = async (id: GridRowId): Promise<void> => {
     try {
       await showConfirmationModal({
         message: t('AdminLocationsPage.delete.confirm'),
       });
-      const res = await ajaxService.delete(Backend.ADMIN_LOCATIONS_ID(id));
-      if (res.status === 200) {
-        setLocations(state => state.filter(location => location.id !== id));
-      }
+      await api.del(paths.adminLocation(id));
+      await mutate();
     } catch (error) {
       return;
     }
@@ -71,11 +63,12 @@ const AdminLocationsPage = () => {
           region: restNewRow.region.id ? restNewRow.region : null,
           nausysLocationMapping: restNewRow.nausysLocationMapping.externalLocationId ? restNewRow.nausysLocationMapping : null,
         };
-        const res = await ajaxService.post(Backend.ADMIN_LOCATIONS, _newRow);
-        setLocations(state => [transformLocation(res.data), ...state.filter((location: GridRowModel) => !location.isNew)]);
+        const res = await api.post<LocationDef>(paths.adminLocations, _newRow);
+        await mutate();
         return transformLocation(res.data);
       } else {
-        const res = await ajaxService.put(Backend.ADMIN_LOCATIONS_ID(newRow.id), newRow);
+        const res = await api.put<LocationDef>(paths.adminLocation(newRow.id), newRow);
+        await mutate();
         return transformLocation(res.data);
       }
     } catch (error) {

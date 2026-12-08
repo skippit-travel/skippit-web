@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import Alert from '@mui/material/Alert';
 import LaunchNewsletterFormClient from 'components/public/newsletter/LaunchNewsletterFormClient';
 import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
@@ -14,7 +14,7 @@ const LaunchNewsletterClientPage = () => {
 
   const onSubmit = async (values: any) => {
     try {
-      await ajaxService.post(Backend.NEWSLETTER, values);
+      await api.post(paths.newsletter, values);
       setSuccess(true);
     } catch (err: any) {
       setError(err.response.status);

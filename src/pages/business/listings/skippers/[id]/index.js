@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Permission, withAuth } from 'auth';
 import useUpload from 'hooks/file/useUpload';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
@@ -11,30 +11,32 @@ const BusinessListingsSkippersPage = () => {
   const { id } = useParams();
   const [editing, setEditing] = useState(undefined);
   const { onUpload, onDelete } = useUpload();
-  const { commons, crew } = useCrewListing(id, false);
+  const { commons, crew, mutate } = useCrewListing(id, false);
+
+  const save = (path, data) =>
+    api.put(path, data).then(() => {
+      setEditing(undefined);
+      return mutate();
+    });
 
   function onBioSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIO(id), { bio: value }).then(() => setEditing(undefined));
+    save(paths.businessSkipperBio(id), { bio: value });
   }
 
   function onLanguagesSubmit(value) {
-    ajaxService
-      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_LANGUAGES(id), { languages: value.map(val => ({ id: val.value })) })
-      .then(() => setEditing(undefined));
+    save(paths.businessSkipperLanguages(id), { languages: value.map(val => ({ id: val.value })) });
   }
 
   function onRegionSubmit(value) {
-    ajaxService
-      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_REGIONS(id), { regions: value.map(val => ({ id: val.value })) })
-      .then(() => setEditing(undefined));
+    save(paths.businessSkipperRegions(id), { regions: value.map(val => ({ id: val.value })) });
   }
 
   function onPhoneSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_PHONE(id), { phone: value }).then(() => setEditing(undefined));
+    save(paths.businessSkipperPhone(id), { phone: value });
   }
 
   function onBirthSubmit(value) {
-    ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_BIRTH(id), { birthday: value }).then(() => setEditing(undefined));
+    save(paths.businessSkipperBirth(id), { birthday: value });
   }
 
   if (!crew?.id) return null;

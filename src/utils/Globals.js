@@ -1,9 +1,4 @@
 const Globals = {
-
-  API_URL: '/api',
-  ADMIN_URL: '/api/admin',
-  AUTHENTICATION_URL: '/authentication',
-
   TOKEN_TYPE_BEARER: 'Bearer',
   GRANT_TYPE_PASSWORD: 'password',
   GRANT_TYPE_CLIENT_CREDENTIALS: 'client_credentials',

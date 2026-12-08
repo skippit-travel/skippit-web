@@ -1,7 +1,8 @@
 import { withAuth } from 'auth';
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import { useState } from 'react';
 import useUpload from 'hooks/file/useUpload';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import SettingsDef from 'utils/shapes/settings/SettingsDef';
@@ -18,55 +19,54 @@ type SetEditingDef = (editing: boolean) => void;
 
 const PersonalSettingsPage = () => {
   const [error, setError] = useState();
-  const [settings, setSettings] = useState<SettingsDef>({});
-  const [photo, setPhoto] = useState<ImageDef>();
+  const { data: settings = {}, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
+  const { data: photo, mutate: mutatePhoto } = useSWR<ImageDef | ''>(paths.settingsImage);
   const { onUpload, onDelete } = useUpload();
-
-  useEffect(() => {
-    ajaxService.get(Backend.SETTINGS_IMAGE).then(res => setPhoto(res.data));
-    ajaxService.get(Backend.SETTINGS_PERSONAL).then(res => setSettings(res.data));
-  }, []);
 
   function onUploadLocal(acceptedFiles: File[]) {
     onUpload({
       uploadType: UploadType.USER,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => setPhoto(res.data)));
+    }).forEach(p => p.then(res => mutatePhoto(res.data, { revalidate: false })));
   }
 
   function onDeleteLocal() {
     if (!photo) return;
-    onDelete(photo.id).then(() => setPhoto(undefined));
+    onDelete(photo.id).then(() => mutatePhoto('', { revalidate: false }));
   }
 
   function changeSuccess(setEditing: SetEditingDef) {
-    ajaxService.get(Backend.SETTINGS_PERSONAL).then(res => {
-      setSettings(res.data);
+    mutateSettings().then(() => {
       setError(undefined);
       setEditing(false);
     });
   }
 
   function putName(values: any, setEditing: SetEditingDef) {
-    ajaxService.put(Backend.SETTINGS_PERSONAL_NAME, values).then(() => changeSuccess(setEditing));
+    api.put(paths.settingsPersonalName, values).then(() => changeSuccess(setEditing));
   }
 
   function putEmail(values: any, setEditing: SetEditingDef) {
-    ajaxService
-      .put(Backend.SETTINGS_PERSONAL_EMAIL, values)
+    api
+      .put(paths.settingsPersonalEmail, values)
       .then(() => changeSuccess(setEditing))
       .catch(err => setError(err.response.status));
   }
 
   function putPassword(values: any, setEditing: SetEditingDef) {
-    ajaxService.put(Backend.SETTINGS_PERSONAL_PASSWORD, values).then(() => changeSuccess(setEditing));
+    api.put(paths.settingsPersonalPassword, values).then(() => changeSuccess(setEditing));
   }
 
   return (
     <LayoutDefault>
       <Breadcrumb />
       <div className={styles.container}>
-        <UploadPhoto value={photo?.small} placeholder={getUserPlaceholderImage().small} onUpload={onUploadLocal} onDelete={onDeleteLocal} />
+        <UploadPhoto
+          value={photo ? photo.small : undefined}
+          placeholder={getUserPlaceholderImage().small}
+          onUpload={onUploadLocal}
+          onDelete={onDeleteLocal}
+        />
         <EditName firstName={settings.firstName} lastName={settings.lastName} onSubmit={putName} />
         <EditEmail email={settings.email} error={error} onSubmit={putEmail} setError={setError} />
         <ChangePassword lastChanged={settings.passwordLastChanged} onSubmit={putPassword} />

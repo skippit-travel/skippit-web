@@ -1,11 +1,11 @@
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 
 export default function useCreateDraftSkipper() {
   const router = useRouter();
   return async () => {
-      const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS);
-      await router.push(ROUTES.LISTING_CREW_FIRST_STEP(res.data.id));
+    const res = await api.post(paths.businessSkippers);
+    await router.push(ROUTES.LISTING_CREW_FIRST_STEP(res.data.id));
   };
 }

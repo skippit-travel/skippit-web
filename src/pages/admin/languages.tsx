@@ -1,17 +1,14 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import useDraft from 'hooks/useDraft';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import LanguagesTable from 'components/cms/LanguagesTable';
 import { EmptyLanguageRow, LanguageTableRowDef } from 'utils/shapes/commons/LanguageDef';
 
 const LanguagesPage = () => {
-  const [languages, setLanguages] = useState<LanguageTableRowDef[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.CMS_LANGUAGES)
-      .then(res => setLanguages(res.data));
-  }, []);
+  const { data = [], mutate } = useSWR<LanguageTableRowDef[]>(paths.adminLanguages);
+  const [languages, setLanguages, resetDraft] = useDraft(data);
 
   function addRow() {
     setLanguages(state => [EmptyLanguageRow, ...state]);
@@ -21,8 +18,9 @@ const LanguagesPage = () => {
     const editedLanguages = languages
       .filter(area => area.edited)
       .map(({ edited, ...area }) => area);
-    ajaxService.put(Backend.CMS_LANGUAGES, editedLanguages)
-      .then(res => setLanguages(res.data));
+    api.put<LanguageTableRowDef[]>(paths.adminLanguages, editedLanguages)
+      .then(res => mutate(res.data, { revalidate: false }))
+      .then(resetDraft);
   }
 
   return (

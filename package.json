@@ -40,7 +40,8 @@
     "react-number-format": "^5.4.2",
     "react-phone-input-2": "^2.15.1",
     "react-table-6": "^6.11.0",
-    "sockjs-client": "^1.6.1"
+    "sockjs-client": "^1.6.1",
+    "swr": "2.5.1"
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "15.1.2",

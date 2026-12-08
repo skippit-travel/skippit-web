@@ -1,8 +1,8 @@
-import { useState, useEffect } from 'react';
+import useSWR, { mutate } from 'swr';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
@@ -10,32 +10,21 @@ import transformCompanyDetails from 'utils/transform/transform-company-details';
 export default function useCompanyForm(id) {
   const { t } = useI18n();
   const router = useRouter();
-  const [countries, setCountries] = useState([]);
-  const [company, setCompany] = useState(CompanyInitialValues);
+  const { data: countryData = [] } = useSWR(paths.commonsCountries);
+  const { data: companyData } = useSWR(id ? paths.company(id) : null);
+  const countries = countryData.map(country => ({ value: country.id, label: t(country.name) }));
+  const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
 
   const onSubmit = async values => {
     try {
-      !values.company.id
-        ? await ajaxService.post(Backend.COMPANIES, values.company)
-        : await ajaxService.put(Backend.COMPANIES, values.company);
+      if (values.company.id) await api.put(paths.companies, values.company);
+      else await api.post(paths.companies, values.company);
+      await mutate(paths.companies);
     } finally {
       router.push(ROUTES.SETTINGS_COMPANIES);
     }
   };
-
-  useEffect(() => {
-    if (id) {
-      ajaxService.get(Backend.COMPANIES, id)
-        .then(res => res.data && setCompany(transformCompanyDetails(res.data)))
-        .catch(() => {})
-    }
-  }, [id]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.COMMONS_COUNTRIES)
-      .then(res => res.data && setCountries(res.data.map(country => ({ value: country.id, label: t(country.name) }))));
-  }, [t]);
 
   return {
     countries,
@@ -43,5 +32,5 @@ export default function useCompanyForm(id) {
     onSubmit,
     onUploadLogo,
     onDeleteLogo,
-  }
+  };
 }

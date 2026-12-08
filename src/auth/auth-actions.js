@@ -1,7 +1,6 @@
 import AuthUtils from 'auth/AuthUtils';
 import Globals from 'utils/Globals';
-import { ajaxService, Backend } from 'actions';
-import backendClient from 'actions/backend-client';
+import api, { paths } from 'actions/api';
 
 // One refresh runs at a time; concurrent callers share its promise. It resolves with the new
 // access token, or null when no new token was obtained. A logout while it is in flight
@@ -22,7 +21,7 @@ export function refreshToken(shouldLoadId = true) {
   const settle = () => {
     if (AuthUtils.refreshPromise === promise) AuthUtils.refreshPromise = null;
   };
-  const promise = backendClient.post(Backend.AUTHENTICATION_REFRESH.url, data, { skipAuthRefresh: true })
+  const promise = api.post(paths.authRefresh, data, { skipAuthRefresh: true })
     .then(res => {
       settle();
       if (session !== AuthUtils.session) return null;
@@ -62,11 +61,11 @@ export async function getAccessToken() {
 }
 
 export function facebookLogin(data, context = 'login') {
-  return ajaxService.post(Backend.AUTHENTICATION_FACEBOOK, data, { params: context });
+  return api.post(`${paths.authFacebook}/${context}`, data);
 }
 export function twitterLogin(data, context = 'login') {
-  return ajaxService.post(Backend.AUTHENTICATION_TWITTER, data, { params: context });
+  return api.post(`${paths.authTwitter}/${context}`, data);
 }
 export function googleLogin(data, context = 'login') {
-  return ajaxService.post(Backend.AUTHENTICATION_GOOGLE, data, { params: context });
+  return api.post(`${paths.authGoogle}/${context}`, data);
 }

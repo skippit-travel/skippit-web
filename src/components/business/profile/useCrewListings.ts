@@ -1,46 +1,26 @@
+import useSWR from 'swr';
 import useI18n from 'i18n/useI18n';
-import { Backend, ajaxService } from 'actions';
+import api, { Page, paths } from 'actions/api';
 import Status from 'utils/vars/commons/Status';
-import { HttpResponseCode } from 'utils/vars/commons/http';
-import { useState, useEffect } from 'react';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformCrewListings } from 'utils/transform/transform-crew-listing';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 
-type ReturnProps = {
-  crews: SkipperTeaserDef[];
-  onChangeStatus: (id: number, status: Status) => Promise<void>;
-  onDelete: (id: number) => Promise<void>;
-};
-
-export default function useCrewListings(): ReturnProps {
+export default function useCrewListings() {
   const { t } = useI18n();
-  const [crews, setCrews] = useState<SkipperTeaserDef[]>([]);
-
-  useEffect(() => {
-    let mounted = true;
-    ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS).then(res => mounted && setCrews(transformCrewListings(res.data.content)));
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const { data, mutate } = useSWR<Page<unknown>>(paths.businessSkippers);
+  const crews: SkipperTeaserDef[] = transformCrewListings(data?.content ?? []);
 
   const onChangeStatus = async (id: number, status: Status) => {
-    await showConfirmationModal({
-      message: t(`useCrewListings.${status}.message`),
-    });
-    const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
-    if (res.status !== HttpResponseCode.OK) return;
-
-    setCrews(state => state.map(crew => (crew.id === id ? { ...crew, status } : crew)));
+    await showConfirmationModal({ message: t(`useCrewListings.${status}.message`) });
+    await api.put(paths.businessSkipperStatus(id), { status });
+    await mutate();
   };
 
   const onDelete = async (id: number) => {
-    await showConfirmationModal({
-      message: t('useCrewListings.delete.message'),
-    });
-    await ajaxService.delete(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id));
-    setCrews(state => state.filter(crew => crew.id !== id));
+    await showConfirmationModal({ message: t('useCrewListings.delete.message') });
+    await api.del(paths.businessSkipper(id));
+    await mutate();
   };
 
   return { crews, onChangeStatus, onDelete };

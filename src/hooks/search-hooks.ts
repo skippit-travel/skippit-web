@@ -3,15 +3,14 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { ParsedUrlQuery } from 'querystring';
-import Option from 'utils/types/option';
 import Product from 'utils/vars/Product';
 import SortBy from 'utils/vars/commons/SortBy';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import { paths } from 'actions/api';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { SearchFilters, SearchOptions } from 'utils/types/search';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
-import { useState, useEffect } from 'react';
 
 export function parseSearchFilters({ sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
   return {
@@ -33,31 +32,12 @@ export function useSearchFilters() {
 
 export function useSearchOptions(): SearchOptions {
   const { t } = useI18n();
-  const [locationOptions, setLocationOptions] = useState<Option[]>([]);
-  const [languageOptions, setLanguageOptions] = useState<Option[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.COMMONS_LOCATIONS).then(res =>
-      setLocationOptions(
-        res.data.map((loc: any) => ({
-          label: loc.name,
-          value: loc.code,
-        }))
-      )
-    );
-    ajaxService.get(Backend.COMMONS_LANGUAGES).then(res =>
-      setLanguageOptions(
-        res.data.map((lang: any) => ({
-          label: lang.description,
-          value: lang.code,
-        }))
-      )
-    );
-  }, [t]);
+  const { data: locations = [] } = useSWR<{ name: string; code: string }[]>(paths.commonsLocations);
+  const { data: languages = [] } = useSWR<{ description: string; code: string }[]>(paths.commonsLanguages);
 
   return {
-    locations: locationOptions,
-    languages: languageOptions,
+    locations: locations.map(location => ({ label: location.name, value: location.code })),
+    languages: languages.map(language => ({ label: language.description, value: language.code })),
     sortBy: Object.values(SortBy).map(sortBy => ({
       label: t(sortBy),
       value: sortBy,

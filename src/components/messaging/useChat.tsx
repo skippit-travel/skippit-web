@@ -1,7 +1,7 @@
 import SockJS from 'sockjs-client';
 import { Client } from '@stomp/stompjs';
 import AuthUtils from 'auth/AuthUtils';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import { getAccessToken } from 'auth/auth-actions';
 import { useAuthenticated, useIdToken } from 'auth';
 import { getPublicConfig } from 'utils/public-config';
@@ -51,7 +51,7 @@ function useChat(conversationId: number): ReturnProps {
   };
 
   async function fetchMessages(conversationId: number, cursor: number | null = null) {
-    const res = await ajaxService.get(Backend.CONVERSATIONS_MESSAGES(conversationId), { cursor });
+    const res = await api.get<{ content: unknown[]; last: boolean }>(paths.conversationMessages(conversationId), { cursor });
     const newMessages = transformMessages(res.data.content.reverse());
     setMessages((state: any) => [...newMessages, ...(!cursor ? [] : state)]);
     setPagination({
@@ -86,7 +86,7 @@ function useChat(conversationId: number): ReturnProps {
     if (!conversationId || !initialized || !loggedIn) return;
 
     async function markConversationRead() {
-      await ajaxService.put(Backend.CONVERSATIONS_READ(conversationId), null, { showLoading: false });
+      await api.put(paths.conversationRead(conversationId));
     }
 
     function subscribeToMessages(client: Client) {
