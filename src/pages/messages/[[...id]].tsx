@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import { useRouter } from 'next/router';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import MessagesPage from 'components/messaging/MessagesPage';

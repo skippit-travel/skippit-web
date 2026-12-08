@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
-import { Permission, checkPermissions, refreshToken, useAuthenticated } from 'auth';
+import Permission from 'auth/Permission';
+import { checkPermissions, refreshToken, useAuthenticated } from 'auth/auth-store';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { stepOrder, type ListingStep, type ListingSteps } from 'utils/helpers/listing/listing-types';
 

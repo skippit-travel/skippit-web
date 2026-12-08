@@ -1,5 +1,5 @@
 import useSWR from 'swr';
-import { useAuthenticated } from 'auth';
+import { useAuthenticated } from 'auth/auth-store';
 import { paths } from 'actions/paths';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 

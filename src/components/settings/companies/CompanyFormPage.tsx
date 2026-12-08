@@ -8,7 +8,7 @@ import Button from '@mui/material/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import useCompanyForm from 'components/settings/companies/useCompanyForm';
+import useCompanyForm from 'hooks/settings/useCompanyForm';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
 import { getCompanyDefaultTextGenerator, getCompanyTextGenerator, validateCompany } from 'utils/helpers/listing/company-helpers';
 import styles from 'components/settings/companies/CompanyFormPage.module.scss';

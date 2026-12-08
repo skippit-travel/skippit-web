@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useParams } from 'next/navigation';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import useUpload from 'hooks/file/useUpload';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import useCrewListing from 'components/business/profile/useCrewListing';
+import useCrewListing from 'hooks/listings/useCrewListing';
 import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
 import { transformCrewListingView } from 'utils/transform/transform-crew-listing';
 import type PhoneDef from 'utils/shapes/general/PhoneDef';

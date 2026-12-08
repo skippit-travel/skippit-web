@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import { withRedirectAuthenticated } from 'auth';
+import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
 import useRegister from 'hooks/auth/useRegister';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';

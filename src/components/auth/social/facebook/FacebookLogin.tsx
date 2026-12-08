@@ -1,4 +1,4 @@
-import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
+import useLoadFacebook from 'hooks/auth/useLoadFacebook';
 import Image from 'next/image';
 import styles from 'components/auth/social/social-components.module.scss';
 

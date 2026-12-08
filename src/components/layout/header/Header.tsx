@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Permission } from 'auth';
+import Permission from 'auth/Permission';
 import useI18n from 'i18n/useI18n';
-import useLogout from 'auth/useLogout';
+import useLogout from 'hooks/auth/useLogout';
 import ROUTES from 'utils/vars/routes';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';

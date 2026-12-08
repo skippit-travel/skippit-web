@@ -5,7 +5,7 @@ import { useState } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Button from '@mui/material/Button';
-import { withRedirectAuthenticated } from 'auth';
+import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { AuthForm, AuthFormActions, AuthFormPassword } from 'components/auth/auth-components';

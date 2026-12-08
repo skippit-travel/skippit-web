@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Card from 'components/general/Card';

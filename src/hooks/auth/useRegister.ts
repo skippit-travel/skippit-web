@@ -8,7 +8,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { trackLoading } from 'components/general/loading/loading-store';
-import useSocialAuth from 'components/auth/social/useSocialAuth';
+import useSocialAuth from 'hooks/auth/useSocialAuth';
 import useCreateDraftSkipper from 'hooks/listings/useCreateDraftSkipper';
 import type { RegisterValues } from 'components/auth/register/RegisterForm';
 

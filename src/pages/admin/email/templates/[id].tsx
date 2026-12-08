@@ -1,7 +1,8 @@
 import dynamic from 'next/dynamic';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import useEmailTemplateForm from 'components/cms/email/useEmailTemplateForm';
+import useEmailTemplateForm from 'hooks/cms/useEmailTemplateForm';
 
 const EmailTemplateForm = dynamic(import('components/cms/email/EmailTemplateForm'), { ssr: false });
 

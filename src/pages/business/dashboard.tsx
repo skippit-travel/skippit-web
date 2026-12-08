@@ -1,4 +1,5 @@
-import {Permission, withAuth} from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import useI18n from 'i18n/useI18n';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from '@mui/material/Typography';

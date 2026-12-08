@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form, type FormikErrors } from 'formik';
 import ROUTES from 'utils/vars/routes';

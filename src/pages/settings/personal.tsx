@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import useSWR from 'swr';
 import { useState } from 'react';
 import useUpload from 'hooks/file/useUpload';

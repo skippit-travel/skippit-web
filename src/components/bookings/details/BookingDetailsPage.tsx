@@ -1,4 +1,4 @@
-import { useIdToken } from 'auth';
+import { useIdToken } from 'auth/auth-store';
 import type BookingDef from 'utils/shapes/BookingDef';
 import useSWR from 'swr';
 import { useParams } from 'next/navigation';

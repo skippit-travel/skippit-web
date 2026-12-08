@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useState, ReactNode } from 'react';
 import type { NestedRecord } from 'utils/object-utils';
-import type { DraftSaveOptions } from 'components/layout/listing/useListing';
+import type { DraftSaveOptions } from 'hooks/listings/useListing';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import ListingNav from 'components/layout/listing/ListingNav';
 import type { ListingStep, ListingSteps } from 'utils/helpers/listing/listing-types';
