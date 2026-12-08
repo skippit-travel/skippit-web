@@ -6,7 +6,9 @@ import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
-import useSearchYachts from 'components/public/search/useSearchYachts';
+import { Backend } from 'actions';
+import { transformYachtTeaser } from 'utils/transform/transform-yacht';
+import useSearchResults from 'components/public/search/useSearchResults';
 
 const SearchYachtsPage = () => {
   const { t } = useI18n();
@@ -16,7 +18,7 @@ const SearchYachtsPage = () => {
     to: params.get('to') ?? undefined,
     guests: params.get('guests') ?? undefined,
   };
-  const { results, pagination, loadMore } = useSearchYachts();
+  const { results, pagination, loadMore } = useSearchResults(Backend.SEARCH_YACHTS, transformYachtTeaser);
   return (
     <SearchLayout product={Product.YACHT}>
       {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}

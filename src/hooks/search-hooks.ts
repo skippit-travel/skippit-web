@@ -2,6 +2,7 @@ import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
+import { ParsedUrlQuery } from 'querystring';
 import Option from 'utils/types/option';
 import Product from 'utils/vars/Product';
 import SortBy from 'utils/vars/commons/SortBy';
@@ -12,8 +13,7 @@ import { SearchFilters, SearchOptions } from 'utils/types/search';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import { useState, useEffect } from 'react';
 
-export function useSearchFilters(): SearchFilters {
-  const { sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo } = useRouter().query;
+export function parseSearchFilters({ sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
   return {
     sort,
     from,
@@ -25,6 +25,10 @@ export function useSearchFilters(): SearchFilters {
     priceFrom,
     priceTo,
   };
+}
+
+export function useSearchFilters() {
+  return parseSearchFilters(useRouter().query);
 }
 
 export function useSearchOptions(): SearchOptions {

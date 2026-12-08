@@ -4,8 +4,8 @@ import Tabs from '@mui/material/Tabs';
 import { SearchOptions } from 'utils/types/search';
 import Typography from 'components/general/typography/Typography';
 import TripPlannerWidget from 'components/public/search/TripPlannerWidget';
-import SearchYachtsWidget from 'components/public/search/SearchYachtsWidget';
-import SearchSkipperWidget from 'components/public/search/SearchSkipperWidget';
+import Product from 'utils/vars/Product';
+import SearchProductWidget from 'components/public/search/SearchProductWidget';
 import styles from 'components/public/search/SearchWidget.module.scss';
 
 type Props = {
@@ -32,8 +32,8 @@ const SearchWidget = ({ options, className }: Props) => {
           <Tab value={2} label="Planner" className={styles.tab}></Tab>
         </Tabs>
         <div className={styles.content}>
-          {tab === 0 && <SearchSkipperWidget options={options} />}
-          {tab === 1 && <SearchYachtsWidget options={options} />}
+          {tab === 0 && <SearchProductWidget product={Product.SKIPPER} options={options} />}
+          {tab === 1 && <SearchProductWidget product={Product.YACHT} options={options} />}
           {tab === 2 && <TripPlannerWidget />}
         </div>
       </div>

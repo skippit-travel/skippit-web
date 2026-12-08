@@ -9,16 +9,17 @@ import { SearchButton } from 'components/general/button';
 import BorderSpacer from 'components/general/BorderSpacer';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
-import styles from 'components/public/search/SearchSkipperWidget.module.scss';
+import styles from 'components/public/search/SearchProductWidget.module.scss';
 
 type Props = {
+  product: Product;
   options: SearchOptions;
 };
 
-const SearchSkipperWidget = ({ options }: Props) => {
+const SearchProductWidget = ({ product, options }: Props) => {
   const { t } = useI18n();
   const filters = useSearchFilters();
-  const onSearch = useSearch(Product.SKIPPER);
+  const onSearch = useSearch(product);
 
   const formikRef = useRef(null);
   const locationRef = useRef<HTMLInputElement>(null);
@@ -157,4 +158,4 @@ const SearchSkipperWidget = ({ options }: Props) => {
   );
 };
 
-export default SearchSkipperWidget;
+export default SearchProductWidget;
