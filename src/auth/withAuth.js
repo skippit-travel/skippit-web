@@ -34,11 +34,12 @@ function withAuth(AuthComponent, permissions = []) {
     }, [initialized, isAuthenticated, isAuthorized, router]);
 
     useEffect(() => {
+      if (!initialized) return;
       AuthUtils.setPrivatePath(true);
       return () => {
         AuthUtils.setPrivatePath(false);
       }
-    }, []);
+    }, [initialized]);
 
     if (!initialized || !isAuthenticated || !isAuthorized || redirecting.current) return null;
     return (
