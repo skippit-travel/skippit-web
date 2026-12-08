@@ -1,7 +1,6 @@
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
-import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
 import CrudTable from 'components/cms/table/crud-table';
 import LayoutCms from 'components/layout/cms/layout-cms';
@@ -16,24 +15,18 @@ const isChanged = (newRow: RegionDef, oldRow: RegionDef) =>
   translationsChanged(newRow.nameTranslations, oldRow.nameTranslations);
 
 const AdminRegionsPage = () => {
-  const { data: countryPage } = useSWR<Page<CountryDef>>(paths.adminCountries);
-  const { data, mutate } = useSWR<Page<RegionDef>>(paths.adminRegions);
-  const countries = (countryPage?.content ?? []).toSorted((a, b) => a.name.localeCompare(b.name));
+  const { data: allCountries = [] } = useSWR<CountryDef[]>(paths.adminCountries);
+  const countries = allCountries.toSorted((a, b) => a.name.localeCompare(b.name));
   const columns = useRegionTableColumns(countries);
 
   return (
     <LayoutCms>
       <CrudTable
-        rows={data?.content ?? []}
+        path={paths.adminRegions}
         columns={columns}
         emptyRow={getEmptyRegion()}
         isChanged={isChanged}
-        create={row =>
-          api.post<RegionDef>(paths.adminRegions, { ...row, country: row.country.id ? row.country : null }).then(res => res.data)
-        }
-        update={row => api.put<RegionDef>(paths.adminRegions, row).then(res => res.data)}
-        remove={id => api.del(paths.adminRegion(id))}
-        onChange={mutate}
+        toBody={row => ({ ...row, country: row.country.id ? row.country : null })}
       />
     </LayoutCms>
   );

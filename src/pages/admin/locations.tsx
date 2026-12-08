@@ -1,7 +1,6 @@
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
-import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
 import CrudTable from 'components/cms/table/crud-table';
 import LayoutCms from 'components/layout/cms/layout-cms';
@@ -19,29 +18,22 @@ const isChanged = (newRow: LocationDef, oldRow: LocationDef) =>
 
 const AdminLocationsPage = () => {
   const { data: nssLocations = [] } = useSWR<NssLocationDef[]>(paths.adminNausysLocations);
-  const { data: regionPage } = useSWR<Page<RegionDef>>(paths.adminRegions);
-  const { data, mutate } = useSWR<Page<LocationDef>>(paths.adminLocations);
-  const columns = useLocationTableColumns(regionPage?.content ?? [], nssLocations);
+  const { data: regions = [] } = useSWR<RegionDef[]>(paths.adminRegions);
+  const columns = useLocationTableColumns(regions, nssLocations);
 
   return (
     <LayoutCms>
       <CrudTable
-        rows={(data?.content ?? []).map(transformLocation)}
+        path={paths.adminLocations}
         columns={columns}
         emptyRow={getEmptyLocation()}
         isChanged={isChanged}
-        create={row =>
-          api
-            .post<LocationDef>(paths.adminLocations, {
-              ...row,
-              region: row.region.id ? row.region : null,
-              nausysLocationMapping: row.nausysLocationMapping.externalLocationId ? row.nausysLocationMapping : null,
-            })
-            .then(res => transformLocation(res.data))
-        }
-        update={row => api.put<LocationDef>(paths.adminLocation(row.id), row).then(res => transformLocation(res.data))}
-        remove={id => api.del(paths.adminLocation(id))}
-        onChange={mutate}
+        toRow={transformLocation}
+        toBody={row => ({
+          ...row,
+          region: row.region.id ? row.region : null,
+          nausysLocationMapping: row.nausysLocationMapping.externalLocationId ? row.nausysLocationMapping : null,
+        })}
       />
     </LayoutCms>
   );

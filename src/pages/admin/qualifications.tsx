@@ -4,7 +4,7 @@ import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
 import LayoutCms from 'components/layout/cms/layout-cms';
 import statusColumn from 'components/cms/table/status-column';
-import BatchEditTable from 'components/cms/table/batch-edit-table';
+import CrudTable from 'components/cms/table/crud-table';
 import { QualificationTypeOptions } from 'utils/vars/commons/qualification-type';
 
 const columns: GridColDef[] = [
@@ -17,7 +17,7 @@ const columns: GridColDef[] = [
 
 const AdminQualificationsPage = () => (
   <LayoutCms>
-    <BatchEditTable path={paths.adminQualifications} columns={columns} newRow={{ title: '', country: '' }} />
+    <CrudTable path={paths.adminQualifications} columns={columns} emptyRow={{ title: '', country: '' }} />
   </LayoutCms>
 );
 

@@ -1,7 +1,5 @@
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
-import useSWR from 'swr';
-import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
 import CrudTable from 'components/cms/table/crud-table';
 import LayoutCms from 'components/layout/cms/layout-cms';
@@ -16,20 +14,15 @@ const isChanged = (newRow: CountryDef, oldRow: CountryDef) =>
   translationsChanged(newRow.nameTranslations, oldRow.nameTranslations);
 
 const AdminCountriesPage = () => {
-  const { data, mutate } = useSWR<Page<CountryDef>>(paths.adminCountries);
   const columns = useCountryTableColumns();
 
   return (
     <LayoutCms>
       <CrudTable
-        rows={data?.content ?? []}
+        path={paths.adminCountries}
         columns={columns}
         emptyRow={getEmptyCountry()}
         isChanged={isChanged}
-        create={row => api.post<CountryDef>(paths.adminCountries, row).then(res => res.data)}
-        update={row => api.put<CountryDef>(paths.adminCountries, row).then(res => res.data)}
-        remove={id => api.del(paths.adminCountry(id))}
-        onChange={mutate}
       />
     </LayoutCms>
   );

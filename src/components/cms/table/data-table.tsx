@@ -77,6 +77,7 @@ const DataTable = <R extends GridValidRowModel>({
       }}
       editMode={editMode}
       rowModesModel={rowModesModel}
+      onRowModesModelChange={setRowModesModel}
     />
   );
 };
