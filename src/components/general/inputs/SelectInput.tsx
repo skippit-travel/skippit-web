@@ -9,11 +9,13 @@ import { SelectChangeEvent as MuiSelectChangeEvent } from '@mui/material';
 import useI18n from 'i18n/useI18n';
 import styles from 'components/general/inputs/SelectInput.module.scss';
 
-type Props = Omit<SelectProps<string | number | any[]>, 'error'> & {
+type OptionValue = string | number;
+type SelectValue = OptionValue | OptionValue[];
+export type SelectOption = { value: OptionValue; label: string };
+
+type Props = Omit<SelectProps<SelectValue>, 'error'> & {
   placeholder?: string;
-  options: any[];
-  labelProp?: string;
-  valueProp?: string;
+  options: SelectOption[];
   error?: string;
   displayEmpty?: boolean;
   multiple?: boolean;
@@ -30,8 +32,6 @@ const SelectInput = ({
   label,
   options,
   placeholder,
-  labelProp = 'label',
-  valueProp = 'value',
   value,
   error = '',
   onBlur = () => {},
@@ -43,12 +43,12 @@ const SelectInput = ({
   className = '',
 }: Props) => {
   const { t } = useI18n();
-  const allValues = options.map(option => option[valueProp]);
+  const allValues = options.map(option => option.value);
   const isAllSelected = Array.isArray(value) && value.length === options.length;
-  const shownOptions = allOption ? [{ [valueProp]: ALL, [labelProp]: t('options.all') }, ...options] : options;
-  const isChecked = (optionValue: unknown) => (optionValue === ALL ? isAllSelected : Array.isArray(value) && value.includes(optionValue));
+  const shownOptions = allOption ? [{ value: ALL, label: t('options.all') }, ...options] : options;
+  const isChecked = (optionValue: OptionValue) => (optionValue === ALL ? isAllSelected : Array.isArray(value) && value.includes(optionValue));
 
-  const handleChange: SelectProps<string | number | any[]>['onChange'] = (event, child) => {
+  const handleChange: SelectProps<SelectValue>['onChange'] = (event, child) => {
     const selected = event.target.value;
     if (allOption && Array.isArray(selected) && selected.includes(ALL)) {
       event.target.value = isAllSelected ? [] : allValues;
@@ -77,15 +77,16 @@ const SelectInput = ({
           !multiple && !allOption
             ? undefined
             : selected => {
-                if ((selected as any[]).length === 0 && placeholder) {
+                const selectedValues = Array.isArray(selected) ? selected : [selected];
+                if (selectedValues.length === 0 && placeholder) {
                   return <em className={styles.placeholder}>{placeholder}</em>;
                 }
                 return (
                   <div className={styles.selected}>
-                    {(selected as any[]).map((selectValue: any) => (
+                    {selectedValues.map(selectValue => (
                       <Chip
                         key={selectValue}
-                        label={options.filter(opt => opt[valueProp] === selectValue)?.[0]?.[labelProp]}
+                        label={options.find(opt => opt.value === selectValue)?.label}
                         variant="outlined"
                       />
                     ))}
@@ -95,9 +96,9 @@ const SelectInput = ({
         }
       >
         {shownOptions.map(option => (
-          <MenuItem key={option[valueProp]} value={option[valueProp]}>
-            {(multiple || allOption) && <Checkbox checked={isChecked(option[valueProp])} />}
-            {option[labelProp]}
+          <MenuItem key={option.value} value={option.value}>
+            {(multiple || allOption) && <Checkbox checked={isChecked(option.value)} />}
+            {option.label}
           </MenuItem>
         ))}
       </Select>
@@ -108,4 +109,4 @@ const SelectInput = ({
 
 export default SelectInput;
 
-export type SelectChangeEvent = MuiSelectChangeEvent<string | number | any[]>;
+export type SelectChangeEvent = MuiSelectChangeEvent<SelectValue>;

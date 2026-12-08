@@ -3,10 +3,10 @@ import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Close';
 import DeleteIcon from '@mui/icons-material/DeleteOutlined';
-import { GridActionsCellItem, type GridColDef, GridRowId, GridRowModes, GridRowModesModel } from '@mui/x-data-grid';
+import { GridActionsCellItem, type GridColDef, GridRowId, GridRowModes, GridRowModesModel, useGridApiRef } from '@mui/x-data-grid';
 
 type Props = {
-  apiRef: any,
+  apiRef: ReturnType<typeof useGridApiRef>,
   columns: GridColDef[],
   rowModesModel: GridRowModesModel,
   onDeleteRow?: (id: GridRowId) => Promise<void>,

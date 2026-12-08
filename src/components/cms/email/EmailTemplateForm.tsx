@@ -1,6 +1,6 @@
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikHelpers } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
@@ -20,15 +20,18 @@ import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
 import 'ace-builds/src-noconflict/ext-language_tools';
 
+type SetFieldValue = FormikHelpers<EmailTemplateFormDef>['setFieldValue'];
+type TemplateErrors = { event?: string; translations?: string | Record<string, { subject: string }> };
+
 function validate(values: EmailTemplateFormDef) {
-  const errors: any = {};
+  const errors: TemplateErrors = {};
   if (values.event === '') {
     errors.event = 'Please select an Event';
   }
   if (!values.translations.en) {
     errors.translations = 'English translation is mandatory';
   } else {
-    const translations: any = {};
+    const translations: Record<string, { subject: string }> = {};
     Object.entries(values?.translations ?? {})
       .forEach(([key, value]) => {
         if (value.subject === '') {
@@ -53,7 +56,7 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
   const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
   const [addOpen, setAddOpen] = useState(false);
 
-  const deleteLang = (values: EmailTemplateFormDef, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
+  const deleteLang = (values: EmailTemplateFormDef, setFieldValue: SetFieldValue) => () => {
     const isLast = Object.keys(values?.translations ?? {}).length === 1;
     if (isLast) {
       setFieldValue('translations.en', EmptyTranslation);
@@ -66,7 +69,7 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
     }
   };
 
-  const addLang = (locale: any, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
+  const addLang = (locale: string, setFieldValue: SetFieldValue) => () => {
     setAddOpen(false);
     setFieldValue(`translations.${locale}`, EmptyTranslation);
   };

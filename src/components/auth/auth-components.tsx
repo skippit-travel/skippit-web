@@ -9,13 +9,14 @@ type AuthFormCheckboxProps = ComponentProps<typeof CheckboxField> & {
   label: ReactElement;
 };
 type AuthFormTextFieldProps = ComponentProps<typeof TextField>;
+type DivProps = ComponentProps<'div'>;
 
-export const AuthForm = (props: any) => <Form {...props} className={`${styles.form} ${props.className ?? ''}`} />
+export const AuthForm = (props: ComponentProps<typeof Form>) => <Form {...props} className={`${styles.form} ${props.className ?? ''}`} />
 export const AuthFormTextField = (props: AuthFormTextFieldProps) => <TextField {...props} className={styles.textField} />
 export const AuthFormPassword = (props: AuthFormTextFieldProps) => <TextField type="password" {...props} className={styles.password} />
 export const AuthFormCheckbox = (props: AuthFormCheckboxProps) => <CheckboxField {...props} className={styles.checkbox}/>
-export const AuthFormActions = (props: any) => <div {...props} className={`${styles.actions} ${props.className ?? ''}`} />
-export const AuthFormActionsLinks = (props: any) => <div {...props} className={`${styles.links} ${props.className ?? ''}`} />
+export const AuthFormActions = (props: DivProps) => <div {...props} className={`${styles.actions} ${props.className ?? ''}`} />
+export const AuthFormActionsLinks = (props: DivProps) => <div {...props} className={`${styles.links} ${props.className ?? ''}`} />
 export const AuthFormErrors = ({ errors }: { errors?: string[] }) => (
   <>
     {

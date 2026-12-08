@@ -1,6 +1,6 @@
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikErrors } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import PayoutType from 'utils/vars/PayoutType';
 import Link from 'next/link';
@@ -20,8 +20,10 @@ const InitialData = {
   ibanConfirm: '',
 };
 
+export type BankAccountValues = typeof InitialData;
+
 type Props = {
-  onSubmit: (values: any) => void;
+  onSubmit: (values: BankAccountValues) => void;
 };
 
 const AddBankAccount = ({ onSubmit }: Props) => {
@@ -88,8 +90,8 @@ const AddBankAccount = ({ onSubmit }: Props) => {
   );
 }
 
-function validate(values: any) {
-  const errors: any = {};
+function validate(values: BankAccountValues) {
+  const errors: FormikErrors<BankAccountValues> = {};
 
   if (!values.holderName || values.holderName === '') {
     errors.holderName = 'Holder name is required';

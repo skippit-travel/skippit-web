@@ -1,13 +1,14 @@
 import Button from '@mui/material/Button';
 import Menu from '@mui/material/Menu';
+import type { SxProps, Theme } from '@mui/material/styles';
 import { useState, MouseEvent, ReactNode } from 'react';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 
 type Props = {
   endIcon?: ReactNode;
   buttonChildren: ReactNode;
-  buttonSx?: any;
-  menuSx?: any;
+  buttonSx?: SxProps<Theme>;
+  menuSx?: SxProps<Theme>;
   children: ReactNode;
 };
 

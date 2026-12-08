@@ -3,6 +3,7 @@ import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import { useState, MouseEvent } from 'react';
 import Typography from '@mui/material/Typography';
+import type { IdentityCardValues } from 'utils/helpers/listing/crew-helpers';
 import CrewListingIdentityCardImageField from 'components/business/profile/CrewListingIdentityCardImageField';
 import styles from 'components/business/profile/CrewListingIdentityCardModal.module.scss';
 
@@ -12,9 +13,9 @@ type Props = {
     front?: string;
     back?: string;
   };
-  updateErrors: (errors: any) => void;
+  updateErrors: (errors: { front?: string; back?: string }) => void;
   handleClose: () => void;
-  onSubmit: (values: any) => void;
+  onSubmit: (values: IdentityCardValues) => void;
 };
 
 const CrewListingIdentityCardModal = ({ isOpen, errors, updateErrors, handleClose, onSubmit }: Props) => {

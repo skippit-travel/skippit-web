@@ -1,23 +1,25 @@
 import { useState } from 'react';
 import Head from 'next/head';
 import useI18n from 'i18n/useI18n';
-import api from 'actions/api';
+import type { FormikErrors } from 'formik';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import Alert from '@mui/material/Alert';
 import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
-import LaunchNewsletterFormBusiness from 'components/public/newsletter/LaunchNewsletterFormBusiness';
+import LaunchNewsletterFormBusiness, { type LaunchNewsletterValues } from 'components/public/newsletter/LaunchNewsletterFormBusiness';
 import styles from 'pages/newsletter/launch/LaunchNewsletterBusinessPage.module.scss';
 
 const LaunchNewsletterBusinessPage = () => {
   const { t } = useI18n();
-  const [error, setError] = useState(null);
+  const [error, setError] = useState<number>();
   const [success, setSuccess] = useState(false);
 
-  const onSubmit = async (values: any) => {
+  const onSubmit = async (values: LaunchNewsletterValues) => {
     try {
       await api.post(paths.newsletter, values);
       setSuccess(true);
-    } catch (err: any) {
+    } catch (err) {
+      if (!isAxiosError(err) || !err.response) throw err;
       setError(err.response.status);
     }
   };
@@ -47,8 +49,8 @@ const LaunchNewsletterBusinessPage = () => {
   );
 };
 
-const validate = (values: any) => {
-  const errors: any = {};
+const validate = (values: LaunchNewsletterValues) => {
+  const errors: FormikErrors<LaunchNewsletterValues> = {};
 
   if (!values.accountTypes.length) {
     errors.accountTypes = "Please choose at least one account type!";

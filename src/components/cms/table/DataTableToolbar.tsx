@@ -1,13 +1,21 @@
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
-import { GridRowModes, GridRowModesModel, GridSlotProps, GridToolbarContainer, GridToolbarQuickFilter, useGridApiContext } from '@mui/x-data-grid';
+import {
+  GridRowModes,
+  GridRowModesModel,
+  GridSlotProps,
+  GridToolbarContainer,
+  GridToolbarQuickFilter,
+  GridValidRowModel,
+  useGridApiContext,
+} from '@mui/x-data-grid';
 import styles from 'components/cms/table/DataTableToolbar.module.scss';
 
 export type ToolbarAction = { label: string; onClick: () => void };
 
 declare module '@mui/x-data-grid' {
   interface ToolbarPropsOverrides {
-    emptyRow: any;
+    emptyRow?: Partial<GridValidRowModel>;
     actions?: ToolbarAction[];
     setRowModesModel: (
       newModel: (oldModel: GridRowModesModel) => GridRowModesModel,

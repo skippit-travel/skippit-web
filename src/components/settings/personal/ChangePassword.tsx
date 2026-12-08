@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikErrors } from 'formik';
 import TextField from 'components/general/fields/TextField';
 import Button from '@mui/material/Button';
 import LinkButton from 'components/general/button/LinkButton';
 import settingsStyles from 'components/settings/personal/settings-components.module.scss';
 import styles from 'components/settings/personal/ChangePassword.module.scss';
 
-function validate(values: any) {
-  const errors: any = {};
+export type PasswordValues = { passwordOld: string; passwordNew: string; passwordRepeat: string };
+
+function validate(values: PasswordValues) {
+  const errors: FormikErrors<PasswordValues> = {};
   if (!values.passwordOld) errors.passwordOld = 'Enter old password!';
   if (!values.passwordNew) errors.passwordNew = 'Enter new password!';
   else if (values.passwordNew.length < 8) errors.passwordNew = 'Password should be at least 8 characters';
@@ -21,7 +23,7 @@ function validate(values: any) {
 
 type Props = {
   lastChanged?: string;
-  onSubmit: (values: any, setEditing: (editing: boolean) => void) => void;
+  onSubmit: (values: PasswordValues, setEditing: (editing: boolean) => void) => void;
 };
 
 const ChangePassword = ({ lastChanged = '', onSubmit }: Props) => {

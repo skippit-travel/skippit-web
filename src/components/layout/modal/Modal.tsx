@@ -1,10 +1,10 @@
-import { ReactElement } from 'react';
+import { ReactElement, Ref } from 'react';
 import Fade from '@mui/material/Fade';
 import Dialog, { DialogProps } from '@mui/material/Dialog';
 import { TransitionProps } from '@mui/material/transitions';
 
 type CustomTransitionProps = TransitionProps & {
-  ref?: ((node: any) => void) | null;
+  ref?: Ref<HTMLElement>;
   children: ReactElement;
 };
 

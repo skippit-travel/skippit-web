@@ -1,6 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
+import type CompanyDef from 'utils/shapes/general/CompanyDef';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Button from '@mui/material/Button';
@@ -62,10 +63,9 @@ const CompanyFormPage = () => {
   );
 };
 
-const validate = (values: any) => {
+const validate = (values: { company: CompanyDef }) => {
   const errors = validateCompany(values.company);
-  if (Object.keys(errors).length) return { company: validateCompany(values.company) };
-  return {};
+  return Object.keys(errors).length ? { company: errors } : {};
 };
 
 export default CompanyFormPage;

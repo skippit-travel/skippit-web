@@ -2,7 +2,16 @@ import { useState } from 'react';
 import type { ToolbarAction } from 'components/cms/table/DataTableToolbar';
 import useActionsColumn from 'components/cms/table/useActionsColumn';
 import DataTableToolbar from 'components/cms/table/DataTableToolbar';
-import { DataGrid, GridColDef, GridRowModel, GridEditMode, GridRowId, useGridApiRef, GridRowModesModel } from '@mui/x-data-grid';
+import {
+  DataGrid,
+  GridColDef,
+  GridEditMode,
+  GridInitialState,
+  GridRowId,
+  GridRowModesModel,
+  GridValidRowModel,
+  useGridApiRef,
+} from '@mui/x-data-grid';
 
 const INITIAL_STATE = {
   pagination: {
@@ -14,7 +23,7 @@ const INITIAL_STATE = {
 
 const PAGE_SIZE_OPTIONS = [5, 10, 15, 20];
 
-const DataTable = ({
+const DataTable = <R extends GridValidRowModel>({
   rows,
   columns,
   initialState,
@@ -27,14 +36,14 @@ const DataTable = ({
   showActionsColumn = false,
   showCheckboxSelection = false,
 }: {
-  rows: any[];
-  columns: GridColDef<(typeof rows)[number]>[];
-  initialState?: any;
+  rows: R[];
+  columns: GridColDef<R>[];
+  initialState?: GridInitialState;
   pageSizeOptions?: number[];
-  processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel | Promise<GridRowModel>;
+  processRowUpdate?: (newRow: R, oldRow: R) => R | Promise<R>;
   editMode?: GridEditMode;
   onDeleteRow?: (id: GridRowId) => Promise<void>;
-  emptyRow?: any;
+  emptyRow?: Partial<R>;
   actions?: ToolbarAction[];
   showActionsColumn?: boolean;
   showCheckboxSelection?: boolean;
@@ -47,7 +56,7 @@ const DataTable = ({
       apiRef={apiRef}
       rows={rows}
       columns={_columns}
-      initialState={{ ...INITIAL_STATE, ...(initialState ?? {}) }}
+      initialState={{ ...INITIAL_STATE, ...initialState }}
       pageSizeOptions={pageSizeOptions}
       checkboxSelection={showCheckboxSelection}
       disableColumnFilter
