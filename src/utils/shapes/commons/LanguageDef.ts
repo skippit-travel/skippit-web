@@ -1,15 +1,5 @@
 import Status from 'utils/vars/commons/Status';
 
-const EmptyLanguage: LanguageDef = {
-  id: '',
-  status: Status.ACTIVE,
-  code: '',
-  iso: '',
-  descr: '',
-  label: '',
-  description: '',
-};
-
 type LanguageDef  = {
   id: '' | number,
   status: Status
@@ -18,15 +8,6 @@ type LanguageDef  = {
   descr?: string,
   label?: string,
   description?: string,
-};
-
-export type LanguageTableRowDef = LanguageDef & {
-  edited?: boolean;
-};
-
-export const EmptyLanguageRow: LanguageTableRowDef = {
-  ...EmptyLanguage,
-  edited: true,
 };
 
 export default LanguageDef;

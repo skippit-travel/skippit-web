@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { ToolbarAction } from 'components/cms/table/DataTableToolbar';
 import useActionsColumn from 'components/cms/table/useActionsColumn';
 import DataTableToolbar from 'components/cms/table/DataTableToolbar';
 import { DataGrid, GridColDef, GridRowModel, GridEditMode, GridRowId, useGridApiRef, GridRowModesModel } from '@mui/x-data-grid';
@@ -22,6 +23,7 @@ const DataTable = ({
   editMode,
   onDeleteRow,
   emptyRow,
+  actions,
   showActionsColumn = false,
   showCheckboxSelection = false,
 }: {
@@ -29,10 +31,11 @@ const DataTable = ({
   columns: GridColDef<(typeof rows)[number]>[];
   initialState?: any;
   pageSizeOptions?: number[];
-  processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel;
+  processRowUpdate?: (newRow: GridRowModel, oldRow: GridRowModel) => GridRowModel | Promise<GridRowModel>;
   editMode?: GridEditMode;
-  onDeleteRow: (id: GridRowId) => Promise<void>;
+  onDeleteRow?: (id: GridRowId) => Promise<void>;
   emptyRow?: any;
+  actions?: ToolbarAction[];
   showActionsColumn?: boolean;
   showCheckboxSelection?: boolean;
 }) => {
@@ -56,6 +59,7 @@ const DataTable = ({
       slotProps={{
         toolbar: {
           emptyRow,
+          actions,
           setRowModesModel,
         },
       }}
