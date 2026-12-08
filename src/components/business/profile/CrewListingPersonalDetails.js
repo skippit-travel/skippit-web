@@ -1,21 +1,22 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { getMaxAllowedBirth } from 'utils/date';
-import { useFormikContext, getIn } from 'formik';
+import { useFormikContext } from 'formik';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
-import { TextField, PhoneField, DatePickerField, SelectField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import PhoneField from 'components/general/fields/PhoneField';
+import DatePickerField from 'components/general/fields/DatePickerField';
+import SelectField from 'components/general/fields/SelectField';
 import styles from 'components/business/profile/CrewListingPersonalDetails.module.css';
 
 const CrewListingPersonalDetails = ({ languagesOptions }) => {
   const { t } = useI18n();
-  const { values, errors, touched, setFieldValue } = useFormikContext();
+  const { values } = useFormikContext();
 
   let displayName = '';
   if (values.firstName) displayName += `${values.firstName}`;
   if (values.lastName) displayName += ` ${values.lastName.slice(0, 1)}.`;
-
-  const phoneError = getIn(touched, 'phone') && getIn(errors, 'phone');
 
   return (
     <>
@@ -26,16 +27,16 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
             name="firstName"
             placeholder={t('listing.crew.personal.first.name')}
             variant="outlined"
-            minLength={2}
-            maxLength={50}
+           
+           
             className={styles.textField}
           />
           <TextField
             name="lastName"
             placeholder={t('listing.crew.personal.last.name')}
             variant="outlined"
-            minLength={2}
-            maxLength={50}
+           
+           
             className={styles.textField}
           />
         </div>
@@ -49,24 +50,11 @@ const CrewListingPersonalDetails = ({ languagesOptions }) => {
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.personal.dob.title')} description={t('listing.crew.personal.dob.description')} />
-        <DatePickerField name="birthday" clearable autoOk openTo="year" maxDate={getMaxAllowedBirth()} />
+        <DatePickerField name="birthday" openTo="year" maxDate={getMaxAllowedBirth()} />
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.personal.phone.title')} description={t('listing.crew.personal.phone.description')} />
-        <PhoneField
-          name="phone.value"
-          variant="outlined"
-          onChange={(value, country) => {
-            setFieldValue('phone', {
-              country,
-              dialCode: country.dialCode,
-              rawValue: value.slice(country.dialCode.length),
-              value,
-            });
-          }}
-          error={phoneError}
-          isValid={() => !phoneError}
-        />
+        <PhoneField name="phone" />
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.personal.language.title')} description={t('listing.crew.personal.language.description')} />

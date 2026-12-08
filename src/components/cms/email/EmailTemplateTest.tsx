@@ -2,10 +2,12 @@ import { useRouter } from 'next/router';
 import AddIcon from '@mui/icons-material/Add';
 import { Formik, Form, FieldArray } from 'formik';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { useRef, ChangeEvent } from 'react';
+import { useRef } from 'react';
+import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import Button, { LinkButton } from 'components/general/button';
 import Typography from 'components/general/typography/Typography';
-import { TextField, SelectField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import SelectField from 'components/general/fields/SelectField';
 import styles from 'components/cms/email/EmailTemplateTest.module.scss';
 
 const validateKey = (value: any) => (value === '' ? 'Param key is mandatory' : undefined);
@@ -69,9 +71,9 @@ const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleCh
                   name="locale"
                   label="Locale"
                   options={locales}
-                  onChange={(e: ChangeEvent<HTMLSelectElement>) => {
+                  onChange={(e: SelectChangeEvent) => {
                     setFieldValue('locale', e.target.value);
-                    onLocaleChange(e.target.value);
+                    onLocaleChange(String(e.target.value));
                   }}
                 />
               </div>

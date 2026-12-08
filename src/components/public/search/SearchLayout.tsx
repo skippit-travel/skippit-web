@@ -7,7 +7,9 @@ import Button from 'components/general/button/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
 import { PRICE_FROM_DEFAULT, PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
-import { DateRangeField, SelectField, PriceRangeField } from 'components/general/fields';
+import DateRangeField from 'components/general/fields/DateRangeField';
+import SelectField from 'components/general/fields/SelectField';
+import PriceRangeField from 'components/general/fields/PriceRangeField';
 import styles from 'components/public/search/SearchLayout.module.scss';
 
 type Props = {

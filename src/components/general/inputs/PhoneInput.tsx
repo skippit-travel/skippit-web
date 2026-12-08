@@ -1,4 +1,4 @@
-import ReactPhoneInput from 'react-phone-input-2';
+import ReactPhoneInput, { CountryData } from 'react-phone-input-2';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import 'react-phone-input-2/lib/material.css';
@@ -14,7 +14,7 @@ type Props = {
   error?: string;
   isValid?: () => boolean;
   onBlur?: () => void;
-  onChange?: (value: any, data: any) => void;
+  onChange?: (value: string, country: CountryData) => void;
   className?: string;
 };
 
@@ -37,7 +37,7 @@ const PhoneInput = ({
       specialLabel={label}
       placeholder={placeholder}
       onBlur={onBlur}
-      onChange={onChange}
+      onChange={(phone, country) => 'dialCode' in country && onChange(phone, country)}
       country={defaultCountry}
       defaultMask={defaultMask}
       inputProps={{ name }}

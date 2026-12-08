@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import Button from 'components/general/button';
 import LicenceType from 'utils/vars/commons/LicenceType';
-import { CheckboxField } from 'components/general/fields';
+import CheckboxInput from 'components/general/inputs/CheckboxInput';
 import { FieldArray, useFormikContext, getIn } from 'formik';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
@@ -35,14 +35,14 @@ const CrewListingLicence = ({ licences, generics, onAddQualification }) => {
       <ListingSection>
         <ListingQuestion title={t('listing.crew.licence.type.title')} description={t('listing.crew.licence.type.description')} />
         <div className={styles.licenceType}>
-          <CheckboxField
+          <CheckboxInput
             name="licenceTypes"
             label={t(LicenceType.POWERBOAT)}
             value={values.licenceTypes?.filter(lt => lt === LicenceType.POWERBOAT).length > 0}
             onChange={selected => onLicenceTypeChange(LicenceType.POWERBOAT, selected)}
             disableError
           />
-          <CheckboxField
+          <CheckboxInput
             name="licenceTypes"
             label={t(LicenceType.SAILBOAT)}
             value={values.licenceTypes?.filter(lt => lt === LicenceType.SAILBOAT).length > 0}

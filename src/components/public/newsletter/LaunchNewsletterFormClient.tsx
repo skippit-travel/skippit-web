@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import Button from 'components/general/button';
 import { FormikErrors } from 'formik/dist/types';
-import { TextField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
 import AccountType from 'utils/vars/commons/AccountType';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/public/newsletter/LaunchNewsletterFormClient.module.css';

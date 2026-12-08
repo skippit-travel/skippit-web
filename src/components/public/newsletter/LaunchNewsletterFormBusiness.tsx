@@ -4,7 +4,8 @@ import { Formik, Form } from 'formik';
 import Button from 'components/general/button';
 import { FormikErrors } from 'formik/dist/types';
 import Typography from 'components/general/typography/Typography';
-import { TextField, SelectField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import SelectField from 'components/general/fields/SelectField';
 import { AccountTypeBusinessOptions } from 'utils/vars/commons/AccountType';
 import styles from 'components/public/newsletter/LaunchNewsletterFormBusiness.module.css'
 

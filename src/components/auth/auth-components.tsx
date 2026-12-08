@@ -1,19 +1,18 @@
 import { Form } from 'formik';
-import { ReactElement } from 'react';
-import { CheckboxProps } from '@mui/material';
+import { ComponentProps, ReactElement } from 'react';
 import Alert from '@mui/material/Alert';
-import { TextFieldProps } from '@mui/material/TextField/TextField';
 import CheckboxField from 'components/general/fields/CheckboxField';
-import { TextField, PasswordField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
 import styles from 'components/auth/auth-components.module.css';
 
-type AuthFormCheckboxProps = CheckboxProps & {
-  label: ReactElement<any, any>;
-}
+type AuthFormCheckboxProps = ComponentProps<typeof CheckboxField> & {
+  label: ReactElement;
+};
+type AuthFormTextFieldProps = ComponentProps<typeof TextField>;
 
 export const AuthForm = (props: any) => <Form {...props} className={`${styles.form} ${props.className ?? ''}`} />
-export const AuthFormTextField = (props: TextFieldProps) => <TextField {...props} className={styles.textField} />
-export const AuthFormPassword = (props: TextFieldProps) => <PasswordField {...props} className={styles.password} />
+export const AuthFormTextField = (props: AuthFormTextFieldProps) => <TextField {...props} className={styles.textField} />
+export const AuthFormPassword = (props: AuthFormTextFieldProps) => <TextField type="password" {...props} className={styles.password} />
 export const AuthFormCheckbox = (props: AuthFormCheckboxProps) => <CheckboxField {...props} className={styles.checkbox}/>
 export const AuthFormActions = (props: any) => <div {...props} className={`${styles.actions} ${props.className ?? ''}`} />
 export const AuthFormActionsLinks = (props: any) => <div {...props} className={`${styles.links} ${props.className ?? ''}`} />
