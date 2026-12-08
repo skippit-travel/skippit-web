@@ -29,7 +29,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
   const [other, setOther] = useState('');
   const [photo, setPhoto] = useState<File>();
   const [blobUrl, setBlobUrl] = useState<string>();
-  const optionsLocal = [...options, { id: 'other', title: 'Other' }];
+  const optionsLocal = [...options.map(option => ({ value: option.id, label: option.title })), { value: 'other', label: 'Other' }];
 
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     noClick: true,
@@ -53,8 +53,6 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             name="qualification"
             label={t(`listing.crew.licence.${translationCode}.modal.select`)}
             options={optionsLocal}
-            labelProp="title"
-            valueProp="id"
             value={qualification}
             onChange={event => {
               const { value } = event.target;

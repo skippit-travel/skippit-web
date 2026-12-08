@@ -2,24 +2,24 @@ import { withAuth } from 'auth';
 import useSWR from 'swr';
 import { useState } from 'react';
 import useUpload from 'hooks/file/useUpload';
-import api from 'actions/api';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import SettingsDef from 'utils/shapes/settings/SettingsDef';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import EditName from 'components/settings/personal/EditName';
-import EditEmail from 'components/settings/personal/EditEmail';
+import EditName, { type NameValues } from 'components/settings/personal/EditName';
+import EditEmail, { type EmailValues } from 'components/settings/personal/EditEmail';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
-import ChangePassword from 'components/settings/personal/ChangePassword';
+import ChangePassword, { type PasswordValues } from 'components/settings/personal/ChangePassword';
 import styles from 'pages/settings/PersonalSettingsPage.module.scss';
 
 type SetEditingDef = (editing: boolean) => void;
 
 const PersonalSettingsPage = () => {
-  const [error, setError] = useState();
+  const [error, setError] = useState<number>();
   const { data: settings = {}, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
   const { data: photo, mutate: mutatePhoto } = useSWR<ImageDef | ''>(paths.settingsImage);
   const { onUpload, onDelete } = useUpload();
@@ -43,18 +43,21 @@ const PersonalSettingsPage = () => {
     });
   }
 
-  function putName(values: any, setEditing: SetEditingDef) {
+  function putName(values: NameValues, setEditing: SetEditingDef) {
     api.put(paths.settingsPersonalName, values).then(() => changeSuccess(setEditing));
   }
 
-  function putEmail(values: any, setEditing: SetEditingDef) {
+  function putEmail(values: EmailValues, setEditing: SetEditingDef) {
     api
       .put(paths.settingsPersonalEmail, values)
       .then(() => changeSuccess(setEditing))
-      .catch(err => setError(err.response.status));
+      .catch(err => {
+        if (!isAxiosError(err) || !err.response) throw err;
+        setError(err.response.status);
+      });
   }
 
-  function putPassword(values: any, setEditing: SetEditingDef) {
+  function putPassword(values: PasswordValues, setEditing: SetEditingDef) {
     api.put(paths.settingsPersonalPassword, values).then(() => changeSuccess(setEditing));
   }
 

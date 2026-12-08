@@ -1,12 +1,12 @@
 import useI18n from 'i18n/useI18n';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
-import { useRef, useState, useEffect, Ref, Dispatch, SetStateAction } from 'react';
+import { useRef, useState, useEffect, RefObject, Dispatch, SetStateAction } from 'react';
 import { isBefore, equalDateNoTime, addMonths, isWithinInterval, isWithinIntervalClosed, startOfMonth, endOfMonth } from 'utils/date';
 
 type SubmitHandlerProps = (startDate: Date, endDate: Date, cost: number, discount: number) => void;
 
 type ReturnProps = {
-  hoverRef: Ref<any>;
+  hoverRef: RefObject<HTMLDivElement | null>;
   currentMonth: Date;
   startDate: Date | null;
   endDate: Date | null;
@@ -88,7 +88,7 @@ export default function useAvailabilityCalendar(onSubmit: SubmitHandlerProps, on
     onSubmit(startDate, endDate, cost, discount);
   };
 
-  const hoverRef = useRef<HTMLElement | null>(null);
+  const hoverRef = useRef<HTMLDivElement>(null);
   const [isHoverMode, setIsHoverMode] = useState(false);
   useEffect(() => {
     function onClickOutside(e: MouseEvent) {

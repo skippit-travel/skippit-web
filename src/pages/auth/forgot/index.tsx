@@ -1,4 +1,4 @@
-import { Formik } from 'formik';
+import { Formik, type FormikErrors } from 'formik';
 import useI18n from 'i18n/useI18n';
 import { useState } from 'react';
 import api from 'actions/api';
@@ -13,7 +13,7 @@ function ForgotPasswordPage() {
   const { t } = useI18n();
   const [success, setSuccess] = useState<string | undefined>(undefined);
 
-  const onSubmit = (values: any) => {
+  const onSubmit = (values: ForgotValues) => {
     api.post(paths.authForgot, values.username, { headers: { 'Content-Type': 'text/plain' } })
       .then(() => setSuccess(t('auth.forgot.success')));
   };
@@ -53,8 +53,10 @@ function ForgotPasswordPage() {
   );
 }
 
-function validate(values: any) {
-  const errors: any = {};
+type ForgotValues = { username: string };
+
+function validate(values: ForgotValues) {
+  const errors: FormikErrors<ForgotValues> = {};
   if (!values.username) errors.username = 'Please type your email!';
   return errors;
 }

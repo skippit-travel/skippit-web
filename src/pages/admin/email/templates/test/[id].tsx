@@ -12,15 +12,13 @@ import {
   EmptyTemplateTest,
 } from 'utils/shapes/cms/email-shapes';
 
-function transformValues(values: any) {
-  const valuesTemp: EmailTemplateTestDef = structuredClone(values);
-  valuesTemp.params = valuesTemp.params.map(param => {
-    if (param.value.includes('[') && param.value.includes(']')) {
-      return { key: param.key, value: JSON.parse(param.value) };
-    }
-    return param;
-  });
-  return valuesTemp;
+function transformValues(values: EmailTemplateTestDef) {
+  return {
+    ...values,
+    params: values.params.map(param =>
+      param.value.includes('[') && param.value.includes(']') ? { key: param.key, value: JSON.parse(param.value) as unknown } : param
+    ),
+  };
 }
 
 function transformToFormFormat(test: EmailTemplateTestDef) {

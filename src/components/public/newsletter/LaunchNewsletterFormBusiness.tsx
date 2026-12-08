@@ -1,22 +1,23 @@
 import { ReactNode } from 'react';
 import useI18n from 'i18n/useI18n';
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikErrors } from 'formik';
 import Button from '@mui/material/Button';
-import { FormikErrors } from 'formik/dist/types';
 import Typography from '@mui/material/Typography';
 import TextField from 'components/general/fields/TextField';
 import SelectField from 'components/general/fields/SelectField';
 import { AccountTypeBusinessOptions } from 'utils/vars/commons/AccountType';
 import styles from 'components/public/newsletter/LaunchNewsletterFormBusiness.module.scss'
 
-const InitialValues = {
+export type LaunchNewsletterValues = { email: string; accountTypes: string[] };
+
+const InitialValues: LaunchNewsletterValues = {
   email: '',
   accountTypes: [],
 };
 
 type Props = {
-  validate: (values: any) => void | object | Promise<FormikErrors<any>>
-  onSubmit: (values: any) => void;
+  validate: (values: LaunchNewsletterValues) => FormikErrors<LaunchNewsletterValues>;
+  onSubmit: (values: LaunchNewsletterValues) => Promise<void>;
   className?: string;
   children: ReactNode;
 };
@@ -40,8 +41,6 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
                 name="accountTypes"
                 label={t('newsletter.launch.business.form.types.placeholder')}
                 options={AccountTypeBusinessOptions.map(option => ({ ...option, label: t(option.label) }))}
-                labelProp="label"
-                valueProp="value"
                 multiple
                 className={styles.field}
               />

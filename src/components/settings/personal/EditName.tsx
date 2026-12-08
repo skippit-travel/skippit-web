@@ -7,10 +7,12 @@ import LinkButton from 'components/general/button/LinkButton';
 import settingsStyles from 'components/settings/personal/settings-components.module.scss';
 import styles from 'components/settings/personal/EditName.module.scss';
 
+export type NameValues = { firstName: string; lastName: string };
+
 type Props = {
   firstName?: string;
   lastName?: string;
-  onSubmit: (values: any, setEditing: (editing: boolean) => void) => void;
+  onSubmit: (values: NameValues, setEditing: (editing: boolean) => void) => void;
 };
 
 const EditName = ({ firstName = '', lastName = '', onSubmit }: Props) => {

@@ -8,31 +8,24 @@ type Props = {
 };
 
 const Masonry = ({ columns = 3, forceHeight = false, children }: Props) => {
-  const columnWrapper: any = {};
-  const result = [];
-
-  for (let i = 0; i < columns; i += 1) {
-    columnWrapper[`column${i}`] = [];
-  }
-
-  for (let i = 0; i < children.length; i += 1) {
-    const columnIndex = i % columns;
-    columnWrapper[`column${columnIndex}`].push(
+  const columnItems: ReactNode[][] = Array.from({ length: columns }, () => []);
+  children.forEach((child, i) =>
+    columnItems[i % columns].push(
       <div key={i} className={`${styles.item} ${forceHeight ? styles.forceHeight : ''}`}>
-        {children[i]}
+        {child}
       </div>
-    );
-  }
+    )
+  );
 
-  for (let i = 0; i < columns; i += 1) {
-    result.push(
-      <div key={i} className={styles.column}>
-        {columnWrapper[`column${i}`]}
-      </div>
-    );
-  }
-
-  return <div className={styles.container}>{result}</div>;
+  return (
+    <div className={styles.container}>
+      {columnItems.map((items, i) => (
+        <div key={i} className={styles.column}>
+          {items}
+        </div>
+      ))}
+    </div>
+  );
 };
 
 export default Masonry;

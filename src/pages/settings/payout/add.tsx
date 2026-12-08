@@ -5,12 +5,12 @@ import api from 'actions/api';
 import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import AddBankAccount from 'components/settings/payout/AddBankAccount';
+import AddBankAccount, { type BankAccountValues } from 'components/settings/payout/AddBankAccount';
 
 const PayoutSettingsPage = () => {
   const router = useRouter();
 
-  const onSubmit = (values: any) => {
+  const onSubmit = (values: BankAccountValues) => {
     api.post(paths.settingsPayouts, values)
       .then(() => router.push(ROUTES.SETTINGS_PAYOUT));
   };

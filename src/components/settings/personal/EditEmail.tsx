@@ -7,11 +7,13 @@ import LinkButton from 'components/general/button/LinkButton';
 import settingsStyles from 'components/settings/personal/settings-components.module.scss';
 import styles from 'components/settings/personal/EditEmail.module.scss';
 
+export type EmailValues = { email: string };
+
 type Props = {
   email?: string;
   error?: number;
-  onSubmit: (values: any, setEditing: (editing: boolean) => void) => void;
-  setError: (error: any) => void;
+  onSubmit: (values: EmailValues, setEditing: (editing: boolean) => void) => void;
+  setError: (error: number | undefined) => void;
 };
 
 const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {

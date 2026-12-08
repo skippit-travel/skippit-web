@@ -26,7 +26,6 @@ const filesWithEffects = [
   'src/components/general/map/useGoogleMap.ts',
   'src/components/general/map/useGoogleMapMarker.ts',
   'src/components/general/map/useGoogleMapsApi.ts',
-  'src/components/general/photo/Gallery.tsx',
   'src/components/messaging/useChat.tsx',
   'src/hooks/general/useIsScrolled.ts',
 ];

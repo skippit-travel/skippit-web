@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Formik } from 'formik';
+import { Formik, type FormikErrors } from 'formik';
+import { isAxiosError } from 'actions/api';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import useLogin from 'auth/useLogin';
@@ -16,8 +17,10 @@ import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
 import { AuthForm, AuthFormActions, AuthFormActionsLinks, AuthFormPassword, AuthFormTextField } from 'components/auth/auth-components';
 import styles from 'pages/auth/LoginPage.module.scss';
 
-function validate(values: any) {
-  const errors: any = {};
+type LoginValues = { username: string; password: string };
+
+function validate(values: LoginValues) {
+  const errors: FormikErrors<LoginValues> = {};
   if (!values.username) errors.username = 'auth.login.email.null';
   if (!values.password) errors.password = 'auth.login.password.null';
   return errors;
@@ -30,19 +33,21 @@ function LoginPage() {
   const [errors, setErrors] = useState<string[] | undefined>(undefined);
   const { facebookSuccess, twitterRedirect, googleRedirect } = useSocialAuth({});
 
-  async function onSubmit(values: any) {
+  async function onSubmit(values: LoginValues) {
     try {
       await login(values.username, values.password);
-    } catch (err: any) {
-      setErrors([err.response.status]);
+    } catch (err) {
+      if (!isAxiosError(err) || !err.response) throw err;
+      setErrors([String(err.response.status)]);
     }
   }
 
   async function onFacebookLogin(token: string) {
     try {
       await facebookSuccess(token);
-    } catch (err: any) {
-      setErrors(err.response.status);
+    } catch (err) {
+      if (!isAxiosError(err) || !err.response) throw err;
+      setErrors([String(err.response.status)]);
     }
   }
 

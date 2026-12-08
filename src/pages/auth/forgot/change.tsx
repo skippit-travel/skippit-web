@@ -1,4 +1,4 @@
-import { Formik } from 'formik';
+import { Formik, type FormikErrors } from 'formik';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
@@ -15,7 +15,7 @@ function ForgotPasswordChangePage() {
   const router = useRouter();
   const [success, setSuccess] = useState<string | undefined>(undefined);
 
-  const onSubmit = (values: any) => {
+  const onSubmit = (values: ChangeValues) => {
     const { token } = router.query;
     api.put(paths.authForgot, { token, ...values })
       .then(() => setSuccess(t('auth.forgot.change.success')));
@@ -66,8 +66,10 @@ function ForgotPasswordChangePage() {
   );
 }
 
-function validate(values: any) {
-  const errors: any = {};
+type ChangeValues = { passwordNew: string; passwordRepeat: string };
+
+function validate(values: ChangeValues) {
+  const errors: FormikErrors<ChangeValues> = {};
   if (!values.passwordNew) errors.passwordNew = 'Enter new password!';
   else if (values.passwordNew.length < 8) errors.passwordNew = 'Password should be at least 8 characters';
   if (!values.passwordRepeat) errors.passwordRepeat = 'Enter new password again!';

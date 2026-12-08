@@ -18,7 +18,7 @@ import styles from 'components/general/availability/calendar/Month.module.scss';
 const DATE_FORMAT = 'd';
 
 type Props = {
-  contentRef: Ref<any>;
+  contentRef: Ref<HTMLDivElement>;
   month?: number | Date;
   hoverDate: Date | null;
   startDate: Date | null;

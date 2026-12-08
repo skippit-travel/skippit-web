@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import AddIcon from '@mui/icons-material/Add';
-import { Formik, Form, FieldArray } from 'formik';
+import { Formik, Form, FieldArray, type FormikErrors } from 'formik';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useRef } from 'react';
 import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
@@ -9,12 +9,13 @@ import LinkButton from 'components/general/button/LinkButton';
 import Typography from '@mui/material/Typography';
 import TextField from 'components/general/fields/TextField';
 import SelectField from 'components/general/fields/SelectField';
+import type { EmailTemplateTestDef } from 'utils/shapes/cms/email-shapes';
 import styles from 'components/cms/email/EmailTemplateTest.module.scss';
 
-const validateKey = (value: any) => (value === '' ? 'Param key is mandatory' : undefined);
-const validateValue = (value: any) => (value === '' ? 'Param value is mandatory' : undefined);
-const validate = (values: any) => {
-  const errors: any = {};
+const validateKey = (value: string) => (value === '' ? 'Param key is mandatory' : undefined);
+const validateValue = (value: string) => (value === '' ? 'Param value is mandatory' : undefined);
+const validate = (values: EmailTemplateTestDef) => {
+  const errors: FormikErrors<EmailTemplateTestDef> = {};
   if (values.email === '') {
     errors.email = 'Please enter a test email';
   }
@@ -27,8 +28,8 @@ type Props = {
     label: string;
     value: string;
   }>;
-  initialValues: any;
-  onSubmit: (values: any, options: { context: string }) => void;
+  initialValues: EmailTemplateTestDef;
+  onSubmit: (values: EmailTemplateTestDef, options: { context: string }) => void;
   onLocaleChange: (locale: string,) => void;
 };
 
@@ -36,7 +37,7 @@ const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleCh
   const context = useRef('');
   const router = useRouter();
 
-  const onSubmitLocal = (values: any) => {
+  const onSubmitLocal = (values: EmailTemplateTestDef) => {
     onSubmit(values, { context: context.current });
   };
 
@@ -96,7 +97,7 @@ const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleCh
                     )
                   }
                   {
-                    values.params.map((param: any, index: number) => (
+                    values.params.map((param, index) => (
                       <div key={index} className={styles.paramItem}>
                         <TextField
                           name={`params.${index}.key`}
