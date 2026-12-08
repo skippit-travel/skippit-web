@@ -1,6 +1,9 @@
-import { useContext } from 'react';
-import I18nContext from 'i18n/i18n-context';
+import Polyglot from 'node-polyglot';
+import phrases from 'i18n/lang/i18n.en.js';
+
+const polyglot = new Polyglot({ locale: 'en', phrases });
+const i18n = { locale: 'en', t: polyglot.t.bind(polyglot) };
 
 export default function useI18n() {
-  return useContext(I18nContext);
+  return i18n;
 }

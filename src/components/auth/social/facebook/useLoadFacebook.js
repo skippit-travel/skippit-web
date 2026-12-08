@@ -53,7 +53,7 @@ function getFacebookSDK() {
  * @returns {Object}
  */
 export default function useLoadFacebook() {
-  const [facebook, setFacebook] = useState(window.FB);
+  const [facebook, setFacebook] = useState();
 
   useEffect(() => {
     let mounted = true;

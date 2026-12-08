@@ -32,7 +32,7 @@ type UseGoogleMapReturnProps = {
 
 export default function useGoogleMap({ center, events, config = ConfigDefaults }: UseGoogleMapProps): UseGoogleMapReturnProps {
   const google: any = useGoogleMapsApi();
-  const mapRef = useRef(document.createElement('div'));
+  const mapRef = useRef<HTMLDivElement>(null);
   const [mapState, setMapState] = useState(InitialMapState);
 
   //

@@ -58,8 +58,9 @@ export async function checkAndRefreshToken() {
 
 /**
  * A valid access token, or null when logged out. Waits for a pending restoration or refresh
- * first. Callers must also wait for `initialized` before the first call: restoration starts
- * in an effect of the App component, after the effects of its children.
+ * first. Restoration starts in an effect of the App component, after the effects of its
+ * children: a synchronous caller in a child effect must wait for `initialized`. The request
+ * interceptor needs no wait, because axios runs it in a microtask after the effect flush.
  */
 export async function getAccessToken() {
   if (AuthUtils.refreshPromise) await AuthUtils.refreshPromise;
