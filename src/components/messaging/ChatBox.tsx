@@ -2,6 +2,7 @@ import { useIdToken } from 'auth';
 import useI18n from 'i18n/useI18n';
 import Button from '@mui/material/Button';
 import useChat from 'components/messaging/useChat';
+import useOnScreen from 'hooks/general/useOnScreen';
 import UserDef from 'utils/shapes/commons/UserDef';
 import MessageMe from 'components/messaging/MessageMe';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
@@ -10,7 +11,7 @@ import MessageOther from 'components/messaging/MessageOther';
 import ScrollToBottom from 'components/messaging/ScrollToBottom';
 import Typography from '@mui/material/Typography';
 import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
-import { useState, Fragment, KeyboardEvent, ChangeEvent, FormEvent } from 'react';
+import { useRef, useState, KeyboardEvent, ChangeEvent, FormEvent, UIEvent } from 'react';
 import styles from 'components/messaging/ChatBox.module.scss';
 
 type Props = {
@@ -18,24 +19,33 @@ type Props = {
   conversationId: number,
 };
 
+const BOTTOM_THRESHOLD = 16;
+
 const ChatBox = ({ conversationId, participant }: Props) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
   const disableSend = !message.length || message.trim() === '';
-  const {
-    chatRef,
-    topRef,
-    bottomRef,
-    messages,
-    sendMessage,
-    isScrollToBottom,
-    scrollToBottom
-  } = useChat(conversationId);
+  const { messages, hasMore, cursor, hasNew, loadOlder, send, setFollowing } = useChat(conversationId);
+  const chatRef = useRef<HTMLDivElement>(null);
+  const [atBottom, setAtBottom] = useState(true);
+  const topRef = useOnScreen(hasMore ? () => loadOlder(cursor) : undefined);
+
+  function handleScroll(event: UIEvent<HTMLDivElement>) {
+    const isAtBottom = event.currentTarget.scrollTop > -BOTTOM_THRESHOLD;
+    setAtBottom(isAtBottom);
+    setFollowing(isAtBottom);
+  }
+
+  function scrollToBottom() {
+    chatRef.current?.scrollTo({ top: 0 });
+  }
 
   function _sendMessage() {
-    sendMessage(message);
+    if (me === undefined) return;
+    send(message, me);
     setMessage('');
+    scrollToBottom();
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -57,39 +67,19 @@ const ChatBox = ({ conversationId, participant }: Props) => {
         <MessageImage name={participant.name} photo={participant.photo} />
         <Typography variant="h3">{participant.name}</Typography>
       </div>
-      <div ref={chatRef} className={styles.messages}>
-        {
-          messages.map((message: any, index: number) => (
-            <Fragment key={message.id ?? message.uuid}>
-              {
-                me === message.sender.id && (
-                  <MessageMe
-                    key={message.id ?? message.uuid}
-                    message={message}
-                    isLast={messages.length === index + 1}
-                    sentinel={index === 0 ? topRef : undefined}
-                  />
-                )
-              }
-              {
-                me !== message.sender.id && (
-                  <MessageOther
-                    key={message.id ?? message.uuid}
-                    message={message}
-                    sentinel={index === 0 ? topRef : undefined}
-                  />
-                )
-              }
-            </Fragment>
-          ))
-        }
-        <div ref={bottomRef}></div>
+      <div ref={chatRef} onScroll={handleScroll} className={styles.messages}>
+        <div className={styles.messageList}>
+          <div ref={topRef} />
+          {messages.map((message, index) =>
+            me === message.sender.id ? (
+              <MessageMe key={message.id ?? message.uuid} message={message} isLast={messages.length === index + 1} />
+            ) : (
+              <MessageOther key={message.id ?? message.uuid} message={message} />
+            )
+          )}
+        </div>
       </div>
-      <ScrollToBottom
-        show={!!isScrollToBottom}
-        isNew={isScrollToBottom?.isNew}
-        scrollToBottom={scrollToBottom}
-      />
+      <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
       <div className={styles.inputField}>
         <form onSubmit={handleSubmit} className={styles.form}>
           <AutoGrowTextarea

@@ -7,7 +7,7 @@ type MessageDef = {
   conversationId?: number,
   sender: UserDef,
   status: string,
-  timestamp: string,
+  timestamp?: string,
   insertedAt: string
 };
 
