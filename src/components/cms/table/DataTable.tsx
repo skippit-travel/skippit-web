@@ -29,6 +29,7 @@ const DataTable = <R extends GridValidRowModel>({
   initialState,
   pageSizeOptions = PAGE_SIZE_OPTIONS,
   processRowUpdate,
+  onProcessRowUpdateError,
   editMode,
   onDeleteRow,
   emptyRow,
@@ -41,9 +42,10 @@ const DataTable = <R extends GridValidRowModel>({
   initialState?: GridInitialState;
   pageSizeOptions?: number[];
   processRowUpdate?: (newRow: R, oldRow: R) => R | Promise<R>;
+  onProcessRowUpdateError?: (error: unknown) => void;
   editMode?: GridEditMode;
   onDeleteRow?: (id: GridRowId) => Promise<void>;
-  emptyRow?: Partial<R>;
+  emptyRow?: GridValidRowModel;
   actions?: ToolbarAction[];
   showActionsColumn?: boolean;
   showCheckboxSelection?: boolean;
@@ -64,6 +66,7 @@ const DataTable = <R extends GridValidRowModel>({
       disableDensitySelector
       disableRowSelectionOnClick
       processRowUpdate={processRowUpdate}
+      onProcessRowUpdateError={onProcessRowUpdateError}
       slots={{ toolbar: DataTableToolbar }}
       slotProps={{
         toolbar: {
