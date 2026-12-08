@@ -1,0 +1,74 @@
+@import 'tailwindcss/theme.css' layer(theme);
+/* Preflight is left out so MUI and the SCSS modules keep their look. Utilities are unlayered on
+   purpose: layered rules lose to every unlayered MUI and SCSS rule, whatever their specificity. */
+@import 'tailwindcss/utilities.css';
+
+@theme inline {
+  --breakpoint-*: initial;
+  --breakpoint-mobile-small: 320px;
+  --breakpoint-mobile: 576px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 992px;
+  --breakpoint-desktop: 1200px;
+  --breakpoint-desktop-large: 1400px;
+  --breakpoint-desktop-xlarge: 2000px;
+
+  --color-primary-extra-light: var(--palette-primary-extra-light);
+  --color-primary-light: var(--palette-primary-light);
+  --color-primary: var(--palette-primary-main);
+  --color-primary-dark: var(--palette-primary-dark);
+  --color-secondary-contrast: var(--palette-secondary-contrast-text);
+  --color-secondary-light: var(--palette-secondary-light);
+  --color-secondary: var(--palette-secondary-main);
+  --color-secondary-dark: var(--palette-secondary-dark);
+  --color-error-light: var(--palette-error-light);
+  --color-error: var(--palette-error-main);
+  --color-error-dark: var(--palette-error-dark);
+  --color-warning-light: var(--palette-warning-light);
+  --color-warning: var(--palette-warning-main);
+  --color-warning-dark: var(--palette-warning-dark);
+  --color-success-light: var(--palette-success-light);
+  --color-success: var(--palette-success-main);
+  --color-success-dark: var(--palette-success-dark);
+  --color-background: var(--palette-background-default);
+  --color-aside: var(--palette-background-aside);
+  --color-aside-hover: var(--palette-background-aside-hover);
+  --color-rating-score: var(--palette-rating-score);
+  --color-rating-total-reviews: var(--palette-rating-total-reviews);
+  --color-border-light: var(--border-color-light);
+  --color-border: var(--border-color-primary);
+
+  --text-heading-1: var(--heading-1);
+  --text-heading-2: var(--heading-2);
+  --text-heading-3: var(--heading-3);
+  --text-heading-4: var(--heading-4);
+  --text-heading-5: var(--heading-5);
+  --text-heading-6: var(--heading-6);
+  --text-xxsmall: var(--font-size-xxsmall);
+  --text-xsmall: var(--font-size-xsmall);
+  --text-small: var(--font-size-small);
+  --text-medium: var(--font-size-medium);
+  --text-large: var(--font-size-large);
+  --text-xlarge: var(--font-size-xlarge);
+  --text-xxlarge: var(--font-size-xxlarge);
+  --text-xxxlarge: var(--font-size-xxxlarge);
+
+  --spacing-xxxsmall: var(--space-xxxsmall);
+  --spacing-xxsmall: var(--space-xxsmall);
+  --spacing-xsmall: var(--space-xsmall);
+  --spacing-small: var(--space-small);
+  --spacing-medium: var(--space-medium);
+  --spacing-large: var(--space-large);
+  --spacing-xlarge: var(--space-xlarge);
+  --spacing-xxlarge: var(--space-xxlarge);
+  --spacing-xxxlarge: var(--space-xxxlarge);
+  --spacing-external: var(--space-external);
+
+  --container-desktop: var(--width-desktop);
+  --container-desktop-large: var(--width-desktopLarge);
+  --container-desktop-xlarge: var(--width-desktopXLarge);
+
+  --radius-primary: var(--border-radius-primary);
+  --radius-medium: var(--border-radius-medium);
+  --radius-small: var(--border-radius-small);
+}
