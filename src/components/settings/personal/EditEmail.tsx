@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
-import { TextField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
 import Button, { LinkButton } from 'components/general/button';
 import settingsStyles from 'components/settings/personal/settings-components.module.css';
 import styles from 'components/settings/personal/EditEmail.module.css';

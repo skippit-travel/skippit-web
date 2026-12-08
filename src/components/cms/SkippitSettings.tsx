@@ -3,7 +3,10 @@ import Button from 'components/general/button';
 import CommissionType from 'utils/vars/admin/CommissionType';
 import Typography from 'components/general/typography/Typography';
 import SkippitSettingsDef from 'utils/shapes/cms/SkippitSettingsDef';
-import { NumberField, SelectField, CheckboxField, DatePickerField } from 'components/general/fields';
+import NumberField from 'components/general/fields/NumberField';
+import SelectField from 'components/general/fields/SelectField';
+import CheckboxField from 'components/general/fields/CheckboxField';
+import DatePickerField from 'components/general/fields/DatePickerField';
 import styles from 'components/cms/SkippitSettings.module.css';
 
 type Props = {
@@ -42,20 +45,15 @@ const SkippitSettings = ({ settings, onSubmit }: Props) => (
         <CheckboxField
           name="skipPayment"
           label="Skip Payment"
-          variant="outlined"
         />
         <Typography variant="h3">Season</Typography>
         <DatePickerField
           name="highSeasonDateFrom"
           label="High season start"
-          clearable
-          autoOk
         />
         <DatePickerField
           name="highSeasonDateTo"
           label="High season end"
-          clearable
-          autoOk
         />
         <Typography variant="h3">Cancellation</Typography>
         <NumberField

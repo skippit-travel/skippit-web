@@ -8,7 +8,8 @@ import UploadGallery from 'components/general/photo/UploadGallery';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
-import { TextField, SelectWithAllOptionField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import SelectField from 'components/general/fields/SelectField';
 import styles from 'components/business/profile/CrewListingProfile.module.css';
 
 const CrewListingProfile = ({
@@ -85,11 +86,11 @@ const CrewListingProfile = ({
           title={t('listing.crew.profile.working-area.title')}
           description={t('listing.crew.profile.working-area.description')}
         />
-        <SelectWithAllOptionField
+        <SelectField
           name="regions"
           placeholder={t('listing.crew.profile.working-area.select')}
           options={regionsOptions}
-          onChange={setFieldValue}
+          allOption
           displayEmpty
         />
       </ListingSection>
@@ -98,11 +99,11 @@ const CrewListingProfile = ({
           title={t('listing.crew.profile.working-area.title')}
           description={t('listing.crew.profile.working-area.description')}
         />
-        <SelectWithAllOptionField
+        <SelectField
           name="areaGroups"
           placeholder={t('listing.crew.profile.working-area.select')}
           options={areaGroupsOptions}
-          onChange={setFieldValue}
+          allOption
           displayEmpty
         />
       </ListingSection>

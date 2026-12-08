@@ -2,8 +2,9 @@ import useI18n from 'i18n/useI18n';
 import { useFormikContext } from 'formik';
 import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
-import { SelectField } from 'components/general/fields';
-import { useState, ChangeEvent } from 'react';
+import SelectField from 'components/general/fields/SelectField';
+import { useState } from 'react';
+import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import Typography from 'components/general/typography/Typography';
@@ -42,7 +43,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   const dividerActive = selectActive && !formActive;
   const previewActive = selectedCompany.id && selectedCompany.status === Status.ACTIVE;
 
-  const onCompanySelect = (e: ChangeEvent<HTMLSelectElement>) => {
+  const onCompanySelect = (e: SelectChangeEvent) => {
     const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
     setIsNew(false);
     setFieldValue('company', selected.status === Status.ACTIVE ? { id: e.target.value } : { ...CompanyInitialValues, ...selected });

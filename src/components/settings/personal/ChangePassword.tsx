@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
-import { PasswordField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
 import Button, { LinkButton } from 'components/general/button';
 import settingsStyles from 'components/settings/personal/settings-components.module.css';
 import styles from 'components/settings/personal/ChangePassword.module.css';
@@ -58,21 +58,21 @@ const ChangePassword = ({ lastChanged = '', onSubmit }: Props) => {
           >
             {() => (
               <Form>
-                <PasswordField
+                <TextField
                   type="password"
                   name="passwordOld"
                   label={t('settings.change.password.old')}
                   placeholder={t('settings.change.password.old')}
                   className={styles.passwordField}
                 />
-                <PasswordField
+                <TextField
                   type="password"
                   name="passwordNew"
                   label={t('settings.change.password.new')}
                   placeholder={t('settings.change.password.new')}
                   className={styles.passwordField}
                 />
-                <PasswordField
+                <TextField
                   type="password"
                   name="passwordRepeat"
                   label={t('settings.change.password.repeat')}

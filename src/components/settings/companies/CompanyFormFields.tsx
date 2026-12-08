@@ -1,12 +1,14 @@
 import useI18n from 'i18n/useI18n';
-import { useFormikContext, getIn } from 'formik';
+import { useFormikContext } from 'formik';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import { getLogoPlaceholderImage } from 'utils/media-utils';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
-import { TextField, PhoneField, SelectField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import PhoneField from 'components/general/fields/PhoneField';
+import SelectField from 'components/general/fields/SelectField';
 import styles from 'components/settings/companies/CompanyFormFields.module.css';
 
 type Props = {
@@ -17,9 +19,7 @@ type Props = {
 
 const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => {
   const { t } = useI18n();
-  const { values, errors, touched, setFieldValue } = useFormikContext<{ company: CompanyDef }>();
-  const countryError = getIn(touched, 'company.country') && getIn(errors, 'company.country');
-  const phoneError = getIn(touched, 'company.phone') && getIn(errors, 'company.phone');
+  const { values } = useFormikContext<{ company: CompanyDef }>();
   return (
     <>
       <ListingSection>
@@ -29,11 +29,11 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
             name="company.registeredName"
             label={t('listing.crew.company.registeredName')}
             variant="outlined"
-            minLength={2}
-            maxLength={50}
+           
+           
             required
           />
-          <TextField name="company.brandName" label={t('listing.crew.company.brandName')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.brandName" label={t('listing.crew.company.brandName')} variant="outlined" required />
         </div>
       </ListingSection>
       <ListingSection>
@@ -43,47 +43,33 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
             name="company.country.id"
             label={t('listing.crew.company.country')}
             variant="outlined"
-            minLength={2}
-            maxLength={50}
+           
+           
             options={countries}
             required
-            error={countryError}
+            errorName="company.country"
             style={{ width: '230px' }}
           />
-          <TextField name="company.state" label={t('listing.crew.company.state')} variant="outlined" minLength={2} maxLength={50} />
-          <TextField name="company.city" label={t('listing.crew.company.city')} variant="outlined" minLength={2} maxLength={50} required />
-          <TextField name="company.zip" label={t('listing.crew.company.zip')} variant="outlined" minLength={2} maxLength={50} required />
-          <TextField name="company.address" label={t('listing.crew.company.address')} variant="outlined" minLength={2} maxLength={50} required />
-          <TextField name="company.address2" label={t('listing.crew.company.address2')} variant="outlined" minLength={2} maxLength={50} />
+          <TextField name="company.state" label={t('listing.crew.company.state')} variant="outlined" />
+          <TextField name="company.city" label={t('listing.crew.company.city')} variant="outlined" required />
+          <TextField name="company.zip" label={t('listing.crew.company.zip')} variant="outlined" required />
+          <TextField name="company.address" label={t('listing.crew.company.address')} variant="outlined" required />
+          <TextField name="company.address2" label={t('listing.crew.company.address2')} variant="outlined" />
         </div>
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.company.contact.title')} />
         <div className={styles.flexWrapper}>
-          <PhoneField
-            name="company.phone.value"
-            label={t('listing.crew.company.phone')}
-            variant="outlined"
-            onChange={(value: any, country: any) => {
-              setFieldValue('company.phone', {
-                dialCode: country.dialCode,
-                rawValue: value.slice(country.dialCode.length),
-                value,
-                country,
-              });
-            }}
-            error={phoneError}
-            isValid={() => !phoneError}
-          />
-          <TextField name="company.email" label={t('listing.crew.company.email')} variant="outlined" minLength={2} maxLength={50} required />
-          <TextField name="company.website" label={t('listing.crew.company.website')} variant="outlined" minLength={2} maxLength={50} />
+          <PhoneField name="company.phone" label={t('listing.crew.company.phone')} />
+          <TextField name="company.email" label={t('listing.crew.company.email')} variant="outlined" required />
+          <TextField name="company.website" label={t('listing.crew.company.website')} variant="outlined" />
         </div>
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.company.vat.title')} />
         <div className={styles.flexWrapper}>
-          <TextField name="company.vatCode" label={t('listing.crew.company.vatCode')} variant="outlined" minLength={2} maxLength={50} required />
-          <TextField name="company.vatNumber" label={t('listing.crew.company.vatNumber')} variant="outlined" minLength={2} maxLength={50} required />
+          <TextField name="company.vatCode" label={t('listing.crew.company.vatCode')} variant="outlined" required />
+          <TextField name="company.vatNumber" label={t('listing.crew.company.vatNumber')} variant="outlined" required />
         </div>
       </ListingSection>
       <ListingSection>
@@ -92,8 +78,8 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
           name="company.directorName"
           label={t('listing.crew.company.directorName.title')}
           variant="outlined"
-          minLength={2}
-          maxLength={50}
+         
+         
           required
         />
       </ListingSection>

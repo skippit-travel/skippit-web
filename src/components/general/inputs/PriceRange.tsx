@@ -1,35 +1,44 @@
-import { Slider } from '@mui/material';
+import { ChangeEvent } from 'react';
+import Slider from '@mui/material/Slider';
 import PriceInput from 'components/general/inputs/PriceInput';
 import { PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
 import styles from 'components/general/inputs/PriceRange.module.css';
 
-const PriceRange = ({ name, value = [], max = PRICE_TO_DEFAULT, minDistance = 50, labelMin, labelMax, setFieldValue }) => {
+type Props = {
+  value?: (number | string)[];
+  max?: number;
+  minDistance?: number;
+  labelMin?: string;
+  labelMax?: string;
+  onChange: (value: number[]) => void;
+};
 
+const PriceRange = ({ value = [], max = PRICE_TO_DEFAULT, minDistance = 50, labelMin, labelMax, onChange }: Props) => {
   const _value = [value[0] ? Number(value[0]) : 0, value[1] ? Number(value[1]) : max];
 
-  const handleChange = (event, newValue, activeThumb) => {
+  const handleChange = (_event: Event, newValue: number | number[], activeThumb: number) => {
     if (!Array.isArray(newValue)) return;
     if (activeThumb === 0) {
-      setFieldValue(name, [Math.min(newValue[0], _value[1] - minDistance), _value[1]]);
+      onChange([Math.min(newValue[0], _value[1] - minDistance), _value[1]]);
     } else {
-      setFieldValue(name, [_value[0], Math.max(newValue[1], _value[0] + minDistance)])
+      onChange([_value[0], Math.max(newValue[1], _value[0] + minDistance)])
     }
   };
 
-  const handleInputChange = valueIndex => event => {
+  const handleInputChange = (valueIndex: number) => (event: ChangeEvent<HTMLInputElement>) => {
     const newValue = event.target.value === '' ? 0 : Number(event.target.value);
     if (valueIndex === 0) {
-      setFieldValue(name, [newValue, _value[1]]);
+      onChange([newValue, _value[1]]);
     } else if (valueIndex === 1) {
-      setFieldValue(name, [_value[0], newValue]);
+      onChange([_value[0], newValue]);
     }
   }
 
-  const handleInputBlur = (valueIndex) => {
+  const handleInputBlur = (valueIndex: number) => {
     if (_value[valueIndex] < 0) {
-      setFieldValue(name,[0, _value[1]]);
+      onChange([0, _value[1]]);
     } else if (_value[valueIndex] > max) {
-      setFieldValue(name, [_value[0], max]);
+      onChange([_value[0], max]);
     }
   }
 
@@ -46,7 +55,6 @@ const PriceRange = ({ name, value = [], max = PRICE_TO_DEFAULT, minDistance = 50
       <div className={styles.inputs}>
         <PriceInput
           label={labelMin}
-          name={name}
           value={_value[0]}
           size="small"
           variant='outlined'
@@ -57,7 +65,6 @@ const PriceRange = ({ name, value = [], max = PRICE_TO_DEFAULT, minDistance = 50
         />
         <PriceInput
           label={labelMax}
-          name={name}
           value={_value[1]}
           size="small"
           variant='outlined'

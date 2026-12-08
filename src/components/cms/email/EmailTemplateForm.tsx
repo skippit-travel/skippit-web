@@ -10,7 +10,8 @@ import Link from 'next/link';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Typography from 'components/general/typography/Typography';
-import { TextField, SelectField } from 'components/general/fields';
+import TextField from 'components/general/fields/TextField';
+import SelectField from 'components/general/fields/SelectField';
 import { EmailTemplateFormDef, EmptyTranslation, getEmptyTemplate } from 'utils/shapes/cms/email-shapes';
 import styles from 'components/cms/email/EmailTemplateForm.module.scss';
 
