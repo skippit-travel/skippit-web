@@ -1,6 +1,6 @@
 import EditIcon from '@mui/icons-material/Edit';
-import { MouseEventHandler, ReactNode } from 'react';
-import useOpenState from 'hooks/general/useOpenState';
+import { MouseEventHandler, ReactNode, useState } from 'react';
+import ClickAwayListener from '@mui/material/ClickAwayListener';
 import Button from '@mui/material/Button';
 import WarningIcon from '@mui/icons-material/ErrorOutline';
 import Typography from '@mui/material/Typography';
@@ -18,7 +18,7 @@ type Props = {
 };
 
 const EditSection = ({ title, editing = false, onEdit, onDone, onCancel, children, disableEditing = false, tip }: Props) => {
-  const { elementRef, isOpen, setOpen } = useOpenState();
+  const [isOpen, setOpen] = useState(false);
   return (
     <section className={styles.section}>
       <header className={styles.header}>
@@ -53,18 +53,20 @@ const EditSection = ({ title, editing = false, onEdit, onDone, onCancel, childre
         }
         {
           tip && (
-            <div ref={elementRef} className={styles.tip}>
-              <button
-                type="button"
-                onClick={() => setOpen(state => !state)}
-                className={styles.tipButton}
-              >
-                <WarningIcon className={styles.tipIcon} />
-              </button>
-              {
-                isOpen && <span dangerouslySetInnerHTML={{ __html: tip }} className={styles.tipText} />
-              }
-            </div>
+            <ClickAwayListener onClickAway={() => setOpen(false)}>
+              <div className={styles.tip}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(state => !state)}
+                  className={styles.tipButton}
+                >
+                  <WarningIcon className={styles.tipIcon} />
+                </button>
+                {
+                  isOpen && <span dangerouslySetInnerHTML={{ __html: tip }} className={styles.tipText} />
+                }
+              </div>
+            </ClickAwayListener>
           )
         }
       </header>

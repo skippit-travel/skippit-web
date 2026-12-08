@@ -33,7 +33,6 @@ const filesWithEffects = [
   'src/components/messaging/useChat.tsx',
   'src/components/settings/GoogleAnalytics.js',
   'src/hooks/general/useIsScrolled.ts',
-  'src/hooks/general/useOpenState.js',
 ];
 
 export default tseslint.config(

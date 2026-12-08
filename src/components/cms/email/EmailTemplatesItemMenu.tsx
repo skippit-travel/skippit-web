@@ -1,9 +1,11 @@
-import ROUTES from 'utils/vars/routes';
+import Link from 'next/link';
+import MenuItem from '@mui/material/MenuItem';
+import ListItemIcon from '@mui/material/ListItemIcon';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import { ListItemMenu } from 'components/general/list';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { MenuItemLink, MenuItemButton } from 'components/general/menu/menu-items';
+import ROUTES from 'utils/vars/routes';
+import ListItemMenu from 'components/general/list/ListItemMenu';
 
 type Props = {
   template: number,
@@ -12,24 +14,18 @@ type Props = {
 
 const EmailTemplatesItemMenu = ({ template, onDelete }: Props) => (
   <ListItemMenu>
-    <MenuItemLink
-      icon={EditIcon}
-      href={`${ROUTES.CMS_EMAIL_TEMPLATES}/${template}`}
-    >
+    <MenuItem component={Link} href={`${ROUTES.CMS_EMAIL_TEMPLATES}/${template}`}>
+      <ListItemIcon><EditIcon fontSize="small" /></ListItemIcon>
       Edit
-    </MenuItemLink>
-    <MenuItemLink
-      icon={VisibilityIcon}
-      href={`${ROUTES.CMS_EMAIL_TEMPLATES_TEST}/${template}`}
-    >
+    </MenuItem>
+    <MenuItem component={Link} href={`${ROUTES.CMS_EMAIL_TEMPLATES_TEST}/${template}`}>
+      <ListItemIcon><VisibilityIcon fontSize="small" /></ListItemIcon>
       Test
-    </MenuItemLink>
-    <MenuItemButton
-      icon={DeleteIcon}
-      onClick={() => onDelete(template)}
-    >
+    </MenuItem>
+    <MenuItem onClick={() => onDelete(template)}>
+      <ListItemIcon><DeleteIcon fontSize="small" /></ListItemIcon>
       Delete
-    </MenuItemButton>
+    </MenuItem>
   </ListItemMenu>
 );
 

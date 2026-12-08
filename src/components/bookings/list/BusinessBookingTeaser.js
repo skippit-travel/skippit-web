@@ -3,11 +3,11 @@ import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import routes from 'utils/vars/routes';
 import Link from 'next/link';
-import useOpenState from 'hooks/general/useOpenState';
-import { MenuItemButton } from 'components/general/menu/menu-items';
+import { useState } from 'react';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
 import BookingStatus from 'utils/vars/bookings/BookingStatus';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import DropDownMenu from 'components/general/menu/DropDownMenu';
 import BookingTeaserColumn from 'components/bookings/list/BookingTeaserColumn';
 import BookingTeaserStatus from 'components/bookings/list/BookingTeaserStatus';
 import BookingTeaserContainer from 'components/bookings/list/BookingTeaserContainer';
@@ -16,7 +16,8 @@ import styles from 'components/bookings/list/BusinessBookingTeaser.module.scss';
 
 const BusinessBookingTeaser = ({ id, client, guests, amount, from, to, bookStatus, paymentStatus, onApprove, onReject }) => {
   const { t } = useI18n();
-  const { elementRef, isOpen, setOpen } = useOpenState(false);
+  const [anchorEl, setAnchorEl] = useState(null);
+  const close = () => setAnchorEl(null);
   return (
     <BookingTeaserContainer>
       <BookingTeaserColumn area="id"><Link href={`${routes.BUSINESS_BOOKINGS}/${id}`}>#{id}</Link></BookingTeaserColumn>
@@ -31,18 +32,26 @@ const BusinessBookingTeaser = ({ id, client, guests, amount, from, to, bookStatu
       }
       {
         BookingStatus.APPROVAL_PENDING === bookStatus && (
-          <div ref={elementRef} className={`${styles.statusContainer} ${styles.isMarginLeft}`}>
+          <div className={`${styles.statusContainer} ${styles.isMarginLeft}`}>
             <button
               type="button"
-              onClick={() => setOpen(state => !state)}
+              onClick={event => setAnchorEl(event.currentTarget)}
               className={`${styles.statusTrigger} ${styles[getClassForBookingStatus(bookStatus)]}`}
             >
               {t(bookStatus)}
             </button>
-            <DropDownMenu isOpen={isOpen} className={styles.statusMenu}>
-              <MenuItemButton onClick={onApprove} className={styles.statusMenuItem}>{t('BusinessBookingTeaser.approve')}</MenuItemButton>
-              <MenuItemButton onClick={onReject} className={styles.statusMenuItem}>{t('BusinessBookingTeaser.reject')}</MenuItemButton>
-            </DropDownMenu>
+            <Menu
+              anchorEl={anchorEl}
+              open={Boolean(anchorEl)}
+              onClose={close}
+              onClick={close}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+              disableScrollLock
+            >
+              <MenuItem onClick={onApprove}>{t('BusinessBookingTeaser.approve')}</MenuItem>
+              <MenuItem onClick={onReject}>{t('BusinessBookingTeaser.reject')}</MenuItem>
+            </Menu>
           </div>
         )
       }
