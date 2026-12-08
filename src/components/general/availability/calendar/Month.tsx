@@ -30,7 +30,6 @@ type Props = {
     amountFinal: number;
   }[];
   isHoverMode: boolean;
-  isMobile?: boolean;
   isInRange: (date: Date) => boolean;
   isSelected: (date: Date) => boolean;
   onDateClick: (date: Date) => void;
@@ -93,7 +92,6 @@ const Month = ({
   endDate,
   availabilityDates,
   isHoverMode,
-  isMobile,
   isInRange,
   isSelected,
   onDateClick,
@@ -103,7 +101,6 @@ const Month = ({
 
   const weeks = getWeeks(month);
 
-  const isMobileClass = isMobile ? styles.isMobile : '';
   function getDateClasses(day: WeekDayDef) {
     const classes = [];
     if (day.isDisabled) classes.push(styles.disabled);
@@ -117,7 +114,7 @@ const Month = ({
 
   return (
     <div className={styles.container}>
-      <MonthHeader isMobile={isMobile} />
+      <MonthHeader />
       <div ref={contentRef}>
         {weeks.map(week => (
           <div key={week.date.getTime()} className={styles.week}>
@@ -134,8 +131,8 @@ const Month = ({
                   {!day.isEmpty && (
                     <>
                       <span className={styles.cellDay}>{day.label}</span>
-                      <div className={`${styles.cellDetails} ${isMobileClass}`}>
-                        <div className={`${styles.cellLabelValue} ${isMobileClass} ${getDateClasses(day)}`}>
+                      <div className={styles.cellDetails}>
+                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
                           {!!availability.amount && Boolean(availability.discount) && (
                             <>
                               <span className={styles.label}>{t('Month.initial')}</span>
@@ -143,7 +140,7 @@ const Month = ({
                             </>
                           )}
                         </div>
-                        <div className={`${styles.cellLabelValue} ${isMobileClass} ${getDateClasses(day)}`}>
+                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
                           {Boolean(availability.discount) && (
                             <>
                               <span className={styles.label}>{t('Month.discount')}</span>
@@ -152,7 +149,7 @@ const Month = ({
                             </>
                           )}
                         </div>
-                        <div className={`${styles.cellLabelValue} ${isMobileClass} ${getDateClasses(day)}`}>
+                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
                           {Boolean(availability.amountFinal) && (
                             <>
                               <span className={`${styles.label} ${styles.final}`}>{t('Month.final')}</span>

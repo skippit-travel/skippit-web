@@ -14,33 +14,33 @@ type Props = {
   offer?: OfferDef | null;
   href: string;
   target?: string;
-  isSmall?: boolean;
+  size?: 'large' | 'small' | 'smallBelowDesktopXLarge';
 };
 
-const BusinessProfileTeaser = ({ account, offer, href, target = '_self', isSmall = false }: Props) => {
+const BusinessProfileTeaser = ({ account, offer, href, target = '_self', size = 'large' }: Props) => {
   const { t } = useI18n();
   return (
-    <Link href={href} target={target} className={`${styles.container} ${isSmall ? styles.isSmall : ''}`}>
-      <div className={`${styles.photoContainer} ${isSmall ? styles.isSmall : ''}`}>
+    <Link href={href} target={target} className={`${styles.container} ${styles[size] ?? ''}`}>
+      <div className={styles.photoContainer}>
         <Image width={200} height={200} alt="profile" src={account?.user?.photo?.thumbnail ?? userPlaceholder} className={styles.img} />
       </div>
-      <div className={`${styles.info} ${isSmall ? styles.isSmall : ''}`}>
+      <div className={styles.info}>
         <div className={styles.infoTop}>
           {account?.name && (
-            <Typography variant="h5" className={`${styles.infoHeading} ${isSmall ? styles.isSmall : ''}`}>
+            <Typography variant="h5" className={styles.infoHeading}>
               {account.name}
             </Typography>
           )}
           {account.completedTrips && (
-            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>
+            <div className={styles.infoItem}>
               {t('BusinessProfileTeaser.completedTrips', { smart_count: account.completedTrips })}
             </div>
           )}
           {!account.completedTrips && (
-            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>{t('BusinessProfileTeaser.newMember')}</div>
+            <div className={styles.infoItem}>{t('BusinessProfileTeaser.newMember')}</div>
           )}
           {account?.insertedAt && (
-            <div className={`${styles.infoItem} ${isSmall ? styles.isSmall : ''}`}>
+            <div className={styles.infoItem}>
               <span>{`${t('public.search.teaser.account.member.since')}:`}</span>
               <span>{format(new Date(account?.insertedAt), 'PP')}</span>
             </div>

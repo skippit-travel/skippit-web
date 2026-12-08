@@ -8,12 +8,11 @@ import styles from 'components/general/availability/calendar/CostModal.module.sc
 
 type Props = {
   isOpen: boolean;
-  isMobile?: boolean;
   handleClose: () => void;
   handleSubmit: (amount: number, discount: number) => void;
 };
 
-const CostModal = ({ isOpen, isMobile, handleClose, handleSubmit }: Props) => {
+const CostModal = ({ isOpen, handleClose, handleSubmit }: Props) => {
   const { t } = useI18n();
   const [amount, setAmount] = useState('');
   const [discount, setDiscount] = useState('');
@@ -33,9 +32,9 @@ const CostModal = ({ isOpen, isMobile, handleClose, handleSubmit }: Props) => {
 
   return (
     <Modal open={isOpen} onClose={handleClose}>
-      <div className={`${styles.container} ${isMobile ? styles.isMobile : ''}`}>
+      <div className={styles.container}>
         <Typography variant="h5">{t('CostModal.title')}</Typography>
-        <div className={`${styles.fields} ${isMobile ? styles.isMobile : ''}`}>
+        <div className={styles.fields}>
           <NumberField
             name="amount"
             label={t('CostModal.amount')}

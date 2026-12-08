@@ -1,8 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import Button from '@mui/material/Button';
 import { format, addMonths } from 'utils/date';
-import ScreenSize from 'utils/media-queries';
-import useWindowSize from 'hooks/general/useWindowSize';
 import Month from 'components/general/availability/calendar/Month';
 import CostModal from 'components/general/availability/calendar/CostModal';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
@@ -23,9 +21,6 @@ type Props = {
 
 const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
   const { t } = useI18n();
-  const { screen } = useWindowSize();
-  const isMobile = !!screen?.check(ScreenSize.mobileSmall, ScreenSize.mobile, ScreenSize.tablet);
-  const isMobileClass = isMobile ? styles.isMobile : '';
   const {
     hoverRef,
     currentMonth,
@@ -51,8 +46,8 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
 
   return (
     <div>
-      <header className={`${styles.header} ${isMobileClass}`}>
-        <div className={`${styles.navigation} ${isMobileClass}`}>
+      <header className={styles.header}>
+        <div className={styles.navigation}>
           <button onClick={() => setCurrentMonth(state => addMonths(state, -1))} className={styles.navigationButton}>
             <NavigateBeforeIcon />
           </button>
@@ -62,7 +57,7 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
           </button>
           <Button onClick={() => setCurrentMonth(new Date())}>{t('AvailabilityCalendar.today')}</Button>
         </div>
-        <div className={`${styles.actions} ${isMobileClass}`}>
+        <div className={styles.actions}>
           <Button onClick={handleSelectMonth}>{t('AvailabilityCalendar.select.month')}</Button>
           <Button onClick={handleSelectSeason}>{t('AvailabilityCalendar.select.season')}</Button>
           <Button color="error" onClick={handleClearCalendar}>
@@ -79,14 +74,13 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
           endDate={endDate}
           availabilityDates={data}
           isHoverMode={isHoverMode}
-          isMobile={isMobile}
           isInRange={isInRange}
           isSelected={isSelected}
           onDateClick={onDateClick}
           handleDateHover={handleDateHover}
         />
       </div>
-      <CostModal isOpen={isCostOpen} isMobile={isMobile} handleClose={handleCostClose} handleSubmit={handleCostSubmit} />
+      <CostModal isOpen={isCostOpen} handleClose={handleCostClose} handleSubmit={handleCostSubmit} />
     </div>
   );
 };

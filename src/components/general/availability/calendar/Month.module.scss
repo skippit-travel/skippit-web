@@ -68,28 +68,11 @@
   flex-direction: column;
   justify-content: space-between;
 }
-.cellDetails.isMobile {
-  padding: 10px 5px;
-  align-items: flex-end;
-}
 .cellLabelValue {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: var(--font-size-xsmall);
-}
-.cellLabelValue.isMobile {
-  font-size: var(--font-size-xxsmall);
-}
-.cellLabelValue.isMobile .label {
-  display: none;
-}
-.cellLabelValue.isMobile .initial {
-  text-decoration: line-through;
-}
-.cellLabelValue.isMobile .minus {
-  display: initial;
-  color: #666;
 }
 .cellLabelValue .label {
   font-style: italic;
@@ -111,4 +94,24 @@
 .cellLabelValue.selected.start .value,
 .cellLabelValue.selected.end .value {
   color: #eee;
+}
+
+@media (max-width: $laptop - 1px) {
+  .cellDetails {
+    padding: 10px 5px;
+    align-items: flex-end;
+  }
+  .cellLabelValue {
+    font-size: var(--font-size-xxsmall);
+  }
+  .cellLabelValue .label {
+    display: none;
+  }
+  .cellLabelValue .initial {
+    text-decoration: line-through;
+  }
+  .cellLabelValue .minus {
+    display: initial;
+    color: #666;
+  }
 }

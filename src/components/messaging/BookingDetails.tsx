@@ -1,9 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Divider from 'components/general/Divider';
-import ScreenSize from 'utils/media-queries';
 import BookingDef from 'utils/shapes/BookingDef';
-import useWindowSize from 'hooks/general/useWindowSize';
 import { format } from 'utils/date';
 import Typography from '@mui/material/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
@@ -25,7 +23,6 @@ type Props = {
 
 const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, onCancel }: Props) => {
   const { t } = useI18n();
-  const { screen } = useWindowSize();
   return (
     <div className={styles.container}>
       <Typography variant="h3" className={styles.title}>
@@ -35,7 +32,7 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
         account={product}
         target="_blank"
         href={`${ROUTES.PROFILES}/${product.id}`}
-        isSmall={screen?.width <= ScreenSize.desktopLarge.width}
+        size="smallBelowDesktopXLarge"
       />
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
