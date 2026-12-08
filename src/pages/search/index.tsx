@@ -1,14 +1,14 @@
-import useI18n from 'i18n/useI18n';
-import Product from 'utils/vars/Product';
+import useI18n from 'i18n/use-i18n';
+import Product from 'utils/vars/product';
 import { useSearchParams } from 'next/navigation';
 import { getSkipperHref } from 'utils/url-helpers';
-import NoResults from 'components/general/search/NoResults';
-import ResultsGrid from 'components/general/search/ResultsGrid';
-import SearchLayout from 'components/public/search/SearchLayout';
+import NoResults from 'components/general/search/no-results';
+import ResultsGrid from 'components/general/search/results-grid';
+import SearchLayout from 'components/public/search/search-layout';
 import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
-import useSearchResults from 'hooks/search/useSearchResults';
-import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
+import useSearchResults from 'hooks/search/use-search-results';
+import BusinessProfileTeaser from 'components/public/product/crew/business-profile-teaser';
 
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();

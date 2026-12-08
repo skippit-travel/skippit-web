@@ -1,10 +1,10 @@
-import type { Translate } from 'i18n/useI18n';
-import type TagDef from 'utils/shapes/commons/TagDef';
-import type LanguageDef from 'utils/shapes/commons/LanguageDef';
-import type AreaGroupDef from 'utils/shapes/commons/AreaGroupDef';
-import type QualificationDef from 'utils/shapes/commons/QualificationDef';
-import type { CountryDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
-import { QualificationType } from 'utils/vars/commons/QualificationType';
+import type { Translate } from 'i18n/use-i18n';
+import type TagDef from 'utils/shapes/commons/tag-def';
+import type LanguageDef from 'utils/shapes/commons/language-def';
+import type AreaGroupDef from 'utils/shapes/commons/area-group-def';
+import type QualificationDef from 'utils/shapes/commons/qualification-def';
+import type { CountryDef, RegionDef } from 'utils/shapes/commons/location-shapes';
+import { QualificationType } from 'utils/vars/commons/qualification-type';
 
 export type ApiCommons = {
   tags: TagDef[];

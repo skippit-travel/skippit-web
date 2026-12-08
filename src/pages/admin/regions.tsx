@@ -1,13 +1,13 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
-import CrudTable from 'components/cms/table/CrudTable';
-import LayoutCms from 'components/layout/cms/LayoutCms';
-import { CountryDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
+import CrudTable from 'components/cms/table/crud-table';
+import LayoutCms from 'components/layout/cms/layout-cms';
+import { CountryDef, RegionDef } from 'utils/shapes/commons/location-shapes';
 import { getEmptyRegion, translationsChanged } from 'utils/helpers/location-helpers';
-import useRegionTableColumns from 'hooks/cms/location/useRegionTableColumns';
+import useRegionTableColumns from 'hooks/cms/location/use-region-table-columns';
 
 const isChanged = (newRow: RegionDef, oldRow: RegionDef) =>
   newRow.status !== oldRow.status ||

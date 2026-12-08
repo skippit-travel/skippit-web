@@ -6,7 +6,7 @@ import api from 'actions/api';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import Button from '@mui/material/Button';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import LayoutDefault from 'components/layout/layout-default';
 
 type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }> };
 

@@ -1,0 +1,138 @@
+import useI18n from 'i18n/use-i18n';
+import { useRouter } from 'next/router';
+import Product from 'utils/vars/product';
+import Button from '@mui/material/Button';
+import { OfferDef } from 'utils/shapes/offer-shape';
+import { MeInfoDef } from 'utils/shapes/me-info-shape';
+import { useState, ChangeEvent, useRef } from 'react';
+import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import NumberInput from 'components/general/inputs/number-input';
+import Typography from '@mui/material/Typography';
+import DateRangeInput, { DateRange, DateRangePosition } from 'components/general/inputs/date-range-input';
+import { format, equalDateNoTime } from 'utils/date';
+import SelectInput, { SelectChangeEvent } from 'components/general/inputs/select-input';
+import OfferBreakdown from 'components/public/book/offer-breakdown';
+import styles from 'components/public/product/product-availability-widget.module.scss';
+
+type Props = {
+  type: Product;
+  from?: string;
+  to?: string;
+  departure?: string;
+  guests: number | '';
+  availableDates: Date[];
+  locations?: { label: string; value: number }[];
+  offer?: OfferDef | null;
+  meInfo?: MeInfoDef;
+  onBook: (offer?: OfferDef) => void;
+  className?: string;
+};
+
+const ProductAvailabilityWidget = ({
+  type,
+  from,
+  to,
+  departure,
+  guests,
+  availableDates,
+  locations,
+  offer,
+  meInfo,
+  onBook,
+  className = '',
+}: Props) => {
+  const { t } = useI18n();
+  const router = useRouter();
+  const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
+  const guestsRef = useRef<HTMLInputElement>(null);
+  const locationRef = useRef<HTMLSelectElement>(null);
+  const [openDate, setOpenDate] = useState<DateRangePosition | null>(null);
+
+  async function onBookLocal() {
+    if (Product.SKIPPER === type && !departure) {
+      locationRef.current?.focus();
+      return;
+    }
+    if (!guests) {
+      guestsRef.current?.focus();
+      return;
+    }
+    if (!from || !to) {
+      setOpenDate('start');
+      return;
+    }
+    onBook();
+  }
+
+  function onRangeChange([rangeFrom, rangeTo]: DateRange) {
+    router.push({
+      query: {
+        ...router.query,
+        from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd'),
+        to: rangeTo && format(rangeTo, 'yyyy-MM-dd'),
+      },
+    });
+  }
+
+  function onLocationChange(e: SelectChangeEvent) {
+    router.push({
+      query: { ...router.query, departure: e.target.value },
+    });
+  }
+
+  function onGuestsChange(e: ChangeEvent<HTMLInputElement>) {
+    router.push({
+      query: { ...router.query, guests: e.target.value },
+    });
+  }
+
+  return (
+    <div className={`${styles.container} ${className}`}>
+      {offer === undefined && <span className={styles.addDates}>{t('BusinessProfileCheckAvailability.add-dates')}</span>}
+      <DateRangeInput
+        open={openDate}
+        onOpenChange={setOpenDate}
+        value={[from ? new Date(from) : null, to ? new Date(to) : null]}
+        labels={{
+          start: t('BusinessProfileCheckAvailability.check-in'),
+          end: t('BusinessProfileCheckAvailability.check-out'),
+        }}
+        disablePast
+        shouldDisableDate={day => !availableDates.some(availableDay => equalDateNoTime(day, availableDay))}
+        markAvailableDays
+        onChange={onRangeChange}
+      />
+      {Product.SKIPPER === type && locations && (
+        <SelectInput
+          ref={locationRef}
+          value={departure}
+          options={locations}
+          label={t('BusinessProfileCheckAvailability.departure')}
+          onChange={onLocationChange}
+          className={styles.destination}
+        />
+      )}
+      <NumberInput
+        ref={guestsRef}
+        name="guests"
+        value={guests}
+        label={t('BusinessProfileCheckAvailability.guests')}
+        onChange={onGuestsChange}
+        variant="outlined"
+        className={styles.guests}
+      />
+      {offer === null && <div className={styles.notAvailable}>{t('BusinessProfileCheckAvailability.not-available')}</div>}
+      {offer && from && to && <OfferBreakdown from={from} to={to} offer={offer} />}
+      <div className={styles.submitContainer}>
+        <Typography variant="body2" component="span" className={styles.noCharge}>
+          {t('BusinessProfileCheckAvailability.no-charge')}
+        </Typography>
+        <Button type="button" color="primary" variant="contained" onClick={onBookLocal} disabled={!isBookEnabled} className={styles.submit}>
+          {t('BusinessProfileCheckAvailability.request')}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default ProductAvailabilityWidget;

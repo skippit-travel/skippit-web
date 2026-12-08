@@ -1,12 +1,12 @@
 import useSWR from 'swr';
-import useI18n from 'i18n/useI18n';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import useI18n from 'i18n/use-i18n';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
-import LayoutCms from 'components/layout/cms/LayoutCms';
+import LayoutCms from 'components/layout/cms/layout-cms';
 import statusColumn from 'components/cms/table/status-column';
-import BatchEditTable from 'components/cms/table/BatchEditTable';
+import BatchEditTable from 'components/cms/table/batch-edit-table';
 
 type AreaGroup = { id: number; code: string };
 

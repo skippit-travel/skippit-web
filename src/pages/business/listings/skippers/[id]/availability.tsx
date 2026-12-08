@@ -1,17 +1,17 @@
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 import { useParams } from 'next/navigation';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import LayoutTitle from 'components/layout/LayoutTitle';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import LayoutTitle from 'components/layout/layout-title';
+import LayoutDefault from 'components/layout/layout-default';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
-import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
+import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
 import { format } from 'utils/date';
 import { transformAvailabilityDates, type ApiAvailabilityDate } from 'utils/transform/transform-availability';
-import AvailabilityCalendar from 'components/general/availability/calendar/AvailabilityCalendar';
+import AvailabilityCalendar from 'components/general/availability/calendar/availability-calendar';
 import {
   getAvailabilityHrefGenerator,
   getAvailabilityTextGenerator,

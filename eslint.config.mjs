@@ -18,11 +18,11 @@ const axiosBan = {
 };
 
 const filesWithEffects = [
-  'src/auth/withAuth.tsx',
-  'src/auth/withRedirectAuthenticated.tsx',
-  'src/hooks/auth/useSocialLanding.ts',
-  'src/hooks/availability/useAvailabilityCalendar.ts',
-  'src/hooks/general/useIsScrolled.ts',
+  'src/auth/with-auth.tsx',
+  'src/auth/with-redirect-authenticated.tsx',
+  'src/hooks/auth/use-social-landing.ts',
+  'src/hooks/availability/use-availability-calendar.ts',
+  'src/hooks/general/use-is-scrolled.ts',
 ];
 
 export default tseslint.config(

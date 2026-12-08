@@ -1,12 +1,12 @@
 import useSWR from 'swr';
 import { useParams } from 'next/navigation';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import LayoutCms from 'components/layout/cms/LayoutCms';
-import type { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
-import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
+import LayoutCms from 'components/layout/cms/layout-cms';
+import type { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
+import AdminSkipperListing from 'components/cms/listings/admin-skipper-listing';
 
 const AdminListingsSkipperPage = () => {
   const params = useParams();

@@ -1,4 +1,4 @@
-import UserDef from 'utils/shapes/commons/UserDef';
+import UserDef from 'utils/shapes/commons/user-def';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 
 export function transformUser(user: UserDef, showImagePlaceholder: boolean = true): UserDef {

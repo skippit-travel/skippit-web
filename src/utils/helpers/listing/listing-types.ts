@@ -1,4 +1,4 @@
-import CrewStep from 'utils/vars/product/crew/CrewStep';
+import CrewStep from 'utils/vars/product/crew/crew-step';
 
 export type StepDef = {
   order: number,

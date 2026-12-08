@@ -1,17 +1,17 @@
 import { useState } from 'react';
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 import { useParams } from 'next/navigation';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
-import useUpload from 'hooks/file/useUpload';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
+import useUpload from 'hooks/file/use-upload';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import useCrewListing from 'hooks/listings/useCrewListing';
-import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
+import LayoutDefault from 'components/layout/layout-default';
+import useCrewListing from 'hooks/listings/use-crew-listing';
+import BusinessProfileEdit from 'components/business/profile/edit/business-profile-edit';
 import { transformCrewListingView } from 'utils/transform/transform-crew-listing';
-import type PhoneDef from 'utils/shapes/general/PhoneDef';
-import type { EditOption } from 'components/business/profile/edit/AutocompleteEdit';
+import type PhoneDef from 'utils/shapes/general/phone-def';
+import type { EditOption } from 'components/business/profile/edit/autocomplete-edit';
 
 const BusinessListingsSkippersPage = () => {
   const { t } = useI18n();

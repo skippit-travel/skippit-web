@@ -1,7 +1,7 @@
-import withAuth from 'auth/withAuth';
+import withAuth from 'auth/with-auth';
 import { useRouter } from 'next/router';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import MessagesPage from 'components/messaging/MessagesPage';
+import LayoutDefault from 'components/layout/layout-default';
+import MessagesPage from 'components/messaging/messages-page';
 
 const ClientMessagesPage = () => {
   const { query } = useRouter();

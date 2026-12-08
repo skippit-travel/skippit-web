@@ -1,4 +1,4 @@
-import LayoutDefault from 'components/layout/LayoutDefault';
+import LayoutDefault from 'components/layout/layout-default';
 import Typography from '@mui/material/Typography';
 import styles from 'components/legal/legal.module.scss';
 

@@ -1,6 +1,6 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
-import CompanyFormPage from 'components/settings/companies/CompanyFormPage';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
+import CompanyFormPage from 'components/settings/companies/company-form-page';
 
 const CompanyEditPage = () => (
   <CompanyFormPage />

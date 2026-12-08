@@ -2,12 +2,12 @@ import useSWR from 'swr';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { paths } from 'actions/paths';
-import useBookParams from 'hooks/book/useBookParams';
-import { YachtDef } from 'utils/shapes/product/YachtShape';
-import Yacht from 'components/public/product/yacht/Yacht';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import useBookParams from 'hooks/book/use-book-params';
+import { YachtDef } from 'utils/shapes/product/yacht-shape';
+import Yacht from 'components/public/product/yacht/yacht';
+import LayoutDefault from 'components/layout/layout-default';
 import { transformYacht } from 'utils/transform/transform-yacht';
-import useCheckAvailability from 'hooks/book/useCheckAvailability';
+import useCheckAvailability from 'hooks/book/use-check-availability';
 
 const BoatPage = () => {
   const router = useRouter();

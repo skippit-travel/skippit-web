@@ -1,18 +1,18 @@
-import withAuth from 'auth/withAuth';
+import withAuth from 'auth/with-auth';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
-import useUpload from 'hooks/file/useUpload';
+import useUpload from 'hooks/file/use-upload';
 import { paths } from 'actions/paths';
 import Link from 'next/link';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import { ImageDef } from 'utils/shapes/general/ImageShape';
+import { ImageDef } from 'utils/shapes/general/image-shape';
 import { getRedirect } from 'utils/helpers/router-helpers';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import LayoutDefault from 'components/layout/layout-default';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import Typography from '@mui/material/Typography';
-import UploadPhoto from 'components/settings/personal/UploadPhoto';
-import styles from 'pages/register/RegisterUploadPhotoPage.module.scss';
+import UploadPhoto from 'components/settings/personal/upload-photo';
+import styles from 'pages/register/register-upload-photo-page.module.scss';
 
 const RegisterUploadPhotoPage = () => {
   const router = useRouter();

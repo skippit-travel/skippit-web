@@ -1,11 +1,11 @@
 import { isAdult } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { parsePhoneNumber } from 'awesome-phonenumber';
-import CrewStep from 'utils/vars/product/crew/CrewStep';
+import CrewStep from 'utils/vars/product/crew/crew-step';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
-import type CompanyDef from 'utils/shapes/general/CompanyDef';
-import type PhoneDef from 'utils/shapes/general/PhoneDef';
-import type { ImageDef } from 'utils/shapes/general/ImageShape';
+import type CompanyDef from 'utils/shapes/general/company-def';
+import type PhoneDef from 'utils/shapes/general/phone-def';
+import type { ImageDef } from 'utils/shapes/general/image-shape';
 import type { ListingSteps, StepDef } from 'utils/helpers/listing/listing-types';
 
 type Errors = Record<string, string>;

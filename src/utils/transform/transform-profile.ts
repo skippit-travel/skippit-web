@@ -1,6 +1,6 @@
 import { transformUser } from 'utils/transform/transform-user';
 import transformOffer from 'utils/transform/booking/transform-offer';
-import SkipperDef, { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
+import SkipperDef, { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
 export function transformProfileTeaser(teaser: SkipperTeaserDef): SkipperTeaserDef {

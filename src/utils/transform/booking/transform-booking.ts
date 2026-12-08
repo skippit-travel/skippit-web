@@ -1,9 +1,9 @@
-import Product from 'utils/vars/Product';
-import type BookingDef from 'utils/shapes/BookingDef';
-import type { BookingProductDef } from 'utils/shapes/BookingDef';
-import type { OfferDef } from 'utils/shapes/OfferShape';
-import type { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
-import type { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
+import Product from 'utils/vars/product';
+import type BookingDef from 'utils/shapes/booking-def';
+import type { BookingProductDef } from 'utils/shapes/booking-def';
+import type { OfferDef } from 'utils/shapes/offer-shape';
+import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
+import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 import { transformUser } from 'utils/transform/transform-user';
 import transformOffer from 'utils/transform/booking/transform-offer';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';

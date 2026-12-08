@@ -1,4 +1,4 @@
-import QualificationDef, { SkipperQualificationDef } from 'utils/shapes/commons/QualificationDef';
+import QualificationDef, { SkipperQualificationDef } from 'utils/shapes/commons/qualification-def';
 
 function transformQualification(qualification: QualificationDef): QualificationDef {
   return {

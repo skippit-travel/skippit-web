@@ -4,8 +4,8 @@ import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import UnsubscribeSuccess from 'components/public/newsletter/UnsubscribeSuccess';
-import UnsubscribeNotFound from 'components/public/newsletter/UnsubscribeNotFound';
+import UnsubscribeSuccess from 'components/public/newsletter/unsubscribe-success';
+import UnsubscribeNotFound from 'components/public/newsletter/unsubscribe-not-found';
 
 const unsubscribe = ([path, token]: [string, string]) => api.del(path, { token });
 

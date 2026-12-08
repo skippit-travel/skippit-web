@@ -1,15 +1,15 @@
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import SettingsItem from 'components/settings/SettingsItem';
-import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import LayoutDefault from 'components/layout/layout-default';
+import SettingsItem from 'components/settings/settings-item';
+import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import { checkPermissions, useAuthenticated } from 'auth/auth-store';
 import LockIcon from '@mui/icons-material/Lock';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
-import styles from 'pages/settings/SettingsPage.module.scss';
+import styles from 'pages/settings/settings-page.module.scss';
 
 const SettingsPage = () => {
   const { t } = useI18n();

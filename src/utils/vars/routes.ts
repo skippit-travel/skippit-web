@@ -1,4 +1,4 @@
-import Product from './Product';
+import Product from 'utils/vars/product';
 
 type Id = number | string;
 

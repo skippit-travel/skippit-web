@@ -1,0 +1,88 @@
+import useI18n from 'i18n/use-i18n';
+import Button from '@mui/material/Button';
+import { format, addMonths } from 'utils/date';
+import Month from 'components/general/availability/calendar/month';
+import CostModal from 'components/general/availability/calendar/cost-modal';
+import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
+import NavigateNextIcon from '@mui/icons-material/NavigateNext';
+import useAvailabilityCalendar from 'hooks/availability/use-availability-calendar';
+import styles from 'components/general/availability/calendar/availability-calendar.module.scss';
+
+type Props = {
+  data: {
+    date: Date;
+    amount: number;
+    discount: number;
+    amountFinal: number;
+  }[];
+  onSubmit: Parameters<typeof useAvailabilityCalendar>[0];
+  onClear: () => void;
+};
+
+const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
+  const { t } = useI18n();
+  const {
+    hoverRef,
+    currentMonth,
+    startDate,
+    endDate,
+    hoverDate,
+    isCostOpen,
+    setCurrentMonth,
+
+    isHoverMode,
+    isInRange,
+    isSelected,
+
+    handleDateHover,
+    handleSelectMonth,
+    handleSelectSeason,
+    handleClearCalendar,
+    handleCostClose,
+    handleCostSubmit,
+
+    onDateClick,
+  } = useAvailabilityCalendar(onSubmit, onClear);
+
+  return (
+    <div>
+      <header className={styles.header}>
+        <div className={styles.navigation}>
+          <button onClick={() => setCurrentMonth(state => addMonths(state, -1))} className={styles.navigationButton}>
+            <NavigateBeforeIcon />
+          </button>
+          <span className={styles.navigationMonth}>{format(currentMonth, 'MMMM yyyy')}</span>
+          <button onClick={() => setCurrentMonth(state => addMonths(state, 1))} className={styles.navigationButton}>
+            <NavigateNextIcon />
+          </button>
+          <Button onClick={() => setCurrentMonth(new Date())}>{t('AvailabilityCalendar.today')}</Button>
+        </div>
+        <div className={styles.actions}>
+          <Button onClick={handleSelectMonth}>{t('AvailabilityCalendar.select.month')}</Button>
+          <Button onClick={handleSelectSeason}>{t('AvailabilityCalendar.select.season')}</Button>
+          <Button color="error" onClick={handleClearCalendar}>
+            {t('AvailabilityCalendar.clear')}
+          </Button>
+        </div>
+      </header>
+      <div className={styles.monthContainer}>
+        <Month
+          contentRef={hoverRef}
+          month={currentMonth}
+          hoverDate={hoverDate}
+          startDate={startDate}
+          endDate={endDate}
+          availabilityDates={data}
+          isHoverMode={isHoverMode}
+          isInRange={isInRange}
+          isSelected={isSelected}
+          onDateClick={onDateClick}
+          handleDateHover={handleDateHover}
+        />
+      </div>
+      <CostModal isOpen={isCostOpen} handleClose={handleCostClose} handleSubmit={handleCostSubmit} />
+    </div>
+  );
+};
+
+export default AvailabilityCalendar;

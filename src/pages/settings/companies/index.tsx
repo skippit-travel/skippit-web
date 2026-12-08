@@ -1,17 +1,17 @@
-import withAuth from 'auth/withAuth';
-import useI18n from 'i18n/useI18n';
+import withAuth from 'auth/with-auth';
+import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
-import Card from 'components/general/Card';
+import Card from 'components/general/card';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Link from 'next/link';
 import AddIcon from '@mui/icons-material/Add';
-import CompanyDef from 'utils/shapes/general/CompanyDef';
-import Company from 'components/settings/companies/Company';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import styles from 'pages/settings/companies/SettingsCompaniesPage.module.scss';
+import CompanyDef from 'utils/shapes/general/company-def';
+import Company from 'components/settings/companies/company';
+import LayoutDefault from 'components/layout/layout-default';
+import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
+import styles from 'pages/settings/companies/settings-companies-page.module.scss';
 
 const SettingsCompaniesPage = () => {
   const { t } = useI18n();

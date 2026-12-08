@@ -1,14 +1,14 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import api, { Page } from 'actions/api';
 import { paths } from 'actions/paths';
-import CrudTable from 'components/cms/table/CrudTable';
-import LayoutCms from 'components/layout/cms/LayoutCms';
+import CrudTable from 'components/cms/table/crud-table';
+import LayoutCms from 'components/layout/cms/layout-cms';
 import { transformLocation } from 'utils/transform/transform-location';
-import { LocationDef, NssLocationDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
+import { LocationDef, NssLocationDef, RegionDef } from 'utils/shapes/commons/location-shapes';
 import { getEmptyLocation, translationsChanged } from 'utils/helpers/location-helpers';
-import useLocationTableColumns from 'hooks/cms/location/useLocationTableColumns';
+import useLocationTableColumns from 'hooks/cms/location/use-location-table-columns';
 
 const isChanged = (newRow: LocationDef, oldRow: LocationDef) =>
   newRow.nausysLocationMapping.externalLocationId !== oldRow.nausysLocationMapping.externalLocationId ||

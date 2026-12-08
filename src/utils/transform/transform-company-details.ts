@@ -1,4 +1,4 @@
-import CompanyDef from 'utils/shapes/general/CompanyDef';
+import CompanyDef from 'utils/shapes/general/company-def';
 
 export default function transformCompanyDetails(data: Partial<CompanyDef> & Pick<CompanyDef, 'id' | 'phone'>): CompanyDef {
   return {

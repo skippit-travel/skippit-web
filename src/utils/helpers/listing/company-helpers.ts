@@ -1,9 +1,9 @@
 import type { ParsedUrlQuery } from 'querystring';
-import type { Translate } from 'i18n/useI18n';
+import type { Translate } from 'i18n/use-i18n';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Status from 'utils/vars/commons/Status';
-import type CompanyDef from 'utils/shapes/general/CompanyDef';
+import Status from 'utils/vars/commons/status';
+import type CompanyDef from 'utils/shapes/general/company-def';
 
 export const CompanyEmpty = {
   id: '',

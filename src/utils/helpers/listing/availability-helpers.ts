@@ -1,6 +1,6 @@
 import type { ParsedUrlQuery } from 'querystring';
 import ROUTES from 'utils/vars/routes';
-import Status from 'utils/vars/commons/Status';
+import Status from 'utils/vars/commons/status';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';

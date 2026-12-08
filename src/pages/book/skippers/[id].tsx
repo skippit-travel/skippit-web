@@ -1,5 +1,5 @@
-import withAuth from 'auth/withAuth';
-import useI18n from 'i18n/useI18n';
+import withAuth from 'auth/with-auth';
+import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { toSearchParams } from 'utils/url-helpers';
@@ -10,17 +10,17 @@ import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Button from '@mui/material/Button';
 import Link from 'next/link';
-import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
+import LayoutDefault from 'components/layout/layout-default';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import { useState } from 'react';
 import type { Query } from 'actions/api';
 import EventIcon from '@mui/icons-material/Event';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
-import OverviewOffer from 'components/public/book/overview/OverviewOffer';
-import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
+import OverviewOffer from 'components/public/book/overview/overview-offer';
+import BookSkipperSection from 'components/public/book/overview/book-skipper-section';
 import { transformBookSkipperOverview } from 'utils/transform/booking/transform-booking';
-import styles from 'pages/book/skippers/BookSkipperPage.module.scss';
+import styles from 'pages/book/skippers/book-skipper-page.module.scss';
 
 const BookSkipperPage = () => {
   const { t } = useI18n();

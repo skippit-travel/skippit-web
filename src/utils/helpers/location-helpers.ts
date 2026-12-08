@@ -1,6 +1,6 @@
-import Status from 'utils/vars/commons/Status';
-import TranslationDef, { TRANSLATION_EMPTY } from 'utils/shapes/general/TranslationDef';
-import { LocationMappingDef } from 'utils/shapes/commons/LocationShapes';
+import Status from 'utils/vars/commons/status';
+import TranslationDef, { TRANSLATION_EMPTY } from 'utils/shapes/general/translation-def';
+import { LocationMappingDef } from 'utils/shapes/commons/location-shapes';
 
 export const EMPTY_NAUSYS_LOCATION_MAPPING: LocationMappingDef = {
   externalLocationId: '',
