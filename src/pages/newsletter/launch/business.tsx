@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import Head from 'next/head';
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 import type { FormikErrors } from 'formik';
 import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import Alert from '@mui/material/Alert';
-import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
-import LaunchNewsletterFormBusiness, { type LaunchNewsletterValues } from 'components/public/newsletter/LaunchNewsletterFormBusiness';
-import styles from 'pages/newsletter/launch/LaunchNewsletterBusinessPage.module.scss';
+import LaunchNewsletterDescription from 'components/public/newsletter/launch-newsletter-description';
+import LaunchNewsletterFormBusiness, { type LaunchNewsletterValues } from 'components/public/newsletter/launch-newsletter-form-business';
+import styles from 'pages/newsletter/launch/launch-newsletter-business-page.module.scss';
 
 const LaunchNewsletterBusinessPage = () => {
   const { t } = useI18n();

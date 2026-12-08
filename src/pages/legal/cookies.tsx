@@ -1,5 +1,5 @@
-import useI18n from 'i18n/useI18n';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import useI18n from 'i18n/use-i18n';
+import LayoutDefault from 'components/layout/layout-default';
 import Typography from '@mui/material/Typography';
 
 const TermsPage = () => {

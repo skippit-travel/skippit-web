@@ -1,9 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { mutate } from 'swr';
 import type { AxiosError, AxiosInstance } from 'axios';
-import Globals from 'utils/Globals';
+import Globals from 'utils/globals';
 import { paths } from 'actions/paths';
-import { decodeJwt, isExpired } from 'auth/JwtUtils';
+import { decodeJwt, isExpired } from 'auth/jwt-utils';
 
 declare module 'axios' {
   interface AxiosRequestConfig {

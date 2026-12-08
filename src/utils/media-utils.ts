@@ -1,5 +1,5 @@
 import EXIF from 'exif-js';
-import type { ImageUrls } from 'utils/shapes/general/ImageShape';
+import type { ImageUrls } from 'utils/shapes/general/image-shape';
 
 const userPlaceholder = '/img/user-placeholder-160.png';
 const logoPlaceholder = '/img/logo-placeholder-200.png';

@@ -1,4 +1,4 @@
-import { OfferDef } from 'utils/shapes/OfferShape';
+import { OfferDef } from 'utils/shapes/offer-shape';
 
 export default function transformOffer(offer: OfferDef): OfferDef;
 export default function transformOffer(offer?: OfferDef | null): OfferDef | null;

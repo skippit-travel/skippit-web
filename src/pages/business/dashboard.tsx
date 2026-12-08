@@ -1,11 +1,11 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
-import useI18n from 'i18n/useI18n';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
+import useI18n from 'i18n/use-i18n';
+import LayoutDefault from 'components/layout/layout-default';
 import Typography from '@mui/material/Typography';
-import useBusinessBookings from 'hooks/booking/useBusinessBookings';
-import BusinessBookingsList from 'components/bookings/list/BusinessBookingsList';
-import styles from 'pages/business/BusinessDashboard.module.scss';
+import useBusinessBookings from 'hooks/booking/use-business-bookings';
+import BusinessBookingsList from 'components/bookings/list/business-bookings-list';
+import styles from 'pages/business/business-dashboard.module.scss';
 
 const BusinessDashboard = () => {
   const { t } = useI18n();

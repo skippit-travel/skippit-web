@@ -1,5 +1,5 @@
-import BookingStatus from 'utils/vars/bookings/BookingStatus';
-import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
+import BookingStatus from 'utils/vars/bookings/booking-status';
+import PaymentStatus from 'utils/vars/bookings/payment-status';
 
 export function getClassForBookingStatus(status: string) {
   if (BookingStatus.APPROVAL_PENDING === status) return 'warning';

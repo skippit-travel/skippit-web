@@ -1,5 +1,5 @@
 import { FieldValidator, useField, useFormikContext } from 'formik';
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 
 export default function useFormField<Value>(name: string, errorName = name, validate?: FieldValidator) {
   const { t } = useI18n();

@@ -1,11 +1,11 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import Button from '@mui/material/Button';
-import useNausysSync from 'hooks/cms/useNausysSync';
-import LayoutCms from 'components/layout/cms/LayoutCms';
-import CmsDashboardPaper from 'components/cms/general/CmsDashboardPaper';
-import useNausysDeleteAvailabilities from 'hooks/cms/useNausysDeleteAvailabilities';
-import styles from 'pages/admin/CmsDashboard.module.scss';
+import useNausysSync from 'hooks/cms/use-nausys-sync';
+import LayoutCms from 'components/layout/cms/layout-cms';
+import CmsDashboardPaper from 'components/cms/general/cms-dashboard-paper';
+import useNausysDeleteAvailabilities from 'hooks/cms/use-nausys-delete-availabilities';
+import styles from 'pages/admin/cms-dashboard.module.scss';
 
 const CmsDashboard = () => {
   const deleteAvailabilities = useNausysDeleteAvailabilities();

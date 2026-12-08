@@ -2,8 +2,8 @@ import useSWRImmutable from 'swr/immutable';
 import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import styles from 'pages/auth/verify/VerifyEmailPage.module.scss';
+import LayoutDefault from 'components/layout/layout-default';
+import styles from 'pages/auth/verify/verify-email-page.module.scss';
 
 const confirm = ([path, token]: [string, string]) => api.put(path, undefined, { params: { token } });
 

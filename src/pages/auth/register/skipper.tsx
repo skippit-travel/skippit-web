@@ -1,11 +1,11 @@
-import useI18n from 'i18n/useI18n';
-import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
-import useRegister from 'hooks/auth/useRegister';
-import AuthContainer from 'components/auth/AuthContainer';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import RegisterForm from 'components/auth/register/RegisterForm';
-import SocialDivider from 'components/auth/social/SocialDivider';
-import SocialButtons from 'components/auth/social/SocialButtons';
+import useI18n from 'i18n/use-i18n';
+import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
+import useRegister from 'hooks/auth/use-register';
+import AuthContainer from 'components/auth/auth-container';
+import LayoutDefault from 'components/layout/layout-default';
+import RegisterForm from 'components/auth/register/register-form';
+import SocialDivider from 'components/auth/social/social-divider';
+import SocialButtons from 'components/auth/social/social-buttons';
 
 const BusinessRegisterPage = () => {
   const { t } = useI18n();

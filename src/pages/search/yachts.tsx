@@ -1,14 +1,14 @@
-import useI18n from 'i18n/useI18n';
-import Product from 'utils/vars/Product';
+import useI18n from 'i18n/use-i18n';
+import Product from 'utils/vars/product';
 import { getYachtHref } from 'utils/url-helpers';
 import { useSearchParams } from 'next/navigation';
-import NoResults from 'components/general/search/NoResults';
-import ResultsGrid from 'components/general/search/ResultsGrid';
-import SearchLayout from 'components/public/search/SearchLayout';
-import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
+import NoResults from 'components/general/search/no-results';
+import ResultsGrid from 'components/general/search/results-grid';
+import SearchLayout from 'components/public/search/search-layout';
+import YachtTeaser from 'components/public/product/yacht/yacht-teaser';
 import { paths } from 'actions/paths';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
-import useSearchResults from 'hooks/search/useSearchResults';
+import useSearchResults from 'hooks/search/use-search-results';
 
 const SearchYachtsPage = () => {
   const { t } = useI18n();

@@ -1,12 +1,12 @@
 import { Formik, type FormikErrors } from 'formik';
-import useI18n from 'i18n/useI18n';
+import useI18n from 'i18n/use-i18n';
 import { useState } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Button from '@mui/material/Button';
-import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
-import AuthContainer from 'components/auth/AuthContainer';
-import LayoutDefault from 'components/layout/LayoutDefault';
+import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
+import AuthContainer from 'components/auth/auth-container';
+import LayoutDefault from 'components/layout/layout-default';
 import { AuthForm, AuthFormActions, AuthFormTextField } from 'components/auth/auth-components';
 
 function ForgotPasswordPage() {

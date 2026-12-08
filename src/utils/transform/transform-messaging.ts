@@ -1,7 +1,7 @@
 import { format, isToday } from 'utils/date';
-import type UserDef from 'utils/shapes/commons/UserDef';
-import type MessageDef from 'utils/shapes/messaging/MessageDef';
-import type ConversationDef from 'utils/shapes/messaging/ConversationDef';
+import type UserDef from 'utils/shapes/commons/user-def';
+import type MessageDef from 'utils/shapes/messaging/message-def';
+import type ConversationDef from 'utils/shapes/messaging/conversation-def';
 import { transformUser } from 'utils/transform/transform-user';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 

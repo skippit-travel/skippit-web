@@ -1,6 +1,6 @@
 import { GridRenderEditCellParams } from '@mui/x-data-grid';
-import TranslationDef from 'utils/shapes/general/TranslationDef';
-import TranslationEditComponent from 'components/cms/table/TranslationEditComponent';
+import TranslationDef from 'utils/shapes/general/translation-def';
+import TranslationEditComponent from 'components/cms/table/translation-edit-component';
 
 type TranslatedRow = { nameTranslations?: TranslationDef };
 

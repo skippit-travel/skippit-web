@@ -1,9 +1,9 @@
 import useSWR from 'swr';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
-import UsersTable, { UserRow } from 'components/cms/UsersTable';
-import LayoutCms from 'components/layout/cms/LayoutCms';
+import UsersTable, { UserRow } from 'components/cms/users-table';
+import LayoutCms from 'components/layout/cms/layout-cms';
 
 const UsersPage = () => {
   const { data: users = [] } = useSWR<UserRow[]>(paths.users);

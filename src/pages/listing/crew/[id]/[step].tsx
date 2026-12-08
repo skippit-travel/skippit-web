@@ -1,21 +1,21 @@
-import withAuth from 'auth/withAuth';
-import useI18n from 'i18n/useI18n';
+import withAuth from 'auth/with-auth';
+import useI18n from 'i18n/use-i18n';
 import { Form, Formik } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import useUpload from 'hooks/file/useUpload';
-import CrewStep from 'utils/vars/product/crew/CrewStep';
+import useUpload from 'hooks/file/use-upload';
+import CrewStep from 'utils/vars/product/crew/crew-step';
 import { initializeTouched } from 'utils/listing-helpers';
-import useListing from 'hooks/listings/useListing';
-import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
-import useCrewListing from 'hooks/listings/useCrewListing';
-import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
-import CrewListingProfile from 'components/business/profile/CrewListingProfile';
-import CrewListingLicence from 'components/business/profile/CrewListingLicence';
+import useListing from 'hooks/listings/use-listing';
+import useUploadCompanyLogo from 'hooks/file/use-upload-company-logo';
+import useCrewListing from 'hooks/listings/use-crew-listing';
+import LayoutListingWizard from 'components/layout/listing/layout-listing-wizard';
+import CrewListingProfile from 'components/business/profile/crew-listing-profile';
+import CrewListingLicence from 'components/business/profile/crew-listing-licence';
 import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
-import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
-import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
-import styles from 'pages/listing/crew/[id]/SkipperListingPage.module.scss';
+import CrewListingCompanyDetails from 'components/business/profile/crew-listing-company-details';
+import CrewListingPersonalDetails from 'components/business/profile/crew-listing-personal-details';
+import styles from 'pages/listing/crew/[id]/skipper-listing-page.module.scss';
 
 const SkipperListingPage = () => {
   const { t } = useI18n();

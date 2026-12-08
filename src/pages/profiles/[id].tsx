@@ -1,18 +1,18 @@
-import type SkipperDef from 'utils/shapes/product/SkipperDef';
+import type SkipperDef from 'utils/shapes/product/skipper-def';
 import useSWR from 'swr';
 import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { paths } from 'actions/paths';
-import useBookParams from 'hooks/book/useBookParams';
-import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
+import useBookParams from 'hooks/book/use-book-params';
+import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import useCheckAvailability from 'hooks/book/useCheckAvailability';
+import LayoutDefault from 'components/layout/layout-default';
+import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
-import NotFoundComponent from 'components/general/NotFoundComponent';
-import BusinessProfile from 'components/public/product/crew/BusinessProfile';
-import styles from 'pages/profiles/SkipperPage.module.scss';
+import NotFoundComponent from 'components/general/not-found-component';
+import BusinessProfile from 'components/public/product/crew/business-profile';
+import styles from 'pages/profiles/skipper-page.module.scss';
 
 type CommonLocation = { name: string; code: number };
 

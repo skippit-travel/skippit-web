@@ -39,7 +39,9 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
   files in `eslint.config.mjs`; compute during render or act in event handlers instead.
 - No `useMemo`/`useCallback`: the React Compiler memoizes.
 - No `any` (ESLint rejects it); prefer inferred return types.
-- Styles go in SCSS modules next to the component (`Component.module.scss`). The breakpoint
+- File names are kebab-case (`chat-box.tsx`, `use-chat.ts`); components and hooks inside keep
+  their PascalCase and camelCase names.
+- Styles go in SCSS modules next to the component (`chat-box.module.scss`). The breakpoint
   variables in `styles/breakpoints.scss` are available in every SCSS file.
 - Read backend data with SWR (`useSWR(paths.x)` or `useSWR([paths.x, query])`; the global fetcher
   is set in `_app.tsx`) and write with `api.post/put/del`, then `mutate`. `axios` is banned
@@ -47,7 +49,8 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
 - Formik fields live in `components/general/fields/` (one file each, no barrel) and read their
   value and translated error with `useFormField`.
 - Admin tables use the MUI DataGrid `DataTable` (`components/cms/table/`); pages that edit rows
-  locally and save them together use `BatchEditTable`.
+  locally and save them together use `BatchEditTable`; pages that save one row at a time with a
+  confirmation use `CrudTable`.
 - All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.ts`.
 - Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`). Shared
   MUI defaults (Button, Typography headings) live in `src/styles/theme.ts`.

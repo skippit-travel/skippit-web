@@ -1,12 +1,12 @@
 import { useRouter } from 'next/router';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import LayoutCms from 'components/layout/cms/LayoutCms';
+import LayoutCms from 'components/layout/cms/layout-cms';
 import { useState } from 'react';
-import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';
+import EmailTemplateTest from 'components/cms/email/email-template-test';
 import {
   EmailTemplateFormDef,
   EmailTemplateTestDef,

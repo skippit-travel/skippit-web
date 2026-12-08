@@ -1,11 +1,11 @@
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
-import LayoutCms from 'components/layout/cms/LayoutCms';
+import LayoutCms from 'components/layout/cms/layout-cms';
 import statusColumn from 'components/cms/table/status-column';
-import BatchEditTable from 'components/cms/table/BatchEditTable';
-import { QualificationTypeOptions } from 'utils/vars/commons/QualificationType';
+import BatchEditTable from 'components/cms/table/batch-edit-table';
+import { QualificationTypeOptions } from 'utils/vars/commons/qualification-type';
 
 const columns: GridColDef[] = [
   { field: 'id', headerName: 'ID', width: 70 },

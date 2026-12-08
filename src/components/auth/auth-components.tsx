@@ -1,8 +1,8 @@
 import { Form } from 'formik';
 import { ComponentProps, ReactElement } from 'react';
 import Alert from '@mui/material/Alert';
-import CheckboxField from 'components/general/fields/CheckboxField';
-import TextField from 'components/general/fields/TextField';
+import CheckboxField from 'components/general/fields/checkbox-field';
+import TextField from 'components/general/fields/text-field';
 import styles from 'components/auth/auth-components.module.scss';
 
 type AuthFormCheckboxProps = ComponentProps<typeof CheckboxField> & {

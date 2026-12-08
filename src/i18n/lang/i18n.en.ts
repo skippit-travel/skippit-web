@@ -1,13 +1,13 @@
-import Tag from 'utils/vars/commons/Tag';
-import Status from 'utils/vars/commons/Status';
-import SortBy from 'utils/vars/commons/SortBy';
-import Country from 'utils/vars/commons/Country';
-import Language from 'utils/vars/commons/Language';
-import AccountType from 'utils/vars/commons/AccountType';
-import LicenceType from 'utils/vars/commons/LicenceType';
-import BookingStatus from 'utils/vars/bookings/BookingStatus';
-import PaymentStatus from 'utils/vars/bookings/PaymentStatus';
-import MessageStatus from 'utils/vars/messaging/MessageStatus';
+import Tag from 'utils/vars/commons/tag';
+import Status from 'utils/vars/commons/status';
+import SortBy from 'utils/vars/commons/sort-by';
+import Country from 'utils/vars/commons/country';
+import Language from 'utils/vars/commons/language';
+import AccountType from 'utils/vars/commons/account-type';
+import LicenceType from 'utils/vars/commons/licence-type';
+import BookingStatus from 'utils/vars/bookings/booking-status';
+import PaymentStatus from 'utils/vars/bookings/payment-status';
+import MessageStatus from 'utils/vars/messaging/message-status';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {

@@ -1,4 +1,4 @@
-import Option from './option';
+import Option from 'utils/types/option';
 
 export type SearchFilters = {
   sort?: string | string[];

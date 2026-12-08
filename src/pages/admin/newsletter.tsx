@@ -1,10 +1,10 @@
 import useSWR from 'swr';
-import Permission from 'auth/Permission';
-import withAuth from 'auth/withAuth';
+import Permission from 'auth/permission';
+import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
-import LayoutCms from 'components/layout/cms/LayoutCms';
-import NewsletterTable from 'components/cms/NewsletterTable';
-import NewsletterDef from 'utils/shapes/general/NewsletterDef';
+import LayoutCms from 'components/layout/cms/layout-cms';
+import NewsletterTable from 'components/cms/newsletter-table';
+import NewsletterDef from 'utils/shapes/general/newsletter-def';
 
 const AdminNewsletterPage = () => {
   const { data = [] } = useSWR<NewsletterDef[]>(paths.newsletter);

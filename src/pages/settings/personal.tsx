@@ -1,20 +1,20 @@
-import withAuth from 'auth/withAuth';
+import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import { useState } from 'react';
-import useUpload from 'hooks/file/useUpload';
+import useUpload from 'hooks/file/use-upload';
 import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import { ImageDef } from 'utils/shapes/general/ImageShape';
-import SettingsDef from 'utils/shapes/settings/SettingsDef';
+import { ImageDef } from 'utils/shapes/general/image-shape';
+import SettingsDef from 'utils/shapes/settings/settings-def';
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import LayoutDefault from 'components/layout/LayoutDefault';
-import EditName, { type NameValues } from 'components/settings/personal/EditName';
-import EditEmail, { type EmailValues } from 'components/settings/personal/EditEmail';
-import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import UploadPhoto from 'components/settings/personal/UploadPhoto';
-import ChangePassword, { type PasswordValues } from 'components/settings/personal/ChangePassword';
-import styles from 'pages/settings/PersonalSettingsPage.module.scss';
+import LayoutDefault from 'components/layout/layout-default';
+import EditName, { type NameValues } from 'components/settings/personal/edit-name';
+import EditEmail, { type EmailValues } from 'components/settings/personal/edit-email';
+import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
+import UploadPhoto from 'components/settings/personal/upload-photo';
+import ChangePassword, { type PasswordValues } from 'components/settings/personal/change-password';
+import styles from 'pages/settings/personal-settings-page.module.scss';
 
 type SetEditingDef = (editing: boolean) => void;
 

@@ -1,4 +1,4 @@
-import Status from 'utils/vars/commons/Status';
+import Status from 'utils/vars/commons/status';
 
 export type EmailTranslationDef = {
   id: '' | number;
