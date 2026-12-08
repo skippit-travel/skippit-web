@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Rating from 'components/general/Rating';
 import Link from 'next/link';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from 'components/general/typography/Typography';
@@ -29,10 +28,8 @@ const YachtTeaser = ({ yacht, offer, href, target = '_self' }: Props) => {
               {yacht.name}
             </Typography>
           )}
-          <div className={styles.infoItem}>15 Completed trips</div>
         </div>
         <div className={styles.infoBottom}>
-          <Rating score={4.9} totalReviews={345} />
           {offer && (
             <Typography variant="body2" component="span" className={styles.infoCost}>
               {formatCurrency(offer?.total)}

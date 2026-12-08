@@ -40,11 +40,11 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>
-        <span className={styles.detailItemValue}>{`${format(new Date(booking.from), 'dd MMMM')} 15:30`}</span>
+        <span className={styles.detailItemValue}>{format(new Date(booking.from), 'dd MMMM')}</span>
       </div>
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkOut')}</span>
-        <span className={styles.detailItemValue}>{`${format(new Date(booking.to), 'dd MMMM')} 17:30`}</span>
+        <span className={styles.detailItemValue}>{format(new Date(booking.to), 'dd MMMM')}</span>
       </div>
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.guests')}</span>
