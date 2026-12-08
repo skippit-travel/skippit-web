@@ -46,6 +46,7 @@
   "devDependencies": {
     "@next/eslint-plugin-next": "15.1.2",
     "@types/lodash": "^4.17.13",
+    "@types/node": "^24",
     "@types/sockjs-client": "^1.5.4",
     "babel-plugin-react-compiler": "19.0.0-beta-27714ef-20250124",
     "eslint": "^9.17.0",
