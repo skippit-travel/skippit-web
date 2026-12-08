@@ -127,11 +127,13 @@ export default function useAvailabilityCalendar(onSubmit: SubmitHandlerProps, on
         setIsHoverMode(false);
       }
     }
-    if (isHoverMode) {
-      document.addEventListener('mousedown', onClickOutside);
-      document.addEventListener('keydown', onEscape);
-    }
-    return () => document.removeEventListener('mousedown', onClickOutside);
+    if (!isHoverMode) return;
+    document.addEventListener('mousedown', onClickOutside);
+    document.addEventListener('keydown', onEscape);
+    return () => {
+      document.removeEventListener('mousedown', onClickOutside);
+      document.removeEventListener('keydown', onEscape);
+    };
   }, [isHoverMode]);
 
   //

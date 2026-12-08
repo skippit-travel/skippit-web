@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import { TextField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons, SettingsError } from 'components/settings/personal/settings-styled';
+import settingsStyles from 'components/settings/personal/settings-components.module.css';
 import styles from 'components/settings/personal/EditEmail.module.css';
 
 type Props = {
@@ -17,20 +17,20 @@ const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
-      <SettingsLabel>{t('settings.email')}</SettingsLabel>
+    <section className={`${settingsStyles.settingsSection} ${editing ? settingsStyles.isEditing : ''}`}>
+      <label className={settingsStyles.settingsLabel}>{t('settings.email')}</label>
       {
         !editing && (
           <>
             <span>{email}</span>
-            <SettingsEdit>
+            <div className={settingsStyles.settingsEdit}>
               <LinkButton
                 type="button"
                 onClick={() => setEditing(true)}
               >
                 Edit
               </LinkButton>
-            </SettingsEdit>
+            </div>
           </>
         )
       }
@@ -52,17 +52,17 @@ const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
                   placeholder={t('user.email')}
                   className={styles.textField}
                 />
-                <SettingsButtons>
-                  { error && <SettingsError>{t(`settings.personal.email.${error}`)}</SettingsError> }
+                <div className={settingsStyles.settingsButtons}>
+                  { error && <span className={settingsStyles.settingsError}>{t(`settings.personal.email.${error}`)}</span> }
                   <Button type="submit">Save</Button>
                   <Button type="reset" color="error">Cancel</Button>
-                </SettingsButtons>
+                </div>
               </Form>
             )}
           </Formik>
         )
       }
-    </SettingsSection>
+    </section>
   );
 };
 

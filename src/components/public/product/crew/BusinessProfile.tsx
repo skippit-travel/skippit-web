@@ -210,7 +210,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
             )}
           </Sticky>
           <ProductAvailabilityWidgetMobile
-            id={profile.id}
             from={from}
             to={to}
             availableDates={availableDates}

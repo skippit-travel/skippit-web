@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import { Formik, Form } from 'formik';
 import { PasswordField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/settings/personal/settings-styled';
+import settingsStyles from 'components/settings/personal/settings-components.module.css';
 import styles from 'components/settings/personal/ChangePassword.module.css';
 
 function validate(values: any) {
@@ -27,20 +27,20 @@ const ChangePassword = ({ lastChanged = '', onSubmit }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
-      <SettingsLabel>{t('settings.change.password')}</SettingsLabel>
+    <section className={`${settingsStyles.settingsSection} ${editing ? settingsStyles.isEditing : ''}`}>
+      <label className={settingsStyles.settingsLabel}>{t('settings.change.password')}</label>
       {
         !editing && (
           <>
             <span>{`${t('settings.change.password.last')}: ${lastChanged}`}</span>
-            <SettingsEdit>
+            <div className={settingsStyles.settingsEdit}>
               <LinkButton
                 type="button"
                 onClick={() => setEditing(true)}
               >
                 Edit
               </LinkButton>
-            </SettingsEdit>
+            </div>
           </>
         )
       }
@@ -79,16 +79,16 @@ const ChangePassword = ({ lastChanged = '', onSubmit }: Props) => {
                   placeholder={t('settings.change.password.repeat')}
                   className={styles.passwordField}
                 />
-                <SettingsButtons>
+                <div className={settingsStyles.settingsButtons}>
                   <Button type="submit">Save</Button>
                   <Button type="reset" color="error">Cancel</Button>
-                </SettingsButtons>
+                </div>
               </Form>
             )}
           </Formik>
         )
       }
-    </SettingsSection>
+    </section>
   );
 };
 

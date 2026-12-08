@@ -48,18 +48,14 @@ const ProductAvailabilityWidget = ({
   const guestsRef = useRef<HTMLInputElement>(null);
   const locationRef = useRef<HTMLSelectElement>(null);
   const [isDateOpen, setIsDateOpen] = useState(false);
-  const [locationError, setLocationError] = useState(false);
-  const [guestsError, setGuestsError] = useState(false);
 
   async function onBookLocal() {
     if (Product.SKIPPER === type && !departure) {
       locationRef.current?.focus();
-      // setLocationError(true);
       return;
     }
     if (!guests) {
       guestsRef.current?.focus();
-      // setGuestsError(true);
       return;
     }
     if (!from || !to) {
@@ -114,7 +110,6 @@ const ProductAvailabilityWidget = ({
           value={departure}
           options={locations}
           label={t('BusinessProfileCheckAvailability.departure')}
-          error={locationError ? t('BusinessProfileCheckAvailability.departure.required') : undefined}
           onChange={onLocationChange}
           className={styles.destination}
         />
@@ -124,8 +119,6 @@ const ProductAvailabilityWidget = ({
         name="guests"
         value={guests}
         label={t('BusinessProfileCheckAvailability.guests')}
-        error={guestsError}
-        helperText={guestsError ? t('BusinessProfileCheckAvailability.guests.required') : undefined}
         onChange={onGuestsChange}
         variant="outlined"
         className={styles.guests}

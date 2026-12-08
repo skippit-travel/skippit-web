@@ -203,7 +203,7 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             />
           )}
         </Sticky>
-        <ProductAvailabilityWidgetMobile id={data.id} from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
+        <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
       </ProductAside>
     </ProductContainer>
   );

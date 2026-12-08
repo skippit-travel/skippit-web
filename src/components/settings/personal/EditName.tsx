@@ -3,7 +3,7 @@ import { Formik, Form } from 'formik';
 import React, { useState } from 'react';
 import { TextField } from 'components/general/fields';
 import Button, { LinkButton } from 'components/general/button';
-import { SettingsSection, SettingsLabel, SettingsEdit, SettingsButtons } from 'components/settings/personal/settings-styled';
+import settingsStyles from 'components/settings/personal/settings-components.module.css';
 import styles from 'components/settings/personal/EditName.module.css';
 
 type Props = {
@@ -16,20 +16,20 @@ const EditName = ({ firstName = '', lastName = '', onSubmit }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
-    <SettingsSection isEditing={editing}>
-      <SettingsLabel>{t('settings.name')}</SettingsLabel>
+    <section className={`${settingsStyles.settingsSection} ${editing ? settingsStyles.isEditing : ''}`}>
+      <label className={settingsStyles.settingsLabel}>{t('settings.name')}</label>
       {
         !editing && (
           <>
             <span>{`${firstName} ${lastName}`}</span>
-            <SettingsEdit>
+            <div className={settingsStyles.settingsEdit}>
               <LinkButton
                 type="button"
                 onClick={() => setEditing(true)}
               >
                 Edit
               </LinkButton>
-            </SettingsEdit>
+            </div>
           </>
         )
       }
@@ -54,16 +54,16 @@ const EditName = ({ firstName = '', lastName = '', onSubmit }: Props) => {
                   placeholder={t('user.lastName')}
                   className={styles.textField}
                 />
-                <SettingsButtons>
+                <div className={settingsStyles.settingsButtons}>
                   <Button type="submit">Save</Button>
                   <Button type="reset" color="error">Cancel</Button>
-                </SettingsButtons>
+                </div>
               </Form>
             )}
           </Formik>
         )
       }
-    </SettingsSection>
+    </section>
   );
 };
 

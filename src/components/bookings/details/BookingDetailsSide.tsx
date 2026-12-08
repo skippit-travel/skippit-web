@@ -4,6 +4,7 @@ import Product from 'utils/vars/Product';
 import ScreenSize from 'utils/media-queries';
 import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
+import useWindowSize from 'hooks/general/useWindowSize';
 import BookingDef from 'utils/shapes/BookingDef';
 import { format, getDateRangeExclusive } from 'utils/date';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
@@ -17,13 +18,11 @@ import styles from 'components/bookings/details/BookingDetailsSide.module.css';
 type Props = {
   product: SkipperTeaserDef | YachtTeaserDef;
   booking: BookingDef;
-  bookingMeInfo: {
-    isBusiness: boolean;
-  };
 };
 
 const BookingDetailsSide = ({ product, booking }: Props) => {
   const { t } = useI18n();
+  const { screen } = useWindowSize();
   return (
     <div className={styles.container}>
       <Typography variant="h3" className={styles.title}>

@@ -35,14 +35,7 @@ export default function useCrewListings(): ReturnProps {
       const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
       if (res.status !== HttpStatusCode.Ok) return;
 
-      setCrews(state =>
-        state.map(crew => {
-          if (crew.id === id) {
-            crew.status = status;
-          }
-          return crew;
-        })
-      );
+      setCrews(state => state.map(crew => (crew.id === id ? { ...crew, status } : crew)));
     },
     [t]
   );
