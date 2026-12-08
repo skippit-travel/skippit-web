@@ -1,6 +1,5 @@
 import UserDef from 'utils/shapes/commons/UserDef';
 import { OfferDef } from 'utils/shapes/OfferShape';
-import ConversationDef from 'utils/shapes/messaging/ConversationDef';
 import Product from 'utils/vars/Product';
 import type { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import type { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
@@ -23,7 +22,9 @@ type BookingDef = {
   guests?: number,
   offer: OfferDef,
   product: BookingProductDef,
-  conversation: ConversationDef,
+  conversation?: { id: number },
+  isHighSeason?: boolean,
+  cancellation?: { fullRefundDate: string, partialRefundDate: string },
 };
 
 export default BookingDef;

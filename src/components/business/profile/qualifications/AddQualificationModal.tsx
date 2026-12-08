@@ -6,22 +6,26 @@ import Button from '@mui/material/Button';
 import Modal from 'components/layout/modal/Modal';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
-import { SelectInput, TextInput } from 'components/general/inputs';
+import SelectInput from 'components/general/inputs/SelectInput';
+import TextInput from 'components/general/inputs/TextInput';
 import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+import type QualificationDef from 'utils/shapes/commons/QualificationDef';
 import styles from 'components/business/profile/qualifications/AddQualificationModal.module.scss';
+
+export type NewQualification = { file: File; qualification?: number; other?: string };
 
 type Props = {
   isOpen: boolean;
   translationCode: string;
-  options: Array<any>;
-  onAddQualification: (values: any) => Promise<void>;
+  options: QualificationDef[];
+  onAddQualification: (values: NewQualification) => Promise<void>;
   close: () => void;
 };
 
 const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualification, close }: Props) => {
   const { t } = useI18n();
-  const [qualification, setQualification] = useState<string>('');
+  const [qualification, setQualification] = useState<number | 'other' | ''>('');
   const [other, setOther] = useState('');
   const [photo, setPhoto] = useState<File>();
   const [blobUrl, setBlobUrl] = useState<string>();
@@ -52,7 +56,10 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             labelProp="title"
             valueProp="id"
             value={qualification}
-            onChange={(sel: any) => setQualification(sel.target.value)}
+            onChange={event => {
+              const { value } = event.target;
+              if (typeof value === 'number' || value === 'other') setQualification(value);
+            }}
           />
         </div>
         {qualification === 'other' && (
@@ -91,9 +98,10 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             variant="contained"
             disabled={!qualification || !photo}
             onClick={() => {
+              if (!photo) return;
               onAddQualification({
                 file: photo,
-                qualification: qualification !== 'other' ? qualification : undefined,
+                qualification: typeof qualification === 'number' ? qualification : undefined,
                 other: qualification === 'other' ? other : undefined,
               });
               close();

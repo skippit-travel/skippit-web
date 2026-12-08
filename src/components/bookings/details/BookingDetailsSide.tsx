@@ -3,18 +3,16 @@ import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/Product';
 import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
-import BookingDef from 'utils/shapes/BookingDef';
+import BookingDef, { type BookingProductDef } from 'utils/shapes/BookingDef';
 import { format } from 'utils/date';
-import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from '@mui/material/Typography';
-import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/bookings/details/BookingDetailsSide.module.scss';
 
 type Props = {
-  product: SkipperTeaserDef | YachtTeaserDef;
+  product: BookingProductDef;
   booking: BookingDef;
 };
 
@@ -30,13 +28,13 @@ const BookingDetailsSide = ({ product, booking }: Props) => {
       )}
       {Product.SKIPPER === product.type && (
         <BusinessProfileTeaser
-          account={product as SkipperTeaserDef}
+          account={product}
           target="_blank"
           href={`${ROUTES.PROFILES}/${product.id}`}
           size="smallBelowDesktopXLarge"
         />
       )}
-      {Product.YACHT === product.type && <YachtTeaser yacht={product as YachtTeaserDef} href={getYachtHref(product.id)} target="_blank" />}
+      {Product.YACHT === product.type && <YachtTeaser yacht={product} href={getYachtHref(product.id)} target="_blank" />}
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>

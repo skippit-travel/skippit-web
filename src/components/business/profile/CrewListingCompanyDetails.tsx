@@ -6,7 +6,6 @@ import SelectField from 'components/general/fields/SelectField';
 import { useState } from 'react';
 import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
-import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import Typography from '@mui/material/Typography';
 import CompanyFormFields from 'components/settings/companies/CompanyFormFields';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
@@ -17,7 +16,7 @@ import styles from 'components/business/profile/CrewListingCompanyDetails.module
 
 type Props = {
   companies: CompanyDef[];
-  countries: CountryDef[];
+  countries: { value: number; label: string }[];
   onUploadLogo: (acceptedFiles: File[], rejectedFiles?: File[]) => Promise<void>;
   onDeleteLogo: () => Promise<void>;
   identityCard: {

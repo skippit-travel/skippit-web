@@ -3,10 +3,11 @@ import api from 'actions/api';
 import { paths } from 'actions/paths';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 
-export default function useBusinessBookingActions(bookingId: number, onChanged: () => unknown) {
+export default function useBusinessBookingActions(bookingId: number | undefined, onChanged: () => unknown) {
   const { t } = useI18n();
 
   const act = (message: string, path: (id: number) => string) => async () => {
+    if (bookingId === undefined) return;
     await showConfirmationModal({ message: t(message) });
     await api.put(path(bookingId));
     await onChanged();

@@ -1,17 +1,17 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Divider from 'components/general/Divider';
-import BookingDef from 'utils/shapes/BookingDef';
+import BookingDef, { type BookingProductDef } from 'utils/shapes/BookingDef';
+import Product from 'utils/vars/Product';
 import { format } from 'utils/date';
 import Typography from '@mui/material/Typography';
-import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/messaging/BookingDetails.module.scss';
 
 type Props = {
-  product: SkipperTeaserDef;
+  product: BookingProductDef;
   booking: BookingDef;
   bookingMeInfo: {
     isBusiness: boolean;
@@ -28,12 +28,14 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
       <Typography variant="h3" className={styles.title}>
         {t('BookingDetails.title')}
       </Typography>
-      <BusinessProfileTeaser
-        account={product}
-        target="_blank"
-        href={`${ROUTES.PROFILES}/${product.id}`}
-        size="smallBelowDesktopXLarge"
-      />
+      {Product.SKIPPER === product.type && (
+        <BusinessProfileTeaser
+          account={product}
+          target="_blank"
+          href={`${ROUTES.PROFILES}/${product.id}`}
+          size="smallBelowDesktopXLarge"
+        />
+      )}
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>
