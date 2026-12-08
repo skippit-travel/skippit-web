@@ -9,7 +9,7 @@ import tseslint from 'typescript-eslint';
 const effectBan = {
   name: 'react',
   importNames: ['useEffect', 'useLayoutEffect'],
-  message: 'Compute during render, use an event handler or a data hook instead (see CLAUDE.md).',
+  message: 'Compute during render, use an event handler or a data hook instead (see AGENTS.md).',
 };
 const axiosBan = {
   name: 'axios',
