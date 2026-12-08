@@ -1,11 +1,14 @@
 import Status from 'utils/vars/commons/Status';
-import { TRANSLATION_EMPTY } from 'utils/shapes/general/TranslationDef';
+import TranslationDef, { TRANSLATION_EMPTY } from 'utils/shapes/general/TranslationDef';
 import { LocationMappingDef } from 'utils/shapes/commons/LocationShapes';
 
 export const EMPTY_NAUSYS_LOCATION_MAPPING: LocationMappingDef = {
   externalLocationId: '',
   source: "NAUSYS"
 }
+
+export const translationsChanged = (next?: TranslationDef, prev?: TranslationDef) =>
+  (Object.keys(next ?? {}) as (keyof TranslationDef)[]).some(key => next?.[key] !== prev?.[key]);
 
 export function getEmptyCountry() {
   return {
