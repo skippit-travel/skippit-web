@@ -6,15 +6,16 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NotFoundComponent from 'components/general/NotFoundComponent';
+import type BookingDef from 'utils/shapes/BookingDef';
 import styles from 'pages/book/PaymentSuccessPage.module.scss';
 
 const PaymentSuccessPage = () => {
   const router = useRouter();
   const { bookingId } = router.query;
-  const { data: booking, error, isLoading } = useSWR(bookingId ? paths.booking(bookingId) : null);
+  const { data: booking, error, isLoading } = useSWR<BookingDef>(typeof bookingId === 'string' ? paths.booking(bookingId) : null);
 
   if (isLoading || (bookingId && !booking && !error)) return null;
-  if (!bookingId || error) {
+  if (!bookingId || error || !booking) {
     return (
       <LayoutDefault>
         <NotFoundComponent />

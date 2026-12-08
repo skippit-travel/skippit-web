@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import useI18n from 'i18n/useI18n';
 import { useParams } from 'next/navigation';
 import { Permission, withAuth } from 'auth';
 import useUpload from 'hooks/file/useUpload';
@@ -7,45 +8,51 @@ import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useCrewListing from 'components/business/profile/useCrewListing';
 import BusinessProfileEdit from 'components/business/profile/edit/BusinessProfileEdit';
+import { transformCrewListingView } from 'utils/transform/transform-crew-listing';
+import type PhoneDef from 'utils/shapes/general/PhoneDef';
+import type { EditOption } from 'components/business/profile/edit/AutocompleteEdit';
 
 const BusinessListingsSkippersPage = () => {
-  const { id } = useParams();
-  const [editing, setEditing] = useState(undefined);
+  const { t } = useI18n();
+  const params = useParams();
+  const id = Number(params?.id);
+  const [editing, setEditing] = useState<string>();
   const { onUpload, onDelete } = useUpload();
-  const { commons, crew, mutate } = useCrewListing(id, false);
+  const { commons, listingValues, mutate } = useCrewListing(id || undefined);
+  const crewView = listingValues && transformCrewListingView(listingValues, t);
 
-  const save = (path, data) =>
+  const save = (path: string, data: unknown) =>
     api.put(path, data).then(() => {
       setEditing(undefined);
       return mutate();
     });
 
-  function onBioSubmit(value) {
+  function onBioSubmit(value: string) {
     save(paths.businessSkipperBio(id), { bio: value });
   }
 
-  function onLanguagesSubmit(value) {
+  function onLanguagesSubmit(value: EditOption[]) {
     save(paths.businessSkipperLanguages(id), { languages: value.map(val => ({ id: val.value })) });
   }
 
-  function onRegionSubmit(value) {
+  function onRegionSubmit(value: EditOption[]) {
     save(paths.businessSkipperRegions(id), { regions: value.map(val => ({ id: val.value })) });
   }
 
-  function onPhoneSubmit(value) {
+  function onPhoneSubmit(value: PhoneDef) {
     save(paths.businessSkipperPhone(id), { phone: value });
   }
 
-  function onBirthSubmit(value) {
+  function onBirthSubmit(value: Date | null) {
     save(paths.businessSkipperBirth(id), { birthday: value });
   }
 
-  if (!crew?.id) return null;
+  if (!crewView) return null;
   return (
     <LayoutDefault isBusinessView>
       <BusinessProfileEdit
         commons={commons}
-        profile={crew}
+        profile={crewView}
         editing={editing}
         setEditing={setEditing}
         onDropImage={onUpload}

@@ -3,30 +3,28 @@ import Chip from '@mui/material/Chip';
 import useAutocomplete from '@mui/material/useAutocomplete';
 import styles from 'components/business/profile/edit/AutocompleteEdit.module.scss';
 
+export type EditOption = { value: number | string; label: string };
+
 type Props = {
-  values: any[];
-  options: any[];
-  labelKey?: string;
-  valueKey?: string;
+  values: EditOption[];
+  options: EditOption[];
   enableAllOption?: boolean;
-  onChange: (e: any) => void;
+  onChange: (values: EditOption[]) => void;
 };
 
-const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', valueKey = 'value', enableAllOption = false, onChange }: Props) => {
+const ALL = 'all';
+
+const AutocompleteEdit = ({ values, options, enableAllOption = false, onChange }: Props) => {
   const { t } = useI18n();
   const isAllSelected = enableAllOption && options.length === values.length;
   const optionsWithAll = (
     (enableAllOption && !isAllSelected)
-      ? [{ [valueKey]: 'all', [labelKey]: t('options.all') }, ...options]
+      ? [{ value: ALL, label: t('options.all') }, ...options]
       : options
   );
 
-  const onChangeWithAll = (valuesSelected: any) => {
-    const hasAllOption = !!valuesSelected
-      .map((value: any) => value[valueKey])
-      .filter((value: any) => value === 'all')
-      .length;
-    if (hasAllOption) {
+  const onChangeWithAll = (valuesSelected: EditOption[]) => {
+    if (valuesSelected.some(option => option.value === ALL)) {
       onChange(options);
     }
     else {
@@ -50,9 +48,9 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
     multiple: true,
     options: optionsWithAll,
     filterSelectedOptions: true,
-    getOptionLabel: option => option[labelKey],
-    isOptionEqualToValue: (option, val) => option[valueKey] === val[valueKey],
-    onChange: (event, val, reason) => onChangeWithAll(val),
+    getOptionLabel: option => option.label,
+    isOptionEqualToValue: (option, val) => option.value === val.value,
+    onChange: (event, val) => onChangeWithAll(val),
   });
 
   return (
@@ -64,7 +62,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
               // eslint-disable-next-line react/jsx-key
               <Chip
                 variant="outlined"
-                label={option[labelKey]}
+                label={option.label}
                 {...getTagProps({ index })}
               />
             ))
@@ -79,7 +77,7 @@ const AutocompleteEdit = ({ values = [], options = [], labelKey = 'label', value
               groupedOptions.map((option, index) => (
                 // eslint-disable-next-line react/jsx-key
                 <li {...getOptionProps({ option, index })}>
-                  <span>{option[labelKey]}</span>
+                  <span>{option.label}</span>
                 </li>
               ))
             }

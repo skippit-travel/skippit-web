@@ -4,13 +4,14 @@ import { Permission, withAuth } from 'auth';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
+import type { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
 import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
 
 const AdminListingsSkipperPage = () => {
   const params = useParams();
-  const { data: skipper, mutate } = useSWR(params?.id ? paths.adminListingsSkipper(params.id) : null);
+  const { data: skipper, mutate } = useSWR<ListingSkipperDef>(typeof params?.id === 'string' ? paths.adminListingsSkipper(params.id) : null);
 
-  const changeStatus = async (id, status) => {
+  const changeStatus = async (id: number, status: string) => {
     await api.put(paths.adminListingsSkippers, null, { params: { id, status } });
     await mutate();
   };

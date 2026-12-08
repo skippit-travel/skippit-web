@@ -4966,7 +4966,6 @@ __metadata:
     node-polyglot: "npm:^2.6.0"
     notistack: "npm:^3.0.1"
     prettier: "npm:^3.4.2"
-    prop-types: "npm:^15.8.1"
     react: "npm:19.0.0"
     react-ace: "npm:^13.0.0"
     react-dom: "npm:19.0.0"

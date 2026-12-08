@@ -8,24 +8,28 @@ import TextInput from 'components/general/inputs/TextInput';
 import PhoneInput from 'components/general/inputs/PhoneInput';
 import Typography from '@mui/material/Typography';
 import UploadGallery from 'components/general/photo/UploadGallery';
-import { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
+import type useUpload from 'hooks/file/useUpload';
+import type { CrewListingView } from 'utils/transform/transform-crew-listing';
+import type { EditOption } from 'components/business/profile/edit/AutocompleteEdit';
 import EditSection from 'components/business/profile/edit/EditSection';
 import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import AutocompleteEdit from 'components/business/profile/edit/AutocompleteEdit';
 import styles from 'components/business/profile/edit/BusinessProfileEdit.module.scss';
 
+type Upload = ReturnType<typeof useUpload>;
+
 type Props = {
-  commons: any;
-  profile: ListingSkipperDef;
+  commons: { languages: EditOption[]; regions: EditOption[] };
+  profile: CrewListingView;
   editing?: string;
   setEditing: (value?: string) => void;
-  onDropImage: (values: any) => any[];
-  onDeleteImage: (id: number) => Promise<any>;
-  onBioSubmit: (value: any) => void;
-  onLanguagesSubmit: (value: any) => void;
-  onRegionSubmit: (value: any) => void;
-  onPhoneSubmit: (value: any) => void;
-  onBirthSubmit: (value: any) => void;
+  onDropImage: Upload['onUpload'];
+  onDeleteImage: Upload['onDelete'];
+  onBioSubmit: (value: string) => void;
+  onLanguagesSubmit: (value: EditOption[]) => void;
+  onRegionSubmit: (value: EditOption[]) => void;
+  onPhoneSubmit: (value: PhoneDef) => void;
+  onBirthSubmit: (value: Date | null) => void;
 };
 
 const BusinessProfileEdit = ({
@@ -44,17 +48,17 @@ const BusinessProfileEdit = ({
   const { t } = useI18n();
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
-  const [languages, setLanguages] = useState(profile.languages);
-  const [regions, setRegions] = useState(profile.regions);
+  const [languages, setLanguages] = useState<EditOption[]>(profile.languages);
+  const [regions, setRegions] = useState<EditOption[]>(profile.regions);
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
-  const [birthdate, setBirthdate] = useState<string | null>(profile.birthday ?? null);
+  const [birthdate, setBirthdate] = useState<Date | null>(profile.birthday);
 
   function onDropImageLocal(acceptedFiles: File[]) {
     return onDropImage({
       owner: profile.id,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
-    }).forEach(p => p.then((res: any) => setGalleryPhotos(state => [...state, res.data])));
+    }).forEach(p => p.then(res => setGalleryPhotos(state => [...state, res.data])));
   }
 
   function onDeleteImageLocal(id: number) {
@@ -76,7 +80,7 @@ const BusinessProfileEdit = ({
         onCancel={() => setEditing(undefined)}
       >
         <UploadGallery
-          values={galleryPhotos ?? []}
+          values={galleryPhotos}
           onUpload={onDropImageLocal}
           onDelete={onDeleteImageLocal}
           disableEditing={editing !== 'photos'}
@@ -114,9 +118,9 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {editing !== 'languages' && languages?.map(lang => lang.label).join(', ')}
+        {editing !== 'languages' && languages.map(lang => lang.label).join(', ')}
         {editing === 'languages' && (
-          <AutocompleteEdit values={languages} options={commons?.languages} onChange={value => setLanguages(value)} />
+          <AutocompleteEdit values={languages} options={commons.languages} onChange={setLanguages} />
         )}
       </EditSection>
       <EditSection
@@ -129,9 +133,9 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {editing !== 'workingAreas' && regions?.map(region => region.label).join(', ')}
+        {editing !== 'workingAreas' && regions.map(region => region.label).join(', ')}
         {editing === 'workingAreas' && (
-          <AutocompleteEdit values={regions} options={commons.regions} onChange={value => setRegions(value)} enableAllOption />
+          <AutocompleteEdit values={regions} options={commons.regions} onChange={setRegions} enableAllOption />
         )}
       </EditSection>
       <EditSection
@@ -154,7 +158,7 @@ const BusinessProfileEdit = ({
           <PhoneInput
             name="phone"
             value={phone.value}
-            onChange={(value: any, data: any) => {
+            onChange={(value, data) => {
               setPhone({
                 dialCode: data.dialCode,
                 rawValue: value.slice(data.dialCode.length),
@@ -174,14 +178,14 @@ const BusinessProfileEdit = ({
           setEditing(undefined);
         }}
       >
-        {editing !== 'birth' && !!birthdate && <span>{format(new Date(birthdate), 'PP')}</span>}
+        {editing !== 'birth' && !!birthdate && <span>{format(birthdate, 'PP')}</span>}
         {editing === 'birth' && (
           <DatePickerInput
             name="birthday"
-            value={birthdate ? new Date(birthdate) : null}
+            value={birthdate}
             openTo="year"
             maxDate={getMaxAllowedBirth()}
-            onChange={value => value && setBirthdate(value.toString())}
+            onChange={value => value && setBirthdate(value)}
           />
         )}
       </EditSection>
@@ -192,7 +196,7 @@ const BusinessProfileEdit = ({
         tip={t('business.listing.profile.edit.licenceTypes.tip')}
         disableEditing
       >
-        {profile?.licenceTypes?.map(licenceType => t(licenceType)).join(', ')}
+        {profile.licenceTypes.map(licenceType => t(licenceType)).join(', ')}
       </EditSection>
       <EditSection
         title={t('business.listing.profile.edit.qualifications')}
@@ -201,7 +205,7 @@ const BusinessProfileEdit = ({
         tip={t('business.listing.profile.edit.qualifications.tip')}
         disableEditing
       >
-        {profile?.qualifications?.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')}
+        {profile.qualifications.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')}
       </EditSection>
     </div>
   );

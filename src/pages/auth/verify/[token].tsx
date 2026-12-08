@@ -5,11 +5,11 @@ import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import styles from 'pages/auth/verify/VerifyEmailPage.module.scss';
 
-const confirm = ([path, token]) => api.put(path, undefined, { params: { token } });
+const confirm = ([path, token]: [string, string]) => api.put(path, undefined, { params: { token } });
 
 const VerifyEmailPage = () => {
   const { token } = useRouter().query;
-  const { data, error } = useSWRImmutable(token ? [paths.authConfirm, token] : null, confirm);
+  const { data, error } = useSWRImmutable(typeof token === 'string' ? [paths.authConfirm, token] : null, confirm);
 
   return (
     <LayoutDefault>

@@ -15,7 +15,7 @@ type Props = {
     discount: number;
     amountFinal: number;
   }[];
-  onSubmit: (values: any) => void;
+  onSubmit: Parameters<typeof useAvailabilityCalendar>[0];
   onClear: () => void;
 };
 

@@ -8,7 +8,7 @@ import type { NestedRecord } from 'utils/object-utils';
 import type { DraftSaveOptions } from 'components/layout/listing/useListing';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import ListingNav from 'components/layout/listing/ListingNav';
-import { ListingSteps } from 'utils/helpers/listing/listing-types';
+import type { ListingStep, ListingSteps } from 'utils/helpers/listing/listing-types';
 import ListingButtons from 'components/layout/listing/ListingButtons';
 import styles from 'components/layout/listing/LayoutListingWizard.module.scss';
 
@@ -17,7 +17,7 @@ type Props = {
   headerTitle?: string;
   errors?: NestedRecord;
   steps: ListingSteps;
-  currentStep?: CrewStep;
+  currentStep?: ListingStep;
   lastVisitedStep: CrewStep;
   onSaveExit?: () => void;
   onDraftSave: (options: DraftSaveOptions) => void;
