@@ -9,10 +9,10 @@ The Spring backend lives in `../skippit-back`; its README explains local service
 - `src/components/` UI, grouped by area (`auth`, `bookings`, `business`, `cms`, `general`,
   `layout`, `messaging`, `public`, `settings`).
 - `src/actions/` all backend calls: `api.ts` (typed `api` methods, SWR `fetcher`), `paths.ts`,
-  `swr-config.ts`, `backend-client.js`.
+  `swr-config.ts`, `backend-client.ts`.
 - `src/auth/` `auth-store.ts` (session state read with `useAuthenticated`/`useIdToken`, the
   single-flight token refresh and the request interceptors), `withAuth` and login/logout hooks.
-- `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.js`).
+- `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.ts`).
 - `src/utils/` helpers, shapes (types) and constants. Imports are absolute from `src`
   (`components/...`, `utils/...`).
 - `test/` Node test runner tests (`*.test.mjs`).
@@ -47,7 +47,7 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
   value and translated error with `useFormField`.
 - Admin tables use the MUI DataGrid `DataTable` (`components/cms/table/`); pages that edit rows
   locally and save them together use `BatchEditTable`.
-- All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.js`.
+- All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.ts`.
 - Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`). Shared
   MUI defaults (Button, Typography headings) live in `src/styles/theme.ts`.
 - Pages must render on the server: do not read `window` or `document` during render.
