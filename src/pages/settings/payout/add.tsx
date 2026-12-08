@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import api from 'actions/api';

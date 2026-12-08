@@ -1,7 +1,7 @@
 import type { GetServerSideProps } from 'next';
 import type { SocialContext } from 'auth/auth-actions';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import useSocialLanding from 'components/auth/social/useSocialLanding';
+import useSocialLanding from 'hooks/auth/useSocialLanding';
 import type { SocialProvider } from 'components/auth/social/social-attempts';
 
 const PROVIDER_NAMES: Record<SocialProvider, string> = { google: 'Google', twitter: 'Twitter' };

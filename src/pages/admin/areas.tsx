@@ -1,6 +1,7 @@
 import useSWR from 'swr';
 import useI18n from 'i18n/useI18n';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
 import LayoutCms from 'components/layout/cms/LayoutCms';

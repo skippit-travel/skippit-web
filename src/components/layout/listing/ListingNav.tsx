@@ -2,7 +2,7 @@ import useI18n from 'i18n/useI18n';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import type { NestedRecord } from 'utils/object-utils';
 import { stepOrder, type ListingStep, type ListingSteps } from 'utils/helpers/listing/listing-types';
-import type { DraftSaveOptions } from 'components/layout/listing/useListing';
+import type { DraftSaveOptions } from 'hooks/listings/useListing';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 import styles from 'components/layout/listing/ListingNav.module.scss';

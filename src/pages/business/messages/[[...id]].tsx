@@ -1,5 +1,6 @@
 import { useRouter } from 'next/router';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import MessagesPage from 'components/messaging/MessagesPage';
 

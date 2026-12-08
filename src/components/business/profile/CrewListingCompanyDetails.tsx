@@ -6,7 +6,7 @@ import SelectField from 'components/general/fields/SelectField';
 import { useState } from 'react';
 import { SelectChangeEvent } from 'components/general/inputs/SelectInput';
 import type CompanyDef from 'utils/shapes/general/CompanyDef';
-import type useCrewListing from 'components/business/profile/useCrewListing';
+import type useCrewListing from 'hooks/listings/useCrewListing';
 import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
 import type { transformCrewListingCompanies } from 'utils/transform/transform-crew-listing';
 import Typography from '@mui/material/Typography';

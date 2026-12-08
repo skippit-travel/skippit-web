@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BookingDetailsPage from 'components/bookings/details/BookingDetailsPage';

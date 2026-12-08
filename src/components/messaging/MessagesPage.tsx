@@ -1,5 +1,5 @@
 import useSWR from 'swr';
-import { useIdToken } from 'auth';
+import { useIdToken } from 'auth/auth-store';
 import { paths } from 'actions/paths';
 import { useRouter } from 'next/router';
 import usePages from 'hooks/usePages';

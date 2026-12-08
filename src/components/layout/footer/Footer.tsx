@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Permission } from 'auth';
+import Permission from 'auth/Permission';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import LinkButton from 'components/general/button/LinkButton';

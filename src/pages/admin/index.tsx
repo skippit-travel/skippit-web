@@ -1,4 +1,5 @@
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import Button from '@mui/material/Button';
 import useNausysSync from 'hooks/cms/useNausysSync';
 import LayoutCms from 'components/layout/cms/LayoutCms';

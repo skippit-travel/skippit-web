@@ -1,6 +1,6 @@
 import useI18n from 'i18n/useI18n';
 import Button from '@mui/material/Button';
-import type { DraftSaveOptions } from 'components/layout/listing/useListing';
+import type { DraftSaveOptions } from 'hooks/listings/useListing';
 import styles from 'components/layout/listing/ListingButtons.module.scss';
 
 type Props = { isFirstStep?: boolean; isLastStep?: boolean; onSubmit: (options: DraftSaveOptions) => void };

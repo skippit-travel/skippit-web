@@ -20,8 +20,8 @@ const axiosBan = {
 const filesWithEffects = [
   'src/auth/withAuth.tsx',
   'src/auth/withRedirectAuthenticated.tsx',
-  'src/components/auth/social/useSocialLanding.ts',
-  'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
+  'src/hooks/auth/useSocialLanding.ts',
+  'src/hooks/availability/useAvailabilityCalendar.ts',
   'src/hooks/general/useIsScrolled.ts',
 ];
 

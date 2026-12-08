@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
 import { paths } from 'actions/paths';

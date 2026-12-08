@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ToolbarAction } from 'components/cms/table/DataTableToolbar';
-import useActionsColumn from 'components/cms/table/useActionsColumn';
+import useActionsColumn from 'hooks/cms/useActionsColumn';
 import DataTableToolbar from 'components/cms/table/DataTableToolbar';
 import {
   DataGrid,

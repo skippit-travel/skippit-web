@@ -1,6 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { useParams } from 'next/navigation';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';

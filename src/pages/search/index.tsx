@@ -7,7 +7,7 @@ import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
 import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
-import useSearchResults from 'components/public/search/useSearchResults';
+import useSearchResults from 'hooks/search/useSearchResults';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 
 const SearchBusinessAccounts = () => {

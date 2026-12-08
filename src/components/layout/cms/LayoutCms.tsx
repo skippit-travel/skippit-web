@@ -1,6 +1,6 @@
 import Head from 'next/head';
 import type { ReactNode } from 'react';
-import { useAuthenticated } from 'auth';
+import { useAuthenticated } from 'auth/auth-store';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
 import AsideCms from 'components/layout/cms/AsideCms';

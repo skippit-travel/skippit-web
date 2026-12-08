@@ -1,12 +1,13 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import { Permission, withAuth } from 'auth';
+import Permission from 'auth/Permission';
+import withAuth from 'auth/withAuth';
 import Status from 'utils/vars/commons/Status';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from '@mui/material/Typography';
 import CrewListingTeaser from 'components/business/CrewListingTeaser';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
-import useCrewListings from 'components/business/profile/useCrewListings';
+import useCrewListings from 'hooks/listings/useCrewListings';
 import styles from 'pages/business/listings/ListingsPage.module.scss';
 
 const ListingsPage = () => {

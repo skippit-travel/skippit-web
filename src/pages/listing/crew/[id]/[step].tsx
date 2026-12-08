@@ -1,4 +1,4 @@
-import { withAuth } from 'auth';
+import withAuth from 'auth/withAuth';
 import useI18n from 'i18n/useI18n';
 import { Form, Formik } from 'formik';
 import ROUTES from 'utils/vars/routes';
@@ -6,9 +6,9 @@ import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { initializeTouched } from 'utils/listing-helpers';
-import useListing from 'components/layout/listing/useListing';
+import useListing from 'hooks/listings/useListing';
 import useUploadCompanyLogo from 'hooks/file/useUploadCompanyLogo';
-import useCrewListing from 'components/business/profile/useCrewListing';
+import useCrewListing from 'hooks/listings/useCrewListing';
 import LayoutListingWizard from 'components/layout/listing/LayoutListingWizard';
 import CrewListingProfile from 'components/business/profile/CrewListingProfile';
 import CrewListingLicence from 'components/business/profile/CrewListingLicence';

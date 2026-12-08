@@ -8,7 +8,7 @@ import SearchLayout from 'components/public/search/SearchLayout';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import { paths } from 'actions/paths';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
-import useSearchResults from 'components/public/search/useSearchResults';
+import useSearchResults from 'hooks/search/useSearchResults';
 
 const SearchYachtsPage = () => {
   const { t } = useI18n();

@@ -11,8 +11,9 @@ The Spring backend lives in `../skippit-back`; its README explains local service
 - `src/actions/` all backend calls: `api.ts` (typed `api` methods, SWR `fetcher`), `paths.ts`,
   `swr-config.ts`, `backend-client.ts`.
 - `src/auth/` `auth-store.ts` (session state read with `useAuthenticated`/`useIdToken`, the
-  single-flight token refresh and the request interceptors), `withAuth` and login/logout hooks.
-- `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.ts`).
+  single-flight token refresh and the request interceptors) and `withAuth`.
+- `src/hooks/` every hook, grouped by area; `src/i18n/` `useI18n` and translations (`lang/i18n.en.ts`).
+- No barrel files: import each module from its own path.
 - `src/utils/` helpers, shapes (types) and constants. Imports are absolute from `src`
   (`components/...`, `utils/...`).
 - `test/` Node test runner tests (`*.test.mjs`).

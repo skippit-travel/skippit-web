@@ -1,7 +1,7 @@
-import { useIdToken } from 'auth';
+import { useIdToken } from 'auth/auth-store';
 import useI18n from 'i18n/useI18n';
 import Button from '@mui/material/Button';
-import useChat from 'components/messaging/useChat';
+import useChat from 'hooks/messaging/useChat';
 import useOnScreen from 'hooks/general/useOnScreen';
 import UserDef from 'utils/shapes/commons/UserDef';
 import MessageMe from 'components/messaging/MessageMe';
