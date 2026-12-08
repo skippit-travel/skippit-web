@@ -1,6 +1,6 @@
 import useSWR from 'swr';
 import { useAuthenticated } from 'auth';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 
 export default function useSkipperMeInfo(skipperId?: string | string[]) {

@@ -1,6 +1,7 @@
 import useSWR from 'swr';
 import useI18n from 'i18n/useI18n';
-import api, { Page, paths } from 'actions/api';
+import api, { Page } from 'actions/api';
+import { paths } from 'actions/paths';
 import Status from 'utils/vars/commons/Status';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformCrewListings } from 'utils/transform/transform-crew-listing';

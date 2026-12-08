@@ -1,7 +1,8 @@
 import useSWR from 'swr';
 import useDraft from 'hooks/useDraft';
 import { Permission, withAuth } from 'auth';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import LanguagesTable from 'components/cms/LanguagesTable';
 import { EmptyLanguageRow, LanguageTableRowDef } from 'utils/shapes/commons/LanguageDef';

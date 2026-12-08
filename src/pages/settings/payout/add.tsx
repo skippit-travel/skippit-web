@@ -1,7 +1,8 @@
 import { withAuth } from 'auth';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import AddBankAccount from 'components/settings/payout/AddBankAccount';

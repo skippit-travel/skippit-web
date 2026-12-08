@@ -1,7 +1,7 @@
 import useSWR from 'swr';
 import PropTypes from 'prop-types';
 import { useIdToken } from 'auth';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import { useRouter } from 'next/router';
 import usePages from 'hooks/usePages';
 import ChatBox from 'components/messaging/ChatBox';

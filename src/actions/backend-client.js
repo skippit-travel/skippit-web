@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { getPublicConfig } from 'utils/public-config';
-import { setupAuthenticationInterceptor } from 'auth/authentication-interceptor';
+import { setupAuth } from 'auth/auth-store';
 
 const SAFE_METHODS = ['get', 'head', 'options'];
 const AUTHENTICATION_PATH = /^\/authentication(\/|$)/;
@@ -14,7 +14,7 @@ const AUTHENTICATION_PATH = /^\/authentication(\/|$)/;
 const backendClient = axios.create({ withCredentials: true, paramsSerializer: { indexes: null } });
 
 // Axios runs request interceptors in reverse order: the address check below runs before authentication.
-setupAuthenticationInterceptor(backendClient);
+setupAuth(backendClient);
 
 backendClient.interceptors.request.use(config => {
   const url = config.url ?? '';

@@ -1,8 +1,8 @@
 import SockJS from 'sockjs-client';
 import { Client } from '@stomp/stompjs';
-import AuthUtils from 'auth/AuthUtils';
-import api, { paths } from 'actions/api';
-import { getAccessToken } from 'auth/auth-actions';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
+import { getAccessToken, getAuthState, getSession } from 'auth/auth-store';
 import { useAuthenticated, useIdToken } from 'auth';
 import { getPublicConfig } from 'utils/public-config';
 import { WSTopic, WSEndpoint } from 'utils/ws-utils';
@@ -119,14 +119,14 @@ function useChat(conversationId: number): ReturnProps {
       });
     }
 
-    const session = AuthUtils.session;
+    const session = getSession();
     const client = new Client({
       webSocketFactory: () => new SockJS(`${getPublicConfig().chatUrl}/chat`),
       reconnectDelay: 5000,
       beforeConnect: async () => {
         // Backend unreachable: retry with the current token; the next attempt refreshes again
-        const token = (await getAccessToken()) ?? AuthUtils.service?.accessToken;
-        if (!token || session !== AuthUtils.session) {
+        const token = (await getAccessToken()) ?? getAuthState().jwt?.accessToken;
+        if (!token || session !== getSession()) {
           await client.deactivate();
           return;
         }

@@ -1,6 +1,7 @@
 import useSWRImmutable from 'swr/immutable';
 import { useRouter } from 'next/router';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import styles from 'pages/auth/verify/VerifyEmailPage.module.css';
 

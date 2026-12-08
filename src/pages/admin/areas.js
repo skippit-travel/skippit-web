@@ -2,7 +2,8 @@ import useSWR from 'swr';
 import useDraft from 'hooks/useDraft';
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import AreasTable from 'components/cms/AreasTable';
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import usePages from 'hooks/usePages';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import BookingDef from 'utils/shapes/BookingDef';
 
 export default function useBusinessBookings() {

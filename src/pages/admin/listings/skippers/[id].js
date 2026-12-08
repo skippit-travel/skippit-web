@@ -1,7 +1,8 @@
 import useSWR from 'swr';
 import { useParams } from 'next/navigation';
 import { Permission, withAuth } from 'auth';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
 

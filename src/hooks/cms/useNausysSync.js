@@ -1,6 +1,7 @@
 import useSWR from 'swr';
 import { format } from 'utils/date';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 
 function handleSynced(insertedAt) {
   if (insertedAt === null || insertedAt === undefined || insertedAt === '') return 'Never synced';

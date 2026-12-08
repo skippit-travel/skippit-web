@@ -1,4 +1,5 @@
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import { trackLoading } from 'components/general/loading/loading-store';
 import { getFormData } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';

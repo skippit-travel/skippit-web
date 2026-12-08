@@ -1,6 +1,7 @@
 import { Permission, withAuth } from 'auth';
 import useSWR from 'swr';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import CommissionType from 'utils/vars/admin/CommissionType';
 import SkippitSettings from 'components/cms/SkippitSettings';

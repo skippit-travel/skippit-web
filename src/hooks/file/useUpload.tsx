@@ -1,5 +1,6 @@
 import type { AxiosResponse } from 'axios';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import { trackLoading } from 'components/general/loading/loading-store';
 import { extractExif } from 'utils/media-utils';
 import { UploadType } from 'utils/vars/commons/file-vars';

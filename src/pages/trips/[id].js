@@ -1,5 +1,5 @@
 import { withAuth } from 'auth';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import BookingDetailsPage from 'components/bookings/details/BookingDetailsPage';
 

@@ -3,7 +3,7 @@ import ROUTES from 'utils/vars/routes';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import SettingsItem from 'components/settings/SettingsItem';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import { AuthUtils, Permission, useAuthenticated, withAuth } from 'auth';
+import { Permission, checkPermissions, useAuthenticated, withAuth } from 'auth';
 import LockIcon from '@mui/icons-material/Lock';
 import CreditCardIcon from '@mui/icons-material/CreditCard';
 import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
@@ -22,7 +22,7 @@ const SettingsPage = () => {
           title={t('settings.personal.security.title')}
           description={t('settings.personal.security.description')}
         />
-        {AuthUtils.checkPermissions(authorities, [Permission.BUSINESS]) && (
+        {checkPermissions(authorities, [Permission.BUSINESS]) && (
           <SettingsItem
             href={ROUTES.SETTINGS_COMPANIES}
             icon={<BusinessCenterIcon />}
@@ -30,7 +30,7 @@ const SettingsPage = () => {
             description={t('settings.companies.description')}
           />
         )}
-        {AuthUtils.checkPermissions(authorities, [Permission.BUSINESS]) && (
+        {checkPermissions(authorities, [Permission.BUSINESS]) && (
           <SettingsItem
             href={ROUTES.SETTINGS_PAYOUT}
             icon={<CreditCardIcon />}

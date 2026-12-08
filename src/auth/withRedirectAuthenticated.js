@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { useAuthenticated } from 'auth';
+import { useAuthenticated } from 'auth/auth-store';
 import ROUTES from 'utils/vars/routes';
 import { safeLocalPath } from 'utils/helpers/router-helpers';
 

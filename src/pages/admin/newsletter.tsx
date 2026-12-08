@@ -1,6 +1,6 @@
 import useSWR from 'swr';
 import { Permission, withAuth } from 'auth';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import NewsletterTable from 'components/cms/NewsletterTable';
 

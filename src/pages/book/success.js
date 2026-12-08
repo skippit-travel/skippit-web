@@ -1,7 +1,7 @@
 import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { formatCurrency } from 'utils/helpers/locale-helpers';

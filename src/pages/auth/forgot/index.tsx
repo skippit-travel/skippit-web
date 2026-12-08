@@ -1,7 +1,8 @@
 import { Formik } from 'formik';
 import useI18n from 'i18n/useI18n';
 import { useState } from 'react';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import Button from 'components/general/button';
 import { withRedirectAuthenticated } from 'auth';
 import AuthContainer from 'components/auth/AuthContainer';

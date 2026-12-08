@@ -1,5 +1,5 @@
 import useSWR from 'swr';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import transformOffer from 'utils/transform/booking/transform-offer';
 

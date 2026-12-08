@@ -1,10 +1,9 @@
 import Head from 'next/head';
 import NextApp, { AppContext, AppProps } from 'next/app';
-import AuthContext from 'auth/AuthContext';
 import { SWRConfig } from 'swr';
 import { swrConfig } from 'actions/swr-config';
 import Loading from 'components/general/loading/Loading';
-import useInitializeAuth from 'auth/useInitializeAuth';
+import { PrivatePageContext } from 'auth/private-page';
 import { LocalizationProvider } from '@mui/x-date-pickers';
 import GoogleAnalytics from 'components/settings/GoogleAnalytics';
 import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
@@ -18,7 +17,6 @@ type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 
 export default function App({ Component, pageProps, publicConfig }: SkippitAppProps) {
   setPublicConfig(publicConfig);
-  const auth = useInitializeAuth();
   return (
     <>
       <Head>
@@ -27,7 +25,7 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <AuthContext.Provider value={auth}>
+      <PrivatePageContext.Provider value={'requiresAuth' in Component}>
         <SWRConfig value={swrConfig}>
           <StyledEngineProvider injectFirst>
             <LocalizationProvider dateAdapter={AdapterDateFns}>
@@ -38,7 +36,7 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
             </LocalizationProvider>
           </StyledEngineProvider>
         </SWRConfig>
-      </AuthContext.Provider>
+      </PrivatePageContext.Provider>
       <GoogleAnalytics />
     </>
   );

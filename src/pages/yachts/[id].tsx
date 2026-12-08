@@ -1,7 +1,7 @@
 import useSWR from 'swr';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import useBookParams from 'hooks/book/useBookParams';
 import { YachtDef } from 'utils/shapes/product/YachtShape';
 import Yacht from 'components/public/product/yacht/Yacht';

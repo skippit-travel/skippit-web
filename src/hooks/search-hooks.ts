@@ -6,7 +6,7 @@ import { ParsedUrlQuery } from 'querystring';
 import Product from 'utils/vars/Product';
 import SortBy from 'utils/vars/commons/SortBy';
 import useSWR from 'swr';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import AccountType from 'utils/vars/commons/AccountType';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { SearchFilters, SearchOptions } from 'utils/types/search';

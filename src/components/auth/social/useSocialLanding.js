@@ -1,7 +1,7 @@
 import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import ROUTES from 'utils/vars/routes';
-import { useAuthenticated } from 'auth/hooks';
+import { useAuthenticated } from 'auth/auth-store';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { googleLogin, twitterLogin } from 'auth/auth-actions';
 import { consumeAttempt } from 'components/auth/social/social-attempts';

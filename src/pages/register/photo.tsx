@@ -3,7 +3,7 @@ import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
 import useUpload from 'hooks/file/useUpload';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import Link from 'next/link';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ImageDef } from 'utils/shapes/general/ImageShape';

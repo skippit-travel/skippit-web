@@ -5,12 +5,13 @@ The Spring backend lives in `../skippit-back`; its README explains local service
 
 ## Layout
 
-- `src/pages/` routes; `_app.tsx` restores auth and loads public config.
+- `src/pages/` routes; `_app.tsx` loads public config and sets up SWR.
 - `src/components/` UI, grouped by area (`auth`, `bookings`, `business`, `cms`, `general`,
   `layout`, `messaging`, `public`, `settings`).
-- `src/actions/` all backend calls: `api.ts` (typed `api` methods, `paths`, SWR `fetcher`),
+- `src/actions/` all backend calls: `api.ts` (typed `api` methods, SWR `fetcher`), `paths.ts`,
   `swr-config.ts`, `backend-client.js`.
-- `src/auth/` tokens, refresh and the auth context.
+- `src/auth/` `auth-store.ts` (session state read with `useAuthenticated`/`useIdToken`, the
+  single-flight token refresh and the request interceptors), `withAuth` and login/logout hooks.
 - `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.js`).
 - `src/utils/` helpers, shapes (types) and constants. Imports are absolute from `src`
   (`components/...`, `utils/...`).

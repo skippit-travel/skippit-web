@@ -1,5 +1,6 @@
 import usePages from 'hooks/usePages';
-import api, { Page, Query, paths } from 'actions/api';
+import api, { Page, Query } from 'actions/api';
+import { paths } from 'actions/paths';
 import BookingDef from 'utils/shapes/BookingDef';
 
 async function fetchInTimezone([path, query]: [string, Query]) {
