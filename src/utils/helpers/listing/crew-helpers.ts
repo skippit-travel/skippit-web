@@ -3,6 +3,31 @@ import ROUTES from 'utils/vars/routes';
 import { parsePhoneNumber } from 'awesome-phonenumber';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
+import type CompanyDef from 'utils/shapes/general/CompanyDef';
+import type PhoneDef from 'utils/shapes/general/PhoneDef';
+import type { ImageDef } from 'utils/shapes/general/ImageShape';
+
+type Errors = Record<string, string>;
+
+export type CrewFormValues = {
+  step: CrewStep;
+  firstName: string;
+  lastName: string;
+  birthday: Date | null;
+  phone?: PhoneDef;
+  languages: number[];
+  userPhoto?: ImageDef | null;
+  bio: string;
+  galleryPhotos?: ImageDef[];
+  regions: number[];
+  areaGroups?: number[];
+  tags?: number[];
+  licenceTypes?: string[];
+  qualifications?: { id?: number; qualification?: number; other?: string }[];
+  company: Partial<CompanyDef>;
+};
+
+export type IdentityCardValues = { front?: File | null; back?: File | null };
 
 type STEP_DEF = {
   order: number;
@@ -14,7 +39,7 @@ type STEP_DEF = {
   isLast?: boolean;
 };
 
-export function getSkipperListingSteps(id: number) {
+export function getSkipperListingSteps(id: number | string) {
   return {
     [CrewStep.STEP_1]: {
       order: 1,
@@ -49,10 +74,10 @@ export function getSkipperListingSteps(id: number) {
   };
 }
 
-export const getSkipperListingUrl = (id: number): string =>
+export const getSkipperListingUrl = (id: number | string): string =>
   Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isFirst)[0].path;
 
-export const getSkipperListingLastStep = (id: number): STEP_DEF =>
+export const getSkipperListingLastStep = (id: number | string): STEP_DEF =>
   Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isLast)[0];
 
 export const CrewInitialValues = {
@@ -85,8 +110,8 @@ export const CrewInitialValues = {
 
 export function getValidate(step: CrewStep) {
   if (CrewStep.STEP_1 === step) {
-    return (values: any) => {
-      const errors: any = {};
+    return (values: CrewFormValues) => {
+      const errors: Errors = {};
       if (!values.firstName) errors['firstName'] = 'listing.crew.STEP_1.firstName.null';
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
       if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
@@ -102,8 +127,8 @@ export function getValidate(step: CrewStep) {
     };
   }
   if (CrewStep.STEP_2 === step) {
-    return (values: any) => {
-      const errors: any = {};
+    return (values: CrewFormValues) => {
+      const errors: Errors = {};
       if (!values.userPhoto?.id) errors['userPhoto'] = 'listing.crew.STEP_2.userPhoto.null';
       if (!values.bio) errors['bio'] = 'listing.crew.STEP_2.bio.null';
       if (!values.galleryPhotos?.length) errors['galleryPhotos'] = 'listing.crew.STEP_2.galleryPhotos.null';
@@ -112,16 +137,16 @@ export function getValidate(step: CrewStep) {
     };
   }
   if (CrewStep.STEP_3 === step) {
-    return (values: any) => {
-      const errors: any = {};
+    return (values: CrewFormValues) => {
+      const errors: Errors = {};
       if (!values.licenceTypes?.length) errors['licenceTypes'] = 'listing.crew.STEP_3.licenceTypes.null';
       if (!values.qualifications?.length) errors['qualifications'] = 'listing.crew.STEP_3.qualifications.null';
       return errors;
     };
   }
   if (CrewStep.STEP_4 === step) {
-    return (values: any) => {
-      const errors: any = { company: {} };
+    return (values: CrewFormValues) => {
+      const errors: { company: Errors } = { company: {} };
       if (!values.company.registeredName) errors['company']['registeredName'] = 'listing.crew.STEP_4.company.registeredName.null';
       if (!values.company.brandName) errors['company']['brandName'] = 'listing.crew.STEP_4.company.brandName.null';
       if (!values.company.country?.id) errors['company']['country'] = 'listing.crew.STEP_4.company.country.null';
@@ -143,10 +168,10 @@ export function getValidate(step: CrewStep) {
   }
 }
 
-export function transformValues(values: any) {
+export function transformValues(values: CrewFormValues) {
   return {
     ...values,
-    qualifications: values.qualifications?.map((assoc: any) => ({
+    qualifications: values.qualifications?.map(assoc => ({
       id: assoc.id,
       other: assoc.other,
       qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
@@ -159,8 +184,8 @@ export function transformValues(values: any) {
   };
 }
 
-export function validateIdentityCard(values: any) {
-  const errors: any = {};
+export function validateIdentityCard(values: IdentityCardValues) {
+  const errors: Errors = {};
   if (!values.front) errors.front = 'listing.crew.identity.card.front.required';
   if (!values.back) errors.back = 'listing.crew.identity.card.back.required';
   return errors;

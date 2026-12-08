@@ -1,7 +1,7 @@
 import UserDef from 'utils/shapes/commons/UserDef';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 
-export function transformUser(user: any, showImagePlaceholder: boolean = true): UserDef {
+export function transformUser(user: UserDef, showImagePlaceholder: boolean = true): UserDef {
   const imagePlaceholder = showImagePlaceholder ? getUserPlaceholderImage() : undefined;
   return {
     id: user.id,

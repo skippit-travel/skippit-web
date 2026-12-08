@@ -7,7 +7,7 @@ type CompanyDef = {
   status?: string,
   registeredName: string,
   brandName: string,
-  country: CountryDef,
+  country: Omit<Partial<CountryDef>, 'id'> & { id: number | '' },
   state?: string,
   city: string,
   zip: string,

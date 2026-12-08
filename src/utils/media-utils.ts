@@ -1,46 +1,36 @@
 import EXIF from 'exif-js';
+import type { ImageUrls } from 'utils/shapes/general/ImageShape';
+
 const userPlaceholder = '/img/user-placeholder-160.png';
 const logoPlaceholder = '/img/logo-placeholder-200.png';
 
-const SIZE: Record<string, number | undefined> = {
-  ORIGINAL: undefined,
-  THUMBNAIL: 160,
-  SMALL: 320,
-  MEDIUM: 960,
-  LARGE: 1440,
-};
+const placeholder = (url: string): ImageUrls => ({ original: url, thumbnail: url, small: url, medium: url, large: url });
 
 export function getUserPlaceholderImage() {
-  const urls: any = {};
-  Object.keys(SIZE).forEach(key => (urls[key.toLowerCase()] = userPlaceholder));
-  return urls;
+  return placeholder(userPlaceholder);
 }
 
 export function getLogoPlaceholderImage() {
-  const urls: any = {};
-  Object.keys(SIZE).forEach(key => (urls[key.toLowerCase()] = logoPlaceholder));
-  return urls;
+  return placeholder(logoPlaceholder);
 }
 
-export function extractExif(file: any) {
-  return new Promise(resolve =>
-    EXIF.getData(file, function (this: any) {
-      const exif = {
-        orientation: EXIF.getTag(this, 'Orientation'),
-      };
-      resolve(exif);
+export function extractExif(file: File) {
+  return new Promise<{ orientation?: number }>(resolve =>
+    // exif-js types declare a URL string, but getData reads File and image objects
+    EXIF.getData(file as unknown as string, function (this: unknown) {
+      resolve({ orientation: EXIF.getTag(this, 'Orientation') });
     })
   );
 }
 
-export async function getFormData(file: string, props: any) {
-  const exif: any = await extractExif(file);
+export async function getFormData(file: File, props: Record<string, string | number | false | null | undefined>) {
+  const exif = await extractExif(file);
 
   const formData = new FormData();
   formData.append('file', file);
   formData.append('meta', JSON.stringify({ orientation: exif.orientation }));
 
-  Object.keys(props).forEach(key => props[key] && formData.append(key, props[key]));
+  Object.entries(props).forEach(([key, value]) => value && formData.append(key, String(value)));
 
   return formData;
 }

@@ -3,7 +3,7 @@ import transformOffer from 'utils/transform/booking/transform-offer';
 import SkipperDef, { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformQualificationAssocs } from 'utils/transform/commons/transform-qualification';
 
-export function transformProfileTeaser(teaser: any): SkipperTeaserDef {
+export function transformProfileTeaser(teaser: SkipperTeaserDef): SkipperTeaserDef {
   return {
     id: teaser.id,
     type: teaser.type,
@@ -16,7 +16,7 @@ export function transformProfileTeaser(teaser: any): SkipperTeaserDef {
   };
 }
 
-export function transformProfile(profile: any): SkipperDef {
+export function transformProfile(profile: SkipperDef): SkipperDef {
   return {
     id: profile.id,
     type: profile.type,

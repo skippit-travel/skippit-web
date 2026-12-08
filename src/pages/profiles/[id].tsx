@@ -1,3 +1,4 @@
+import type SkipperDef from 'utils/shapes/product/SkipperDef';
 import useSWR from 'swr';
 import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
@@ -22,13 +23,13 @@ const SkipperPage = () => {
   const { from, to, guests, departure } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
   const { data: commonLocations = [] } = useSWR<CommonLocation[]>(paths.commonsLocations);
-  const { data: profileData, error } = useSWR<unknown, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null);
+  const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null);
   const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));
   const profile = profileData ? transformProfile(profileData) : undefined;
 
   const onBook = () => {
     router.push({
-      pathname: ROUTES.BOOK_SKIPPERS(id),
+      pathname: ROUTES.BOOK_SKIPPERS(String(id)),
       query: { from, to, guests, departure },
     });
   };

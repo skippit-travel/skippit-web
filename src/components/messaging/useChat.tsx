@@ -9,6 +9,7 @@ import { WSTopic, WSEndpoint } from 'utils/ws-utils';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
 import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
+import type MessageDef from 'utils/shapes/messaging/MessageDef';
 
 type ReturnProps = {
   chatRef: any,
@@ -26,7 +27,7 @@ function useChat(conversationId: number): ReturnProps {
   const loggedIn = Boolean(accessToken);
   const stompClient = useRef<Client | null>(null);
   const [messages, setMessages] = useState<any>([]);
-  const [pagination, setPagination] = useState({ hasMore: false, cursor: null });
+  const [pagination, setPagination] = useState<{ hasMore: boolean; cursor?: string }>({ hasMore: false });
 
   const chatRef = useRef<any>(null);
   const topRef = useRef(null);
@@ -50,8 +51,8 @@ function useChat(conversationId: number): ReturnProps {
     chatRef.current.scrollTop = chatRef.current.scrollHeight;
   };
 
-  async function fetchMessages(conversationId: number, cursor: number | null = null) {
-    const res = await api.get<{ content: unknown[]; last: boolean }>(paths.conversationMessages(conversationId), { cursor });
+  async function fetchMessages(conversationId: number, cursor?: string) {
+    const res = await api.get<{ content: MessageDef[]; last: boolean }>(paths.conversationMessages(conversationId), { cursor });
     const newMessages = transformMessages(res.data.content.reverse());
     setMessages((state: any) => [...newMessages, ...(!cursor ? [] : state)]);
     setPagination({

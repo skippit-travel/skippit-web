@@ -18,12 +18,11 @@ const axiosBan = {
 };
 
 const filesWithEffects = [
-  'src/auth/withAuth.js',
-  'src/auth/withRedirectAuthenticated.js',
+  'src/auth/withAuth.tsx',
+  'src/auth/withRedirectAuthenticated.tsx',
   'src/components/auth/social/facebook/useLoadFacebook.js',
   'src/components/auth/social/useSocialLanding.js',
   'src/components/business/profile/CrewListingProfile.js',
-  'src/components/cms/table/TableCellInput.tsx',
   'src/components/general/availability/calendar/useAvailabilityCalendar.ts',
   'src/components/general/map/useGoogleMap.ts',
   'src/components/general/map/useGoogleMapMarker.ts',

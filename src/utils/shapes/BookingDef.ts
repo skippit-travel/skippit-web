@@ -1,6 +1,11 @@
 import UserDef from 'utils/shapes/commons/UserDef';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import ConversationDef from 'utils/shapes/messaging/ConversationDef';
+import Product from 'utils/vars/Product';
+import type { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
+import type { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
+
+export type BookingProductDef = (SkipperTeaserDef & { type: Product.SKIPPER }) | (YachtTeaserDef & { type: Product.YACHT });
 
 type BookingDef = {
   id: number,
@@ -17,6 +22,7 @@ type BookingDef = {
   to: string,
   guests?: number,
   offer: OfferDef,
+  product: BookingProductDef,
   conversation: ConversationDef,
 };
 

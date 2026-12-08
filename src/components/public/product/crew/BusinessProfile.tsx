@@ -41,7 +41,7 @@ type Props = {
 const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
   const { t } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
-  const userPhoto = profile?.user?.photo?.small ?? getUserPlaceholderImage();
+  const userPhoto = profile?.user?.photo?.small ?? getUserPlaceholderImage().small;
 
   if (!profile) return null;
   return (

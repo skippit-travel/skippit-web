@@ -1,4 +1,5 @@
 import Product from 'utils/vars/Product';
+import TagDef from 'utils/shapes/commons/TagDef';
 import Status from 'utils/vars/commons/Status';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import UserDef from 'utils/shapes/commons/UserDef';
@@ -37,7 +38,7 @@ type SkipperDef = {
   types: AccountType[];
   languages: LanguageDef[];
   areaGroups: AreaGroupDef[];
-  tags: any[];
+  tags: TagDef[];
   licenceTypes: LicenceType[];
   qualifications?: SkipperQualificationDef[];
   galleryPhotos: ImageDef[];
@@ -63,7 +64,7 @@ export type ListingSkipperDef = {
   areaGroups: AreaGroupDef[];
   licenceTypes: LicenceType[];
   qualifications: SkipperQualificationDef[];
-  tags: any[];
+  tags: TagDef[];
   company: CompanyDef;
   userPhoto: ImageDef;
   galleryPhotos: ImageDef[];

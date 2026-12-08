@@ -1,6 +1,8 @@
 import type { AxiosRequestConfig } from 'axios';
 import backendClient from 'actions/backend-client';
 
+export { isAxiosError } from 'axios';
+
 type QueryValue = string | number | boolean | null | undefined;
 export type Query = Record<string, QueryValue | QueryValue[]>;
 export type ApiKey = string | readonly [string, Query];

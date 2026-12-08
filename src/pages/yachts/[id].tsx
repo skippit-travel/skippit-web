@@ -18,7 +18,7 @@ const BoatPage = () => {
 
   const onBook = () => {
     router.push({
-      pathname: ROUTES.BOOK_YACHTS(id),
+      pathname: ROUTES.BOOK_YACHTS(String(id)),
       query: { from, to, guests },
     });
   };

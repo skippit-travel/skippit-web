@@ -21,7 +21,7 @@ const CrewListingCompanyPreview = ({ company, className }: Props) => {
         {company.brandName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.brandName')} value={company.brandName} />}
       </section>
       <section className={styles.section}>
-        {company.country && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.country')} value={company.country.name} />}
+        {company.country.name && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.country')} value={company.country.name} />}
         {company.city && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.city')} value={company.city} />}
         {company.state && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.state')} value={company.state} />}
         {company.zip && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.zip')} value={company.zip} />}
