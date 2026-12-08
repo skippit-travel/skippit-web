@@ -5,8 +5,6 @@ import showConfirmationModal from 'components/layout/modal/showConfirmationModal
 async function showConfirmation(message, t) {
   return showConfirmationModal({
     message: t(message),
-    confirmLabel: t('ConfirmModal.confirm'),
-    cancelLabel: t('ConfirmModal.cancel'),
   });
 }
 

@@ -12,8 +12,6 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
   const _onApprove = id => {
     showConfirmationModal({
       message: t('BusinessBookingsList.approve.confirm'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => onApprove(id))
       .catch(() => {});
@@ -22,8 +20,6 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
   const _onReject = id => {
     showConfirmationModal({
       message: t('BusinessBookingsList.approve.reject'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => onReject(id))
       .catch(() => {});

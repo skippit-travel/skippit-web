@@ -4,7 +4,7 @@ import ConfirmModal from 'components/layout/modal/ConfirmModal';
 const RESOLVE_RESPONSE = { ok: true, status: 'confirmed' };
 const REJECT_RESPONSE = { ok: false, status: 'rejected' };
 
-function showConfirmationModal(options = {}) {
+function showConfirmationModal({ message }) {
   return new Promise((resolve, reject) => {
     const container = document.createElement('div');
     const root = createRoot(document.body.appendChild(container));
@@ -17,9 +17,7 @@ function showConfirmationModal(options = {}) {
 
     root.render(
       <ConfirmModal
-        message={options.message}
-        confirmLabel={options.confirmLabel}
-        cancelLabel={options.cancelLabel}
+        message={message}
         onConfirm={() => handleClose(true)}
         onCancel={() => handleClose(false)}
       />

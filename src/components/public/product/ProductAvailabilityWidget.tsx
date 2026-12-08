@@ -2,17 +2,16 @@ import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/Product';
 import Button from 'components/general/button';
-import Divider from 'components/general/Divider';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { MeInfoDef } from 'utils/shapes/MeInfoShape';
 import { useState, ChangeEvent, useRef } from 'react';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import NumberInput from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
 import DateRangeInput from 'components/general/inputs/DateRangeInput';
-import { format, equalDateNoTime, getDateRangeExclusive } from 'utils/date';
+import { format, equalDateNoTime } from 'utils/date';
 import SelectInput, { SelectChangeEvent } from 'components/general/inputs/SelectInput';
+import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/public/product/ProductAvailabilityWidget.module.scss';
 
 type Props = {
@@ -124,29 +123,7 @@ const ProductAvailabilityWidget = ({
         className={styles.guests}
       />
       {offer === null && <div className={styles.notAvailable}>{t('BusinessProfileCheckAvailability.not-available')}</div>}
-      {offer && from && to && (
-        <div className={styles.offer}>
-          <div className={styles.offerItem}>
-            <span>
-              {t('BusinessProfileCheckAvailability.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}
-            </span>
-            <span>{formatCurrency(offer?.amount)}</span>
-          </div>
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.skippit.fees')}</span>
-            <span>{formatCurrency(offer?.commission)}</span>
-          </div>
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.vat')}</span>
-            <span>{formatCurrency(offer?.vat)}</span>
-          </div>
-          <Divider />
-          <div className={styles.offerItem}>
-            <span>{t('BusinessProfileCheckAvailability.total')}</span>
-            <span>{formatCurrency(offer?.total)}</span>
-          </div>
-        </div>
-      )}
+      {offer && from && to && <OfferBreakdown from={from} to={to} offer={offer} />}
       <div className={styles.submitContainer}>
         <Typography variant="body2" component="span" className={styles.noCharge}>
           {t('BusinessProfileCheckAvailability.no-charge')}

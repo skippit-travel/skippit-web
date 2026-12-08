@@ -37,8 +37,6 @@ const AdminLocationsPage = () => {
     try {
       await showConfirmationModal({
         message: t('AdminLocationsPage.delete.confirm'),
-        confirmLabel: t('ConfirmModal.confirm'),
-        cancelLabel: t('ConfirmModal.cancel'),
       });
       const res = await ajaxService.delete(Backend.ADMIN_COUNTRIES_ID(id));
       if (res.status === 200) {
@@ -57,8 +55,6 @@ const AdminLocationsPage = () => {
     try {
       await showConfirmationModal({
         message: t('AdminLocationsPage.save.confirm'),
-        confirmLabel: t('ConfirmModal.confirm'),
-        cancelLabel: t('ConfirmModal.cancel'),
       });
       if (newRow.isNew) {
         const { id, isNew, ...restNewRow } = newRow;

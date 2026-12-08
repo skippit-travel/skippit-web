@@ -138,10 +138,7 @@ const BookSkipperPage = () => {
               to={router.query.to}
               product={overview.product}
               productHref={productHref}
-              amount={overview.offer.amount}
-              commission={overview.offer.commission}
-              vat={overview.offer.vat}
-              total={overview.offer.total}
+              offer={overview.offer}
             />
           )}
         </aside>

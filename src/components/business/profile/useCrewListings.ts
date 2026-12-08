@@ -28,8 +28,6 @@ export default function useCrewListings(): ReturnProps {
   const onChangeStatus = async (id: number, status: Status) => {
     await showConfirmationModal({
       message: t(`useCrewListings.${status}.message`),
-      confirmLabel: t('useCrewListings.confirm'),
-      cancelLabel: t('useCrewListings.cancel'),
     });
     const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
     if (res.status !== HttpResponseCode.OK) return;
@@ -40,8 +38,6 @@ export default function useCrewListings(): ReturnProps {
   const onDelete = async (id: number) => {
     await showConfirmationModal({
       message: t('useCrewListings.delete.message'),
-      confirmLabel: t('useCrewListings.confirm'),
-      cancelLabel: t('useCrewListings.cancel'),
     });
     await ajaxService.delete(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id));
     setCrews(state => state.filter(crew => crew.id !== id));

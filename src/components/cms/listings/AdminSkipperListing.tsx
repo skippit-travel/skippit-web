@@ -29,8 +29,6 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
   const handleApprove = () => {
     showConfirmationModal({
       message: t('AdminSkipperListing.confirm.message'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => changeStatus(skipper?.id, Status.ACTIVE))
       .catch(() => {});
@@ -39,8 +37,6 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
   const handleReject = () => {
     showConfirmationModal({
       message: t('AdminSkipperListing.reject.message'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => changeStatus(skipper?.id, Status.REJECTED))
       .catch(() => {});

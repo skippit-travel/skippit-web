@@ -1,3 +1,4 @@
+import useI18n from 'i18n/useI18n';
 import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
 import useWindowSize from 'hooks/general/useWindowSize';
@@ -6,13 +7,12 @@ import styles from 'components/layout/modal/ConfirmModal.module.css';
 
 type Props = {
   message: string;
-  confirmLabel: string;
-  cancelLabel: string;
   onConfirm: () => void;
   onCancel: () => void;
 };
 
-const ConfirmModal = ({ message, confirmLabel, cancelLabel, onConfirm, onCancel }: Props) => {
+const ConfirmModal = ({ message, onConfirm, onCancel }: Props) => {
+  const { t } = useI18n();
   const { isMobile } = useWindowSize();
   return (
     <Modal open={true}>
@@ -20,10 +20,10 @@ const ConfirmModal = ({ message, confirmLabel, cancelLabel, onConfirm, onCancel 
         <Typography variant="h4">{message}</Typography>
         <div className={styles.actions}>
           <Button color="success" variant="contained" onClick={onConfirm}>
-            {confirmLabel}
+            {t('ConfirmModal.confirm')}
           </Button>
           <Button color="error" variant="contained" onClick={onCancel}>
-            {cancelLabel}
+            {t('ConfirmModal.cancel')}
           </Button>
         </div>
       </div>

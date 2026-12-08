@@ -6,13 +6,13 @@ import Divider from 'components/general/Divider';
 import { getYachtHref } from 'utils/url-helpers';
 import useWindowSize from 'hooks/general/useWindowSize';
 import BookingDef from 'utils/shapes/BookingDef';
-import { format, getDateRangeExclusive } from 'utils/date';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { format } from 'utils/date';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from 'components/general/typography/Typography';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
+import OfferBreakdown from 'components/public/book/OfferBreakdown';
 import styles from 'components/bookings/details/BookingDetailsSide.module.css';
 
 type Props = {
@@ -55,27 +55,7 @@ const BookingDetailsSide = ({ product, booking }: Props) => {
       </div>
       <Divider className={styles.divider} />
       <Typography variant="h3">{t('OverviewOffer.offer')}</Typography>
-      <div className={styles.offer}>
-        <div className={styles.offerItem}>
-          <span>
-            {t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(booking.from), new Date(booking.to)).length })}
-          </span>
-          <span>{formatCurrency(booking.offer.amount)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.skippit.fees')}</span>
-          <span>{formatCurrency(booking.offer.commission)}</span>
-        </div>
-        <div className={styles.offerItem}>
-          <span>{t('OverviewOffer.vat')}</span>
-          <span>{formatCurrency(booking.offer.vat)}</span>
-        </div>
-        <Divider />
-        <div className={`${styles.offerItem} ${styles.offerTotal}`}>
-          <span>{t('OverviewOffer.total')}</span>
-          <span>{formatCurrency(booking.offer.total)}</span>
-        </div>
-      </div>
+      <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
     </div>
   );
 };

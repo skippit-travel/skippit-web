@@ -67,8 +67,6 @@ export default function useAvailabilityCalendar(onSubmit: SubmitHandlerProps, on
   const handleClearCalendar = () => {
     showConfirmationModal({
       message: t('AvailabilityCalendar.confirm.message'),
-      confirmLabel: t('ConfirmModal.confirm'),
-      cancelLabel: t('ConfirmModal.cancel'),
     })
       .then(() => onClear())
       .catch(() => {});
