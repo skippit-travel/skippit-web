@@ -1,7 +1,6 @@
-import { ReactNode } from 'react';
-import useOpenState from 'hooks/general/useOpenState';
+import { ReactNode, useState } from 'react';
+import Menu from '@mui/material/Menu';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
-import DropDownMenu from 'components/general/menu/DropDownMenu';
 import styles from 'components/general/list/ListItemMenu.module.scss';
 
 type Props = {
@@ -10,16 +9,25 @@ type Props = {
 };
 
 const ListItemMenu = ({ children, className = '' }: Props) => {
-  const { elementRef, isOpen, setOpen } = useOpenState(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+  const close = () => setAnchorEl(null);
   return (
-    <div ref={elementRef} className={`${styles.container} ${className}`}>
-      <button type="button" onClick={() => setOpen(state => !state)} className={styles.trigger}>
+    <div className={`${styles.container} ${className}`}>
+      <button type="button" onClick={event => setAnchorEl(event.currentTarget)} className={styles.trigger}>
         <MoreVertIcon />
         Menu
       </button>
-      <DropDownMenu isOpen={isOpen} className={styles.menu}>
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={close}
+        onClick={close}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+        transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+        disableScrollLock
+      >
         {children}
-      </DropDownMenu>
+      </Menu>
     </div>
   );
 };

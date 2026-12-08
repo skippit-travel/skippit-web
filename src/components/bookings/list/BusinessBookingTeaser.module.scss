@@ -25,15 +25,3 @@
   color: var(--palette-error-main);
 }
 
-.statusMenu {
-  top: calc(100% + 5px);
-  z-index: 99;
-}
-.statusMenu ul {
-  padding: var(--space-xsmall);
-}
-.statusMenuItem button {
-  display: block;
-  width: 100%;
-  text-align: left;
-}
