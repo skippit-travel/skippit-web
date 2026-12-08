@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import CloseIcon from '@mui/icons-material/Close';
-import styles from 'components/business/profile/qualifications/QualificationItem.module.css';
+import styles from 'components/business/profile/qualifications/QualificationItem.module.scss';
 
 type Props = {
   title: string;

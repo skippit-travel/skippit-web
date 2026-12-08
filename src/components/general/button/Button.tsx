@@ -1,5 +1,5 @@
 import MuiButton, { ButtonProps } from '@mui/material/Button';
-import styles from 'components/general/button/Button.module.css';
+import styles from 'components/general/button/Button.module.scss';
 
 const Button = ({
   ref,

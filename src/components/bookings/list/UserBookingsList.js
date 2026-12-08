@@ -3,7 +3,7 @@ import useI18n from 'i18n/useI18n';
 import NoResults from 'components/general/search/NoResults';
 import Pagination from 'components/general/search/Pagination';
 import UserBookingTeaser from 'components/bookings/list/UserBookingTeaser';
-import styles from 'components/bookings/list/UserBookingsList.module.css';
+import styles from 'components/bookings/list/UserBookingsList.module.scss';
 
 const UserBookingsList = ({ data = [], pagination, loadMore }) => {
   const { t } = useI18n();

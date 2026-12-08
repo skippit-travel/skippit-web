@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import PropTypes from 'prop-types';
 import ImageShape from 'utils/shapes/general/ImageShape';
-import styles from 'components/messaging/MessageImage.module.css';
+import styles from 'components/messaging/MessageImage.module.scss';
 
 const MessageImage = ({ name, photo }) => {
   return (

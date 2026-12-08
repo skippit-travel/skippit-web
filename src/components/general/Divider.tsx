@@ -1,4 +1,4 @@
-import styles from 'components/general/Divider.module.css';
+import styles from 'components/general/Divider.module.scss';
 
 type Props = {
   className?: string,

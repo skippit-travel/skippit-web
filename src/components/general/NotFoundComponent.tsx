@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
-import styles from 'components/general/NotFoundComponent.module.css';
+import styles from 'components/general/NotFoundComponent.module.scss';
 const NotFoundImage = '/img/404.png';
 
 const NotFoundComponent = () => {

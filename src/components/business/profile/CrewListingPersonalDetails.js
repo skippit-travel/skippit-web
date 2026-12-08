@@ -8,7 +8,7 @@ import TextField from 'components/general/fields/TextField';
 import PhoneField from 'components/general/fields/PhoneField';
 import DatePickerField from 'components/general/fields/DatePickerField';
 import SelectField from 'components/general/fields/SelectField';
-import styles from 'components/business/profile/CrewListingPersonalDetails.module.css';
+import styles from 'components/business/profile/CrewListingPersonalDetails.module.scss';
 
 const CrewListingPersonalDetails = ({ languagesOptions }) => {
   const { t } = useI18n();

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import useLoadFacebook from 'components/auth/social/facebook/useLoadFacebook';
 import Image from 'next/image';
-import styles from 'components/auth/social/social-components.module.css';
+import styles from 'components/auth/social/social-components.module.scss';
 
 const SocialButtonFacebook = ({ scope, onSuccess }) => {
   const facebook = useLoadFacebook();

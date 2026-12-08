@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import ArrowDownwardIcon from '@mui/icons-material/ArrowDownward';
-import styles from 'components/messaging/ScrollToBottom.module.css';
+import styles from 'components/messaging/ScrollToBottom.module.scss';
 
 const ScrollToBottom = ({ show = false, isNew = false, scrollToBottom }) => {
   const { t } = useI18n();

@@ -2,7 +2,7 @@ import useI18n from 'i18n/useI18n';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import Typography from 'components/general/typography/Typography';
 import CrewListingCompanyPreviewItem from 'components/business/profile/CrewListingCompanyPreviewItem';
-import styles from 'components/business/profile/CrewListingCompanyPreview.module.css';
+import styles from 'components/business/profile/CrewListingCompanyPreview.module.scss';
 
 type Props = {
   company: CompanyDef,

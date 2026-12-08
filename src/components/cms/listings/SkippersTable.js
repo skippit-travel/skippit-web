@@ -4,7 +4,7 @@ import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
 import CmsTable from 'components/cms/table/CmsTable';
 import Button from 'components/general/button/Button';
-import styles from 'components/cms/listings/SkippersTable.module.css';
+import styles from 'components/cms/listings/SkippersTable.module.scss';
 
 function doFilter(filter, row) {
   return row[filter.id]?.toLowerCase()?.includes(filter.value.toLowerCase());

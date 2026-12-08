@@ -10,7 +10,7 @@ import AdminListingItem from 'components/cms/listings/AdminListingItem';
 import QualificationItem from 'components/cms/listings/QualificationItem';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 import 'react-image-lightbox/style.css';
-import styles from 'components/cms/listings/AdminSkipperListing.module.css';
+import styles from 'components/cms/listings/AdminSkipperListing.module.scss';
 
 type Props = {
   skipper: ListingSkipperDef;

@@ -13,7 +13,7 @@ import transformCompanyDetails from 'utils/transform/transform-company-details';
 import { CompanyEmpty, CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import CrewListingCompanyPreview from 'components/business/profile/CrewListingCompanyPreview';
 import CrewListingIdentityCardModal from 'components/business/profile/CrewListingIdentityCardModal';
-import styles from 'components/business/profile/CrewListingCompanyDetails.module.css';
+import styles from 'components/business/profile/CrewListingCompanyDetails.module.scss';
 
 type Props = {
   companies: CompanyDef[];

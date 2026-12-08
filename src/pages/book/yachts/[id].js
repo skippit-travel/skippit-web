@@ -19,7 +19,7 @@ import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
 import { transformBookYachtOverview } from 'utils/transform/booking/transform-booking';
-import styles from 'pages/book/yachts/BookYachtPage.module.css';
+import styles from 'pages/book/yachts/BookYachtPage.module.scss';
 
 const BookYachtPage = () => {
   const { t } = useI18n();

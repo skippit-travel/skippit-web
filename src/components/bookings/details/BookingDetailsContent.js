@@ -8,7 +8,7 @@ import Divider from 'components/general/Divider';
 import ImageShape from 'utils/shapes/general/ImageShape';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import UserImageOrInitial from 'components/general/UserImageOrInitial';
-import styles from 'components/bookings/details/BookingDetailsContent.module.css';
+import styles from 'components/bookings/details/BookingDetailsContent.module.scss';
 
 const BookingDetailsContent = ({ user, conversationId, bookingDate, isHighSeason, cancellation }) => {
   const { t } = useI18n();

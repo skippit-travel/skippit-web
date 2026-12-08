@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import Lightbox from 'react-image-lightbox';
 import PhotoIcon from '@mui/icons-material/Photo';
 import ImageShape from 'utils/shapes/general/ImageShape';
-import styles from 'components/cms/listings/QualificationItem.module.css';
+import styles from 'components/cms/listings/QualificationItem.module.scss';
 
 const QualificationItem = ({ image, title }) => {
   const [isOpen, setIsOpen] = useState(false);

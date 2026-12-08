@@ -2,7 +2,7 @@ import { Ref } from 'react';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import MessageDef from 'utils/shapes/messaging/MessageDef';
-import styles from 'components/messaging/MessageMe.module.css';
+import styles from 'components/messaging/MessageMe.module.scss';
 
 type Props = {
   message: MessageDef,

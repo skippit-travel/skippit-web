@@ -8,7 +8,7 @@ import CostModal from 'components/general/availability/calendar/CostModal';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import useAvailabilityCalendar from 'components/general/availability/calendar/useAvailabilityCalendar';
-import styles from 'components/general/availability/calendar/AvailabilityCalendar.module.css';
+import styles from 'components/general/availability/calendar/AvailabilityCalendar.module.scss';
 
 type Props = {
   data: {

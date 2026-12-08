@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/public/book/overview/BookSkipperSection.module.css';
+import styles from 'components/public/book/overview/BookSkipperSection.module.scss';
 
 type Props = {
   title: string;

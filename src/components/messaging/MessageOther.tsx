@@ -2,7 +2,7 @@ import { Ref } from 'react';
 import { format } from 'utils/date';
 import MessageDef from 'utils/shapes/messaging/MessageDef';
 import MessageImage from 'components/messaging/MessageImage';
-import styles from 'components/messaging/MessageOther.module.css';
+import styles from 'components/messaging/MessageOther.module.scss';
 
 type Props = {
   message: MessageDef,

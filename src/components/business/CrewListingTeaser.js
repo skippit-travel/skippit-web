@@ -8,7 +8,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 import EventAvailableIcon from '@mui/icons-material/EventAvailable';
-import styles from 'components/business/CrewListingTeaser.module.css';
+import styles from 'components/business/CrewListingTeaser.module.scss';
 
 const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, preview, onChangeStatus, onDelete }) => {
   const { t } = useI18n();

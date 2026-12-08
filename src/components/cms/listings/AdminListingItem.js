@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import styles from 'components/cms/listings/AdminListingItem.module.css';
+import styles from 'components/cms/listings/AdminListingItem.module.scss';
 
 const AdminListingItem = ({ label, value }) => (
   <div className={styles.item}>

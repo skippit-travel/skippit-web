@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/public/product/ProductSection.module.css';
+import styles from 'components/public/product/ProductSection.module.scss';
 
 type Props = {
   title?: string;

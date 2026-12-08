@@ -1,4 +1,4 @@
-import styles from 'components/public/product/yacht/SpecificationItem.module.css';
+import styles from 'components/public/product/yacht/SpecificationItem.module.scss';
 
 type Props = {
   label: string;

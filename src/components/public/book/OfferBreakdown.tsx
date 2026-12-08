@@ -3,7 +3,7 @@ import Divider from 'components/general/Divider';
 import { getDateRangeExclusive } from 'utils/date';
 import { OfferDef } from 'utils/shapes/OfferShape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import styles from 'components/public/book/OfferBreakdown.module.css';
+import styles from 'components/public/book/OfferBreakdown.module.scss';
 
 type Props = {
   from: string;

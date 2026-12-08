@@ -4,7 +4,7 @@ import { useDropzone } from 'react-dropzone';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import AddIcon from '@mui/icons-material/Add';
 import CloseIcon from '@mui/icons-material/Close';
-import styles from 'components/general/photo/UploadGallery.module.css';
+import styles from 'components/general/photo/UploadGallery.module.scss';
 
 type Props = {
   values: ImageDef[];

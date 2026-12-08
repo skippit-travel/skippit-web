@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
 import Link from 'next/link';
 import NavigateNextIcon from '@mui/icons-material/NavigateNext';
-import styles from 'components/settings/SettingsItem.module.css';
+import styles from 'components/settings/SettingsItem.module.scss';
 
 type Props = {
   href: string;

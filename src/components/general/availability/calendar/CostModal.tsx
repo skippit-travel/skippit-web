@@ -4,7 +4,7 @@ import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
 import NumberField from 'components/general/inputs/NumberInput';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/general/availability/calendar/CostModal.module.css';
+import styles from 'components/general/availability/calendar/CostModal.module.scss';
 
 type Props = {
   isOpen: boolean;

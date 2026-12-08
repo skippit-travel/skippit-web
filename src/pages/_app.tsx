@@ -10,8 +10,8 @@ import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
 import StyledEngineProvider from '@mui/material/StyledEngineProvider';
 import { NotificationProvider } from 'components/general/Notification';
 import { PublicConfig, getPublicConfig, readPublicConfigFromEnv, setPublicConfig } from 'utils/public-config';
-import 'styles/variables.css';
-import 'styles/global.css';
+import 'styles/variables.scss';
+import 'styles/global.scss';
 
 type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 

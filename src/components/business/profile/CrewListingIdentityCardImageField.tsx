@@ -4,7 +4,7 @@ import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
 import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
-import styles from 'components/business/profile/CrewListingIdentityCardImageField.module.css';
+import styles from 'components/business/profile/CrewListingIdentityCardImageField.module.scss';
 
 type Props = {
   title: string;

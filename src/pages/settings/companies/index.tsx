@@ -11,7 +11,7 @@ import CompanyDef from 'utils/shapes/general/CompanyDef';
 import Company from 'components/settings/companies/Company';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
-import styles from 'pages/settings/companies/SettingsCompaniesPage.module.css';
+import styles from 'pages/settings/companies/SettingsCompaniesPage.module.scss';
 
 const SettingsCompaniesPage = () => {
   const { t } = useI18n();

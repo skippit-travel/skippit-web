@@ -3,7 +3,7 @@ import Checkbox from '@mui/material/Checkbox';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import FormControlLabel from '@mui/material/FormControlLabel';
-import styles from 'components/general/inputs/CheckboxInput.module.css';
+import styles from 'components/general/inputs/CheckboxInput.module.scss';
 
 type Props = {
   name: string;

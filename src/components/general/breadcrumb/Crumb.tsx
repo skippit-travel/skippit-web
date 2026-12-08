@@ -1,7 +1,7 @@
 import useSWR from 'swr';
 import Link from 'next/link';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/general/breadcrumb/Crumb.module.css';
+import styles from 'components/general/breadcrumb/Crumb.module.scss';
 
 type Props = {
   label: string;

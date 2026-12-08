@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/general/menu/DropDownMenu.module.css';
+import styles from 'components/general/menu/DropDownMenu.module.scss';
 
 type Props = {
   isOpen: boolean;

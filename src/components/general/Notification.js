@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { IconButton } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import { SnackbarProvider, useSnackbar } from 'notistack';
-import styles from 'components/general/Notification.module.css';
+import styles from 'components/general/Notification.module.scss';
 
 const DefaultPosition = {
   vertical: 'top',

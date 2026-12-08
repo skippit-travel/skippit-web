@@ -11,7 +11,7 @@ import PayoutDef from 'utils/shapes/settings/PayoutDef';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import PayoutOption from 'components/settings/payout/PayoutOption';
-import styles from 'pages/settings/payout/SettingsPayoutPage.module.css';
+import styles from 'pages/settings/payout/SettingsPayoutPage.module.scss';
 
 const SettingsPayoutPage = () => {
   const { t } = useI18n();

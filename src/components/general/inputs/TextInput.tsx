@@ -2,7 +2,7 @@ import InputLabel from '@mui/material/InputLabel';
 import FormControl from '@mui/material/FormControl';
 import FormHelperText from '@mui/material/FormHelperText';
 import Input, { OutlinedInputProps } from '@mui/material/OutlinedInput';
-import styles from 'components/general/inputs/TextInput.module.css';
+import styles from 'components/general/inputs/TextInput.module.scss';
 
 type Props = Omit<OutlinedInputProps, 'variant'> & {
   label: string;

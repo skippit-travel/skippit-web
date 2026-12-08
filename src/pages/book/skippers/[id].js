@@ -19,7 +19,7 @@ import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
 import { transformBookSkipperOverview } from 'utils/transform/booking/transform-booking';
-import styles from 'pages/book/skippers/BookSkipperPage.module.css';
+import styles from 'pages/book/skippers/BookSkipperPage.module.scss';
 
 const BookSkipperPage = () => {
   const { t } = useI18n();

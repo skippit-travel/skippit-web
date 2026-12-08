@@ -5,7 +5,7 @@ import useIsScrolled from 'hooks/general/useIsScrolled';
 import Typography from 'components/general/typography/Typography';
 import ConversationDef from 'utils/shapes/messaging/ConversationDef';
 import ConversationTeaser from 'components/messaging/ConversationTeaser';
-import styles from 'components/messaging/ConversationsHistory.module.css';
+import styles from 'components/messaging/ConversationsHistory.module.scss';
 
 type Props = {
   selected: number;

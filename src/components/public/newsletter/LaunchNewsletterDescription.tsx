@@ -1,5 +1,5 @@
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/public/newsletter/LaunchNewsletterDescription.module.css';
+import styles from 'components/public/newsletter/LaunchNewsletterDescription.module.scss';
 
 type Props = {
   className?: string;

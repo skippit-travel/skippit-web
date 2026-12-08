@@ -4,7 +4,7 @@ import NoResults from 'components/general/search/NoResults';
 import Pagination from 'components/general/search/Pagination';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 import BusinessBookingTeaser from 'components/bookings/list/BusinessBookingTeaser';
-import styles from 'components/bookings/list/BusinessBookingsList.module.css';
+import styles from 'components/bookings/list/BusinessBookingsList.module.scss';
 
 const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, loadMore, onApprove, onReject }) => {
   const { t } = useI18n();

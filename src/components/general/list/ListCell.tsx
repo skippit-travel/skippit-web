@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/general/list/ListCell.module.css';
+import styles from 'components/general/list/ListCell.module.scss';
 
 type Props = {
   children: ReactNode;

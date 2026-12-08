@@ -2,7 +2,7 @@ import { STATUSES } from 'utils';
 import CmsTable from 'components/cms/table/CmsTable';
 import TableCellInput from 'components/cms/table/TableCellInput';
 import { CheckboxInput, SelectInput } from 'components/general/inputs';
-import styles from 'components/cms/AreasTable.module.css';
+import styles from 'components/cms/AreasTable.module.scss';
 
 function doFilter(filter, row) {
   return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());

@@ -7,7 +7,7 @@ import FormHelperText from '@mui/material/FormHelperText';
 import Select, { SelectProps } from '@mui/material/Select';
 import { SelectChangeEvent as MuiSelectChangeEvent } from '@mui/material';
 import useI18n from 'i18n/useI18n';
-import styles from 'components/general/inputs/SelectInput.module.css';
+import styles from 'components/general/inputs/SelectInput.module.scss';
 
 type Props = Omit<SelectProps<string | number | any[]>, 'error'> & {
   placeholder?: string;

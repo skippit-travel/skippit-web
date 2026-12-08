@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Crumb from 'components/general/breadcrumb/Crumb';
 import { DefaultHomeCrumb } from 'utils/breadcrumb-utils';
-import styles from 'components/general/breadcrumb/Breadcrumb.module.css';
+import styles from 'components/general/breadcrumb/Breadcrumb.module.scss';
 
 const _defaultGetHrefGenerator = (param, paths) => null;
 const _defaultGetTextGenerator = (param, query) => null;

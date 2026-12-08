@@ -1,7 +1,7 @@
 import ReactTable from 'react-table-6';
 import Button from 'components/general/button';
 import 'react-table-6/react-table.css';
-import styles from 'components/cms/table/CmsTable.module.css';
+import styles from 'components/cms/table/CmsTable.module.scss';
 
 type Props = {
   data: any[];

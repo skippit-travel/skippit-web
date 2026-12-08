@@ -2,7 +2,7 @@ import { Dispatch, ReactNode, SetStateAction, useState } from 'react';
 import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { MobileDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 import { isBefore } from 'utils/date';
-import styles from 'components/general/inputs/DateRangeInput.module.css';
+import styles from 'components/general/inputs/DateRangeInput.module.scss';
 
 export type DateRange = [Date | null, Date | null];
 export type DateRangePosition = 'start' | 'end';

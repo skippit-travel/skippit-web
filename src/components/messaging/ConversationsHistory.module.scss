@@ -18,7 +18,7 @@
 }
 .title {
   padding: 0 var(--space-xsmall);
-  && {
+  &#{&} {
     font-size: var(--font-size-xlarge);
   }
 }

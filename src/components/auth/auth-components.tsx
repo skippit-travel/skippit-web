@@ -3,7 +3,7 @@ import { ComponentProps, ReactElement } from 'react';
 import Alert from '@mui/material/Alert';
 import CheckboxField from 'components/general/fields/CheckboxField';
 import TextField from 'components/general/fields/TextField';
-import styles from 'components/auth/auth-components.module.css';
+import styles from 'components/auth/auth-components.module.scss';
 
 type AuthFormCheckboxProps = ComponentProps<typeof CheckboxField> & {
   label: ReactElement;

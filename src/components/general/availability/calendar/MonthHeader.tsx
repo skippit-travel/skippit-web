@@ -1,5 +1,5 @@
 import { addDays, format, startOfWeek } from 'utils/date';
-import styles from 'components/general/availability/calendar/MonthHeader.module.css';
+import styles from 'components/general/availability/calendar/MonthHeader.module.scss';
 
 type Props = {
   isMobile?: boolean;

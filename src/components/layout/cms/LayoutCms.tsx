@@ -4,7 +4,7 @@ import { useAuthenticated } from 'auth';
 import Header from 'components/layout/header/Header';
 import Footer from 'components/layout/footer/Footer';
 import AsideCms from 'components/layout/cms/AsideCms';
-import styles from 'components/layout/cms/LayoutCms.module.css';
+import styles from 'components/layout/cms/LayoutCms.module.scss';
 
 type Props = {
   title?: string;

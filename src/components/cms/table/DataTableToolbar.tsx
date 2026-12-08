@@ -1,7 +1,7 @@
 import Button from '@mui/material/Button';
 import AddIcon from '@mui/icons-material/Add';
 import { GridRowModes, GridRowModesModel, GridSlotProps, GridToolbarContainer, GridToolbarQuickFilter, useGridApiContext } from '@mui/x-data-grid';
-import styles from 'components/cms/table/DataTableToolbar.module.css';
+import styles from 'components/cms/table/DataTableToolbar.module.scss';
 
 declare module '@mui/x-data-grid' {
   interface ToolbarPropsOverrides {
