@@ -1,10 +1,9 @@
 import Globals from 'utils/Globals';
-import Backend from 'actions/Backend';
-import backendClient from 'actions/backend-client';
+import api, { paths } from 'actions/api';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';
-import { loadingService } from 'components/general/loading';
+import { trackLoading } from 'components/general/loading/loading-store';
 
 export default function useLogin() {
   const router = useRouter();
@@ -16,13 +15,7 @@ export default function useLogin() {
       scope: 'token idtoken',
     };
 
-    loadingService.show();
-
-    return backendClient.post(Backend.AUTHENTICATION_TOKEN.url, data, { skipAuthRefresh: true })
-      .then(() => {
-        router.replace(getRedirect(router.query, ROUTES.HOME))
-      })
-      .catch(err => { throw err; })
-      .finally(() => loadingService.hide());
+    return trackLoading(api.post(paths.authToken, data, { skipAuthRefresh: true }))
+      .then(() => router.replace(getRedirect(router.query, ROUTES.HOME)));
   }
 }

@@ -1,9 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { Page, paths } from 'actions/api';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
 import { getEmptyRegion } from 'utils/helpers/location-helpers';
 import { GridColDef, GridRowModel, GridRowId } from '@mui/x-data-grid';
 import { CountryDef, RegionDef } from 'utils/shapes/commons/LocationShapes';
@@ -23,29 +23,19 @@ function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
 
 const AdminRegionsPage = () => {
   const { t } = useI18n();
-  const [countries, setCountries] = useState<CountryDef[]>([]);
-  const [regions, setRegions] = useState<RegionDef[]>([]);
+  const { data: countryPage } = useSWR<Page<CountryDef>>(paths.adminCountries);
+  const { data, mutate } = useSWR<Page<RegionDef>>(paths.adminRegions);
+  const countries = (countryPage?.content ?? []).toSorted((a, b) => a.name.localeCompare(b.name));
 
   const columns: GridColDef[] = useRegionTableColumns(countries);
-
-  useEffect(() => {
-    ajaxService
-      .get(Backend.ADMIN_COUNTRIES)
-      .then(res => setCountries(res.data.content.sort((a: CountryDef, b: CountryDef) => a.name.localeCompare(b.name))));
-    ajaxService.get(Backend.ADMIN_REGIONS).then(res => {
-      setRegions(res.data.content);
-    });
-  }, []);
 
   const onDeleteRow = async (id: GridRowId): Promise<void> => {
     try {
       await showConfirmationModal({
         message: t('AdminLocationsPage.delete.confirm'),
       });
-      const res = await ajaxService.delete(Backend.ADMIN_REGIONS_ID(id));
-      if (res.status === 200) {
-        setRegions(state => state.filter(location => location.id !== id));
-      }
+      await api.del(paths.adminRegion(id));
+      await mutate();
     } catch (error) {
       return;
     }
@@ -66,11 +56,12 @@ const AdminRegionsPage = () => {
           ...restNewRow,
           country: restNewRow.country.id ? restNewRow.country : null,
         };
-        const res = await ajaxService.post(Backend.ADMIN_REGIONS, _newRow);
-        setRegions(state => [res.data, ...state.filter((region: GridRowModel) => !region.isNew)]);
+        const res = await api.post<RegionDef>(paths.adminRegions, _newRow);
+        await mutate();
         return res.data;
       } else {
-        const res = await ajaxService.put(Backend.ADMIN_REGIONS, newRow);
+        const res = await api.put<RegionDef>(paths.adminRegions, newRow);
+        await mutate();
         return res.data;
       }
     } catch (error) {
@@ -81,7 +72,7 @@ const AdminRegionsPage = () => {
   return (
     <LayoutCms>
       <DataTable
-        rows={regions}
+        rows={data?.content ?? []}
         columns={columns}
         processRowUpdate={processRowUpdate}
         editMode="row"

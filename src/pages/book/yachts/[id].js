@@ -4,13 +4,15 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { toSearchParams } from 'utils/url-helpers';
 import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import { trackLoading } from 'components/general/loading/loading-store';
+import api, { paths } from 'actions/api';
 import Button from 'components/general/button';
 import Link from 'next/link';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import EventIcon from '@mui/icons-material/Event';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
@@ -23,7 +25,9 @@ const BookYachtPage = () => {
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const back = { pathname: `${ROUTES.YACHTS}/${id}`, query: backQuery };
-  const [overview, setOverview] = useState({});
+  const { from, to, guests } = router.query;
+  const { data: overviewData } = useSWR(id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests }] : null);
+  const overview = overviewData ? transformBookYachtOverview(overviewData) : {};
   const [message, setMessage] = useState('');
 
   const productHref = `${ROUTES.YACHTS}/${overview?.product?.id}?${toSearchParams({ from: router.query.from, to: router.query.to })}`;
@@ -33,37 +37,24 @@ const BookYachtPage = () => {
   const meInfo = useSkipperMeInfo(router.query.id);
   const isBookEnabled = getBookEnabled(!!overview.offer, meInfo?.isOwner);
 
-  useEffect(() => {
-    if (router.query.id && router.query.from && router.query.to) {
-      ajaxService
-        .get(Backend.BOOKINGS_OVERVIEW, {
-          product: router.query.id,
-          from: router.query.from,
-          to: router.query.to,
-          guests: router.query.guests,
-        })
-        .then(res => setOverview(transformBookYachtOverview(res.data)));
-    }
-  }, [router.query]);
-
   const onBook = () => {
     if (!router.query.id || !router.query.from || !router.query.to || !router.query.guests) {
       return;
     }
-    ajaxService
-      .post(Backend.BOOKINGS, {
+    trackLoading(
+      api.post(paths.bookings, {
         product: router.query.id,
         from: router.query.from,
         to: router.query.to,
         guests: router.query.guests,
         message,
       })
-      .then(res => {
-        router.push({
-          pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
-          query: { bookingId: res.data.bookingId },
-        });
+    ).then(res => {
+      router.push({
+        pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
+        query: { bookingId: res.data.bookingId },
       });
+    });
   };
 
   return (

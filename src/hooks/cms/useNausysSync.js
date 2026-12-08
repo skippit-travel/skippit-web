@@ -1,6 +1,6 @@
+import useSWR from 'swr';
 import { format } from 'utils/date';
-import { Backend, ajaxService } from 'actions';
-import { useState, useEffect } from 'react';
+import api, { paths } from 'actions/api';
 
 function handleSynced(insertedAt) {
   if (insertedAt === null || insertedAt === undefined || insertedAt === '') return 'Never synced';
@@ -8,25 +8,13 @@ function handleSynced(insertedAt) {
 }
 
 export default function useNausysSync() {
-  const [nausysSync, setNausysSync] = useState({ commons: null, yachts: null });
+  const { data, mutate } = useSWR(paths.adminNausysSync);
+  const nausysSync = data ? { commons: handleSynced(data.commons), yachts: handleSynced(data.yachts) } : { commons: null, yachts: null };
 
-  const doSync = type => {
-    ajaxService.post(Backend.CMS_NAUSYS_SYNC_TYPE(type)).then(res =>
-      setNausysSync(state => ({
-        ...state,
-        [type]: handleSynced(res.data.insertedAt),
-      }))
-    );
+  const doSync = async type => {
+    await api.post(paths.adminNausysSyncType(type));
+    await mutate();
   };
-
-  useEffect(() => {
-    ajaxService.get(Backend.CMS_NAUSYS_SYNC).then(res =>
-      setNausysSync({
-        commons: handleSynced(res.data.commons),
-        yachts: handleSynced(res.data.yachts),
-      })
-    );
-  }, []);
 
   return [nausysSync, () => doSync('commons'), () => doSync('yachts')];
 }

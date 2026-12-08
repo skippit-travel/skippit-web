@@ -1,24 +1,19 @@
+import useSWRImmutable from 'swr/immutable';
 import { useRouter } from 'next/router';
-import { useState, useEffect } from 'react';
-import { ajaxService, Backend } from 'actions';
+import api, { paths } from 'actions/api';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import styles from 'pages/auth/verify/VerifyEmailPage.module.css';
 
-const VerifyEmailPage = () => {
-  const router = useRouter();
-  const [response, setResponse] = useState(undefined);
+const confirm = ([path, token]) => api.put(path, undefined, { params: { token } });
 
-  useEffect(() => {
-    ajaxService
-      .put(Backend.AUTHENTICATION_REGISTER_CONFIRM, undefined, { params: { token: router.query.token } })
-      .then(() => setResponse('success'))
-      .catch(() => setResponse('error'));
-  }, [router.query.token]);
+const VerifyEmailPage = () => {
+  const { token } = useRouter().query;
+  const { data, error } = useSWRImmutable(token ? [paths.authConfirm, token] : null, confirm);
 
   return (
     <LayoutDefault>
-      {response === 'success' && <div>Verified email!</div>}
-      {response === 'error' && (
+      {data && <div>Verified email!</div>}
+      {error && (
         <div>
           <span className={styles.confirmMessage}>An error has been occurred when trying to verify your account.</span>
         </div>

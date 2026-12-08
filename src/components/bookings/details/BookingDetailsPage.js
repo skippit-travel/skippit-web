@@ -1,17 +1,17 @@
 import { useIdToken } from 'auth';
 import PropTypes from 'prop-types';
-import { ajaxService } from 'actions';
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
 import { useParams } from 'next/navigation';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 import BookingDetailsSide from 'components/bookings/details/BookingDetailsSide';
 import BookingDetailsContent from 'components/bookings/details/BookingDetailsContent';
 import styles from 'components/bookings/details/BookingDetailsPage.module.scss';
 
-const BookingDetailsPage = ({ apiPath }) => {
+const BookingDetailsPage = ({ path }) => {
   const params = useParams();
   const { id: me } = useIdToken();
-  const [booking, setBooking] = useState(null);
+  const { data } = useSWR(params?.id ? path(params.id) : null);
+  const booking = data && transformBooking(data);
 
   let detailsUser;
   if (booking) {
@@ -20,16 +20,6 @@ const BookingDetailsPage = ({ apiPath }) => {
         ? { name: booking.user.name, photo: booking.user.photo, isClient: true }
         : { name: booking.product?.name, photo: booking.product?.user?.photo, isClient: false };
   }
-
-  useEffect(() => {
-    if (params.id) {
-      (async () => {
-        const response = await ajaxService.get(apiPath, params.id);
-        const { data: bookingData } = await response;
-        setBooking(transformBooking(bookingData));
-      })();
-    }
-  }, [params.id, apiPath]);
 
   if (!booking) return null;
   return (
@@ -51,7 +41,7 @@ const BookingDetailsPage = ({ apiPath }) => {
 };
 
 BookingDetailsPage.propTypes = {
-  apiPath: PropTypes.shape({ url: PropTypes.string.isRequired }).isRequired,
+  path: PropTypes.func.isRequired,
 };
 
 export default BookingDetailsPage;

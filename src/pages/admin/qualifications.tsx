@@ -1,17 +1,14 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import useDraft from 'hooks/useDraft';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import QualificationsTable from 'components/cms/QualificationsTable';
 import { EmptyQualificationRow, QualificationTableRowDef } from 'utils/shapes/commons/QualificationDef';
 
 const AdminQualificationsPage = () => {
-  const [qualifications, setQualifications] = useState<QualificationTableRowDef[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.CMS_QUALIFICATIONS)
-      .then(res => setQualifications(res.data));
-  }, []);
+  const { data = [], mutate } = useSWR<QualificationTableRowDef[]>(paths.adminQualifications);
+  const [qualifications, setQualifications, resetDraft] = useDraft(data);
 
   function addRow() {
     setQualifications(state => [EmptyQualificationRow, ...state]);
@@ -21,8 +18,9 @@ const AdminQualificationsPage = () => {
     const editedLicences = qualifications
       .filter(licence => licence.edited)
       .map(({ edited, ...licence }) => licence);
-    ajaxService.put(Backend.CMS_QUALIFICATIONS, editedLicences)
-      .then(res => setQualifications(res.data));
+    api.put<QualificationTableRowDef[]>(paths.adminQualifications, editedLicences)
+      .then(res => mutate(res.data, { revalidate: false }))
+      .then(resetDraft);
   }
 
   return (

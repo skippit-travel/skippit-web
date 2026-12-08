@@ -1,13 +1,14 @@
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/useUpload';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { paths } from 'actions/api';
 import { transformErrors } from 'utils/listing-helpers';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
 import InitialCommonsValues from 'utils/helpers/commons-helpers';
-import { useRef, useState, useEffect } from 'react';
+import { useState } from 'react';
 import transformCommons from 'utils/transform/commons/transform-commons';
 import { CrewInitialValues, getSkipperListingLastStep, transformValues, validateIdentityCard } from 'utils/helpers/listing/crew-helpers';
 import transformCrewListing, { transformCrewListingCompanies, transformQualification } from 'utils/transform/transform-crew-listing';
@@ -15,11 +16,14 @@ import transformCrewListing, { transformCrewListingCompanies, transformQualifica
 export default function useCrewListing(id, getIds = true) {
   const { t } = useI18n();
   const router = useRouter();
-  const isMounted = useRef(true);
-  const [errors, setErrors] = useState(undefined);
-  const [commons, setCommons] = useState(InitialCommonsValues);
-  const [companies, setCompanies] = useState([]);
-  const [crew, setCrew] = useState(CrewInitialValues);
+  const [submitErrors, setErrors] = useState(undefined);
+  const { data: commonsData } = useSWR(paths.commons);
+  const { data: companiesData } = useSWR(paths.companies);
+  const { data: listing, mutate } = useSWR(id ? paths.businessSkipper(id) : null);
+  const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
+  const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];
+  const crew = listing?.values ? transformCrewListing(listing.values, t, getIds) : CrewInitialValues;
+  const errors = submitErrors ?? (listing?.errors ? transformErrors(listing.errors, 'crew') : undefined);
   const { onUpload, onDelete } = useUpload();
   const [isIdentityCardModalOpen, setIsIdentityCardModalOpen] = useState(false);
   const [identityCardErrors, setIdentityCardErrors] = useState({});
@@ -50,7 +54,7 @@ export default function useCrewListing(id, getIds = true) {
       other: values.other,
     });
 
-    const res = await ajaxService.post(Backend.BUSINESS_LISTINGS_SKIPPERS_QUALIFICATIONS(id), formData, config);
+    const res = await api.post(paths.businessSkipperQualifications(id), formData, config);
     setFieldValue(
       'qualifications',
       res.data.map(qualification => transformQualification(qualification))
@@ -59,23 +63,18 @@ export default function useCrewListing(id, getIds = true) {
 
   const draftSave = values => {
     if (!id) return;
-    return ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values)).then(res => {
-      if (isMounted.current) {
-        const newValues = transformCrewListing(res.data.values, t, getIds);
-        res.data.values && setCrew(state => ({ ...state, ...newValues }));
-        setErrors(transformErrors(res.data.errors, 'crew'));
-      }
+    return api.put(paths.businessSkipper(id), transformValues(values)).then(res => {
+      mutate({ values: { ...listing?.values, ...res.data.values }, errors: res.data.errors }, { revalidate: false });
+      setErrors(transformErrors(res.data.errors, 'crew'));
     });
   };
 
   const submit = async values => {
     if (!id) return;
     try {
-      const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), transformValues(values));
-      if (isMounted.current) {
-        if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
-        else setErrors(transformErrors(res.data.errors, 'crew'));
-      }
+      const res = await api.put(paths.businessSkipper(id), transformValues(values));
+      if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
+      else setErrors(transformErrors(res.data.errors, 'crew'));
     } catch (e) {}
   };
 
@@ -109,8 +108,8 @@ export default function useCrewListing(id, getIds = true) {
     formData.append('backFile', values.back);
     formData.append('backMeta', JSON.stringify({ orientation: exifBack.orientation }));
 
-    return ajaxService
-      .post(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id), formData, config)
+    return api
+      .post(paths.businessSkipper(id), formData, config)
       .then(() => router.push(getSkipperListingLastStep(id).next))
       .catch(err => {
         if (err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
@@ -119,25 +118,12 @@ export default function useCrewListing(id, getIds = true) {
       });
   };
 
-  useEffect(() => {
-    ajaxService.get(Backend.COMMONS).then(res => setCommons(transformCommons(res.data, t)));
-    ajaxService.get(Backend.COMPANIES).then(res => setCompanies(transformCrewListingCompanies(res.data)));
-    if (id) {
-      ajaxService.get(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id)).then(res => {
-        res.data.values && setCrew(transformCrewListing(res.data.values, t, getIds));
-        res.data.errors && setErrors(transformErrors(res.data.errors, 'crew'));
-      });
-    }
-    return () => {
-      isMounted.current = false;
-    };
-  }, [id, getIds, t]);
-
   return {
     errors,
     commons,
     companies,
     crew,
+    mutate,
     onUploadUserPhoto,
     onDeleteUserPhoto,
     onAddQualification,

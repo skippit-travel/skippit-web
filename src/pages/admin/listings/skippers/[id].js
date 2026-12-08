@@ -1,28 +1,20 @@
+import useSWR from 'swr';
 import { useParams } from 'next/navigation';
-import { ajaxService, Backend } from 'actions';
+import { Permission, withAuth } from 'auth';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
 import AdminSkipperListing from 'components/cms/listings/AdminSkipperListing';
 
 const AdminListingsSkipperPage = () => {
   const params = useParams();
-  const [skipper, setSkipper] = useState();
+  const { data: skipper, mutate } = useSWR(params?.id ? paths.adminListingsSkipper(params.id) : null);
 
-  useEffect(() => {
-    if (params?.id) {
-      (async () => {
-        const res = await ajaxService.get(Backend.ADMIN_LISTINGS_SKIPPERS_ID(params.id));
-        setSkipper(res.data);
-      })();
-    }
-  }, [params?.id]);
-
-  const changeStatus = (id, status) => {
-    const params = { id, status };
-    ajaxService.put(Backend.ADMIN_LISTINGS_SKIPPERS, null, { params }).then(res => setSkipper(status => ({ ...status, status: res.data.status })));
+  const changeStatus = async (id, status) => {
+    await api.put(paths.adminListingsSkippers, null, { params: { id, status } });
+    await mutate();
   };
 
   return <LayoutCms>{skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} />}</LayoutCms>;
 };
 
-export default AdminListingsSkipperPage;
+export default withAuth(AdminListingsSkipperPage, [Permission.ADMIN]);

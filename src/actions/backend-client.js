@@ -11,7 +11,7 @@ const AUTHENTICATION_PATH = /^\/authentication(\/|$)/;
  * Absolute URLs are refused so the bearer token and cookies never leave for another host.
  * Use plain axios for anything that is not the backend.
  */
-const backendClient = axios.create({ withCredentials: true });
+const backendClient = axios.create({ withCredentials: true, paramsSerializer: { indexes: null } });
 
 // Axios runs request interceptors in reverse order: the address check below runs before authentication.
 setupAuthenticationInterceptor(backendClient);

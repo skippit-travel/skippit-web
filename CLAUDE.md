@@ -8,7 +8,8 @@ The Spring backend lives in `../skippit-back`; its README explains local service
 - `src/pages/` routes; `_app.tsx` restores auth and loads public config.
 - `src/components/` UI, grouped by area (`auth`, `bookings`, `business`, `cms`, `general`,
   `layout`, `messaging`, `public`, `settings`).
-- `src/actions/` all backend calls: `Backend.js` endpoints, `AjaxService.js`, `backend-client.js`.
+- `src/actions/` all backend calls: `api.ts` (typed `api` methods, `paths`, SWR `fetcher`),
+  `swr-config.ts`, `backend-client.js`.
 - `src/auth/` tokens, refresh and the auth context.
 - `src/hooks/` shared hooks; `src/i18n/` translations (`lang/i18n.en.js`).
 - `src/utils/` helpers, shapes (types) and constants. Imports are absolute from `src`
@@ -37,7 +38,9 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
 - No `useMemo`/`useCallback`: the React Compiler memoizes.
 - No `any` in new code; prefer inferred return types.
 - Styles go in CSS modules next to the component (`Component.module.css` or `.scss`).
-- Call the backend only through `src/actions` (`ajaxService`); `axios` is banned elsewhere.
+- Read backend data with SWR (`useSWR(paths.x)` or `useSWR([paths.x, query])`; the global fetcher
+  is set in `_app.tsx`) and write with `api.post/put/del`, then `mutate`. `axios` is banned
+  outside `src/actions`.
 - All user-visible text goes through `const { t } = useI18n()` with keys in `i18n.en.js`.
 - Import MUI components and icons directly (`@mui/material/X`, `@mui/icons-material/X`).
 - Pages must render on the server: do not read `window` or `document` during render.

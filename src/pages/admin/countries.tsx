@@ -1,9 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
-import { ajaxService, Backend } from 'actions';
+import useSWR from 'swr';
+import api, { Page, paths } from 'actions/api';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import { getEmptyCountry } from 'utils/helpers/location-helpers';
 import { GridColDef, GridRowId, GridRowModel } from '@mui/x-data-grid';
@@ -23,25 +23,17 @@ function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
 
 const AdminCountriesPage = () => {
   const { t } = useI18n();
-  const [countries, setCountries] = useState<CountryDef[]>([]);
+  const { data, mutate } = useSWR<Page<CountryDef>>(paths.adminCountries);
 
   const columns: GridColDef[] = useCountryTableColumns();
-
-  useEffect(() => {
-    ajaxService.get(Backend.ADMIN_COUNTRIES).then(res => {
-      setCountries(res.data.content);
-    });
-  }, []);
 
   const onDeleteRow = async (id: GridRowId): Promise<void> => {
     try {
       await showConfirmationModal({
         message: t('AdminLocationsPage.delete.confirm'),
       });
-      const res = await ajaxService.delete(Backend.ADMIN_COUNTRIES_ID(id));
-      if (res.status === 200) {
-        setCountries(state => state.filter(location => location.id !== id));
-      }
+      await api.del(paths.adminCountry(id));
+      await mutate();
     } catch (error) {
       return;
     }
@@ -58,11 +50,12 @@ const AdminCountriesPage = () => {
       });
       if (newRow.isNew) {
         const { id, isNew, ...restNewRow } = newRow;
-        const res = await ajaxService.post(Backend.ADMIN_COUNTRIES, restNewRow);
-        setCountries(state => [res.data, ...state.filter((country: GridRowModel) => !country.isNew)]);
+        const res = await api.post<CountryDef>(paths.adminCountries, restNewRow);
+        await mutate();
         return res.data;
       } else {
-        const res = await ajaxService.put(Backend.ADMIN_COUNTRIES, newRow);
+        const res = await api.put<CountryDef>(paths.adminCountries, newRow);
+        await mutate();
         return res.data;
       }
     } catch (error) {
@@ -73,7 +66,7 @@ const AdminCountriesPage = () => {
   return (
     <LayoutCms>
       <DataTable
-        rows={countries}
+        rows={data?.content ?? []}
         columns={columns}
         processRowUpdate={processRowUpdate}
         editMode="row"

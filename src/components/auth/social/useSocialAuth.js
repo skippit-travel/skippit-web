@@ -1,6 +1,6 @@
 import { useRouter } from 'next/router';
 import Role from 'auth/Role';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { facebookLogin } from 'auth/auth-actions';
@@ -22,7 +22,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
   }
 
   function twitterRedirect() {
-    return ajaxService.post(Backend.AUTHENTICATION_TWITTER_URL, null, { params: { context } })
+    return api.post(paths.authTwitterUrl, null, { params: { context } })
       .then(res => {
         const { token, tokenSecret, authUrl } = res.data;
         startAttempt('twitter', context, { roles, returnPath: router.query.redirect, token, tokenSecret });
@@ -32,7 +32,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER] }
 
   function googleRedirect() {
     const state = createState();
-    return ajaxService.post(Backend.AUTHENTICATION_GOOGLE_URL, null, { params: { context, state } })
+    return api.post(paths.authGoogleUrl, null, { params: { context, state } })
       .then(res => {
         startAttempt('google', context, { roles, returnPath: router.query.redirect, state });
         window.location.href = res.data;

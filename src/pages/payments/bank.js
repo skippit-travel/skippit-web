@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -10,20 +11,15 @@ const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
 const BankPage = () => {
   const router = useRouter();
-  const [clientToken, setClientToken] = useState(undefined);
+  const { data: clientToken } = useSWR(paths.braintreeClientToken);
   const [instance, setInstance] = useState(undefined);
-
-  useEffect(() => {
-    // TODO: Fetch the requiredApproval from backend instead of getting it from url params
-    ajaxService.get(Backend.BRAINTREE_CLIENT_TOKEN).then(res => setClientToken(res.data));
-  }, [setClientToken]);
 
   const onBuy = () => {
     if (instance) {
       instance.requestPaymentMethod()
         .then(({ nonce }) => {
           const { bookingId, requireApproval } = router.query;
-          ajaxService.post(Backend.BRAINTREE_CHECKOUT, {}, {
+          api.post(paths.braintreeCheckout, {}, {
             params: {
               bookingId,
               nonce,

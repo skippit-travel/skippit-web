@@ -1,29 +1,20 @@
+import useSWR from 'swr';
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
-import React, { useState, useEffect } from 'react';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import SkippersTable from 'components/cms/listings/SkippersTable';
 
 const AdminListingsSkippersPage = () => {
-  const [profiles, setProfiles] = useState([]);
+  const { data: profiles = [], mutate } = useSWR(paths.adminListingsSkippers);
 
-  useEffect(() => {
-    ajaxService.get(Backend.ADMIN_LISTINGS_SKIPPERS)
-      .then(res => setProfiles(res.data));
-  }, []);
-
-  function onStatus(id, status) {
-    const params = { id, status };
-    ajaxService.put(Backend.ADMIN_LISTINGS_SKIPPERS, null, { params })
-      .then(res => setProfiles(state => state.map(prof => (prof.id === res.data.id ? res.data : prof))));
+  async function onStatus(id, status) {
+    await api.put(paths.adminListingsSkippers, null, { params: { id, status } });
+    await mutate();
   }
 
   return (
     <LayoutCms>
-      <SkippersTable
-        profiles={profiles}
-        onStatus={onStatus}
-      />
+      <SkippersTable profiles={profiles} onStatus={onStatus} />
     </LayoutCms>
   );
 };

@@ -1,4 +1,5 @@
-import { ajaxService, Backend } from 'actions';
+import api, { paths } from 'actions/api';
+import { trackLoading } from 'components/general/loading/loading-store';
 import { getFormData } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 
@@ -13,7 +14,7 @@ export default function useUploadCompanyLogo() {
 
     const formData = await getFormData(acceptedFiles[0], { crewId: !companyId && crewId });
 
-    const res = await ajaxService.post(Backend.COMPANY_LOGO(companyId), formData, config);
+    const res = await trackLoading(api.post(paths.companyLogo(companyId), formData, config));
     if (companyId) { // if companyId IS NOT null the response is the uploaded logo
       setFieldValue('company.logo', res.data);
     }
@@ -24,7 +25,7 @@ export default function useUploadCompanyLogo() {
   };
 
   const onDelete = (companyId, setFieldValue) => async () => {
-    await ajaxService.delete(Backend.COMPANY_LOGO(companyId));
+    await api.del(paths.companyLogo(companyId));
     setFieldValue('company', CompanyInitialValues);
   };
 

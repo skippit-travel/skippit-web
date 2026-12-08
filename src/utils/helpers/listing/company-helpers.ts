@@ -1,4 +1,4 @@
-import { Backend, ajaxService } from 'actions';
+import api, { paths } from 'actions/api';
 import Status from 'utils/vars/commons/Status';
 
 export const CompanyEmpty = {
@@ -76,7 +76,7 @@ export function getCompanyTextGenerator(t: any): any {
   return (param: string, query: any): any => {
     return {
       id: async () => {
-        const res = await ajaxService.get(Backend.COMPANIES_NAME(query.id));
+        const res = await api.get(paths.companyName(query.id));
         return t('crumb.settings.companies.edit', { name: res.data });
       },
     }[param];

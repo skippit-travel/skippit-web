@@ -1,10 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import Backend from 'actions/Backend';
 import AuthUtils from 'auth/AuthUtils';
 import { useRouter } from 'next/router';
 import { useAuthenticated } from 'auth/hooks';
-import backendClient from 'actions/backend-client';
+import api, { paths } from 'actions/api';
 import { useNotification } from 'components/general/Notification';
 
 export default function useLogout() {
@@ -27,7 +26,7 @@ export default function useLogout() {
       .then(() => AuthUtils.skipRedirect = false);
 
     try {
-      await backendClient.post(Backend.AUTHENTICATION_REVOKE.url, null, { skipAuthRefresh: true });
+      await api.post(paths.authRevoke, null, { skipAuthRefresh: true });
     } catch {
       enqueueNotification(t('header.logout.revoke.failed'), { variant: 'error' });
     }

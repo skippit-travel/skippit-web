@@ -1,10 +1,10 @@
+import useSWR from 'swr';
+import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import { ajaxService, Backend } from 'actions';
+import { paths } from 'actions/api';
 import useBookParams from 'hooks/book/useBookParams';
-import { useState, useEffect } from 'react';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
-import SkipperDef from 'utils/shapes/product/SkipperDef';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useCheckAvailability from 'hooks/book/useCheckAvailability';
@@ -13,31 +13,18 @@ import NotFoundComponent from 'components/general/NotFoundComponent';
 import BusinessProfile from 'components/public/product/crew/BusinessProfile';
 import styles from 'pages/profiles/SkipperPage.module.scss';
 
+type CommonLocation = { name: string; code: number };
+
 const SkipperPage = () => {
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
-  const [error, setError] = useState(undefined);
-  const [profile, setProfile] = useState<SkipperDef | undefined>(undefined);
   const { from, to, guests, departure } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-
-  const [locations, setLocations] = useState<{ label: string; value: number }[]>([]);
-
-  useEffect(() => {
-    ajaxService
-      .get(Backend.COMMONS_LOCATIONS)
-      .then(res => setLocations(res.data.map((location: any) => ({ label: location.name, value: location.code }))));
-  }, []);
-
-  useEffect(() => {
-    if (id) {
-      ajaxService
-        .get(Backend.PRODUCT_CREW, id)
-        .then(res => setProfile(transformProfile(res.data)))
-        .catch(err => setError(err.response.status));
-    }
-  }, [id]);
+  const { data: commonLocations = [] } = useSWR<CommonLocation[]>(paths.commonsLocations);
+  const { data: profileData, error } = useSWR<unknown, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null);
+  const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));
+  const profile = profileData ? transformProfile(profileData) : undefined;
 
   const onBook = () => {
     router.push({
@@ -48,7 +35,7 @@ const SkipperPage = () => {
 
   return (
     <LayoutDefault className={styles.skipperLayout}>
-      {error === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
+      {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
       {!error && (
         <BusinessProfile
           profile={profile}

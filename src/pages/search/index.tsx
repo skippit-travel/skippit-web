@@ -5,7 +5,7 @@ import { getSkipperHref } from 'utils/url-helpers';
 import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
-import { Backend } from 'actions';
+import { paths } from 'actions/api';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults from 'components/public/search/useSearchResults';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
@@ -19,7 +19,7 @@ const SearchBusinessAccounts = () => {
     departure: params.get('locations') ?? undefined,
     guests: params.get('guests') ?? undefined,
   };
-  const { results, pagination, loadMore } = useSearchResults(Backend.SEARCH_CREW, transformProfileTeaser);
+  const { results, pagination, loadMore } = useSearchResults(paths.searchCrew, transformProfileTeaser);
   return (
     <SearchLayout product={Product.SKIPPER}>
       {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}

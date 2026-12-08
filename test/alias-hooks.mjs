@@ -1,9 +1,7 @@
-// Test-only module hooks: resolve the app's bare imports (utils/..., auth/...) to src/ and stub UI-only modules.
+// Test-only module hooks: resolve the app's bare imports (utils/..., auth/...) to src/.
 import { existsSync } from 'node:fs';
 const src = new URL('../src/', import.meta.url);
-const stubs = { 'components/general/loading': 'export const loadingService = { show() {}, hide() {} };' };
 export async function resolve(specifier, context, next) {
-  if (stubs[specifier]) return { url: `stub:${specifier}`, shortCircuit: true };
   const root = specifier.split('/')[0];
   const relative = specifier.startsWith('.') && context.parentURL?.startsWith(src.href);
   if (relative || ['utils', 'auth', 'actions', 'components'].includes(root)) {
@@ -15,8 +13,4 @@ export async function resolve(specifier, context, next) {
     }
   }
   return next(specifier, context);
-}
-export async function load(url, context, next) {
-  if (url.startsWith('stub:')) return { format: 'module', source: stubs[url.slice(5)], shortCircuit: true };
-  return next(url, context);
 }

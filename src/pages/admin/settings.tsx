@@ -1,7 +1,7 @@
 import { Permission, withAuth } from 'auth';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { paths } from 'actions/api';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect } from 'react';
 import CommissionType from 'utils/vars/admin/CommissionType';
 import SkippitSettings from 'components/cms/SkippitSettings';
 import { useNotification } from 'components/general/Notification';
@@ -20,24 +20,23 @@ const InitialSettings: SkippitSettingsDef = {
   highSeasonPartialRefundDays: ''
 };
 
-const SkippitSettingsPage = () => {
-  const [settings, setSettings] = useState<SkippitSettingsDef>(InitialSettings);
-  const { enqueueNotification } = useNotification();
+type SkippitSettingsResponse = Omit<SkippitSettingsDef, 'highSeasonDateFrom' | 'highSeasonDateTo'> & {
+  highSeasonDateFrom?: string | null;
+  highSeasonDateTo?: string | null;
+};
 
-  useEffect(() => {
-    ajaxService.get(Backend.ADMIN_SKIPPIT_SETTINGS)
-      .then(res => setSettings({
+const SkippitSettingsPage = () => {
+  const { enqueueNotification } = useNotification();
+  const { data, mutate } = useSWR<SkippitSettingsResponse>(paths.adminSettings);
+  const settings: SkippitSettingsDef = data
+    ? {
         ...InitialSettings,
-        ...res.data,
-        // Convert cents to float amount
-        commission: CommissionType.FIXED === res.data.commissionType
-          ? res.data.commission / 100
-          : res.data.commission,
-        // Convert to dates
-        highSeasonDateFrom: new Date(res.data.highSeasonDateFrom),
-        highSeasonDateTo: new Date(res.data.highSeasonDateTo),
-      }));
-  }, []);
+        ...data,
+        commission: CommissionType.FIXED === data.commissionType ? Number(data.commission) / 100 : data.commission,
+        highSeasonDateFrom: data.highSeasonDateFrom ? new Date(data.highSeasonDateFrom) : null,
+        highSeasonDateTo: data.highSeasonDateTo ? new Date(data.highSeasonDateTo) : null,
+      }
+    : InitialSettings;
 
   const onSubmit = async (values: SkippitSettingsDef) => {
     const valuesCopy = {
@@ -47,7 +46,8 @@ const SkippitSettingsPage = () => {
         ? Number(values.commission) * 100
         : values.commission
     };
-    await ajaxService.put(Backend.ADMIN_SKIPPIT_SETTINGS, valuesCopy);
+    await api.put(paths.adminSettings, valuesCopy);
+    await mutate();
     enqueueNotification('Settings saved successfully.', { variant: 'success' });
   };
 

@@ -2,11 +2,11 @@ import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Card from 'components/general/Card';
-import { Backend, ajaxService } from 'actions';
+import useSWR from 'swr';
+import api, { paths } from 'actions/api';
 import Link from 'next/link';
 import AddIcon from '@mui/icons-material/Add';
 import PayoutDef from 'utils/shapes/settings/PayoutDef';
-import { useState, useEffect } from 'react';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import PayoutOption from 'components/settings/payout/PayoutOption';
@@ -14,16 +14,10 @@ import styles from 'pages/settings/payout/SettingsPayoutPage.module.css';
 
 const SettingsPayoutPage = () => {
   const { t } = useI18n();
-  const [payouts, setPayouts] = useState<PayoutDef[]>([]);
-
-  useEffect(() => {
-    ajaxService.get(Backend.SETTINGS_PAYMENTS_PAYOUTS)
-      .then(res => setPayouts(res.data));
-  }, []);
+  const { data: payouts, mutate } = useSWR<PayoutDef[]>(paths.settingsPayouts);
 
   const onDelete = (id: number) => () => {
-    ajaxService.delete(Backend.SETTINGS_PAYMENTS_PAYOUTS, id)
-      .then(() => setPayouts((state: PayoutDef[]) => state.filter(s => s.id !== id)));
+    api.del(paths.settingsPayout(id)).then(() => mutate());
   };
 
   return (

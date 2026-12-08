@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import useSWR from 'swr';
 import Link from 'next/link';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/general/breadcrumb/Crumb.module.css';
@@ -7,39 +7,19 @@ type Props = {
   label: string;
   href: string;
   isLast?: boolean;
-  hrefGenerator: () => Promise<string>;
-  textGenerator: () => Promise<string>;
+  hrefGenerator?: (() => Promise<string>) | null;
+  textGenerator?: (() => Promise<string>) | null;
 };
 
-function Crumb({ label: defaultLabel, href, isLast, hrefGenerator, textGenerator }: Readonly<Props>) {
-  const [url, setUrl] = useState(href);
-  const [label, setLabel] = useState<string>(defaultLabel);
-
-  useEffect(() => {
-    if (textGenerator) {
-      async function fetchLabel() {
-        const finalLabel = await textGenerator();
-        setLabel(finalLabel);
-      }
-      fetchLabel();
-    }
-  }, [textGenerator]);
-
-  useEffect(() => {
-    if (hrefGenerator) {
-      async function fetchHref() {
-        const finalHref = await hrefGenerator();
-        setUrl(finalHref);
-      }
-      fetchHref();
-    }
-  }, [hrefGenerator]);
+function Crumb({ label: defaultLabel, href: defaultHref, isLast, hrefGenerator, textGenerator }: Readonly<Props>) {
+  const { data: label = defaultLabel } = useSWR(textGenerator ? ['crumb-label', defaultHref] : null, textGenerator ?? null);
+  const { data: href = defaultHref } = useSWR(hrefGenerator ? ['crumb-href', defaultHref] : null, hrefGenerator ?? null);
 
   if (isLast) {
     return <Typography color="primary">{label}</Typography>;
   }
   return (
-    <Link href={url} className={styles.link}>
+    <Link href={href} className={styles.link}>
       {label}
     </Link>
   );
