@@ -13,7 +13,7 @@ import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import OfferBreakdown from 'components/public/book/OfferBreakdown';
-import styles from 'components/bookings/details/BookingDetailsSide.module.css';
+import styles from 'components/bookings/details/BookingDetailsSide.module.scss';
 
 type Props = {
   product: SkipperTeaserDef | YachtTeaserDef;

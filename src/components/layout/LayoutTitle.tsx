@@ -1,5 +1,5 @@
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/layout/LayoutTitle.module.css';
+import styles from 'components/layout/LayoutTitle.module.scss';
 
 type Props = {
   title: string;

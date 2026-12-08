@@ -15,7 +15,7 @@ import CrewListingLicence from 'components/business/profile/CrewListingLicence';
 import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/CrewListingCompanyDetails';
 import CrewListingPersonalDetails from 'components/business/profile/CrewListingPersonalDetails';
-import styles from 'pages/listing/crew/[id]/SkipperListingPage.module.css';
+import styles from 'pages/listing/crew/[id]/SkipperListingPage.module.scss';
 
 const SkipperListingPage = () => {
   const { t } = useI18n();

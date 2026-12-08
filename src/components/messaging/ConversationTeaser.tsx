@@ -6,7 +6,7 @@ import UserDef from 'utils/shapes/commons/UserDef';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageDef from 'utils/shapes/messaging/MessageDef';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/messaging/ConversationTeaser.module.css';
+import styles from 'components/messaging/ConversationTeaser.module.scss';
 
 type Props = {
   id: number,

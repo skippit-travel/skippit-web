@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/general/Masonry.module.css';
+import styles from 'components/general/Masonry.module.scss';
 
 type Props = {
   columns?: number;

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import Button from 'components/general/button';
-import styles from 'components/layout/listing/ListingButtons.module.css';
+import styles from 'components/layout/listing/ListingButtons.module.scss';
 
 const ListingButtons = ({ isFirstStep = false, isLastStep = false, onSubmit, onSaveExit }) => {
   const { t } = useI18n();

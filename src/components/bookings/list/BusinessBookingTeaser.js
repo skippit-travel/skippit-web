@@ -12,7 +12,7 @@ import BookingTeaserColumn from 'components/bookings/list/BookingTeaserColumn';
 import BookingTeaserStatus from 'components/bookings/list/BookingTeaserStatus';
 import BookingTeaserContainer from 'components/bookings/list/BookingTeaserContainer';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
-import styles from 'components/bookings/list/BusinessBookingTeaser.module.css';
+import styles from 'components/bookings/list/BusinessBookingTeaser.module.scss';
 
 const BusinessBookingTeaser = ({ id, client, guests, amount, from, to, bookStatus, paymentStatus, onApprove, onReject }) => {
   const { t } = useI18n();

@@ -1,5 +1,5 @@
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/business/listing/ListingQuestion.module.css';
+import styles from 'components/business/listing/ListingQuestion.module.scss';
 
 type Props = {
   title: string,

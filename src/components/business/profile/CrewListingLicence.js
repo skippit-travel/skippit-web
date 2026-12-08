@@ -9,7 +9,7 @@ import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import QualificationItem from 'components/business/profile/qualifications/QualificationItem';
 import AddQualificationModal from 'components/business/profile/qualifications/AddQualificationModal';
-import styles from 'components/business/profile/CrewListingLicence.module.css';
+import styles from 'components/business/profile/CrewListingLicence.module.scss';
 
 function getQualification({ id, key, qualification, other, photo }, licences, generics) {
   return qualification

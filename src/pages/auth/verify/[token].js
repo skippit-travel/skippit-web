@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import LayoutDefault from 'components/layout/LayoutDefault';
-import styles from 'pages/auth/verify/VerifyEmailPage.module.css';
+import styles from 'pages/auth/verify/VerifyEmailPage.module.scss';
 
 const confirm = ([path, token]) => api.put(path, undefined, { params: { token } });
 

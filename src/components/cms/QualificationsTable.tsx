@@ -4,7 +4,7 @@ import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
 import { QualificationTypeOptions } from 'utils/vars/commons/QualificationType';
-import styles from 'components/cms/QualificationsTable.module.css';
+import styles from 'components/cms/QualificationsTable.module.scss';
 
 type Props = {
   qualifications: any[];

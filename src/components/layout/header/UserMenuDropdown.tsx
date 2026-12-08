@@ -13,7 +13,7 @@ import DashboardIcon from '@mui/icons-material/Dashboard';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
-import styles from 'components/layout/header/UserMenuDropdown.module.css';
+import styles from 'components/layout/header/UserMenuDropdown.module.scss';
 
 type Props = {
   authorities?: string[];

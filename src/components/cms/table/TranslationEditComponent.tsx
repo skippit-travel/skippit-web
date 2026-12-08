@@ -9,7 +9,7 @@ import DialogContent from '@mui/material/DialogContent';
 import TextInput from 'components/general/inputs/TextInput';
 import TranslationDef from 'utils/shapes/general/TranslationDef';
 import { GridEditInputCell, GridRenderEditCellParams, useGridApiContext } from '@mui/x-data-grid';
-import styles from 'components/cms/table/TranslationEditComponent.module.css';
+import styles from 'components/cms/table/TranslationEditComponent.module.scss';
 
 function getTranslationsFromForm(queryData: FormData): TranslationDef {
   return {

@@ -1,7 +1,7 @@
 import { FieldValidator } from 'formik';
 import MuiTextField, { TextFieldProps } from '@mui/material/TextField';
 import useFormField from 'components/general/fields/use-form-field';
-import styles from 'components/general/fields/TextField.module.css';
+import styles from 'components/general/fields/TextField.module.scss';
 
 type Props = Omit<TextFieldProps, 'name' | 'value' | 'error'> & { name: string; validate?: FieldValidator };
 

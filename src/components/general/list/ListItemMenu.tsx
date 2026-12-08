@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import useOpenState from 'hooks/general/useOpenState';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import DropDownMenu from 'components/general/menu/DropDownMenu';
-import styles from 'components/general/list/ListItemMenu.module.css';
+import styles from 'components/general/list/ListItemMenu.module.scss';
 
 type Props = {
   children: ReactNode;

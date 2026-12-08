@@ -7,7 +7,7 @@ import NumberField from 'components/general/fields/NumberField';
 import SelectField from 'components/general/fields/SelectField';
 import CheckboxField from 'components/general/fields/CheckboxField';
 import DatePickerField from 'components/general/fields/DatePickerField';
-import styles from 'components/cms/SkippitSettings.module.css';
+import styles from 'components/cms/SkippitSettings.module.scss';
 
 type Props = {
   settings: SkippitSettingsDef;

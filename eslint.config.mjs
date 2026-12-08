@@ -68,6 +68,7 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { args: 'none', caughtErrors: 'none', ignoreRestSiblings: true }],
       '@typescript-eslint/no-unused-expressions': ['error', { allowShortCircuit: true, allowTernary: true }],
       '@typescript-eslint/no-restricted-imports': ['error', { paths: [effectBan, axiosBan] }],
+      'no-restricted-imports': ['error', { patterns: [{ group: ['**/*.module.css'], message: 'Use an SCSS module (.module.scss).' }] }],
     },
   },
   {

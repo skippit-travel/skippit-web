@@ -13,7 +13,7 @@ import {
   isBeforeNoTime,
 } from 'utils/date';
 import MonthHeader from 'components/general/availability/calendar/MonthHeader';
-import styles from 'components/general/availability/calendar/Month.module.css';
+import styles from 'components/general/availability/calendar/Month.module.scss';
 
 const DATE_FORMAT = 'd';
 

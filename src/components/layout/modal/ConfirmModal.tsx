@@ -3,7 +3,7 @@ import Button from 'components/general/button';
 import Modal from 'components/layout/modal/Modal';
 import useWindowSize from 'hooks/general/useWindowSize';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/layout/modal/ConfirmModal.module.css';
+import styles from 'components/layout/modal/ConfirmModal.module.scss';
 
 type Props = {
   message: string;

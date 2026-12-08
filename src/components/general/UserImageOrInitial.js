@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import PropTypes from 'prop-types';
 import ImageShape from 'utils/shapes/general/ImageShape';
-import styles from 'components/general/UserImageOrInitial.module.css';
+import styles from 'components/general/UserImageOrInitial.module.scss';
 
 const UserImageOrInitial = ({ name, photo, size = 'small' }) => {
   let width = '38';

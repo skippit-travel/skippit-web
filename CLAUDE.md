@@ -38,7 +38,8 @@ CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on
   files in `eslint.config.mjs`; compute during render or act in event handlers instead.
 - No `useMemo`/`useCallback`: the React Compiler memoizes.
 - No `any` in new code; prefer inferred return types.
-- Styles go in CSS modules next to the component (`Component.module.css` or `.scss`).
+- Styles go in SCSS modules next to the component (`Component.module.scss`). The breakpoint
+  variables in `styles/breakpoints.scss` are available in every SCSS file.
 - Read backend data with SWR (`useSWR(paths.x)` or `useSWR([paths.x, query])`; the global fetcher
   is set in `_app.tsx`) and write with `api.post/put/del`, then `mutate`. `axios` is banned
   outside `src/actions`.

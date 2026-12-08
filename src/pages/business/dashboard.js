@@ -4,7 +4,7 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import Typography from 'components/general/typography/Typography';
 import useBusinessBookings from 'hooks/booking/useBusinessBookings';
 import BusinessBookingsList from 'components/bookings/list/BusinessBookingsList';
-import styles from 'pages/business/BusinessDashboard.module.css';
+import styles from 'pages/business/BusinessDashboard.module.scss';
 
 const BusinessDashboard = () => {
   const { t } = useI18n();

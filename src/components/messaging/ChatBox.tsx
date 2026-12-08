@@ -11,7 +11,7 @@ import ScrollToBottom from 'components/messaging/ScrollToBottom';
 import Typography from 'components/general/typography/Typography';
 import AutoGrowTextarea from 'components/general/inputs/AutoGrowTextarea';
 import { useState, Fragment, KeyboardEvent, ChangeEvent, FormEvent } from 'react';
-import styles from 'components/messaging/ChatBox.module.css';
+import styles from 'components/messaging/ChatBox.module.scss';
 
 type Props = {
   participant: UserDef,

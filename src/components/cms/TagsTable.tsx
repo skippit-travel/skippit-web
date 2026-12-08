@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction } from 'react';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
-import styles from 'components/cms/TagsTable.module.css';
+import styles from 'components/cms/TagsTable.module.scss';
 
 type Props = {
   tags: any[];

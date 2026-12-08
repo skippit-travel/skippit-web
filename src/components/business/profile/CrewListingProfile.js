@@ -10,7 +10,7 @@ import ListingSection from 'components/business/listing/ListingSection';
 import ListingQuestion from 'components/business/listing/ListingQuestion';
 import TextField from 'components/general/fields/TextField';
 import SelectField from 'components/general/fields/SelectField';
-import styles from 'components/business/profile/CrewListingProfile.module.css';
+import styles from 'components/business/profile/CrewListingProfile.module.scss';
 
 const CrewListingProfile = ({
   skipperId,

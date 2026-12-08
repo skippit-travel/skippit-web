@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import styles from 'components/general/inputs/AutoGrowTextarea.module.css';
+import styles from 'components/general/inputs/AutoGrowTextarea.module.scss';
 
 const AutoGrowTextarea = ({ value, placeholder, autoComplete = 'on', onChange, onKeyDown, className }) => {
   return (

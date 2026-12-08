@@ -4,7 +4,7 @@ import useOpenState from 'hooks/general/useOpenState';
 import Button from 'components/general/button/Button';
 import WarningIcon from '@mui/icons-material/ErrorOutline';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/business/profile/edit/EditSection.module.css';
+import styles from 'components/business/profile/edit/EditSection.module.scss';
 
 type Props = {
   title: string;

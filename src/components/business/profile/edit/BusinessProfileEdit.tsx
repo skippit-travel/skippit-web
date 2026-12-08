@@ -12,7 +12,7 @@ import { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
 import EditSection from 'components/business/profile/edit/EditSection';
 import DatePickerInput from 'components/general/inputs/DatePickerInput';
 import AutocompleteEdit from 'components/business/profile/edit/AutocompleteEdit';
-import styles from 'components/business/profile/edit/BusinessProfileEdit.module.css';
+import styles from 'components/business/profile/edit/BusinessProfileEdit.module.scss';
 
 type Props = {
   commons: any;

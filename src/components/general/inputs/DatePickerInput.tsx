@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DatePicker, DatePickerProps } from '@mui/x-date-pickers/DatePicker';
-import styles from 'components/general/inputs/DatePickerInput.module.css';
+import styles from 'components/general/inputs/DatePickerInput.module.scss';
 
 type Props = DatePickerProps<Date> & {
   error?: string;

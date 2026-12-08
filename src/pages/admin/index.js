@@ -4,7 +4,7 @@ import useNausysSync from 'hooks/cms/useNausysSync';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import CmsDashboardPaper from 'components/cms/general/CmsDashboardPaper';
 import useNausysDeleteAvailabilities from 'hooks/cms/useNausysDeleteAvailabilities';
-import styles from 'pages/admin/CmsDashboard.module.css';
+import styles from 'pages/admin/CmsDashboard.module.scss';
 
 const CmsDashboard = () => {
   const deleteAvailabilities = useNausysDeleteAvailabilities();

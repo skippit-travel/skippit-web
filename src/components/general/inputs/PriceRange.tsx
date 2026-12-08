@@ -2,7 +2,7 @@ import { ChangeEvent } from 'react';
 import Slider from '@mui/material/Slider';
 import PriceInput from 'components/general/inputs/PriceInput';
 import { PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
-import styles from 'components/general/inputs/PriceRange.module.css';
+import styles from 'components/general/inputs/PriceRange.module.scss';
 
 type Props = {
   value?: (number | string)[];

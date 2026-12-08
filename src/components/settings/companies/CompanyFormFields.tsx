@@ -9,7 +9,7 @@ import ListingQuestion from 'components/business/listing/ListingQuestion';
 import TextField from 'components/general/fields/TextField';
 import PhoneField from 'components/general/fields/PhoneField';
 import SelectField from 'components/general/fields/SelectField';
-import styles from 'components/settings/companies/CompanyFormFields.module.css';
+import styles from 'components/settings/companies/CompanyFormFields.module.scss';
 
 type Props = {
   countries: CountryDef[],

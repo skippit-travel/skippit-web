@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/business/listing/ListingSection.module.css';
+import styles from 'components/business/listing/ListingSection.module.scss';
 
 type Props = {
   children: ReactNode;

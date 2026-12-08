@@ -10,7 +10,7 @@ import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import BusinessBookingActions from 'components/messaging/BusinessBookingActions';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';
 import OfferBreakdown from 'components/public/book/OfferBreakdown';
-import styles from 'components/messaging/BookingDetails.module.css';
+import styles from 'components/messaging/BookingDetails.module.scss';
 
 type Props = {
   product: SkipperTeaserDef;

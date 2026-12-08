@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import Image from 'next/image';
-import styles from 'components/auth/social/social-components.module.css';
+import styles from 'components/auth/social/social-components.module.scss';
 
 const TwitterLogin = ({ onClick }) => (
   <button onClick={onClick} className={styles.socialButton}>

@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import styles from 'components/cms/table/TableCellInput.module.css';
+import styles from 'components/cms/table/TableCellInput.module.scss';
 
 type Props = {
   cellInfo: any,

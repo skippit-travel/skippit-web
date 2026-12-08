@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
-import styles from 'components/general/Card.module.css';
+import styles from 'components/general/Card.module.scss';
 
 type Props = {
   href?: string | object;

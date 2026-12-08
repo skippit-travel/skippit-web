@@ -6,7 +6,7 @@ import { useEffect, useReducer } from 'react';
 import useWindowSize from 'hooks/general/useWindowSize';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import 'react-image-lightbox/style.css';
-import styles from 'components/general/photo/Gallery.module.css';
+import styles from 'components/general/photo/Gallery.module.scss';
 
 const InitialState = {
   index: 0,

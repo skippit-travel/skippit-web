@@ -6,7 +6,7 @@ import { FormikErrors } from 'formik/dist/types';
 import TextField from 'components/general/fields/TextField';
 import AccountType from 'utils/vars/commons/AccountType';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/public/newsletter/LaunchNewsletterFormClient.module.css';
+import styles from 'components/public/newsletter/LaunchNewsletterFormClient.module.scss';
 
 const InitialValues = {
   email: '',

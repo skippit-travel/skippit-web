@@ -14,7 +14,7 @@ import SocialDivider from 'components/auth/social/SocialDivider';
 import SocialButtons from 'components/auth/social/SocialButtons';
 import withRedirectAuthenticated from 'auth/withRedirectAuthenticated';
 import { AuthForm, AuthFormActions, AuthFormActionsLinks, AuthFormPassword, AuthFormTextField } from 'components/auth/auth-components';
-import styles from 'pages/auth/LoginPage.module.css';
+import styles from 'pages/auth/LoginPage.module.scss';
 
 function validate(values: any) {
   const errors: any = {};

@@ -4,7 +4,7 @@ import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
 import { LanguageTableRowDef } from 'utils/shapes/commons/LanguageDef';
-import styles from 'components/cms/LanguagesTable.module.css';
+import styles from 'components/cms/LanguagesTable.module.scss';
 
 type Props = {
   languages: LanguageTableRowDef[];

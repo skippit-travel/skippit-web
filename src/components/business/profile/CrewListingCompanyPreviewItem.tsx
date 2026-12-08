@@ -1,5 +1,5 @@
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/business/profile/CrewListingCompanyPreviewItem.module.css';
+import styles from 'components/business/profile/CrewListingCompanyPreviewItem.module.scss';
 
 type Props = {
   label: string;

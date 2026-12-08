@@ -5,7 +5,7 @@ import Button from 'components/general/button';
 import DialogTitle from '@mui/material/DialogTitle';
 import Modal from 'components/layout/modal/Modal';
 import DialogActions from '@mui/material/DialogActions';
-import styles from 'components/auth/register/SignUpModal.module.css';
+import styles from 'components/auth/register/SignUpModal.module.scss';
 
 type Props = {
   visible: boolean;

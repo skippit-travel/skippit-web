@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import styles from 'components/general/search/NoResults.module.css';
+import styles from 'components/general/search/NoResults.module.scss';
 
 const NoResults = ({ label }) => (
   <div className={styles.container}>

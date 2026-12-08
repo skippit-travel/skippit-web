@@ -2,7 +2,7 @@ import { MouseEvent } from 'react';
 import DeleteIcon from '@mui/icons-material/Delete';
 import Button from 'components/general/button/Button';
 import Typography from 'components/general/typography/Typography';
-import styles from 'components/settings/payout/PayoutOption.module.css';
+import styles from 'components/settings/payout/PayoutOption.module.scss';
 
 type Props = {
   bankName: string;

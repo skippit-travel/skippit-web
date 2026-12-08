@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/general/list/ListHeader.module.css';
+import styles from 'components/general/list/ListHeader.module.scss';
 
 type Props = {
   hasMenu?: boolean;

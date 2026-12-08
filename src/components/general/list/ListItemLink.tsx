@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import Link from 'next/link';
-import styles from 'components/general/list/ListItemLink.module.css';
+import styles from 'components/general/list/ListItemLink.module.scss';
 
 type Props = {
   href?: string;

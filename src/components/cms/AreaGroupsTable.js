@@ -2,7 +2,7 @@ import { STATUSES } from 'utils';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
 import TableCellInput from 'components/cms/table/TableCellInput';
-import styles from 'components/cms/AreaGroupsTable.module.css';
+import styles from 'components/cms/AreaGroupsTable.module.scss';
 
 function doFilter(filter, row) {
   return row[filter.id].toLowerCase().includes(filter.value.toLowerCase());

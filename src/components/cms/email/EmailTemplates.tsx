@@ -7,7 +7,7 @@ import ButtonMenu from 'components/general/menu/ButtonMenu';
 import { EmailTemplateDef } from 'utils/shapes/cms/email-shapes';
 import EmailTemplatesItemMenu from 'components/cms/email/EmailTemplatesItemMenu';
 import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';
-import styles from 'components/cms/email/EmailTemplates.module.css';
+import styles from 'components/cms/email/EmailTemplates.module.scss';
 
 type Props = {
   events: string[];

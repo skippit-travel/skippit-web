@@ -4,7 +4,7 @@ import Modal from 'components/layout/modal/Modal';
 import { useState, MouseEvent } from 'react';
 import Typography from 'components/general/typography/Typography';
 import CrewListingIdentityCardImageField from 'components/business/profile/CrewListingIdentityCardImageField';
-import styles from 'components/business/profile/CrewListingIdentityCardModal.module.css';
+import styles from 'components/business/profile/CrewListingIdentityCardModal.module.scss';
 
 type Props = {
   isOpen: boolean;

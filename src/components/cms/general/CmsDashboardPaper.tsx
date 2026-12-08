@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import styles from 'components/cms/general/CmsDashboardPaper.module.css';
+import styles from 'components/cms/general/CmsDashboardPaper.module.scss';
 
 type Props = {
   title: string;

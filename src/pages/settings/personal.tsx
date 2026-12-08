@@ -14,7 +14,7 @@ import EditEmail from 'components/settings/personal/EditEmail';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import UploadPhoto from 'components/settings/personal/UploadPhoto';
 import ChangePassword from 'components/settings/personal/ChangePassword';
-import styles from 'pages/settings/PersonalSettingsPage.module.css';
+import styles from 'pages/settings/PersonalSettingsPage.module.scss';
 
 type SetEditingDef = (editing: boolean) => void;
 

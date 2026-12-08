@@ -15,7 +15,7 @@ import ProductContainer from 'components/public/product/ProductContainer';
 import SpecificationItem from 'components/public/product/yacht/SpecificationItem';
 import ProductAvailabilityWidget from 'components/public/product/ProductAvailabilityWidget';
 import ProductAvailabilityWidgetMobile from 'components/public/product/ProductAvailabilityWidgetMobile';
-import styles from 'components/public/product/yacht/Yacht.module.css';
+import styles from 'components/public/product/yacht/Yacht.module.scss';
 
 type Props = {
   data: YachtDef;
