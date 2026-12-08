@@ -4,7 +4,7 @@ import Button from 'components/general/button';
 import useChat from 'components/messaging/useChat';
 import UserDef from 'utils/shapes/commons/UserDef';
 import MessageMe from 'components/messaging/MessageMe';
-import { SendRoundedIcon } from 'components/general/icons';
+import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import MessageImage from 'components/messaging/MessageImage';
 import MessageOther from 'components/messaging/MessageOther';
 import ScrollToBottom from 'components/messaging/ScrollToBottom';

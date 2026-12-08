@@ -1,19 +1,18 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
 import Permission from 'auth/Permission';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { useState, SyntheticEvent } from 'react';
-import { Menu, MenuItem } from 'components/general/menu';
-import {
-  MenuIcon,
-  SailingIcon,
-  SettingsIcon,
-  ExitToAppIcon,
-  DashboardIcon,
-  AccountCircleIcon,
-  EmailOutlinedIcon,
-  AdminPanelSettingsIcon,
-} from 'components/general/icons';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import MenuIcon from '@mui/icons-material/Menu';
+import SailingIcon from '@mui/icons-material/Sailing';
+import SettingsIcon from '@mui/icons-material/Settings';
+import ExitToAppIcon from '@mui/icons-material/ExitToApp';
+import DashboardIcon from '@mui/icons-material/Dashboard';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import styles from 'components/layout/header/UserMenuDropdown.module.css';
 
 type Props = {

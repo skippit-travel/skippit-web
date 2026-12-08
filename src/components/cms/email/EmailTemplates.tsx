@@ -1,8 +1,9 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import Link from 'components/general/link/Link';
-import { AddIcon } from 'components/general/icons';
-import { MenuItem, ButtonMenu } from 'components/general/menu';
+import Link from 'next/link';
+import AddIcon from '@mui/icons-material/Add';
+import MenuItem from '@mui/material/MenuItem';
+import ButtonMenu from 'components/general/menu/ButtonMenu';
 import { EmailTemplateDef } from 'utils/shapes/cms/email-shapes';
 import EmailTemplatesItemMenu from 'components/cms/email/EmailTemplatesItemMenu';
 import { List, ListHeader, ListItem, ListItemLink, ListCell } from 'components/general/list';

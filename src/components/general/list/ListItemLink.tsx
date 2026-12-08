@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import styles from 'components/general/list/ListItemLink.module.css';
 
 type Props = {

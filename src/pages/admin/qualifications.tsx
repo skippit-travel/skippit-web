@@ -5,7 +5,7 @@ import LayoutCms from 'components/layout/cms/LayoutCms';
 import QualificationsTable from 'components/cms/QualificationsTable';
 import { EmptyQualificationRow, QualificationTableRowDef } from 'utils/shapes/commons/QualificationDef';
 
-const LicencesPage = () => {
+const AdminQualificationsPage = () => {
   const [qualifications, setQualifications] = useState<QualificationTableRowDef[]>([]);
 
   useEffect(() => {
@@ -37,4 +37,4 @@ const LicencesPage = () => {
   );
 };
 
-export default withAuth(LicencesPage, [Permission.ADMIN]);
+export default withAuth(AdminQualificationsPage, [Permission.ADMIN]);

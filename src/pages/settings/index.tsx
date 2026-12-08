@@ -4,7 +4,9 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import SettingsItem from 'components/settings/SettingsItem';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import { AuthUtils, Permission, useAuthenticated, withAuth } from 'auth';
-import { LockIcon, CreditCardIcon, BusinessCenterIcon } from 'components/general/icons';
+import LockIcon from '@mui/icons-material/Lock';
+import CreditCardIcon from '@mui/icons-material/CreditCard';
+import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import styles from 'pages/settings/SettingsPage.module.scss';
 
 const SettingsPage = () => {

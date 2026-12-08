@@ -1,5 +1,5 @@
 import { ElementType, ReactNode } from 'react';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import styles from 'components/general/menu/menu-items.module.css';
 
 type MenuItemProps = {

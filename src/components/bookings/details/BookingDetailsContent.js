@@ -3,10 +3,10 @@ import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import Divider from 'components/general/Divider';
 import ImageShape from 'utils/shapes/general/ImageShape';
-import { PictureAsPdfIcon } from 'components/general/icons';
+import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
 import UserImageOrInitial from 'components/general/UserImageOrInitial';
 import styles from 'components/bookings/details/BookingDetailsContent.module.css';
 

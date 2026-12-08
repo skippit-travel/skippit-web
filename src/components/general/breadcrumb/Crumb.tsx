@@ -1,18 +1,18 @@
 import { useState, useEffect } from 'react';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/general/breadcrumb/Crumb.module.css';
 
 type Props = {
   label: string;
-  href?: string;
+  href: string;
   isLast?: boolean;
   hrefGenerator: () => Promise<string>;
   textGenerator: () => Promise<string>;
 };
 
 function Crumb({ label: defaultLabel, href, isLast, hrefGenerator, textGenerator }: Readonly<Props>) {
-  const [url, setUrl] = useState<string | undefined>(href);
+  const [url, setUrl] = useState(href);
   const [label, setLabel] = useState<string>(defaultLabel);
 
   useEffect(() => {

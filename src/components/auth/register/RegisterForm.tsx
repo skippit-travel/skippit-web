@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import { Formik, FormikValues } from 'formik';
 import Button from 'components/general/button';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import {
   AuthForm,
   AuthFormActions,

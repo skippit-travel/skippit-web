@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Rating from 'components/general/Rating';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import { YachtTeaserDef } from 'utils/shapes/product/YachtShape';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/public/product/yacht/YachtTeaser.module.css';

@@ -21,7 +21,7 @@ function computeMutation(newRow: GridRowModel, oldRow: GridRowModel) {
   return false;
 }
 
-const AdminLocationsPage = () => {
+const AdminCountriesPage = () => {
   const { t } = useI18n();
   const [countries, setCountries] = useState<CountryDef[]>([]);
 
@@ -90,4 +90,4 @@ const AdminLocationsPage = () => {
   );
 };
 
-export default withAuth(AdminLocationsPage, [Permission.ADMIN]);
+export default withAuth(AdminCountriesPage, [Permission.ADMIN]);

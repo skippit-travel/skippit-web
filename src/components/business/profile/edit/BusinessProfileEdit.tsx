@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import PhoneDef from 'utils/shapes/general/PhoneDef';
 import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';

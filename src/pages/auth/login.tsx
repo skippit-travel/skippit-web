@@ -6,7 +6,7 @@ import useLogin from 'auth/useLogin';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import Button from 'components/general/button';
-import Alert from 'components/general/alert/Alert';
+import Alert from '@mui/material/Alert';
 import AuthContainer from 'components/auth/AuthContainer';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import useSocialAuth from 'components/auth/social/useSocialAuth';

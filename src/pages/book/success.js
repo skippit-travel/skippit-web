@@ -2,7 +2,7 @@ import { withAuth } from 'auth';
 import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { Backend, ajaxService } from 'actions';
-import { CheckCircleIcon } from 'components/general/icons';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import NotFoundComponent from 'components/general/NotFoundComponent';

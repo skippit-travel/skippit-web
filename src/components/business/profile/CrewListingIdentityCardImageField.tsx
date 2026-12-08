@@ -2,7 +2,8 @@ import Image from 'next/image';
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import { useDropzone } from 'react-dropzone';
-import { BadgeOutlinedIcon, FileUploadOutlinedIcon } from 'components/general/icons';
+import BadgeOutlinedIcon from '@mui/icons-material/BadgeOutlined';
+import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import styles from 'components/business/profile/CrewListingIdentityCardImageField.module.css';
 
 type Props = {

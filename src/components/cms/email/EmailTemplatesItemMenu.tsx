@@ -3,7 +3,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { ListItemMenu } from 'components/general/list';
 import VisibilityIcon from '@mui/icons-material/Visibility';
-import { MenuItemLink, MenuItemButton } from 'components/general/menu';
+import { MenuItemLink, MenuItemButton } from 'components/general/menu/menu-items';
 
 type Props = {
   template: number,

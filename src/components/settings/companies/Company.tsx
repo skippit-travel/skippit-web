@@ -1,4 +1,4 @@
-import { DeleteIcon } from 'components/general/icons';
+import DeleteIcon from '@mui/icons-material/Delete';
 import Button from 'components/general/button/Button';
 import Typography from 'components/general/typography/Typography';
 import styles from 'components/settings/companies/Company.module.css';

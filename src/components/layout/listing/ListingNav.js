@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import { ListingStepShape } from 'components/layout/listing/layout-listing-shapes';
-import { CheckRoundedIcon, PriorityHighRoundedIcon } from 'components/general/icons';
+import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
 import styles from 'components/layout/listing/ListingNav.module.css';
 
 const ListingNav = ({ steps, currentStep, lastVisitedStep, errors, onSubmit, className = '' }) => {

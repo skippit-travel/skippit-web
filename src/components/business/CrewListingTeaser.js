@@ -1,10 +1,13 @@
 import Image from 'next/image';
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
-import Link from 'components/general/link/Link';
+import Link from 'next/link';
 import StatusSwitch from 'components/general/StatusSwitch';
 import Typography from 'components/general/typography/Typography';
-import { EditIcon, DeleteIcon, RemoveRedEyeIcon, EventAvailableIcon } from 'components/general/icons';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
+import EventAvailableIcon from '@mui/icons-material/EventAvailable';
 import styles from 'components/business/CrewListingTeaser.module.css';
 
 const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, preview, onChangeStatus, onDelete }) => {

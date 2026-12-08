@@ -5,7 +5,8 @@ import { Field, Form, Formik } from 'formik';
 import { SearchOptions } from 'utils/types/search';
 import { useRef, useState, useEffect } from 'react';
 import { Autocomplete, TextField } from '@mui/material';
-import { SearchButton } from 'components/general/button';
+import Button from '@mui/material/Button';
+import SearchIcon from '@mui/icons-material/Search';
 import BorderSpacer from 'components/general/BorderSpacer';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
@@ -148,9 +149,10 @@ const SearchProductWidget = ({ product, options }: Props) => {
                 />
               )}
             </Field>
-            <SearchButton type="submit" size="large" className={styles.submit}>
+            <Button type="submit" size="large" variant="contained" className={styles.submit}>
+              <SearchIcon />
               {t('mini.search.widget.submit')}
-            </SearchButton>
+            </Button>
           </div>
         </Form>
       )}
