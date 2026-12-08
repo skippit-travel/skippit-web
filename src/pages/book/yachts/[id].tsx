@@ -14,6 +14,7 @@ import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import { useState } from 'react';
+import type { Query } from 'actions/api';
 import EventIcon from '@mui/icons-material/Event';
 import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
@@ -27,8 +28,10 @@ const BookYachtPage = () => {
   const { id, ...backQuery } = router.query;
   const back = { pathname: `${ROUTES.YACHTS}/${id}`, query: backQuery };
   const { from, to, guests } = router.query;
-  const { data: overviewData } = useSWR(id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests }] : null);
-  const overview = overviewData ? transformBookYachtOverview(overviewData) : {};
+  const { data: overviewData } = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
+    id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests } satisfies Query] : null
+  );
+  const overview = overviewData && transformBookYachtOverview(overviewData);
   const [message, setMessage] = useState('');
 
   const productHref = `${ROUTES.YACHTS}/${overview?.product?.id}?${toSearchParams({ from: router.query.from, to: router.query.to })}`;
@@ -36,14 +39,14 @@ const BookYachtPage = () => {
   const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 
   const meInfo = useSkipperMeInfo(router.query.id);
-  const isBookEnabled = getBookEnabled(!!overview.offer, meInfo?.isOwner);
+  const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
 
   const onBook = () => {
     if (!router.query.id || !router.query.from || !router.query.to || !router.query.guests) {
       return;
     }
     trackLoading(
-      api.post(paths.bookings, {
+      api.post<{ bookingId: number; skipPayment: boolean }>(paths.bookings, {
         product: router.query.id,
         from: router.query.from,
         to: router.query.to,
@@ -63,19 +66,19 @@ const BookYachtPage = () => {
       <div className={styles.container}>
         <div className={styles.content}>
           <BookSkipperSection title={t('BookYachtPage.details.title')}>
-            {overview.requestParams?.from && (
+            {overview?.requestParams.from && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.checkIn')}</span>
                 <span className={styles.detailItemValue}>{format(new Date(overview.requestParams.from), 'dd MMMM')}</span>
               </div>
             )}
-            {overview.requestParams?.to && (
+            {overview?.requestParams.to && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.checkOut')}</span>
                 <span className={styles.detailItemValue}>{format(new Date(overview.requestParams.to), 'dd MMMM')}</span>
               </div>
             )}
-            {overview.requestParams?.guests && (
+            {overview?.requestParams.guests && (
               <div className={styles.detailItem}>
                 <span className={styles.detailItemLabel}>{t('BookYachtPage.details.guests')}</span>
                 <span className={styles.detailItemValue}>{overview.requestParams.guests}</span>
@@ -117,10 +120,10 @@ const BookYachtPage = () => {
           </div>
         </div>
         <aside>
-          {overview.offer && (
+          {overview?.offer && (
             <OverviewOffer
-              from={router.query.from}
-              to={router.query.to}
+              from={String(from)}
+              to={String(to)}
               product={overview.product}
               productHref={productHref}
               offer={overview.offer}

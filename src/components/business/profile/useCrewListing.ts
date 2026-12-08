@@ -33,7 +33,7 @@ import transformCrewListing, {
 type Listing = { values: ApiCrewListing; errors?: NestedRecord };
 type SetFieldValue = (field: string, value: unknown) => unknown;
 
-export default function useCrewListing(id: number | undefined, getIds = true) {
+export default function useCrewListing(id: number | undefined) {
   const { t } = useI18n();
   const router = useRouter();
   const [submitErrors, setErrors] = useState<NestedRecord>();
@@ -42,7 +42,7 @@ export default function useCrewListing(id: number | undefined, getIds = true) {
   const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
   const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];
-  const crew = listing?.values ? transformCrewListing(listing.values, t, getIds) : CrewInitialValues;
+  const crew = listing?.values ? transformCrewListing(listing.values) : CrewInitialValues;
   const errors = submitErrors ?? (listing?.errors ? transformErrors(listing.errors, 'crew') : undefined);
   const { onUpload, onDelete } = useUpload();
   const [isIdentityCardModalOpen, setIsIdentityCardModalOpen] = useState(false);
@@ -77,7 +77,7 @@ export default function useCrewListing(id: number | undefined, getIds = true) {
     const res = await api.post<SkipperQualificationDef[]>(paths.businessSkipperQualifications(id), formData, config);
     setFieldValue(
       'qualifications',
-      res.data.map(qualification => transformQualification(qualification))
+      res.data.map(transformQualification)
     );
   };
 
@@ -143,6 +143,7 @@ export default function useCrewListing(id: number | undefined, getIds = true) {
     commons,
     companies,
     crew,
+    listingValues: listing?.values,
     mutate,
     onUploadUserPhoto,
     onDeleteUserPhoto,

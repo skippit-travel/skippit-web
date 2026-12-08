@@ -8,12 +8,14 @@ import ROUTES from 'utils/vars/routes';
 import Button from '@mui/material/Button';
 import LayoutDefault from 'components/layout/LayoutDefault';
 
+type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }> };
+
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
 const BankPage = () => {
   const router = useRouter();
-  const { data: clientToken } = useSWR(paths.braintreeClientToken);
-  const [instance, setInstance] = useState(undefined);
+  const { data: clientToken } = useSWR<string>(paths.braintreeClientToken);
+  const [instance, setInstance] = useState<DropinInstance>();
 
   const onBuy = () => {
     if (instance) {
@@ -27,11 +29,11 @@ const BankPage = () => {
               settle: !requireApproval || requireApproval === 'false',
             },
           })
-            .then(res => router.push({
+            .then(() => router.push({
               pathname: ROUTES.BOOK_SUCCESS,
               query: router.query,
             }))
-            .catch(err => alert('Error bitch!!'));
+            .catch(() => alert('Error bitch!!'));
         });
     }
   };

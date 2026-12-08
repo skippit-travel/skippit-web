@@ -6,11 +6,15 @@ import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 import type CompanyDef from 'utils/shapes/general/CompanyDef';
 import type PhoneDef from 'utils/shapes/general/PhoneDef';
 import type { ImageDef } from 'utils/shapes/general/ImageShape';
+import type { ListingSteps, StepDef } from 'utils/helpers/listing/listing-types';
 
 type Errors = Record<string, string>;
 
 export type CrewFormValues = {
+  id?: number;
   step: CrewStep;
+  types?: string[];
+  name?: string;
   firstName: string;
   lastName: string;
   birthday: Date | null;
@@ -29,17 +33,7 @@ export type CrewFormValues = {
 
 export type IdentityCardValues = { front?: File | null; back?: File | null };
 
-type STEP_DEF = {
-  order: number;
-  label: string;
-  path: string;
-  back?: string;
-  next?: string;
-  isFirst?: boolean;
-  isLast?: boolean;
-};
-
-export function getSkipperListingSteps(id: number | string) {
+export function getSkipperListingSteps(id: number | string): ListingSteps {
   return {
     [CrewStep.STEP_1]: {
       order: 1,
@@ -75,10 +69,10 @@ export function getSkipperListingSteps(id: number | string) {
 }
 
 export const getSkipperListingUrl = (id: number | string): string =>
-  Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isFirst)[0].path;
+  Object.values(getSkipperListingSteps(id)).filter(step => step.isFirst)[0].path;
 
-export const getSkipperListingLastStep = (id: number | string): STEP_DEF =>
-  Object.values(getSkipperListingSteps(id)).filter((step: STEP_DEF) => step.isLast)[0];
+export const getSkipperListingLastStep = (id: number | string): StepDef =>
+  Object.values(getSkipperListingSteps(id)).filter(step => step.isLast)[0];
 
 export const CrewInitialValues = {
   id: undefined,
@@ -108,7 +102,7 @@ export const CrewInitialValues = {
   company: CompanyEmpty,
 };
 
-export function getValidate(step: CrewStep) {
+export function getValidate(step: CrewStep | undefined) {
   if (CrewStep.STEP_1 === step) {
     return (values: CrewFormValues) => {
       const errors: Errors = {};

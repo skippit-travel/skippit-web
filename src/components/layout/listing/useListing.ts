@@ -1,9 +1,9 @@
 import { useRouter } from 'next/router';
 import { Permission, checkPermissions, refreshToken, useAuthenticated } from 'auth';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
-import type { ListingSteps } from 'utils/helpers/listing/listing-types';
+import { stepOrder, type ListingStep, type ListingSteps } from 'utils/helpers/listing/listing-types';
 
-export type DraftSaveOptions = { navigation?: 'back' | 'next'; redirectStep?: CrewStep; redirectPath?: string };
+export type DraftSaveOptions = { navigation?: 'back' | 'next'; redirectStep?: ListingStep; redirectPath?: string };
 type StepValues = { step: CrewStep };
 
 type Options<V extends StepValues> = {
@@ -12,10 +12,10 @@ type Options<V extends StepValues> = {
   submit: (values: V) => Promise<unknown>;
 };
 
-const stepKeys = (steps: ListingSteps) => Object.keys(steps) as CrewStep[];
+const stepKeys = (steps: ListingSteps) => Object.keys(steps) as ListingStep[];
 
-function getLastVisitedStep(steps: ListingSteps, lastVisitedStep: CrewStep, currentStep: CrewStep, redirectStep?: CrewStep) {
-  let newLastVisitedStep: CrewStep | undefined;
+function getLastVisitedStep(steps: ListingSteps, lastVisitedStep: CrewStep, currentStep: ListingStep, redirectStep?: ListingStep) {
+  let newLastVisitedStep: ListingStep | undefined;
 
   if (redirectStep && steps[redirectStep].order > steps[currentStep].order) {
     // if we're redirecting through aside nav, and the step we're redirecting to, is after current step,
@@ -30,7 +30,7 @@ function getLastVisitedStep(steps: ListingSteps, lastVisitedStep: CrewStep, curr
   // if the new last visited step we calculated is after the already set last visited step, use the new one.
   // else use previous one
   const newOrder = newLastVisitedStep ? steps[newLastVisitedStep].order : 0;
-  return newLastVisitedStep && newOrder > (steps[lastVisitedStep]?.order ?? 0) ? newLastVisitedStep : lastVisitedStep;
+  return newLastVisitedStep && newOrder > stepOrder(steps, lastVisitedStep) ? newLastVisitedStep : lastVisitedStep;
 }
 
 export default function useListing<V extends StepValues>({ steps, draftSave, submit }: Options<V>) {

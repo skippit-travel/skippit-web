@@ -35,26 +35,28 @@ const SkipperListingPage = () => {
     submit,
     identityCard
   } = useCrewListing(skipperId);
-  const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo(crew.company?.id, crew.id);
+  const { onUpload: onUploadCompanyLogo, onDelete: onDeleteCompanyLogo } = useUploadCompanyLogo();
   const { steps, currentStep, onDraftSave, onSubmit } = useListing({
     steps: getSkipperListingSteps(skipperId),
     draftSave,
     submit,
   });
+  const stepErrors = currentStep && errors?.[currentStep];
+  const initialErrors = typeof stepErrors === 'object' ? stepErrors : undefined;
   return (
     <Formik
       initialValues={crew}
       onSubmit={onSubmit}
       validate={getValidate(currentStep)}
-      initialErrors={errors?.[currentStep]}
-      initialTouched={initializeTouched(errors?.[currentStep])}
+      initialErrors={initialErrors}
+      initialTouched={initializeTouched(initialErrors)}
       enableReinitialize
     >
       {({ values, touched, setFieldValue }) => (
         <Form className={styles.listingForm}>
           <LayoutListingWizard
             tabTitle={currentStep ? t(`listing.crew.title.${currentStep}`) : t('listing.crew.title')}
-            headerTitle={currentStep ? t(steps[currentStep]?.label) : undefined}
+            headerTitle={currentStep ? t(steps[currentStep].label) : undefined}
             errors={errors}
             steps={steps}
             currentStep={currentStep}
@@ -65,10 +67,9 @@ const SkipperListingPage = () => {
             {currentStep === CrewStep.STEP_1 && <CrewListingPersonalDetails languagesOptions={commons.languages} />}
             {currentStep === CrewStep.STEP_2 && (
               <CrewListingProfile
-                skipperId={skipperId ?? null}
+                skipperId={skipperId}
                 regionsOptions={commons.regions}
                 areaGroupsOptions={commons.areaGroups}
-                tagsOptions={commons.tags}
                 onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}
                 onDeleteUserPhoto={onDeleteUserPhoto(setFieldValue)}
                 onUpload={onUpload}
@@ -86,7 +87,7 @@ const SkipperListingPage = () => {
               <CrewListingCompanyDetails
                 companies={companies}
                 countries={commons.countries}
-                onUploadLogo={onUploadCompanyLogo(values.company?.id, values.id, setFieldValue)}
+                onUploadLogo={onUploadCompanyLogo(values.company?.id, values.id ?? null, setFieldValue)}
                 onDeleteLogo={onDeleteCompanyLogo(values.company?.id, setFieldValue)}
                 identityCard={identityCard}
               />

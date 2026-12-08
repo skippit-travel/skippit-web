@@ -1,7 +1,7 @@
 import useI18n from 'i18n/useI18n';
 import CrewStep from 'utils/vars/product/crew/CrewStep';
 import type { NestedRecord } from 'utils/object-utils';
-import type { ListingSteps } from 'utils/helpers/listing/listing-types';
+import { stepOrder, type ListingStep, type ListingSteps } from 'utils/helpers/listing/listing-types';
 import type { DraftSaveOptions } from 'components/layout/listing/useListing';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import PriorityHighRoundedIcon from '@mui/icons-material/PriorityHighRounded';
@@ -9,7 +9,7 @@ import styles from 'components/layout/listing/ListingNav.module.scss';
 
 type Props = {
   steps: ListingSteps;
-  currentStep?: CrewStep;
+  currentStep?: ListingStep;
   lastVisitedStep: CrewStep;
   errors?: NestedRecord;
   onSubmit: (options: DraftSaveOptions) => void;
@@ -18,10 +18,10 @@ type Props = {
 
 const ListingNav = ({ steps, currentStep, lastVisitedStep, errors, onSubmit, className = '' }: Props) => {
   const { t } = useI18n();
-  const lastVisitedOrder = steps[lastVisitedStep]?.order ?? 0;
+  const lastVisitedOrder = stepOrder(steps, lastVisitedStep);
   return (
     <nav className={className}>
-      {(Object.keys(steps) as CrewStep[]).map((stepKey, index) => (
+      {(Object.keys(steps) as ListingStep[]).map((stepKey, index) => (
         <button
           type="button"
           key={steps[stepKey].label}

@@ -7,6 +7,7 @@ import type CompanyDef from 'utils/shapes/general/CompanyDef';
 import type { ImageUrls } from 'utils/shapes/general/ImageShape';
 import type { SkipperQualificationDef } from 'utils/shapes/commons/QualificationDef';
 import type { ListingSkipperDef } from 'utils/shapes/product/SkipperDef';
+import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
@@ -20,10 +21,10 @@ const InitialPhone = {
   value: '',
 };
 
-export function transformQualification(data: SkipperQualificationDef, getIds = true) {
+export function transformQualification(data: SkipperQualificationDef) {
   return {
     id: data.id,
-    qualification: getIds ? data.qualification?.id : data.qualification,
+    qualification: data.qualification?.id,
     other: data.other,
     photo: data.photo,
   };
@@ -50,7 +51,7 @@ export function transformCrewListings(data: CrewListingTeaserDef[]) {
   return data.map(crew => transformCrewListingTeaser(crew));
 }
 
-export default function transformCrewListing(data: ApiCrewListing, t: Translate, getIds = true) {
+function transformCrewListingCommon(data: ApiCrewListing) {
   return {
     id: data.id,
     step: data.step,
@@ -61,17 +62,35 @@ export default function transformCrewListing(data: ApiCrewListing, t: Translate,
     phone: data.phone ?? InitialPhone,
     birthday: data.birthday ? new Date(data.birthday) : null,
     licenceTypes: data.licenceTypes ?? [],
-    qualifications: data.qualifications?.map(assoc => transformQualification(assoc, getIds)),
     // (STD-54) Initialize types to skipper since we don't have any other products yet
     // TODO: Implement properly when we add more products
     types: data.types ?? [AccountType.SKIPPER],
-    tags: (getIds ? data.tags?.map(tag => tag.id) : data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) }))) ?? [],
-    languages:
-      (getIds ? data.languages?.map(lang => lang.id) : data.languages?.map(lang => ({ value: lang.id, label: t(lang.description ?? lang.code) }))) ?? [],
-    regions: (getIds ? data.regions?.map(ag => ag.id) : data.regions?.map(region => ({ value: region.id, label: region.name }))) ?? [],
-    areaGroups: (getIds ? data.areaGroups?.map(ag => ag.id) : data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) }))) ?? [],
     userPhoto: data.userPhoto,
     galleryPhotos: data.galleryPhotos?.filter(photo => photo.uploadType === UploadType.GALLERY) ?? [],
     company: data.company ? transformCompanyDetails(data.company) : CompanyInitialValues,
   };
 }
+
+export default function transformCrewListing(data: ApiCrewListing): CrewFormValues {
+  return {
+    ...transformCrewListingCommon(data),
+    qualifications: data.qualifications?.map(transformQualification),
+    tags: data.tags?.map(tag => tag.id) ?? [],
+    languages: data.languages?.flatMap(lang => (lang.id === '' ? [] : [lang.id])) ?? [],
+    regions: data.regions?.map(region => region.id) ?? [],
+    areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
+  };
+}
+
+export function transformCrewListingView(data: ApiCrewListing, t: Translate) {
+  return {
+    ...transformCrewListingCommon(data),
+    qualifications: data.qualifications ?? [],
+    tags: data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) })) ?? [],
+    languages: data.languages?.map(lang => ({ value: lang.id, label: t(lang.description ?? lang.code) })) ?? [],
+    regions: data.regions?.map(region => ({ value: region.id, label: region.name })) ?? [],
+    areaGroups: data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [],
+  };
+}
+
+export type CrewListingView = ReturnType<typeof transformCrewListingView>;

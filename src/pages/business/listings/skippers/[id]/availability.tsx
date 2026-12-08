@@ -9,7 +9,7 @@ import LayoutDefault from 'components/layout/LayoutDefault';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
 import Breadcrumb from 'components/general/breadcrumb/Breadcrumb';
 import { format } from 'utils/date';
-import { transformAvailabilityDates } from 'utils/transform/transform-availability';
+import { transformAvailabilityDates, type ApiAvailabilityDate } from 'utils/transform/transform-availability';
 import AvailabilityCalendar from 'components/general/availability/calendar/AvailabilityCalendar';
 import {
   getAvailabilityHrefGenerator,
@@ -20,11 +20,11 @@ import {
 const ListingAvailabilityPage = () => {
   const { t } = useI18n();
   const params = useParams();
-  const id = params?.id;
-  const { data, mutate } = useSWR(id ? paths.businessSkipperAvailability(id) : null);
+  const id = params?.id?.toString();
+  const { data, mutate } = useSWR<{ dates: ApiAvailabilityDate[] }>(id ? paths.businessSkipperAvailability(id) : null);
   const availabilityDates = data ? transformAvailabilityDates(data.dates) : [];
 
-  const onSubmitAvailabilityDates = async (startDate, endDate, amount, discount) => {
+  const onSubmitAvailabilityDates = async (startDate: Date, endDate: Date, amount: number, discount: number) => {
     if (!id) return;
     await api.post(paths.businessSkipperAvailabilityDates(id), null, {
       headers: { Timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },

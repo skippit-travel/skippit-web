@@ -11,7 +11,7 @@ import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import { transformSkipper } from 'utils/transform/product/transform-skipper';
 
 type ApiBookOverview<P> = {
-  requestParams: Record<string, string>;
+  requestParams: { from?: string; to?: string; guests?: number; departure?: { name: string } };
   product: P;
   offer: OfferDef | null;
   cancellation: { fullRefundDate: string; partialRefundDate: string } | null;

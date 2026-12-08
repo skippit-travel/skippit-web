@@ -10,6 +10,8 @@ export type StepDef = {
   isLast?: boolean,
 };
 
-export type ListingSteps = {
-  [key in CrewStep]: StepDef;
-};
+export type ListingStep = Exclude<CrewStep, CrewStep.STEP_0>;
+
+export type ListingSteps = Record<ListingStep, StepDef>;
+
+export const stepOrder = (steps: ListingSteps, step: CrewStep) => (step === CrewStep.STEP_0 ? 0 : steps[step].order);
