@@ -1,5 +1,4 @@
 import { STATUSES } from 'utils';
-import cloneDeep from 'lodash/cloneDeep';
 import { Dispatch, SetStateAction } from 'react';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
@@ -19,7 +18,7 @@ const QualificationsTable = ({ qualifications, addRow, onSave, setQualifications
     <TableCellInput
       cellInfo={cellInfo}
       onBlur={value => setQualifications(status => {
-        const data = cloneDeep(status);
+        const data = structuredClone(status);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
@@ -34,7 +33,7 @@ const QualificationsTable = ({ qualifications, addRow, onSave, setQualifications
       value={cellInfo.original.type}
       onChange={
         e => setQualifications(state => {
-          const stateNew = cloneDeep(state);
+          const stateNew = structuredClone(state);
           stateNew[cellInfo.index].edited = true;
           stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
           return stateNew;
@@ -52,7 +51,7 @@ const QualificationsTable = ({ qualifications, addRow, onSave, setQualifications
       value={cellInfo.original.status}
       onChange={
         e => setQualifications(state => {
-          const stateNew = cloneDeep(state);
+          const stateNew = structuredClone(state);
           stateNew[cellInfo.index].edited = true;
           stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
           return stateNew;

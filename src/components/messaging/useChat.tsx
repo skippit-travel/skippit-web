@@ -1,4 +1,3 @@
-import { v4 } from 'uuid';
 import SockJS from 'sockjs-client';
 import { Client } from '@stomp/stompjs';
 import AuthUtils from 'auth/AuthUtils';
@@ -63,7 +62,7 @@ function useChat(conversationId: number): ReturnProps {
 
   const sendMessage = (message: string) => {
     const messageWithUUID: any = {
-      uuid: v4(),
+      uuid: crypto.randomUUID(),
       content: message,
       status: MessageStatus.SENT,
       insertedAt: new Date().toISOString(),

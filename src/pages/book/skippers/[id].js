@@ -1,8 +1,8 @@
-import qs from 'query-string';
 import { withAuth } from 'auth';
 import useI18n from 'i18n/useI18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
+import { toSearchParams } from 'utils/url-helpers';
 import { useRouter } from 'next/router';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
@@ -25,7 +25,7 @@ const BookSkipperPage = () => {
   const [overview, setOverview] = useState({});
   const [message, setMessage] = useState('');
 
-  const productHref = `${ROUTES.PROFILES}/${overview?.product?.id}?${qs.stringify({ from: router.query.from, to: router.query.to })}`;
+  const productHref = `${ROUTES.PROFILES}/${overview?.product?.id}?${toSearchParams({ from: router.query.from, to: router.query.to })}`;
   const fullRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.fullRefundDate), 'MMMM dd') : null;
   const partialRefundDate = overview?.cancellation ? format(new Date(overview.cancellation.partialRefundDate), 'MMMM dd') : null;
 

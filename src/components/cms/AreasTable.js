@@ -1,5 +1,4 @@
 import { STATUSES } from 'utils';
-import cloneDeep from 'lodash/cloneDeep';
 import CmsTable from 'components/cms/table/CmsTable';
 import TableCellInput from 'components/cms/table/TableCellInput';
 import { CheckboxInput, SelectInput } from 'components/general/inputs';
@@ -14,7 +13,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
     <TableCellInput
       cellInfo={cellInfo}
       onBlur={value => setAreas(status => {
-        const data = cloneDeep(status);
+        const data = structuredClone(status);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
@@ -27,7 +26,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       options={areaGroups}
       value={(original.areaGroup && original.areaGroup.id) || ''}
       onChange={e => setAreas(state => {
-        const stateNew = cloneDeep(state);
+        const stateNew = structuredClone(state);
         stateNew[index].edited = true;
         stateNew[index][column.id] = { id: e.target.value };
         return stateNew;
@@ -42,7 +41,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       options={STATUSES}
       value={cellInfo.original.status}
       onChange={e => setAreas(state => {
-        const stateNew = cloneDeep(state);
+        const stateNew = structuredClone(state);
         stateNew[cellInfo.index].edited = true;
         stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
         return stateNew;
@@ -57,7 +56,7 @@ const AreasTable = ({ areas, areaGroups, addRow, onSave, setAreas }) => {
       value={cellInfo.original.isPort ?? false}
       checked={cellInfo.original.isPort ?? false}
       onChange={e => setAreas(state => {
-        const stateNew = cloneDeep(state);
+        const stateNew = structuredClone(state);
         stateNew[cellInfo.index].edited = true;
         stateNew[cellInfo.index][cellInfo.column.id] = !cellInfo.original.isPort;
         return stateNew;

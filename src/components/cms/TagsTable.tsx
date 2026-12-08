@@ -1,5 +1,4 @@
 import { STATUSES } from 'utils';
-import cloneDeep from 'lodash/cloneDeep';
 import { Dispatch, SetStateAction } from 'react';
 import CmsTable from 'components/cms/table/CmsTable';
 import { SelectInput } from 'components/general/inputs';
@@ -18,7 +17,7 @@ const TagsTable = ({ tags, addRow, onSave, setTags }: Props) => {
     <TableCellInput
       cellInfo={cellInfo}
       onBlur={value => setTags(status => {
-        const data = cloneDeep(status);
+        const data = structuredClone(status);
         data[cellInfo.index].edited = true;
         data[cellInfo.index][cellInfo.column.id] = value;
         return data;
@@ -33,7 +32,7 @@ const TagsTable = ({ tags, addRow, onSave, setTags }: Props) => {
       value={cellInfo.original.status}
       onChange={
         e => setTags(state => {
-          const stateNew = cloneDeep(state);
+          const stateNew = structuredClone(state);
           stateNew[cellInfo.index].edited = true;
           stateNew[cellInfo.index][cellInfo.column.id] = e.target.value;
           return stateNew;

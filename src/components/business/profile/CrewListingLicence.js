@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
-import cloneDeep from 'lodash/cloneDeep';
 import Button from 'components/general/button';
 import LicenceType from 'utils/vars/commons/LicenceType';
 import { CheckboxField } from 'components/general/fields';
@@ -24,7 +23,7 @@ const CrewListingLicence = ({ licences, generics, onAddQualification }) => {
   const { values, errors, touched, setFieldValue } = useFormikContext();
 
   function onLicenceTypeChange(type, selected) {
-    let licenceTypes = cloneDeep(values.licenceTypes);
+    let licenceTypes = structuredClone(values.licenceTypes);
     if (selected.target.value === 'false') licenceTypes.push(type);
     if (selected.target.value === 'true') licenceTypes = licenceTypes.filter(lt => lt !== type);
     setFieldValue('licenceTypes', licenceTypes);

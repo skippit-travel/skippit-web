@@ -3,7 +3,6 @@ import Tabs from '@mui/material/Tabs';
 import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import cloneDeep from 'lodash/cloneDeep';
 import { useState } from 'react';
 import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
@@ -58,7 +57,7 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
       setFieldValue('translations.en', EmptyTranslation);
       setTab('en');
     } else {
-      const translationsClone = cloneDeep(values?.translations);
+      const translationsClone = structuredClone(values?.translations);
       delete translationsClone[tab];
       setFieldValue('translations', translationsClone);
       setTab(Object.keys(values?.translations).filter(key => tab !== key)[0]);
