@@ -15,8 +15,8 @@ export default function useEmailTemplateForm() {
   const { data: template = getEmptyTemplate() } = useSWR<EmailTemplateFormDef>(typeof id === 'string' ? paths.adminEmailTemplate(id) : null);
 
   const onSubmit = (values: EmailTemplateFormDef) => {
-    api
-      .post(paths.adminEmailTemplates, values)
+    const save = values.id ? api.put(paths.adminEmailTemplate(values.id), values) : api.post(paths.adminEmailTemplates, values);
+    save
       .then(() => mutate(paths.adminEmailTemplates))
       .then(() => router.push(ROUTES.CMS_EMAIL_TEMPLATES))
       .catch((err: AxiosError) => setError(`admin.email.template.form.error.${err.response?.status}`));

@@ -4,7 +4,7 @@ import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
 import LayoutCms from 'components/layout/cms/layout-cms';
 import statusColumn from 'components/cms/table/status-column';
-import BatchEditTable from 'components/cms/table/batch-edit-table';
+import CrudTable from 'components/cms/table/crud-table';
 
 const columns: GridColDef[] = [
   { field: 'id', headerName: 'ID', width: 70 },
@@ -16,10 +16,10 @@ const columns: GridColDef[] = [
 
 const LanguagesPage = () => (
   <LayoutCms>
-    <BatchEditTable
+    <CrudTable
       path={paths.adminLanguages}
       columns={columns}
-      newRow={{ status: 'ACTIVE', code: '', iso: '', descr: '', label: '', description: '' }}
+      emptyRow={{ status: 'ACTIVE', code: '', iso: '', descr: '', label: '', description: '' }}
     />
   </LayoutCms>
 );

@@ -11,7 +11,7 @@ const AdminListingsSkippersPage = () => {
   const { data: profiles = [], mutate } = useSWR<SkipperRow[]>(paths.adminListingsSkippers);
 
   async function onStatus(id: number, status: Status) {
-    await api.put(paths.adminListingsSkippers, null, { params: { id, status } });
+    await api.put(paths.adminListingsSkipperStatus(id), null, { params: { status } });
     await mutate();
   }
 

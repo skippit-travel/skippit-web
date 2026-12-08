@@ -6,7 +6,7 @@ import { paths } from 'actions/paths';
 import { GridColDef } from '@mui/x-data-grid';
 import LayoutCms from 'components/layout/cms/layout-cms';
 import statusColumn from 'components/cms/table/status-column';
-import BatchEditTable from 'components/cms/table/batch-edit-table';
+import CrudTable from 'components/cms/table/crud-table';
 
 type AreaGroup = { id: number; code: string };
 
@@ -34,7 +34,7 @@ const AreasPage = () => {
 
   return (
     <LayoutCms>
-      <BatchEditTable path={paths.adminAreas} columns={columns} newRow={{ isPort: false, status: 'ACTIVE' }} />
+      <CrudTable path={paths.adminAreas} columns={columns} emptyRow={{ isPort: false, status: 'ACTIVE' }} />
     </LayoutCms>
   );
 };
