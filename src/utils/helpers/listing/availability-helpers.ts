@@ -1,6 +1,7 @@
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/Status';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 
 export function getAvailabilityHrefGenerator(param: string, query: any) {

@@ -6,7 +6,7 @@ import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
 import YachtTeaser from 'components/public/product/yacht/YachtTeaser';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
 import useSearchResults from 'components/public/search/useSearchResults';
 

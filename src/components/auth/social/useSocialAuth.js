@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import Role from 'auth/Role';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { facebookLogin } from 'auth/auth-actions';

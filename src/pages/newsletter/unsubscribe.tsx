@@ -1,7 +1,8 @@
 import type { AxiosError, AxiosResponse } from 'axios';
 import useSWRImmutable from 'swr/immutable';
 import { useRouter } from 'next/router';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import UnsubscribeSuccess from 'components/public/newsletter/UnsubscribeSuccess';
 import UnsubscribeNotFound from 'components/public/newsletter/UnsubscribeNotFound';

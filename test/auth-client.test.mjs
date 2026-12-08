@@ -9,8 +9,7 @@ const { readServiceOrigin, setPublicConfig } = await import('utils/public-config
 const { safeLocalPath, getRedirect } = await import('utils/helpers/router-helpers');
 const attempts = await import('components/auth/social/social-attempts');
 const { default: backendClient } = await import('actions/backend-client');
-const { default: AuthUtils } = await import('auth/AuthUtils');
-const { refreshToken, getAccessToken } = await import('auth/auth-actions');
+const { refreshToken, getAccessToken, logout, getAuthState, getSession, hasPendingRefresh } = await import('auth/auth-store');
 
 test('service origins', () => {
   assert.equal(readServiceOrigin('X', ''), '');
@@ -75,7 +74,7 @@ let nextRefresh = async () => ({});
 
 test('backend client: origins, credentials, marker, no absolute URLs', async () => {
   const sent = capture();
-  AuthUtils.service = { accessToken: null };
+  logout(true);
   setPublicConfig({ apiUrl: 'https://api.skippit.gr', chatUrl: 'https://api.skippit.gr' });
   await backendClient.get('/api/users', { headers: { Timezone: 'Europe/Athens' } });
   await backendClient.post('/authentication/token', { a: 1 }, { skipAuthRefresh: true });
@@ -93,15 +92,22 @@ test('backend client: origins, credentials, marker, no absolute URLs', async () 
   assert.equal(sent[0].headers.get('Timezone'), 'Europe/Athens');
   assert(sent[2].data instanceof FormData, 'multipart body preserved');
 
-  AuthUtils.service = { accessToken: 'secret-token', expiration: Date.now() / 1000 + 600 };
+  const token = await signIn(Date.now() / 1000 + 600);
   for (const url of ['https://evil.test/api', '//evil.test/api', '/\\evil.test', 'api/users']) {
     await assert.rejects(backendClient.get(url), /relative endpoint path/, url);
   }
   await assert.rejects(backendClient.get('/api/x', { baseURL: 'https://evil.test' }), /relative endpoint path/);
   assert.equal(sent.length, 5, 'nothing sent to external URLs');
   await backendClient.get('/api/me');
-  assert.equal(sent.at(-1).headers.get('Authorization'), 'Bearer secret-token');
+  assert.equal(sent.at(-1).headers.get('Authorization'), `Bearer ${token}`);
 });
+
+async function signIn(exp) {
+  const access_token = jwt(exp);
+  const adapter = async config => ({ data: { token_type: 'Bearer', access_token }, status: 200, statusText: 'OK', headers: {}, config });
+  await backendClient.post('/authentication/token', {}, { skipAuthRefresh: true, adapter });
+  return access_token;
+}
 
 function jwt(exp) {
   const b = o => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -110,12 +116,7 @@ function jwt(exp) {
 
 test('refresh: one shared request, no recursion, stale results after logout are discarded', async () => {
   const sent = capture();
-  const events = [];
-  AuthUtils.service = {
-    accessToken: 'expired', expiration: Date.now() / 1000 - 1,
-    load(j) { this.accessToken = j.accessToken; this.expiration = j.expiration; events.push('load'); },
-    logout() { this.accessToken = null; events.push('logout'); },
-  };
+  await signIn(Date.now() / 1000 - 1);
   let release;
   nextRefresh = () => new Promise(r => { release = () => r({ token_type: 'Bearer', access_token: jwt(Date.now() / 1000 + 600) }); });
   const requests = Promise.all([backendClient.get('/api/a'), backendClient.get('/api/b'), getAccessToken()]);
@@ -125,18 +126,16 @@ test('refresh: one shared request, no recursion, stale results after logout are 
   await requests;
   assert.equal(sent.filter(c => c.url === '/authentication/refresh').length, 1);
   assert(sent.filter(c => c.url.startsWith('/api/')).every(c => c.headers.get('Authorization')?.startsWith('Bearer ey')));
-  assert.equal(AuthUtils.refreshPromise, null);
+  assert.equal(hasPendingRefresh(), false);
 
   nextRefresh = () => new Promise(r => { release = () => r({ token_type: 'Bearer', access_token: jwt(Date.now() / 1000 + 600) }); });
-  events.length = 0;
   const pending = refreshToken();
   await new Promise(r => setTimeout(r, 10));
-  AuthUtils.logout(true);
-  assert.equal(AuthUtils.refreshPromise, null, 'logout drops the pending refresh');
+  logout(true);
+  assert.equal(hasPendingRefresh(), false, 'logout drops the pending refresh');
   release();
   assert.equal(await pending, null, 'stale refresh ignored');
-  assert.deepEqual(events, ['logout'], 'no load after logout');
-  assert.equal(AuthUtils.service.accessToken, null);
+  assert.equal(getAuthState().jwt, null, 'no load after logout');
 
   // A login that completes while the startup refresh is still pending survives that refresh failing
   let failRefresh;
@@ -144,33 +143,35 @@ test('refresh: one shared request, no recursion, stale results after logout are 
     if (config.url.endsWith('/refresh')) return new Promise((_, reject) => { failRefresh = () => { const e = new Error('no cookie'); e.config = config; e.response = { status: 400, data: {} }; reject(e); }; });
     return { data: { token_type: 'Bearer', access_token: jwt(Date.now() / 1000 + 600) }, status: 200, statusText: 'OK', headers: {}, config };
   };
-  AuthUtils.service.accessToken = null;
-  events.length = 0;
+  logout();
   const startup = refreshToken();
   await new Promise(r => setTimeout(r, 10));
   await backendClient.post('/authentication/token', {}, { skipAuthRefresh: true });
+  const loginSession = getSession();
   failRefresh();
   assert.equal(await startup, null);
-  assert.deepEqual(events, ['load'], 'the login stays; the late startup failure is ignored');
-  assert.match(AuthUtils.service.accessToken, /^ey/);
+  assert.equal(getSession(), loginSession, 'the login stays; the late startup failure is ignored');
+  assert.match(getAuthState().jwt.accessToken, /^ey/);
 
   backendClient.defaults.adapter = async config => { const e = new Error('Network Error'); e.config = config; throw e; };
-  AuthUtils.service.accessToken = 'expired';
-  AuthUtils.service.expiration = Date.now() / 1000 - 1;
-  events.length = 0;
+  const expired = await signIn(Date.now() / 1000 - 1);
+  const expiredSession = getSession();
   assert.equal(await getAccessToken(), null, 'network failure: no new token');
-  assert.deepEqual(events, [], 'an existing session survives an unreachable backend');
+  assert.equal(getSession(), expiredSession, 'an existing session survives an unreachable backend');
+  assert.equal(getAuthState().jwt.accessToken, expired);
   backendClient.defaults.adapter = async config => { const e = new Error('Bad gateway'); e.config = config; e.response = { status: 502, data: {} }; throw e; };
   assert.equal(await getAccessToken(), null);
-  assert.deepEqual(events, [], 'a proxy 5xx is not a refusal');
-  assert.equal(AuthUtils.refreshPromise, null);
-  AuthUtils.service.accessToken = null;
+  assert.equal(getSession(), expiredSession, 'a proxy 5xx is not a refusal');
+  assert.equal(hasPendingRefresh(), false);
+  logout();
+  const loggedOutSession = getSession();
   assert.equal(await refreshToken(), null);
-  assert.deepEqual(events, ['logout'], 'first restoration without an answer settles as logged out');
+  assert.equal(getSession(), loggedOutSession + 1, 'first restoration without an answer settles as logged out');
 
   backendClient.defaults.adapter = async config => { const e = new Error('Request failed'); e.config = config; e.response = { status: 404, data: {} }; throw e; };
-  AuthUtils.service.accessToken = 'expired';
-  events.length = 0;
+  await signIn(Date.now() / 1000 - 1);
+  const rejectedSession = getSession();
   assert.equal(await getAccessToken(), null);
-  assert.deepEqual(events, ['logout'], 'a refresh rejected by the backend logs out');
+  assert.equal(getSession(), rejectedSession + 1, 'a refresh rejected by the backend logs out');
+  assert.equal(getAuthState().jwt, null);
 });

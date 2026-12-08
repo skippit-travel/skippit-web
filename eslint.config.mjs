@@ -18,7 +18,6 @@ const axiosBan = {
 };
 
 const filesWithEffects = [
-  'src/auth/useInitializeAuth.js',
   'src/auth/withAuth.js',
   'src/auth/withRedirectAuthenticated.js',
   'src/components/auth/social/facebook/useLoadFacebook.js',

@@ -2,7 +2,7 @@ import useSWR from 'swr';
 import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import useBookParams from 'hooks/book/useBookParams';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import { HttpResponseCode } from 'utils/vars/commons/http';

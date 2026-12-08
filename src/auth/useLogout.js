@@ -1,29 +1,31 @@
 import useI18n from 'i18n/useI18n';
 import ROUTES from 'utils/vars/routes';
-import AuthUtils from 'auth/AuthUtils';
+import { useContext } from 'react';
 import { useRouter } from 'next/router';
-import { useAuthenticated } from 'auth/hooks';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { PrivatePageContext } from 'auth/private-page';
+import { clearSkipRedirect, logout } from 'auth/auth-store';
+import { paths } from 'actions/paths';
 import { useNotification } from 'components/general/Notification';
 
 export default function useLogout() {
   const { t } = useI18n();
   const router = useRouter();
-  const { isPrivatePath } = useAuthenticated();
+  const isPrivatePage = useContext(PrivatePageContext);
   const { enqueueNotification } = useNotification();
   return async () => {
     // First logout locally: this drops the access token and stops chat and pending refreshes
-    AuthUtils.logout(true);
+    logout(true);
 
     // Update localStorage to fire logout in other tabs
     window.localStorage.setItem('logout', Date.now().toString());
 
     (
-      isPrivatePath
+      isPrivatePage
         ? router.push({ pathname: ROUTES.HOME })
         : Promise.resolve()
     )
-      .then(() => AuthUtils.skipRedirect = false);
+      .then(clearSkipRedirect);
 
     try {
       await api.post(paths.authRevoke, null, { skipAuthRefresh: true });

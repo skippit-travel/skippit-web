@@ -1,5 +1,6 @@
 import useI18n from 'i18n/useI18n';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
 
 export default function useBusinessBookingActions(bookingId, onChanged) {

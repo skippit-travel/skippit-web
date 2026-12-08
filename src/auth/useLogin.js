@@ -1,5 +1,6 @@
 import Globals from 'utils/Globals';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { getRedirect } from 'utils/helpers/router-helpers';

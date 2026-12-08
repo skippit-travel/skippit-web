@@ -1,7 +1,8 @@
 import useI18n from 'i18n/useI18n';
 import { Permission, withAuth } from 'auth';
 import useSWR from 'swr';
-import api, { Page, paths } from 'actions/api';
+import api, { Page } from 'actions/api';
+import { paths } from 'actions/paths';
 import DataTable from 'components/cms/table/DataTable';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import { getEmptyRegion } from 'utils/helpers/location-helpers';

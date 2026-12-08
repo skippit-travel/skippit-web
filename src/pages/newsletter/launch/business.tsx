@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import Head from 'next/head';
 import useI18n from 'i18n/useI18n';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import Alert from '@mui/material/Alert';
 import LaunchNewsletterDescription from 'components/public/newsletter/LaunchNewsletterDescription';
 import LaunchNewsletterFormBusiness from 'components/public/newsletter/LaunchNewsletterFormBusiness';

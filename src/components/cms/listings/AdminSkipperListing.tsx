@@ -88,7 +88,7 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <AdminListingItem
           label={t('AdminSkipperListing.qualifications')}
           value={skipper.qualifications?.map(qual => (
-            <QualificationItem key={qual.id} image={qual.photo} title={t(qual.qualification.title)} />
+            <QualificationItem key={qual.id} image={qual.photo} title={t(qual.qualification?.title)} />
           ))}
         />
       </div>
@@ -99,13 +99,13 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
       <div className={styles.step}>
         <AdminListingItem label={t('AdminSkipperListing.companyRegisteredName')} value={skipper.company?.registeredName} />
         <AdminListingItem label={t('AdminSkipperListing.companyBrandName')} value={skipper.company?.brandName} />
-        <AdminListingItem label={t('AdminSkipperListing.companyCountry')} value={skipper.company?.country.name} />
+        <AdminListingItem label={t('AdminSkipperListing.companyCountry')} value={skipper.company?.country?.name} />
         <AdminListingItem label={t('AdminSkipperListing.companyState')} value={skipper.company?.state} />
         <AdminListingItem label={t('AdminSkipperListing.companyCity')} value={skipper.company?.city} />
         <AdminListingItem label={t('AdminSkipperListing.companyZip')} value={skipper.company?.zip} />
         <AdminListingItem label={t('AdminSkipperListing.companyMainAddress')} value={skipper.company?.address} />
         <AdminListingItem label={t('AdminSkipperListing.companySecondaryAddress')} value={skipper.company?.address2} />
-        <AdminListingItem label={t('AdminSkipperListing.companyPhone')} value={skipper.company?.phone.value} />
+        <AdminListingItem label={t('AdminSkipperListing.companyPhone')} value={skipper.company?.phone?.value} />
         <AdminListingItem label={t('AdminSkipperListing.companyEmail')} value={skipper.company?.email} />
         <AdminListingItem label={t('AdminSkipperListing.companyWebsite')} value={skipper.company?.website} />
         <AdminListingItem label={t('AdminSkipperListing.companyVatCode')} value={skipper.company?.vatCode} />

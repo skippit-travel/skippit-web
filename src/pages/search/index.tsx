@@ -5,7 +5,7 @@ import { getSkipperHref } from 'utils/url-helpers';
 import NoResults from 'components/general/search/NoResults';
 import ResultsGrid from 'components/general/search/ResultsGrid';
 import SearchLayout from 'components/public/search/SearchLayout';
-import { paths } from 'actions/api';
+import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults from 'components/public/search/useSearchResults';
 import BusinessProfileTeaser from 'components/public/product/crew/BusinessProfileTeaser';

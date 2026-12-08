@@ -3,7 +3,8 @@ import { useState } from 'react';
 import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import { EmailTemplateFormDef, getEmptyTemplate } from 'utils/shapes/cms/email-shapes';
 
 export default function useEmailTemplateForm() {

@@ -1,7 +1,8 @@
 import { useRouter } from 'next/router';
 import { Permission, withAuth } from 'auth';
 import useSWR from 'swr';
-import api, { paths } from 'actions/api';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/LayoutCms';
 import { useState } from 'react';
 import EmailTemplateTest from 'components/cms/email/EmailTemplateTest';

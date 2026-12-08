@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router';
-import { AuthUtils, Permission, refreshToken, useAuthenticated } from 'auth';
+import { Permission, checkPermissions, refreshToken, useAuthenticated } from 'auth';
 
 function getLastVisitedStep(steps, lastVisitedStep, currentStep, redirectStep) {
   let newLastVisitedStep;
@@ -32,7 +32,7 @@ export default function useListing({ steps, draftSave, submit }) {
     }).then(() => {
       // If user does not have BUSINESS authority refresh the token,
       // since the backend should have added the authority if save was successful
-      if (!AuthUtils.checkPermissions(authorities, [Permission.BUSINESS])) {
+      if (!checkPermissions(authorities, [Permission.BUSINESS])) {
         refreshToken(false);
       }
 
