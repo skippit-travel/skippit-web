@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 import { getPublicConfig } from 'utils/public-config';
 
 type FacebookSdk = {
@@ -13,9 +13,25 @@ declare global {
   }
 }
 
-let facebookSDKPromise: Promise<FacebookSdk> | null = null;
+let facebook: FacebookSdk | undefined;
+let requested = false;
+const listeners = new Set<() => void>();
 
-function createFacebookScript() {
+function loadFacebookSdk() {
+  window.fbAsyncInit = () => {
+    const { facebookAppId, facebookApiVersion } = getPublicConfig();
+    const sdk = window.FB;
+    if (!sdk) return;
+    sdk.init({
+      xfbml: false,
+      cookie: false,
+      appId: facebookAppId,
+      version: facebookApiVersion,
+    });
+    facebook = sdk;
+    listeners.forEach(listener => listener());
+  };
+
   const script = document.createElement('script');
   script.id = 'facebook-jssdk';
   script.type = 'text/javascript';
@@ -24,44 +40,19 @@ function createFacebookScript() {
   document.querySelector('head')?.appendChild(script);
 }
 
-function getFacebookSDK() {
-  if (window.FB) {
-    return Promise.resolve(window.FB);
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  if (!requested) {
+    requested = true;
+    loadFacebookSdk();
   }
-  if (!facebookSDKPromise) {
-    facebookSDKPromise = new Promise(resolve => {
-      window.fbAsyncInit = () => {
-        const { facebookAppId, facebookApiVersion } = getPublicConfig();
-        const sdk = window.FB;
-        if (!sdk) return;
-        sdk.init({
-          xfbml: false,
-          cookie: false,
-          appId: facebookAppId,
-          version: facebookApiVersion,
-        });
-        facebookSDKPromise = null;
-        resolve(sdk);
-      };
-
-      createFacebookScript();
-    });
-  }
-
-  return facebookSDKPromise;
+  return () => listeners.delete(listener);
 }
 
 export default function useLoadFacebook() {
-  const [facebook, setFacebook] = useState<FacebookSdk>();
-
-  useEffect(() => {
-    let mounted = true;
-
-    getFacebookSDK()
-      .then(res => mounted && setFacebook(res));
-
-    return () => { mounted = false; };
-  }, []);
-
-  return facebook;
+  return useSyncExternalStore(
+    subscribe,
+    () => facebook,
+    () => undefined
+  );
 }
