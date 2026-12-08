@@ -2,10 +2,6 @@ import { ElementType, ReactNode } from 'react';
 import Link from 'components/general/link/Link';
 import styles from 'components/general/menu/menu-items.module.css';
 
-//
-// Button
-//
-
 type MenuItemProps = {
   icon?: ElementType;
   onClick: () => void;
@@ -21,10 +17,6 @@ const MenuItemButton = ({ icon: Icon, onClick, children, className = '' }: MenuI
     </button>
   </li>
 );
-
-//
-// NextLink
-//
 
 type MenuItemLinkProps = {
   icon?: ElementType;

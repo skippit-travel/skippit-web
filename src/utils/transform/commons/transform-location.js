@@ -1,4 +1,4 @@
-export function transformCountry(country) {
+function transformCountry(country) {
   return {
     code: country.code,
     code2: country.code2,
@@ -6,7 +6,7 @@ export function transformCountry(country) {
   };
 }
 
-export function transformRegion(region) {
+function transformRegion(region) {
   return {
     name: region.name,
     country: transformCountry(region.country),

@@ -1,6 +1,5 @@
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 
-// https://mui.com/styles/advanced/#next-js
 export default class MyDocument extends Document {
   render() {
     return (

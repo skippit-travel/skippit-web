@@ -9,7 +9,6 @@ import { SearchButton } from 'components/general/button';
 import BorderSpacer from 'components/general/BorderSpacer';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import HomeDateRangeField from 'components/general/fields/HomeDateRangeField';
-import OnErrorFocusToTheMessage from 'components/public/search/OnErrorFocusToTheMessage';
 import styles from 'components/public/search/SearchYachtsWidget.module.scss';
 
 type Props = {
@@ -66,7 +65,6 @@ const SearchYachtsWidget = ({ options }: Props) => {
       }}
       onSubmit={onSubmit}
       enableReinitialize
-      // validate={validate}
     >
       {() => (
         <Form>
@@ -153,7 +151,6 @@ const SearchYachtsWidget = ({ options }: Props) => {
               {t('mini.search.widget.submit')}
             </SearchButton>
           </div>
-          <OnErrorFocusToTheMessage />
         </Form>
       )}
     </Formik>

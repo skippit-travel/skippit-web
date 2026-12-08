@@ -22,12 +22,6 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
   function onClick() {
     if (!facebook) return;
 
-    // TODO: In mobile we should redirect instead of using the popup
-    // if ( getIsMobile() ) {
-    //     // Use query-string plugin instead of custom getParamsFromObject
-    //     window.location.href = `//www.facebook.com/dialog/oauth${getParamsFromObject(params)}`;
-    // }
-    // else {
     facebook.login(
       res => {
         if (res.authResponse?.accessToken) {
@@ -36,7 +30,6 @@ const SocialButtonFacebook = ({ scope, onSuccess }) => {
       },
       { scope }
     );
-    // }
   }
 
   if (!facebook) return null;

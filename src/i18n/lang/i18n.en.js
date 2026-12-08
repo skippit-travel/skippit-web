@@ -11,40 +11,29 @@ import MessageStatus from 'utils/vars/messaging/MessageStatus';
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
-  //
-  // Commons
-  //
   'options.all': 'All',
-  // Account Types
   [AccountType.SKIPPER]: 'Skipper',
   [AccountType.DECKHAND]: 'Deckhand',
   [AccountType.HOSTESS]: 'Host/Hostess',
   [AccountType.COOK]: 'Cook',
   [AccountType.CLIENT]: 'Client',
   [AccountType.OTHER]: 'Other',
-  // Licence Types
   [LicenceType.SAILBOAT]: 'Sailboat',
   [LicenceType.POWERBOAT]: 'Motorboat',
-  // Booking Status
   [BookingStatus.APPROVAL_PENDING]: 'Pending approval',
   [BookingStatus.APPROVED]: 'Approved',
   [BookingStatus.REJECTED]: 'Rejected',
   [BookingStatus.CANCELED]: 'Cancelled',
-  // Payment Status
   [PaymentStatus.PAYMENT_PENDING]: 'Pending payment',
   [PaymentStatus.PAYMENT_CONFIRMED]: 'Payment confirmed',
-  // Listing Status
   [Status.DRAFT]: 'Draft',
   [Status.ACTIVE]: 'Active',
   [Status.HIDDEN]: 'Hidden',
-  // Tags
   [Tag.PARTY]: 'Party',
   [Tag.RELAX]: 'Relax',
   [Tag.ADVENTURE]: 'Adventure',
   [Tag.NIGHT_SAILING]: 'Night Sailing',
-  // Countries
   [Country.GREECE]: 'Greece',
-  // Languages
   [Language.ENGLISH]: 'English',
   [Language.GREEK]: 'Greek',
   [Language.SPANISH]: 'Spanish',
@@ -53,11 +42,9 @@ export default {
   [Language.TURKISH]: 'Turkish',
   [Language.ITALIAN]: 'Italian',
   [Language.RUSSIAN]: 'Russian',
-  // Sort By
   [SortBy.DEFAULT]: 'Default',
   [SortBy.PRICE_ASC]: 'Price cheap first',
   [SortBy.PRICE_DESC]: 'Price expensive first',
-  // Area Groups
   'area.group.all': 'All',
   'area.group.main-land': 'Main Land',
   'area.group.dodecanese': 'Dodecanese',
@@ -68,7 +55,6 @@ export default {
   'area.group.sporades': 'Sporades',
   'area.group.crete': 'Crete',
   'area.group.peloponnese': 'Peloponnese',
-  // Areas
   'area.all': 'All',
   'area.athens': 'Athens',
   'area.volos': 'Volos',
@@ -174,22 +160,15 @@ export default {
   'area.kyra-panagia': 'Kyra Panagia',
   'area.peristera': 'Peristera',
   'area.gioura': 'Gioura',
-  // Tags
   'tag.all': 'All',
   'tag.party': 'Party',
   'tag.relax': 'Relax',
   'tag.adventure': 'Adventure',
   'tag.night.sailing': 'Night sailing',
 
-  //
-  // General
-  //
   'general.navigate.back': 'Back',
   'general.navigate.next': 'Next',
 
-  //
-  // Header
-  //
   'header.become.skipper': 'Become a Skipper',
   'header.login': 'Login',
   'header.register': 'Signup',
@@ -197,7 +176,6 @@ export default {
   'Header.messages': 'Messages',
   'Header.listings': 'Listings',
   'Header.bookings': 'Bookings',
-  // User Menu
   'header.user.menu.admin': 'Admin Panel',
   'header.user.menu.dashboard': 'Dashboard',
   'header.user.menu.listings': 'Listings',
@@ -207,9 +185,6 @@ export default {
   'header.user.menu.logout': 'Logout',
   'header.logout.revoke.failed': 'You are logged out on this device, but the server could not end your session. Please try again later.',
 
-  //
-  // Breadcrumb
-  //
   'crumb.home': 'Home',
   'crumb.dashboard': 'My Dashboard',
   'crumb.listings': 'My Listings',
@@ -222,19 +197,9 @@ export default {
   'crumb.settings.payout': 'Payout',
   'crumb.settings.payout.add': 'Add Payout',
 
-  //
-  // Confirmation Modal
-  //
   'ConfirmModal.confirm': 'Confirm',
   'ConfirmModal.cancel': 'Cancel',
 
-  //
-  // Footer
-  //
-
-  //
-  // Validations
-  //
   'validation.error.email.invalid': 'Email does not have proper format',
   'validation.error.email.null': 'Email is missing',
   'validation.error.firstName.null': 'First name is missing',
@@ -243,27 +208,16 @@ export default {
   'validation.error.passwordRepeat.null': 'Password confirmation is missing',
   'validation.error.terms.not-accepted': 'Terms are not accepted',
 
-  //
-  // General
-  //
   'general.not.found': 'Not Found',
-  // UploadGallery
   'UploadGallery.add': 'Add Photo',
   'UploadGallery.alt': 'Gallery %{index}',
-  // Pagination
   'Pagination.more': 'Load More',
 
-  //
-  // Auth
-  //
-  // Sigh-up Modal
   'SignUpModal.title': 'What kind of account do you want to create?',
   'SignUpModal.user': 'User',
   'SignUpModal.skipper': 'Skipper',
-  // Register
   'UserRegisterPage.title': 'Sign Up',
   'BusinessRegisterPage.title': 'Become a Skipper',
-  // RegisterForm
   'RegisterForm.email': 'Email',
   'RegisterForm.email.required': 'Please type your email!',
   'RegisterForm.email.invalid': 'Invalid email address!',
@@ -282,7 +236,6 @@ export default {
   'RegisterForm.terms.required': 'Please accept terms and conditions',
   'RegisterForm.register': 'Register',
   'RegisterForm.409': 'There is already an account with this email',
-  // Login
   'auth.login.title': 'Login',
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
@@ -291,7 +244,6 @@ export default {
   'auth.login.password.null': 'Please choose a password',
   'auth.login.400': 'Invalid Credentials',
   'SocialDivider.or': 'or',
-  // Forgot
   'auth.forgot.title': 'Forgot Password',
   'auth.forgot.email': 'Email',
   'auth.forgot.submit': 'Reset Password',
@@ -302,18 +254,12 @@ export default {
   'auth.forgot.change.submit': 'Change password',
   'auth.forgot.change.success': 'Password changed successfully! You can now login with your new password.',
 
-  //
-  // ADMIN
-  //
-  // Email Templates
   'admin.email.templates.id': 'ID',
   'admin.email.templates.event': 'Event',
   'admin.email.templates.subject': 'Subject',
   'admin.email.template.form.error.409': 'You have already setup a template for this Email Event',
-  // AdminLocationsPage
   'AdminLocationsPage.save.confirm': 'Are you sure you want to save this location?',
   'AdminLocationsPage.delete.confirm': 'You are about to delete this location. Are you sure?',
-  // AdminSkipperListing
   'AdminSkipperListing.title': 'Review Skipper',
   'AdminSkipperListing.step1': 'Step 1 (Personal Details)',
   'AdminSkipperListing.step2': 'Step 2 (Profile)',
@@ -349,9 +295,6 @@ export default {
   'AdminSkipperListing.confirm.message': 'You are about to ACCEPT this skipper. Are you sure?',
   'AdminSkipperListing.reject.message': 'You are about to REJECT this skipper. Are you sure?',
 
-  //
-  // User Area
-  //
   'UserBookingsPage.title': 'Trips',
   'UserBookingsList.id': 'ID',
   'UserBookingsList.crew': 'Skipper',
@@ -361,10 +304,6 @@ export default {
   'UserBookingsList.paymentStatus': 'Payment Status',
   'UserBookingsList.empty': 'Nothing to show',
 
-  //
-  // Business Area (My Account)
-  //
-  // My dashboard
   'mydashboard.title': 'Dashboard',
   'mydashboard.listing.title': 'Listing',
   'mydashboard.listing.description': 'Update and edit your profile details',
@@ -390,7 +329,6 @@ export default {
   'BusinessBookingsItemMenu.approve': 'Approve',
   'BusinessBookingsItemMenu.reject': 'Reject',
 
-  // Business Listings
   'business.listings.title': 'Listings',
   [`useCrewListings.${Status.ACTIVE}.message`]: 'Are you sure you want to make this listing online?',
   [`useCrewListings.${Status.HIDDEN}.message`]: 'Are you sure you want to hide this listing?',
@@ -407,9 +345,6 @@ export default {
   [`StatusSwitch.${Status.ACTIVE}`]: 'Active',
   [`StatusSwitch.${Status.HIDDEN}`]: 'Hidden',
 
-  //
-  // Crew Listing
-  //
   'listing.crew.title': 'Listing',
   'listing.crew.title.STEP_1': 'Listing | Personal Details',
   'listing.crew.title.STEP_2': 'Listing | Profile',
@@ -420,7 +355,6 @@ export default {
   'listing.crew.aside.licence': 'Licence',
   'listing.crew.aside.company': 'Company Details',
 
-  // Personal Details step
   'listing.crew.personal.name.title': 'Full name',
   'listing.crew.personal.name.description': 'Please provide your first and last names, as they are written in your ID/Passport.',
   'listing.crew.personal.first.name': 'First name',
@@ -443,7 +377,6 @@ export default {
   'listing.crew.personal.language.select': 'Select language',
   'listing.crew.STEP_1.languages.null': 'Language is required',
 
-  // Profile step
   'listing.crew.profile.image.title': 'Profile photo',
   'listing.crew.profile.image.description': 'Upload a clear picture of yourself.',
   'listing.crew.STEP_2.userPhoto.null': 'The profile photo is required',
@@ -469,7 +402,6 @@ export default {
   'listing.crew.profile.tags.select': 'Select tags',
   'listing.crew.STEP_2.tags.null': 'Tags are required',
 
-  // Licence Step
   'listing.crew.licence.type.title': 'Licence Type',
   'listing.crew.licence.type.description':
     'Select the types of yachts you are qualified to “navigate/operate/sail/drive”. If you can “navigate/operate/sail/drive” all types, select both options.',
@@ -497,7 +429,6 @@ export default {
   'listing.crew.licence.qualification.modal.upload.description': 'Upload a photo of your qualification',
   'listing.crew.licence.qualification.modal.upload.extensions': 'JPG or PNG',
 
-  // Company Step
   'listing.crew.company': 'Select company',
   'listing.crew.company.or': 'or',
   'listing.crew.company.new.button': 'Add new company',
@@ -540,7 +471,6 @@ export default {
   'listing.crew.STEP_4.company.vatNumber.null': 'Vat number is required',
   'listing.crew.STEP_4.company.directorName.null': 'Director name is required',
 
-  // Company preview
   'CrewListingCompanyPreview.title': 'Preview company details (%{company})',
   'CrewListingCompanyPreview.registeredName': 'Registered name',
   'CrewListingCompanyPreview.brandName': 'Brand name',
@@ -555,7 +485,6 @@ export default {
   'CrewListingCompanyPreview.vatNumber': 'Vat number',
   'CrewListingCompanyPreview.directorName': 'Director name',
 
-  // ID Modal
   'listing.crew.identity.card.title': 'Upload Identity Card image',
   'listing.crew.identity.card.front': 'Upload an image of the front of your identity card',
   'listing.crew.identity.card.back': 'Upload an image of the back of your identity card',
@@ -618,14 +547,12 @@ export default {
   'validation.error.languages.null': 'Languages is required',
   'validation.error.birthday.null': 'Date of birth is required',
   'validation.error.not.adult': 'Should be at least 18 years old',
-  // Profile edit
   'business.listing.profile.edit.view.profile': 'View profile',
   'business.listing.profile.edit.photos': 'Photos',
   'business.listing.profile.edit.name': 'Name',
   'business.listing.profile.edit.bio': 'Description',
   'business.listing.profile.edit.languages': 'Speaks',
   'business.listing.profile.edit.workingAreas': 'Travels to',
-  'business.listing.profile.edit.tags': 'What I like',
   'business.listing.profile.edit.licenceTypes': 'Licence Types',
   'business.listing.profile.edit.licenceTypes.tip':
     'If you want to edit the types of your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
@@ -634,7 +561,6 @@ export default {
     'If you want to edit your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
   'business.listing.profile.edit.phone': 'Phone',
   'business.listing.profile.edit.birth': 'Date of Birth',
-  // Availabilities Form
   'ListingAvailabilityPage.title': 'Setup Availability',
   'business.listing.profile.availability.minDays': 'Minimum days',
   'business.listing.profile.availability.minDays.description':
@@ -650,10 +576,6 @@ export default {
   'business.account.book.config.form.maxDays': 'Maximum days',
   'business.account.book.config.form.add': 'Add pricing period',
   'Availability.options.save.success': 'Availability options saved successfully!',
-  'AvailabilityOptionsForm.min.daysAvailabilityOptionsForm.min.days': 'Minimum days',
-  'AvailabilityOptionsForm.max.days': 'Maximum days',
-  'AvailabilityOptionsForm.require.approval': 'Require approval',
-  'AvailabilityOptionsForm.save': 'Save',
   'AvailabilityCalendar.today': 'Today',
   'AvailabilityCalendar.select.month': 'Select month',
   'AvailabilityCalendar.select.season': 'Select season',
@@ -668,9 +590,6 @@ export default {
   'CostModal.done': 'Done',
   'CostModal.cancel': 'Cancel',
 
-  //
-  // User
-  //
   'user.email': 'Email',
   'user.firstName': 'First name',
   'user.lastName': 'Last name',
@@ -678,9 +597,6 @@ export default {
   'user.phone': 'Phone',
   'user.birthday': 'Birthday',
 
-  //
-  // Settings
-  //
   'settings.title': 'Settings',
   'settings.profile.photo.title': 'Profile Photo',
   'settings.profile.photo.description': 'Change your profile picture',
@@ -691,7 +607,6 @@ export default {
   'settings.payout.title': 'Payout',
   'settings.payout.description': 'Review your payment method',
   'settings.personal.email.409': 'There is already an account with this email',
-  // Personal
   'settings.name': 'Name',
   'settings.email': 'Email',
   'settings.change.password': 'Change password',
@@ -699,7 +614,6 @@ export default {
   'settings.change.password.old': 'Current password',
   'settings.change.password.new': 'New password',
   'settings.change.password.repeat': 'Repeat password',
-  // Company
   'settings.company.add': 'Add company',
   'settings.company.name': 'Company name',
   'settings.company.name.required': 'Company name is required',
@@ -710,7 +624,6 @@ export default {
   'settings.company.vat': 'VAT number',
   'settings.company.vat.required': 'VAT number is required',
   'settings.company.submit': 'Save',
-  // Payout
   'settings.payout.options.add': 'Add payout option',
   'settings.payout.add.bank.account.title': 'Add bank account info',
   'settings.payout.add.bank.account.holderName': 'Account holder name',
@@ -720,9 +633,6 @@ export default {
   'settings.payout.add.bank.account.ibanConfirm': 'Confirm IBAN',
   'settings.payout.add.bank.account.submit': 'Add',
 
-  //
-  // Booking
-  //
   'BookSkipperPage.details.title': 'Your trip details',
   'BookSkipperPage.details.checkIn': 'Check in:',
   'BookSkipperPage.details.checkOut': 'Check out:',
@@ -773,14 +683,9 @@ export default {
   'BookingDetailsContent.refund.partial': 'Partial refund after %{dateAfter} and before %{dateBefore}',
   'BookingDetailsContent.refund.no': 'No refund after %{date}',
 
-  //
-  // Public
-  //
-  // Home mini search widget
   'mini.search.widget.submit': 'Search',
   'search.filters.submit': 'Update',
   'search.load.more': 'Load More',
-  // Search page
   'public.search.sort.title': 'Sort by',
   'public.search.filters.check-in': 'Check-in',
   'public.search.filters.check-out': 'Check-out',
@@ -790,11 +695,9 @@ export default {
   'SearchLayout.priceFrom': 'Min price per day',
   'SearchLayout.priceTo': 'Max price per day',
   'public.search.no.result': "Couldn't find any results for the selected dates",
-  // Skipper Teaser
   'public.search.teaser.account.member.since': 'Member since',
   'BusinessProfileTeaser.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
   'BusinessProfileTeaser.newMember': 'New member',
-  // Business Profile
   'BusinessProfile.edit': 'edit',
   'BusinessProfile.completedTrips': '%{smart_count} Completed trip |||| %{smart_count} Completed trips',
   'BusinessProfile.newMember': 'New member',
@@ -828,16 +731,12 @@ export default {
   'BusinessProfileCheckAvailabilityMobile.add-dates': 'Add dates for prices',
   'BusinessProfileCheckAvailabilityMobile.not-available': 'Not available',
   'BusinessProfileCheckAvailabilityMobile.request': 'Request to Book',
-  // Book
   'OverviewOffer.offer': 'Price details',
   'OverviewOffer.days': '%{smart_count} day trip |||| %{smart_count} days trip',
   'OverviewOffer.skippit.fees': 'Skippit fees',
   'OverviewOffer.vat': 'VAT',
   'OverviewOffer.total': 'Total',
 
-  //
-  // Messaging
-  //
   [MessageStatus.SENT]: 'Sent',
   [MessageStatus.DELIVERED]: 'Delivered',
   [MessageStatus.READ]: 'Read',
@@ -859,12 +758,8 @@ export default {
   'BusinessBookingActions.cancel': 'Cancel',
   'BusinessBookingActions.cancel.confirm': 'You are about to cancel this book request. Are you sure?',
 
-  //
-  // Newsletter
-  //
   'newsletter.unsubscribe.success.title': 'Your email has been successfully deleted from our databases',
   'newsletter.unsubscribe.not-found.title': 'Could not find anything to delete',
-  // Launch Newsletter
   'newsletter.launch.business.form.title': 'Give us your email to stay updated of our progress!',
   'newsletter.launch.business.form.types': 'Account Type',
   'newsletter.launch.business.form.types.placeholder': 'Select the accounts your interested in',
@@ -880,9 +775,6 @@ export default {
   'newsletter.launch.client.form.400': 'Something went wrong',
   'newsletter.launch.client.form.409': 'You have already registered your interest!',
 
-  //
-  // Legal
-  //
   'legal.cookies.p1':
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
   'legal.cookies.p2':

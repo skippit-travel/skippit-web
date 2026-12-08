@@ -1,6 +1,6 @@
 import { Formik } from 'formik';
 import useI18n from 'i18n/useI18n';
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import { withRedirectAuthenticated } from 'auth';
@@ -12,10 +12,10 @@ function ForgotPasswordPage() {
   const { t } = useI18n();
   const [success, setSuccess] = useState<string | undefined>(undefined);
 
-  const onSubmit = useCallback((values: any) => {
+  const onSubmit = (values: any) => {
     ajaxService.post(Backend.AUTHENTICATION_FORGOT_PASSWORD, values.username, { headers: { 'Content-Type': 'text/plain' } })
       .then(() => setSuccess(t('auth.forgot.success')));
-  }, [t]);
+  };
 
   return (
     <LayoutDefault>

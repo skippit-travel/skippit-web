@@ -39,7 +39,6 @@ const LaunchNewsletterFormClient = ({ validate, onSubmit, className = '', childr
                 type="email"
                 name="email"
                 label={t('newsletter.launch.client.form.email')}
-                // placeholder={t(newsletter.launch.client.form.email)}
                 variant="outlined"
                 className={styles.field}
               />
@@ -49,7 +48,6 @@ const LaunchNewsletterFormClient = ({ validate, onSubmit, className = '', childr
                 color="primary"
                 size="large"
                 fullWidth
-                // disabled={isSubmitting}
               >
                 {t('newsletter.launch.client.form.submit')}
               </Button>

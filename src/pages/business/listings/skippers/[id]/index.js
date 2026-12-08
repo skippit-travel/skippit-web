@@ -29,12 +29,6 @@ const BusinessListingsSkippersPage = () => {
       .then(() => setEditing(undefined));
   }
 
-  function onTagsSubmit(value) {
-    ajaxService
-      .put(Backend.BUSINESS_LISTINGS_SKIPPERS_TAGS(id), { tags: value.map(val => ({ id: val.value })) })
-      .then(() => setEditing(undefined));
-  }
-
   function onPhoneSubmit(value) {
     ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_PHONE(id), { phone: value }).then(() => setEditing(undefined));
   }
@@ -56,7 +50,6 @@ const BusinessListingsSkippersPage = () => {
         onBioSubmit={onBioSubmit}
         onLanguagesSubmit={onLanguagesSubmit}
         onRegionSubmit={onRegionSubmit}
-        onTagsSubmit={onTagsSubmit}
         onPhoneSubmit={onPhoneSubmit}
         onBirthSubmit={onBirthSubmit}
       />

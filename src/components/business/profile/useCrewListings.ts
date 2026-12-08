@@ -2,7 +2,7 @@ import useI18n from 'i18n/useI18n';
 import { HttpStatusCode } from 'axios';
 import { Backend, ajaxService } from 'actions';
 import Status from 'utils/vars/commons/Status';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { SkipperTeaserDef } from 'utils/shapes/product/SkipperDef';
 import { transformCrewListings } from 'utils/transform/transform-crew-listing';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
@@ -25,33 +25,27 @@ export default function useCrewListings(): ReturnProps {
     };
   }, []);
 
-  const onChangeStatus = useCallback(
-    async (id: number, status: Status) => {
-      await showConfirmationModal({
-        message: t(`useCrewListings.${status}.message`),
-        confirmLabel: t('useCrewListings.confirm'),
-        cancelLabel: t('useCrewListings.cancel'),
-      });
-      const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
-      if (res.status !== HttpStatusCode.Ok) return;
+  const onChangeStatus = async (id: number, status: Status) => {
+    await showConfirmationModal({
+      message: t(`useCrewListings.${status}.message`),
+      confirmLabel: t('useCrewListings.confirm'),
+      cancelLabel: t('useCrewListings.cancel'),
+    });
+    const res = await ajaxService.put(Backend.BUSINESS_LISTINGS_SKIPPERS_STATUS(id), { status });
+    if (res.status !== HttpStatusCode.Ok) return;
 
-      setCrews(state => state.map(crew => (crew.id === id ? { ...crew, status } : crew)));
-    },
-    [t]
-  );
+    setCrews(state => state.map(crew => (crew.id === id ? { ...crew, status } : crew)));
+  };
 
-  const onDelete = useCallback(
-    async (id: number) => {
-      await showConfirmationModal({
-        message: t('useCrewListings.delete.message'),
-        confirmLabel: t('useCrewListings.confirm'),
-        cancelLabel: t('useCrewListings.cancel'),
-      });
-      await ajaxService.delete(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id));
-      setCrews(state => state.filter(crew => crew.id !== id));
-    },
-    [t]
-  );
+  const onDelete = async (id: number) => {
+    await showConfirmationModal({
+      message: t('useCrewListings.delete.message'),
+      confirmLabel: t('useCrewListings.confirm'),
+      cancelLabel: t('useCrewListings.cancel'),
+    });
+    await ajaxService.delete(Backend.BUSINESS_LISTINGS_SKIPPERS_ID(id));
+    setCrews(state => state.filter(crew => crew.id !== id));
+  };
 
   return { crews, onChangeStatus, onDelete };
 }

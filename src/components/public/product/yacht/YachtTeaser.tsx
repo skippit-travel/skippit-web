@@ -30,14 +30,6 @@ const YachtTeaser = ({ yacht, offer, href, target = '_self' }: Props) => {
             </Typography>
           )}
           <div className={styles.infoItem}>15 Completed trips</div>
-          {/*{*/}
-          {/*  yacht?.insertedAt && (*/}
-          {/*    <div className={styles.infoItem}>*/}
-          {/*      <span>{`${t('public.search.teaser.account.member.since')}:`}</span>*/}
-          {/*      <span>{format(new Date(yacht.insertedAt), 'PP')}</span>*/}
-          {/*    </div>*/}
-          {/*  )*/}
-          {/*}*/}
         </div>
         <div className={styles.infoBottom}>
           <Rating score={4.9} totalReviews={345} />
@@ -46,10 +38,6 @@ const YachtTeaser = ({ yacht, offer, href, target = '_self' }: Props) => {
               {formatCurrency(offer?.total)}
             </Typography>
           )}
-          {/*<Typography variant="span" className={styles.infoCost}>*/}
-          {/*  {account?.offer?.total}*/}
-          {/*  &nbsp;&euro;*/}
-          {/*</Typography>*/}
         </div>
       </div>
     </Link>

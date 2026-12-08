@@ -5,7 +5,6 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/Product';
 import Status from 'utils/vars/commons/Status';
-import Sticky from 'components/general/Sticky';
 import Rating from 'components/general/Rating';
 import Link from 'components/general/link/Link';
 import Divider from 'components/general/Divider';
@@ -145,18 +144,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
                 ))}
               </ul>
             </div>
-            {/*<div className={styles.detailsSection}>*/}
-            {/*  <Typography variant="h3" className={styles.detailsSectionTitle}>{t('BusinessProfile.tags')}</Typography>*/}
-            {/*  <ul>*/}
-            {/*    {*/}
-            {/*      profile?.tags?.map(tag => (*/}
-            {/*        <li key={tag.id} className={styles.detailsSectionItem}>*/}
-            {/*          {tag.title}*/}
-            {/*        </li>*/}
-            {/*      ))*/}
-            {/*    }*/}
-            {/*  </ul>*/}
-            {/*</div>*/}
           </ProductSection>
 
           <Divider />
@@ -192,23 +179,19 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
           )}
         </ProductMain>
         <ProductAside>
-          <Sticky offset={0}>
-            {(isSticky: boolean) => (
-              <ProductAvailabilityWidget
-                type={Product.SKIPPER}
-                from={from}
-                to={to}
-                departure={departure}
-                guests={guests}
-                availableDates={availableDates}
-                locations={locations}
-                offer={offer}
-                meInfo={meInfo}
-                onBook={onBook}
-                className={`${styles.availabilityDesktop} isSticky`}
-              />
-            )}
-          </Sticky>
+          <ProductAvailabilityWidget
+            type={Product.SKIPPER}
+            from={from}
+            to={to}
+            departure={departure}
+            guests={guests}
+            availableDates={availableDates}
+            locations={locations}
+            offer={offer}
+            meInfo={meInfo}
+            onBook={onBook}
+            className={styles.availabilityDesktop}
+          />
           <ProductAvailabilityWidgetMobile
             from={from}
             to={to}

@@ -30,7 +30,6 @@ const CompanyFormPage = () => {
         getDefaultTextGenerator={getCompanyDefaultTextGenerator}
       />
       <div className={styles.container}>
-        {/*<Typography variant="h4">{t('settings.company.title')}</Typography>*/}
         <Formik
           initialValues={{ company }}
           validate={validate}

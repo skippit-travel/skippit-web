@@ -5,8 +5,3 @@ export enum UploadType {
   QUALIFICATION = 'QUALIFICATION',
   COMPANY_LOGO = 'COMPANY_LOGO',
 }
-
-export const OwnerType = {
-  CREW: 'CREW',
-  BOAT: 'BOAT',
-};

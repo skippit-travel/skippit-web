@@ -27,7 +27,7 @@ export function transformCrewListingCompanies(companies) {
   }));
 }
 
-export function transformCrewListingTeaser(data) {
+function transformCrewListingTeaser(data) {
   return {
     id: data.id,
     status: data.status,

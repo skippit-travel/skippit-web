@@ -10,7 +10,7 @@ type AuthContainerProps = {
   className?: string;
 };
 
-export const AuthContainer = ({ title, success, children, className = '' }: AuthContainerProps) => (
+const AuthContainer = ({ title, success, children, className = '' }: AuthContainerProps) => (
   <div className={`${styles.container} ${className ?? ''}`}>
     <div className={styles.content}>
       <Typography color="inherit" align="center" variant="h3" marked="center">

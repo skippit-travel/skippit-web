@@ -13,10 +13,6 @@ export function getEmptyCountry() {
     name: '',
     status: Status.ACTIVE,
     nameTranslations: TRANSLATION_EMPTY,
-    // nausysRegionMapping: {
-    //   externalCountryId: '',
-    //   source: "NAUSYS"
-    // }
   }
 }
 
@@ -30,10 +26,6 @@ export function getEmptyRegion() {
       id: '',
       name: '',
     },
-    // nausysRegionMapping: {
-    //   externalRegionId: '',
-    //   source: "NAUSYS"
-    // }
   }
 }
 

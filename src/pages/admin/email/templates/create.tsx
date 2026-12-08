@@ -6,7 +6,7 @@ import useEmailTemplateForm from 'components/cms/email/useEmailTemplateForm';
 const EmailTemplateForm = dynamic(import('components/cms/email/EmailTemplateForm'), { ssr: false });
 
 const EmailTemplateFormPage = () => {
-  const { error, locales, template, onSubmit } = useEmailTemplateForm();
+  const { locales, template, onSubmit } = useEmailTemplateForm();
   return (
     <LayoutCms>
       <EmailTemplateForm

@@ -1,4 +1,4 @@
-export class LoadingService {
+class LoadingService {
   register(loading) {
     this.loading = loading;
   }

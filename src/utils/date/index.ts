@@ -2,10 +2,8 @@ import {
   format,
   addDays,
   addMonths,
-  compareAsc,
   isAfter,
   isBefore,
-  isSameDay,
   isSameMonth,
   isToday,
   isWithinInterval,
@@ -22,10 +20,7 @@ export {
   format,
   addDays,
   addMonths,
-  compareAsc,
-  isAfter,
   isBefore,
-  isSameDay,
   isSameMonth,
   isToday,
   isWithinInterval,
@@ -79,22 +74,6 @@ export function isWithinIntervalClosed(date: Date, { start, end }: Interval) {
   return isWithinInterval(date, { start, end }) || equalDateNoTime(date, start as Date) || equalDateNoTime(date, end as Date);
 }
 
-export function getDateRangeInclusive(startDate: Date, stopDate: Date) {
-  const dateArray = [];
-  const start = startDate;
-  const stop = stopDate;
-  start.setHours(0, 0, 0, 0);
-  stop.setHours(0, 0, 0, 0);
-  let next = start;
-  while (next <= stop) {
-    const current = next;
-    current.setHours(0, 0, 0, 0);
-    dateArray.push(current);
-    next = addDays(current, 1);
-  }
-  return dateArray;
-}
-
 export function getDateRangeExclusive(startDate: DateDef, stopDate: DateDef) {
   const dateArray = [];
   const start = new Date(startDate);
@@ -109,28 +88,6 @@ export function getDateRangeExclusive(startDate: DateDef, stopDate: DateDef) {
     next = addDays(current, 1);
   }
   return dateArray;
-}
-
-export function getMonthDates(month: number, year: number) {
-  if (month < new Date().getMonth()) return [];
-
-  const firstOfMonth = new Date();
-  const lastOfMonth = new Date();
-
-  if (month !== new Date().getMonth()) {
-    // Only set the first of the month, if we're not in the current month
-    firstOfMonth.setFullYear(year, month, 1);
-  }
-  lastOfMonth.setFullYear(year, month + 1, 0);
-  return getDateRangeInclusive(firstOfMonth, lastOfMonth);
-}
-
-// prettier-ignore
-export function getAllDaysInMonth(month: number, year: number) {
-  return Array.from(
-    { length: new Date(year, month, 0).getDate() },
-    (_, i) => new Date(year, month - 1, i + 1)
-  );
 }
 
 export function getMaxAllowedBirth() {

@@ -1,5 +1,5 @@
 import useI18n from 'i18n/useI18n';
-import { Ref, useMemo } from 'react';
+import { Ref } from 'react';
 import {
   addDays,
   endOfMonth,
@@ -49,6 +49,42 @@ type WeekDef = {
   days: WeekDayDef[];
 };
 
+function getWeeks(month: number | Date | undefined) {
+  let currentMonth = nowNoTime();
+  if (month && typeof month === 'number') {
+    currentMonth = new Date(nowNoTime().setMonth(month));
+  }
+  if (month instanceof Date) {
+    currentMonth = month;
+  }
+
+  const monthStart = startOfMonth(currentMonth);
+  const monthEnd = endOfMonth(monthStart);
+  const startDate = startOfWeek(monthStart);
+  const endDate = endOfWeek(monthEnd);
+
+  const _weeks: WeekDef[] = [];
+  let dayIndex = startDate;
+  while (dayIndex <= endDate) {
+    let weekDays: WeekDayDef[] = [];
+    for (let i = 0; i < 7; i++) {
+      if (isSameMonth(dayIndex, currentMonth)) {
+        if (isBeforeNoTime(dayIndex, nowNoTime())) {
+          weekDays.push({ date: dayIndex, label: format(dayIndex, DATE_FORMAT), isDisabled: true });
+        } else {
+          weekDays.push({ date: dayIndex, label: format(dayIndex, DATE_FORMAT) });
+        }
+      } else {
+        weekDays.push({ date: dayIndex, isEmpty: true, isDisabled: true });
+      }
+      dayIndex = addDays(dayIndex, 1);
+    }
+    _weeks.push({ date: dayIndex, days: weekDays });
+  }
+
+  return _weeks;
+}
+
 const Month = ({
   contentRef,
   month,
@@ -65,41 +101,7 @@ const Month = ({
 }: Props) => {
   const { t } = useI18n();
 
-  const weeks = useMemo(() => {
-    let currentMonth = nowNoTime();
-    if (month && typeof month === 'number') {
-      currentMonth = new Date(nowNoTime().setMonth(month));
-    }
-    if (month instanceof Date) {
-      currentMonth = month;
-    }
-
-    const monthStart = startOfMonth(currentMonth);
-    const monthEnd = endOfMonth(monthStart);
-    const startDate = startOfWeek(monthStart);
-    const endDate = endOfWeek(monthEnd);
-
-    const _weeks: WeekDef[] = [];
-    let dayIndex = startDate;
-    while (dayIndex <= endDate) {
-      let weekDays: WeekDayDef[] = [];
-      for (let i = 0; i < 7; i++) {
-        if (isSameMonth(dayIndex, currentMonth)) {
-          if (isBeforeNoTime(dayIndex, nowNoTime())) {
-            weekDays.push({ date: dayIndex, label: format(dayIndex, DATE_FORMAT), isDisabled: true });
-          } else {
-            weekDays.push({ date: dayIndex, label: format(dayIndex, DATE_FORMAT) });
-          }
-        } else {
-          weekDays.push({ date: dayIndex, isEmpty: true, isDisabled: true });
-        }
-        dayIndex = addDays(dayIndex, 1);
-      }
-      _weeks.push({ date: dayIndex, days: weekDays });
-    }
-
-    return _weeks;
-  }, [month]);
+  const weeks = getWeeks(month);
 
   const isMobileClass = isMobile ? styles.isMobile : '';
   function getDateClasses(day: WeekDayDef) {

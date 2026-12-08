@@ -56,9 +56,6 @@ export function validateCompany(values: any) {
   if (!values.phone || values.phone === '' || !Object.keys(values.phone).length) {
     errors.phone = 'settings.company.phone.required';
   }
-  // else if (!isPhoneValid(values.phone.value, values.phone.country)) {
-  //   errors.phone = "settings.company.phone.length";
-  // }
   if (!values.email || values.email === '') {
     errors.email = 'settings.company.email.required';
   }

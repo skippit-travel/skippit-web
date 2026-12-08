@@ -22,16 +22,11 @@ class AjaxService {
       params: new URLSearchParams(qs.stringify(queryParams)),
     };
 
-    let res;
     try {
-      res = await backendClient(configLocal);
-    } catch (error) {
-      console.log(error);
-      throw error;
+      return await backendClient(configLocal);
     } finally {
       if (showLoading) loadingService.hide();
     }
-    return res;
   }
 
   async get(call, params, config) {
@@ -52,4 +47,4 @@ class AjaxService {
 }
 
 const ajaxService = new AjaxService();
-export { AjaxService, ajaxService };
+export { ajaxService };

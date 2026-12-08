@@ -14,7 +14,7 @@ type Props = {
 
 const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: Props) => {
   const { t } = useI18n();
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+  const { getRootProps, getInputProps } = useDropzone({
     accept: {
       'image/jpeg': ['.jpg', '.jpeg'],
       'image/pjpeg': ['.pjpeg'],

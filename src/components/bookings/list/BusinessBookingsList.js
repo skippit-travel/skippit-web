@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
-import { useCallback } from 'react';
 import NoResults from 'components/general/search/NoResults';
 import Pagination from 'components/general/search/Pagination';
 import showConfirmationModal from 'components/layout/modal/showConfirmationModal';
@@ -10,7 +9,7 @@ import styles from 'components/bookings/list/BusinessBookingsList.module.css';
 const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, loadMore, onApprove, onReject }) => {
   const { t } = useI18n();
 
-  const _onApprove = useCallback(id => {
+  const _onApprove = id => {
     showConfirmationModal({
       message: t('BusinessBookingsList.approve.confirm'),
       confirmLabel: t('ConfirmModal.confirm'),
@@ -18,9 +17,9 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
     })
       .then(() => onApprove(id))
       .catch(() => {});
-  }, [onApprove, t]);
+  };
 
-  const _onReject = useCallback(id => {
+  const _onReject = id => {
     showConfirmationModal({
       message: t('BusinessBookingsList.approve.reject'),
       confirmLabel: t('ConfirmModal.confirm'),
@@ -28,7 +27,7 @@ const BusinessBookingsList = ({ data = [], pagination, filter, onFilterChange, l
     })
       .then(() => onReject(id))
       .catch(() => {});
-  }, [onReject, t]);
+  };
 
   return (
     <div>

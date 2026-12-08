@@ -1,5 +1,4 @@
 :root {
-  /* Colors */
   --palette-primary-extra-light: #ddd;
   --palette-primary-light: #69696a;
   --palette-primary-main: #28282a;
@@ -23,7 +22,6 @@
   --palette-rating-score: #FFB400;
   --palette-rating-total-reviews: #858585;
 
-  /* Typography */
   --heading-1: 52px;
   --heading-2: 42px;
   --heading-3: 32px;
@@ -39,13 +37,10 @@
   --font-size-xxlarge: 28px;
   --font-size-xxxlarge: 32px;
 
-  /* Widths */
-  /*--width-desktop: 1280px;*/
   --width-desktop: 1160px;
   --width-desktopLarge: 1350px;
   --width-desktopXLarge: 1940px;
 
-  /* Spacing */
   --space-xxxlarge: calc(4.8vw + 10px);
   --space-xxlarge: calc(3vw + 10px);
   --space-xlarge: calc(2.4vw + 10px);
@@ -57,7 +52,6 @@
   --space-xxxsmall: 5px;
   --space-external: var(--space-small);
 
-  /* Border */
   --border-color-light: #EBEBEB;
   --border-color-primary: rgb(221, 221, 221);
   --border-radius-primary: 14px;

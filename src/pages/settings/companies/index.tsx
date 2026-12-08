@@ -5,7 +5,7 @@ import Card from 'components/general/Card';
 import { Backend, ajaxService } from 'actions';
 import Link from 'components/general/link/Link';
 import { AddIcon } from 'components/general/icons';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import Company from 'components/settings/companies/Company';
 import LayoutDefault from 'components/layout/LayoutDefault';
@@ -21,10 +21,10 @@ const SettingsCompaniesPage = () => {
       .then(res => setCompanies(res.data));
   }, []);
 
-  const onDelete = useCallback((id: number) => () => {
+  const onDelete = (id: number) => () => {
     ajaxService.delete(Backend.COMPANIES, id)
       .then(() => setCompanies(state => state.filter(s => s.id !== id)));
-  }, []);
+  };
 
   return (
     <LayoutDefault>

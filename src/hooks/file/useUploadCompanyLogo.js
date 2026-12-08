@@ -1,11 +1,10 @@
-import { useCallback } from 'react';
 import { ajaxService, Backend } from 'actions';
 import { getFormData } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 
 export default function useUploadCompanyLogo() {
 
-  const onUpload = useCallback((companyId, crewId, setFieldValue) => async acceptedFiles => {
+  const onUpload = (companyId, crewId, setFieldValue) => async acceptedFiles => {
     const config = {
       headers: {
         "Content-Type": "multipart/form-data",
@@ -22,12 +21,12 @@ export default function useUploadCompanyLogo() {
       setFieldValue('company.id', res.data.id);
       setFieldValue('company.logo', res.data.logo);
     }
-  }, []);
+  };
 
-  const onDelete = useCallback((companyId, setFieldValue) => async () => {
+  const onDelete = (companyId, setFieldValue) => async () => {
     await ajaxService.delete(Backend.COMPANY_LOGO(companyId));
     setFieldValue('company', CompanyInitialValues);
-  }, []);
+  };
 
   return {
     onUpload,

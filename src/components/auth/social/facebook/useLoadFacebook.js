@@ -3,10 +3,6 @@ import { getPublicConfig } from 'utils/public-config';
 
 let facebookSDKPromise;
 
-/**
- * Asynchronously load the Facebook js sdk Maps script
- *
- */
 function createFacebookScript() {
   const script = document.createElement('script');
   script.id = 'facebook-jssdk';
@@ -16,18 +12,12 @@ function createFacebookScript() {
   document.querySelector('head')?.appendChild(script);
 }
 
-/**
- * Get the facebook sdk object
- *
- * @returns {Promise<Object>}
- */
 function getFacebookSDK() {
   if (window.FB) {
     return Promise.resolve(window.FB);
   }
   if (!facebookSDKPromise) {
     facebookSDKPromise = new Promise((resolve, reject) => {
-      // Set callback for facebook in window
       window.fbAsyncInit = () => {
         const { facebookAppId, facebookApiVersion } = getPublicConfig();
         window.FB.init({
@@ -40,7 +30,6 @@ function getFacebookSDK() {
         resolve(window.FB);
       };
 
-      // Begin loading facebook sdk
       createFacebookScript();
     });
   }
@@ -48,10 +37,6 @@ function getFacebookSDK() {
   return facebookSDKPromise;
 }
 
-/**
- *
- * @returns {Object}
- */
 export default function useLoadFacebook() {
   const [facebook, setFacebook] = useState();
 

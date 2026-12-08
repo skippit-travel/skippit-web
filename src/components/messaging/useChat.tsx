@@ -8,7 +8,7 @@ import { useAuthenticated, useIdToken } from 'auth';
 import { getPublicConfig } from 'utils/public-config';
 import { WSTopic, WSEndpoint } from 'utils/ws-utils';
 import MessageStatus from 'utils/vars/messaging/MessageStatus';
-import { useRef, useState, useEffect, useCallback, useLayoutEffect } from 'react';
+import { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
 
 type ReturnProps = {
@@ -44,12 +44,12 @@ function useChat(conversationId: number): ReturnProps {
     prevScrollHeight.current = chatRef.current.scrollHeight;
   }
 
-  const scrollToBottom = useCallback(() => {
+  const scrollToBottom = () => {
     followingChatRef.current = true;
     adjustScrollRef.current = false;
     setIsScrollToBottom(false);
     chatRef.current.scrollTop = chatRef.current.scrollHeight;
-  }, []);
+  };
 
   async function fetchMessages(conversationId: number, cursor: number | null = null) {
     const res = await ajaxService.get(Backend.CONVERSATIONS_MESSAGES(conversationId), { cursor });
@@ -61,7 +61,7 @@ function useChat(conversationId: number): ReturnProps {
     });
   }
 
-  const sendMessage = useCallback((message: string) => {
+  const sendMessage = (message: string) => {
     const messageWithUUID: any = {
       uuid: v4(),
       content: message,
@@ -72,24 +72,17 @@ function useChat(conversationId: number): ReturnProps {
     setMessages((state: any) => [...state, messageWithUUID]);
     scrollToBottom();
     stompClient.current?.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(messageWithUUID) });
-  }, [idToken, conversationId, scrollToBottom]);
+  };
 
-  //
-  // Fetch initial messages for conversation id
-  //
   useEffect(() => {
     if (conversationId) {
       fetchMessages(conversationId);
     }
   }, [conversationId]);
 
-  //
-  // Setup websocket connection
-  //
   // Starts once the initial login restoration has settled and only while logged in. Every
   // (re)connection uses a new SockJS object and a freshly checked bearer token, and restores
   // the subscriptions. Logout (in any tab), a conversation change or unmount disposes the client.
-  //
   useEffect(() => {
     if (!conversationId || !initialized || !loggedIn) return;
 
@@ -155,13 +148,15 @@ function useChat(conversationId: number): ReturnProps {
     };
   }, [conversationId, initialized, loggedIn]);
 
-  //
-  // Handle scroll to bottom and scroll adjustment
-  //
   useLayoutEffect(() => {
+    const followChat = () => {
+      adjustScrollRef.current = false;
+      setIsScrollToBottom(false);
+      chatRef.current.scrollTop = chatRef.current.scrollHeight;
+    };
 
     if (chatRef.current && followingChatRef.current) {
-      scrollToBottom();
+      followChat();
     }
 
     if (chatRef.current && adjustScrollRef.current) {
@@ -171,17 +166,13 @@ function useChat(conversationId: number): ReturnProps {
 
     setUpdatingChatbox(false);
 
-    // Handle follow chat on window resize
-    const resizeListener = () => followingChatRef.current && scrollToBottom();
+    const resizeListener = () => followingChatRef.current && followChat();
     window.addEventListener('resize', resizeListener);
     return () => {
       window.removeEventListener('resize', resizeListener);
     }
-  }, [messages.length, scrollToBottom]);
+  }, [messages.length]);
 
-  //
-  // Setup observers for infinite scroll and follow chat
-  //
   useEffect(() => {
     let topObserver = null;
     let bottomObserver = null;

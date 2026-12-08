@@ -1,4 +1,3 @@
-import useWindowSize from 'hooks/general/useWindowSize';
 import { addDays, format, startOfWeek } from 'utils/date';
 import styles from 'components/general/availability/calendar/MonthHeader.module.css';
 
@@ -9,7 +8,6 @@ type Props = {
 const MonthHeader = ({ isMobile }: Props) => {
   const currentMonth = new Date();
   let startDate = startOfWeek(currentMonth);
-  const { screen } = useWindowSize();
   const dateFormat = isMobile ? 'EEEEEE' : 'EEEE';
 
   const titles = [];

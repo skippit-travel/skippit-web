@@ -30,13 +30,3 @@ export function getRedirect(routerQuery, fallback = ROUTES.HOME) {
     return fallback;
   }
 }
-
-export function doRedirect(router, fallback = ROUTES.HOME) {
-  const { redirect, from, ...query} = router.query;
-  const pathname = safeLocalPath(redirect);
-  if (pathname) {
-    router.replace({ pathname, query });
-  } else {
-    router.replace(fallback);
-  }
-}

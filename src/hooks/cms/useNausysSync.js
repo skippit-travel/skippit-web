@@ -1,6 +1,6 @@
 import { format } from 'utils/date';
 import { Backend, ajaxService } from 'actions';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 function handleSynced(insertedAt) {
   if (insertedAt === null || insertedAt === undefined || insertedAt === '') return 'Never synced';
@@ -10,14 +10,14 @@ function handleSynced(insertedAt) {
 export default function useNausysSync() {
   const [nausysSync, setNausysSync] = useState({ commons: null, yachts: null });
 
-  const doSync = useCallback(type => {
+  const doSync = type => {
     ajaxService.post(Backend.CMS_NAUSYS_SYNC_TYPE(type)).then(res =>
       setNausysSync(state => ({
         ...state,
         [type]: handleSynced(res.data.insertedAt),
       }))
     );
-  }, []);
+  };
 
   useEffect(() => {
     ajaxService.get(Backend.CMS_NAUSYS_SYNC).then(res =>

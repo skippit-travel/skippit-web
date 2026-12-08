@@ -1,5 +1,5 @@
 import { Backend, ajaxService } from 'actions';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function useBusinessBookings() {
   const [filter, setFilter] = useState('pending');
@@ -15,7 +15,7 @@ export default function useBusinessBookings() {
     });
   }
 
-  const onApprove = useCallback(async id => {
+  const onApprove = async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_APPROVE(id));
     if (filter === "all") {
       setBookings(state => state.map(booking => booking.id === id ? res.data : booking));
@@ -23,9 +23,9 @@ export default function useBusinessBookings() {
     else {
       setBookings(state => state.filter(booking => booking.id !== id));
     }
-  }, [filter]);
+  };
 
-  const onReject = useCallback(async id => {
+  const onReject = async id => {
     const res = await ajaxService.put(Backend.BOOKINGS_REJECT(id));
     if (filter === "all") {
       setBookings(state => state.map(booking => booking.id === id ? res.data : booking));
@@ -33,7 +33,7 @@ export default function useBusinessBookings() {
     else {
       setBookings(state => state.filter(booking => booking.id !== id));
     }
-  }, [filter]);
+  };
 
   useEffect(() => {
     loadPage(filter);

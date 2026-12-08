@@ -43,7 +43,6 @@ export function getSkipperListingSteps(id: number) {
       label: 'listing.crew.aside.company',
       path: ROUTES.LISTING_CREW_COMPANY(id),
       back: ROUTES.LISTING_CREW_LICENCE(id),
-      // next: ROUTES.BUSINESS_LISTINGS,
       next: ROUTES.LISTING_CREW_AVAILABILITY(id),
       isLast: true,
     },
@@ -61,7 +60,6 @@ export const CrewInitialValues = {
   step: CrewStep.STEP_1,
   types: [],
 
-  // Personal Details
   firstName: '',
   lastName: '',
   birthday: null,
@@ -72,7 +70,6 @@ export const CrewInitialValues = {
   },
   languages: [],
 
-  // Profile
   userPhoto: null,
   bio: '',
   galleryPhotos: [],
@@ -80,7 +77,6 @@ export const CrewInitialValues = {
   areaGroups: [],
   tags: [],
 
-  // Licence
   licenceTypes: [],
   qualifications: [],
 
@@ -112,8 +108,6 @@ export function getValidate(step: CrewStep) {
       if (!values.bio) errors['bio'] = 'listing.crew.STEP_2.bio.null';
       if (!values.galleryPhotos?.length) errors['galleryPhotos'] = 'listing.crew.STEP_2.galleryPhotos.null';
       if (!values.regions.length) errors['regions'] = 'listing.crew.STEP_2.regions.null';
-      // if (!values.areaGroups.length) errors['areaGroups'] = 'listing.crew.STEP_2.areaGroups.null';
-      // if (!values.tags) errors['tags'] = 'listing.crew.STEP_2.tags.null';
       return errors;
     };
   }

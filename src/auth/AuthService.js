@@ -10,13 +10,11 @@ class AuthService {
 	}
 
 	load(jwt, idToken) {
-		// Save in memory access_token and refresh_token
 		this.accessToken = jwt.accessToken;
 		this.expiration = jwt.expiration;
 		this.authorities = jwt.authorities;
 
 		// Make sure to call the context setters last because they will trigger re-renders
-		// Set jwt and id_token
 		this.setAuth(state => ({
 			...state,
 			initialized: true,

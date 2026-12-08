@@ -1,7 +1,7 @@
 import { Permission, withAuth } from 'auth';
 import { Backend, ajaxService } from 'actions';
 import LayoutCms from 'components/layout/cms/LayoutCms';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import CommissionType from 'utils/vars/admin/CommissionType';
 import SkippitSettings from 'components/cms/SkippitSettings';
 import { useNotification } from 'components/general/Notification';
@@ -39,7 +39,7 @@ const SkippitSettingsPage = () => {
       }));
   }, []);
 
-  const onSubmit = useCallback(async (values: SkippitSettingsDef) => {
+  const onSubmit = async (values: SkippitSettingsDef) => {
     const valuesCopy = {
       ...values,
       // Convert float to cents amount
@@ -49,7 +49,7 @@ const SkippitSettingsPage = () => {
     };
     await ajaxService.put(Backend.ADMIN_SKIPPIT_SETTINGS, valuesCopy);
     enqueueNotification('Settings saved successfully.', { variant: 'success' });
-  }, [enqueueNotification]);
+  };
 
   return (
     <LayoutCms>

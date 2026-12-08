@@ -1,19 +1,21 @@
 import ScreenSize from 'utils/media-queries';
-import { useMemo, useState, useLayoutEffect } from 'react';
+import { useState, useLayoutEffect } from 'react';
+
+function getScreen(width) {
+  if (width === 0) return undefined;
+  if (width >= ScreenSize.desktopXLarge.width) return ScreenSize.desktopXLarge;
+  if (width >= ScreenSize.desktopLarge.width) return ScreenSize.desktopLarge;
+  if (width >= ScreenSize.desktop.width) return ScreenSize.desktop;
+  if (width >= ScreenSize.laptop.width) return ScreenSize.laptop;
+  if (width >= ScreenSize.tablet.width) return ScreenSize.tablet;
+  if (width >= ScreenSize.mobile.width) return ScreenSize.mobile;
+  return ScreenSize.mobileSmall;
+}
 
 export default function useWindowSize() {
   const [size, setSize] = useState([0, 0]);
 
-  const screen = useMemo(() => {
-    if (size[0] === 0) return undefined;
-    if (size[0] >= ScreenSize.desktopXLarge.width) return ScreenSize.desktopXLarge;
-    if (size[0] >= ScreenSize.desktopLarge.width) return ScreenSize.desktopLarge;
-    if (size[0] >= ScreenSize.desktop.width) return ScreenSize.desktop;
-    if (size[0] >= ScreenSize.laptop.width) return ScreenSize.laptop;
-    if (size[0] >= ScreenSize.tablet.width) return ScreenSize.tablet;
-    if (size[0] >= ScreenSize.mobile.width) return ScreenSize.mobile;
-    return ScreenSize.mobileSmall;
-  }, [size]);
+  const screen = getScreen(size[0]);
 
   useLayoutEffect(() => {
     function updateSize() {
@@ -32,5 +34,4 @@ export default function useWindowSize() {
     isTablet: !!screen?.check(ScreenSize.tablet),
     isDesktop: !!screen?.check(ScreenSize.laptop, ScreenSize.desktop, ScreenSize.desktopLarge, ScreenSize.desktopXLarge),
   };
-  // return size;
 }

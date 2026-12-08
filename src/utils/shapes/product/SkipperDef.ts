@@ -40,10 +40,7 @@ type SkipperDef = {
   tags: any[];
   licenceTypes: LicenceType[];
   qualifications?: SkipperQualificationDef[];
-  // company: CompanyDef;
-  // userPhoto: ImageDef;
   galleryPhotos: ImageDef[];
-  // idPhotos: ImageDef[];
   cv: FileDef;
   user: UserDef;
   completedTrips: number;

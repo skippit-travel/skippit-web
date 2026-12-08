@@ -2,7 +2,6 @@ import PropTypes from 'prop-types';
 import useI18n from 'i18n/useI18n';
 import Chip from '@mui/material/Chip';
 import Select from '@mui/material/Select';
-import { useMemo, useCallback } from 'react';
 import MenuItem from '@mui/material/MenuItem';
 import Checkbox from '@mui/material/Checkbox';
 import InputLabel from '@mui/material/InputLabel';
@@ -32,25 +31,22 @@ const SelectInput = ({
   className = '',
 }) => {
   const { t } = useI18n();
-  const isAllSelected = useMemo(() => options.length === value.length, [value, options]);
-  const optionsWithAll = useMemo(() => [{ [valueProp]: 'all', [labelProp]: t('options.all') }, ...options], [labelProp, valueProp, options, t]);
+  const isAllSelected = options.length === value.length;
+  const optionsWithAll = [{ [valueProp]: 'all', [labelProp]: t('options.all') }, ...options];
 
-  const onChangeWithAll = useCallback(
-    valuesSelected => {
-      const hasAllOption = !!valuesSelected.filter(value => value === 'all').length;
-      if (hasAllOption && !isAllSelected) {
-        onChange(
-          name,
-          options.map(option => option[valueProp])
-        );
-      } else if (hasAllOption && isAllSelected) {
-        onChange(name, []);
-      } else {
-        onChange(name, valuesSelected);
-      }
-    },
-    [name, valueProp, options, isAllSelected, onChange]
-  );
+  const onChangeWithAll = valuesSelected => {
+    const hasAllOption = !!valuesSelected.filter(value => value === 'all').length;
+    if (hasAllOption && !isAllSelected) {
+      onChange(
+        name,
+        options.map(option => option[valueProp])
+      );
+    } else if (hasAllOption && isAllSelected) {
+      onChange(name, []);
+    } else {
+      onChange(name, valuesSelected);
+    }
+  };
 
   return (
     <FormControl variant={variant} error={!!error} className={className} fullWidth>

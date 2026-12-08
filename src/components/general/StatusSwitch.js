@@ -29,7 +29,6 @@ const StatusSwitch = ({ status = Status.DRAFT, onChange, className = '', ...prop
       {
         (status === Status.ACTIVE || status === Status.HIDDEN) && (
           <Stack direction="row" spacing={1} alignItems="center">
-            {/*<Switch defaultChecked inputProps={{ 'aria-label': 'ant design' }} className={styles.switch} />*/}
             {
               status === Status.ACTIVE && (
                 <Typography>{t(`StatusSwitch.${Status.ACTIVE}`)}</Typography>

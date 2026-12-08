@@ -14,7 +14,6 @@ export default class AuthUtils {
 	static load = auth => {
 		if (!auth) return;
 
-		// Save in memory access_token and refresh_token
 		const accessDecoded = decodeJwt(auth.access_token);
 		const jwt = {
 			accessToken: auth.access_token,

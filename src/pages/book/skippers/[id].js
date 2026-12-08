@@ -10,7 +10,7 @@ import Link from 'components/general/link/Link';
 import useSkipperMeInfo from 'hooks/me/useSkipperMeInfo';
 import LayoutDefault from 'components/layout/LayoutDefault';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
-import { useMemo, useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { EventIcon, NavigateBeforeIcon } from 'components/general/icons';
 import OverviewOffer from 'components/public/book/overview/OverviewOffer';
 import BookSkipperSection from 'components/public/book/overview/BookSkipperSection';
@@ -20,10 +20,8 @@ import styles from 'pages/book/skippers/BookSkipperPage.module.css';
 const BookSkipperPage = () => {
   const { t } = useI18n();
   const router = useRouter();
-  const back = useMemo(() => {
-    const { id, ...query } = router.query;
-    return { pathname: `${ROUTES.PROFILES}/${id}`, query };
-  }, [router]);
+  const { id, ...backQuery } = router.query;
+  const back = { pathname: `${ROUTES.PROFILES}/${id}`, query: backQuery };
   const [overview, setOverview] = useState({});
   const [message, setMessage] = useState('');
 
@@ -48,7 +46,7 @@ const BookSkipperPage = () => {
     }
   }, [router.query]);
 
-  const onBook = useCallback(() => {
+  const onBook = () => {
     if (!router.query.id || !router.query.from || !router.query.to || !router.query.guests) {
       return;
     }
@@ -67,7 +65,7 @@ const BookSkipperPage = () => {
           query: { bookingId: res.data.bookingId },
         });
       });
-  }, [message, router]);
+  };
 
   return (
     <LayoutDefault>

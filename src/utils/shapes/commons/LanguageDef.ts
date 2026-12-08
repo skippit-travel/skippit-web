@@ -1,6 +1,6 @@
 import Status from 'utils/vars/commons/Status';
 
-export const EmptyLanguage: LanguageDef = {
+const EmptyLanguage: LanguageDef = {
   id: '',
   status: Status.ACTIVE,
   code: '',

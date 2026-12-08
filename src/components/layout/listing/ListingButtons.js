@@ -15,7 +15,6 @@ const ListingButtons = ({ isFirstStep = false, isLastStep = false, onSubmit, onS
         )}
       </div>
       <div className={styles.buttonsRight}>
-        {/*<Button onClick={onSaveExit}>{t('business.listing.profile.save.exit')}</Button>*/}
         {isLastStep === false && ( // we specifically want isLastStep to be false. if it's undefined, do not show button at all
           (<Button type="button" size="medium" color="primary" variant="contained" onClick={() => onSubmit({ navigation: 'next' })}>
             {t('business.listing.profile.next')}

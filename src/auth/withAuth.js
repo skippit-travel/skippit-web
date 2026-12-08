@@ -1,4 +1,4 @@
-import { useRef, useMemo, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import ROUTES from 'utils/vars/routes';
 import AuthUtils from 'auth/AuthUtils';
@@ -12,14 +12,10 @@ function withAuth(AuthComponent, permissions = []) {
     const redirecting = useRef(false);
     const { initialized, isAuthenticated, authorities } = useAuthenticated();
 
-    const isAuthorized = useMemo(() => !permissions?.length || AuthUtils.checkPermissions(authorities, permissions), [authorities]);
+    const isAuthorized = !permissions?.length || AuthUtils.checkPermissions(authorities, permissions);
 
     checkAndRefreshToken();
 
-    //
-    // Do no rush to redirect if not authorized to view component
-    // Wait for auth initialization before checks
-    //
     useEffect(() => {
       // We don't want to do the checks when user initiated the logout action
       if (AuthUtils.skipRedirect) return;
@@ -27,21 +23,16 @@ function withAuth(AuthComponent, permissions = []) {
       // If there is a pending refresh promise, just return
       if (AuthUtils.refreshPromise) return;
 
-      // If not logged in, redirect to login page
       if (initialized && !isAuthenticated && router.pathname !== ROUTES.AUTH_LOGIN) {
         redirecting.current = true;
         router.replace({ pathname: ROUTES.AUTH_LOGIN, query: { ...router.query, redirect: router.pathname } });
       }
-      // If logged in but doesn't have valid permissions, redirect to home page
       else if (initialized && !isAuthorized && router.pathname !== ROUTES.HOME) {
         redirecting.current = true;
         router.push({ pathname: ROUTES.HOME });
       }
     }, [initialized, isAuthenticated, isAuthorized, router]);
 
-    //
-    // Keep track of private paths
-    //
     useEffect(() => {
       AuthUtils.setPrivatePath(true);
       return () => {

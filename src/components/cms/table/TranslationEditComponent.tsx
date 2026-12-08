@@ -38,8 +38,6 @@ const TranslationEditComponent = (props: Readonly<GridRenderEditCellParams>) => 
     setIsOpen(false);
   };
 
-  console.log(data, row[field]);
-
   async function handleSubmit(prevState: TranslationDef, queryData: FormData): Promise<TranslationDef> {
     setIsOpen(false);
     const newState = getTranslationsFromForm(queryData);

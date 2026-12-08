@@ -3,7 +3,7 @@ import { useFormikContext } from 'formik';
 import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
 import { SelectField } from 'components/general/fields';
-import { useState, useCallback, ChangeEvent } from 'react';
+import { useState, ChangeEvent } from 'react';
 import CompanyDef from 'utils/shapes/general/CompanyDef';
 import { CountryDef } from 'utils/shapes/commons/LocationShapes';
 import Typography from 'components/general/typography/Typography';
@@ -42,14 +42,11 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   const dividerActive = selectActive && !formActive;
   const previewActive = selectedCompany.id && selectedCompany.status === Status.ACTIVE;
 
-  const onCompanySelect = useCallback(
-    (e: ChangeEvent<HTMLSelectElement>) => {
-      const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
-      setIsNew(false);
-      setFieldValue('company', selected.status === Status.ACTIVE ? { id: e.target.value } : { ...CompanyInitialValues, ...selected });
-    },
-    [companies, setFieldValue]
-  );
+  const onCompanySelect = (e: ChangeEvent<HTMLSelectElement>) => {
+    const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
+    setIsNew(false);
+    setFieldValue('company', selected.status === Status.ACTIVE ? { id: e.target.value } : { ...CompanyInitialValues, ...selected });
+  };
 
   if (!values.id || values.id === '') return null;
   return (

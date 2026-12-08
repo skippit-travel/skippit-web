@@ -1,7 +1,7 @@
 import { Formik } from 'formik';
 import useI18n from 'i18n/useI18n';
 import { useRouter } from 'next/router';
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import { Backend, ajaxService } from 'actions';
 import Button from 'components/general/button';
 import { withRedirectAuthenticated } from 'auth';
@@ -14,11 +14,11 @@ function ForgotPasswordChangePage() {
   const router = useRouter();
   const [success, setSuccess] = useState<string | undefined>(undefined);
 
-  const onSubmit = useCallback((values: any) => {
+  const onSubmit = (values: any) => {
     const { token } = router.query;
     ajaxService.put(Backend.AUTHENTICATION_FORGOT_PASSWORD, { token, ...values })
       .then(() => setSuccess(t('auth.forgot.change.success')));
-  }, [router.query, t]);
+  };
 
   return (
     <LayoutDefault>

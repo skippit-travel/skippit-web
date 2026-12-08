@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import useI18n from 'i18n/useI18n';
 import PropTypes from 'prop-types';
 import { useRouter } from 'next/router';
@@ -11,8 +10,6 @@ const _defaultGetHrefGenerator = (param, paths) => null;
 const _defaultGetTextGenerator = (param, query) => null;
 const _defaultGetDefaultTextGenerator = paths => `crumb.${paths.join('.')}`;
 
-// Pulled out the path part breakdown because it's
-// going to be used by both `asPath` and `pathname`
 const generatePathParts = pathStr => {
   return pathStr
     .split('?')[0]
@@ -31,33 +28,20 @@ const Breadcrumb = ({
   const { t } = useI18n();
   const router = useRouter();
 
-  const breadcrumbs = useMemo(() => {
-    const asPathNestedRoutes = generatePathParts(router.asPath).filter(path => !hideCrumbs.includes(path));
-    const pathnameNestedRoutes = generatePathParts(router.pathname).filter(path => !hideCrumbs.includes(path));
+  const asPathNestedRoutes = generatePathParts(router.asPath).filter(path => !hideCrumbs.includes(path));
+  const pathnameNestedRoutes = generatePathParts(router.pathname).filter(path => !hideCrumbs.includes(path));
 
-    const crumbs = asPathNestedRoutes.map((path, idx) => {
-      // Pull out and convert "[id]" into "id"
-      const param = pathnameNestedRoutes[idx].replace('[', '').replace(']', '');
-      return {
-        href: `/${asPathNestedRoutes.slice(0, idx + 1).join('/')}`,
-        label: getDefaultTextGenerator(asPathNestedRoutes.slice(0, idx + 1)),
-        hrefGenerator: getHrefGenerator(param, router.query),
-        textGenerator: getTextGenerator(param, router.query),
-      };
-    });
+  const crumbs = asPathNestedRoutes.map((path, idx) => {
+    const param = pathnameNestedRoutes[idx].replace('[', '').replace(']', '');
+    return {
+      href: `/${asPathNestedRoutes.slice(0, idx + 1).join('/')}`,
+      label: getDefaultTextGenerator(asPathNestedRoutes.slice(0, idx + 1)),
+      hrefGenerator: getHrefGenerator(param, router.query),
+      textGenerator: getTextGenerator(param, router.query),
+    };
+  });
 
-    return hideHomeCrumb ? crumbs : [homeCrumb, ...crumbs];
-  }, [
-    homeCrumb,
-    hideCrumbs,
-    hideHomeCrumb,
-    router.asPath,
-    router.pathname,
-    router.query,
-    getHrefGenerator,
-    getTextGenerator,
-    getDefaultTextGenerator,
-  ]);
+  const breadcrumbs = hideHomeCrumb ? crumbs : [homeCrumb, ...crumbs];
 
   return (
     <Breadcrumbs aria-label="breadcrumb" className={styles.breadcrumb}>

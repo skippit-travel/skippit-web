@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Lightbox from 'react-image-lightbox';
 import ScreenSize from 'utils/media-queries';
 import Masonry from 'components/general/Masonry';
-import { useEffect, useMemo, useReducer } from 'react';
+import { useEffect, useReducer } from 'react';
 import useWindowSize from 'hooks/general/useWindowSize';
 import { ImageDef } from 'utils/shapes/general/ImageShape';
 import 'react-image-lightbox/style.css';
@@ -33,7 +33,7 @@ type Props = {
 const Gallery = ({ images }: Props) => {
   const [{ index, isOpen }, dispatch] = useReducer(reducer, InitialState);
   const { width } = useWindowSize();
-  const columns = useMemo(() => (width >= ScreenSize.laptop.width ? 3 : 2), [width]);
+  const columns = (width >= ScreenSize.laptop.width ? 3 : 2);
   const open = (openIndex: number) => () => dispatch({ type: 'open', payload: { index: openIndex, isOpen: true } });
   const goTo = (gotoIndex: number) => () => dispatch({ type: 'index', payload: gotoIndex });
 

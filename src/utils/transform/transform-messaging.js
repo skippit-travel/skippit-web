@@ -8,8 +8,6 @@ export function transformConversation(conversation, meId) {
     id: conversation.id,
     booking: transformBooking(conversation.booking),
     updatedAt: conversation.updatedAt,
-    // participant1: transformUser(conversation.participant1),
-    // participant2: transformUser(conversation.participant2),
     participant: transformUser(meId !== conversation.participant1.id ? conversation.participant1 : conversation.participant2, false),
   };
 

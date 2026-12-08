@@ -4,7 +4,7 @@ import { Formik, Form } from 'formik';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import cloneDeep from 'lodash/cloneDeep';
-import { useState, useCallback } from 'react';
+import { useState } from 'react';
 import Status from 'utils/vars/commons/Status';
 import Button from 'components/general/button';
 import Link from 'components/general/link/Link';
@@ -14,12 +14,10 @@ import { TextField, SelectField } from 'components/general/fields';
 import { EmailTemplateFormDef, EmptyTranslation, getEmptyTemplate } from 'utils/shapes/cms/email-shapes';
 import styles from 'components/cms/email/EmailTemplateForm.module.scss';
 
-// AceEditor imports
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-html';
 import 'ace-builds/src-noconflict/theme-monokai';
 import 'ace-builds/src-noconflict/ext-language_tools';
-// End AceEditor imports
 
 function validate(values: EmailTemplateFormDef) {
   const errors: any = {};
@@ -54,7 +52,7 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
   const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
   const [addOpen, setAddOpen] = useState(false);
 
-  const deleteLang = useCallback((values: EmailTemplateFormDef, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
+  const deleteLang = (values: EmailTemplateFormDef, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
     const isLast = Object.keys(values?.translations ?? {}).length === 1;
     if (isLast) {
       setFieldValue('translations.en', EmptyTranslation);
@@ -65,12 +63,12 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
       setFieldValue('translations', translationsClone);
       setTab(Object.keys(values?.translations).filter(key => tab !== key)[0]);
     }
-  }, [tab]);
+  };
 
-  const addLang = useCallback((locale: any, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
+  const addLang = (locale: any, setFieldValue: (field: string, value: any, shouldValidate?: boolean) => void) => () => {
     setAddOpen(false);
     setFieldValue(`translations.${locale}`, EmptyTranslation);
-  }, []);
+  };
 
   return (
     <Formik
@@ -156,7 +154,6 @@ const EmailTemplateForm = ({ locales, template, onSubmit }: Props) => {
                 name={`translations.${tab}.subject`}
                 label="Subject"
                 required
-                // className="field"
                 className={`${styles.subjectField} ${styles.field}`}
               />
               <span>Body</span>

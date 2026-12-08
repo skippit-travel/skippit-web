@@ -1,4 +1,3 @@
-import { useCallback } from 'react';
 import { AxiosResponse } from 'axios';
 import { Backend, ajaxService } from 'actions';
 import { extractExif } from 'utils/media-utils';
@@ -16,7 +15,7 @@ type ReturnProps = {
 };
 
 export default function useUpload(): ReturnProps {
-  const onUpload = useCallback(({ owner, uploadType, files }: UploadProps) => {
+  const onUpload = ({ owner, uploadType, files }: UploadProps) => {
     return files.map(async file => {
       const exif: any = await extractExif(file);
       const formData = new FormData();
@@ -31,11 +30,11 @@ export default function useUpload(): ReturnProps {
       };
       return await ajaxService.post(Backend.MEDIA, formData, config);
     });
-  }, []);
+  };
 
-  const onDelete = useCallback((id: number) => {
+  const onDelete = (id: number) => {
     return ajaxService.delete(Backend.MEDIA, id);
-  }, []);
+  };
 
   return {
     onUpload,

@@ -37,7 +37,6 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
             <Form>
               <SelectField
                 name="accountTypes"
-                // label={t(newsletter.launch.business.form.types)}
                 label={t('newsletter.launch.business.form.types.placeholder')}
                 options={AccountTypeBusinessOptions.map(option => ({ ...option, label: t(option.label) }))}
                 labelProp="label"
@@ -49,7 +48,6 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
                 type="email"
                 name="email"
                 label={t('newsletter.launch.business.form.email')}
-                // placeholder={t(newsletter.launch.business.form.email)}
                 variant="outlined"
                 className={styles.field}
               />
@@ -59,7 +57,6 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', chil
                 color="primary"
                 size="large"
                 fullWidth
-                // disabled={isSubmitting}
               >
                 {t('newsletter.launch.business.form.submit')}
               </Button>

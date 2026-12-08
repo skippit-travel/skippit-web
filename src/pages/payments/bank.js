@@ -1,9 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
-// import braintreeClient from 'braintree-web/client';
-// import hostedFields from 'braintree-web/hosted-fields';
-// import DropIn from 'braintree-web-drop-in-react';
 import { Backend, ajaxService } from 'actions';
 import ROUTES from 'utils/vars/routes';
 import Button from 'components/general/button';
@@ -21,9 +18,8 @@ const BankPage = () => {
     ajaxService.get(Backend.BRAINTREE_CLIENT_TOKEN).then(res => setClientToken(res.data));
   }, [setClientToken]);
 
-  const onBuy = useCallback(() => {
+  const onBuy = () => {
     if (instance) {
-      // Send the nonce to your server
       instance.requestPaymentMethod()
         .then(({ nonce }) => {
           const { bookingId, requireApproval } = router.query;
@@ -41,7 +37,7 @@ const BankPage = () => {
             .catch(err => alert('Error bitch!!'));
         });
     }
-  }, [instance, router]);
+  };
 
   if (!clientToken) return null;
   return (

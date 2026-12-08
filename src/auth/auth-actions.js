@@ -3,13 +3,9 @@ import Globals from 'utils/Globals';
 import { ajaxService, Backend } from 'actions';
 import backendClient from 'actions/backend-client';
 
-//
-// Refresh Token
-//
 // One refresh runs at a time; concurrent callers share its promise. It resolves with the new
 // access token, or null when no new token was obtained. A logout while it is in flight
 // makes the result stale: it is discarded instead of restoring the session.
-//
 export function refreshToken(shouldLoadId = true) {
   if (AuthUtils.refreshPromise) return AuthUtils.refreshPromise;
 
@@ -47,10 +43,8 @@ export function refreshToken(shouldLoadId = true) {
 }
 
 export async function checkAndRefreshToken() {
-  // If there is no access token return;
   if (!AuthUtils.service?.accessToken) return null;
 
-  // If access_token is not expired, just return it
   if (!AuthUtils.isTokenExpired()) return AuthUtils.service.accessToken;
 
   return refreshToken(false);
@@ -67,9 +61,6 @@ export async function getAccessToken() {
   return checkAndRefreshToken();
 }
 
-//
-// Social Authentication
-//
 export function facebookLogin(data, context = 'login') {
   return ajaxService.post(Backend.AUTHENTICATION_FACEBOOK, data, { params: context });
 }
