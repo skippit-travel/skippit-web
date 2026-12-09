@@ -127,6 +127,23 @@ No feature waits on a timer the run must shorten:
   admin-approved, bookable every day of the window at 150 EUR (`--from --to --amount` change
   it). About 1.5 s fresh, 0.2 s when it exists. `skipper.sh delete verify-<feature>` marks the
   listing DELETED (cleanup).
+- `booking.sh create verify-<feature> [--offset N] [--message text] [--client email]` adds a
+  one-night booking request to that prefix's skipper listing (made if missing) with its first
+  chat message, and prints the booking and conversation ids, both emails and the dates.
+- `chat-history.sh <conversation id> <count> <prefix>` inserts valid older messages.
+- `yacht.sh create verify-<feature> [--images N] [--location]` prints a bookable yacht of the
+  run's own (200 EUR a day, 2027-06-05 to 2027-06-25); `yacht.sh delete` removes it unless a
+  booking references it.
+- `wizard-draft.sh create verify-<feature>` prints a DRAFT skipper listing filled up to the
+  identity card; `delete` marks it DELETED.
+- `pick-dates.sh <trigger regex> <from> <to>` picks a range in a product page's date picker.
+- `trips-settings.sh seasons` and `trips-settings.sh skip-payment true|false` set the platform
+  settings (declare `# shares: platform-settings`).
+- `png.sh <name> <rrggbb>` prints the path of a 64x64 PNG for uploads.
+- `origin-probe.sh <value|--unset>...` starts the run's frontend image once per
+  `SKIPPIT_PUBLIC_API_URL` value and prints whether the server accepts it.
+- `admin-grid.js` holds DataGrid helpers for `run-code`:
+  `lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")`, then `pw.sh run-code "async page => { $lib ... }"`.
 - `pw.sh run-code "async page => { ... }"` drives the feature's browser session; `pw.sh open
   <url>` starts it (`signin.sh` already does).
 
@@ -161,6 +178,66 @@ No feature waits on a timer the run must shorten:
   not from a fixed origin.
 - A signed-out visit to a page wrapped in `withAuth` redirects to `/auth/login`; wait for the
   signed-in header before the first check.
+- Account emails are at most 50 characters: registration accepts a longer one, but
+  `POST /authentication/token` then answers 400 "size must be between 1 and 50". `skipper.sh`
+  and `booking.sh` derive `<prefix>-owner@`, `-company@` and `-client@example.com`, so keep a
+  prefix under 31 characters: a short feature slug plus `${EPOCHSECONDS: -5}`.
+- Accounts cannot be deleted. Creating a skipper listing (any "Become a skipper" button) gives
+  the account `role.business` for good, even after the listing is DELETED, and a profile photo
+  belongs to the account. A feature that needs a traveller, an empty company list or no photo
+  makes a fresh account per drive (epoch suffix).
+- Global rows that features change carry a `# shares:` group: `platform-settings` (admin
+  settings: high season, commission, `skipPayment`), `nausys` (the sync and the stub yacht's
+  dates; `yacht.sh` yachts are source MMK so the sync leaves them alone), `email-templates`,
+  `social-stub` (the Google, Facebook and X stubs each return one fixed profile).
+- `skp_newsletter.email` is unique (409): use your own `verify-<feature>-N@example.com` and
+  remove it with `DELETE /api/newsletter?token=` (token from `db.sh`).
+- Conversations exist only with a booking (`booking.sh create`); a conversation without one,
+  or a message posted through `POST /api/conversations/<id>/messages` (stored without a
+  sender), crashes `/messages/<id>`. Seed history with `chat-history.sh`, send live messages
+  from a second browser session.
+- Admin deletes are soft: the row stays listed with status DELETED, and deleting an unknown id
+  answers 200 (fail it with `page.route`). Empty-body POSTs to tags, area groups, languages
+  and qualifications create blank rows.
+- `.cache/run-id` names the main copy. A feature marked `# alone` runs on lane 1
+  (`VERIFY_RUN_ID=<run id>-l1`), so its rows live in that copy's database.
+- Every page shows a loading overlay (`[class*=loading_loading]`) that swallows clicks until
+  the first data arrives: wait for it to detach after `goto`. Forms and the sign-up modal
+  ignore clicks until hydrated, and the first click on a social button is lost: retry the
+  click with the request wait registered before it.
+- In a signed-in session, wait for the "Open account menu" button after every `goto` before
+  the next one: leaving early aborts the refresh after the backend rotated the token, and the
+  session is signed out. Wizard pages (`/listing/crew/<id>/...`) have no account menu: sign in
+  at `/settings`, then `page.goto` the wizard.
+- `pw.sh open <url>` after `signin.sh` starts a fresh signed-out browser: move with
+  `page.goto` inside `run-code`. A recipe that never signs in starts with
+  `pw.sh open "$WEB/legal/cookies"`.
+- A Formik field's accessible name gains its error text once invalid: locate inputs by
+  `input[name="<field>"]`.
+- The phone field (react-phone-input-2) ignores `page.fill` or doubles the dial code: click
+  it, press End (and Backspace to clear), then `pressSequentially` with a 40 ms delay.
+- Date pickers: day buttons are named like "Sunday, January 10th, 2027" (`exact: true`);
+  build them with `LC_ALL=C date`. The browser runs in Europe/Athens, where every picked date
+  is stored one day early (a product defect). Format money in `jq` or under `LC_ALL=C`:
+  `printf %.2f` follows the decimal-comma locale.
+- File uploads: use `setInputFiles(path)` on the file input (`png.sh` makes fixtures);
+  `waitForEvent('filechooser')` leaves a pending chooser that breaks every later call.
+- The Braintree stub's checkout reply makes the backend answer 500 after it stores the
+  payment, and the Drop-in never gets an instance: see `features/trips-pay-bank.sh` for the
+  route and the fake instance.
+- The Facebook button appears only after `window.FB` loads: fulfil
+  `**/connect.facebook.net/**` with a fake SDK before `goto` (see
+  `features/auth-social-signin.sh`).
+- Admin DataGrid: `bin/admin-grid.js` has row, field and dialog helpers. Rows in edit mode
+  match `[role=row][data-id="<id>"]`, not text; the sorted header reads "ID Sort"; columns
+  are virtualized, so widen the viewport to 2400 px to reach the Nausys mapping column.
+- Photo lightboxes (react-image-lightbox): buttons have no accessible name
+  (`.ril-close`, `.ril-next-button`, `.ril-prev-button`), and a click within 300 ms of
+  opening or moving is ignored: retry until `.ril-image-current` changes.
+- `page.clock`: tokens carry real backend time, so a large jump leaves every new token
+  expired; SWR dedupes a key for 2 s, so `fastForward('00:10')` before expecting a request.
+- Phone width hides the search filter form (`display: none`): wait for the options as
+  attached, and restore the viewport in `finally`.
 - Playwright CLI:
   - After a click that navigates, wait for the new URL or state before the next check.
   - After `goto` or `reload`, wait for an element only the client renders before the first
@@ -170,10 +247,12 @@ No feature waits on a timer the run must shorten:
   - A role name matches as a substring unless `exact: true`: "Name" also matches
     "First name"; scope to the row (`getByRole('heading', { name: 'Name', exact: true })`).
   - The `run-code` function runs in a bare sandbox. Node and browser globals such as `URL`,
-    `require` and `console` are not there, so parse URLs and log inside `page.evaluate`, or
+    `require`, `console`, `Buffer` and `setTimeout` are not there, so parse URLs and log inside `page.evaluate`, or
     return the value.
-  - State set in one `run-code` call, such as a route or a variable, is gone in the next.
-    Keep it on `window` inside the page.
+  - A variable set in one `run-code` call is gone in the next.
+    Keep it on `window` inside the page. A `page.route` does outlive the call: unroute in
+    `finally`, and give a fulfilled cross-origin answer `access-control-allow-origin` and
+    `access-control-allow-credentials`.
   - `page.clock.pauseAt` left active when a `run-code` call ends makes every later call hang.
     Pause, act and resume inside one call
     (`try { ... } finally { await page.clock.resume() }`), or keep the clock running and move
