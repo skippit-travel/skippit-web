@@ -1,5 +1,6 @@
 import { MapPin } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
+import FactList from 'components/general/fact-list';
 import { format } from 'utils/date';
 import Product from 'utils/vars/product';
 import { OfferDef } from 'utils/shapes/offer-shape';
@@ -32,17 +33,6 @@ const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']
       </li>
     ))}
   </ul>
-);
-
-const FactList = ({ facts }: { facts: { label: string; value?: string | number }[] }) => (
-  <dl className="m-0 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-    {facts.filter(fact => fact.value).map(fact => (
-      <div key={fact.label}>
-        <dt className="text-sm text-muted">{fact.label}</dt>
-        <dd className="m-0 mt-0.5 text-base font-medium text-ink">{fact.value}</dd>
-      </div>
-    ))}
-  </dl>
 );
 
 const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props) => {

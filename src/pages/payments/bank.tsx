@@ -2,64 +2,62 @@ import useSWR from 'swr';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
+import { Lock } from 'lucide-react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
+import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
-import Button from '@mui/material/Button';
+import Alert from 'components/general/alert';
 import LayoutDefault from 'components/layout/layout-default';
+import LayoutTitle from 'components/layout/layout-title';
 
 type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }> };
 
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
 const BankPage = () => {
+  const { t } = useI18n();
   const router = useRouter();
-  const { data: clientToken } = useSWR<string>(paths.braintreeClientToken);
+  const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
+  const [failed, setFailed] = useState(false);
 
   const onBuy = () => {
-    if (instance) {
-      instance.requestPaymentMethod()
-        .then(({ nonce }) => {
-          const { bookingId, requireApproval } = router.query;
-          api.post(paths.braintreeCheckout, {}, {
-            params: {
-              bookingId,
-              nonce,
-              settle: !requireApproval || requireApproval === 'false',
-            },
-          })
-            .then(() => router.push({
-              pathname: ROUTES.BOOK_SUCCESS,
-              query: router.query,
-            }))
-            .catch(() => alert('Error bitch!!'));
-        });
-    }
+    if (!instance) return;
+    setFailed(false);
+    instance.requestPaymentMethod().then(({ nonce }) => {
+      const { bookingId, requireApproval } = router.query;
+      api
+        .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
+        .then(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }))
+        .catch(() => setFailed(true));
+    });
   };
 
-  if (!clientToken) return null;
   return (
     <LayoutDefault>
-      <DropIn
-        options={{
-          authorization: clientToken,
-          card: {
-            cardholderName: {
-              required: true,
-            },
-          },
-        }}
-        onInstance={inst => setInstance(inst)}
-      />
-      <Button
-        type="button"
-        color="primary"
-        variant="contained"
-        onClick={onBuy}
-      >
-        Pay now
-      </Button>
+      <div className="mx-auto w-full max-w-lg">
+        <LayoutTitle title={t('BankPage.title')} />
+        {tokenError && <Alert tone="error">{t('BankPage.unavailable')}</Alert>}
+        {clientToken && (
+          <>
+            <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } } }} onInstance={inst => setInstance(inst)} />
+            {failed && <Alert tone="error">{t('BankPage.failed')}</Alert>}
+            <button
+              type="button"
+              onClick={onBuy}
+              disabled={!instance}
+              className="mt-6 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+            >
+              {t('BankPage.pay')}
+            </button>
+            <p className="m-0 mt-4 flex items-center justify-center gap-1.5 text-sm text-muted">
+              <Lock className="size-3.5" aria-hidden />
+              {t('BankPage.secure')}
+            </p>
+          </>
+        )}
+      </div>
     </LayoutDefault>
   );
 };

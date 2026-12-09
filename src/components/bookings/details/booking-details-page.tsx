@@ -1,15 +1,18 @@
-import { useIdToken } from 'auth/auth-store';
-import type BookingDef from 'utils/shapes/booking-def';
 import useSWR from 'swr';
 import { useParams } from 'next/navigation';
+import useI18n from 'i18n/use-i18n';
+import { useIdToken } from 'auth/auth-store';
+import ROUTES from 'utils/vars/routes';
+import type BookingDef from 'utils/shapes/booking-def';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
-import BookingDetailsSide from 'components/bookings/details/booking-details-side';
+import BookingBadges from 'components/bookings/booking-badges';
+import OverviewOffer from 'components/public/book/overview/overview-offer';
 import BookingDetailsContent from 'components/bookings/details/booking-details-content';
-import styles from 'components/bookings/details/booking-details-page.module.scss';
 
 type Props = { path: (id: string) => string };
 
 const BookingDetailsPage = ({ path }: Props) => {
+  const { t } = useI18n();
   const params = useParams();
   const { id: me } = useIdToken();
   const { data } = useSWR<BookingDef>(typeof params?.id === 'string' ? path(params.id) : null);
@@ -17,28 +20,26 @@ const BookingDetailsPage = ({ path }: Props) => {
 
   if (!booking) return null;
   const productUser = 'user' in booking.product ? booking.product.user : undefined;
-  const detailsUser =
-    me === productUser?.id
-      ? { name: booking.user.name ?? '', photo: booking.user.photo, isClient: true }
-      : { name: booking.product.name, photo: productUser?.photo, isClient: false };
+  const isClient = me === productUser?.id;
+  const counterpart = isClient
+    ? { name: booking.user.name ?? '', photo: booking.user.photo, role: t('BookingDetailsContent.client'), isClient }
+    : { name: booking.product.name, photo: productUser?.photo, role: t(productUser ? 'ProductSummary.skipper' : 'ProductSummary.yacht'), isClient };
+  const productHref = `${'user' in booking.product ? ROUTES.PROFILES : ROUTES.YACHTS}/${booking.product.id}`;
 
   return (
-    <div className={styles.container}>
-      <aside>
-        <BookingDetailsSide product={booking.product} booking={booking} />
-      </aside>
-      <div className={styles.content}>
-        <BookingDetailsContent
-          user={detailsUser}
-          conversationId={booking.conversation?.id}
-          bookingDate={booking.from}
-          isHighSeason={booking.isHighSeason}
-          cancellation={booking.cancellation}
-        />
+    <>
+      <div className="mb-8 flex flex-col gap-3">
+        <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h1>
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
       </div>
-    </div>
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
+        <BookingDetailsContent booking={booking} counterpart={counterpart} />
+        <aside className="max-lg:order-first lg:sticky lg:top-6">
+          <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
+        </aside>
+      </div>
+    </>
   );
 };
-
 
 export default BookingDetailsPage;

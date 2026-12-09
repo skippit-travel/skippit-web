@@ -6,7 +6,7 @@ import Product from 'utils/vars/product';
 import { format } from 'utils/date';
 import Typography from '@mui/material/Typography';
 import BusinessBookingActions from 'components/messaging/business-booking-actions';
-import BusinessProfileTeaser from 'components/public/product/crew/business-profile-teaser';
+import ProductSummary from 'components/public/product/product-summary';
 import OfferBreakdown from 'components/public/book/offer-breakdown';
 import styles from 'components/messaging/booking-details.module.scss';
 
@@ -28,14 +28,7 @@ const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, 
       <Typography variant="h3" className={styles.title}>
         {t('BookingDetails.title')}
       </Typography>
-      {Product.SKIPPER === product.type && (
-        <BusinessProfileTeaser
-          account={product}
-          target="_blank"
-          href={`${ROUTES.PROFILES}/${product.id}`}
-          size="smallBelowDesktopXLarge"
-        />
-      )}
+      {Product.SKIPPER === product.type && <ProductSummary product={product} href={`${ROUTES.PROFILES}/${product.id}`} />}
       <Divider className={styles.divider} />
       <div className={styles.detailItem}>
         <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>

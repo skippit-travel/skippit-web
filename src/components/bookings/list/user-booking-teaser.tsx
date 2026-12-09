@@ -1,42 +1,37 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
-import routes from 'utils/vars/routes';
-import Link from 'next/link';
+import ROUTES from 'utils/vars/routes';
+import type BookingDef from 'utils/shapes/booking-def';
+import { getProductThumbnail } from 'utils/media-utils';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import BookingTeaserColumn from 'components/bookings/list/booking-teaser-column';
-import BookingTeaserStatus from 'components/bookings/list/booking-teaser-status';
-import BookingTeaserContainer from 'components/bookings/list/booking-teaser-container';
-import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
+import BookingBadges from 'components/bookings/booking-badges';
 
-type Props = {
-  id: number;
-  productName: string;
-  guests: number;
-  amount: number;
-  from: string;
-  to: string;
-  bookStatus: string;
-  paymentStatus: string;
-};
-
-const UserBookingTeaser = ({ id, productName, guests, amount, from, to, bookStatus, paymentStatus }: Props) => {
+const UserBookingTeaser = ({ booking }: { booking: BookingDef }) => {
   const { t } = useI18n();
+  const dates = `${format(new Date(booking.from), 'd MMM')} – ${format(new Date(booking.to), 'd MMM yyyy')}`;
   return (
-    <BookingTeaserContainer>
-      <BookingTeaserColumn area="id">
-        <Link href={`${routes.TRIPS}/${id}`}>#{id}</Link>
-      </BookingTeaserColumn>
-      <BookingTeaserColumn area="productName">{productName}</BookingTeaserColumn>
-      <BookingTeaserColumn area="guests">{t('BusinessBookingTeaser.guests', { smart_count: guests })}</BookingTeaserColumn>
-      <BookingTeaserColumn area="amount">{formatCurrency(amount)}</BookingTeaserColumn>
-      <BookingTeaserColumn area="dates">{`${format(new Date(from), 'dd MMMM')} - ${format(new Date(to), 'dd MMMM')}`}</BookingTeaserColumn>
-      <BookingTeaserStatus status={getClassForBookingStatus(bookStatus)} isMarginLeft>
-        {t(bookStatus)}
-      </BookingTeaserStatus>
-      <BookingTeaserStatus status={getClassForPaymentStatus(paymentStatus)}>{t(paymentStatus)}</BookingTeaserStatus>
-    </BookingTeaserContainer>
+    <Link
+      href={`${ROUTES.TRIPS}/${booking.id}`}
+      className="flex items-center gap-4 rounded-panel border border-line p-4 text-body no-underline transition-colors hover:border-ink sm:gap-5"
+    >
+      <span className="relative size-16 shrink-0 overflow-hidden rounded-control bg-tint sm:size-20">
+        <Image src={getProductThumbnail(booking.product)} alt="" fill sizes="80px" className="object-cover" />
+      </span>
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5">
+        <span className="truncate font-display text-lg font-semibold tracking-tight text-ink">{booking.product.name}</span>
+        <span className="text-sm text-muted">
+          {[dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 })].join(' · ')}
+        </span>
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
+      </span>
+      <span className="shrink-0 self-start text-right">
+        <span className="block font-semibold text-ink">{formatCurrency((booking.offer.total ?? 0) / 100)}</span>
+        <span className="block text-xs text-muted">#{booking.id}</span>
+      </span>
+    </Link>
   );
 };
-
 
 export default UserBookingTeaser;

@@ -1,88 +1,65 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
-import Button from '@mui/material/Button';
-import Link from 'next/link';
-import Divider from 'components/general/divider';
+import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
-import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
-import UserImageOrInitial from 'components/general/user-image-or-initial';
-import styles from 'components/bookings/details/booking-details-content.module.scss';
+import FactList from 'components/general/fact-list';
+import ProductMain from 'components/public/product/product-main';
+import ProductSection from 'components/public/product/product-section';
+import CancellationPolicy from 'components/bookings/cancellation-policy';
 
 type Props = {
-  user: { name: string; photo?: ImageUrls; isClient?: boolean };
-  conversationId?: number;
-  bookingDate: string;
-  isHighSeason?: boolean;
-  cancellation?: { fullRefundDate: string; partialRefundDate: string };
+  booking: BookingDef;
+  counterpart: { name: string; photo?: ImageUrls; role: string; isClient: boolean };
 };
 
-const BookingDetailsContent = ({ user, conversationId, bookingDate, isHighSeason, cancellation }: Props) => {
+const BookingDetailsContent = ({ booking, counterpart }: Props) => {
   const { t } = useI18n();
-  const fullRefundDate = cancellation ? format(new Date(cancellation.fullRefundDate), 'MMMM dd') : null;
-  const partialRefundDate = cancellation ? format(new Date(cancellation.partialRefundDate), 'MMMM dd') : null;
-  const messageHref = `${user.isClient ? ROUTES.BUSINESS_MESSAGES : ROUTES.MESSAGES}/${conversationId}`;
+  const formatDay = (date?: string) => (date ? format(new Date(date), 'EEE, d MMM yyyy') : undefined);
+  const messageHref = `${counterpart.isClient ? ROUTES.BUSINESS_MESSAGES : ROUTES.MESSAGES}/${booking.conversation?.id}`;
   return (
-    <div className={styles.container}>
-      <div className={styles.user}>
-        <UserImageOrInitial
-          name={user.name}
-          photo={user.photo}
-          size="large"
-        />
-        <div className={styles.userDetails}>
-          <span className={styles.name}>{user.name}</span>
-          <span className={styles.type}>{t(`BookingDetailsContent.${user.isClient ? 'client' : 'skipper'}`)}</span>
+    <ProductMain>
+      <ProductSection>
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tint font-display text-xl font-semibold text-ink">
+            {counterpart.photo ? <Image src={counterpart.photo.thumbnail} alt="" fill sizes="56px" className="object-cover" /> : counterpart.name.slice(0, 1)}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-xl font-semibold tracking-tight text-ink">{counterpart.name}</span>
+            <span className="block text-sm text-muted">{counterpart.role}</span>
+          </span>
+          {booking.conversation && (
+            <Link
+              href={messageHref}
+              className="inline-flex h-11 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink no-underline hover:border-ink"
+            >
+              <MessageCircle className="size-4" aria-hidden />
+              {t('BookingDetailsContent.message')}
+            </Link>
+          )}
         </div>
-        {
-          conversationId && (
-            <div className={styles.actions}>
-              <Button href={messageHref} variant="outlined" className={styles.message}>Message</Button>
-            </div>
-          )
-        }
-      </div>
-
-      <Divider className={styles.divider}/>
-
-      <Link href="javascript:void(0);" className={styles.invoice}>
-        <PictureAsPdfIcon/>
-        <span>{t('BookingDetailsContent.invoice')}</span>
-      </Link>
-
-      <Divider className={styles.divider}/>
-
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetailsContent.booking.date')}</span>
-        <span className={styles.detailItemValue}>{`${format(new Date(bookingDate), 'dd MMMM yyyy')}`}</span>
-      </div>
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetailsContent.total.paid')}</span>
-        <span className={styles.detailItemValue}>Yes</span>
-      </div>
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetailsContent.payment.date')}</span>
-        <span className={styles.detailItemValue}>{`${format(new Date(bookingDate), 'dd MMMM yyyy HH:mm')}`}</span>
-      </div>
-
-      {
-        !!cancellation && (
-          <>
-            <Divider className={styles.divider}/>
-
-            <div className={styles.detailItem}>
-              <span className={styles.detailItemLabel}>{t('BookingDetailsContent.cancellation')}</span>
-              <span className={styles.detailItemValue}>{t(`BookingDetailsContent.season.${isHighSeason ? 'high' : 'low'}`)}</span>
-            </div>
-            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.full', {date: fullRefundDate})}</div>
-            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.partial', {dateAfter: fullRefundDate, dateBefore: partialRefundDate})}</div>
-            <div className={styles.cancellationItem}>{t('BookingDetailsContent.refund.no', {date: partialRefundDate})}</div>
-          </>
-        )
-      }
-    </div>
+      </ProductSection>
+      <ProductSection title={t('BookRequest.details.title')}>
+        <FactList
+          facts={[
+            { label: t('BookRequest.details.checkIn'), value: formatDay(booking.from) },
+            { label: t('BookRequest.details.checkOut'), value: formatDay(booking.to) },
+            { label: t('BookRequest.details.guests'), value: booking.guests },
+            { label: t('BookingDetailsContent.booking.date'), value: formatDay(booking.insertedAt) },
+          ]}
+        />
+      </ProductSection>
+      {booking.cancellation && (
+        <ProductSection title={t('BookRequest.cancellation.title')}>
+          <p className="m-0 mb-3 text-sm text-muted">{t(`BookingDetailsContent.season.${booking.isHighSeason ? 'high' : 'low'}`)}</p>
+          <CancellationPolicy cancellation={booking.cancellation} />
+        </ProductSection>
+      )}
+    </ProductMain>
   );
 };
-
 
 export default BookingDetailsContent;
