@@ -40,7 +40,6 @@ const LaunchNewsletterFormClient = ({ validate, onSubmit, className = '', childr
                 type="email"
                 name="email"
                 label={t('newsletter.launch.client.form.email')}
-                variant="outlined"
                 className={styles.field}
               />
               <Button

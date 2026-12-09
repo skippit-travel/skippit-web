@@ -1,16 +1,17 @@
 import type { GetServerSideProps } from 'next';
+import useI18n from 'i18n/use-i18n';
 import type { SocialContext } from 'auth/auth-actions';
-import LayoutDefault from 'components/layout/layout-default';
+import AuthContainer from 'components/auth/auth-container';
 import useSocialLanding from 'hooks/auth/use-social-landing';
 import type { SocialProvider } from 'components/auth/social/social-attempts';
 
 const PROVIDER_NAMES: Record<SocialProvider, string> = { google: 'Google', twitter: 'Twitter' };
-const CONTEXT_ACTIONS: Record<SocialContext, string> = { login: 'login with', link: 'connect with' };
+const CONTEXT_MESSAGES: Record<SocialContext, string> = { login: 'auth.social.failed.login', link: 'auth.social.failed.link' };
 
 type Props = { provider: SocialProvider; context: SocialContext };
 
 const isProvider = (value: unknown): value is SocialProvider => typeof value === 'string' && Object.hasOwn(PROVIDER_NAMES, value);
-const isContext = (value: unknown): value is SocialContext => typeof value === 'string' && Object.hasOwn(CONTEXT_ACTIONS, value);
+const isContext = (value: unknown): value is SocialContext => typeof value === 'string' && Object.hasOwn(CONTEXT_MESSAGES, value);
 
 export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) => {
   const provider = params?.provider;
@@ -20,16 +21,11 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ params }) 
 };
 
 const SocialLandingPage = ({ provider, context }: Props) => {
+  const { t } = useI18n();
   const failed = useSocialLanding(provider, context);
 
-  if (failed) {
-    return (
-      <LayoutDefault>
-        <div>{`An error occurred while trying to ${CONTEXT_ACTIONS[context]} ${PROVIDER_NAMES[provider]}.`}</div>
-      </LayoutDefault>
-    );
-  }
-  return null;
+  if (!failed) return null;
+  return <AuthContainer title={t('auth.social.failed.title')} subtitle={t(CONTEXT_MESSAGES[context], { provider: PROVIDER_NAMES[provider] })} />;
 };
 
 export default SocialLandingPage;

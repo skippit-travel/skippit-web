@@ -28,13 +28,11 @@ const CrewListingPersonalDetails = ({ languagesOptions }: Props) => {
           <TextField
             name="firstName"
             placeholder={t('listing.crew.personal.first.name')}
-            variant="outlined"
             className={styles.textField}
           />
           <TextField
             name="lastName"
             placeholder={t('listing.crew.personal.last.name')}
-            variant="outlined"
             className={styles.textField}
           />
         </div>

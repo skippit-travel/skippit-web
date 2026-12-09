@@ -1,10 +1,11 @@
+import useI18n from 'i18n/use-i18n';
 import useLoadFacebook from 'hooks/auth/use-load-facebook';
-import Image from 'next/image';
-import styles from 'components/auth/social/social-components.module.scss';
+import SocialButton from 'components/auth/social/social-button';
 
 type Props = { scope: string; onSuccess: (accessToken: string) => void };
 
 const SocialButtonFacebook = ({ scope, onSuccess }: Props) => {
+  const { t } = useI18n();
   const facebook = useLoadFacebook();
 
   function onClick() {
@@ -21,13 +22,7 @@ const SocialButtonFacebook = ({ scope, onSuccess }: Props) => {
   }
 
   if (!facebook) return null;
-  return (
-    <button onClick={onClick} className={styles.socialButton}>
-      <Image width={25} height={25} src="/img/facebook.svg" alt="facebook" className={styles.socialIcon} />
-      <div className={styles.socialText}>Continue with Facebook</div>
-    </button>
-  );
+  return <SocialButton icon="/img/facebook.svg" label={t('auth.social.facebook')} onClick={onClick} />;
 };
-
 
 export default SocialButtonFacebook;
