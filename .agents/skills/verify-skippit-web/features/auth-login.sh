@@ -9,7 +9,7 @@
 # expects: an empty password is refused with "Enter your password" and nothing is sent (login.tsx: validate) -> Refuse missing password
 # expects: wrong credentials (403) show "Wrong email or password" in an alert and keep the form (login.tsx: onSubmit; auth-components.tsx: AuthErrors) -> Refuse wrong password
 # expects: a 400 answer shows the same "Wrong email or password" message (login.tsx: onSubmit) -> Show other failures
-# expects: any other refusal status shows the text of its auth.login.<status> key (login.tsx: onSubmit) -> Show other failures
+# expects: any other refusal status shows a readable message, never its raw auth.login.<status> key (login.tsx: onSubmit) -> Show readable server errors
 # expects: a request that gets no response shows no message and leaves the form usable (login.tsx: onSubmit) -> Show other failures
 # expects: the log-in button is disabled while the request is running (auth-components.tsx: AuthSubmitButton; login.tsx: LoginPage) -> Show other failures
 # expects: a successful login asks /authentication/token for a session and returns to the page the visitor came from (use-login.ts: useLogin; login.tsx: LoginPage) -> Log in and return
@@ -29,7 +29,9 @@
 # expects: a multipart body is sent as multipart form data (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Upload keeps multipart
 # expects: calls to /api carry the access token as a bearer, the token request does not (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Log in and return
 # expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
-# expects: a failing Facebook login shows the error text of its status (login.tsx: onFacebookLogin) -> Facebook login fails
+# expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin) -> Facebook login fails
+# expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
+# known failure: Show readable server errors
 
 user=verify-auth-login-1@example.com
 origin=$WEB
@@ -90,7 +92,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/wrong-password.png" > /dev/null
 
-step "Show other failures" "With answers stubbed, a held request disables the button, a 500 shows an auth.login.500 message, a 400 shows Wrong email or password, and a dropped request shows no new message and re-enables the button."
+step "Show other failures" "With answers stubbed, a held request disables the button and a 500 re-enables it, a 400 shows Wrong email or password, and a dropped request shows no new message and re-enables the button."
 pw.sh run-code "async page => {
   const cors = $cors;
   const button = page.getByRole('button', { name: 'Log in' });
@@ -101,7 +103,6 @@ pw.sh run-code "async page => {
     await button.click();
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Log in' && b.disabled));
     release();
-    await page.getByRole('alert').filter({ hasText: 'auth.login.500' }).waitFor();
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Log in' && !b.disabled));
     await page.unroute('**/authentication/token');
 
@@ -227,7 +228,7 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-step "Facebook login fails" "Choose Facebook on the login page while the backend answers 500 to the facebook login; an alert shows the text of auth.login.500, no account is signed in and the form stays."
+step "Facebook login fails" "Choose Facebook on the login page while the backend answers 500 to the facebook login; no account is signed in and the form stays."
 pw.sh run-code "async page => {
   const cors = $cors;
   const fb_sdk = 'window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();';
@@ -239,16 +240,61 @@ pw.sh run-code "async page => {
     const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
     await facebook.waitFor();
     await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
+    answered.catch(() => {});
     for (let i = 0; i < 8; i++) {
       const sent = page.waitForRequest(r => r.url().includes('/authentication/facebook/login'), { timeout: 2000 }).then(() => true, () => false);
       await facebook.click();
       if (await sent) break;
     }
-    await page.getByRole('alert').filter({ hasText: 'auth.login.500' }).waitFor();
+    await answered;
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     await page.getByRole('textbox', { name: 'Email' }).waitFor();
     if (!page.url().includes('/auth/login')) throw new Error('left the login page: ' + page.url());
   } finally {
     await page.unroute('**/authentication/facebook/login');
     await page.unroute('**/connect.facebook.net/**');
   }
+}" > /dev/null
+
+step "Show readable server errors" "With the backend answering 500 to the password login and then to the Facebook login, each alert shows a readable message and not a raw auth.login key."
+pw.sh run-code "async page => {
+  const cors = $cors;
+  const fb_sdk = 'window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();';
+  const problems = [];
+  const alertText = () => page.getByRole('alert').filter({ hasText: /\\S/ }).first().innerText({ timeout: 3000 }).catch(() => '');
+  const isKey = text => text === '' || /auth\\.login\\./.test(text);
+  await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: fb_sdk }));
+  await page.route('**/authentication/token', route => route.fulfill({ status: 500, contentType: 'application/json', headers: cors, body: '{}' }));
+  await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: cors, body: '{}' }));
+  try {
+    await page.context().clearCookies();
+    await page.goto('$WEB/auth/login');
+    await page.getByRole('textbox', { name: 'Email' }).waitFor();
+    $login_js
+    await page.waitForResponse(r => r.url().includes('/authentication/token'));
+    const passwordText = await alertText();
+    if (isKey(passwordText)) problems.push('a 500 answer to the password login shows \"' + passwordText + '\"');
+
+    await page.goto('$WEB/auth/login');
+    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
+    await facebook.waitFor();
+    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
+    answered.catch(() => {});
+    for (let i = 0; i < 8; i++) {
+      const sent = page.waitForRequest(r => r.url().includes('/authentication/facebook/login'), { timeout: 2000 }).then(() => true, () => false);
+      await facebook.click();
+      if (await sent) break;
+    }
+    await answered;
+    const facebookText = await alertText();
+    if (isKey(facebookText)) problems.push('a 500 answer to the Facebook login shows \"' + facebookText + '\"');
+    await page.screenshot({ path: '$EVIDENCE/readable-errors.png' });
+  } finally {
+    await page.unroute('**/authentication/token');
+    await page.unroute('**/authentication/facebook/login');
+    await page.unroute('**/connect.facebook.net/**');
+  }
+  if (problems.length) throw new Error(problems.join('; '));
 }" > /dev/null

@@ -23,7 +23,8 @@
 # expects: another failed status shows the readable text of its auth.register.<status> key (use-register.ts: onSubmit) -> Show failures
 # expects: a request that gets no response shows a readable message and leaves the form usable (use-register.ts: onSubmit) -> Show failures
 # expects: choosing Facebook with an SDK answer that carries a token posts it with the traveller role to the facebook login endpoint (user.tsx: onFacebook; use-register.ts: useRegister, onFacebook, onFacebookLogin) -> Facebook sign-up
-# expects: a failing Facebook login shows the readable text of its auth.register.<status> key and keeps the form (use-register.ts: onFacebookLogin) -> Facebook sign-up
+# expects: a failing Facebook login keeps the form and signs no one in (use-register.ts: onFacebookLogin) -> Facebook sign-up
+# expects: a failing Facebook login shows readable text, never its raw auth.register.<status> key (use-register.ts: onFacebookLogin) -> Show failures
 # expects: a Facebook login that works signs the account in and lands on the page of the redirect in the address (use-register.ts: onFacebookLogin) -> Facebook sign-up
 # expects: choosing Google asks the backend for the Google address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onGoogle; use-register.ts: useRegister, onGoogle) -> Google sign-up
 # expects: choosing Twitter asks the backend for the Twitter address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onTwitter; use-register.ts: useRegister, onTwitter) -> Twitter sign-up
@@ -99,7 +100,7 @@ fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o
 retry='const clickSocial = async (name, part) => { const button = page.getByRole("button", { name }); await button.waitFor(); for (let i = 0; i < 8; i++) { const sent = page.waitForRequest(r => r.url().includes(part), { timeout: 2000 }).then(() => true, () => false); await button.click(); if (await sent) return; } throw new Error("no request to " + part + " after clicking " + name); };'
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
 
-step "Facebook sign-up" "On /auth/register/user?redirect=/legal/terms choose Facebook while the backend answers 500, then let it through; the failure shows its readable text and keeps the form, the access token is posted with the traveller role and the account lands on /legal/terms."
+step "Facebook sign-up" "On /auth/register/user?redirect=/legal/terms choose Facebook while the backend answers 500, then let it through; the failure keeps the form, the access token is posted with the traveller role and the account lands on /legal/terms."
 facebook=$(pw.sh run-code "async page => {
   $retry
   const bodies = [];
@@ -111,8 +112,11 @@ facebook=$(pw.sh run-code "async page => {
   await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
   await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
   try {
+    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
+    answered.catch(() => {});
     await clickSocial('Continue with Facebook', '/authentication/facebook/login');
-    await page.getByRole('alert').filter({ hasText: 'auth.register.500' }).waitFor();
+    await answered;
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     await page.locator('input[name=email]').waitFor();
     if (!page.url().includes('/auth/register/user')) throw new Error('left the form: ' + page.url());
   } finally {
@@ -165,7 +169,7 @@ echo "$twitter" > "$EVIDENCE/twitter-signup.json"
 jq -e '(.url | test("context=login")) and (.body | fromjson | .roles == ["role.user"] and .tokenSecret == "stub-x-request-secret" and .oauthVerifier == "stub-x-verifier")' <<< "$twitter" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/twitter-signed-in.png" > /dev/null
 
-step "Show failures" "In a fresh browser, submit a taken email, a malformed email, a failing server and a dropped connection; each leaves the form usable and shows a readable message."
+step "Show failures" "In a fresh browser, submit a taken email, a malformed email, a failing server and a dropped connection, then choose Facebook while the backend answers 500; each leaves the form usable and shows a readable message."
 account.sh create "$taken" user Taken Account > /dev/null
 VERIFY_SESSION=$errors_session pw.sh open "$WEB/auth/register/user" > /dev/null
 VERIFY_SESSION=$errors_session pw.sh run-code "async page => {
@@ -210,6 +214,25 @@ VERIFY_SESSION=$errors_session pw.sh run-code "async page => {
   await usable('dropped connection');
   const droppedText = await alertText();
   if (isKey(droppedText)) problems.push('a dropped connection shows \"' + droppedText + '\"');
+
+  await page.unroute('**/authentication/register');
+  $retry
+  await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
+  await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
+  try {
+    await page.goto('$WEB/auth/register/user');
+    await page.getByRole('button', { name: 'Continue with Facebook' }).waitFor();
+    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
+    answered.catch(() => {});
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
+    await answered;
+    const facebookText = await alertText();
+    if (isKey(facebookText)) problems.push('a Facebook login 500 shows \"' + facebookText + '\"');
+  } finally {
+    await page.unroute('**/authentication/facebook/login');
+    await page.unroute('**/connect.facebook.net/**');
+  }
 
   await page.screenshot({ path: '$EVIDENCE/failures.png' });
   if (problems.length) throw new Error(problems.join('; '));
