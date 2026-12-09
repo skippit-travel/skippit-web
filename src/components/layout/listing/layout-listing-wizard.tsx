@@ -1,16 +1,15 @@
 import Head from 'next/head';
+import Link from 'next/link';
+import { ReactNode } from 'react';
 import useI18n from 'i18n/use-i18n';
-import routes from 'utils/vars/routes';
-import Button from '@mui/material/Button';
-import MenuIcon from '@mui/icons-material/Menu';
-import { useState, ReactNode } from 'react';
+import ROUTES from 'utils/vars/routes';
 import type { NestedRecord } from 'utils/object-utils';
 import type { DraftSaveOptions } from 'hooks/listings/use-listing';
 import CrewStep from 'utils/vars/product/crew/crew-step';
 import ListingNav from 'components/layout/listing/listing-nav';
-import type { ListingStep, ListingSteps } from 'utils/helpers/listing/listing-types';
 import ListingButtons from 'components/layout/listing/listing-buttons';
-import styles from 'components/layout/listing/layout-listing-wizard.module.scss';
+import type { ListingStep, ListingSteps } from 'utils/helpers/listing/listing-types';
+import { secondaryButtonClass } from 'components/general/button/button-class';
 
 type Props = {
   tabTitle: string;
@@ -31,50 +30,53 @@ const LayoutListingWizard = ({
   steps,
   currentStep,
   lastVisitedStep,
-  onSaveExit = undefined,
+  onSaveExit,
   onDraftSave,
   children,
 }: Props) => {
   const { t } = useI18n();
-  const [isAsideHidden, setIsAsideHidden] = useState(false);
-
   return (
-    <div className={`${styles.container} ${isAsideHidden ? 'isAsideHidden' : ''}`}>
+    <div className="flex min-h-screen flex-col bg-white font-sans text-body">
       <Head>
         <title>{tabTitle}</title>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
-      <aside className={`${styles.aside} ${isAsideHidden ? 'isAsideHidden' : ''}`}>
-        <header className={styles.asideHeader}>
-          <span>Logo</span>
-        </header>
-        <ListingNav steps={steps} currentStep={currentStep} lastVisitedStep={lastVisitedStep} errors={errors} onSubmit={onDraftSave} />
-      </aside>
-      <header className={styles.header}>
-        <button type="button" onClick={() => setIsAsideHidden(!isAsideHidden)} className={styles.burgerButton}>
-          <MenuIcon />
-        </button>
-        {headerTitle}
-        <div className={styles.headerButtons}>
-          <Button href={routes.BUSINESS_LISTINGS} color="error" variant="outlined">
-            Cancel
-          </Button>
-          <Button onClick={onSaveExit} color="success" variant="outlined">
-            {t('business.listing.profile.save.exit')}
-          </Button>
+      <header className="sticky top-0 z-20 border-b border-line bg-white">
+        <div className="mx-auto flex h-16 max-w-page items-center gap-3 px-4 sm:px-6 lg:px-12">
+          <Link href={ROUTES.HOME} className="font-display text-2xl font-bold tracking-tight text-ink no-underline">
+            Skippit
+          </Link>
+          <div className="ml-auto flex items-center gap-2">
+            <Link href={ROUTES.BUSINESS_LISTINGS} className="hidden px-3 text-[15px] font-semibold text-muted no-underline hover:text-ink sm:inline">
+              {t('business.listing.profile.cancel')}
+            </Link>
+            <button type="button" onClick={onSaveExit} className={secondaryButtonClass}>
+              {t('business.listing.profile.save.exit')}
+            </button>
+          </div>
         </div>
       </header>
-      <main onClick={() => setIsAsideHidden(true)} className={styles.main}>
-        <div className={styles.center}>{children}</div>
-      </main>
-      <footer className={styles.footer}>
-        <ListingButtons
-          isFirstStep={currentStep && steps[currentStep].isFirst}
-          isLastStep={currentStep && steps[currentStep].isLast}
+      <div className="mx-auto flex w-full max-w-page flex-1 flex-col gap-8 px-4 py-6 sm:px-6 lg:flex-row lg:gap-16 lg:px-12 lg:py-12">
+        <ListingNav
+          steps={steps}
+          currentStep={currentStep}
+          lastVisitedStep={lastVisitedStep}
+          errors={errors}
           onSubmit={onDraftSave}
+          className="lg:sticky lg:top-28 lg:w-60 lg:shrink-0 lg:self-start"
         />
+        <main className="w-full max-w-2xl min-w-0 flex-1">
+          {headerTitle && <h1 className="m-0 mb-8 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">{headerTitle}</h1>}
+          {children}
+        </main>
+      </div>
+      <footer className="sticky bottom-0 z-20 border-t border-line bg-white">
+        <div className="mx-auto max-w-page px-4 py-3 sm:px-6 lg:px-12">
+          <ListingButtons
+            isFirstStep={currentStep && steps[currentStep].isFirst}
+            isLastStep={currentStep && steps[currentStep].isLast}
+            onSubmit={onDraftSave}
+          />
+        </div>
       </footer>
     </div>
   );

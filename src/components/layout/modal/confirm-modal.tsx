@@ -1,8 +1,6 @@
 import useI18n from 'i18n/use-i18n';
-import Button from '@mui/material/Button';
-import Modal from 'components/layout/modal/modal';
-import Typography from '@mui/material/Typography';
-import styles from 'components/layout/modal/confirm-modal.module.scss';
+import Modal, { ModalActions } from 'components/layout/modal/modal';
+import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 
 type Props = {
   message: string;
@@ -13,18 +11,11 @@ type Props = {
 const ConfirmModal = ({ message, onConfirm, onCancel }: Props) => {
   const { t } = useI18n();
   return (
-    <Modal open={true}>
-      <div className={styles.container}>
-        <Typography variant="h4">{message}</Typography>
-        <div className={styles.actions}>
-          <Button color="success" variant="contained" onClick={onConfirm}>
-            {t('ConfirmModal.confirm')}
-          </Button>
-          <Button color="error" variant="contained" onClick={onCancel}>
-            {t('ConfirmModal.cancel')}
-          </Button>
-        </div>
-      </div>
+    <Modal open onClose={onCancel} title={message}>
+      <ModalActions>
+        <button type="button" onClick={onCancel} className={secondaryButtonClass}>{t('ConfirmModal.cancel')}</button>
+        <button type="button" onClick={onConfirm} className={primaryButtonClass}>{t('ConfirmModal.confirm')}</button>
+      </ModalActions>
     </Modal>
   );
 };

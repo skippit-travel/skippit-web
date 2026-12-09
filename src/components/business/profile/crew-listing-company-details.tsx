@@ -1,21 +1,20 @@
-import useI18n from 'i18n/use-i18n';
-import { useFormikContext } from 'formik';
-import Status from 'utils/vars/commons/status';
-import Button from '@mui/material/Button';
-import SelectField from 'components/general/fields/select-field';
 import { useState } from 'react';
-import { SelectChangeEvent } from 'components/general/inputs/select-input';
+import { Plus } from 'lucide-react';
+import { useFormikContext } from 'formik';
+import useI18n from 'i18n/use-i18n';
+import Status from 'utils/vars/commons/status';
+import SelectField from 'components/general/fields/select-field';
+import type { OptionValue } from 'components/general/inputs/select-input';
 import type CompanyDef from 'utils/shapes/general/company-def';
 import type useCrewListing from 'hooks/listings/use-crew-listing';
 import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
 import type { transformCrewListingCompanies } from 'utils/transform/transform-crew-listing';
-import Typography from '@mui/material/Typography';
 import CompanyFormFields from 'components/settings/companies/company-form-fields';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import CrewListingCompanyPreview from 'components/business/profile/crew-listing-company-preview';
 import CrewListingIdentityCardModal from 'components/business/profile/crew-listing-identity-card-modal';
-import styles from 'components/business/profile/crew-listing-company-details.module.scss';
+import { secondaryButtonClass } from 'components/general/button/button-class';
 
 type Props = {
   companies: ReturnType<typeof transformCrewListingCompanies>;
@@ -37,49 +36,51 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
 
   const selectActive = companies.length > 1 || (companies.length === 1 && companies[0].status === Status.ACTIVE);
   const formActive = !companies.length || selectedCompany.status === Status.DRAFT || isNew;
-  const dividerActive = selectActive && !formActive;
   const previewCompany = listedCompany?.status === Status.ACTIVE ? listedCompany : undefined;
 
-  const onCompanySelect = (e: SelectChangeEvent) => {
-    const selected = companies.filter(comp => comp.id === e.target.value)?.[0];
+  const onCompanySelect = (value: OptionValue) => {
+    const selected = companies.find(company => company.id === value);
+    if (!selected) return;
     setIsNew(false);
-    setFieldValue('company', selected.status === Status.ACTIVE ? { id: e.target.value } : { ...CompanyInitialValues, ...selected });
+    setFieldValue('company', selected.status === Status.ACTIVE ? { id: value } : { ...CompanyInitialValues, ...selected });
   };
 
   if (!values.id) return null;
   return (
-    <div>
+    <div className="flex flex-col gap-6 font-sans">
       {selectActive && (
         <SelectField
           name="company.id"
           label={t('listing.crew.company')}
-          variant="outlined"
+          placeholder={t('listing.crew.company.select')}
           options={companies}
           onChange={onCompanySelect}
           required
         />
       )}
-      {dividerActive && <span className={styles.divider}>{t('listing.crew.company.or')}</span>}
+      {selectActive && !formActive && (
+        <div className="flex items-center gap-4 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
+          {t('listing.crew.company.or')}
+        </div>
+      )}
       {!formActive && (
-        <Button
+        <button
           type="button"
-          variant="outlined"
-          style={{ width: '100%' }}
           onClick={() => {
             setIsNew(true);
             setFieldValue('company', CompanyInitialValues);
           }}
+          className={`${secondaryButtonClass} w-full`}
         >
+          <Plus className="size-4" aria-hidden />
           {t('listing.crew.company.new.button')}
-        </Button>
+        </button>
       )}
       {selectActive && isNew && (
-        <Typography variant="h4" className={styles.title}>
-          {t('listing.crew.company.new.title')}
-        </Typography>
+        <h2 className="m-0 font-display text-xl font-semibold tracking-tight text-ink">{t('listing.crew.company.new.title')}</h2>
       )}
       {formActive && <CompanyFormFields countries={countries} onUploadLogo={onUploadLogo} onDeleteLogo={onDeleteLogo} />}
-      {previewCompany && <CrewListingCompanyPreview company={transformCompanyDetails(previewCompany)} className={styles.companyPreview} />}
+      {previewCompany && <CrewListingCompanyPreview company={transformCompanyDetails(previewCompany)} />}
       <CrewListingIdentityCardModal
         isOpen={identityCard.isIdentityCardModalOpen}
         errors={identityCard.identityCardErrors}

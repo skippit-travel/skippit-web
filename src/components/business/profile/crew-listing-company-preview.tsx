@@ -1,44 +1,28 @@
 import useI18n from 'i18n/use-i18n';
 import CompanyDef from 'utils/shapes/general/company-def';
-import Typography from '@mui/material/Typography';
-import CrewListingCompanyPreviewItem from 'components/business/profile/crew-listing-company-preview-item';
-import styles from 'components/business/profile/crew-listing-company-preview.module.scss';
+import FactList from 'components/general/fact-list';
 
-type Props = {
-  company: CompanyDef,
-  className?: string,
-};
-
-const CrewListingCompanyPreview = ({ company, className }: Props) => {
+const CrewListingCompanyPreview = ({ company }: { company: CompanyDef }) => {
   const { t } = useI18n();
+  const facts = [
+    { label: t('CrewListingCompanyPreview.registeredName'), value: company.registeredName },
+    { label: t('CrewListingCompanyPreview.brandName'), value: company.brandName },
+    { label: t('CrewListingCompanyPreview.country'), value: company.country.name },
+    { label: t('CrewListingCompanyPreview.city'), value: company.city },
+    { label: t('CrewListingCompanyPreview.state'), value: company.state },
+    { label: t('CrewListingCompanyPreview.zip'), value: company.zip },
+    { label: t('CrewListingCompanyPreview.address'), value: company.address },
+    { label: t('CrewListingCompanyPreview.phone'), value: company.phone?.value && `+${company.phone.value}` },
+    { label: t('CrewListingCompanyPreview.email'), value: company.email },
+    { label: t('CrewListingCompanyPreview.vatCode'), value: company.vatCode },
+    { label: t('CrewListingCompanyPreview.vatNumber'), value: company.vatNumber },
+    { label: t('CrewListingCompanyPreview.directorName'), value: company.directorName },
+  ];
   return (
-    <div className={`${styles.container} ${className}`}>
-      <Typography variant="h3" className={styles.title}>{t('CrewListingCompanyPreview.title', { company: company.registeredName })}</Typography>
-      <section className={styles.section}>
-        {company.registeredName && (
-          <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.registeredName')} value={company.registeredName} />
-        )}
-        {company.brandName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.brandName')} value={company.brandName} />}
-      </section>
-      <section className={styles.section}>
-        {company.country.name && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.country')} value={company.country.name} />}
-        {company.city && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.city')} value={company.city} />}
-        {company.state && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.state')} value={company.state} />}
-        {company.zip && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.zip')} value={company.zip} />}
-        {company.address && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.address')} value={company.address} />}
-      </section>
-      <section className={styles.section}>
-        {company.phone && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.phone')} value={company.phone.value} />}
-        {company.email && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.email')} value={company.email} />}
-      </section>
-      <section className={styles.section}>
-        {company.vatCode && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatCode')} value={company.vatCode} />}
-        {company.vatNumber && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.vatNumber')} value={company.vatNumber} />}
-      </section>
-      <section className={styles.section}>
-        {company.directorName && <CrewListingCompanyPreviewItem label={t('CrewListingCompanyPreview.directorName')} value={company.directorName} />}
-      </section>
-    </div>
+    <section className="flex flex-col gap-5 rounded-panel border border-line p-5 font-sans sm:p-6">
+      <h2 className="m-0 font-display text-xl font-semibold tracking-tight text-ink">{t('CrewListingCompanyPreview.title')}</h2>
+      <FactList facts={facts} />
+    </section>
   );
 };
 

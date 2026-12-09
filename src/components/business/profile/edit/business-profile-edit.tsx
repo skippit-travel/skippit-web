@@ -1,36 +1,52 @@
-import { useState } from 'react';
+import { FormEvent, ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
-import Link from 'next/link';
 import PhoneDef from 'utils/shapes/general/phone-def';
 import { format, getMaxAllowedBirth } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import TextInput from 'components/general/inputs/text-input';
-import PhoneInput from 'components/general/inputs/phone-input';
-import Typography from '@mui/material/Typography';
-import UploadGallery from 'components/general/photo/upload-gallery';
 import type useUpload from 'hooks/file/use-upload';
 import type { CrewListingView } from 'utils/transform/transform-crew-listing';
-import type { EditOption } from 'components/business/profile/edit/autocomplete-edit';
-import EditSection from 'components/business/profile/edit/edit-section';
+import type { OptionValue, SelectOption } from 'components/general/inputs/select-input';
+import PhoneInput from 'components/general/inputs/phone-input';
 import DatePickerInput from 'components/general/inputs/date-picker-input';
-import AutocompleteEdit from 'components/business/profile/edit/autocomplete-edit';
-import styles from 'components/business/profile/edit/business-profile-edit.module.scss';
+import MultiSelectInput from 'components/general/inputs/multi-select-input';
+import UploadGallery from 'components/general/photo/upload-gallery';
+import { controlClass } from 'components/general/inputs/control-class';
+import { primaryButtonClass } from 'components/general/button/button-class';
+import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
 type Upload = ReturnType<typeof useUpload>;
 
 type Props = {
-  commons: { languages: EditOption[]; regions: EditOption[] };
+  commons: { languages: SelectOption[]; regions: SelectOption[] };
   profile: CrewListingView;
   editing?: string;
   setEditing: (value?: string) => void;
   onDropImage: Upload['onUpload'];
   onDeleteImage: Upload['onDelete'];
   onBioSubmit: (value: string) => void;
-  onLanguagesSubmit: (value: EditOption[]) => void;
-  onRegionSubmit: (value: EditOption[]) => void;
+  onLanguagesSubmit: (value: OptionValue[]) => void;
+  onRegionSubmit: (value: OptionValue[]) => void;
   onPhoneSubmit: (value: PhoneDef) => void;
   onBirthSubmit: (value: Date | null) => void;
 };
+
+const EditForm = ({ onSubmit, onCancel, children }: { onSubmit: () => void; onCancel: () => void; children: ReactNode }) => (
+  <form
+    noValidate
+    className="flex flex-col gap-4"
+    onSubmit={(event: FormEvent) => {
+      event.preventDefault();
+      onSubmit();
+    }}
+    onReset={onCancel}
+  >
+    {children}
+    <SettingsActions />
+  </form>
+);
+
+const labelsOf = (options: SelectOption[], values: OptionValue[]) =>
+  options.filter(option => values.includes(option.value)).map(option => option.label).join(', ');
 
 const BusinessProfileEdit = ({
   commons,
@@ -48,10 +64,15 @@ const BusinessProfileEdit = ({
   const { t } = useI18n();
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
-  const [languages, setLanguages] = useState<EditOption[]>(profile.languages);
-  const [regions, setRegions] = useState<EditOption[]>(profile.regions);
+  const [languages, setLanguages] = useState<OptionValue[]>(profile.languages.map(language => language.value));
+  const [regions, setRegions] = useState<OptionValue[]>(profile.regions.map(region => region.value));
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
   const [birthdate, setBirthdate] = useState<Date | null>(profile.birthday);
+
+  const cancel = (reset: () => void) => () => {
+    reset();
+    setEditing(undefined);
+  };
 
   function onDropImageLocal(acceptedFiles: File[]) {
     return onDropImage({
@@ -65,148 +86,119 @@ const BusinessProfileEdit = ({
     return onDeleteImage(id).then(() => setGalleryPhotos(state => state.filter(image => image.id !== id)));
   }
 
+  const tip = (html: string) => (
+    <span className="mt-2 block text-sm [&_a]:font-semibold [&_a]:text-primary" dangerouslySetInnerHTML={{ __html: html }} />
+  );
+
   return (
-    <div>
-      <header className={styles.header}>
-        <Link href={`/profiles/${profile?.id}`} className={styles.editLink}>
-          {t('business.listing.profile.edit.view.profile')}
-        </Link>
-      </header>
-      <EditSection
-        title={t('business.listing.profile.edit.photos')}
+    <div className="divide-y divide-line rounded-panel border border-line font-sans">
+      <SettingsRow
+        label={t('business.listing.profile.edit.photos')}
+        value={<UploadGallery values={galleryPhotos} onUpload={onDropImageLocal} onDelete={onDeleteImageLocal} disableEditing />}
         editing={editing === 'photos'}
         onEdit={() => setEditing('photos')}
-        onDone={() => setEditing(undefined)}
-        onCancel={() => setEditing(undefined)}
       >
-        <UploadGallery
-          values={galleryPhotos}
-          onUpload={onDropImageLocal}
-          onDelete={onDeleteImageLocal}
-          disableEditing={editing !== 'photos'}
-        />
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.bio')}
+        <UploadGallery values={galleryPhotos} onUpload={onDropImageLocal} onDelete={onDeleteImageLocal} />
+        <div className="flex justify-end">
+          <button type="button" onClick={() => setEditing(undefined)} className={primaryButtonClass}>{t('settings.done')}</button>
+        </div>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.bio')}
+        value={<span className="whitespace-pre-line">{bio}</span>}
         editing={editing === 'bio'}
         onEdit={() => setEditing('bio')}
-        onDone={() => onBioSubmit(bio)}
-        onCancel={() => {
-          setBio(profile.bio);
-          setEditing(undefined);
-        }}
       >
-        {editing !== 'bio' && <Typography>{bio}</Typography>}
-        {editing === 'bio' && (
-          <TextInput
+        <EditForm onSubmit={() => onBioSubmit(bio)} onCancel={cancel(() => setBio(profile.bio))}>
+          <textarea
             name="bio"
-            label={t('business.listing.profile.edit.bio')}
+            aria-label={t('business.listing.profile.edit.bio')}
+            rows={6}
+            maxLength={1500}
             value={bio}
-            onChange={e => setBio(e.target.value)}
-            className={styles.bioField}
-            multiline
+            onChange={event => setBio(event.target.value)}
+            className={`${controlClass()} py-3`}
           />
-        )}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.languages')}
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.languages')}
+        value={labelsOf(commons.languages, languages)}
         editing={editing === 'languages'}
         onEdit={() => setEditing('languages')}
-        onDone={() => onLanguagesSubmit(languages)}
-        onCancel={() => {
-          setLanguages(profile.languages);
-          setEditing(undefined);
-        }}
       >
-        {editing !== 'languages' && languages.map(lang => lang.label).join(', ')}
-        {editing === 'languages' && (
-          <AutocompleteEdit values={languages} options={commons.languages} onChange={setLanguages} />
-        )}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.workingAreas')}
+        <EditForm
+          onSubmit={() => onLanguagesSubmit(languages)}
+          onCancel={cancel(() => setLanguages(profile.languages.map(language => language.value)))}
+        >
+          <MultiSelectInput
+            name="languages"
+            placeholder={t('listing.crew.personal.language.select')}
+            options={commons.languages}
+            value={languages}
+            onChange={setLanguages}
+          />
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.workingAreas')}
+        value={labelsOf(commons.regions, regions)}
         editing={editing === 'workingAreas'}
         onEdit={() => setEditing('workingAreas')}
-        onDone={() => onRegionSubmit(regions)}
-        onCancel={() => {
-          setRegions(profile.regions);
-          setEditing(undefined);
-        }}
       >
-        {editing !== 'workingAreas' && regions.map(region => region.label).join(', ')}
-        {editing === 'workingAreas' && (
-          <AutocompleteEdit values={regions} options={commons.regions} onChange={setRegions} enableAllOption />
-        )}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.phone')}
+        <EditForm onSubmit={() => onRegionSubmit(regions)} onCancel={cancel(() => setRegions(profile.regions.map(region => region.value)))}>
+          <MultiSelectInput
+            name="regions"
+            placeholder={t('listing.crew.profile.working-area.select')}
+            options={commons.regions}
+            value={regions}
+            onChange={setRegions}
+            allOption
+          />
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.phone')}
+        value={phone.dialCode ? `+${phone.dialCode} ${phone.rawValue}` : ''}
         editing={editing === 'phone'}
         onEdit={() => setEditing('phone')}
-        onDone={() => onPhoneSubmit(phone)}
-        onCancel={() => {
-          setPhone(profile.phone);
-          setEditing(undefined);
-        }}
       >
-        {editing !== 'phone' && (
-          <div className={styles.phoneField}>
-            <span>{`+${phone.dialCode}`}</span>
-            <span>{phone.rawValue}</span>
-          </div>
-        )}
-        {editing === 'phone' && (
+        <EditForm onSubmit={() => onPhoneSubmit(phone)} onCancel={cancel(() => setPhone(profile.phone))}>
           <PhoneInput
             name="phone"
             value={phone.value}
-            onChange={(value, data) => {
-              setPhone({
-                dialCode: data.dialCode,
-                rawValue: value.slice(data.dialCode.length),
-                value,
-              });
-            }}
+            onChange={(value, data) => setPhone({ dialCode: data.dialCode, rawValue: value.slice(data.dialCode.length), value })}
           />
-        )}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.birth')}
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.birth')}
+        value={birthdate ? format(birthdate, 'd MMM yyyy') : ''}
         editing={editing === 'birth'}
         onEdit={() => setEditing('birth')}
-        onDone={() => onBirthSubmit(birthdate)}
-        onCancel={() => {
-          setBirthdate(profile.birthday);
-          setEditing(undefined);
-        }}
       >
-        {editing !== 'birth' && !!birthdate && <span>{format(birthdate, 'PP')}</span>}
-        {editing === 'birth' && (
-          <DatePickerInput
-            name="birthday"
-            value={birthdate}
-            openTo="year"
-            maxDate={getMaxAllowedBirth()}
-            onChange={value => value && setBirthdate(value)}
-          />
+        <EditForm onSubmit={() => onBirthSubmit(birthdate)} onCancel={cancel(() => setBirthdate(profile.birthday))}>
+          <DatePickerInput name="birthday" value={birthdate} maxDate={getMaxAllowedBirth()} onChange={setBirthdate} />
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.licenceTypes')}
+        value={(
+          <>
+            {profile.licenceTypes.map(licenceType => t(licenceType)).join(', ')}
+            {tip(t('business.listing.profile.edit.licenceTypes.tip'))}
+          </>
         )}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.licenceTypes')}
-        editing={editing === 'licenceTypes'}
-        onEdit={() => setEditing('licenceTypes')}
-        tip={t('business.listing.profile.edit.licenceTypes.tip')}
-        disableEditing
-      >
-        {profile.licenceTypes.map(licenceType => t(licenceType)).join(', ')}
-      </EditSection>
-      <EditSection
-        title={t('business.listing.profile.edit.qualifications')}
-        editing={editing === 'qualifications'}
-        onEdit={() => setEditing('qualifications')}
-        tip={t('business.listing.profile.edit.qualifications.tip')}
-        disableEditing
-      >
-        {profile.qualifications.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')}
-      </EditSection>
+      />
+      <SettingsRow
+        label={t('business.listing.profile.edit.qualifications')}
+        value={(
+          <>
+            {profile.qualifications.map(assoc => assoc.qualification?.title ?? assoc.other).join(', ')}
+            {tip(t('business.listing.profile.edit.qualifications.tip'))}
+          </>
+        )}
+      />
     </div>
   );
 };

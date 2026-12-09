@@ -3,7 +3,6 @@ import AddIcon from '@mui/icons-material/Add';
 import { Formik, Form, FieldArray, type FormikErrors } from 'formik';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { useRef } from 'react';
-import { SelectChangeEvent } from 'components/general/inputs/select-input';
 import Button from '@mui/material/Button';
 import LinkButton from 'components/general/button/link-button';
 import Typography from '@mui/material/Typography';
@@ -73,9 +72,9 @@ const EmailTemplateTest = ({ title, locales, initialValues, onSubmit, onLocaleCh
                   name="locale"
                   label="Locale"
                   options={locales}
-                  onChange={(e: SelectChangeEvent) => {
-                    setFieldValue('locale', e.target.value);
-                    onLocaleChange(String(e.target.value));
+                  onChange={value => {
+                    setFieldValue('locale', value);
+                    onLocaleChange(String(value));
                   }}
                 />
               </div>

@@ -2,63 +2,44 @@ import useI18n from 'i18n/use-i18n';
 import { getMaxAllowedBirth } from 'utils/date';
 import { useFormikContext } from 'formik';
 import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
+import type { SelectOption } from 'components/general/inputs/select-input';
 import ListingSection from 'components/business/listing/listing-section';
-import ListingQuestion from 'components/business/listing/listing-question';
 import TextField from 'components/general/fields/text-field';
 import PhoneField from 'components/general/fields/phone-field';
 import DatePickerField from 'components/general/fields/date-picker-field';
 import SelectField from 'components/general/fields/select-field';
-import styles from 'components/business/profile/crew-listing-personal-details.module.scss';
 
-type Props = { languagesOptions: { value: number | ''; label: string }[] };
+type Props = { languagesOptions: SelectOption[] };
 
 const CrewListingPersonalDetails = ({ languagesOptions }: Props) => {
   const { t } = useI18n();
   const { values } = useFormikContext<CrewFormValues>();
-
-  let displayName = '';
-  if (values.firstName) displayName += `${values.firstName}`;
-  if (values.lastName) displayName += ` ${values.lastName.slice(0, 1)}.`;
+  const displayName = [values.firstName, values.lastName && `${values.lastName.slice(0, 1)}.`].filter(Boolean).join(' ');
 
   return (
     <>
-      <ListingSection>
-        <ListingQuestion title={t('listing.crew.personal.name.title')} description={t('listing.crew.personal.name.description')} />
-        <div className={styles.name}>
-          <TextField
-            name="firstName"
-            placeholder={t('listing.crew.personal.first.name')}
-            className={styles.textField}
-          />
-          <TextField
-            name="lastName"
-            placeholder={t('listing.crew.personal.last.name')}
-            className={styles.textField}
-          />
+      <ListingSection title={t('listing.crew.personal.name.title')} description={t('listing.crew.personal.name.description')}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <TextField name="firstName" label={t('listing.crew.personal.first.name')} autoComplete="given-name" />
+          <TextField name="lastName" label={t('listing.crew.personal.last.name')} autoComplete="family-name" />
         </div>
         {displayName && (
-          <span className={styles.displayNameLabel}>
-            {t('listing.crew.personal.displayName')}
-            &nbsp;
-            <span className={styles.displayName}>{displayName}</span>
-          </span>
+          <p className="m-0 rounded-control bg-tint px-4 py-3 text-[15px] text-muted">
+            {t('listing.crew.personal.displayName')} <strong className="text-ink">{displayName}</strong>
+          </p>
         )}
       </ListingSection>
-      <ListingSection>
-        <ListingQuestion title={t('listing.crew.personal.dob.title')} description={t('listing.crew.personal.dob.description')} />
-        <DatePickerField name="birthday" openTo="year" maxDate={getMaxAllowedBirth()} />
+      <ListingSection title={t('listing.crew.personal.dob.title')} description={t('listing.crew.personal.dob.description')}>
+        <DatePickerField name="birthday" placeholder={t('listing.crew.personal.dob.select')} maxDate={getMaxAllowedBirth()} className="sm:max-w-xs" />
       </ListingSection>
-      <ListingSection>
-        <ListingQuestion title={t('listing.crew.personal.phone.title')} description={t('listing.crew.personal.phone.description')} />
-        <PhoneField name="phone" />
+      <ListingSection title={t('listing.crew.personal.phone.title')} description={t('listing.crew.personal.phone.description')}>
+        <PhoneField name="phone" className="sm:max-w-sm" />
       </ListingSection>
-      <ListingSection>
-        <ListingQuestion title={t('listing.crew.personal.language.title')} description={t('listing.crew.personal.language.description')} />
-        <SelectField name="languages" placeholder={t('listing.crew.personal.language.select')} options={languagesOptions} displayEmpty multiple />
+      <ListingSection title={t('listing.crew.personal.language.title')} description={t('listing.crew.personal.language.description')}>
+        <SelectField name="languages" placeholder={t('listing.crew.personal.language.select')} options={languagesOptions} multiple />
       </ListingSection>
     </>
   );
 };
-
 
 export default CrewListingPersonalDetails;

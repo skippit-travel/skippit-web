@@ -35,7 +35,6 @@ const SkippitSettings = ({ settings, onSubmit }: Props) => (
             { label: CommissionType.FIXED, value: CommissionType.FIXED },
             { label: CommissionType.PERCENTAGE, value: CommissionType.PERCENTAGE },
           ]}
-          variant="outlined"
         />
         <NumberField
           name="commission"

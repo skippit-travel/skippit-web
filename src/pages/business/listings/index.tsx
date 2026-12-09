@@ -4,34 +4,35 @@ import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import Status from 'utils/vars/commons/status';
 import LayoutDefault from 'components/layout/layout-default';
-import Typography from '@mui/material/Typography';
+import LayoutTitle from 'components/layout/layout-title';
+import NoResults from 'components/general/search/no-results';
 import CrewListingTeaser from 'components/business/crew-listing-teaser';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import useCrewListings from 'hooks/listings/use-crew-listings';
-import styles from 'pages/business/listings/listings-page.module.scss';
 
 const ListingsPage = () => {
   const { t } = useI18n();
-  const { crews, onChangeStatus, onDelete } = useCrewListings();
+  const { crews, isLoading, onChangeStatus, onDelete } = useCrewListings();
   return (
     <LayoutDefault isBusinessView>
-      <Typography variant="h5" component="h3" gutterBottom>
-        {t('business.listings.title')}
-      </Typography>
-      <div className={styles.container}>
-        {crews.map(crew => (
-          <CrewListingTeaser
-            key={crew.id}
-            status={crew.status}
-            name={crew.name}
-            userPhoto={crew.userPhoto.small}
-            edit={crew.status === Status.DRAFT ? getSkipperListingUrl(crew.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(crew.id)}
-            availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
-            preview={ROUTES.PROFILES_ID(crew.id)}
-            onChangeStatus={(status: Status) => onChangeStatus(crew.id, status)}
-            onDelete={() => onDelete(crew.id)}
-          />
-        ))}
+      <div className="mx-auto w-full max-w-3xl">
+        <LayoutTitle title={t('business.listings.title')} />
+        {!isLoading && crews.length === 0 && <NoResults label={t('business.listings.empty')} />}
+        <div className="flex flex-col gap-4">
+          {crews.map(crew => (
+            <CrewListingTeaser
+              key={crew.id}
+              status={crew.status}
+              name={crew.name}
+              userPhoto={crew.userPhoto.small}
+              edit={crew.status === Status.DRAFT ? getSkipperListingUrl(crew.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(crew.id)}
+              availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
+              preview={ROUTES.PROFILES_ID(crew.id)}
+              onChangeStatus={(status: Status) => onChangeStatus(crew.id, status)}
+              onDelete={() => onDelete(crew.id)}
+            />
+          ))}
+        </div>
       </div>
     </LayoutDefault>
   );

@@ -13,7 +13,6 @@ import {
   isBeforeNoTime,
 } from 'utils/date';
 import MonthHeader from 'components/general/availability/calendar/month-header';
-import styles from 'components/general/availability/calendar/month.module.scss';
 
 const DATE_FORMAT = 'd';
 
@@ -98,66 +97,52 @@ const Month = ({
   handleDateHover,
 }: Props) => {
   const { t } = useI18n();
-
   const weeks = getWeeks(month);
 
-  function getDateClasses(day: WeekDayDef) {
-    const classes = [];
-    if (day.isDisabled) classes.push(styles.disabled);
-    if (isSelected(day.date)) classes.push(styles.selected);
-    if (equalDateNoTime(day.date, hoverDate)) classes.push(styles.hover);
-    if (isInRange(day.date)) classes.push(styles.inHoverRange);
-    if (equalDateNoTime(day.date, startDate)) classes.push(styles.start);
-    if (equalDateNoTime(day.date, endDate)) classes.push(styles.end);
-    return classes.join(' ');
+  function getCellClass(day: WeekDayDef) {
+    if (day.isEmpty) return 'bg-tint/40';
+    if (equalDateNoTime(day.date, startDate) || equalDateNoTime(day.date, endDate)) return 'bg-primary text-white';
+    if (isSelected(day.date) || isInRange(day.date)) return 'bg-tint-strong text-ink';
+    if (day.isDisabled) return 'text-muted/50';
+    if (equalDateNoTime(day.date, hoverDate)) return 'bg-tint text-ink';
+    return 'text-ink hover:bg-tint';
   }
 
   return (
-    <div className={styles.container}>
+    <div className="overflow-hidden rounded-panel border border-line font-sans">
       <MonthHeader />
       <div ref={contentRef}>
         {weeks.map(week => (
-          <div key={week.date.getTime()} className={styles.week}>
+          <div key={week.date.getTime()} className="grid grid-cols-7 border-b border-line last:border-b-0">
             {week.days.map(day => {
-              const availability = availabilityDates.filter(av => equalDateNoTime(av.date, day.date))?.[0] ?? {};
+              const availability = availabilityDates.find(av => equalDateNoTime(av.date, day.date));
+              const isActive = !day.isEmpty && !day.isDisabled;
               return (
                 <button
+                  type="button"
                   key={day.date.getTime()}
-                  className={`${styles.cell} ${getDateClasses(day)}`}
-                  onClick={() => !day.isEmpty && !day.isDisabled && onDateClick(day.date)}
-                  onMouseEnter={isHoverMode ? () => handleDateHover(!day.isEmpty && !day.isDisabled ? day.date : null) : undefined}
+                  disabled={!isActive}
+                  onClick={() => onDateClick(day.date)}
+                  onMouseEnter={isHoverMode ? () => handleDateHover(isActive ? day.date : null) : undefined}
                   onMouseLeave={isHoverMode ? () => handleDateHover(null) : undefined}
+                  className={`flex min-h-16 flex-col items-start gap-1 border-0 border-r border-line p-1.5 text-left font-sans last:border-r-0 enabled:cursor-pointer sm:min-h-24 sm:p-2.5 ${getCellClass(day)}`}
                 >
                   {!day.isEmpty && (
                     <>
-                      <span className={styles.cellDay}>{day.label}</span>
-                      <div className={styles.cellDetails}>
-                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
-                          {!!availability.amount && Boolean(availability.discount) && (
-                            <>
-                              <span className={styles.label}>{t('Month.initial')}</span>
-                              <span className={`${styles.value} ${styles.initial}`}>&euro; {availability.amount}</span>
-                            </>
+                      <span className="text-sm font-semibold">{day.label}</span>
+                      {!!availability?.amountFinal && (
+                        <span className="mt-auto flex flex-col text-[11px] leading-tight sm:text-sm">
+                          {!!availability.discount && (
+                            <span className="hidden opacity-70 sm:block">
+                              <span className="line-through">&euro;{availability.amount}</span> −{availability.discount}%
+                            </span>
                           )}
-                        </div>
-                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
-                          {Boolean(availability.discount) && (
-                            <>
-                              <span className={styles.label}>{t('Month.discount')}</span>
-                              <span className={styles.minus}>-</span>
-                              <span className={styles.value}>{availability.discount} %</span>
-                            </>
-                          )}
-                        </div>
-                        <div className={`${styles.cellLabelValue} ${getDateClasses(day)}`}>
-                          {Boolean(availability.amountFinal) && (
-                            <>
-                              <span className={`${styles.label} ${styles.final}`}>{t('Month.final')}</span>
-                              <span className={`${styles.value} ${styles.final}`}>&euro; {availability.amountFinal}</span>
-                            </>
-                          )}
-                        </div>
-                      </div>
+                          <span className="font-semibold">
+                            <span className="sr-only">{t('Month.final')}</span>
+                            &euro;{availability.amountFinal}
+                          </span>
+                        </span>
+                      )}
                     </>
                   )}
                 </button>

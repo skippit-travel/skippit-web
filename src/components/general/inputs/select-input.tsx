@@ -1,112 +1,51 @@
-import Chip from '@mui/material/Chip';
-import MenuItem from '@mui/material/MenuItem';
-import Checkbox from '@mui/material/Checkbox';
-import InputLabel from '@mui/material/InputLabel';
-import FormControl from '@mui/material/FormControl';
-import FormHelperText from '@mui/material/FormHelperText';
-import Select, { SelectProps } from '@mui/material/Select';
-import { SelectChangeEvent as MuiSelectChangeEvent } from '@mui/material';
-import useI18n from 'i18n/use-i18n';
-import styles from 'components/general/inputs/select-input.module.scss';
+import { useId } from 'react';
+import { ChevronDown } from 'lucide-react';
+import FieldFrame from 'components/general/inputs/field-frame';
+import { controlClass } from 'components/general/inputs/control-class';
 
-type OptionValue = string | number;
-type SelectValue = OptionValue | OptionValue[];
+export type OptionValue = string | number;
 export type SelectOption = { value: OptionValue; label: string };
 
-type Props = Omit<SelectProps<SelectValue>, 'error'> & {
+type Props = {
+  name: string;
+  label?: string;
   placeholder?: string;
   options: SelectOption[];
+  value?: OptionValue | null;
   error?: string;
-  displayEmpty?: boolean;
-  multiple?: boolean;
-  allOption?: boolean;
+  required?: boolean;
+  onChange: (value: OptionValue) => void;
+  onBlur?: () => void;
+  className?: string;
 };
 
-const ALL = 'all';
-
-const SelectInput = ({
-  allOption = false,
-  ref,
-  id,
-  name,
-  label,
-  options,
-  placeholder,
-  value,
-  error = '',
-  onBlur = () => {},
-  onChange,
-  displayEmpty = false,
-  multiple = false,
-  variant = 'outlined',
-  style,
-  className = '',
-}: Props) => {
-  const { t } = useI18n();
-  const allValues = options.map(option => option.value);
-  const isAllSelected = Array.isArray(value) && value.length === options.length;
-  const shownOptions = allOption ? [{ value: ALL, label: t('options.all') }, ...options] : options;
-  const isChecked = (optionValue: OptionValue) => (optionValue === ALL ? isAllSelected : Array.isArray(value) && value.includes(optionValue));
-
-  const handleChange: SelectProps<SelectValue>['onChange'] = (event, child) => {
-    const selected = event.target.value;
-    if (allOption && Array.isArray(selected) && selected.includes(ALL)) {
-      event.target.value = isAllSelected ? [] : allValues;
-    }
-    onChange?.(event, child);
-  };
-
+const SelectInput = ({ name, label, placeholder, options, value, error, required, onChange, onBlur, className }: Props) => {
+  const errorId = useId();
   return (
-    <FormControl variant={variant} error={!!error} className={className} style={style} fullWidth>
-      {label && <InputLabel htmlFor={name}>{label}</InputLabel>}
-      <Select
-        label={label}
-        value={value}
-        onBlur={onBlur}
-        onChange={handleChange}
-        multiple={multiple || allOption}
-        inputRef={ref}
-        inputProps={{ id: id ?? name, name }}
-        MenuProps={{
-          PaperProps: { style: { maxHeight: 400 } },
-        }}
-        displayEmpty={displayEmpty}
-        className={styles.select}
-        variant={variant}
-        renderValue={
-          !multiple && !allOption
-            ? undefined
-            : selected => {
-                const selectedValues = Array.isArray(selected) ? selected : [selected];
-                if (selectedValues.length === 0 && placeholder) {
-                  return <em className={styles.placeholder}>{placeholder}</em>;
-                }
-                return (
-                  <div className={styles.selected}>
-                    {selectedValues.map(selectValue => (
-                      <Chip
-                        key={selectValue}
-                        label={options.find(opt => opt.value === selectValue)?.label}
-                        variant="outlined"
-                      />
-                    ))}
-                  </div>
-                );
-              }
-        }
-      >
-        {shownOptions.map(option => (
-          <MenuItem key={option.value} value={option.value}>
-            {(multiple || allOption) && <Checkbox checked={isChecked(option.value)} />}
-            {option.label}
-          </MenuItem>
-        ))}
-      </Select>
-      {error && <FormHelperText className={styles.error}>{error}</FormHelperText>}
-    </FormControl>
+    <FieldFrame label={label} required={required} error={error} errorId={errorId} className={className}>
+      <span className="relative flex">
+        <select
+          name={name}
+          value={value ?? ''}
+          required={required}
+          aria-invalid={Boolean(error)}
+          aria-describedby={error ? errorId : undefined}
+          onBlur={onBlur}
+          onChange={event => {
+            const option = options.find(item => String(item.value) === event.target.value);
+            if (option) onChange(option.value);
+          }}
+          className={`${controlClass(Boolean(error))} h-12 cursor-pointer appearance-none pr-10 ${value === '' || value == null ? 'text-muted' : ''}`}
+        >
+          <option value="" disabled>{placeholder ?? ''}</option>
+          {options.map(option => (
+            <option key={option.value} value={option.value} className="text-body">{option.label}</option>
+          ))}
+        </select>
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted" aria-hidden />
+      </span>
+    </FieldFrame>
   );
 };
 
 export default SelectInput;
-
-export type SelectChangeEvent = MuiSelectChangeEvent<SelectValue>;

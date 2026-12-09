@@ -15,14 +15,12 @@ import CrewListingLicence from 'components/business/profile/crew-listing-licence
 import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/crew-listing-company-details';
 import CrewListingPersonalDetails from 'components/business/profile/crew-listing-personal-details';
-import styles from 'pages/listing/crew/[id]/skipper-listing-page.module.scss';
 
 const SkipperListingPage = () => {
   const { t } = useI18n();
   const { id } = useRouter().query;
   const skipperId = Number(id);
   const { onUpload, onDelete } = useUpload();
-  // prettier-ignore
   const {
     errors,
     commons,
@@ -53,7 +51,7 @@ const SkipperListingPage = () => {
       enableReinitialize
     >
       {({ values, touched, setFieldValue }) => (
-        <Form className={styles.listingForm}>
+        <Form noValidate>
           <LayoutListingWizard
             tabTitle={currentStep ? t(`listing.crew.title.${currentStep}`) : t('listing.crew.title')}
             headerTitle={currentStep ? t(steps[currentStep].label) : undefined}

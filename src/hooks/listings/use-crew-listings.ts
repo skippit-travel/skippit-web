@@ -8,7 +8,7 @@ import showConfirmationModal from 'components/layout/modal/show-confirmation-mod
 
 export default function useCrewListings() {
   const { t } = useI18n();
-  const { data, mutate } = useSWR<Page<CrewListingTeaserDef>>(paths.businessSkippers);
+  const { data, isLoading, mutate } = useSWR<Page<CrewListingTeaserDef>>(paths.businessSkippers);
   const crews = transformCrewListings(data?.content ?? []);
 
   const onChangeStatus = async (id: number, status: Status) => {
@@ -23,5 +23,5 @@ export default function useCrewListings() {
     await mutate();
   };
 
-  return { crews, onChangeStatus, onDelete };
+  return { crews, isLoading, onChangeStatus, onDelete };
 }
