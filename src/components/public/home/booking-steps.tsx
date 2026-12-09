@@ -11,7 +11,7 @@ const BookingSteps = () => {
           <h2 className="font-display text-3xl font-bold tracking-tight text-ink">{t('home.steps.title')}</h2>
           <p className="mt-3 text-muted">{t('home.steps.note')}</p>
         </div>
-        <ol className="grid gap-8 md:grid-cols-3">
+        <ol className="m-0 grid list-none gap-8 p-0 md:grid-cols-3">
           {STEPS.map(step => (
             <li key={step} className="border-t-2 border-ink pt-4">
               <span className="text-sm font-semibold text-primary">{step}</span>

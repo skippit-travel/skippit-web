@@ -17,7 +17,7 @@ type Props = {
   tinted?: boolean;
 };
 
-const navLinkClass = 'flex items-center gap-2 rounded-control px-3.5 py-2 text-[15px] font-medium text-ink no-underline hover:bg-ink/5';
+const navLinkClass = 'flex items-center font-sans gap-2 rounded-control px-3.5 py-2 text-[15px] font-medium text-ink no-underline hover:bg-ink/5';
 
 const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, tinted = false }: Props) => {
   const { t } = useI18n();
