@@ -22,7 +22,7 @@ const Toast = ({ id, message, variant, ref }: CustomContentProps & { ref?: Ref<H
     variant === 'error' ? (
       <CircleAlert size={20} className="shrink-0 text-danger" aria-hidden="true" />
     ) : variant === 'success' ? (
-      <CircleCheck size={20} className="shrink-0 text-primary" aria-hidden="true" />
+      <CircleCheck size={20} className="shrink-0 text-ink" aria-hidden="true" />
     ) : (
       <Info size={20} className="shrink-0 text-ink" aria-hidden="true" />
     );

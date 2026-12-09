@@ -35,8 +35,9 @@ theme values change:
   actions.
 - Cream is not used as a surface: next to white it is too faint to read as a band. It stays a
   print and dark-background color in the brand guide.
-- Booking badges: "success" was `primary` text on `tint`, which would now show approved and paid
-  bookings in scarlet. Success becomes a solid `ink` badge with white text.
+- Success and done states that used `primary` would now read as errors in scarlet. They move to
+  `ink`: the "success" booking badge becomes solid `ink` with white text, finished steps of the
+  listing wizard get an `ink` marker, and the success toast an `ink` icon.
 - Type: Montserrat for headings (`font-display`), at semibold as the guide asks. Avenir Next is
   not free to embed, so body and UI text (`font-sans`) use Nunito Sans, its closest open
   counterpart. Both load through `next/font`.
