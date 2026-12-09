@@ -461,7 +461,7 @@ export default {
   'listing.crew.profile.regions.title': 'Regions',
   'listing.crew.profile.regions.description': 'Choose the regions you can travel to. Guests see them on your profile.',
   'listing.crew.profile.regions.select': 'Select regions',
-  'listing.crew.STEP_2.regions.null': 'Working areas is required',
+  'listing.crew.STEP_2.regions.null': 'Choose at least one region',
   'listing.crew.STEP_2.areaGroups.null': 'Working areas is required',
   'listing.crew.profile.tags.title': 'What do you like to do?',
   'listing.crew.profile.tags.description':

@@ -11,14 +11,16 @@ export default function useCrewListings() {
   const { data, isLoading, mutate } = useSWR<Page<CrewListingTeaserDef>>(paths.businessSkippers);
   const crews = transformCrewListings(data?.content ?? []);
 
+  const confirm = (message: string) => showConfirmationModal({ message }).then(() => true, () => false);
+
   const onChangeStatus = async (id: number, status: Status) => {
-    await showConfirmationModal({ message: t(`useCrewListings.${status}.message`) });
+    if (!(await confirm(t(`useCrewListings.${status}.message`)))) return;
     await api.put(paths.businessSkipperStatus(id), { status });
     await mutate();
   };
 
   const onDelete = async (id: number) => {
-    await showConfirmationModal({ message: t('useCrewListings.delete.message') });
+    if (!(await confirm(t('useCrewListings.delete.message')))) return;
     await api.del(paths.businessSkipper(id));
     await mutate();
   };

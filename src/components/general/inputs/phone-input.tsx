@@ -23,6 +23,7 @@ const PhoneInput = ({ name, label, value = '', error, required, defaultCountry =
         value={value}
         specialLabel=""
         country={defaultCountry}
+        defaultMask="... ... ...."
         onBlur={onBlur}
         onChange={(phone, country) => 'dialCode' in country && onChange(phone, country)}
         inputProps={{ name, required, 'aria-invalid': Boolean(error), 'aria-describedby': error ? errorId : undefined }}

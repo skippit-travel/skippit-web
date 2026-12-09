@@ -22,7 +22,6 @@ type Props = {
 
 const classNames = {
   ...dayPickerClassNames,
-  month_caption: 'flex h-9 items-center font-display text-base font-semibold text-ink',
   dropdowns: 'flex items-center gap-3',
   dropdown_root: 'relative inline-flex items-center',
   dropdown: 'absolute inset-0 w-full cursor-pointer opacity-0',

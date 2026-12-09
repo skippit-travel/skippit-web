@@ -65,7 +65,7 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={handleSelectMonth} className={secondaryButtonClass}>{t('AvailabilityCalendar.select.month')}</button>
           <button type="button" onClick={handleSelectSeason} className={secondaryButtonClass}>{t('AvailabilityCalendar.select.season')}</button>
-          <button type="button" onClick={handleClearCalendar} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
+          <button type="button" onClick={handleClearCalendar} className="inline-flex h-11 cursor-pointer items-center rounded-control border border-line bg-white px-5 font-sans text-[15px] font-semibold text-danger hover:bg-danger-tint">
             {t('AvailabilityCalendar.clear')}
           </button>
         </div>

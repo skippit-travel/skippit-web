@@ -36,12 +36,12 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
 
   return (
     <header className={`font-sans ${tinted ? 'bg-tint' : 'border-b border-line bg-white'}`}>
-      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
+      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-12">
         <Link href={ROUTES.HOME} className="font-display text-[27px] font-bold tracking-tight text-ink no-underline">
           Skippit
         </Link>
         {isBusiness && isBusinessView && (
-          <nav className="flex items-center gap-1">
+          <nav className="flex items-center sm:gap-1">
             {businessLinks.map(({ href, label, Icon }) => (
               <Link
                 key={href}

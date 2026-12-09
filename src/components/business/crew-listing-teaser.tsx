@@ -17,7 +17,7 @@ type Props = {
 };
 
 const actionClass =
-  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-control border-0 bg-transparent px-3 font-sans text-[15px] font-semibold text-ink no-underline hover:bg-tint';
+  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-control border-0 bg-transparent px-3 font-sans text-[15px] font-semibold no-underline';
 
 const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, preview, onChangeStatus, onDelete }: Props) => {
   const { t } = useI18n();
@@ -31,15 +31,15 @@ const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, previe
         </div>
       </div>
       <div className="-mx-3 -mb-2 flex flex-wrap gap-1 border-t border-line pt-3">
-        <Link href={edit} className={actionClass}>
+        <Link href={edit} className={`${actionClass} text-ink hover:bg-tint`}>
           <Pencil className="size-4" aria-hidden />
           {t('CrewListingTeaser.edit')}
         </Link>
-        <Link href={availability} className={actionClass}>
+        <Link href={availability} className={`${actionClass} text-ink hover:bg-tint`}>
           <CalendarDays className="size-4" aria-hidden />
           {t('CrewListingTeaser.availability')}
         </Link>
-        <Link href={preview} target="_blank" className={actionClass}>
+        <Link href={preview} target="_blank" className={`${actionClass} text-ink hover:bg-tint`}>
           <Eye className="size-4" aria-hidden />
           {t('CrewListingTeaser.preview')}
         </Link>
