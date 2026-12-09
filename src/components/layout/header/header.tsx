@@ -27,6 +27,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   const createDraftSkipper = useCreateDraftSkipper();
   const [signUpOpen, setSignUpOpen] = useState(false);
   const isBusiness = authorities.includes(Permission.BUSINESS);
+  const showBusinessNav = isBusiness && isBusinessView;
 
   const businessLinks = [
     { href: ROUTES.BUSINESS_DASHBOARD, label: t('Header.dashboard'), Icon: LayoutDashboard },
@@ -39,9 +40,10 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
     <header className={`font-sans ${tinted ? 'bg-tint' : 'border-b border-line bg-white'}`}>
       <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-12">
         <Link href={ROUTES.HOME} className="flex shrink-0">
-          <Image src="/img/logo.svg" alt="Skippit" width={93} height={28} priority />
+          {showBusinessNav && <Image src="/img/logo-mark.svg" alt="Skippit" width={37} height={28} priority className="sm:hidden" />}
+          <Image src="/img/logo.svg" alt="Skippit" width={125} height={28} priority className={showBusinessNav ? 'hidden sm:block' : undefined} />
         </Link>
-        {isBusiness && isBusinessView && (
+        {showBusinessNav && (
           <nav className="flex items-center sm:gap-1">
             {businessLinks.map(({ href, label, Icon }) => (
               <Link

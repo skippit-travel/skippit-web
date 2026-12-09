@@ -44,7 +44,7 @@ const LayoutListingWizard = ({
       <header className="sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex h-16 max-w-page items-center gap-3 px-4 sm:px-6 lg:px-12">
           <Link href={ROUTES.HOME} className="flex shrink-0">
-            <Image src="/img/logo.svg" alt="Skippit" width={79} height={24} priority />
+            <Image src="/img/logo.svg" alt="Skippit" width={107} height={24} priority />
           </Link>
           <div className="ml-auto flex items-center gap-2">
             <Link href={ROUTES.BUSINESS_LISTINGS} className="hidden px-3 text-[15px] font-semibold text-muted no-underline hover:text-ink sm:inline">

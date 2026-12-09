@@ -41,8 +41,12 @@ theme values change:
 - Type: Montserrat for headings (`font-display`), at semibold as the guide asks. Avenir Next is
   not free to embed, so body and UI text (`font-sans`) use Nunito Sans, its closest open
   counterpart. Both load through `next/font`.
-- The header and the listing wizard show the wordmark SVG instead of the "Skippit" text, and the
-  favicon becomes the whale mark.
+- The header and the listing wizard show the logo instead of the "Skippit" text: the whale mark
+  beside the wordmark, in one SVG (`public/img/logo.svg`). The brand files only offer the stacked
+  lock-up, which is too small to read at header height, so the mark sits on the wordmark's
+  baseline, about as tall as its ascenders. On phones the business header shows only the mark
+  (`public/img/logo-mark.svg`): with the business links and the account menu, the full logo does
+  not fit a 375 px screen. The favicon is the whale mark.
 
 ## Verification
 

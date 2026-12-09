@@ -1,6 +1,6 @@
 # Use the site header: sign up or log in as a visitor, open the account menu and log out as a member, and move around the business pages.
 # touches: src/components/layout/header/header.tsx src/components/layout/header/user-menu-dropdown.tsx src/hooks/auth/use-logout.ts
-# expects: a visitor's header shows the Skippit wordmark image (logo.svg, loaded) as its home link, a Become a skipper link to skipper registration, a Log in link and a Sign up button, and no account menu (header.tsx: Header) -> Guest header
+# expects: a visitor's header shows the Skippit logo image, the whale mark beside the wordmark (logo.svg, loaded), as its home link, a Become a skipper link to skipper registration, a Log in link and a Sign up button, and no account menu (header.tsx: Header) -> Guest header
 # expects: the Become a skipper link is hidden on narrow screens (header.tsx: Header) -> Guest header
 # expects: the Log in link opens the login page, and the Skippit logo returns to the home page (header.tsx: Header) -> Open login
 # expects: the Sign up button opens the Join Skippit dialog with the traveller and skipper choices, and closing it hides the dialog (header.tsx: Header) -> Open sign-up
@@ -13,6 +13,7 @@
 # expects: when the server cannot end the session the user is logged out on the device and told so in an error notification (header.tsx: useLogout) -> Log out when revoke fails
 # expects: a traveller's Become a skipper button creates a draft listing and opens its wizard (header.tsx: Header) -> Become a skipper as traveller
 # expects: a business account in business view sees the Dashboard, Messages, Listings and Bookings links with the current page marked, and no Become a skipper entry (header.tsx: Header) -> Business navigation
+# expects: on a phone the business header shows only the whale mark (logo-mark.svg) as its home link, so the navigation and the account menu fit the screen (header.tsx: Header) -> Business navigation on a phone
 # expects: a business navigation link opens its page and becomes the current page (header.tsx: Header) -> Business navigation link
 # expects: a business account outside business view has no business navigation, and its menu adds Dashboard (header.tsx: Header; user-menu-dropdown.tsx: UserMenuDropdown) -> Business account on the home page
 # expects: an admin's account menu starts with Admin panel and leaves out Dashboard (user-menu-dropdown.tsx: UserMenuDropdown) -> Admin menu
@@ -36,7 +37,7 @@ cleanup() {
   done
 }
 
-step "Guest header" "A visitor opens /; the header has the Skippit wordmark image, Become a skipper, Log in and Sign up and no account menu, and Become a skipper is hidden on a narrow screen."
+step "Guest header" "A visitor opens /; the header has the Skippit logo image (whale mark and wordmark), Become a skipper, Log in and Sign up and no account menu, and Become a skipper is hidden on a narrow screen."
 account.sh create "$user" user Verify Header > /dev/null
 account.sh create "$owner" user Verify Owner > /dev/null
 account.sh create "$business" business Verify Business > /dev/null
@@ -48,7 +49,9 @@ pw.sh run-code "async page => {
   const links = JSON.stringify(await banner.getByRole('link').evaluateAll(els => els.map(e => (e.textContent.trim() || e.querySelector('img')?.alt) + ' ' + e.getAttribute('href'))));
   if (links !== JSON.stringify(['Skippit /', 'Become a skipper /auth/register/skipper', 'Log in /auth/login'])) throw new Error('visitor header links: ' + links);
   const logo = banner.getByRole('img', { name: 'Skippit' });
-  if (!(await logo.evaluate(img => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith('/img/logo.svg')))) throw new Error('the header wordmark did not load');
+  if (!(await logo.evaluate(img => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith('/img/logo.svg')))) throw new Error('the header logo did not load');
+  const logoSvg = await logo.evaluate(img => fetch(img.currentSrc).then(r => r.text()));
+  if (!logoSvg.includes('fill=\"#81b5ff\"')) throw new Error('the header logo has no whale mark (no sky-blue eye)');
   await banner.getByRole('button', { name: 'Sign up' }).waitFor();
   if (await page.getByRole('button', { name: 'Open account menu' }).count()) throw new Error('a visitor sees the account menu');
   const size = page.viewportSize() || { width: 1280, height: 720 };
@@ -181,6 +184,25 @@ pw.sh run-code "async page => {
   if (await page.getByRole('banner').getByText('Become a skipper').count()) throw new Error('a business account sees Become a skipper');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/business-navigation.png" > /dev/null
+
+step "Business navigation on a phone" "On a 375 px wide screen, the business header shows only the whale mark as its home link, and the account menu ends inside the screen."
+pw.sh run-code "async page => {
+  const size = page.viewportSize() || { width: 1280, height: 720 };
+  await page.setViewportSize({ width: 375, height: 700 });
+  try {
+    const banner = page.getByRole('banner');
+    const logo = banner.getByRole('img', { name: 'Skippit' });
+    if ((await logo.count()) !== 1) throw new Error('phone business header shows ' + (await logo.count()) + ' logo images');
+    if (!(await logo.evaluate(img => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith('/img/logo-mark.svg')))) throw new Error('the phone business header does not show the whale mark');
+    const menu = await banner.getByRole('button', { name: 'Open account menu' }).boundingBox();
+    const menuRight = menu.x + menu.width;
+    if (menuRight > 375) throw new Error('the account menu ends at ' + Math.round(menuRight) + ' px on a 375 px screen');
+    await page.screenshot({ path: '$EVIDENCE/business-navigation-phone.png' });
+  } finally {
+    await page.setViewportSize(size);
+  }
+  await page.getByRole('banner').getByRole('img', { name: 'Skippit' }).and(page.locator('[src$=\"/img/logo.svg\"]')).waitFor();
+}" > /dev/null
 
 step "Business navigation link" "Choose Messages in the business navigation; /business/messages opens and Messages becomes the current page."
 pw.sh run-code "async page => {
