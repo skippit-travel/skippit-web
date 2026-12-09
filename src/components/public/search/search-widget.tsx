@@ -1,7 +1,9 @@
 import { useRef, useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import { Anchor, Check, ChevronDown, Sailboat, Search, Ship } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import Product from 'utils/vars/product';
+import LicenceType from 'utils/vars/commons/licence-type';
 import type Option from 'utils/types/option';
 import type { SearchOptions } from 'utils/types/search';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
@@ -15,6 +17,7 @@ type Props = {
 const cellClass = 'flex min-w-0 cursor-pointer flex-col items-start gap-0.5 px-4 py-3 text-left font-sans hover:bg-tint/60';
 const labelClass = 'text-xs font-semibold text-ink';
 const valueClass = (filled: boolean) => `w-full truncate text-[15px] ${filled ? 'text-body' : 'text-muted'}`;
+const licenceIcons: Record<string, typeof Anchor> = { [LicenceType.SAILBOAT]: Sailboat, [LicenceType.POWERBOAT]: Ship };
 
 const SearchWidget = ({ options }: Props) => {
   const { t } = useI18n();
@@ -27,7 +30,7 @@ const SearchWidget = ({ options }: Props) => {
   const [location, setLocation] = useState<Option | null>(null);
   const [licenceType, setLicenceType] = useState('');
   const [openPanel, setOpenPanel] = useState<'dates' | 'where' | null>(null);
-  const licenceRef = useRef<HTMLSelectElement>(null);
+  const licenceRef = useRef<HTMLButtonElement>(null);
   const focusLicenceOnClose = useRef(false);
   const onSearch = useSearch(product);
 
@@ -115,23 +118,49 @@ const SearchWidget = ({ options }: Props) => {
             </button>
           )}
         />
-        <label className={`${cellClass} relative col-span-2 lg:col-span-1`}>
-          <span className={labelClass}>{t('public.search.filters.licence-type')}</span>
-          <select
-            ref={licenceRef}
-            value={licenceType}
-            onChange={event => setLicenceType(event.target.value)}
-            className={`${valueClass(!!licenceType)} cursor-pointer appearance-none border-0 bg-transparent p-0 pr-6 font-sans outline-none`}
-          >
-            <option value="">{t('home.search.type.any')}</option>
-            {options.licenceTypes.map(option => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
-          <ChevronDown className="pointer-events-none absolute right-4 bottom-3.5 size-4 text-muted" aria-hidden />
-        </label>
+        <DropdownMenu.Root modal={false}>
+          <DropdownMenu.Trigger asChild>
+            <button ref={licenceRef} type="button" className={`${cellClass} group relative col-span-2 pr-10 data-[state=open]:bg-tint/60 lg:col-span-1`}>
+              <span className={labelClass}>{t('public.search.filters.licence-type')}</span>
+              <span className={valueClass(!!licenceType)}>
+                {options.licenceTypes.find(option => option.value === licenceType)?.label ?? t('home.search.type.any')}
+              </span>
+              <ChevronDown
+                className="pointer-events-none absolute right-4 bottom-3.5 size-4 text-muted transition-transform group-data-[state=open]:rotate-180"
+                aria-hidden
+              />
+            </button>
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content
+              align="start"
+              sideOffset={8}
+              collisionPadding={16}
+              className="z-[1300] w-[max(var(--radix-dropdown-menu-trigger-width),16rem)] rounded-panel bg-white p-1.5 font-sans shadow-raised"
+            >
+              <DropdownMenu.RadioGroup value={licenceType} onValueChange={setLicenceType}>
+                {[{ value: '', label: t('home.search.type.any') }, ...options.licenceTypes].map(option => {
+                  const Icon = licenceIcons[option.value] ?? Anchor;
+                  return (
+                    <DropdownMenu.RadioItem
+                      key={option.value}
+                      value={option.value}
+                      className="group flex cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-[15px] text-body outline-none data-[highlighted]:bg-tint data-[state=checked]:font-semibold data-[state=checked]:text-ink"
+                    >
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-muted group-data-[highlighted]:bg-white group-data-[state=checked]:bg-primary group-data-[state=checked]:text-white">
+                        <Icon className="size-[18px]" aria-hidden />
+                      </span>
+                      <span className="flex-1">{option.label}</span>
+                      <DropdownMenu.ItemIndicator>
+                        <Check className="size-4 text-primary" aria-hidden />
+                      </DropdownMenu.ItemIndicator>
+                    </DropdownMenu.RadioItem>
+                  );
+                })}
+              </DropdownMenu.RadioGroup>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
         <div className="col-span-2 p-1.5 lg:col-span-1">
           <button
             type="button"
