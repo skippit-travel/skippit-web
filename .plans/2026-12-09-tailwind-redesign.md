@@ -1,6 +1,6 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layer 1 (foundation) is being built.
+Status: in progress. Layer 1 (foundation) is merged; layer 2 (app shell) is in review.
 
 ## Objective
 
@@ -56,7 +56,15 @@ Each layer is one PR in a `gh stack`. Every layer passes lint, typecheck, test a
 screen it touches is checked in the running app at desktop and phone widths.
 
 1. Foundation: this plan, the theme tokens and the fonts. No visible change.
-2. App shell: header, footer, default layout, page titles, the info banners and the home page.
+2. App shell: header, footer, default layout, page titles and the home page.
+   - The header scrolls with the page, as in the mockup, instead of staying fixed.
+   - Home marina tiles come from the active locations. A location shows a photo once its code is
+     added to `MARINA_PHOTOS` in `marina-tiles.tsx` with an image in `public/img`; until then it
+     shows a plain tile. The photo mosaic is used only when the first tile has a photo.
+   - The "Where" field filters as you type (cmdk), since the number of locations can grow.
+   - Dropped: the empty "Planner" tab, the lorem-ipsum info banners, the "crew you can hire"
+     section (guests can only search skippers) and the footer social links (both pointed at the
+     Facebook home page).
 3. Auth: login, sign-up (page and modal), forgot password, email verification, upload photo.
 4. Search and listings: search pages, skipper and yacht pages, the availability widgets.
 5. Bookings and payments: booking flow, success pages, trips, bank payment.

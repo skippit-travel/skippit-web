@@ -18,16 +18,16 @@ const LayoutCms = ({ title = 'Skippit', children }: Props) => {
       <Head>
         <title>{title}</title>
       </Head>
-      <Header
-        isAuthenticated={isAuthenticated}
-        authorities={authorities}
-        className={styles.header}
-      />
+      <div className={styles.header}>
+        <Header isAuthenticated={isAuthenticated} authorities={authorities} />
+      </div>
       <AsideCms className={styles.aside} />
       <main className={styles.main}>
         {children}
       </main>
-      <Footer isAuthenticated={isAuthenticated} className={styles.footer} />
+      <div className={styles.footer}>
+        <Footer isAuthenticated={isAuthenticated} authorities={authorities} />
+      </div>
     </div>
   );
 };
