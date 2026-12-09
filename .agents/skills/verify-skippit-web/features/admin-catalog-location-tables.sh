@@ -17,11 +17,19 @@
 # expects: Edit opens the location's stored values and Save stores a changed status, code, region and name translation while keeping the Nausys mapping (locations.tsx: AdminLocationsPage) -> Edit location
 # expects: a location saved without a Nausys mapping is stored without one (locations.tsx: AdminLocationsPage) -> Location without mapping
 # expects: a location saved with no region is sent without one and refused with the save error notification (locations.tsx: AdminLocationsPage) -> Location without region
+# expects: the Nausys location column shows each location's saved mapping even when the Nausys locations answer arrives after the locations list (locations.tsx: AdminLocationsPage) -> Late Nausys answer
+# known failure: Late Nausys answer
 
 admin=verify-admin-catalog-location-tables-1@example.com
 p=verify-admin-catalog-location-tables-
 admin_api() { api.sh --as "$admin" "$@"; }
 lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")
+reload_holding="const reloadHolding = async (page, held, until) => {
+  const heldDone = page.waitForResponse(response => response.url().endsWith(held));
+  const untilDone = page.waitForResponse(response => response.url().endsWith(until));
+  await page.route('**' + held, async route => { await untilDone; await route.continue(); });
+  try { await page.reload(); await heldDone; } finally { await page.unroute('**' + held); }
+};"
 
 
 cleanup() {
@@ -177,7 +185,8 @@ pw.sh run-code "async page => { $lib
   if (!mappings.includes('Stub Marina')) throw new Error('mapping options: ' + mappings.join());
   await pick(dialog, 'nausysLocationMapping.externalLocationId', 'Stub Marina');
   await saveRecord(dialog);
-  await page.reload();
+  $reload_holding
+  await reloadHolding(page, '/api/admin/locations', '/api/admin/nausys/locations');
   await search(page, '${p}location-1');
   const saved = rowOf(page, '${p}location-1-EN');
   await saved.getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor();
@@ -201,7 +210,8 @@ pw.sh run-code "async page => { $lib
   await pick(dialog, 'region.id', 'Cyclades');
   await fillField(dialog, 'nameTranslations.textES', 'changed');
   await saveRecord(dialog);
-  await page.reload();
+  $reload_holding
+  await reloadHolding(page, '/api/admin/locations', '/api/admin/nausys/locations');
   await search(page, '${p}location-1');
   await rowById(page, '$location').getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor();
   const cells = await texts(rowById(page, '$location'));
@@ -236,3 +246,12 @@ pw.sh run-code "async page => { $lib
   await cancelRecord(dialog);
 }" > /dev/null
 admin_api GET /api/admin/locations | jq -e --arg c "${p}location-3" 'all(.code != $c)' > /dev/null
+
+step "Late Nausys answer" "Reload /admin/locations while the Nausys locations answer arrives after the locations list; the mapped location's Nausys location cell shows Stub Marina."
+db.sh "select external_location_id || ' ' || source from skp_location_mapping where location_fk = $location" | grep -qx '2001 NAUSYS'
+pw.sh run-code "async page => { $lib
+  $reload_holding
+  await reloadHolding(page, '/api/admin/nausys/locations', '/api/admin/locations');
+  await search(page, '${p}location-1');
+  await rowById(page, '$location').getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor({ timeout: 10000 });
+}" > /dev/null
