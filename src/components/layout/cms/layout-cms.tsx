@@ -9,10 +9,10 @@ type Props = {
 };
 
 const LayoutCms = ({ title, children }: Props) => (
-  <LayoutDefault title={title}>
-    <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
+  <LayoutDefault title={title} fullWidth>
+    <div className="flex flex-1 flex-col lg:flex-row">
       <AsideCms />
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
         <LayoutTitle title={title} />
         {children}
       </div>
