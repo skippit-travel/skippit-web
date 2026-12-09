@@ -2,19 +2,20 @@ import withAuth from 'auth/with-auth';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import useSWR from 'swr';
+import useI18n from 'i18n/use-i18n';
 import useUpload from 'hooks/file/use-upload';
 import { paths } from 'actions/paths';
 import Link from 'next/link';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { ImageDef } from 'utils/shapes/general/image-shape';
 import { getRedirect } from 'utils/helpers/router-helpers';
-import LayoutDefault from 'components/layout/layout-default';
 import { getUserPlaceholderImage } from 'utils/media-utils';
-import Typography from '@mui/material/Typography';
+import AuthContainer from 'components/auth/auth-container';
+import { authButtonClass, AuthLink } from 'components/auth/auth-components';
 import UploadPhoto from 'components/settings/personal/upload-photo';
-import styles from 'pages/register/register-upload-photo-page.module.scss';
 
 const RegisterUploadPhotoPage = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
   const { data: photo, mutate } = useSWR<ImageDef | ''>(paths.settingsImage);
@@ -32,31 +33,20 @@ const RegisterUploadPhotoPage = () => {
   }
 
   return (
-    <LayoutDefault>
-      <div className={styles.overlay}>
-        <div className={styles.container}>
-          <Typography variant="h1" className={styles.title}>
-            Upload profile photo
-          </Typography>
-          <UploadPhoto
-            value={photo ? photo.small : undefined}
-            placeholder={getUserPlaceholderImage().small}
-            onUpload={onUploadLocal}
-            onDelete={onDeleteLocal}
-          />
-          <div className={styles.actions}>
-            <Link href={href} className={styles.skip}>
-              Skip
-            </Link>
-            {photo && (
-              <Link href={href} className={styles.done}>
-                Done
-              </Link>
-            )}
-          </div>
-        </div>
+    <AuthContainer title={t('auth.photo.title')} subtitle={t('auth.photo.subtitle')}>
+      <div className="-mx-4">
+        <UploadPhoto
+          value={photo ? photo.small : undefined}
+          placeholder={getUserPlaceholderImage().small}
+          onUpload={onUploadLocal}
+          onDelete={onDeleteLocal}
+        />
       </div>
-    </LayoutDefault>
+      <div className="mt-8 flex items-center justify-between gap-4">
+        <AuthLink href={href}>{t('auth.photo.skip')}</AuthLink>
+        {photo && <Link href={href} className={authButtonClass}>{t('auth.photo.done')}</Link>}
+      </div>
+    </AuthContainer>
   );
 };
 

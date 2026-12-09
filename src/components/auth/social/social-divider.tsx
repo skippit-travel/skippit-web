@@ -1,13 +1,12 @@
 import useI18n from 'i18n/use-i18n';
-import styles from 'components/auth/social/social-divider.module.scss';
 
 const SocialDivider = () => {
   const { t } = useI18n();
   return (
-    <div className={styles.divider}>
-      <span className={styles.dividerOr}>
-        {t('SocialDivider.or')}
-      </span>
+    <div className="my-6 flex items-center gap-4 text-sm text-muted">
+      <span className="h-px flex-1 bg-line" />
+      {t('SocialDivider.or')}
+      <span className="h-px flex-1 bg-line" />
     </div>
   );
 };

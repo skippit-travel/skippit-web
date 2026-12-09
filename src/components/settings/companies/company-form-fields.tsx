@@ -27,12 +27,11 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
           <TextField
             name="company.registeredName"
             label={t('listing.crew.company.registeredName')}
-            variant="outlined"
            
            
             required
           />
-          <TextField name="company.brandName" label={t('listing.crew.company.brandName')} variant="outlined" required />
+          <TextField name="company.brandName" label={t('listing.crew.company.brandName')} required />
         </div>
       </ListingSection>
       <ListingSection>
@@ -49,26 +48,26 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
             errorName="company.country"
             style={{ width: '230px' }}
           />
-          <TextField name="company.state" label={t('listing.crew.company.state')} variant="outlined" />
-          <TextField name="company.city" label={t('listing.crew.company.city')} variant="outlined" required />
-          <TextField name="company.zip" label={t('listing.crew.company.zip')} variant="outlined" required />
-          <TextField name="company.address" label={t('listing.crew.company.address')} variant="outlined" required />
-          <TextField name="company.address2" label={t('listing.crew.company.address2')} variant="outlined" />
+          <TextField name="company.state" label={t('listing.crew.company.state')} />
+          <TextField name="company.city" label={t('listing.crew.company.city')} required />
+          <TextField name="company.zip" label={t('listing.crew.company.zip')} required />
+          <TextField name="company.address" label={t('listing.crew.company.address')} required />
+          <TextField name="company.address2" label={t('listing.crew.company.address2')} />
         </div>
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.company.contact.title')} />
         <div className={styles.flexWrapper}>
           <PhoneField name="company.phone" label={t('listing.crew.company.phone')} />
-          <TextField name="company.email" label={t('listing.crew.company.email')} variant="outlined" required />
-          <TextField name="company.website" label={t('listing.crew.company.website')} variant="outlined" />
+          <TextField name="company.email" label={t('listing.crew.company.email')} required />
+          <TextField name="company.website" label={t('listing.crew.company.website')} />
         </div>
       </ListingSection>
       <ListingSection>
         <ListingQuestion title={t('listing.crew.company.vat.title')} />
         <div className={styles.flexWrapper}>
-          <TextField name="company.vatCode" label={t('listing.crew.company.vatCode')} variant="outlined" required />
-          <TextField name="company.vatNumber" label={t('listing.crew.company.vatNumber')} variant="outlined" required />
+          <TextField name="company.vatCode" label={t('listing.crew.company.vatCode')} required />
+          <TextField name="company.vatNumber" label={t('listing.crew.company.vatNumber')} required />
         </div>
       </ListingSection>
       <ListingSection>
@@ -76,7 +75,6 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
         <TextField
           name="company.directorName"
           label={t('listing.crew.company.directorName.title')}
-          variant="outlined"
          
          
           required

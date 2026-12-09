@@ -3,53 +3,38 @@ import useI18n from 'i18n/use-i18n';
 import { useState } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Button from '@mui/material/Button';
+import ROUTES from 'utils/vars/routes';
 import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
 import AuthContainer from 'components/auth/auth-container';
-import LayoutDefault from 'components/layout/layout-default';
-import { AuthForm, AuthFormActions, AuthFormTextField } from 'components/auth/auth-components';
+import TextField from 'components/general/fields/text-field';
+import { AuthAlert, AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
 
 function ForgotPasswordPage() {
   const { t } = useI18n();
-  const [success, setSuccess] = useState<string | undefined>(undefined);
+  const [sent, setSent] = useState(false);
 
-  const onSubmit = (values: ForgotValues) => {
+  const onSubmit = (values: ForgotValues) =>
     api.post(paths.authForgot, values.username, { headers: { 'Content-Type': 'text/plain' } })
-      .then(() => setSuccess(t('auth.forgot.success')));
-  };
+      .then(() => setSent(true));
 
   return (
-    <LayoutDefault>
-      <AuthContainer title={t('auth.forgot.title')} success={success}>
-        {
-          !success && (
-            <Formik
-              initialValues={{ username: '' }}
-              validate={validate}
-              onSubmit={onSubmit}
-            >
-              {
-                () => (
-                  <AuthForm>
-                    <AuthFormTextField
-                      type="email"
-                      name="username"
-                      label={t('auth.forgot.email')}
-                      placeholder={t('auth.forgot.email')}
-                      variant="outlined"
-                      autoComplete="username"
-                    />
-                    <AuthFormActions>
-                      <Button type="submit" variant="contained" color="primary" fullWidth>{t('auth.forgot.submit')}</Button>
-                    </AuthFormActions>
-                  </AuthForm>
-                )
-              }
-            </Formik>
-          )
-        }
-      </AuthContainer>
-    </LayoutDefault>
+    <AuthContainer title={t('auth.forgot.title')} subtitle={sent ? undefined : t('auth.forgot.subtitle')}>
+      {sent
+        ? <AuthAlert tone="success">{t('auth.forgot.success')}</AuthAlert>
+        : (
+          <Formik initialValues={{ username: '' }} validate={validate} onSubmit={onSubmit}>
+            {({ isSubmitting }) => (
+              <AuthForm>
+                <TextField type="email" name="username" label={t('auth.forgot.email')} autoComplete="username" autoFocus />
+                <AuthSubmitButton disabled={isSubmitting}>{t('auth.forgot.submit')}</AuthSubmitButton>
+              </AuthForm>
+            )}
+          </Formik>
+        )}
+      <p className="m-0 mt-6 text-[15px] text-muted">
+        <AuthLink href={ROUTES.AUTH_LOGIN}>{t('auth.forgot.back')}</AuthLink>
+      </p>
+    </AuthContainer>
   );
 }
 
@@ -57,7 +42,7 @@ type ForgotValues = { username: string };
 
 function validate(values: ForgotValues) {
   const errors: FormikErrors<ForgotValues> = {};
-  if (!values.username) errors.username = 'Please type your email!';
+  if (!values.username) errors.username = 'auth.login.email.null';
   return errors;
 }
 

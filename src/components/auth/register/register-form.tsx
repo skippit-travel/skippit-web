@@ -1,15 +1,10 @@
 import useI18n from 'i18n/use-i18n';
 import { Formik, type FormikErrors, type FormikHelpers } from 'formik';
-import Button from '@mui/material/Button';
 import Link from 'next/link';
-import {
-  AuthForm,
-  AuthFormActions,
-  AuthFormCheckbox,
-  AuthFormErrors,
-  AuthFormPassword,
-  AuthFormTextField,
-} from 'components/auth/auth-components';
+import ROUTES from 'utils/vars/routes';
+import TextField from 'components/general/fields/text-field';
+import CheckboxField from 'components/general/fields/checkbox-field';
+import { AuthErrors, AuthForm, AuthSubmitButton } from 'components/auth/auth-components';
 
 const InitialValues = {
   email: '',
@@ -49,57 +44,26 @@ const RegisterForm = ({ errors, onSubmit }: Props) => {
     <Formik initialValues={InitialValues} validate={validate} onSubmit={onSubmit}>
       {({ isSubmitting }) => (
         <AuthForm>
-          <AuthFormTextField
-            type="email"
-            name="email"
-            label={t('RegisterForm.email')}
-            placeholder={t('RegisterForm.email')}
-            variant="outlined"
-          />
-          <AuthFormTextField
-            name="firstName"
-            label={t('RegisterForm.firstName')}
-            placeholder={t('RegisterForm.firstName')}
-            variant="outlined"
-          />
-          <AuthFormTextField
-            name="lastName"
-            label={t('RegisterForm.lastName')}
-            placeholder={t('RegisterForm.lastName')}
-            variant="outlined"
-            autoComplete="username"
-          />
-          <AuthFormPassword
-            name="password"
-            label={t('RegisterForm.password')}
-            placeholder={t('RegisterForm.password')}
-            variant="outlined"
-            autoComplete="new-password"
-          />
-          <AuthFormPassword
-            name="passwordRepeat"
-            label={t('RegisterForm.passwordRepeat')}
-            placeholder={t('RegisterForm.passwordRepeat')}
-            variant="outlined"
-            autoComplete="new-password"
-          />
-          <AuthFormCheckbox
+          <TextField type="email" name="email" label={t('RegisterForm.email')} autoComplete="email" />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <TextField name="firstName" label={t('RegisterForm.firstName')} autoComplete="given-name" />
+            <TextField name="lastName" label={t('RegisterForm.lastName')} autoComplete="family-name" />
+          </div>
+          <TextField type="password" name="password" label={t('RegisterForm.password')} autoComplete="new-password" />
+          <TextField type="password" name="passwordRepeat" label={t('RegisterForm.passwordRepeat')} autoComplete="new-password" />
+          <CheckboxField
             name="acceptTerms"
             label={
-              <span>
+              <>
                 {t('RegisterForm.accept')}{' '}
-                <Link href="/legal/terms" target="_blank">
+                <Link href={ROUTES.LEGAL_TERMS} target="_blank" className="font-medium text-primary">
                   {t('RegisterForm.terms')}
                 </Link>
-              </span>
+              </>
             }
           />
-          <AuthFormErrors errors={errors} />
-          <AuthFormActions>
-            <Button type="submit" variant="contained" color="primary" fullWidth disabled={isSubmitting}>
-              {t('RegisterForm.register')}
-            </Button>
-          </AuthFormActions>
+          <AuthErrors errors={errors} />
+          <AuthSubmitButton disabled={isSubmitting}>{t('RegisterForm.register')}</AuthSubmitButton>
         </AuthForm>
       )}
     </Formik>

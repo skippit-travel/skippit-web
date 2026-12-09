@@ -43,35 +43,30 @@ const AddBankAccount = ({ onSubmit }: Props) => {
               name="holderName"
               label={t('settings.payout.add.bank.account.holderName')}
               placeholder={t('settings.payout.add.bank.account.holderName')}
-              variant="outlined"
               className={styles.formField}
             />
             <TextField
               name="bankName"
               label={t('settings.payout.add.bank.account.bankName')}
               placeholder={t('settings.payout.add.bank.account.bankName')}
-              variant="outlined"
               className={styles.formField}
             />
             <TextField
               name="swift"
               label={t('settings.payout.add.bank.account.swift')}
               placeholder={t('settings.payout.add.bank.account.swift')}
-              variant="outlined"
               className={styles.formField}
             />
             <TextField
               name="iban"
               label={t('settings.payout.add.bank.account.iban')}
               placeholder={t('settings.payout.add.bank.account.iban')}
-              variant="outlined"
               className={styles.formField}
             />
             <TextField
               name="ibanConfirm"
               label={t('settings.payout.add.bank.account.ibanConfirm')}
               placeholder={t('settings.payout.add.bank.account.ibanConfirm')}
-              variant="outlined"
               className={styles.formField}
             />
             <div className={styles.buttons}>

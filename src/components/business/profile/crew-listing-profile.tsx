@@ -67,10 +67,9 @@ const CrewListingProfile = ({
         <TextField
           name="bio"
           placeholder={t('business.listing.profile.basics.bio.placeholder')}
-          variant="outlined"
           multiline
           minRows={3}
-          slotProps={{ htmlInput: { maxLength: 1500 } }}
+          maxLength={1500}
           className={styles.bio}
         />
       </ListingSection>

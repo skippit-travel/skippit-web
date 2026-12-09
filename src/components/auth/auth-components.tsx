@@ -1,32 +1,32 @@
+import Link from 'next/link';
 import { Form } from 'formik';
-import { ComponentProps, ReactElement } from 'react';
-import Alert from '@mui/material/Alert';
-import CheckboxField from 'components/general/fields/checkbox-field';
-import TextField from 'components/general/fields/text-field';
-import styles from 'components/auth/auth-components.module.scss';
+import { ComponentProps, ReactNode } from 'react';
 
-type AuthFormCheckboxProps = ComponentProps<typeof CheckboxField> & {
-  label: ReactElement;
-};
-type AuthFormTextFieldProps = ComponentProps<typeof TextField>;
-type DivProps = ComponentProps<'div'>;
+export const authButtonClass = 'flex h-12 cursor-pointer items-center justify-center rounded-control border-0 bg-primary px-5 font-sans text-base font-semibold text-white no-underline hover:bg-primary-hover disabled:cursor-default disabled:opacity-60';
 
-export const AuthForm = (props: ComponentProps<typeof Form>) => <Form {...props} className={`${styles.form} ${props.className ?? ''}`} />
-export const AuthFormTextField = (props: AuthFormTextFieldProps) => <TextField {...props} className={styles.textField} />
-export const AuthFormPassword = (props: AuthFormTextFieldProps) => <TextField type="password" {...props} className={styles.password} />
-export const AuthFormCheckbox = (props: AuthFormCheckboxProps) => <CheckboxField {...props} className={styles.checkbox}/>
-export const AuthFormActions = (props: DivProps) => <div {...props} className={`${styles.actions} ${props.className ?? ''}`} />
-export const AuthFormActionsLinks = (props: DivProps) => <div {...props} className={`${styles.links} ${props.className ?? ''}`} />
-export const AuthFormErrors = ({ errors }: { errors?: string[] }) => (
-  <>
-    {
-      errors?.length && (
-        <div className={styles.errors}>
-          {
-            errors.map(error => (<Alert key={error} severity="error">{error}</Alert>))
-          }
-        </div>
-      )
-    }
-  </>
+export const AuthForm = ({ className = '', ...props }: ComponentProps<typeof Form>) => (
+  <Form noValidate {...props} className={`flex flex-col gap-5 ${className}`} />
+);
+
+export const AuthSubmitButton = ({ disabled, children }: { disabled?: boolean; children: ReactNode }) => (
+  <button type="submit" disabled={disabled} className={`${authButtonClass} mt-1 w-full`}>
+    {children}
+  </button>
+);
+
+export const AuthAlert = ({ tone, children }: { tone: 'error' | 'success'; children: ReactNode }) => (
+  <div
+    role={tone === 'error' ? 'alert' : 'status'}
+    className={`rounded-control px-4 py-3 text-[15px] ${tone === 'error' ? 'bg-danger-tint text-danger' : 'bg-tint text-ink'}`}
+  >
+    {children}
+  </div>
+);
+
+export const AuthErrors = ({ errors }: { errors?: string[] }) => (
+  errors?.length ? <AuthAlert tone="error">{errors.map(error => <p key={error} className="m-0">{error}</p>)}</AuthAlert> : null
+);
+
+export const AuthLink = (props: ComponentProps<typeof Link>) => (
+  <Link {...props} className="font-semibold text-primary no-underline hover:underline" />
 );
