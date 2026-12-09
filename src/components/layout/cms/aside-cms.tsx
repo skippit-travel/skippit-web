@@ -25,8 +25,8 @@ const AsideCms = () => {
   const { pathname } = useRouter();
   const isActive = (href: string) => pathname === href || (href !== ROUTES.ADMIN_PANEL && pathname.startsWith(`${href}/`));
   return (
-    <nav aria-label={t('admin.nav.label')} className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-6 lg:mx-0 lg:w-56 lg:shrink-0 lg:self-start lg:overflow-visible lg:px-0">
-      <ul className="m-0 flex list-none gap-1 p-0 lg:flex-col">
+    <nav aria-label={t('admin.nav.label')} className="overflow-x-auto border-b border-line px-4 py-3 sm:px-6 lg:w-60 lg:shrink-0 lg:overflow-visible lg:border-r lg:border-b-0 lg:px-4 lg:py-10">
+      <ul className="m-0 flex list-none gap-1 p-0 lg:sticky lg:top-6 lg:flex-col">
         {ITEMS.map(item => (
           <li key={item.href}>
             <Link
