@@ -7,7 +7,7 @@ import MessagesPage from 'components/messaging/messages-page';
 const BusinessMessagesPage = () => {
   const { query } = useRouter();
   return (
-    <LayoutDefault isBusinessView fullHeight hideFooter>
+    <LayoutDefault isBusinessView fullWidth fullHeight hideFooter>
       <MessagesPage conversationId={Number(query.id?.[0])} />
     </LayoutDefault>
   );

@@ -22,7 +22,6 @@ const filesWithEffects = [
   'src/auth/with-redirect-authenticated.tsx',
   'src/hooks/auth/use-social-landing.ts',
   'src/hooks/availability/use-availability-calendar.ts',
-  'src/hooks/general/use-is-scrolled.ts',
 ];
 
 export default tseslint.config(

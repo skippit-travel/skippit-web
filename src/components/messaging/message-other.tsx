@@ -1,27 +1,15 @@
 import { format } from 'utils/date';
 import MessageDef from 'utils/shapes/messaging/message-def';
-import MessageImage from 'components/messaging/message-image';
-import styles from 'components/messaging/message-other.module.scss';
+import Avatar from 'components/general/avatar';
 
-type Props = {
-  message: MessageDef,
-};
-
-const MessageOther = ({ message }: Props) => {
-  return (
-    <div className={styles.container}>
-      <div className={styles.left}>
-        <MessageImage
-          name={message.sender.name}
-          photo={message.sender.photo}
-        />
-      </div>
-      <div className={styles.right}>
-        <span className={styles.timestamp}>{format(new Date(message.insertedAt), 'PPp')}</span>
-        <div className={styles.message}>{message.content}</div>
-      </div>
+const MessageOther = ({ message }: { message: MessageDef }) => (
+  <div className="flex items-end gap-2 pr-10 sm:pr-20">
+    <Avatar name={message.sender.name} photo={message.sender.photo} className="size-8 text-sm" />
+    <div className="flex min-w-0 flex-col items-start gap-1">
+      <span className="text-xs text-muted">{format(new Date(message.insertedAt), 'PPp')}</span>
+      <p className="m-0 max-w-full rounded-2xl rounded-bl-md bg-tint px-4 py-2.5 text-[15px] leading-normal break-words whitespace-pre-line text-body">{message.content}</p>
     </div>
-  );
-};
+  </div>
+);
 
 export default MessageOther;

@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
@@ -6,6 +5,7 @@ import { format } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
+import Avatar from 'components/general/avatar';
 import FactList from 'components/general/fact-list';
 import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
@@ -24,9 +24,7 @@ const BookingDetailsContent = ({ booking, counterpart }: Props) => {
     <ProductMain>
       <ProductSection>
         <div className="flex flex-wrap items-center gap-4">
-          <span className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-tint font-display text-xl font-semibold text-ink">
-            {counterpart.photo ? <Image src={counterpart.photo.thumbnail} alt="" fill sizes="56px" className="object-cover" /> : counterpart.name.slice(0, 1)}
-          </span>
+          <Avatar name={counterpart.name} photo={counterpart.photo} className="size-14 text-xl" />
           <span className="min-w-0 flex-1">
             <span className="block font-display text-xl font-semibold tracking-tight text-ink">{counterpart.name}</span>
             <span className="block text-sm text-muted">{counterpart.role}</span>
