@@ -1,123 +1,93 @@
 import { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { CalendarCheck, LayoutDashboard, List, Mail } from 'lucide-react';
 import Permission from 'auth/permission';
 import useI18n from 'i18n/use-i18n';
 import useLogout from 'hooks/auth/use-logout';
-import ROUTES from 'utils/vars/routes';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-import SignUpModal from 'components/auth/register/sign-up-modal';
-import Button from '@mui/material/Button';
-import LinkButton from 'components/general/button/link-button';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
+import ROUTES from 'utils/vars/routes';
+import SignUpModal from 'components/auth/register/sign-up-modal';
 import UserMenuDropdown from 'components/layout/header/user-menu-dropdown';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import ListAltIcon from '@mui/icons-material/ListAlt';
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
-import styles from 'components/layout/header/header.module.scss';
 
 type Props = {
   isAuthenticated: boolean;
   authorities?: string[];
   isBusinessView?: boolean;
-  className?: string;
+  tinted?: boolean;
 };
 
-const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, className = '' }: Props) => {
+const navLinkClass = 'flex items-center gap-2 rounded-control px-3.5 py-2 text-[15px] font-medium text-ink no-underline hover:bg-ink/5';
+
+const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, tinted = false }: Props) => {
   const { t } = useI18n();
   const logout = useLogout();
-  const pathname = usePathname();
+  const pathname = usePathname() ?? '';
   const createDraftSkipper = useCreateDraftSkipper();
-  const [modalVisibility, setModalVisibility] = useState(false);
+  const [signUpOpen, setSignUpOpen] = useState(false);
+  const isBusiness = authorities.includes(Permission.BUSINESS);
 
-  const handleSignupClick = () => setModalVisibility(true);
-  const handleClose = () => setModalVisibility(false);
+  const businessLinks = [
+    { href: ROUTES.BUSINESS_DASHBOARD, label: t('Header.dashboard'), Icon: LayoutDashboard },
+    { href: ROUTES.BUSINESS_MESSAGES, label: t('Header.messages'), Icon: Mail },
+    { href: ROUTES.BUSINESS_LISTINGS, label: t('Header.listings'), Icon: List },
+    { href: ROUTES.BUSINESS_BOOKINGS, label: t('Header.bookings'), Icon: CalendarCheck },
+  ];
 
   return (
-    <div className={`${styles.container} ${className}`}>
-      <header className={styles.header}>
-        <Link href={ROUTES.HOME} className={styles.logo}>
+    <header className={`font-sans ${tinted ? 'bg-tint' : 'border-b border-line bg-white'}`}>
+      <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-4 px-4 sm:px-6 lg:px-12">
+        <Link href={ROUTES.HOME} className="font-display text-[27px] font-bold tracking-tight text-ink no-underline">
           Skippit
         </Link>
-        <ul className={styles.menuCentral}>
-          {
-            authorities.includes(Permission.BUSINESS) && isBusinessView && (
-              <>
-                <li className={`${styles.menuItem} ${ROUTES.BUSINESS_DASHBOARD === pathname ? styles.isActive : ''}`}>
-                  <Link href={ROUTES.BUSINESS_DASHBOARD} className={styles.menuLink}>
-                    <DashboardIcon />
-                    <span>{t('Header.dashboard')}</span>
-                  </Link>
-                </li>
-                <li className={`${styles.menuItem} ${pathname?.startsWith(ROUTES.BUSINESS_MESSAGES) ? styles.isActive : ''}`}>
-                  <Link href={ROUTES.BUSINESS_MESSAGES} className={styles.menuLink}>
-                    <EmailOutlinedIcon />
-                    <span>{t('Header.messages')}</span>
-                  </Link>
-                </li>
-                <li className={`${styles.menuItem} ${pathname?.startsWith(ROUTES.BUSINESS_LISTINGS) ? styles.isActive : ''}`}>
-                  <Link href={ROUTES.BUSINESS_LISTINGS} className={styles.menuLink}>
-                    <ListAltIcon />
-                    <span>{t('Header.listings')}</span>
-                  </Link>
-                </li>
-                <li className={`${styles.menuItem} ${pathname?.startsWith(ROUTES.BUSINESS_BOOKINGS) ? styles.isActive : ''}`}>
-                  <Link href={ROUTES.BUSINESS_BOOKINGS} className={styles.menuLink}>
-                    <EmailOutlinedIcon />
-                    <span>{t('Header.bookings')}</span>
-                  </Link>
-                </li>
-              </>
+        {isBusiness && isBusinessView && (
+          <nav className="flex items-center gap-1">
+            {businessLinks.map(({ href, label, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                aria-label={label}
+                aria-current={pathname.startsWith(href) ? 'page' : undefined}
+                className={`${navLinkClass} aria-[current=page]:bg-tint`}
+              >
+                <Icon className="size-[18px]" aria-hidden />
+                <span className="hidden md:inline">{label}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+        <div className="flex items-center gap-1.5">
+          {!isBusiness && (
+            isAuthenticated ? (
+              <button type="button" onClick={createDraftSkipper} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>
+                {t('header.become.skipper')}
+              </button>
+            ) : (
+              <Link href={ROUTES.REGISTER_SKIPPER} className={`${navLinkClass} hidden lg:flex`}>
+                {t('header.become.skipper')}
+              </Link>
             )
-          }
-        </ul>
-        <ul className={styles.menuRight}>
-          {
-            (!isAuthenticated || !authorities.includes(Permission.BUSINESS)) && (
-              <li className={`${styles.menuItem} ${styles.becomeSkipperMenuItem}`}>
-                {isAuthenticated &&
-                  <LinkButton onClick={createDraftSkipper}>
-                    {t('header.become.skipper')}
-                  </LinkButton>
-                }
-                {!isAuthenticated &&
-                  <Link
-                    passHref
-                    style={{ textDecoration: 'none' }}
-                    href={ROUTES.REGISTER_SKIPPER}
-                  >
-                    {t('header.become.skipper')}
-                  </Link>
-                }
-              </li>
-            )
-          }
-          {
-            !isAuthenticated && (
-              <>
-                <Link href={ROUTES.AUTH_LOGIN} passHref legacyBehavior>
-                  <Button color="inherit">
-                    {t('header.login')}
-                  </Button>
-                </Link>
-                <Button color="inherit" variant="outlined" onClick={handleSignupClick}>
-                  {t('header.register')}
-                </Button>
-              </>
-            )
-          }
-          {
-            isAuthenticated && (
-              <UserMenuDropdown
-                authorities={authorities}
-                onLogout={logout}
-              />
-            )
-          }
-        </ul>
-        <SignUpModal visible={modalVisibility} handleClose={handleClose} />
-      </header>
-      <div className={styles.shadow} />
-    </div>
+          )}
+          {isAuthenticated ? (
+            <UserMenuDropdown authorities={authorities} onLogout={logout} />
+          ) : (
+            <>
+              <Link href={ROUTES.AUTH_LOGIN} className={navLinkClass}>
+                {t('header.login')}
+              </Link>
+              <button
+                type="button"
+                onClick={() => setSignUpOpen(true)}
+                className={`${navLinkClass} cursor-pointer bg-ink text-white hover:bg-ink-hover`}
+              >
+                {t('header.register')}
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+      <SignUpModal visible={signUpOpen} handleClose={() => setSignUpOpen(false)} />
+    </header>
   );
 };
 

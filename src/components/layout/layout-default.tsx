@@ -3,7 +3,6 @@ import { ReactNode } from 'react';
 import { useAuthenticated } from 'auth/auth-store';
 import Header from 'components/layout/header/header';
 import Footer from 'components/layout/footer/footer';
-import styles from 'components/layout/layout-default.module.scss';
 
 type Props = {
   title?: string;
@@ -11,6 +10,7 @@ type Props = {
   hideFooter?: boolean;
   fullWidth?: boolean;
   fullHeight?: boolean;
+  tintedHeader?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -19,33 +19,22 @@ const LayoutDefault = ({
   title = 'Skippit',
   isBusinessView = false,
   hideFooter = false,
-  fullWidth,
+  fullWidth = false,
   fullHeight = false,
+  tintedHeader = false,
   className = '',
-  children
+  children,
 }: Props) => {
   const { isAuthenticated, authorities } = useAuthenticated();
-  const fullWidthClass = fullWidth ? styles.fullWidth : '';
-  const fullHeightClass = fullHeight ? styles.fullHeight : '';
-  const hideFooterClass = hideFooter ? styles.hideFooter : '';
+  const width = fullWidth ? '' : `mx-auto max-w-page px-4 sm:px-6 lg:px-12 ${hideFooter ? '' : 'py-8 lg:py-10'}`;
   return (
-    <div className={`${styles.container} ${className}`}>
+    <div className={`flex flex-col bg-white font-sans text-body ${fullHeight ? 'h-screen' : 'min-h-screen'} ${className}`}>
       <Head>
         <title>{title}</title>
       </Head>
-      <div className={styles.headerContainer}>
-        <Header
-          isAuthenticated={isAuthenticated}
-          authorities={authorities}
-          isBusinessView={isBusinessView}
-        />
-      </div>
-      <main className={`${styles.main} ${fullWidthClass} ${fullHeightClass} ${hideFooterClass}`}>
-        {children}
-      </main>
-      {!hideFooter &&
-        <Footer isAuthenticated={isAuthenticated} authorities={authorities} />
-      }
+      <Header isAuthenticated={isAuthenticated} authorities={authorities} isBusinessView={isBusinessView} tinted={tintedHeader} />
+      <main className={`flex w-full flex-1 flex-col ${fullHeight ? 'min-h-0 overflow-hidden' : ''} ${width}`}>{children}</main>
+      {!hideFooter && <Footer isAuthenticated={isAuthenticated} authorities={authorities} />}
     </div>
   );
 };

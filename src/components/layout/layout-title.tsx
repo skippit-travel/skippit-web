@@ -1,18 +1,9 @@
-import Typography from '@mui/material/Typography';
-import styles from 'components/layout/layout-title.module.scss';
-
 type Props = {
   title: string;
 };
 
-const LayoutTitle = ({ title }: Props) => {
-  return (
-    <div className={styles.container}>
-      <Typography variant="h2" className={styles.title}>
-        {title}
-      </Typography>
-    </div>
-  );
-};
+const LayoutTitle = ({ title }: Props) => (
+  <h1 className="mb-8 font-display text-4xl font-bold tracking-tight text-ink">{title}</h1>
+);
 
 export default LayoutTitle;
