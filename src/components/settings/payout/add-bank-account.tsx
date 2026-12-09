@@ -39,8 +39,8 @@ const AddBankAccount = ({ onSubmit }: { onSubmit: (values: BankAccountValues) =>
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField name="iban" label={t('settings.payout.add.bank.account.iban')} />
           <TextField name="ibanConfirm" label={t('settings.payout.add.bank.account.ibanConfirm')} />
+          <TextField name="swift" label={t('settings.payout.add.bank.account.swift')} />
         </div>
-        <TextField name="swift" label={t('settings.payout.add.bank.account.swift')} className="sm:max-w-xs" />
         <FormActions backHref={ROUTES.SETTINGS_PAYOUT} submitLabel={t('settings.payout.add.bank.account.submit')} />
       </Form>
     </Formik>

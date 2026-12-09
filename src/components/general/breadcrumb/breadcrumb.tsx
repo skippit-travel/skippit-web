@@ -56,8 +56,7 @@ const Breadcrumb = ({
     <nav aria-label={t('breadcrumb.label')} className="mb-4 font-sans text-sm">
       <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-muted">
         {breadcrumbs.map((crumb, index) => (
-          <li key={crumb.label} className="flex items-center gap-1.5">
-            {index > 0 && <ChevronRight className="size-3.5" aria-hidden />}
+          <li key={crumb.href} className="flex items-center gap-1.5">
             <Crumb
               label={t(crumb.label)}
               href={crumb.href}
@@ -65,12 +64,12 @@ const Breadcrumb = ({
               hrefGenerator={crumb.hrefGenerator}
               textGenerator={crumb.textGenerator}
             />
+            {index < breadcrumbs.length - 1 && <ChevronRight className="size-3.5" aria-hidden />}
           </li>
         ))}
       </ol>
     </nav>
   );
 };
-
 
 export default Breadcrumb;
