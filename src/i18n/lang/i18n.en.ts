@@ -285,6 +285,7 @@ export default {
   'auth.login.email.null': 'Enter your email',
   'auth.login.password.null': 'Enter your password',
   'auth.login.400': 'Wrong email or password',
+  'auth.login.403': 'Wrong email or password',
   'SocialDivider.or': 'or',
   'auth.forgot.title': 'Reset your password',
   'auth.forgot.subtitle': 'Enter your email and we will send you a link to choose a new password.',

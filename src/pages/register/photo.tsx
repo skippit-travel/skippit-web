@@ -18,7 +18,8 @@ const RegisterUploadPhotoPage = () => {
   const { t } = useI18n();
   const router = useRouter();
   const { onUpload, onDelete } = useUpload();
-  const { data: photo, mutate } = useSWR<ImageDef | ''>(paths.settingsImage);
+  const { data, mutate } = useSWR<ImageDef | ''>(paths.settingsImage);
+  const photo = data && data.id ? data : undefined;
   const href = getRedirect(router.query, ROUTES.HOME);
 
   function onUploadLocal(acceptedFiles: File[]) {
