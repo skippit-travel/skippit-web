@@ -1,6 +1,4 @@
 import useI18n from 'i18n/use-i18n';
-import Button from '@mui/material/Button';
-import styles from 'components/general/search/pagination.module.scss';
 
 type Props = {
   label?: string;
@@ -10,14 +8,14 @@ type Props = {
 const Pagination = ({ label, loadMore }: Props) => {
   const { t } = useI18n();
   return (
-    <div className={styles.container}>
-      <Button
-        color="primary"
-        variant="contained"
+    <div className="mt-10 flex justify-center">
+      <button
+        type="button"
         onClick={loadMore}
+        className="h-11 cursor-pointer rounded-control border border-line bg-white px-6 font-sans text-[15px] font-semibold text-ink hover:bg-tint"
       >
-        { label ?? t('Pagination.more')}
-      </Button>
+        {label ?? t('Pagination.more')}
+      </button>
     </div>
   );
 };

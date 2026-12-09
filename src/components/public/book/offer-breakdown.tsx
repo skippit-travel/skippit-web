@@ -1,9 +1,7 @@
 import useI18n from 'i18n/use-i18n';
-import Divider from 'components/general/divider';
 import { getDateRangeExclusive } from 'utils/date';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import styles from 'components/public/book/offer-breakdown.module.scss';
 
 type Props = {
   from: string;
@@ -13,26 +11,24 @@ type Props = {
 
 const OfferBreakdown = ({ from, to, offer }: Props) => {
   const { t } = useI18n();
+  const rows = [
+    { label: t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length }), amount: offer.amount },
+    { label: t('OverviewOffer.skippit.fees'), amount: offer.commission },
+    { label: t('OverviewOffer.vat'), amount: offer.vat },
+  ];
   return (
-    <div className={styles.offer}>
-      <div className={styles.offerItem}>
-        <span>{t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length })}</span>
-        <span>{formatCurrency(offer.amount)}</span>
+    <dl className="m-0 font-sans text-[15px] text-body">
+      {rows.map(row => (
+        <div key={row.label} className="flex justify-between gap-4 py-1">
+          <dt>{row.label}</dt>
+          <dd className="m-0">{formatCurrency(row.amount)}</dd>
+        </div>
+      ))}
+      <div className="mt-2 flex justify-between gap-4 border-t border-line pt-3 font-semibold text-ink">
+        <dt>{t('OverviewOffer.total')}</dt>
+        <dd className="m-0">{formatCurrency(offer.total)}</dd>
       </div>
-      <div className={styles.offerItem}>
-        <span>{t('OverviewOffer.skippit.fees')}</span>
-        <span>{formatCurrency(offer.commission)}</span>
-      </div>
-      <div className={styles.offerItem}>
-        <span>{t('OverviewOffer.vat')}</span>
-        <span>{formatCurrency(offer.vat)}</span>
-      </div>
-      <Divider />
-      <div className={`${styles.offerItem} ${styles.offerTotal}`}>
-        <span>{t('OverviewOffer.total')}</span>
-        <span>{formatCurrency(offer.total)}</span>
-      </div>
-    </div>
+    </dl>
   );
 };
 

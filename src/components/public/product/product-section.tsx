@@ -1,18 +1,15 @@
 import { ReactNode } from 'react';
-import Typography from '@mui/material/Typography';
-import styles from 'components/public/product/product-section.module.scss';
 
 type Props = {
   title?: string;
-  className?: string;
   children: ReactNode;
 };
 
-const ProductSection = ({ title, children, className }: Props) => (
-  <div className={`${styles.section} ${className}`}>
-    { !!title && <Typography variant="h3" className={styles.title}>{title}</Typography> }
-    { children }
-  </div>
+const ProductSection = ({ title, children }: Props) => (
+  <section className="py-8 first:pt-0">
+    {title && <h2 className="m-0 mb-5 font-display text-2xl font-semibold tracking-tight text-ink">{title}</h2>}
+    {children}
+  </section>
 );
 
 export default ProductSection;

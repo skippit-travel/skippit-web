@@ -12,7 +12,6 @@ import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/not-found-component';
 import BusinessProfile from 'components/public/product/crew/business-profile';
-import styles from 'pages/profiles/skipper-page.module.scss';
 
 type CommonLocation = { name: string; code: number };
 
@@ -35,7 +34,7 @@ const SkipperPage = () => {
   };
 
   return (
-    <LayoutDefault className={styles.skipperLayout}>
+    <LayoutDefault>
       {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
       {!error && (
         <BusinessProfile

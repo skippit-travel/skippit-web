@@ -1,15 +1,7 @@
 import { ReactNode } from 'react';
-import styles from 'components/public/product/product-container.module.scss';
 
-type Props = {
-  className?: string;
-  children: ReactNode
-};
-
-const ProductContainer = ({ className, children }: Props) => (
-  <div className={`${styles.container} ${className}`}>
-    { children }
-  </div>
+const ProductContainer = ({ children }: { children: ReactNode }) => (
+  <div className="grid items-start gap-12 pb-24 lg:grid-cols-[minmax(0,1fr)_380px] lg:pb-0">{children}</div>
 );
 
 export default ProductContainer;

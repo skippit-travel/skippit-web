@@ -1,18 +1,13 @@
 import useI18n from 'i18n/use-i18n';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/product';
-import Button from '@mui/material/Button';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { MeInfoDef } from 'utils/shapes/me-info-shape';
 import { useState, ChangeEvent, useRef } from 'react';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
-import NumberInput from 'components/general/inputs/number-input';
-import Typography from '@mui/material/Typography';
-import DateRangeInput, { DateRange, DateRangePosition } from 'components/general/inputs/date-range-input';
 import { format, equalDateNoTime } from 'utils/date';
-import SelectInput, { SelectChangeEvent } from 'components/general/inputs/select-input';
+import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
 import OfferBreakdown from 'components/public/book/offer-breakdown';
-import styles from 'components/public/product/product-availability-widget.module.scss';
 
 type Props = {
   type: Product;
@@ -25,30 +20,20 @@ type Props = {
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
   onBook: (offer?: OfferDef) => void;
-  className?: string;
 };
 
-const ProductAvailabilityWidget = ({
-  type,
-  from,
-  to,
-  departure,
-  guests,
-  availableDates,
-  locations,
-  offer,
-  meInfo,
-  onBook,
-  className = '',
-}: Props) => {
+const fieldClass = 'flex h-14 w-full flex-col justify-center border-0 bg-transparent px-3.5 text-left font-sans outline-none focus-visible:bg-tint';
+const fieldLabelClass = 'text-xs font-semibold text-ink';
+
+const ProductAvailabilityWidget = ({ type, from, to, departure, guests, availableDates, locations, offer, meInfo, onBook }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const guestsRef = useRef<HTMLInputElement>(null);
   const locationRef = useRef<HTMLSelectElement>(null);
-  const [openDate, setOpenDate] = useState<DateRangePosition | null>(null);
+  const [datesOpen, setDatesOpen] = useState(false);
 
-  async function onBookLocal() {
+  function onBookLocal() {
     if (Product.SKIPPER === type && !departure) {
       locationRef.current?.focus();
       return;
@@ -58,7 +43,7 @@ const ProductAvailabilityWidget = ({
       return;
     }
     if (!from || !to) {
-      setOpenDate('start');
+      setDatesOpen(true);
       return;
     }
     onBook();
@@ -74,63 +59,80 @@ const ProductAvailabilityWidget = ({
     });
   }
 
-  function onLocationChange(e: SelectChangeEvent) {
-    router.push({
-      query: { ...router.query, departure: e.target.value },
-    });
+  function onLocationChange(e: ChangeEvent<HTMLSelectElement>) {
+    router.push({ query: { ...router.query, departure: e.target.value } });
   }
 
   function onGuestsChange(e: ChangeEvent<HTMLInputElement>) {
-    router.push({
-      query: { ...router.query, guests: e.target.value },
-    });
+    router.push({ query: { ...router.query, guests: e.target.value } });
   }
 
   return (
-    <div className={`${styles.container} ${className}`}>
-      {offer === undefined && <span className={styles.addDates}>{t('BusinessProfileCheckAvailability.add-dates')}</span>}
-      <DateRangeInput
-        open={openDate}
-        onOpenChange={setOpenDate}
-        value={[from ? new Date(from) : null, to ? new Date(to) : null]}
-        labels={{
-          start: t('BusinessProfileCheckAvailability.check-in'),
-          end: t('BusinessProfileCheckAvailability.check-out'),
-        }}
-        disablePast
-        shouldDisableDate={day => !availableDates.some(availableDay => equalDateNoTime(day, availableDay))}
-        markAvailableDays
-        onChange={onRangeChange}
-      />
-      {Product.SKIPPER === type && locations && (
-        <SelectInput
-          ref={locationRef}
-          value={departure}
-          options={locations}
-          label={t('BusinessProfileCheckAvailability.departure')}
-          onChange={onLocationChange}
-          className={styles.destination}
+    <div className="hidden rounded-panel bg-white p-6 font-sans text-body shadow-raised lg:block">
+      <p className="m-0 mb-4 text-[15px] text-muted">
+        {offer ? t('BusinessProfileCheckAvailability.price.title') : t('BusinessProfileCheckAvailability.add-dates')}
+      </p>
+      <div className="overflow-hidden rounded-control border border-line">
+        <DateRangePicker
+          value={[from ? new Date(from) : null, to ? new Date(to) : null]}
+          onChange={onRangeChange}
+          open={datesOpen}
+          onOpenChange={setDatesOpen}
+          disablePast
+          isDayDisabled={day => !availableDates.some(availableDay => equalDateNoTime(day, availableDay))}
+          className="grid grid-cols-2 divide-x divide-line"
+          renderTrigger={(position, text) => (
+            <button type="button" className={`${fieldClass} cursor-pointer`}>
+              <span className={fieldLabelClass}>
+                {t(position === 'start' ? 'BusinessProfileCheckAvailability.check-in' : 'BusinessProfileCheckAvailability.check-out')}
+              </span>
+              <span className={`text-[15px] ${text ? 'text-body' : 'text-muted'}`}>{text ?? t('public.search.filters.add-date')}</span>
+            </button>
+          )}
         />
-      )}
-      <NumberInput
-        ref={guestsRef}
-        name="guests"
-        value={guests}
-        label={t('BusinessProfileCheckAvailability.guests')}
-        onChange={onGuestsChange}
-        variant="outlined"
-        className={styles.guests}
-      />
-      {offer === null && <div className={styles.notAvailable}>{t('BusinessProfileCheckAvailability.not-available')}</div>}
-      {offer && from && to && <OfferBreakdown from={from} to={to} offer={offer} />}
-      <div className={styles.submitContainer}>
-        <Typography variant="body2" component="span" className={styles.noCharge}>
-          {t('BusinessProfileCheckAvailability.no-charge')}
-        </Typography>
-        <Button type="button" color="primary" variant="contained" onClick={onBookLocal} disabled={!isBookEnabled} className={styles.submit}>
-          {t('BusinessProfileCheckAvailability.request')}
-        </Button>
+        {Product.SKIPPER === type && locations && (
+          <label className={`${fieldClass} border-t border-line`}>
+            <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.departure')}</span>
+            <select
+              ref={locationRef}
+              value={departure ?? ''}
+              onChange={onLocationChange}
+              className="m-0 -ml-1 w-full cursor-pointer border-0 bg-transparent p-0 font-sans text-[15px] text-body outline-none"
+            >
+              <option value="" disabled>{t('home.search.where.placeholder')}</option>
+              {locations.map(location => <option key={location.value} value={location.value}>{location.label}</option>)}
+            </select>
+          </label>
+        )}
+        <label className={`${fieldClass} border-t border-line`}>
+          <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.guests')}</span>
+          <input
+            ref={guestsRef}
+            type="number"
+            name="guests"
+            min={1}
+            value={guests}
+            onChange={onGuestsChange}
+            placeholder={t('BusinessProfileCheckAvailability.guests.placeholder')}
+            className="m-0 w-full border-0 bg-transparent p-0 font-sans text-[15px] text-body outline-none placeholder:text-muted"
+          />
+        </label>
       </div>
+      {offer === null && <p className="m-0 mt-4 font-semibold text-danger">{t('BusinessProfileCheckAvailability.not-available')}</p>}
+      {offer && from && to && (
+        <div className="mt-5">
+          <OfferBreakdown from={from} to={to} offer={offer} />
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={onBookLocal}
+        disabled={!isBookEnabled}
+        className="mt-5 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+      >
+        {t('BusinessProfileCheckAvailability.request')}
+      </button>
+      <p className="m-0 mt-3 text-center text-sm text-muted">{t('BusinessProfileCheckAvailability.no-charge')}</p>
     </div>
   );
 };

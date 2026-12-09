@@ -1,8 +1,0 @@
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-medium);
-  @media (min-width: $laptop) {
-    flex: 1;
-  }
-}

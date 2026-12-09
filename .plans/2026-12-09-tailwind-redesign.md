@@ -1,6 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 (foundation) and 2 (app shell) are merged; layer 3 (auth) is in review.
+Status: in progress. Layers 1 (foundation), 2 (app shell) and 3 (auth) are merged; layer 4 (search
+and listings) is in review.
 
 ## Objective
 
@@ -78,6 +79,16 @@ screen it touches is checked in the running app at desktop and phone widths.
      showed "Continue" before any photo was uploaded, because the backend answers with an empty
      image instead of nothing.
 4. Search and listings: search pages, skipper and yacht pages, the availability widgets.
+   - Search results are photo tiles with the name, one line of details and the total price. The
+     filters sit in a sticky panel from `lg` up and behind a "Filters" button on phones.
+   - The price slider becomes two number boxes (min and max), and every filter applies on "Show
+     results", as before.
+   - Skipper and yacht pages share one layout: a photo mosaic with "Show all photos" (the
+     lightbox stays), the details on the left and the booking panel on the right from `lg` up. On
+     phones the panel becomes a bar fixed to the bottom with the price, the dates and the button.
+   - The booking calendar is the shared `DateRangePicker`, which now greys out unavailable days.
+   - The compact teasers (`BusinessProfileTeaser`, `YachtTeaser`) leave the search pages but stay
+     for bookings and messaging until those layers.
 5. Bookings and payments: booking flow, success pages, trips, bank payment.
 6. Messaging: chat for users and businesses.
 7. Settings: personal settings, companies, payouts.

@@ -1,20 +1,17 @@
+import { MapPin } from 'lucide-react';
+import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
 import Product from 'utils/vars/product';
-import Divider from 'components/general/divider';
-import PinIcon from '@mui/icons-material/FmdGoodSharp';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import Gallery from 'components/general/photo/gallery';
 import GoogleMap from 'components/general/map/google-map';
 import { YachtDef } from 'utils/shapes/product/yacht-shape';
 import ProductMain from 'components/public/product/product-main';
 import ProductAside from 'components/public/product/product-aside';
-import Typography from '@mui/material/Typography';
 import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
-import SpecificationItem from 'components/public/product/yacht/specification-item';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
 import ProductAvailabilityWidgetMobile from 'components/public/product/product-availability-widget-mobile';
-import styles from 'components/public/product/yacht/yacht.module.scss';
 
 type Props = {
   data: YachtDef;
@@ -26,172 +23,139 @@ type Props = {
   onBook: () => void;
 };
 
+const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']> }) => (
+  <ul className="m-0 flex list-none flex-col divide-y divide-line rounded-panel border border-line p-0">
+    {items.map(item => (
+      <li key={item.id} className="flex justify-between gap-4 px-4 py-3 text-[15px]">
+        <span>{item.label}</span>
+        <span className="shrink-0 text-muted">€ {item.amount} {item.priceMeasure}</span>
+      </li>
+    ))}
+  </ul>
+);
+
+const FactList = ({ facts }: { facts: { label: string; value?: string | number }[] }) => (
+  <dl className="m-0 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+    {facts.filter(fact => fact.value).map(fact => (
+      <div key={fact.label}>
+        <dt className="text-sm text-muted">{fact.label}</dt>
+        <dd className="m-0 mt-0.5 text-base font-medium text-ink">{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+);
+
 const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props) => {
+  const { t } = useI18n();
   const now = format(new Date(), 'yyyy-MM-dd');
   const checkIn = data.checkInTime ? format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
   const checkOut = data.checkOutTime ? format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
+  const capacity = [
+    data.maxPersons && t('yacht.capacity.guests', { smart_count: data.maxPersons }),
+    data.cabins && t('yacht.capacity.cabins', { smart_count: data.cabins }),
+    data.berths && t('yacht.capacity.berths', { smart_count: data.berths }),
+    data.wc && t('yacht.capacity.bathrooms', { smart_count: data.wc }),
+  ].filter(Boolean);
+
   return (
-    <ProductContainer>
-      <ProductMain>
-        {!!data.images?.length && (
+    <>
+      {!!data.images?.length && (
+        <div className="mb-10">
+          <Gallery images={data.images} />
+        </div>
+      )}
+      <ProductContainer>
+        <ProductMain>
           <ProductSection>
-            <Gallery images={data.images} />
-          </ProductSection>
-        )}
-
-        <ProductSection>
-          <div className={styles.nameSpecs}>
-            <Typography variant="h1" className={styles.name}>
-              {data.name}
-            </Typography>
+            <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">{data.name}</h1>
             {data.location && (
-              <Typography variant="body2" component="span" className={styles.location}>
-                <PinIcon fontSize="small" />
+              <p className="m-0 mt-3 flex items-center gap-1.5 text-[15px] text-muted">
+                <MapPin size={16} aria-hidden="true" />
                 {data.location.name}
-              </Typography>
+              </p>
             )}
-            <ul className={styles.capacitySpecs}>
-              {data.maxPersons && <li className={styles.capacitySpecsItem}>{data.maxPersons} people</li>}
-              {data.berths && <li className={styles.capacitySpecsItem}>{data.berths} beds</li>}
-              {data.cabins && <li className={styles.capacitySpecsItem}>{data.cabins} cabins</li>}
-              {data.wc && <li className={styles.capacitySpecsItem}>{data.wc} bathrooms</li>}
-            </ul>
-          </div>
-        </ProductSection>
+            {capacity.length > 0 && <p className="m-0 mt-2 text-base text-body">{capacity.join(' · ')}</p>}
+          </ProductSection>
 
-        {!!data.equipmentCategories?.length && (
-          <>
-            <Divider />
-
-            <ProductSection title="Equipment onboard">
-              <div className={styles.equipmentContainer}>
+          {!!data.equipmentCategories?.length && (
+            <ProductSection title={t('yacht.equipment')}>
+              <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {data.equipmentCategories.map(cat => (
-                  <div key={cat.name} className={styles.equipmentCategory}>
-                    <h3 className={styles.equipmentCategoryTitle}>{cat.name}</h3>
-                    <ul>
-                      {cat.equipment.map(item => (
-                        <li key={item.id} className={styles.equipmentItem}>
-                          {item.name}
-                        </li>
-                      ))}
+                  <div key={cat.name}>
+                    <h3 className="m-0 mb-2 text-base font-semibold text-ink">{cat.name}</h3>
+                    <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-[15px]">
+                      {cat.equipment.map(item => <li key={item.id}>{item.name}</li>)}
                     </ul>
                   </div>
                 ))}
               </div>
             </ProductSection>
-          </>
-        )}
+          )}
 
-        {!!data.extraServices?.length && (
-          <>
-            <Divider />
-
-            <ProductSection title="Extra Services">
-              <ul className={styles.options}>
-                {data.extraServices.map(item => (
-                  <li key={item.id} className={styles.optionsItem}>
-                    <span className="label">{item.label}</span>
-                    <span className="price">
-                      € {item.amount} {item.priceMeasure}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          {!!data.extraServices?.length && (
+            <ProductSection title={t('yacht.extra.services')}>
+              <PricedOptions items={data.extraServices} />
             </ProductSection>
-          </>
-        )}
+          )}
 
-        {!!data.extraEquipment?.length && (
-          <>
-            <Divider />
-
-            <ProductSection title="Extra Options">
-              <ul className={styles.options}>
-                {data.extraEquipment.map(item => (
-                  <li key={item.id} className={styles.optionsItem}>
-                    <span className="label">{item.label}</span>
-                    <span className="price">
-                      € {item.amount} {item.priceMeasure}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+          {!!data.extraEquipment?.length && (
+            <ProductSection title={t('yacht.extra.options')}>
+              <PricedOptions items={data.extraEquipment} />
             </ProductSection>
-          </>
-        )}
+          )}
 
-        <Divider />
-
-        <ProductSection title="Check-in & check-out">
-          <ul>
-            {checkIn && (
-              <li>
-                <span>Check-in time:</span>
-                <span>{checkIn}</span>
-              </li>
-            )}
-            {checkOut && (
-              <li>
-                <span>Check-out time:</span>
-                <span>{checkOut}</span>
-              </li>
-            )}
-            {data.checkInDays && (
-              <li>
-                <span>Check-in days:</span>
-                <span>{data.checkInDays.join(', ')}</span>
-              </li>
-            )}
-            {data.checkOutDays && (
-              <li>
-                <span>Check-out days:</span>
-                <span>{data.checkOutDays.join(', ')}</span>
-              </li>
-            )}
-          </ul>
-        </ProductSection>
-
-        <Divider />
-
-        {data.location && (
-          <ProductSection title="Location">
-            <GoogleMap
-              lat={data.location.latitude}
-              lng={data.location.longitude}
-              markerTitle={data.location.name}
-              style={{ width: '100%', height: '500px' }}
+          <ProductSection title={t('yacht.check.title')}>
+            <FactList
+              facts={[
+                { label: t('yacht.check.in.time'), value: checkIn },
+                { label: t('yacht.check.out.time'), value: checkOut },
+                { label: t('yacht.check.in.days'), value: data.checkInDays?.join(', ') },
+                { label: t('yacht.check.out.days'), value: data.checkOutDays?.join(', ') },
+              ]}
             />
           </ProductSection>
-        )}
 
-        <Divider />
+          {data.location && (
+            <ProductSection title={t('yacht.location')}>
+              <div className="overflow-hidden rounded-panel">
+                <GoogleMap
+                  lat={data.location.latitude}
+                  lng={data.location.longitude}
+                  markerTitle={data.location.name}
+                  style={{ width: '100%', height: '420px' }}
+                />
+              </div>
+            </ProductSection>
+          )}
 
-        <ProductSection title="Specifications">
-          <ul className={styles.specifications}>
-            {data.model?.['length'] && <SpecificationItem label="Length" value={data.model['length']} />}
-            {data.model?.beam && <SpecificationItem label="Beam" value={data.model.beam} />}
-            {data.draught && <SpecificationItem label="Draught" value={data.draught} />}
-            {data.sailType?.name && <SpecificationItem label="Main sail type" value={data.sailType.name} />}
-            {data.enginePower && <SpecificationItem label="Engine" value={data.enginePower} />}
-            {data.fuelTank && <SpecificationItem label="Fuel tank" value={data.fuelTank} />}
-            {data.waterTank && <SpecificationItem label="Water tank" value={data.waterTank} />}
-          </ul>
-        </ProductSection>
-      </ProductMain>
-      <ProductAside>
-        <ProductAvailabilityWidget
-          type={Product.YACHT}
-          from={from}
-          to={to}
-          guests={guests}
-          availableDates={availableDates}
-          offer={offer}
-          onBook={onBook}
-          className={styles.availabilityDesktop}
-        />
-        <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
-      </ProductAside>
-    </ProductContainer>
+          <ProductSection title={t('yacht.specifications')}>
+            <FactList
+              facts={[
+                { label: t('yacht.spec.length'), value: data.model?.length },
+                { label: t('yacht.spec.beam'), value: data.model?.beam },
+                { label: t('yacht.spec.draught'), value: data.draught },
+                { label: t('yacht.spec.sail'), value: data.sailType?.name },
+                { label: t('yacht.spec.engine'), value: data.enginePower },
+                { label: t('yacht.spec.fuel'), value: data.fuelTank },
+                { label: t('yacht.spec.water'), value: data.waterTank },
+              ]}
+            />
+          </ProductSection>
+        </ProductMain>
+        <ProductAside>
+          <ProductAvailabilityWidget
+            type={Product.YACHT}
+            from={from}
+            to={to}
+            guests={guests}
+            availableDates={availableDates}
+            offer={offer}
+            onBook={onBook}
+          />
+          <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
+        </ProductAside>
+      </ProductContainer>
+    </>
   );
 };
 
