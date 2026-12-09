@@ -721,6 +721,7 @@ export default {
   'BusinessBookingTeaser.reject': 'Reject',
   'BookingDetailsSide.booking': 'Booking #%{bookingId}',
   'BookingDetailsContent.client': 'Client',
+  'BookingDetailsContent.trip': 'Trip details',
   'BookingDetailsContent.booking.date': 'Requested on',
   'BookingDetailsContent.message': 'Message',
   'BookingDetailsContent.season.high': 'High season',

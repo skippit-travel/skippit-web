@@ -42,7 +42,7 @@ const BookingDetailsContent = ({ booking, counterpart }: Props) => {
           )}
         </div>
       </ProductSection>
-      <ProductSection title={t('BookRequest.details.title')}>
+      <ProductSection title={t('BookingDetailsContent.trip')}>
         <FactList
           facts={[
             { label: t('BookRequest.details.checkIn'), value: formatDay(booking.from) },

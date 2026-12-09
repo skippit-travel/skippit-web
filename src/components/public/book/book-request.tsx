@@ -62,16 +62,18 @@ const BookRequest = ({ productType, overview }: Props) => {
       <LayoutTitle title={t('BookRequest.title')} />
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <ProductMain>
-          <ProductSection title={t('BookRequest.details.title')}>
-            <FactList
-              facts={[
-                { label: t('BookRequest.details.checkIn'), value: formatDay(overview?.requestParams.from) },
-                { label: t('BookRequest.details.checkOut'), value: formatDay(overview?.requestParams.to) },
-                { label: t('BookRequest.details.departure'), value: overview?.requestParams.departure?.name },
-                { label: t('BookRequest.details.guests'), value: overview?.requestParams.guests },
-              ]}
-            />
-          </ProductSection>
+          {overview && (
+            <ProductSection title={t('BookRequest.details.title')}>
+              <FactList
+                facts={[
+                  { label: t('BookRequest.details.checkIn'), value: formatDay(overview.requestParams.from) },
+                  { label: t('BookRequest.details.checkOut'), value: formatDay(overview.requestParams.to) },
+                  { label: t('BookRequest.details.departure'), value: overview.requestParams.departure?.name },
+                  { label: t('BookRequest.details.guests'), value: overview.requestParams.guests },
+                ]}
+              />
+            </ProductSection>
+          )}
           <ProductSection title={t(productType === Product.SKIPPER ? 'BookRequest.message.title.skipper' : 'BookRequest.message.title.yacht')}>
             <label className="flex flex-col gap-3">
               <span className="text-[15px] text-muted">{t('BookRequest.message.description')}</span>
