@@ -31,10 +31,13 @@ if [[ -f $RUN/web-stack ]]; then
   [[ -z $backend_project ]] || timeout -k 30 300 "$backend/local-stack/stack" compose --name "$backend_stack" -- down -t 1 >> "$LOGS/stack-destroy.log" 2>&1
   timeout -k 30 900 "$STACK" destroy --name "$VERIFY_RUN_ID" >> "$LOGS/stack-destroy.log" 2>&1 ||
     { echo "cleanup: local-stack/stack destroy --name $VERIFY_RUN_ID failed; see $LOGS/stack-destroy.log" >&2; status=1; }
+  probes=$(docker ps -aq --filter "label=$MARKER=$VERIFY_RUN_ID")
+  [[ -z $probes ]] || docker rm -fv $probes > /dev/null
   web_project=$(recorded web-project)
   for project in ${web_project:-skippit-web-$VERIFY_RUN_ID} $backend_project; do
     [[ -z $(project_resources "$project") ]] || { echo "cleanup: Docker resources of $project remain" >&2; status=1; }
   done
+  [[ -z $(docker ps -aq --filter "label=$MARKER=$VERIFY_RUN_ID") ]] || { echo "cleanup: origin-probe containers of $VERIFY_RUN_ID remain" >&2; status=1; }
   files=("$ROOT/local-stack/.stack-$VERIFY_RUN_ID".{json,lock,env})
   [[ -n $backend_stack ]] && files+=("$backend/local-stack/.stack-$backend_stack".{json,lock,env})
   ((status)) || rm -f "${files[@]}"
