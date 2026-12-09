@@ -9,10 +9,10 @@ import { EmailTemplateFormDef, getEmptyTemplate } from 'utils/shapes/cms/email-s
 
 export default function useEmailTemplateForm() {
   const router = useRouter();
-  const { id } = router.query;
+  const { id, event } = router.query;
   const [error, setError] = useState<string>();
   const { data: locales = [] } = useSWR<string[]>(paths.commonsLocales);
-  const { data: template = getEmptyTemplate() } = useSWR<EmailTemplateFormDef>(typeof id === 'string' ? paths.adminEmailTemplate(id) : null);
+  const { data: template = getEmptyTemplate(typeof event === 'string' ? event : undefined) } = useSWR<EmailTemplateFormDef>(typeof id === 'string' ? paths.adminEmailTemplate(id) : null);
 
   const onSubmit = (values: EmailTemplateFormDef) => {
     const save = values.id ? api.put(paths.adminEmailTemplate(values.id), values) : api.post(paths.adminEmailTemplates, values);

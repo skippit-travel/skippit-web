@@ -21,7 +21,7 @@ const NO_GROUPS: AreaGroup[] = [];
 
 const AreasPage = () => {
   const { t } = useI18n();
-  const { data: areaGroups = NO_GROUPS } = useSWR<AreaGroup[]>(paths.commonsAreaGroups);
+  const { data: areaGroups = NO_GROUPS } = useSWR<AreaGroup[]>(paths.adminAreaGroups);
   const groupOptions = areaGroups.map(group => ({ value: group.id, label: t(group.code) }));
   const column = createColumns<Area>();
   const columns = column.columns([

@@ -65,6 +65,9 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
           )}
         </Section>
         <Section title={t('AdminSkipperListing.step3')}>
+          {!skipper.licenceTypes?.length && !skipper.qualifications?.length && (
+            <p className="m-0 text-[15px] text-muted">{t('AdminSkipperListing.none')}</p>
+          )}
           <FactList facts={[{ label: t('AdminSkipperListing.licenceTypes'), value: skipper.licenceTypes?.map(type => t(type)).join(', ') }]} />
           {!!skipper.qualifications?.length && (
             <div>

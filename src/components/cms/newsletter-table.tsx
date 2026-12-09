@@ -9,7 +9,7 @@ const NewsletterTable = ({ data }: { data: NewsletterDef[] }) => {
   const columns = column.columns([
     column.accessor('id', { header: t('admin.field.id') }),
     column.accessor('email', { header: t('admin.field.email') }),
-    column.accessor(row => row.accountTypes?.toSorted().join(', ') ?? '', { id: 'accountTypes', header: t('admin.field.accountTypes') }),
+    column.accessor(row => row.crewTypes?.toSorted().join(', ') ?? '', { id: 'crewTypes', header: t('admin.field.crewTypes') }),
     column.accessor('type', { header: t('admin.field.newsletterType') }),
     column.accessor(row => new Date(row.insertedAt), {
       id: 'insertedAt',

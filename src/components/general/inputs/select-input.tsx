@@ -21,12 +21,13 @@ type Props = {
 
 const SelectInput = ({ name, label, placeholder, options, value, error, required, onChange, onBlur, className }: Props) => {
   const errorId = useId();
+  const selected = options.find(option => String(option.value) === String(value))?.value ?? '';
   return (
     <FieldFrame label={label} required={required} error={error} errorId={errorId} className={className}>
       <span className="relative flex">
         <select
           name={name}
-          value={value ?? ''}
+          value={selected}
           required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
@@ -35,7 +36,7 @@ const SelectInput = ({ name, label, placeholder, options, value, error, required
             const option = options.find(item => String(item.value) === event.target.value);
             if (option) onChange(option.value);
           }}
-          className={`${controlClass(Boolean(error))} h-12 cursor-pointer appearance-none pr-10 ${value === '' || value == null ? 'text-muted' : ''}`}
+          className={`${controlClass(Boolean(error))} h-12 cursor-pointer appearance-none pr-10 ${selected === '' ? 'text-muted' : ''}`}
         >
           <option value="" disabled>{placeholder ?? ''}</option>
           {options.map(option => (

@@ -6,11 +6,11 @@ import SelectField from 'components/general/fields/select-field';
 import { AccountTypeBusinessOptions } from 'utils/vars/commons/account-type';
 import { primaryButtonClass } from 'components/general/button/button-class';
 
-export type LaunchNewsletterValues = { email: string; accountTypes: string[] };
+export type LaunchNewsletterValues = { email: string; crewTypes: string[] };
 
 const InitialValues: LaunchNewsletterValues = {
   email: '',
-  accountTypes: [],
+  crewTypes: [],
 };
 
 type Props = {
@@ -27,7 +27,7 @@ const LaunchNewsletterFormBusiness = ({ validate, onSubmit, children }: Props) =
         <Form noValidate className="flex flex-col gap-5">
           <h2 className="m-0 text-base font-semibold text-ink">{t('newsletter.launch.business.form.title')}</h2>
           <SelectField
-            name="accountTypes"
+            name="crewTypes"
             label={t('newsletter.launch.business.form.types')}
             placeholder={t('newsletter.launch.business.form.types.placeholder')}
             options={AccountTypeBusinessOptions.map(option => ({ ...option, label: t(option.label) }))}

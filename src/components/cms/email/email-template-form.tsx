@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { useState } from 'react';
-import { useRouter } from 'next/router';
 import * as Tabs from '@radix-ui/react-tabs';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { Form, Formik, type FormikHelpers } from 'formik';
@@ -17,10 +16,11 @@ import TextField from 'components/general/fields/text-field';
 import SelectField from 'components/general/fields/select-field';
 import { menuContentClass, menuItemClass } from 'components/general/menu/menu-class';
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
-import { EmailTemplateFormDef, EmptyTranslation, getEmptyTemplate } from 'utils/shapes/cms/email-shapes';
+import { EmailTemplateFormDef, EmptyTranslation } from 'utils/shapes/cms/email-shapes';
 
 type SetFieldValue = FormikHelpers<EmailTemplateFormDef>['setFieldValue'];
-type TemplateErrors = { event?: string; translations?: string | Record<string, { subject: string }> };
+type TranslationErrors = { subject?: string; body?: string };
+type TemplateErrors = { event?: string; translations?: string | Record<string, TranslationErrors> };
 
 function validate(values: EmailTemplateFormDef) {
   const errors: TemplateErrors = {};
@@ -31,9 +31,13 @@ function validate(values: EmailTemplateFormDef) {
     errors.translations = 'admin.email.template.english.required';
     return errors;
   }
-  const translations: Record<string, { subject: string }> = {};
+  const translations: Record<string, TranslationErrors> = {};
   Object.entries(values.translations).forEach(([key, value]) => {
-    if (value.subject === '') translations[key] = { subject: 'admin.email.template.subject.required' };
+    const error = {
+      ...(!value.subject && { subject: 'admin.email.template.subject.required' }),
+      ...(!value.body && { body: 'admin.email.template.body.required' }),
+    };
+    if (Object.keys(error).length) translations[key] = error;
   });
   if (Object.keys(translations).length > 0) errors.translations = translations;
   return errors;
@@ -48,9 +52,7 @@ type Props = {
 
 const EmailTemplateForm = ({ locales, template, error, onSubmit }: Props) => {
   const { t } = useI18n();
-  const router = useRouter();
   const [tab, setTab] = useState(Object.keys(template?.translations ?? {})[0] ?? 'en');
-  const emptyTemplate = getEmptyTemplate(router.query.event as string);
 
   const deleteLanguage = (values: EmailTemplateFormDef, setFieldValue: SetFieldValue) => {
     const remaining = Object.keys(values.translations).filter(key => key !== tab);
@@ -71,12 +73,13 @@ const EmailTemplateForm = ({ locales, template, error, onSubmit }: Props) => {
 
   return (
     <Formik
-      initialValues={template ? { ...emptyTemplate, ...template } : emptyTemplate}
+      initialValues={template}
       validate={validate}
       onSubmit={onSubmit}
       enableReinitialize
     >
-      {({ values, errors, setFieldValue }) => {
+      {({ values, errors, submitCount, setFieldValue }) => {
+        const localeErrors = (locale: string) => (submitCount && typeof errors.translations === 'object' ? errors.translations[locale] : undefined);
         const missing = locales.filter(locale => !Object.keys(values.translations).includes(locale));
         return (
           <Form noValidate className="flex flex-col gap-6">
@@ -104,6 +107,12 @@ const EmailTemplateForm = ({ locales, template, error, onSubmit }: Props) => {
                       className="cursor-pointer border-0 border-b-2 border-transparent bg-transparent px-4 py-2.5 font-sans text-[15px] font-semibold text-muted uppercase hover:text-ink data-[state=active]:border-primary data-[state=active]:text-ink"
                     >
                       {locale}
+                      {localeErrors(locale) && (
+                        <>
+                          <span aria-hidden className="ml-1 text-danger">•</span>
+                          <span className="sr-only">{t('admin.email.template.language.error')}</span>
+                        </>
+                      )}
                     </Tabs.Trigger>
                   ))}
                 </Tabs.List>
@@ -137,35 +146,39 @@ const EmailTemplateForm = ({ locales, template, error, onSubmit }: Props) => {
                   </DropdownMenu.Root>
                 </div>
               </div>
-              {Object.keys(values.translations).map(locale => (
-                <Tabs.Content key={locale} value={locale} className="flex flex-col gap-5 outline-none">
-                  <TextField name={`translations.${locale}.subject`} label={t('admin.email.template.subject')} required />
-                  <div className="flex flex-col gap-1.5">
-                    <span className="font-sans text-sm font-medium text-ink">{t('admin.email.template.body')}</span>
-                    <div className="overflow-hidden rounded-control">
-                      <AceEditor
-                        placeholder={t('admin.email.template.body.placeholder')}
-                        mode="html"
-                        theme="monokai"
-                        name={`email-template-body-${locale}`}
-                        onChange={value => setFieldValue(`translations.${locale}.body`, value)}
-                        fontSize={15}
-                        showPrintMargin={false}
-                        value={values.translations[locale]?.body}
-                        width="100%"
-                        setOptions={{
-                          enableBasicAutocompletion: true,
-                          enableLiveAutocompletion: true,
-                          enableSnippets: false,
-                          showLineNumbers: true,
-                          highlightActiveLine: true,
-                          tabSize: 4,
-                        }}
-                      />
+              {Object.keys(values.translations).map(locale => {
+                const bodyError = localeErrors(locale)?.body;
+                return (
+                  <Tabs.Content key={locale} value={locale} className="flex flex-col gap-5 outline-none">
+                    <TextField name={`translations.${locale}.subject`} label={t('admin.email.template.subject')} required />
+                    <div className="flex flex-col gap-1.5">
+                      <span className="font-sans text-sm font-medium text-ink">{t('admin.email.template.body')}</span>
+                      <div className="overflow-hidden rounded-control">
+                        <AceEditor
+                          placeholder={t('admin.email.template.body.placeholder')}
+                          mode="html"
+                          theme="monokai"
+                          name={`email-template-body-${locale}`}
+                          onChange={value => setFieldValue(`translations.${locale}.body`, value)}
+                          fontSize={15}
+                          showPrintMargin={false}
+                          value={values.translations[locale]?.body}
+                          width="100%"
+                          setOptions={{
+                            enableBasicAutocompletion: true,
+                            enableLiveAutocompletion: true,
+                            enableSnippets: false,
+                            showLineNumbers: true,
+                            highlightActiveLine: true,
+                            tabSize: 4,
+                          }}
+                        />
+                      </div>
+                      {bodyError && <span className="font-sans text-sm text-danger">{t(bodyError)}</span>}
                     </div>
-                  </div>
-                </Tabs.Content>
-              ))}
+                  </Tabs.Content>
+                );
+              })}
             </Tabs.Root>
             {typeof errors.translations === 'string' && <Alert tone="error">{t(errors.translations)}</Alert>}
             {error && <Alert tone="error">{t(error)}</Alert>}

@@ -80,7 +80,7 @@ const DataTable = <R extends RowData>({ rows, columns, toolbar }: Props<R>) => {
           />
         </label>
       </div>
-      <div className="overflow-x-auto rounded-panel border border-line">
+      <div className="relative overflow-x-auto rounded-panel border border-line">
         <table className="w-full border-collapse font-sans text-[15px]">
           <thead className="bg-tint">
             {table.getHeaderGroups().map(group => (

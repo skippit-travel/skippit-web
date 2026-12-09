@@ -37,7 +37,7 @@ const LaunchNewsletterBusinessPage = () => {
 
 const validate = (values: LaunchNewsletterValues) => {
   const errors: FormikErrors<LaunchNewsletterValues> = {};
-  if (!values.accountTypes.length) errors.accountTypes = 'newsletter.launch.types.required';
+  if (!values.crewTypes.length) errors.crewTypes = 'newsletter.launch.types.required';
   if (!values.email) errors.email = 'newsletter.launch.email.required';
   return errors;
 };

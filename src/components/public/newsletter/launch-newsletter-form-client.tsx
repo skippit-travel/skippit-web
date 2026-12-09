@@ -5,11 +5,11 @@ import AccountType from 'utils/vars/commons/account-type';
 import TextField from 'components/general/fields/text-field';
 import { primaryButtonClass } from 'components/general/button/button-class';
 
-export type LaunchNewsletterValues = { email: string; accountTypes: string[] };
+export type LaunchNewsletterValues = { email: string; crewTypes: string[] };
 
 const InitialValues: LaunchNewsletterValues = {
   email: '',
-  accountTypes: [AccountType.CLIENT],
+  crewTypes: [AccountType.CLIENT],
 };
 
 type Props = {
