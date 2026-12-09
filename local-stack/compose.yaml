@@ -15,7 +15,7 @@ services:
     ports:
       - "127.0.0.1:${WEB_PORT}:3000"
       - "${LOCAL_STACK_GATEWAY_IP}:${WEB_PORT}:3000"
-    mem_limit: 512m
+    mem_limit: 256m
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/favicon.ico"]
       interval: 5s
