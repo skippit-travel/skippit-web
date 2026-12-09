@@ -1,6 +1,6 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layer 1 (foundation) is merged; layer 2 (app shell) is in review.
+Status: in progress. Layers 1 (foundation) and 2 (app shell) are merged; layer 3 (auth) is in review.
 
 ## Objective
 
@@ -20,6 +20,8 @@ Calm and photo-led. Greek sea photography carries the feeling; the interface sta
   - `tint` `#E8F1F0` for tinted surfaces, plus `tint-strong` `#D6E6E4`.
   - `body` `#1F3440` for body text, `muted` `#6A7F86` for secondary text, `line` `#D5E1E0` for
     borders.
+  - `danger` `#B42318` for error text and borders (6.6:1 with white), on `danger-tint` `#FDF0EE`
+    behind error messages.
   - When the palette changes, `primary` must keep at least 4.5:1 contrast with white text. A
     bright logo color that fails this goes into the logo and small highlights, and `primary`
     takes a darker shade of it.
@@ -66,6 +68,15 @@ screen it touches is checked in the running app at desktop and phone widths.
      section (guests can only search skippers) and the footer social links (both pointed at the
      Facebook home page).
 3. Auth: login, sign-up (page and modal), forgot password, email verification, upload photo.
+   - Every auth screen shares one layout: the form on the left and a sea photo on the right from
+     `lg` up; phones show only the form.
+   - `TextField` and `CheckboxField` switch to Tailwind for every screen that uses them. MUI-only
+     props are gone (`variant`, `slotProps`); `maxLength`, `multiline` and `minRows` stay.
+   - The sign-up dialog uses Radix Dialog and offers two choices: book a skipper, or sign up as a
+     skipper.
+   - Fixed on the way: a wrong password showed the raw key `auth.login.403`, and the photo step
+     showed "Continue" before any photo was uploaded, because the backend answers with an empty
+     image instead of nothing.
 4. Search and listings: search pages, skipper and yacht pages, the availability widgets.
 5. Bookings and payments: booking flow, success pages, trips, bank payment.
 6. Messaging: chat for users and businesses.

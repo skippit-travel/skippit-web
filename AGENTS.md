@@ -77,11 +77,11 @@ each module from its own path.
 - All user-visible text goes through `const { t } = useI18n()`, with keys in `i18n.en.ts`.
 - Style new components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
   theme: colors named by their job, `primary` (actions), `ink` (headings, dark surfaces), `tint`
-  (tinted surfaces), `body`, `muted` and `line`, each with its `-hover` or `-strong` shade where
-  needed (Tailwind's own palette is removed, and components never use raw color values, so the
-  palette changes in that one file), `font-display` and `font-sans`, `rounded-control`,
-  `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default spacing, type sizes and
-  breakpoints. The design direction and the migration order are in
+  (tinted surfaces), `body`, `muted`, `line` and `danger` (errors), each with its `-hover`,
+  `-strong` or `-tint` shade where needed (Tailwind's own palette is removed, and components never
+  use raw color values, so the palette changes in that one file), `font-display` and `font-sans`,
+  `rounded-control`, `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default
+  spacing, type sizes and breakpoints. The design direction and the migration order are in
   `.plans/2026-12-09-tailwind-redesign.md`.
 - Existing components keep their SCSS module (`chat-box.module.scss`) until they are migrated.
   Tailwind utilities tie with SCSS module rules, so never style one element with both. The
