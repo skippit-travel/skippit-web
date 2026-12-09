@@ -46,7 +46,7 @@ const MessagesPage = ({ conversationId }: { conversationId?: number }) => {
           )
         )}
       </section>
-      <aside className="min-h-0 overflow-y-auto border-l border-line p-6 max-xl:hidden">{details}</aside>
+      <aside className={`min-h-0 overflow-y-auto max-xl:hidden ${details ? 'border-l border-line p-6' : ''}`}>{details}</aside>
     </div>
   );
 };
