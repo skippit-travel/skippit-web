@@ -81,8 +81,8 @@ each module from its own path.
   needed (Tailwind's own palette is removed, and components never use raw color values, so the
   palette changes in that one file), `font-display` and `font-sans`, `rounded-control`,
   `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default spacing, type sizes and
-  breakpoints. The design direction
-  and the migration order are in `.plans/2026-12-09-tailwind-redesign.md`.
+  breakpoints. The design direction and the migration order are in
+  `.plans/2026-12-09-tailwind-redesign.md`.
 - Existing components keep their SCSS module (`chat-box.module.scss`) until they are migrated.
   Tailwind utilities tie with SCSS module rules, so never style one element with both. The
   breakpoint variables in `breakpoints.scss` are available in every SCSS file.
