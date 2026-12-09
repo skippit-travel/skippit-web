@@ -1,5 +1,5 @@
 import Head from 'next/head';
-import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
+import { Montserrat, Nunito_Sans } from 'next/font/google';
 import NextApp, { AppContext, AppProps } from 'next/app';
 import { SWRConfig } from 'swr';
 import { swrConfig } from 'actions/swr-config';
@@ -12,8 +12,8 @@ import 'styles/tailwind.css';
 
 type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 
-const bricolageGrotesque = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'] });
-const instrumentSans = Instrument_Sans({ subsets: ['latin'] });
+const montserrat = Montserrat({ subsets: ['latin'] });
+const nunitoSans = Nunito_Sans({ subsets: ['latin'] });
 
 export default function App({ Component, pageProps, publicConfig }: SkippitAppProps) {
   setPublicConfig(publicConfig);
@@ -27,8 +27,8 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
       </Head>
       <style jsx global>{`
         :root {
-          --font-bricolage-grotesque: ${bricolageGrotesque.style.fontFamily};
-          --font-instrument-sans: ${instrumentSans.style.fontFamily};
+          --font-montserrat: ${montserrat.style.fontFamily};
+          --font-nunito-sans: ${nunitoSans.style.fontFamily};
         }
       `}</style>
       <PrivatePageContext.Provider value={'requiresAuth' in Component}>

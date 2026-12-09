@@ -7,17 +7,18 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-primary: #1a817b;
-  --color-primary-hover: #177570;
-  --color-ink: #08394f;
-  --color-ink-hover: #0b4a66;
-  --color-tint: #e8f1f0;
-  --color-tint-strong: #d6e6e4;
-  --color-body: #1f3440;
-  --color-muted: #6a7f86;
-  --color-line: #d5e1e0;
-  --color-danger: #b42318;
-  --color-danger-tint: #fdf0ee;
+  --color-primary: #cc3604;
+  --color-primary-hover: #b02e02;
+  --color-ink: #0f1b2d;
+  --color-ink-hover: #1d2f47;
+  --color-tint: #ebf4ff;
+  --color-tint-strong: #d7e8ff;
+  --color-body: #222b38;
+  --color-muted: #5f6b7a;
+  --color-line: #dae2ec;
+  --color-focus: #2e7bd6;
+  --color-danger: #b4123c;
+  --color-danger-tint: #fdeef2;
 
   --radius-control: 8px;
   --radius-panel: 12px;
@@ -36,8 +37,8 @@
 }
 
 @theme inline {
-  --font-display: var(--font-bricolage-grotesque), system-ui, sans-serif;
-  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-display: var(--font-montserrat), system-ui, sans-serif;
+  --font-sans: var(--font-nunito-sans), system-ui, sans-serif;
 }
 
 @layer base {

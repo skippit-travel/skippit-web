@@ -21,7 +21,7 @@ const SignUpModal = ({ visible, handleClose }: Props) => {
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[1300] bg-ink/40" />
         <Dialog.Content className="fixed top-1/2 left-1/2 z-[1300] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-panel bg-white p-6 font-sans text-body shadow-raised sm:p-8">
-          <Dialog.Title className="m-0 pr-10 font-display text-3xl font-bold tracking-tight text-ink">
+          <Dialog.Title className="m-0 pr-10 font-display text-3xl font-semibold tracking-tight text-ink">
             {t('SignUpModal.title')}
           </Dialog.Title>
           <Dialog.Description className="m-0 mt-2 text-base text-muted">{t('SignUpModal.description')}</Dialog.Description>

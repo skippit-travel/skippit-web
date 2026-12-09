@@ -15,7 +15,7 @@ type Props = {
 };
 
 const labelClass = 'mb-1.5 block text-sm font-medium text-ink';
-const controlClass = 'h-11 w-full rounded-control border border-line bg-white px-3 font-sans text-[15px] text-body outline-none focus:border-primary focus:ring-3 focus:ring-primary/20';
+const controlClass = 'h-11 w-full rounded-control border border-line bg-white px-3 font-sans text-[15px] text-body outline-none focus:border-focus focus:ring-3 focus:ring-focus/20';
 const legendClass = 'mb-2 p-0 text-sm font-medium text-ink';
 const checkboxClass = 'm-0 size-[18px] shrink-0 cursor-pointer accent-primary';
 

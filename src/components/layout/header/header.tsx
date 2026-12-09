@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { CalendarCheck, LayoutDashboard, List, Mail } from 'lucide-react';
@@ -37,8 +38,8 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   return (
     <header className={`font-sans ${tinted ? 'bg-tint' : 'border-b border-line bg-white'}`}>
       <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-12">
-        <Link href={ROUTES.HOME} className="font-display text-[27px] font-bold tracking-tight text-ink no-underline">
-          Skippit
+        <Link href={ROUTES.HOME} className="flex shrink-0">
+          <Image src="/img/logo.svg" alt="Skippit" width={93} height={28} priority />
         </Link>
         {isBusiness && isBusinessView && (
           <nav className="flex items-center sm:gap-1">

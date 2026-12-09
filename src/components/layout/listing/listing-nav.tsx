@@ -27,7 +27,7 @@ const ListingNav = ({ steps, currentStep, lastVisitedStep, errors, onSubmit, cla
           const marker = hasError
             ? 'bg-danger text-white'
             : isVisited
-              ? 'bg-primary text-white'
+              ? 'bg-ink text-white'
               : isCurrent ? 'border-2 border-primary bg-white text-primary' : 'border border-line bg-white text-muted';
           return (
             <li key={stepKey}>

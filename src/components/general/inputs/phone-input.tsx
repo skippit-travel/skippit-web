@@ -28,7 +28,7 @@ const PhoneInput = ({ name, label, value = '', error, required, defaultCountry =
         onChange={(phone, country) => 'dialCode' in country && onChange(phone, country)}
         inputProps={{ name, required, 'aria-invalid': Boolean(error), 'aria-describedby': error ? errorId : undefined }}
         containerClass="!font-sans"
-        inputClass={`!h-12 !w-full !rounded-control !border !bg-white !pl-14 !font-sans !text-base !text-body focus:!border-primary focus:!ring-3 focus:!ring-primary/20 ${error ? '!border-danger' : '!border-line'}`}
+        inputClass={`!h-12 !w-full !rounded-control !border !bg-white !pl-14 !font-sans !text-base !text-body focus:!border-focus focus:!ring-3 focus:!ring-focus/20 ${error ? '!border-danger' : '!border-line'}`}
         buttonClass={`!rounded-l-control !border !bg-tint ${error ? '!border-danger' : '!border-line'}`}
         dropdownClass="!rounded-control !font-sans !text-[15px] !shadow-raised"
       />

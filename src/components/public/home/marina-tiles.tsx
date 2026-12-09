@@ -21,7 +21,7 @@ const MarinaTiles = ({ locations }: Props) => {
   return (
     <section className="mx-auto w-full max-w-page px-4 pt-12 sm:px-6 lg:px-12 lg:pt-16">
       <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-12">
-        <h2 className="font-display text-3xl font-bold tracking-tight text-ink lg:text-4xl">{t('home.marinas.title')}</h2>
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-ink lg:text-4xl">{t('home.marinas.title')}</h2>
         <p className="max-w-md text-muted">{t('home.marinas.text')}</p>
       </div>
       <ul className={`grid grid-cols-2 gap-3 ${mosaic ? 'auto-rows-[160px] md:auto-rows-[200px] lg:grid-cols-4' : 'md:grid-cols-3'}`}>
@@ -44,7 +44,7 @@ const MarinaTiles = ({ locations }: Props) => {
                 ) : (
                   <MapPin className="size-5 text-primary" aria-hidden />
                 )}
-                <span className={`relative font-display font-bold tracking-tight ${large ? 'text-3xl' : 'text-xl'} ${photo ? 'text-white' : 'text-ink'}`}>
+                <span className={`relative font-display font-semibold tracking-tight ${large ? 'text-3xl' : 'text-xl'} ${photo ? 'text-white' : 'text-ink'}`}>
                   {location.label}
                 </span>
               </Link>

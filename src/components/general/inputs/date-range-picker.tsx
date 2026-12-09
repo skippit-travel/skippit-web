@@ -32,7 +32,7 @@ export const dayPickerClassNames = {
   weekday: 'size-10 text-xs font-medium text-muted',
   day: 'p-0 text-center',
   day_button:
-    'size-10 cursor-pointer rounded-full font-sans text-sm text-body hover:bg-tint-strong focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-default disabled:hover:bg-transparent',
+    'size-10 cursor-pointer rounded-full font-sans text-sm text-body hover:bg-tint-strong focus-visible:outline-2 focus-visible:outline-focus disabled:cursor-default disabled:hover:bg-transparent',
   today: '[&>button]:font-bold [&>button]:text-primary',
   selected: '[&>button]:bg-primary [&>button]:!text-white [&>button]:hover:bg-primary-hover',
   range_start: 'rounded-l-full bg-tint',

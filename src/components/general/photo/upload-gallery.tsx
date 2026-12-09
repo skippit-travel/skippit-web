@@ -41,7 +41,7 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: P
       {!disableEditing && (
         <div
           {...getRootProps()}
-          className={`flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-control border-2 border-dashed p-2 text-center text-sm font-semibold outline-none focus-visible:border-primary ${isDragActive ? 'border-primary bg-tint text-primary' : 'border-line text-muted hover:border-primary hover:text-primary'}`}
+          className={`flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-control border-2 border-dashed p-2 text-center text-sm font-semibold outline-none focus-visible:border-focus ${isDragActive ? 'border-primary bg-tint text-primary' : 'border-line text-muted hover:border-primary hover:text-primary'}`}
         >
           <input {...getInputProps()} />
           <ImagePlus className="size-6" aria-hidden />

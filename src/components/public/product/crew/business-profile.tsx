@@ -73,7 +73,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
               className="size-20 rounded-full object-cover ring-1 ring-line sm:size-28"
             />
             <div className="min-w-0 flex-1">
-              <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">{profile.name}</h1>
+              <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{profile.name}</h1>
               <p className="m-0 mt-2 text-[15px] text-muted">{facts.join(' · ')}</p>
             </div>
             {meInfo?.isOwner && (

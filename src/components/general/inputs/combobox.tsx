@@ -30,7 +30,7 @@ const Combobox = ({ options, value, onChange, open, onOpenChange, searchPlacehol
         <Command>
           <Command.Input
             placeholder={searchPlaceholder}
-            className="mb-1.5 w-full rounded-control border border-line px-3 py-2.5 font-sans text-[15px] text-body outline-none placeholder:text-muted focus:border-primary"
+            className="mb-1.5 w-full rounded-control border border-line px-3 py-2.5 font-sans text-[15px] text-body outline-none placeholder:text-muted focus:border-focus"
           />
           <Command.List className="max-h-72 overflow-y-auto">
             <Command.Empty className="px-3 py-2.5 text-[15px] text-muted">{emptyText}</Command.Empty>

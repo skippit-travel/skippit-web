@@ -1,6 +1,6 @@
 # Use the site header: sign up or log in as a visitor, open the account menu and log out as a member, and move around the business pages.
 # touches: src/components/layout/header/header.tsx src/components/layout/header/user-menu-dropdown.tsx src/hooks/auth/use-logout.ts
-# expects: a visitor's header shows the Skippit logo home link, a Become a skipper link to skipper registration, a Log in link and a Sign up button, and no account menu (header.tsx: Header) -> Guest header
+# expects: a visitor's header shows the Skippit wordmark image (logo.svg, loaded) as its home link, a Become a skipper link to skipper registration, a Log in link and a Sign up button, and no account menu (header.tsx: Header) -> Guest header
 # expects: the Become a skipper link is hidden on narrow screens (header.tsx: Header) -> Guest header
 # expects: the Log in link opens the login page, and the Skippit logo returns to the home page (header.tsx: Header) -> Open login
 # expects: the Sign up button opens the Join Skippit dialog with the traveller and skipper choices, and closing it hides the dialog (header.tsx: Header) -> Open sign-up
@@ -27,7 +27,7 @@ ready="await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({
 openMenu="await page.getByRole('button', { name: 'Open account menu' }).click();
   const menu = page.getByRole('menu');
   await menu.waitFor();
-  const items = JSON.stringify(await menu.getByRole('menuitem').evaluateAll(els => els.map(e => e.textContent.trim() + ' ' + e.getAttribute('href'))));"
+  const items = JSON.stringify(await menu.getByRole('menuitem').evaluateAll(els => els.map(e => (e.textContent.trim() || e.querySelector('img')?.alt) + ' ' + e.getAttribute('href'))));"
 
 cleanup() {
   local id
@@ -36,7 +36,7 @@ cleanup() {
   done
 }
 
-step "Guest header" "A visitor opens /; the header has the Skippit logo, Become a skipper, Log in and Sign up and no account menu, and Become a skipper is hidden on a narrow screen."
+step "Guest header" "A visitor opens /; the header has the Skippit wordmark image, Become a skipper, Log in and Sign up and no account menu, and Become a skipper is hidden on a narrow screen."
 account.sh create "$user" user Verify Header > /dev/null
 account.sh create "$owner" user Verify Owner > /dev/null
 account.sh create "$business" business Verify Business > /dev/null
@@ -45,8 +45,10 @@ pw.sh open "$WEB/" > /dev/null
 pw.sh run-code "async page => {
   $ready
   const banner = page.getByRole('banner');
-  const links = JSON.stringify(await banner.getByRole('link').evaluateAll(els => els.map(e => e.textContent.trim() + ' ' + e.getAttribute('href'))));
+  const links = JSON.stringify(await banner.getByRole('link').evaluateAll(els => els.map(e => (e.textContent.trim() || e.querySelector('img')?.alt) + ' ' + e.getAttribute('href'))));
   if (links !== JSON.stringify(['Skippit /', 'Become a skipper /auth/register/skipper', 'Log in /auth/login'])) throw new Error('visitor header links: ' + links);
+  const logo = banner.getByRole('img', { name: 'Skippit' });
+  if (!(await logo.evaluate(img => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith('/img/logo.svg')))) throw new Error('the header wordmark did not load');
   await banner.getByRole('button', { name: 'Sign up' }).waitFor();
   if (await page.getByRole('button', { name: 'Open account menu' }).count()) throw new Error('a visitor sees the account menu');
   const size = page.viewportSize() || { width: 1280, height: 720 };
@@ -58,6 +60,7 @@ pw.sh run-code "async page => {
   }
   await banner.getByRole('link', { name: 'Become a skipper' }).waitFor();
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/guest-header.png" > /dev/null
 
 step "Open login" "Choose Log in; /auth/login opens. Choose the Skippit logo; the home page opens."
 pw.sh run-code "async page => {

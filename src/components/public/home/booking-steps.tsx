@@ -8,14 +8,14 @@ const BookingSteps = () => {
     <section className="mx-auto w-full max-w-page px-4 py-16 sm:px-6 lg:px-12 lg:py-20">
       <div className="grid gap-10 rounded-panel bg-tint p-6 sm:p-10 lg:grid-cols-[1fr_3fr] lg:gap-16">
         <div>
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink">{t('home.steps.title')}</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">{t('home.steps.title')}</h2>
           <p className="mt-3 text-muted">{t('home.steps.note')}</p>
         </div>
         <ol className="m-0 grid list-none gap-8 p-0 md:grid-cols-3">
           {STEPS.map(step => (
             <li key={step} className="border-t-2 border-ink pt-4">
               <span className="text-sm font-semibold text-primary">{step}</span>
-              <h3 className="mt-2 font-display text-lg font-bold text-ink">{t(`home.steps.${step}.title`)}</h3>
+              <h3 className="mt-2 font-display text-lg font-semibold text-ink">{t(`home.steps.${step}.title`)}</h3>
               <p className="mt-2 text-[15px] text-muted">{t(`home.steps.${step}.text`)}</p>
             </li>
           ))}
