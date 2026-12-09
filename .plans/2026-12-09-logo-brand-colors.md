@@ -1,6 +1,6 @@
 # Brand colors and type from the new logo
 
-Status: in progress.
+Status: done.
 
 ## Objective
 
