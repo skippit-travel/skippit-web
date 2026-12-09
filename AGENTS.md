@@ -76,9 +76,12 @@ each module from its own path.
   bans `axios` outside `src/actions`.
 - All user-visible text goes through `const { t } = useI18n()`, with keys in `i18n.en.ts`.
 - Style new components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
-  theme: colors `deep`, `lagoon`, `foam`, `slate`, `pebble`, `line` (Tailwind's own palette is
-  removed), `font-display` and `font-sans`, `rounded-control`, `rounded-panel`, `shadow-raised`,
-  `max-w-page`, and Tailwind's default spacing, type sizes and breakpoints. The design direction
+  theme: colors named by their job, `primary` (actions), `ink` (headings, dark surfaces), `tint`
+  (tinted surfaces), `body`, `muted` and `line`, each with its `-hover` or `-strong` shade where
+  needed (Tailwind's own palette is removed, and components never use raw color values, so the
+  palette changes in that one file), `font-display` and `font-sans`, `rounded-control`,
+  `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default spacing, type sizes and
+  breakpoints. The design direction
   and the migration order are in `.plans/2026-12-09-tailwind-redesign.md`.
 - Existing components keep their SCSS module (`chat-box.module.scss`) until they are migrated.
   Tailwind utilities tie with SCSS module rules, so never style one element with both. The
@@ -96,8 +99,8 @@ each module from its own path.
 ## Gotchas
 
 - Tailwind is loaded without Preflight, and its utilities are unlayered on purpose so they beat
-  MUI styles. Do not move them into a CSS layer. Without Preflight, buttons and inputs do not
-  inherit the page font, so set `font-sans` on them.
+  MUI styles. Do not move them into a CSS layer. Without Preflight, buttons and inputs keep the
+  browser's font and size, so give them `font-sans` and a text size.
 - `backend-client.ts` refuses absolute URLs, so the bearer token never reaches another host. It
   also adds `X-Skippit-Request: 1` to non-GET `/authentication` requests, which the backend
   requires.

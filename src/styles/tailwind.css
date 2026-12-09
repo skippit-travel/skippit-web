@@ -6,20 +6,20 @@
 @theme {
   --color-*: initial;
   --color-white: #ffffff;
-  --color-deep: #08394f;
-  --color-deep-hover: #0b4a66;
-  --color-lagoon: #1e8c86;
-  --color-lagoon-hover: #177570;
-  --color-foam: #e8f1f0;
-  --color-foam-strong: #d6e6e4;
-  --color-slate: #1f3440;
-  --color-pebble: #6a7f86;
+  --color-primary: #1a817b;
+  --color-primary-hover: #177570;
+  --color-ink: #08394f;
+  --color-ink-hover: #0b4a66;
+  --color-tint: #e8f1f0;
+  --color-tint-strong: #d6e6e4;
+  --color-body: #1f3440;
+  --color-muted: #6a7f86;
   --color-line: #d5e1e0;
 
   --radius-control: 8px;
   --radius-panel: 12px;
 
-  --shadow-raised: 0 18px 50px -24px rgb(8 57 79 / 0.4), 0 0 0 1px var(--color-line);
+  --shadow-raised: 0 18px 50px -24px color-mix(in srgb, var(--color-ink) 40%, transparent), 0 0 0 1px var(--color-line);
 
   --container-page: 1240px;
 }

@@ -12,12 +12,17 @@ merged and deployed together.
 
 Calm and photo-led. Greek sea photography carries the feeling; the interface stays quiet.
 
-- Colors:
-  - Deep `#08394F` for headings and dark surfaces, with a hover shade of `#0B4A66`.
-  - Lagoon `#1E8C86` for actions, with a hover shade of `#177570`. It continues today's teal.
-  - Foam `#E8F1F0` for tinted surfaces, plus a stronger Foam `#D6E6E4`.
-  - Slate `#1F3440` for body text, Pebble `#6A7F86` for secondary text, Line `#D5E1E0` for
+- Colors, named by their job so the palette can follow the upcoming logo by changing only the
+  values:
+  - `primary` `#1A817B` for actions (4.7:1 with white text), with `primary-hover` `#177570`. It
+    continues today's teal.
+  - `ink` `#08394F` for headings and dark surfaces, with `ink-hover` `#0B4A66`.
+  - `tint` `#E8F1F0` for tinted surfaces, plus `tint-strong` `#D6E6E4`.
+  - `body` `#1F3440` for body text, `muted` `#6A7F86` for secondary text, `line` `#D5E1E0` for
     borders.
+  - When the palette changes, `primary` must keep at least 4.5:1 contrast with white text. A
+    bright logo color that fails this goes into the logo and small highlights, and `primary`
+    takes a darker shade of it.
 - Type: Bricolage Grotesque for headings (large, tight, with its optical size axis) and
   Instrument Sans for body and UI.
 - Shape: 12px corners on panels, 8px on controls, pill corners only on segmented switches.
