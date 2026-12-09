@@ -4,14 +4,12 @@ import { CircleUser, LayoutDashboard, LogOut, Mail, Menu, Sailboat, Settings, Sh
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import Permission from 'auth/permission';
+import { menuContentClass, menuItemClass } from 'components/general/menu/menu-class';
 
 type Props = {
   authorities?: string[];
   onLogout: () => void;
 };
-
-const itemClass =
-  'flex cursor-pointer items-center gap-3 rounded-control px-3 py-2.5 text-[15px] text-body no-underline outline-none data-[highlighted]:bg-tint';
 
 const UserMenuDropdown = ({ authorities = [], onLogout }: Props) => {
   const { t } = useI18n();
@@ -33,21 +31,17 @@ const UserMenuDropdown = ({ authorities = [], onLogout }: Props) => {
         <CircleUser className="size-7" strokeWidth={1.5} aria-hidden />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align="end"
-          sideOffset={8}
-          className="z-[1300] min-w-56 rounded-panel bg-white p-1.5 font-sans shadow-raised"
-        >
+        <DropdownMenu.Content align="end" sideOffset={8} className={menuContentClass}>
           {links.map(({ href, label, Icon }) => (
             <DropdownMenu.Item key={href} asChild>
-              <Link href={href} className={itemClass}>
+              <Link href={href} className={menuItemClass}>
                 <Icon className="size-[18px] text-muted" aria-hidden />
                 {label}
               </Link>
             </DropdownMenu.Item>
           ))}
           <DropdownMenu.Separator className="my-1.5 h-px bg-line" />
-          <DropdownMenu.Item onSelect={onLogout} className={itemClass}>
+          <DropdownMenu.Item onSelect={onLogout} className={menuItemClass}>
             <LogOut className="size-[18px] text-muted" aria-hidden />
             {t('header.user.menu.logout')}
           </DropdownMenu.Item>

@@ -1,3 +1,4 @@
+import useI18n from 'i18n/use-i18n';
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
@@ -28,6 +29,7 @@ type SkippitSettingsResponse = Omit<SkippitSettingsDef, 'highSeasonDateFrom' | '
 };
 
 const SkippitSettingsPage = () => {
+  const { t } = useI18n();
   const { enqueueNotification } = useNotification();
   const { data, mutate } = useSWR<SkippitSettingsResponse>(paths.adminSettings);
   const settings: SkippitSettingsDef = data
@@ -43,22 +45,18 @@ const SkippitSettingsPage = () => {
   const onSubmit = async (values: SkippitSettingsDef) => {
     const valuesCopy = {
       ...values,
-      // Convert float to cents amount
       commission: CommissionType.FIXED === values.commissionType
         ? Number(values.commission) * 100
         : values.commission
     };
     await api.put(paths.adminSettings, valuesCopy);
     await mutate();
-    enqueueNotification('Settings saved successfully.', { variant: 'success' });
+    enqueueNotification(t('admin.settings.saved'), { variant: 'success' });
   };
 
   return (
-    <LayoutCms>
-      <SkippitSettings
-        settings={settings}
-        onSubmit={onSubmit}
-      />
+    <LayoutCms title={t('admin.nav.settings')}>
+      <SkippitSettings settings={settings} onSubmit={onSubmit} />
     </LayoutCms>
   );
 };

@@ -1,90 +1,61 @@
-import { Formik, Form } from 'formik';
-import Button from '@mui/material/Button';
+import { Form, Formik } from 'formik';
+import useI18n from 'i18n/use-i18n';
 import CommissionType from 'utils/vars/admin/commission-type';
-import Typography from '@mui/material/Typography';
+import FormSection from 'components/general/form-section';
 import SkippitSettingsDef from 'utils/shapes/cms/skippit-settings-def';
 import NumberField from 'components/general/fields/number-field';
 import SelectField from 'components/general/fields/select-field';
 import CheckboxField from 'components/general/fields/checkbox-field';
 import DatePickerField from 'components/general/fields/date-picker-field';
-import styles from 'components/cms/skippit-settings.module.scss';
+import { primaryButtonClass } from 'components/general/button/button-class';
 
 type Props = {
   settings: SkippitSettingsDef;
-  onSubmit: (values: SkippitSettingsDef) => void;
+  onSubmit: (values: SkippitSettingsDef) => Promise<void>;
 };
 
-const SkippitSettings = ({ settings, onSubmit }: Props) => (
-  <Formik
-    initialValues={settings}
-    onSubmit={onSubmit}
-    enableReinitialize
-  >
-    <Form>
-      <div className={styles.container}>
-        <Typography variant="h3">Pricing</Typography>
-        <NumberField
-          name="vat"
-          label="VAT"
-          variant="outlined"
-        />
-        <SelectField
-          name="commissionType"
-          label="Commission Type"
-          options={[
-            { label: CommissionType.FIXED, value: CommissionType.FIXED },
-            { label: CommissionType.PERCENTAGE, value: CommissionType.PERCENTAGE },
-          ]}
-        />
-        <NumberField
-          name="commission"
-          label="Commission"
-          variant="outlined"
-        />
-        <CheckboxField
-          name="skipPayment"
-          label="Skip Payment"
-        />
-        <Typography variant="h3">Season</Typography>
-        <DatePickerField
-          name="highSeasonDateFrom"
-          label="High season start"
-        />
-        <DatePickerField
-          name="highSeasonDateTo"
-          label="High season end"
-        />
-        <Typography variant="h3">Cancellation</Typography>
-        <NumberField
-          name="lowSeasonFullRefundDays"
-          label="Low season full refund days"
-          variant="outlined"
-        />
-        <NumberField
-          name="lowSeasonPartialRefundDays"
-          label="Low season partial refund days"
-          variant="outlined"
-        />
-        <NumberField
-          name="highSeasonFullRefundDays"
-          label="High season full refund days"
-          variant="outlined"
-        />
-        <NumberField
-          name="highSeasonPartialRefundDays"
-          label="High season partial refund days"
-          variant="outlined"
-        />
-        <Button
-          type="submit"
-          color="primary"
-          variant="contained"
-        >
-          Save
-        </Button>
-      </div>
-    </Form>
-  </Formik>
-);
+const SkippitSettings = ({ settings, onSubmit }: Props) => {
+  const { t } = useI18n();
+  return (
+    <Formik initialValues={settings} onSubmit={onSubmit} enableReinitialize>
+      {({ isSubmitting }) => (
+        <Form className="flex max-w-2xl flex-col divide-y divide-line">
+          <FormSection title={t('admin.settings.pricing')}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField name="vat" label={t('admin.settings.vat')} />
+              <SelectField
+                name="commissionType"
+                label={t('admin.settings.commissionType')}
+                options={[
+                  { label: CommissionType.FIXED, value: CommissionType.FIXED },
+                  { label: CommissionType.PERCENTAGE, value: CommissionType.PERCENTAGE },
+                ]}
+              />
+              <NumberField name="commission" label={t('admin.settings.commission')} />
+            </div>
+            <CheckboxField name="skipPayment" label={t('admin.settings.skipPayment')} />
+          </FormSection>
+          <FormSection title={t('admin.settings.season')}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <DatePickerField name="highSeasonDateFrom" label={t('admin.settings.highSeasonFrom')} />
+              <DatePickerField name="highSeasonDateTo" label={t('admin.settings.highSeasonTo')} />
+            </div>
+          </FormSection>
+          <FormSection title={t('admin.settings.cancellation')}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField name="lowSeasonFullRefundDays" label={t('admin.settings.lowSeasonFullRefundDays')} />
+              <NumberField name="lowSeasonPartialRefundDays" label={t('admin.settings.lowSeasonPartialRefundDays')} />
+              <NumberField name="highSeasonFullRefundDays" label={t('admin.settings.highSeasonFullRefundDays')} />
+              <NumberField name="highSeasonPartialRefundDays" label={t('admin.settings.highSeasonPartialRefundDays')} />
+            </div>
+          </FormSection>
+          <div className="pt-6">
+            <button type="submit" disabled={isSubmitting} className={primaryButtonClass}>{t('admin.settings.save')}</button>
+          </div>
+        </Form>
+      )}
+    </Formik>
+  );
+};
 
 export default SkippitSettings;

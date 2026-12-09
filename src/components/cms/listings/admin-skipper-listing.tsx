@@ -1,179 +1,107 @@
-import Image from 'next/image';
+import { ReactNode } from 'react';
 import useI18n from 'i18n/use-i18n';
-import Lightbox from 'react-image-lightbox';
-import { useState } from 'react';
 import Status from 'utils/vars/commons/status';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
+import FactList from 'components/general/fact-list';
 import { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
-import AdminListingItem from 'components/cms/listings/admin-listing-item';
+import PhotoStrip from 'components/cms/listings/photo-strip';
 import QualificationItem from 'components/cms/listings/qualification-item';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
+import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 import 'react-image-lightbox/style.css';
-import styles from 'components/cms/listings/admin-skipper-listing.module.scss';
 
 type Props = {
   skipper: ListingSkipperDef;
   changeStatus: (id: number, status: string) => void;
 };
 
+const Section = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="flex flex-col gap-5 py-8 first:pt-0">
+    <h2 className="m-0 text-lg font-semibold text-ink">{title}</h2>
+    {children}
+  </section>
+);
+
 const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
   const { t } = useI18n();
-  const [isUserOpen, setIsUserOpen] = useState(false);
-  const [galleryIndex, setGalleryIndex] = useState(-1);
-  const [idPhotoIndex, setIdPhotoIndex] = useState(-1);
-  const userPhoto = skipper?.userPhoto;
-  const galleryPhotos = skipper?.galleryPhotos;
-  const idPhotos = skipper?.idPhotos;
+  const { company } = skipper;
 
-  const handleApprove = () => {
-    showConfirmationModal({
-      message: t('AdminSkipperListing.confirm.message'),
-    })
-      .then(() => changeStatus(skipper?.id, Status.ACTIVE))
-      .catch(() => {});
-  };
-
-  const handleReject = () => {
-    showConfirmationModal({
-      message: t('AdminSkipperListing.reject.message'),
-    })
-      .then(() => changeStatus(skipper?.id, Status.REJECTED))
-      .catch(() => {});
-  };
+  const confirmStatus = (message: string, status: Status) => () => showConfirmationModal({ message: t(message) })
+    .then(() => changeStatus(skipper.id, status), () => {});
 
   return (
-    <div>
-      <header className={styles.header}>
-        <Typography variant="h3">
-          {t('AdminSkipperListing.title')}
-          &nbsp;
-          <i className={styles.status}>({skipper.status})</i>
-        </Typography>
+    <div className="flex flex-col">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+        <span className="self-start rounded-full sm:self-center bg-tint-strong px-2.5 py-0.5 text-xs font-semibold text-ink">{skipper.status}</span>
         {skipper.status === Status.PENDING && (
-          <div className={styles.actions}>
-            <Button color="error" variant="outlined" onClick={handleReject}>
-              Reject
-            </Button>
-            <Button color="success" variant="contained" onClick={handleApprove}>
-              Approve
-            </Button>
+          <div className="flex gap-3 sm:ml-auto">
+            <button type="button" onClick={confirmStatus('AdminSkipperListing.reject.message', Status.REJECTED)} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
+              {t('AdminSkipperListing.reject')}
+            </button>
+            <button type="button" onClick={confirmStatus('AdminSkipperListing.confirm.message', Status.ACTIVE)} className={primaryButtonClass}>
+              {t('AdminSkipperListing.approve')}
+            </button>
           </div>
         )}
-      </header>
-      <Typography variant="h3">
-        {t('AdminSkipperListing.step1')}
-      </Typography>
-      <div className={styles.step}>
-        <AdminListingItem label={t('AdminSkipperListing.firstName')} value={skipper.firstName} />
-        <AdminListingItem label={t('AdminSkipperListing.lastName')} value={skipper.lastName} />
-        <AdminListingItem label={t('AdminSkipperListing.dob')} value={skipper.birthday} />
-        <AdminListingItem label={t('AdminSkipperListing.mobile')} value={skipper.phone?.value} />
-        <AdminListingItem label={t('AdminSkipperListing.languages')} value={skipper.languages?.map(lang => t(lang.code))?.join(', ')} />
       </div>
-
-      <Typography variant="h3">
-        {t('AdminSkipperListing.step2')}
-      </Typography>
-      <div className={styles.step}>
-        <AdminListingItem label={t('AdminSkipperListing.bio')} value={skipper.bio} />
-        <AdminListingItem label={t('AdminSkipperListing.areaGroups')} value={skipper.areaGroups?.map(group => t(group.code))?.join(', ')} />
-      </div>
-
-      <Typography variant="h3">
-        {t('AdminSkipperListing.step3')}
-      </Typography>
-      <div className={styles.step}>
-        <AdminListingItem label={t('AdminSkipperListing.licenceTypes')} value={skipper.licenceTypes?.map(type => t(type))?.join(', ')} />
-        <AdminListingItem
-          label={t('AdminSkipperListing.qualifications')}
-          value={skipper.qualifications?.map(qual => (
-            <QualificationItem key={qual.id} image={qual.photo} title={t(qual.qualification?.title)} />
-          ))}
-        />
-      </div>
-
-      <Typography variant="h3">
-        {t('AdminSkipperListing.step4')}
-      </Typography>
-      <div className={styles.step}>
-        <AdminListingItem label={t('AdminSkipperListing.companyRegisteredName')} value={skipper.company?.registeredName} />
-        <AdminListingItem label={t('AdminSkipperListing.companyBrandName')} value={skipper.company?.brandName} />
-        <AdminListingItem label={t('AdminSkipperListing.companyCountry')} value={skipper.company?.country?.name} />
-        <AdminListingItem label={t('AdminSkipperListing.companyState')} value={skipper.company?.state} />
-        <AdminListingItem label={t('AdminSkipperListing.companyCity')} value={skipper.company?.city} />
-        <AdminListingItem label={t('AdminSkipperListing.companyZip')} value={skipper.company?.zip} />
-        <AdminListingItem label={t('AdminSkipperListing.companyMainAddress')} value={skipper.company?.address} />
-        <AdminListingItem label={t('AdminSkipperListing.companySecondaryAddress')} value={skipper.company?.address2} />
-        <AdminListingItem label={t('AdminSkipperListing.companyPhone')} value={skipper.company?.phone?.value} />
-        <AdminListingItem label={t('AdminSkipperListing.companyEmail')} value={skipper.company?.email} />
-        <AdminListingItem label={t('AdminSkipperListing.companyWebsite')} value={skipper.company?.website} />
-        <AdminListingItem label={t('AdminSkipperListing.companyVatCode')} value={skipper.company?.vatCode} />
-        <AdminListingItem label={t('AdminSkipperListing.companyVatNumber')} value={skipper.company?.vatNumber} />
-        <AdminListingItem label={t('AdminSkipperListing.companyDirectorName')} value={skipper.company?.directorName} />
-      </div>
-
-      <Typography variant="h3">
-        {t('AdminSkipperListing.media')}
-      </Typography>
-      <div className={styles.step}>
-        <Typography variant="h4">
-          {t('AdminSkipperListing.profilePhoto')}
-        </Typography>
-        {userPhoto && (
-          <button type="button" onClick={() => setIsUserOpen(true)} className={styles.imageButton}>
-            <Image width={150} height={150} src={userPhoto.small} alt="Skipper" className={styles.image} />
-          </button>
-        )}
-        {isUserOpen && (
-          <Lightbox enableZoom={false} imagePadding={70} mainSrc={userPhoto.original} onCloseRequest={() => setIsUserOpen(false)} />
-        )}
-
-        <Typography variant="h4">
-          {t('AdminSkipperListing.gallery')}
-        </Typography>
-        <div className={styles.gallery}>
-          {galleryPhotos?.map((photo, index) => (
-            <button key={photo.id} type="button" onClick={() => setGalleryIndex(index)} className={styles.imageButton}>
-              <Image width={150} height={150} src={photo.small} alt={photo.alt} className={styles.image} />
-            </button>
-          ))}
-        </div>
-        {galleryIndex > -1 && (
-          <Lightbox
-            enableZoom={false}
-            imagePadding={70}
-            mainSrc={galleryPhotos[galleryIndex].original}
-            nextSrc={galleryPhotos[(galleryIndex + 1) % galleryPhotos.length].original}
-            prevSrc={galleryPhotos[(galleryIndex + galleryPhotos.length - 1) % galleryPhotos.length].original}
-            onCloseRequest={() => setGalleryIndex(-1)}
-            onMovePrevRequest={() => setGalleryIndex((galleryIndex + galleryPhotos.length - 1) % galleryPhotos.length)}
-            onMoveNextRequest={() => setGalleryIndex((galleryIndex + 1) % galleryPhotos.length)}
+      <div className="flex flex-col divide-y divide-line">
+        <Section title={t('AdminSkipperListing.step1')}>
+          <FactList
+            facts={[
+              { label: t('AdminSkipperListing.firstName'), value: skipper.firstName },
+              { label: t('AdminSkipperListing.lastName'), value: skipper.lastName },
+              { label: t('AdminSkipperListing.dob'), value: skipper.birthday },
+              { label: t('AdminSkipperListing.mobile'), value: skipper.phone?.value },
+              { label: t('AdminSkipperListing.languages'), value: skipper.languages?.map(lang => t(lang.code)).join(', ') },
+            ]}
           />
-        )}
-
-        <Typography variant="h4">
-          {t('AdminSkipperListing.id')}
-        </Typography>
-        <div className={styles.gallery}>
-          {idPhotos?.map((photo, index) => (
-            <button key={photo.id} type="button" onClick={() => setIdPhotoIndex(index)} className={styles.imageButton}>
-              <Image width={150} height={150} src={photo.small} alt={photo.alt} className={styles.image} />
-            </button>
-          ))}
-        </div>
-        {idPhotoIndex > -1 && (
-          <Lightbox
-            enableZoom={false}
-            imagePadding={70}
-            mainSrc={idPhotos[idPhotoIndex].original}
-            nextSrc={idPhotos[(idPhotoIndex + 1) % idPhotos.length].original}
-            prevSrc={idPhotos[(idPhotoIndex + idPhotos.length - 1) % idPhotos.length].original}
-            onCloseRequest={() => setIdPhotoIndex(-1)}
-            onMovePrevRequest={() => setIdPhotoIndex((idPhotoIndex + idPhotos.length - 1) % idPhotos.length)}
-            onMoveNextRequest={() => setIdPhotoIndex((idPhotoIndex + 1) % idPhotos.length)}
+        </Section>
+        <Section title={t('AdminSkipperListing.step2')}>
+          <FactList facts={[{ label: t('AdminSkipperListing.areaGroups'), value: skipper.areaGroups?.map(group => t(group.code)).join(', ') }]} />
+          {skipper.bio && (
+            <div>
+              <h3 className="m-0 text-sm font-normal text-muted">{t('AdminSkipperListing.bio')}</h3>
+              <p className="m-0 mt-1 max-w-prose text-base whitespace-pre-line text-ink">{skipper.bio}</p>
+            </div>
+          )}
+        </Section>
+        <Section title={t('AdminSkipperListing.step3')}>
+          <FactList facts={[{ label: t('AdminSkipperListing.licenceTypes'), value: skipper.licenceTypes?.map(type => t(type)).join(', ') }]} />
+          {!!skipper.qualifications?.length && (
+            <div>
+              <h3 className="m-0 text-sm font-normal text-muted">{t('AdminSkipperListing.qualifications')}</h3>
+              <ul className="m-0 mt-1 flex list-none flex-col gap-1 p-0 font-medium text-ink">
+                {skipper.qualifications.map(qualification => (
+                  <QualificationItem key={qualification.id} image={qualification.photo} title={t(qualification.qualification?.title)} />
+                ))}
+              </ul>
+            </div>
+          )}
+        </Section>
+        <Section title={t('AdminSkipperListing.step4')}>
+          <FactList
+            facts={[
+              { label: t('AdminSkipperListing.companyRegisteredName'), value: company?.registeredName },
+              { label: t('AdminSkipperListing.companyBrandName'), value: company?.brandName },
+              { label: t('AdminSkipperListing.companyCountry'), value: company?.country?.name },
+              { label: t('AdminSkipperListing.companyState'), value: company?.state },
+              { label: t('AdminSkipperListing.companyCity'), value: company?.city },
+              { label: t('AdminSkipperListing.companyZip'), value: company?.zip },
+              { label: t('AdminSkipperListing.companyMainAddress'), value: company?.address },
+              { label: t('AdminSkipperListing.companySecondaryAddress'), value: company?.address2 },
+              { label: t('AdminSkipperListing.companyPhone'), value: company?.phone?.value },
+              { label: t('AdminSkipperListing.companyEmail'), value: company?.email },
+              { label: t('AdminSkipperListing.companyWebsite'), value: company?.website },
+              { label: t('AdminSkipperListing.companyVatCode'), value: company?.vatCode },
+              { label: t('AdminSkipperListing.companyVatNumber'), value: company?.vatNumber },
+              { label: t('AdminSkipperListing.companyDirectorName'), value: company?.directorName },
+            ]}
           />
-        )}
+        </Section>
+        <Section title={t('AdminSkipperListing.media')}>
+          <PhotoStrip title={t('AdminSkipperListing.profilePhoto')} photos={skipper.userPhoto ? [skipper.userPhoto] : []} />
+          <PhotoStrip title={t('AdminSkipperListing.gallery')} photos={skipper.galleryPhotos ?? []} />
+          <PhotoStrip title={t('AdminSkipperListing.id')} photos={skipper.idPhotos ?? []} />
+        </Section>
       </div>
     </div>
   );

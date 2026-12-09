@@ -1,5 +1,6 @@
 import useSWR from 'swr';
 import { useParams } from 'next/navigation';
+import useI18n from 'i18n/use-i18n';
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import api from 'actions/api';
@@ -9,6 +10,7 @@ import type { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
 import AdminSkipperListing from 'components/cms/listings/admin-skipper-listing';
 
 const AdminListingsSkipperPage = () => {
+  const { t } = useI18n();
   const params = useParams();
   const { data: skipper, mutate } = useSWR<ListingSkipperDef>(typeof params?.id === 'string' ? paths.adminListingsSkipper(params.id) : null);
 
@@ -17,7 +19,11 @@ const AdminListingsSkipperPage = () => {
     await mutate();
   };
 
-  return <LayoutCms>{skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} />}</LayoutCms>;
+  return (
+    <LayoutCms title={skipper?.name || t('AdminSkipperListing.title')}>
+      {skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} />}
+    </LayoutCms>
+  );
 };
 
 export default withAuth(AdminListingsSkipperPage, [Permission.ADMIN]);

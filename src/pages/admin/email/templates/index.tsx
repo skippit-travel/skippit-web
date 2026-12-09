@@ -1,4 +1,5 @@
 import useSWR from 'swr';
+import useI18n from 'i18n/use-i18n';
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import api from 'actions/api';
@@ -6,18 +7,26 @@ import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/layout-cms';
 import EmailTemplates from 'components/cms/email/email-templates';
 import { EmailTemplateDef } from 'utils/shapes/cms/email-shapes';
+import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
+
+const NO_EVENTS: string[] = [];
+const NO_TEMPLATES: EmailTemplateDef[] = [];
 
 const EmailTemplatesPage = () => {
-  const { data: events = [] } = useSWR<string[]>([paths.adminEmailEvents, { filter: 'nonset' }]);
-  const { data: templates = [], mutate } = useSWR<EmailTemplateDef[]>(paths.adminEmailTemplates);
+  const { t } = useI18n();
+  const { data: events = NO_EVENTS, mutate: mutateEvents } = useSWR<string[]>([paths.adminEmailEvents, { filter: 'nonset' }]);
+  const { data: templates = NO_TEMPLATES, mutate } = useSWR<EmailTemplateDef[]>(paths.adminEmailTemplates);
 
-  async function onDelete(id: number) {
-    await api.del(paths.adminEmailTemplate(id));
-    await mutate();
-  }
+  const onDelete = (id: number) => showConfirmationModal({ message: t('admin.email.templates.delete.confirm') }).then(
+    async () => {
+      await api.del(paths.adminEmailTemplate(id));
+      await Promise.all([mutate(), mutateEvents()]);
+    },
+    () => {}
+  );
 
   return (
-    <LayoutCms>
+    <LayoutCms title={t('admin.nav.emailTemplates')}>
       <EmailTemplates events={events} templates={templates} onDelete={onDelete} />
     </LayoutCms>
   );

@@ -1,12 +1,10 @@
 import { ReactNode } from 'react';
+import { Form, Formik, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
-import { Formik, Form, type FormikErrors } from 'formik';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
 import TextField from 'components/general/fields/text-field';
 import SelectField from 'components/general/fields/select-field';
 import { AccountTypeBusinessOptions } from 'utils/vars/commons/account-type';
-import styles from 'components/public/newsletter/launch-newsletter-form-business.module.scss'
+import { primaryButtonClass } from 'components/general/button/button-class';
 
 export type LaunchNewsletterValues = { email: string; accountTypes: string[] };
 
@@ -18,52 +16,31 @@ const InitialValues: LaunchNewsletterValues = {
 type Props = {
   validate: (values: LaunchNewsletterValues) => FormikErrors<LaunchNewsletterValues>;
   onSubmit: (values: LaunchNewsletterValues) => Promise<void>;
-  className?: string;
   children: ReactNode;
 };
 
-const LaunchNewsletterFormBusiness = ({ validate, onSubmit, className = '', children }: Props) => {
+const LaunchNewsletterFormBusiness = ({ validate, onSubmit, children }: Props) => {
   const { t } = useI18n();
   return (
-    <div className={`${styles.container} ${className}`}>
-      <Typography align="center" variant="h5" className={styles.description}>
-        {t('newsletter.launch.business.form.title')}
-      </Typography>
-      <Formik
-        initialValues={InitialValues}
-        onSubmit={onSubmit}
-        validate={validate}
-      >
-        {
-          () => (
-            <Form>
-              <SelectField
-                name="accountTypes"
-                label={t('newsletter.launch.business.form.types.placeholder')}
-                options={AccountTypeBusinessOptions.map(option => ({ ...option, label: t(option.label) }))}
-                multiple
-                className={styles.field}
-              />
-              <TextField
-                type="email"
-                name="email"
-                label={t('newsletter.launch.business.form.email')}
-                className={styles.field}
-              />
-              <Button
-                type="submit"
-                variant="contained"
-                color="primary"
-                fullWidth
-              >
-                {t('newsletter.launch.business.form.submit')}
-              </Button>
-            </Form>
-          )
-        }
-      </Formik>
-      {children}
-    </div>
+    <Formik initialValues={InitialValues} onSubmit={onSubmit} validate={validate}>
+      {({ isSubmitting }) => (
+        <Form noValidate className="flex flex-col gap-5">
+          <h2 className="m-0 text-base font-semibold text-ink">{t('newsletter.launch.business.form.title')}</h2>
+          <SelectField
+            name="accountTypes"
+            label={t('newsletter.launch.business.form.types')}
+            placeholder={t('newsletter.launch.business.form.types.placeholder')}
+            options={AccountTypeBusinessOptions.map(option => ({ ...option, label: t(option.label) }))}
+            multiple
+          />
+          <TextField type="email" name="email" label={t('newsletter.launch.business.form.email')} autoComplete="email" />
+          {children}
+          <button type="submit" disabled={isSubmitting} className={`${primaryButtonClass} h-12 w-full`}>
+            {t('newsletter.launch.business.form.submit')}
+          </button>
+        </Form>
+      )}
+    </Formik>
   );
 };
 

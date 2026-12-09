@@ -1,43 +1,40 @@
+import { ReactNode, useState } from 'react';
 import useSWR from 'swr';
+import { Form, Formik } from 'formik';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import api from 'actions/api';
-import { GridColDef, GridRowId, GridValidRowModel } from '@mui/x-data-grid';
-import DataTable from 'components/cms/table/data-table';
+import DataTable, { type Columns, createColumns } from 'components/cms/table/data-table';
+import Modal, { ModalActions } from 'components/layout/modal/modal';
 import { useNotification } from 'components/general/notification';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
+import { iconButtonClass, primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 
-type Body<R> = Omit<R, 'id' | 'isNew'>;
+type Draft<R> = Partial<Omit<R, 'id'>>;
 
-type Props<R extends GridValidRowModel> = {
+type Props<R extends { id: number }> = {
   path: string;
-  columns: GridColDef<R>[];
-  emptyRow: GridValidRowModel;
-  isChanged?: (newRow: R, oldRow: R) => boolean;
-  toRow?: (row: R) => R;
-  toBody?: (row: Body<R>) => unknown;
+  columns: Columns<R>;
+  emptyRow: Draft<R>;
+  fields: ReactNode;
+  toBody?: (row: Draft<R>) => unknown;
 };
+
+const NO_ROWS: never[] = [];
 
 const confirm = (message: string) => showConfirmationModal({ message }).then(
   () => true,
   () => false
 );
 
-const changedAsJson = <R,>(newRow: R, oldRow: R) => JSON.stringify(newRow) !== JSON.stringify(oldRow);
-
-const CrudTable = <R extends GridValidRowModel>({
-  path,
-  columns,
-  emptyRow,
-  isChanged = changedAsJson,
-  toRow = row => row,
-  toBody = row => row,
-}: Props<R>) => {
+const CrudTable = <R extends { id: number }>({ path, columns, emptyRow, fields, toBody = row => row }: Props<R>) => {
   const { t } = useI18n();
   const { enqueueNotification } = useNotification();
-  const { data = [], mutate } = useSWR<R[]>(path);
+  const { data = NO_ROWS, mutate } = useSWR<R[]>(path);
+  const [editing, setEditing] = useState<{ id?: number; values: Draft<R> } | null>(null);
   const notifyError = (key: string) => enqueueNotification(t(key), { variant: 'error' });
 
-  const onDeleteRow = async (id: GridRowId) => {
+  const onDelete = async (id: number) => {
     if (!(await confirm(t('CrudTable.delete.confirm')))) return;
     try {
       await api.del(`${path}/${id}`);
@@ -48,26 +45,78 @@ const CrudTable = <R extends GridValidRowModel>({
     await mutate();
   };
 
-  const processRowUpdate = async (newRow: R, oldRow: R) => {
-    if (!isChanged(newRow, oldRow) || !(await confirm(t('CrudTable.save.confirm')))) return oldRow;
-    const { id, isNew, ...row } = newRow;
-    const res = isNew ? await api.post<R>(path, toBody(row)) : await api.put<R>(`${path}/${id}`, toBody(row));
+  const onSubmit = async (values: Draft<R>) => {
+    try {
+      if (editing?.id) await api.put(`${path}/${editing.id}`, toBody(values));
+      else await api.post(path, toBody(values));
+    } catch {
+      notifyError('CrudTable.save.error');
+      return;
+    }
     await mutate();
-    return toRow(res.data);
+    setEditing(null);
   };
 
+  const column = createColumns<R>();
+  const allColumns = column.columns([
+    ...columns,
+    column.display({
+      id: 'actions',
+      header: () => <span className="sr-only">{t('CrudTable.actions')}</span>,
+      cell: ({ row }) => {
+        const { id, ...values } = row.original;
+        return (
+          <div className="flex justify-end gap-1">
+            <button
+              type="button"
+              onClick={() => setEditing({ id, values })}
+              aria-label={t('CrudTable.edit')}
+              className={`${iconButtonClass} text-muted hover:bg-tint hover:text-ink`}
+            >
+              <Pencil className="size-4" aria-hidden />
+            </button>
+            <button
+              type="button"
+              onClick={() => onDelete(id)}
+              aria-label={t('CrudTable.delete')}
+              className={`${iconButtonClass} text-muted hover:bg-danger-tint hover:text-danger`}
+            >
+              <Trash2 className="size-4" aria-hidden />
+            </button>
+          </div>
+        );
+      },
+    }),
+  ]);
+
   return (
-    <DataTable
-      rows={data.map(toRow)}
-      columns={columns}
-      processRowUpdate={processRowUpdate}
-      onProcessRowUpdateError={() => notifyError('CrudTable.save.error')}
-      editMode="row"
-      onDeleteRow={onDeleteRow}
-      emptyRow={emptyRow}
-      initialState={{ sorting: { sortModel: [{ field: 'id', sort: 'asc' }] } }}
-      showActionsColumn
-    />
+    <>
+      <DataTable
+        rows={data}
+        columns={allColumns}
+        toolbar={(
+          <button type="button" onClick={() => setEditing({ values: emptyRow })} className={primaryButtonClass}>
+            <Plus className="size-4" aria-hidden />
+            {t('CrudTable.add')}
+          </button>
+        )}
+      />
+      <Modal open={Boolean(editing)} onClose={() => setEditing(null)} title={t(editing?.id ? 'CrudTable.edit.title' : 'CrudTable.add.title')}>
+        {editing && (
+          <Formik initialValues={editing.values} onSubmit={onSubmit}>
+            {({ isSubmitting }) => (
+              <Form noValidate className="flex flex-col gap-4">
+                {fields}
+                <ModalActions>
+                  <button type="button" onClick={() => setEditing(null)} className={secondaryButtonClass}>{t('ConfirmModal.cancel')}</button>
+                  <button type="submit" disabled={isSubmitting} className={primaryButtonClass}>{t('CrudTable.save')}</button>
+                </ModalActions>
+              </Form>
+            )}
+          </Formik>
+        )}
+      </Modal>
+    </>
   );
 };
 

@@ -1,30 +1,30 @@
 import { useState } from 'react';
 import Lightbox from 'react-image-lightbox';
-import PhotoIcon from '@mui/icons-material/Photo';
+import { Image as ImageIcon } from 'lucide-react';
+import useI18n from 'i18n/use-i18n';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
-import styles from 'components/cms/listings/qualification-item.module.scss';
 
 type Props = { image: ImageUrls; title: string };
 
 const QualificationItem = ({ image, title }: Props) => {
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <span className={styles.item}>
-      <button type="button" onClick={() => setIsOpen(true)} className={styles.button}>
-        <PhotoIcon />
-      </button>
-      {title}
-      {isOpen && (
-        <Lightbox
-          enableZoom={false}
-          imagePadding={70}
-          mainSrc={image.original}
-          onCloseRequest={() => setIsOpen(false)}
-        />
+    <li className="flex items-center gap-2">
+      <span>{title}</span>
+      {image && (
+        <button
+          type="button"
+          onClick={() => setIsOpen(true)}
+          aria-label={t('AdminSkipperListing.viewPhoto', { name: title })}
+          className="flex size-8 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-primary hover:bg-tint"
+        >
+          <ImageIcon className="size-4" aria-hidden />
+        </button>
       )}
-    </span>
+      {isOpen && <Lightbox enableZoom={false} imagePadding={70} mainSrc={image.original} onCloseRequest={() => setIsOpen(false)} />}
+    </li>
   );
 };
-
 
 export default QualificationItem;

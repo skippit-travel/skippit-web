@@ -1,25 +1,46 @@
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
-import NavLink from 'components/general/link/nav-link';
-import styles from 'components/layout/cms/aside-cms.module.scss';
 
-const AsideCms = ({ className = '' }: { className: string }) => (
-  <aside className={`${styles.aside} ${className}`}>
-    <ul>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_LANGUAGES} className={styles.navLink}>Languages</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_COUNTRIES} className={styles.navLink}>Countries</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_REGIONS} className={styles.navLink}>Regions</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_LOCATIONS} className={styles.navLink}>Locations</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_AREAS} className={styles.navLink}>Areas</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_AREA_GROUPS} className={styles.navLink}>Area Groups</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_QUALIFICATIONS} className={styles.navLink}>Qualifications</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_TAGS} className={styles.navLink}>Tags</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_USERS} className={styles.navLink}>Users</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_EMAIL_TEMPLATES} className={styles.navLink}>Email templates</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.ADMIN_LISTINGS_SKIPPERS} className={styles.navLink}>Skippers</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_NEWSLETTER} className={styles.navLink}>Newsletter</NavLink></li>
-      <li className={styles.menuItem}><NavLink activeClassName="active" href={ROUTES.CMS_SETTINGS} className={styles.navLink}>Settings</NavLink></li>
-    </ul>
-  </aside>
-);
+const ITEMS = [
+  { href: ROUTES.ADMIN_PANEL, label: 'admin.nav.dashboard' },
+  { href: ROUTES.CMS_LANGUAGES, label: 'admin.nav.languages' },
+  { href: ROUTES.CMS_COUNTRIES, label: 'admin.nav.countries' },
+  { href: ROUTES.CMS_REGIONS, label: 'admin.nav.regions' },
+  { href: ROUTES.CMS_LOCATIONS, label: 'admin.nav.locations' },
+  { href: ROUTES.CMS_AREAS, label: 'admin.nav.areas' },
+  { href: ROUTES.CMS_AREA_GROUPS, label: 'admin.nav.areaGroups' },
+  { href: ROUTES.CMS_QUALIFICATIONS, label: 'admin.nav.qualifications' },
+  { href: ROUTES.CMS_TAGS, label: 'admin.nav.tags' },
+  { href: ROUTES.CMS_USERS, label: 'admin.nav.users' },
+  { href: ROUTES.ADMIN_LISTINGS_SKIPPERS, label: 'admin.nav.skippers' },
+  { href: ROUTES.CMS_EMAIL_TEMPLATES, label: 'admin.nav.emailTemplates' },
+  { href: ROUTES.CMS_NEWSLETTER, label: 'admin.nav.newsletter' },
+  { href: ROUTES.CMS_SETTINGS, label: 'admin.nav.settings' },
+];
+
+const AsideCms = () => {
+  const { t } = useI18n();
+  const { pathname } = useRouter();
+  const isActive = (href: string) => pathname === href || (href !== ROUTES.ADMIN_PANEL && pathname.startsWith(`${href}/`));
+  return (
+    <nav aria-label={t('admin.nav.label')} className="-mx-4 overflow-x-auto px-4 sm:-mx-6 sm:px-6 lg:sticky lg:top-6 lg:mx-0 lg:w-56 lg:shrink-0 lg:self-start lg:overflow-visible lg:px-0">
+      <ul className="m-0 flex list-none gap-1 p-0 lg:flex-col">
+        {ITEMS.map(item => (
+          <li key={item.href}>
+            <Link
+              href={item.href}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              className={`block rounded-control px-3 py-2 text-[15px] whitespace-nowrap no-underline ${isActive(item.href) ? 'bg-tint font-semibold text-ink' : 'font-medium text-muted hover:bg-tint hover:text-ink'}`}
+            >
+              {t(item.label)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
 
 export default AsideCms;

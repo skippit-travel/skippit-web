@@ -1,65 +1,60 @@
-import LayoutDefault from 'components/layout/layout-default';
-import Typography from '@mui/material/Typography';
-import styles from 'components/legal/legal.module.scss';
+import LegalPage from 'components/legal/legal-page';
 
-const PrivacyPolicyPage = () => {
-  return (
-    <LayoutDefault title="Privacy Policy">
-      <Typography variant="h3">Privacy Policy</Typography>
-      <span className={styles.sectionParagraph}>This Privacy Policy explains how Skippit collects, uses, and protects the personal data of our customers, website visitors, and individuals who interact with our services. We are committed to safeguarding your privacy and ensuring the security of your personal information.</span>
+const PrivacyPolicyPage = () => (
+  <LegalPage title="Privacy Policy">
+    <p>This Privacy Policy explains how Skippit collects, uses, and protects the personal data of our customers, website visitors, and individuals who interact with our services. We are committed to safeguarding your privacy and ensuring the security of your personal information.</p>
 
-      <span className={styles.sectionTitle}>1. Data Collection and Usage</span>
-      <span className={styles.sectionParagraph}>We may collect and process the following types of personal data:</span>
-      <ul className={styles.sectionUl}>
-        <li className={styles.sectionLi}>Contact Information: Name, email address, phone number, and postal address.</li>
-        <li className={styles.sectionLi}>Identification Information: Government-issued identification (e.g., passport or ID card) for skipper and boat rental purposes.</li>
-        <li className={styles.sectionLi}>Payment Information: Credit card details or other payment information for billing and payment processing.</li>
-        <li className={styles.sectionLi}>Communication Data: Correspondence, customer support inquiries, and feedback.</li>
-        <li className={styles.sectionLi}>Website Usage Data: Information about how you use our website, including IP addresses, browser types, and referral sources.</li>
-      </ul>
-      <span className={styles.sectionParagraph}>We use this information for the following purposes:</span>
-      <ul className={styles.sectionUl}>
-        <li className={styles.sectionLi}>To fulfill skipper and boat rental agreements.</li>
-        <li className={styles.sectionLi}>To process payments.</li>
-        <li className={styles.sectionLi}>To communicate with you about bookings, inquiries, and customer support.</li>
-        <li className={styles.sectionLi}>To improve our services and website.</li>
-        <li className={styles.sectionLi}>To comply with legal and regulatory obligations.</li>
-      </ul>
+    <h2>1. Data Collection and Usage</h2>
+    <p>We may collect and process the following types of personal data:</p>
+    <ul>
+      <li>Contact Information: Name, email address, phone number, and postal address.</li>
+      <li>Identification Information: Government-issued identification (e.g., passport or ID card) for skipper and boat rental purposes.</li>
+      <li>Payment Information: Credit card details or other payment information for billing and payment processing.</li>
+      <li>Communication Data: Correspondence, customer support inquiries, and feedback.</li>
+      <li>Website Usage Data: Information about how you use our website, including IP addresses, browser types, and referral sources.</li>
+    </ul>
+    <p>We use this information for the following purposes:</p>
+    <ul>
+      <li>To fulfill skipper and boat rental agreements.</li>
+      <li>To process payments.</li>
+      <li>To communicate with you about bookings, inquiries, and customer support.</li>
+      <li>To improve our services and website.</li>
+      <li>To comply with legal and regulatory obligations.</li>
+    </ul>
 
-      <span className={styles.sectionTitle}>2. Data Retention</span>
-      <span className={styles.sectionParagraph}>We will retain your personal data for as long as necessary to fulfill the purposes for which it was collected or as required by applicable laws and regulations.</span>
+    <h2>2. Data Retention</h2>
+    <p>We will retain your personal data for as long as necessary to fulfill the purposes for which it was collected or as required by applicable laws and regulations.</p>
 
-      <span className={styles.sectionTitle}>3. Data Security</span>
-      <span className={styles.sectionParagraph}>We implement appropriate technical and organizational measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction.</span>
+    <h2>3. Data Security</h2>
+    <p>We implement appropriate technical and organizational measures to protect your personal data from unauthorized access, disclosure, alteration, or destruction.</p>
 
-      <span className={styles.sectionTitle}>4. Sharing Personal Data</span>
-      <span className={styles.sectionParagraph}>We do not sell or rent your personal data to third parties. However, we may share your data with:</span>
-      <ul className={styles.sectionUl}>
-        <li className={styles.sectionLi}>Skippers and boat crew members for rental purposes.</li>
-        <li className={styles.sectionLi}>Service providers who assist us with payment processing, customer support, and website management.</li>
-      </ul>
+    <h2>4. Sharing Personal Data</h2>
+    <p>We do not sell or rent your personal data to third parties. However, we may share your data with:</p>
+    <ul>
+      <li>Skippers and boat crew members for rental purposes.</li>
+      <li>Service providers who assist us with payment processing, customer support, and website management.</li>
+    </ul>
 
-      <span className={styles.sectionTitle}>5. Cookies and Analytics</span>
-      <span className={styles.sectionParagraph}>Our website may use cookies to improve user experience and collect data for analytics. You can manage cookie preferences in your browser settings.</span>
+    <h2>5. Cookies and Analytics</h2>
+    <p>Our website may use cookies to improve user experience and collect data for analytics. You can manage cookie preferences in your browser settings.</p>
 
-      <span className={styles.sectionTitle}>6. Your Rights</span>
-      <span className={styles.sectionParagraph}>You have the following rights regarding your personal data:</span>
-      <ul className={styles.sectionUl}>
-        <li className={styles.sectionLi}>Access: Request access to your personal data.</li>
-        <li className={styles.sectionLi}>Rectification: Request correction of inaccurate or incomplete data.</li>
-        <li className={styles.sectionLi}>Erasure: Request deletion of your data under certain circumstances.</li>
-        <li className={styles.sectionLi}>Data Portability: Request a copy of your data in a commonly used format.</li>
-        <li className={styles.sectionLi}>Objection: Object to the processing of your data under certain circumstances.</li>
-        <li className={styles.sectionLi}>Withdrawal of Consent: If we rely on your consent for processing, you may withdraw it at any time.</li>
-      </ul>
+    <h2>6. Your Rights</h2>
+    <p>You have the following rights regarding your personal data:</p>
+    <ul>
+      <li>Access: Request access to your personal data.</li>
+      <li>Rectification: Request correction of inaccurate or incomplete data.</li>
+      <li>Erasure: Request deletion of your data under certain circumstances.</li>
+      <li>Data Portability: Request a copy of your data in a commonly used format.</li>
+      <li>Objection: Object to the processing of your data under certain circumstances.</li>
+      <li>Withdrawal of Consent: If we rely on your consent for processing, you may withdraw it at any time.</li>
+    </ul>
 
-      <span className={styles.sectionTitle}>7. Contact Information</span>
-      <span className={styles.sectionParagraph}>If you have questions, concerns, or requests regarding your personal data or this Privacy Policy, please contact us at support@skippitravel.com.</span>
+    <h2>7. Contact Information</h2>
+    <p>If you have questions, concerns, or requests regarding your personal data or this Privacy Policy, please contact us at support@skippitravel.com.</p>
 
-      <span className={styles.sectionTitle}>8. Changes to this Privacy Policy</span>
-      <span className={styles.sectionParagraph}>We reserve the right to update this Privacy Policy to reflect changes in our data practices or legal requirements. Updates will be posted on our website.</span>
-    </LayoutDefault>
-  );
-}
+    <h2>8. Changes to this Privacy Policy</h2>
+    <p>We reserve the right to update this Privacy Policy to reflect changes in our data practices or legal requirements. Updates will be posted on our website.</p>
+  </LegalPage>
+);
 
 export default PrivacyPolicyPage;
