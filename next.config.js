@@ -16,7 +16,6 @@ const nextConfig = {
       {
         protocol: 'http',
         hostname: 'localhost',
-        port: '9000',
         pathname: '/skippit-media/**',
       },
       {
@@ -53,14 +52,19 @@ const nextConfig = {
   },
 };
 
-module.exports = phase => ({
-  ...nextConfig,
-  ...(phase === PHASE_DEVELOPMENT_SERVER && {
-    async rewrites() {
-      return ['/api', '/authentication', '/oauth', '/chat'].map(path => ({
-        source: `${path}/:path*`,
-        destination: `http://localhost:8080${path}/:path*`,
-      }));
-    },
-  }),
-});
+const backendUrl = process.env.BACKEND_SKIPPIT_API_URL || 'http://localhost:8080';
+
+module.exports = phase => {
+  if (phase === PHASE_DEVELOPMENT_SERVER && process.env.LOCAL_STACK_SUMMARY) console.log(process.env.LOCAL_STACK_SUMMARY);
+  return {
+    ...nextConfig,
+    ...(phase === PHASE_DEVELOPMENT_SERVER && {
+      async rewrites() {
+        return ['/api', '/authentication', '/oauth', '/chat'].map(path => ({
+          source: `${path}/:path*`,
+          destination: `${backendUrl}${path}/:path*`,
+        }));
+      },
+    }),
+  };
+};

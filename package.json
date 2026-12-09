@@ -3,8 +3,8 @@
   "version": "0.7.7-alpha12",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:turbo": "next dev --turbopack",
+    "dev": "node --env-file-if-exists=local-stack/.stack.env node_modules/next/dist/bin/next dev",
+    "dev:turbo": "node --env-file-if-exists=local-stack/.stack.env node_modules/next/dist/bin/next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "test": "node --experimental-transform-types --no-warnings --import ./test/register.mjs --test \"test/*.test.mjs\"",

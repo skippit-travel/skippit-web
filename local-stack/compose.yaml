@@ -1,0 +1,46 @@
+services:
+  app:
+    profiles: [app-container]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      SKIPPIT_PUBLIC_API_URL: ${SKIPPIT_PUBLIC_API_URL}
+      SKIPPIT_PUBLIC_CHAT_URL: ${SKIPPIT_PUBLIC_CHAT_URL}
+      SKIPPIT_GOOGLE_MAPS_API_KEY: ${SKIPPIT_GOOGLE_MAPS_API_KEY}
+      SKIPPIT_GOOGLE_ANALYTICS_ID: ${SKIPPIT_GOOGLE_ANALYTICS_ID}
+      SKIPPIT_FACEBOOK_APP_ID: ${SKIPPIT_FACEBOOK_APP_ID}
+    ports:
+      - "127.0.0.1:${WEB_PORT}:3000"
+      - "${LOCAL_STACK_GATEWAY_IP}:${WEB_PORT}:3000"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/favicon.ico"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  media-forward:
+    profiles: [app-container]
+    image: alpine/socat:1.8.0.3
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_started
+    environment:
+      MEDIA_URL: ${BACKEND_SKIPPIT_MEDIA_URL}
+      GATEWAY_IP: ${LOCAL_STACK_GATEWAY_IP}
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        port=$${MEDIA_URL#http://localhost:}
+        port=$${port%%/*}
+        exec socat TCP-LISTEN:$$port,fork,reuseaddr TCP:$$GATEWAY_IP:$$port
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "port=$${MEDIA_URL#http://localhost:}; nc -z 127.0.0.1 $${port%%/*}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
