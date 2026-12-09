@@ -1,7 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 (foundation), 2 (app shell) and 3 (auth) are merged; layer 4 (search
-and listings) is in review.
+Status: in progress. Layers 1 to 4 (foundation, app shell, auth, search and listings) are merged;
+layer 5 (bookings and payments) is in review.
 
 ## Objective
 
@@ -90,6 +90,18 @@ screen it touches is checked in the running app at desktop and phone widths.
    - The compact teasers (`BusinessProfileTeaser`, `YachtTeaser`) leave the search pages but stay
      for bookings and messaging until those layers.
 5. Bookings and payments: booking flow, success pages, trips, bank payment.
+   - The skipper and yacht request pages share one component and the product page layout: trip
+     facts, message, cancellation policy and the request button on the left, the price card on the
+     right from `lg` up and on top on phones.
+   - One compact product summary (photo, name, one line) replaces the skipper and yacht teasers in
+     the price card, booking details and the messaging panel.
+   - Booking and payment statuses show as badges, colored with the existing tokens: no success or
+     warning colors are added.
+   - Booking details (trips and business bookings) show the real request date and the payment
+     status. The fake "Total amount paid: Yes", the payment date (it showed the check-in date) and
+     the dead "Download invoice" link are gone.
+   - The payment page shows an error message instead of a blank page or a browser alert when
+     Braintree fails.
 6. Messaging: chat for users and businesses.
 7. Settings: personal settings, companies, payouts.
 8. Business: dashboard, listings, the skipper listing wizard, availability, business bookings.
