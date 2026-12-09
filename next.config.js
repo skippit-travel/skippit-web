@@ -3,10 +3,6 @@ const { PHASE_DEVELOPMENT_SERVER } = require('next/constants');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: 'standalone',
-  sassOptions: {
-    // implementation: 'sass-embedded',
-    additionalData: `@use "src/styles/breakpoints" as *;`,
-  },
   experimental: {
     reactCompiler: true,
   },

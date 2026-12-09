@@ -1,7 +1,6 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 to 8 (foundation, app shell, auth, search and listings, bookings and
-payments, messaging, settings, business) are merged; layer 9 (admin) is in review.
+Status: in progress. Layers 1 to 9 are merged; layer 10 (cleanup) is in review.
 
 ## Objective
 
@@ -160,6 +159,11 @@ screen it touches is checked in the running app at desktop and phone widths.
      placeholder.
 10. Cleanup: remove MUI, MUI X, Emotion, Sass, the SCSS files and the Roboto font, turn on
     Preflight, and update the agent guide.
-    - Still on MUI or SCSS after layer 9: the notification close button, the loading spinner, the
-      not-found page (its image overflows phones), `global.scss`, the MUI theme in `_app.tsx`, and
-      the unused date-range, price-range, price and numeric-format inputs, which can be deleted.
+    - Preflight sits in the `base` layer, so the unlayered stylesheets of the phone input, the
+      lightbox and the payment drop-in still win over it. It replaces `global.scss`; the page text
+      color becomes `body`.
+    - Toasts keep notistack but render one Tailwind component: a white panel with an icon per
+      variant and a close button. The loading overlay becomes a spinner in `primary`, still shown
+      after 200 ms. The not-found image scales to the page width.
+    - The unused date-range, price-range, price and numeric-format inputs are deleted, with
+      `react-number-format`.

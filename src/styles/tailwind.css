@@ -1,6 +1,7 @@
 @import 'tailwindcss/theme.css' layer(theme);
-/* Preflight is left out so MUI and the SCSS modules keep their look. Utilities are unlayered on
-   purpose: layered rules lose to every unlayered MUI and SCSS rule, whatever their specificity. */
+@import 'tailwindcss/preflight.css' layer(base);
+/* Utilities are unlayered on purpose: the stylesheets of the phone input, the lightbox and the
+   payment drop-in are unlayered too, and layered rules lose to them whatever their specificity. */
 @import 'tailwindcss/utilities.css';
 
 @theme {
@@ -24,9 +25,23 @@
   --shadow-raised: 0 18px 50px -24px color-mix(in srgb, var(--color-ink) 40%, transparent), 0 0 0 1px var(--color-line);
 
   --container-page: 1240px;
+
+  --animate-appear: appear 0s 200ms forwards;
+
+  @keyframes appear {
+    to {
+      opacity: 1;
+    }
+  }
 }
 
 @theme inline {
   --font-display: var(--font-bricolage-grotesque), system-ui, sans-serif;
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color: var(--color-body);
+  }
 }

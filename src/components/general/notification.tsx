@@ -1,20 +1,48 @@
-import { IconButton } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
-import type { ReactNode } from 'react';
-import { SnackbarProvider, useSnackbar, type SnackbarKey, type SnackbarOrigin } from 'notistack';
-import styles from 'components/general/notification.module.scss';
+import type { ReactNode, Ref } from 'react';
+import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
+import {
+  SnackbarContent,
+  SnackbarProvider,
+  useSnackbar,
+  type CustomContentProps,
+  type SnackbarOrigin,
+} from 'notistack';
+import useI18n from 'i18n/use-i18n';
+import { iconButtonClass } from 'components/general/button/button-class';
 
 const DefaultPosition: SnackbarOrigin = {
   vertical: 'top',
   horizontal: 'right',
 };
 
-const CloseAction = (snackbarKey: SnackbarKey) => {
+const Toast = ({ id, message, variant, ref }: CustomContentProps & { ref?: Ref<HTMLDivElement> }) => {
+  const { t } = useI18n();
   const { closeSnackbar } = useSnackbar();
+  const icon =
+    variant === 'error' ? (
+      <CircleAlert size={20} className="shrink-0 text-danger" aria-hidden="true" />
+    ) : variant === 'success' ? (
+      <CircleCheck size={20} className="shrink-0 text-primary" aria-hidden="true" />
+    ) : (
+      <Info size={20} className="shrink-0 text-ink" aria-hidden="true" />
+    );
   return (
-    <IconButton onClick={() => closeSnackbar(snackbarKey)}>
-      <CloseIcon sx={{color:'white'}} />
-    </IconButton>
+    <SnackbarContent
+      ref={ref}
+      role={variant === 'error' ? 'alert' : 'status'}
+      className="flex w-full items-center gap-3 rounded-panel bg-white py-2 pr-2 pl-4 font-sans text-[15px] text-body shadow-raised sm:w-96"
+    >
+      {icon}
+      <span className="flex-1 py-1.5">{message}</span>
+      <button
+        type="button"
+        aria-label={t('modal.close')}
+        onClick={() => closeSnackbar(id)}
+        className={`${iconButtonClass} text-muted hover:bg-tint hover:text-ink`}
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
+    </SnackbarContent>
   );
 };
 
@@ -30,11 +58,11 @@ const NotificationProvider = ({
     maxSnack={maxSnack}
     anchorOrigin={position}
     autoHideDuration={autoHideDuration}
-    action={CloseAction}
+    Components={{ default: Toast, success: Toast, error: Toast, warning: Toast, info: Toast }}
     classes={{
-      containerAnchorOriginTopLeft: styles.belowHeader,
-      containerAnchorOriginTopCenter: styles.belowHeader,
-      containerAnchorOriginTopRight: styles.belowHeader,
+      containerAnchorOriginTopLeft: 'top-22!',
+      containerAnchorOriginTopCenter: 'top-22!',
+      containerAnchorOriginTopRight: 'top-22!',
     }}
   >
     {children}
