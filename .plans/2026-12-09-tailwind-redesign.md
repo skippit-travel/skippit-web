@@ -1,0 +1,63 @@
+# Tailwind redesign and MUI removal
+
+Status: in progress. Layer 1 (foundation) is being built.
+
+## Objective
+
+Restyle the whole app in Tailwind with a new visual design, and remove MUI, Emotion, Sass and
+every SCSS module. Users see the new design all at once: the work ships as a stack of PRs that is
+merged and deployed together.
+
+## Design direction: "Open water"
+
+Calm and photo-led. Greek sea photography carries the feeling; the interface stays quiet.
+
+- Colors:
+  - Deep `#08394F` for headings and dark surfaces, with a hover shade of `#0B4A66`.
+  - Lagoon `#1E8C86` for actions, with a hover shade of `#177570`. It continues today's teal.
+  - Foam `#E8F1F0` for tinted surfaces, plus a stronger Foam `#D6E6E4`.
+  - Slate `#1F3440` for body text, Pebble `#6A7F86` for secondary text, Line `#D5E1E0` for
+    borders.
+- Type: Bricolage Grotesque for headings (large, tight, with its optical size axis) and
+  Instrument Sans for body and UI.
+- Shape: 12px corners on panels, 8px on controls, pill corners only on segmented switches.
+- Home is "search first": a short headline and the search panel open the page on a Foam band,
+  and photo tiles of the departure marinas start right below. There is no full-screen hero photo.
+- Search results: a filter panel on the left and two-column skipper tiles with a large photo.
+- Yacht page: a photo mosaic, content on the left, and a booking panel on the right that stays in
+  view (a bottom bar on phones).
+- Left-aligned text, no decoration beyond photography, and motion only where it shows a change
+  of state.
+
+## Technical decisions
+
+- The Tailwind theme holds the design tokens directly. The current mapping onto the SCSS variables
+  and the custom breakpoint names goes away, because no component uses Tailwind yet. Tailwind's
+  default color palette is removed so only design colors exist. Default spacing, type sizes and
+  breakpoints (`sm`, `md`, `lg`, `xl`) stay.
+- Fonts are loaded with `next/font` in `_app.tsx` and exposed as CSS variables, so they are served
+  from the app itself.
+- Preflight stays off and utilities stay unlayered until MUI is gone. The last layer turns on
+  Preflight and replaces `global.scss`.
+- Interactive parts (Dialog, Menu, Select, Tabs, Popover) use Radix UI primitives styled with
+  Tailwind. Dates use react-day-picker, icons lucide-react, and the admin tables TanStack Table.
+  Each component and dependency arrives in the first layer that uses it.
+- Formik stays. The fields in `components/general/fields/` keep their props and switch their
+  markup to the new components.
+
+## Layers
+
+Each layer is one PR in a `gh stack`. Every layer passes lint, typecheck, test and build, and each
+screen it touches is checked in the running app at desktop and phone widths.
+
+1. Foundation: this plan, the theme tokens and the fonts. No visible change.
+2. App shell: header, footer, default layout, page titles, the info banners and the home page.
+3. Auth: login, sign-up (page and modal), forgot password, email verification, upload photo.
+4. Search and listings: search pages, skipper and yacht pages, the availability widgets.
+5. Bookings and payments: booking flow, success pages, trips, bank payment.
+6. Messaging: chat for users and businesses.
+7. Settings: personal settings, companies, payouts.
+8. Business: dashboard, listings, the skipper listing wizard, availability, business bookings.
+9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users.
+10. Cleanup: remove MUI, MUI X, Emotion, Sass, the SCSS files and the Roboto font, turn on
+    Preflight, and update the agent guide.
