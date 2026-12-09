@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import NextApp, { AppContext, AppProps } from 'next/app';
 import { SWRConfig } from 'swr';
 import { swrConfig } from 'actions/swr-config';
@@ -18,6 +19,9 @@ import 'styles/tailwind.css';
 
 type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 
+const bricolageGrotesque = Bricolage_Grotesque({ subsets: ['latin'], axes: ['opsz'] });
+const instrumentSans = Instrument_Sans({ subsets: ['latin'] });
+
 export default function App({ Component, pageProps, publicConfig }: SkippitAppProps) {
   setPublicConfig(publicConfig);
   return (
@@ -28,6 +32,12 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
+      <style jsx global>{`
+        :root {
+          --font-bricolage-grotesque: ${bricolageGrotesque.style.fontFamily};
+          --font-instrument-sans: ${instrumentSans.style.fontFamily};
+        }
+      `}</style>
       <PrivatePageContext.Provider value={'requiresAuth' in Component}>
         <SWRConfig value={swrConfig}>
           <StyledEngineProvider injectFirst>
