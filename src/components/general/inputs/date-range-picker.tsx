@@ -38,7 +38,7 @@ const dayPickerClassNames = {
   range_start: 'rounded-l-full bg-tint',
   range_end: 'rounded-r-full bg-tint',
   range_middle: 'bg-tint [&>button]:rounded-none [&>button]:!bg-transparent [&>button]:!text-body [&>button]:hover:!bg-tint-strong',
-  disabled: '[&>button]:text-muted/40 [&>button]:line-through',
+  disabled: '[&>button]:!font-normal [&>button]:!text-muted/40 [&>button]:line-through',
   outside: 'invisible',
 };
 

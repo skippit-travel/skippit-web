@@ -67,7 +67,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
               height={112}
               alt=""
               src={profile.user?.photo?.small ?? '/img/user-placeholder.png'}
-              className="size-28 rounded-full object-cover ring-1 ring-line"
+              className="size-20 rounded-full object-cover ring-1 ring-line sm:size-28"
             />
             <div className="min-w-0 flex-1">
               <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">{profile.name}</h1>
