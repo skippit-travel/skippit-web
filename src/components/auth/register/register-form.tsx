@@ -56,7 +56,7 @@ const RegisterForm = ({ errors, onSubmit }: Props) => {
             label={
               <>
                 {t('RegisterForm.accept')}{' '}
-                <Link href={ROUTES.LEGAL_TERMS} target="_blank" className="font-medium text-primary">
+                <Link href={ROUTES.LEGAL_TERMS} target="_blank" className="font-medium text-primary underline">
                   {t('RegisterForm.terms')}
                 </Link>
               </>

@@ -5,16 +5,9 @@ import { SWRConfig } from 'swr';
 import { swrConfig } from 'actions/swr-config';
 import Loading from 'components/general/loading/loading';
 import { PrivatePageContext } from 'auth/private-page';
-import { LocalizationProvider } from '@mui/x-date-pickers';
 import GoogleAnalytics from 'components/settings/google-analytics';
-import { AdapterDateFns } from '@mui/x-date-pickers/AdapterDateFnsV3';
-import StyledEngineProvider from '@mui/material/StyledEngineProvider';
-import { ThemeProvider } from '@mui/material/styles';
-import theme from 'styles/theme';
 import { NotificationProvider } from 'components/general/notification';
 import { PublicConfig, getPublicConfig, readPublicConfigFromEnv, setPublicConfig } from 'utils/public-config';
-import 'styles/variables.scss';
-import 'styles/global.scss';
 import 'styles/tailwind.css';
 
 type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
@@ -40,16 +33,10 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
       `}</style>
       <PrivatePageContext.Provider value={'requiresAuth' in Component}>
         <SWRConfig value={swrConfig}>
-          <StyledEngineProvider injectFirst>
-            <ThemeProvider theme={theme}>
-              <LocalizationProvider dateAdapter={AdapterDateFns}>
-                <NotificationProvider>
-                  <Component {...pageProps} />
-                  <Loading />
-                </NotificationProvider>
-              </LocalizationProvider>
-            </ThemeProvider>
-          </StyledEngineProvider>
+          <NotificationProvider>
+            <Component {...pageProps} />
+            <Loading />
+          </NotificationProvider>
         </SWRConfig>
       </PrivatePageContext.Provider>
       <GoogleAnalytics />
