@@ -1,6 +1,7 @@
 # Search yachts for a date range: result tiles with name, photo, total price and a yacht link, and the empty state.
 # touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx
 # covers: /search/yachts
+# shares: platform-settings: the commission and VAT behind the total price on each tile
 # expects: a free yacht is a tile with its name and the total price for the dates and no member line (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results
 # expects: the tile photo is the yacht's main image (yachts.tsx: SearchYachtsPage) -> Open results
 # expects: a yacht without images shows the placeholder photo (yachts.tsx: SearchYachtsPage) -> Open results

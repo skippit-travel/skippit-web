@@ -1,4 +1,5 @@
 # Confirm an email address from the link in the confirmation email, then add (and remove) a profile photo on the page that follows signup.
+# known failure: Delete stored photo
 # touches: src/auth/with-auth.tsx src/pages/auth/verify/[token].tsx src/pages/register/photo.tsx
 # covers: /auth/verify/[token], /register/photo
 # expects: while the confirmation call runs the page reads "Verifying your email…" (verify/[token].tsx: VerifyEmailPage) -> Confirm email
@@ -13,20 +14,14 @@
 # expects: the stored photo shows again after a reload, and Skip for now and Continue follow the redirect in the address (photo.tsx: RegisterUploadPhotoPage) -> Reload keeps photo
 # expects: Delete removes the photo, restores the placeholder and hides Continue (photo.tsx: onDeleteLocal, onDelete) -> Delete photo
 # expects: Skip for now leaves for the redirect page (photo.tsx: RegisterUploadPhotoPage) -> Skip photo
+# expects: the backend no longer stores the photo after Delete (photo.tsx: onDeleteLocal, onDelete) -> Delete stored photo
 
-user=verify-auth-after-signup-photo@example.com
+user=verify-auth-after-signup-p${EPOCHSECONDS: -5}@example.com
 fresh=verify-auth-after-signup-$EPOCHSECONDS@example.com
-
-cleanup() {
-  local id
-  id=$(api.sh --as "$user" GET /api/settings/image | jq -r '.id // empty') || return 0
-  [[ -z $id ]] || api.sh --as "$user" DELETE "/api/media/$id" > /dev/null || true
-}
 
 no_image() { test -z "$(api.sh --as "$user" GET /api/settings/image | jq -r '.id // empty')"; }
 
 account.sh create "$user" user Verify Photo > /dev/null
-cleanup
 
 step "Confirm email" "A new account opens the link from its confirmation email; while the call is held the page reads Verifying your email…, then Email verified with a Continue to Skippit link, and the account is ACTIVE."
 body=$(jq -nc --arg e "$fresh" --arg p "$PASSWORD" '{email: $e, firstName: "Verify", lastName: "Signup", password: $p, passwordRepeat: $p, acceptTerms: true, roles: ["role.user"]}')
@@ -116,7 +111,7 @@ pw.sh run-code "async page => {
   if (skip !== '/legal/terms' || next !== '/legal/terms') throw new Error('links go to ' + skip + ' and ' + next);
 }" > /dev/null
 
-step "Delete photo" "Choose Delete; the placeholder returns, Continue goes away, Skip for now stays, and the backend has no photo."
+step "Delete photo" "Choose Delete; the placeholder returns, Continue goes away, and Skip for now stays."
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).waitFor({ state: 'detached' });
@@ -126,7 +121,6 @@ pw.sh run-code "async page => {
   if (src.includes('skippit-media')) throw new Error('the deleted photo is still shown: ' + src);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/photo-deleted.png" > /dev/null
-wait_for 10 no_image
 
 step "Skip photo" "Choose Skip for now; the redirect page /legal/terms opens."
 pw.sh run-code "async page => {
@@ -139,3 +133,6 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/business/listings');
   await page.waitForURL('$WEB/');
 }" > /dev/null
+
+step "Delete stored photo" "After Delete, the backend has no photo for the account."
+wait_for 10 no_image

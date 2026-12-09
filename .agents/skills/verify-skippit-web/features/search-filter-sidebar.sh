@@ -16,7 +16,7 @@
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the Where select is left out when the backend has no marinas (search-layout.tsx: SearchLayout) -> Hide empty options
 # expects: the Languages group is left out when the backend has no languages (search-layout.tsx: SearchLayout) -> Hide empty options
-# expects: on a phone the filter form is hidden behind a Filters button that opens it (search-layout.tsx: SearchLayout, search-layout.tsx: public search filters toggle button) -> Phone filters toggle
+# expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, filtersOpen) -> Phone filters toggle
 # expects: Show results on a phone closes the filter form (search-layout.tsx: onSubmit) -> Phone filters toggle
 
 export LC_ALL=C
@@ -33,7 +33,7 @@ to=$(date -d "+14 days" +%F)
 from_text=$(date -d "+10 days" "+%-d %b %Y")
 to_text=$(date -d "+14 days" "+%-d %b %Y")
 
-ready="await page.getByRole('combobox', { name: 'Where' }).waitFor(); await page.waitForFunction(() => !document.querySelector('[class*=loading_loading]'));"
+ready="await page.getByRole('combobox', { name: 'Where' }).waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
 step "Open filters" "Open /search; the form shows Default sort, empty dates, Any marina, nothing ticked and a price of 0 to 1000, with the options from the backend."
@@ -146,7 +146,7 @@ pw.sh run-code "async page => {
     await page.goto('$WEB/search');
     await page.getByRole('button', { name: 'Show results' }).waitFor();
     await page.getByRole('group', { name: 'Type of boat' }).waitFor();
-    await page.waitForFunction(() => !document.querySelector('[class*=loading_loading]'));
+    await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));
     if (await page.getByRole('combobox', { name: 'Where' }).count()) throw new Error('Where shows without marinas');
     if (await page.getByRole('group', { name: 'Languages' }).count()) throw new Error('Languages show without languages');
   } finally {
@@ -160,7 +160,7 @@ pw.sh run-code "async page => {
   await page.setViewportSize({ width: 390, height: 800 });
   try {
     await page.goto('$WEB/search');
-    await page.locator('select[name=locations] option', { hasText: 'Lavrio' }).waitFor({ state: 'attached' }); await page.waitForFunction(() => !document.querySelector('[class*=loading_loading]'));
+    await page.locator('select[name=locations] option', { hasText: 'Lavrio' }).waitFor({ state: 'attached' }); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));
     const toggle = page.getByRole('button', { name: 'Filters', exact: true });
     await toggle.waitFor();
     if ((await toggle.getAttribute('aria-expanded')) !== 'false') throw new Error('the toggle starts expanded');

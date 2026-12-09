@@ -147,8 +147,11 @@ No feature waits on a timer the run must shorten:
 - `png.sh <name> <rrggbb>` prints the path of a 64x64 PNG for uploads.
 - `origin-probe.sh <value|--unset>...` starts the run's frontend image once per
   `SKIPPIT_PUBLIC_API_URL` value and prints whether the server accepts it.
-- `admin-grid.js` holds DataGrid helpers for `run-code`:
+- `admin-grid.js` holds helpers for the admin `DataTable`/`CrudTable` pages in `run-code`:
   `lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")`, then `pw.sh run-code "async page => { $lib ... }"`.
+  Rows: `rowOf(page, cellText)`, `rowById(page, id)`, `texts(row)`; records: `addRecord`, `editRecord`, `field`,
+  `fillField`, `pick`, `options`, `saveRecord`, `cancelRecord`, `fillTranslations`; `confirmDialog` answers the delete
+  confirmation; `search`.
 - `pw.sh run-code "async page => { ... }"` drives the feature's browser session; `pw.sh open
   <url>` starts it (`signin.sh` already does).
 
@@ -206,7 +209,7 @@ No feature waits on a timer the run must shorten:
   and qualifications create blank rows.
 - `.cache/run-id` names the main copy. A feature marked `# alone` runs on lane 1
   (`VERIFY_RUN_ID=<run id>-l1`), so its rows live in that copy's database.
-- Every page shows a loading overlay (`[class*=loading_loading]`) that swallows clicks until
+- Every page shows a loading overlay (`div.fixed.inset-0:has(> svg.animate-spin)`) that swallows clicks until
   the first data arrives: wait for it to detach after `goto`. Forms and the sign-up modal
   ignore clicks until hydrated, and the first click on a social button is lost: retry the
   click with the request wait registered before it.
@@ -233,9 +236,13 @@ No feature waits on a timer the run must shorten:
 - The Facebook button appears only after `window.FB` loads: fulfil
   `**/connect.facebook.net/**` with a fake SDK before `goto` (see
   `features/auth-social-signin.sh`).
-- Admin DataGrid: `bin/admin-grid.js` has row, field and dialog helpers. Rows in edit mode
-  match `[role=row][data-id="<id>"]`, not text; the sorted header reads "ID Sort"; columns
-  are virtualized, so widen the viewport to 2400 px to reach the Nausys mapping column.
+- Admin tables (`DataTable`, `CrudTable`): plain `table` rows with `cell`s and no row id, so find a row by a cell's
+  text or by its first cell (`rowOf`, `rowById`). Add and Edit open a Radix dialog ("Add record", "Edit record") whose
+  fields are `[name="<field>"]` (nested ones like `country.id`, `nameTranslations.textEN`) and native selects: use
+  `selectOption({ label })`, never a click on an option. Save sends the request at once (no save confirmation, no
+  "changed" check); only Delete asks for confirmation. A refused save shows "The row could not be saved." and keeps the
+  dialog open. Fill the 13 name fields one after the other: parallel fills mix the values. 15 rows per page; the
+  sorted header is a button named by its text, and the Actions header is named "Actions".
 - Photo lightboxes (react-image-lightbox): buttons have no accessible name
   (`.ril-close`, `.ril-next-button`, `.ril-prev-button`), and a click within 300 ms of
   opening or moving is ignored: retry until `.ril-image-current` changes.

@@ -31,7 +31,7 @@ eur() { awk -v c="$1" 'BEGIN { printf "€%.2f", c / 100 }'; }
 day() { LC_ALL=C date -d "$1" '+%a, %-d %b %Y'; }
 refund() { LC_ALL=C date -d "$1" '+%-d %B'; }
 post_booking() { api.sh --as "$client" POST /api/bookings "$1" | jq -er .bookingId; }
-loaded='await page.locator("[class*=loading_loading]").waitFor({ state: "detached" });'
+loaded='await page.locator("div.fixed.inset-0:has(> svg.animate-spin)").waitFor({ state: "detached" });'
 
 step "Set up bookings" "Twelve booking requests of one traveller exist: ten one-night skipper trips, one three-night skipper trip and one yacht trip."
 trips-settings.sh seasons

@@ -23,7 +23,7 @@ user=$prefix-user@example.com
 owner=$prefix-$EPOCHSECONDS@example.com
 business=$prefix-business@example.com
 admin=$prefix-admin@example.com
-ready="await page.locator('[class*=loading_loading]').waitFor({ state: 'detached' });"
+ready="await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached' });"
 openMenu="await page.getByRole('button', { name: 'Open account menu' }).click();
   const menu = page.getByRole('menu');
   await menu.waitFor();

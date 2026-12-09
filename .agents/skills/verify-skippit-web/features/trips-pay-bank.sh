@@ -17,7 +17,7 @@ other=$prefix-other@example.com
 
 cleanup() { skipper.sh delete "$prefix" > /dev/null || true; }
 eur() { awk -v c="$1" 'BEGIN { printf "€%.2f", c / 100 }'; }
-loaded='await page.locator("[class*=loading_loading]").waitFor({ state: "detached" });'
+loaded='await page.locator("div.fixed.inset-0:has(> svg.animate-spin)").waitFor({ state: "detached" });'
 frames='await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));'
 fake_card() {
   echo "await page.getByRole('button', { name: 'Pay now' }).evaluate(el => { const key = Object.keys(el).find(k => k.startsWith('__reactFiber')); let fiber = el[key]; while (fiber.return) fiber = fiber.return; const todo = [fiber]; while (todo.length) { const node = todo.pop(); if (node.memoizedProps && typeof node.memoizedProps.onInstance === 'function') { node.memoizedProps.onInstance({ requestPaymentMethod: async () => $1 }); return; } if (node.sibling) todo.push(node.sibling); if (node.child) todo.push(node.child); } throw new Error('no Drop-in element found'); });"

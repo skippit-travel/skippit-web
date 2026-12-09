@@ -5,7 +5,7 @@
 # expects: after an empty step is saved, the licence type and qualification errors show under their fields (crew-listing-licence.tsx: errorOf) -> Show required errors
 # expects: checking a licence type adds it to the listing's licence types (crew-listing-licence.tsx: toggleLicenceType) -> Choose licence types, Save step
 # expects: unchecking a licence type removes it from the listing's licence types (crew-listing-licence.tsx: toggleLicenceType) -> Choose licence types, Save step
-# expects: Add licence opens the Add a Licence dialog with the licences and Other (crew-listing-licence.tsx: CrewListingLicence, crew-listing-licence.tsx: listing crew licence add licence button, add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
+# expects: Add licence (the listing crew licence add licence button of crew-listing-licence.tsx) opens the Add a Licence dialog with the licences and Other (crew-listing-licence.tsx: CrewListingLicence, add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: Add stays disabled until a choice and a photo are both given (add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: choosing Other shows a custom title field, and Add stays disabled while the title is blank (add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: Cancel closes the dialog without adding anything and the next dialog starts empty (add-qualification-modal.tsx: AddQualificationModal, crew-listing-licence.tsx: CrewListingLicence) -> Cancel licence dialog
@@ -15,7 +15,7 @@
 # expects: Add closes the dialog (add-qualification-modal.tsx: AddQualificationModal) -> Add listed licence
 # expects: a licence already added is no longer offered in the dialog (crew-listing-licence.tsx: CrewListingLicence) -> Hide used licence
 # expects: an Other licence is stored with its custom title and listed under it (use-crew-listing.ts: onAddQualification, crew-listing-licence.tsx: getQualification) -> Add custom licence
-# expects: Add qualification opens the Add a Qualification dialog with only the qualification options and its own custom title label (crew-listing-licence.tsx: CrewListingLicence, crew-listing-licence.tsx: listing crew licence add qualification button, add-qualification-modal.tsx: AddQualificationModal) -> Add qualification
+# expects: Add qualification (the listing crew licence add qualification button of crew-listing-licence.tsx) opens the Add a Qualification dialog with only the qualification options and its own custom title label (crew-listing-licence.tsx: CrewListingLicence, add-qualification-modal.tsx: AddQualificationModal) -> Add qualification
 # expects: the remove button of a listed item removes it from the list and from the saved listing (qualification-item.tsx: QualificationItem, crew-listing-licence.tsx: CrewListingLicence) -> Remove qualification, Save step
 
 owner=verify-wizard-licence-owner@example.com

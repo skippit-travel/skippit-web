@@ -1,13 +1,12 @@
 # Read the admin lists of registered users and newsletter subscribers.
-# touches: src/pages/admin/newsletter.tsx src/pages/admin/users.tsx
-# known failure: Newsletter account types
+# touches: src/components/cms/newsletter-table.tsx src/components/cms/users-table.tsx src/pages/admin/newsletter.tsx src/pages/admin/users.tsx
 # covers: /admin/users, /admin/newsletter
-# expects: the users page lists each registered user with ID, first name, last name, email and the descriptions of their roles (users.tsx: UsersPage) -> Open users
+# expects: the users page lists each registered user with ID, first name, last name, email and the descriptions of their roles (users-table.tsx: UsersTable) -> Open users
 # expects: the users page is read-only, with no Add record button and no Actions column (users.tsx: UsersPage) -> Open users
 # expects: a signed-in account that is not an admin is sent to the home page instead of the users page (users.tsx: UsersPage) -> Refuse non-admin
-# expects: the newsletter page lists each subscriber with email, newsletter type and the time they subscribed (newsletter.tsx: AdminNewsletterPage) -> Open newsletter
+# expects: the newsletter page lists each subscriber with email, newsletter type and the time they subscribed (newsletter-table.tsx: NewsletterTable) -> Open newsletter
 # expects: the newsletter page is read-only, with no Add record button and no Actions column (newsletter.tsx: AdminNewsletterPage) -> Open newsletter
-# expects: each subscriber's account types are listed sorted in the Account Types column (newsletter.tsx: AdminNewsletterPage) -> Newsletter account types
+# expects: each subscriber's crew types are listed sorted in the Crew types column (newsletter-table.tsx: NewsletterTable) -> Newsletter crew types
 # expects: a signed-in account that is not an admin is sent to the home page instead of the newsletter page (newsletter.tsx: AdminNewsletterPage) -> Refuse non-admin
 
 admin=verify-admin-catalog-users-newsletter@example.com
@@ -27,16 +26,15 @@ signin.sh "$admin" /admin/users
 traveller_roles=$(admin_api GET /api/users | jq -er --arg e "$traveller" 'map(select(.email == $e)) | .[0].roles | map(.description) | sort | join(", ")')
 business_roles=$(admin_api GET /api/users | jq -er --arg e "$business" 'map(select(.email == $e)) | .[0].roles | map(.description) | sort | join(", ")')
 pw.sh run-code "async page => { $lib
-  await page.getByRole('columnheader', { name: 'First Name', exact: true }).waitFor();
-  for (const header of ['ID', 'Last Name', 'Email', 'Roles']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
+  await page.getByRole('columnheader', { name: 'First name', exact: true }).waitFor();
+  for (const header of ['ID', 'Last name', 'Email', 'Roles']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
   const check = async (id, first, last, email, roles) => {
     await search(page, email);
     const row = rowById(page, id);
-    await row.getByRole('gridcell', { name: email, exact: true }).waitFor();
-    for (const [name, value] of [['id', id], ['firstName', first], ['lastName', last], ['email', email], ['roles', roles]]) {
-      const text = (await field(row, name).innerText()).split(', ').sort().join(', ');
-      if (text !== value) throw new Error(name + ' shows ' + text + ' instead of ' + value);
-    }
+    await row.getByRole('cell', { name: email, exact: true }).waitFor();
+    const cells = await texts(row);
+    const shown = [cells[0], cells[1], cells[2], cells[3], cells[4].split(', ').sort().join(', ')];
+    if (shown.join('|') !== [id, first, last, email, roles].join('|')) throw new Error('the row shows ' + shown.join('|'));
   };
   await check('$traveller_id', 'Verify', 'Traveller', '$traveller', '$traveller_roles');
   await check('$business_id', 'Verify', 'Business', '$business', '$business_roles');
@@ -58,16 +56,15 @@ id_1=$(jq -r '.[0].id' <<< "$subscribers")
 id_2=$(jq -r '.[1].id' <<< "$subscribers")
 pw.sh run-code "async page => { $lib
   await page.goto('$WEB/admin/newsletter');
-  await page.getByRole('columnheader', { name: 'Newsletter Type', exact: true }).waitFor();
-  for (const header of ['ID', 'Email', 'Account Types', 'Inserted at']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
+  await page.getByRole('columnheader', { name: 'Newsletter type', exact: true }).waitFor();
+  for (const header of ['ID', 'Email', 'Crew types', 'Signed up']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
   await search(page, '$p');
   const check = async (id, email, inserted) => {
     const row = rowById(page, id);
-    await row.getByRole('gridcell', { name: email, exact: true }).waitFor();
-    for (const [name, value] of [['id', id], ['email', email], ['type', 'LAUNCH'], ['insertedAt', inserted]]) {
-      const text = await field(row, name).innerText();
-      if (text !== value) throw new Error(name + ' shows ' + text + ' instead of ' + value);
-    }
+    await row.getByRole('cell', { name: email, exact: true }).waitFor();
+    const cells = await texts(row);
+    const shown = [cells[0], cells[1], cells[3], cells[4]];
+    if (shown.join('|') !== [id, email, 'LAUNCH', inserted].join('|')) throw new Error('the row shows ' + shown.join('|'));
   };
   await check('$id_1', '${p}1@example.com', '$inserted_1');
   await check('$id_2', '${p}2@example.com', '$inserted_2');
@@ -88,12 +85,12 @@ VERIFY_SESSION=$VERIFY_FEATURE-traveller pw.sh run-code "async page => {
   if (await page.getByRole('columnheader', { name: 'Email' }).count()) throw new Error('the traveller sees the newsletter table');
 }" > /dev/null
 
-step "Newsletter account types" "Open /admin/newsletter as the admin; the Account Types cell of a subscriber with SKIPPER and CLIENT reads CLIENT, SKIPPER and the other one COOK."
+step "Newsletter crew types" "Open /admin/newsletter as the admin; the Crew types cell of a subscriber with SKIPPER and CLIENT reads CLIENT, SKIPPER and the other one COOK."
 pw.sh run-code "async page => { $lib
   await page.reload();
   await search(page, '$p');
-  await rowById(page, '$id_1').getByRole('gridcell', { name: '${p}1@example.com', exact: true }).waitFor();
-  const first = await field(rowById(page, '$id_1'), 'accountTypes').innerText();
-  const second = await field(rowById(page, '$id_2'), 'accountTypes').innerText();
-  if (first !== 'CLIENT, SKIPPER' || second !== 'COOK') throw new Error('Account Types show ' + JSON.stringify([first, second]));
+  await rowById(page, '$id_1').getByRole('cell', { name: '${p}1@example.com', exact: true }).waitFor();
+  const first = (await texts(rowById(page, '$id_1')))[2];
+  const second = (await texts(rowById(page, '$id_2')))[2];
+  if (first !== 'CLIENT, SKIPPER' || second !== 'COOK') throw new Error('Crew types show ' + JSON.stringify([first, second]));
 }" > /dev/null

@@ -77,7 +77,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 
 step "Cancel approve" "The owner chooses Approve; a confirmation with the approve message opens; Cancel closes it and the booking stays pending."
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
-  await page.locator('[class*=loading_loading]').first().waitFor({ state: 'detached' });
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').first().waitFor({ state: 'detached' });
   const panel = page.locator('aside');
   await panel.getByRole('button', { name: 'Approve', exact: true }).click();
   const dialog = page.getByRole('dialog');

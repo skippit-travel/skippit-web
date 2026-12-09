@@ -55,7 +55,7 @@ pw.sh screenshot --filename="$EVIDENCE/arrow.png" > /dev/null
 
 step "Use the arrow" "The client chooses the arrow; the chat scrolls to the latest message and the arrow hides."
 pw.sh run-code "async page => {
-  await page.locator('[class*=loading_loading]').first().waitFor({ state: 'detached' });
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').first().waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'Scroll to the latest message' }).click();
   await page.getByRole('button', { name: 'Scroll to the latest message' }).waitFor({ state: 'detached' });
   await page.waitForFunction(() => document.querySelector('[class*=\"flex-col-reverse\"]').scrollTop > -16);
@@ -102,7 +102,7 @@ pw.sh screenshot --filename="$EVIDENCE/new-messages.png" > /dev/null
 
 step "Use the indicator" "The client chooses New messages; the chat scrolls to the latest message and the indicator and the arrow hide."
 pw.sh run-code "async page => {
-  await page.locator('[class*=loading_loading]').first().waitFor({ state: 'detached' });
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').first().waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'New messages' }).click();
   await page.getByRole('button', { name: 'New messages' }).waitFor({ state: 'detached' });
   await page.getByRole('button', { name: 'Scroll to the latest message' }).waitFor({ state: 'detached' });

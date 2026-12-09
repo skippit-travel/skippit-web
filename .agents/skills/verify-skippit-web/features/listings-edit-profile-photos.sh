@@ -7,7 +7,7 @@
 # expects: every photo is sent in its own upload request, with the listing id and the gallery type (use-upload.ts: useUpload, onUpload) -> Upload two photos
 # expects: a file that is not a JPEG or PNG is ignored and nothing is uploaded (business-profile-edit.tsx: onDropImageLocal) -> Ignore a text file
 # expects: deleting a photo removes it from the editor and from the stored gallery (business-profile-edit.tsx: onDeleteImageLocal; use-upload.ts: onDelete; index.tsx: onDelete) -> Delete a photo
-# expects: Done closes the gallery editor and shows the photos without edit controls, and the photos are still there after a reload (business-profile-edit.tsx: BusinessProfileEdit, settings done button) -> Close the editor
+# expects: the settings done button closes the gallery editor and shows the photos without edit controls, and the photos are still there after a reload (business-profile-edit.tsx: BusinessProfileEdit) -> Close the editor
 
 prefix=verify-listings-photos
 owner=$prefix-owner@example.com

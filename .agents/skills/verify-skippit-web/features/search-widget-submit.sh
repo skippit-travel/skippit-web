@@ -2,7 +2,7 @@
 # touches: src/components/public/search/search-widget.tsx src/hooks/search-hooks.ts
 # covers: /
 # expects: the widget opens with Skippers selected and Yachts not (search-widget.tsx: SearchWidget) -> Open home
-# expects: a hint about searching a week sits beside the product switch (search-widget.tsx: SearchWidget, search-widget.tsx: home search hint button) -> Open home
+# expects: a hint about searching a week (the home search hint button) sits beside the product switch (search-widget.tsx: SearchWidget, home.search.hint) -> Open home
 # expects: empty fields show their placeholders in the muted style (search-widget.tsx: valueClass) -> Open home
 # expects: the boat type select offers Any boat, Sailboat and Motorboat and starts on Any boat (search-widget.tsx: SearchWidget) -> Open home
 # expects: Search without dates opens the date calendar and stays on the home page (search-widget.tsx: submit) -> Search without dates
@@ -37,7 +37,7 @@ from_text=$(date -d "+10 days" "+%-d %b %Y")
 to_text=$(date -d "+14 days" "+%-d %b %Y")
 today_label="Today, $(lab 0)"
 
-ready="await page.getByRole('link', { name: 'Lavrio' }).waitFor(); await page.waitForFunction(() => !document.querySelector('[class*=loading_loading]'));"
+ready="await page.getByRole('link', { name: 'Lavrio' }).waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
 step "Open home" "Open the home page; Skippers is selected, the hint shows, the fields show placeholders and the boat type select offers Any boat, Sailboat and Motorboat."

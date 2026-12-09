@@ -133,7 +133,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-client pw.sh run-code "async page => {
 step "Back to narrow list" "The client chooses Back to messages; the list shows and the chat and its prompt are hidden."
 VERIFY_SESSION=$VERIFY_FEATURE-client pw.sh run-code "async page => {
   const main = page.locator('main');
-  await page.locator('[class*=loading_loading]').first().waitFor({ state: 'detached' });
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').first().waitFor({ state: 'detached' });
   await main.getByRole('link', { name: 'Back to messages' }).click();
   await main.getByRole('heading', { name: 'Messages', level: 1 }).waitFor();
   await page.waitForURL('**/messages');

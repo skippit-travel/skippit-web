@@ -5,7 +5,7 @@
 # expects: a draft company on the listing opens in the form with no divider and no Add new company button (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Draft company opens in the form
 # expects: choosing an approved company hides the form and offers the divider and Add new company (crew-listing-company-details.tsx: CrewListingCompanyDetails, crew-listing-company-details.tsx: onCompanySelect) -> Pick the approved company
 # expects: the approved company's details list its registered name, brand, country, city, zip, address, phone, email, VAT code and number and director (crew-listing-company-preview.tsx: CrewListingCompanyPreview) -> Pick the approved company
-# expects: Add new company opens an empty form under a New company title (crew-listing-company-details.tsx: CrewListingCompanyDetails, crew-listing-company-details.tsx: listing crew company new button button) -> Start a new company
+# expects: Add new company (the listing crew company new button button of crew-listing-company-details.tsx) opens an empty form under a New company title (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Start a new company
 # expects: choosing a draft company loads its saved values into the form and leaves new-company mode (crew-listing-company-details.tsx: onCompanySelect) -> Pick the draft company
 # expects: an owner with no company gets the form at once, with no select and no Add new company button (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> No company yet
 # expects: an owner with one draft company gets its form and no select (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Single draft company
