@@ -8,7 +8,8 @@ import ROUTES from 'utils/vars/routes';
 import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
 import AuthContainer from 'components/auth/auth-container';
 import TextField from 'components/general/fields/text-field';
-import { AuthAlert, AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
+import Alert from 'components/general/alert';
+import { AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
 
 function ForgotPasswordChangePage() {
   const { t } = useI18n();
@@ -26,7 +27,7 @@ function ForgotPasswordChangePage() {
       {changed
         ? (
           <>
-            <AuthAlert tone="success">{t('auth.forgot.change.success')}</AuthAlert>
+            <Alert tone="success">{t('auth.forgot.change.success')}</Alert>
             <p className="m-0 mt-6 text-[15px]">
               <AuthLink href={ROUTES.AUTH_LOGIN}>{t('auth.login.login')}</AuthLink>
             </p>

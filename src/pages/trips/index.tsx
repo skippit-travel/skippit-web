@@ -2,7 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import withAuth from 'auth/with-auth';
 import useUserBookings from 'hooks/booking/use-user-bookings';
 import LayoutDefault from 'components/layout/layout-default';
-import Typography from '@mui/material/Typography';
+import LayoutTitle from 'components/layout/layout-title';
 import UserBookingsList from 'components/bookings/list/user-bookings-list';
 
 const UserBookingsPage = () => {
@@ -10,8 +10,10 @@ const UserBookingsPage = () => {
   const { bookings, pagination, loadMore } = useUserBookings();
   return (
     <LayoutDefault>
-      <Typography variant="h5" component="h3" gutterBottom>{t('UserBookingsPage.title')}</Typography>
-      <UserBookingsList data={bookings} pagination={pagination} loadMore={loadMore} />
+      <div className="mx-auto w-full max-w-3xl">
+        <LayoutTitle title={t('UserBookingsPage.title')} />
+        <UserBookingsList data={bookings} pagination={pagination} loadMore={loadMore} />
+      </div>
     </LayoutDefault>
   );
 };

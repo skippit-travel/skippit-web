@@ -1,8 +1,11 @@
 import EXIF from 'exif-js';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
+import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
+import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 
 const userPlaceholder = '/img/user-placeholder-160.png';
 const logoPlaceholder = '/img/logo-placeholder-200.png';
+const imagePlaceholder = '/img/image-placeholder.jpg';
 
 const placeholder = (url: string): ImageUrls => ({ original: url, thumbnail: url, small: url, medium: url, large: url });
 
@@ -12,6 +15,10 @@ export function getUserPlaceholderImage() {
 
 export function getLogoPlaceholderImage() {
   return placeholder(logoPlaceholder);
+}
+
+export function getProductThumbnail(product: SkipperTeaserDef | YachtTeaserDef) {
+  return 'user' in product ? product.user?.photo?.thumbnail ?? userPlaceholder : product.image?.thumbnail ?? imagePlaceholder;
 }
 
 export function extractExif(file: File) {

@@ -34,16 +34,19 @@ type Props = {
   onBook: (offer?: OfferDef) => void;
 };
 
-const DetailList = ({ title, items }: { title: string; items: { key: string | number; label?: string }[] }) => (
-  <div>
-    <h3 className="m-0 mb-3 text-base font-semibold text-ink">{title}</h3>
-    <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-      {items.map(item => (
-        <li key={item.key} className="rounded-control bg-tint px-3 py-1.5 text-sm text-ink">{item.label}</li>
-      ))}
-    </ul>
-  </div>
-);
+const DetailList = ({ title, items }: { title: string; items: { key: string | number; label?: string }[] }) => {
+  if (!items.length) return null;
+  return (
+    <div>
+      <h3 className="m-0 mb-3 text-base font-semibold text-ink">{title}</h3>
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {items.map(item => (
+          <li key={item.key} className="rounded-control bg-tint px-3 py-1.5 text-sm text-ink">{item.label}</li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
 const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
   const { t } = useI18n();

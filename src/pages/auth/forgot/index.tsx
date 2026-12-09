@@ -7,7 +7,8 @@ import ROUTES from 'utils/vars/routes';
 import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
 import AuthContainer from 'components/auth/auth-container';
 import TextField from 'components/general/fields/text-field';
-import { AuthAlert, AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
+import Alert from 'components/general/alert';
+import { AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
 
 function ForgotPasswordPage() {
   const { t } = useI18n();
@@ -20,7 +21,7 @@ function ForgotPasswordPage() {
   return (
     <AuthContainer title={t('auth.forgot.title')} subtitle={sent ? undefined : t('auth.forgot.subtitle')}>
       {sent
-        ? <AuthAlert tone="success">{t('auth.forgot.success')}</AuthAlert>
+        ? <Alert tone="success">{t('auth.forgot.success')}</Alert>
         : (
           <Formik initialValues={{ username: '' }} validate={validate} onSubmit={onSubmit}>
             {({ isSubmitting }) => (
