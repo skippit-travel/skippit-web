@@ -12,8 +12,8 @@ Related repositories, usually checked out next to this one:
 ## Stack
 
 Next.js 15 with the pages router and standalone output, React 19 with the React Compiler,
-TypeScript, MUI 6 with MUI X DataGrid and date pickers, Tailwind 4 next to SCSS modules, SWR,
-Formik, STOMP over SockJS for chat, node-polyglot for translations.
+TypeScript, Tailwind 4, Radix primitives, TanStack Table, lucide-react icons, SWR, Formik, STOMP
+over SockJS for chat, node-polyglot for translations.
 
 ## Commands
 
@@ -59,7 +59,7 @@ routes forwarded.
 | `src/auth/` | `auth-store.ts` (session state, single-flight token refresh, request interceptors), `withAuth`, roles and permissions |
 | `src/hooks/` | every hook, grouped by area |
 | `src/i18n/` | `useI18n` and the English strings in `lang/i18n.en.ts` |
-| `src/styles/` | `theme.ts` (MUI defaults), `tailwind.css`, `variables.scss`, `breakpoints.scss` |
+| `src/styles/` | `tailwind.css`: Preflight, the theme tokens and the base styles |
 | `src/utils/` | helpers, shapes (types), transforms, constants, `public-config.ts` |
 | `test/` | Node test runner tests (`*.test.mjs`) |
 
@@ -78,7 +78,7 @@ each module from its own path.
   fetcher from `_app.tsx`. Write with `api.post`, `api.put` or `api.del`, then `mutate`. ESLint
   bans `axios` outside `src/actions`.
 - All user-visible text goes through `const { t } = useI18n()`, with keys in `i18n.en.ts`.
-- Style new components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
+- Style components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
   theme: colors named by their job, `primary` (actions), `ink` (headings, dark surfaces), `tint`
   (tinted surfaces), `body`, `muted`, `line` and `danger` (errors), each with its `-hover`,
   `-strong` or `-tint` shade where needed (Tailwind's own palette is removed, and components never
@@ -86,14 +86,13 @@ each module from its own path.
   `rounded-control`, `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default
   spacing, type sizes and breakpoints. The design direction and the migration order are in
   `.plans/2026-12-09-tailwind-redesign.md`.
-- Existing components keep their SCSS module (`chat-box.module.scss`) until they are migrated.
-  Tailwind utilities tie with SCSS module rules, so never style one element with both. The
-  breakpoint variables in `breakpoints.scss` are available in every SCSS file.
-- Import MUI components and icons directly (`@mui/material/Button`, `@mui/icons-material/Close`).
-  Shared MUI defaults live in `src/styles/theme.ts`.
+- No SCSS or CSS modules: ESLint rejects them. Shared class strings live next to their
+  components (`button-class.ts`, `menu-class.ts`) and never set a color, so callers can add one.
+- Icons come from `lucide-react`. Dialogs, popovers, menus and tabs use Radix
+  (`layout/modal/modal.tsx` for dialogs); toasts use notistack through `useNotification`.
 - Formik fields live in `components/general/fields/`, one file each, and read their value and
   translated error with `useFormField`.
-- Admin tables use the MUI DataGrid `DataTable` (`components/cms/table/`). Admin collections use
+- Admin tables use `DataTable` on TanStack Table (`components/cms/table/`). Admin collections use
   `CrudTable` with their path: every `/api/admin` collection has the same contract (`GET` list,
   `POST` create, `PUT /{id}` update, `DELETE /{id}`), and rows are saved one at a time.
 - Pages render on the server: do not read `window` or `document` during render.
@@ -101,9 +100,10 @@ each module from its own path.
 
 ## Gotchas
 
-- Tailwind is loaded without Preflight, and its utilities are unlayered on purpose so they beat
-  MUI styles. Do not move them into a CSS layer. Without Preflight, buttons and inputs keep the
-  browser's font and size, so give them `font-sans` and a text size.
+- Preflight sits in the `base` layer, but the utilities are unlayered on purpose so they beat the
+  unlayered stylesheets of the phone input, the lightbox and the payment drop-in. Do not move them
+  into a CSS layer. Preflight removes link underlines, list bullets and heading sizes: add
+  `underline`, `list-disc` or a text size where you want them.
 - `backend-client.ts` refuses absolute URLs, so the bearer token never reaches another host. It
   also adds `X-Skippit-Request: 1` to non-GET `/authentication` requests, which the backend
   requires.
