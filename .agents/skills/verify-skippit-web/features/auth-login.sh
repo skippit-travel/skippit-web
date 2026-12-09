@@ -1,6 +1,7 @@
 # Log in with email and password on /auth/login and land back on the page you came from.
 # touches: src/auth/with-redirect-authenticated.tsx src/components/auth/auth-components.tsx src/components/auth/auth-container.tsx src/hooks/auth/use-login.ts src/pages/auth/login.tsx src/utils/helpers/router-helpers.ts src/auth/auth-store.ts
 # covers: /auth/login
+# shares: social-stub: the one Google, Facebook and X stub profile every social sign-in and link uses
 # expects: the login page shows the title, the email and password fields and the log-in button to a signed-out visitor (login.tsx: LoginPage; auth-container.tsx: AuthContainer; auth-components.tsx: AuthForm, AuthSubmitButton; with-redirect-authenticated.tsx: withRedirectAuthenticated) -> Open login page
 # expects: the sign-up link keeps the return path and every other query parameter (login.tsx: LoginPage; auth-components.tsx: AuthLink) -> Open login page
 # expects: the Forgot password link opens /auth/forgot (login.tsx: LoginPage) -> Open login page
@@ -28,7 +29,7 @@
 # expects: a multipart body is sent as multipart form data (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Upload keeps multipart
 # expects: calls to /api carry the access token as a bearer, the token request does not (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Log in and return
 # expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
-# expects: a failing Facebook login shows the error text of its status (login.tsx: onFacebookLogin) -> not driven: the Facebook SDK popup is not faked and the app id is empty in the run
+# expects: a failing Facebook login shows the error text of its status (login.tsx: onFacebookLogin) -> Facebook login fails
 
 user=verify-auth-login-1@example.com
 origin=$WEB
@@ -223,5 +224,31 @@ pw.sh run-code "async page => {
     await page.waitForURL(url => !url.pathname.startsWith('/auth/login'));
     await page.getByRole('button', { name: 'Open account menu' }).waitFor();
     if (page.url() !== expected) throw new Error('redirect' + query + ' went to ' + page.url() + ', expected ' + expected);
+  }
+}" > /dev/null
+
+step "Facebook login fails" "Choose Facebook on the login page while the backend answers 500 to the facebook login; an alert shows the text of auth.login.500, no account is signed in and the form stays."
+pw.sh run-code "async page => {
+  const cors = $cors;
+  const fb_sdk = 'window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();';
+  await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: fb_sdk }));
+  await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: cors, body: '{}' }));
+  try {
+    await page.context().clearCookies();
+    await page.goto('$WEB/auth/login');
+    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
+    await facebook.waitFor();
+    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+    for (let i = 0; i < 8; i++) {
+      const sent = page.waitForRequest(r => r.url().includes('/authentication/facebook/login'), { timeout: 2000 }).then(() => true, () => false);
+      await facebook.click();
+      if (await sent) break;
+    }
+    await page.getByRole('alert').filter({ hasText: 'auth.login.500' }).waitFor();
+    await page.getByRole('textbox', { name: 'Email' }).waitFor();
+    if (!page.url().includes('/auth/login')) throw new Error('left the login page: ' + page.url());
+  } finally {
+    await page.unroute('**/authentication/facebook/login');
+    await page.unroute('**/connect.facebook.net/**');
   }
 }" > /dev/null

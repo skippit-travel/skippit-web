@@ -1,6 +1,7 @@
 # Create a traveller account on /auth/register/user and land on the photo step.
 # touches: src/components/auth/register/register-form.tsx src/hooks/auth/use-register.ts src/pages/auth/register/user.tsx
 # covers: /auth/register/user
+# shares: social-stub: the one Google, Facebook and X stub profile every social sign-in and link uses
 # expects: the register page shows its title, a log-in link that keeps the query, the form with its terms link, the divider and the three social buttons (user.tsx: UserRegisterPage; register-form.tsx: RegisterForm) -> Open form
 # expects: the terms link opens /legal/terms in a new tab (register-form.tsx: RegisterForm) -> Open form
 # expects: an empty email is refused with "Enter your email" (register-form.tsx: validate) -> Validate empty
@@ -21,6 +22,11 @@
 # expects: a 400 answer shows the message of its validation code (use-register.ts: onSubmit) -> Show failures
 # expects: another failed status shows the readable text of its auth.register.<status> key (use-register.ts: onSubmit) -> Show failures
 # expects: a request that gets no response shows a readable message and leaves the form usable (use-register.ts: onSubmit) -> Show failures
+# expects: choosing Facebook with an SDK answer that carries a token posts it with the traveller role to the facebook login endpoint (user.tsx: onFacebook; use-register.ts: useRegister, onFacebook, onFacebookLogin) -> Facebook sign-up
+# expects: a failing Facebook login shows the readable text of its auth.register.<status> key and keeps the form (use-register.ts: onFacebookLogin) -> Facebook sign-up
+# expects: a Facebook login that works signs the account in and lands on the page of the redirect in the address (use-register.ts: onFacebookLogin) -> Facebook sign-up
+# expects: choosing Google asks the backend for the Google address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onGoogle; use-register.ts: useRegister, onGoogle) -> Google sign-up
+# expects: choosing Twitter asks the backend for the Twitter address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onTwitter; use-register.ts: useRegister, onTwitter) -> Twitter sign-up
 # known failure: Show failures
 
 user=verify-auth-register-user-$((EPOCHSECONDS % 100000))@example.com
@@ -88,6 +94,76 @@ db.sh "select u.status, d.first_name, d.last_name from skp_user u join skp_user_
 roles=$(db.sh "select string_agg(r.code, ',' order by r.code) from skp_user_role_assoc a join skp_role r on r.id = a.role_fk join skp_user u on u.id = a.user_fk where u.email = '$user'")
 test "$roles" = role.user
 mail.sh link "$user" /auth/verify/ | tee "$EVIDENCE/verify-link.txt" | grep -q '/auth/verify/'
+
+fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();'
+retry='const clickSocial = async (name, part) => { const button = page.getByRole("button", { name }); await button.waitFor(); for (let i = 0; i < 8; i++) { const sent = page.waitForRequest(r => r.url().includes(part), { timeout: 2000 }).then(() => true, () => false); await button.click(); if (await sent) return; } throw new Error("no request to " + part + " after clicking " + name); };'
+cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
+
+step "Facebook sign-up" "On /auth/register/user?redirect=/legal/terms choose Facebook while the backend answers 500, then let it through; the failure shows its readable text and keeps the form, the access token is posted with the traveller role and the account lands on /legal/terms."
+facebook=$(pw.sh run-code "async page => {
+  $retry
+  const bodies = [];
+  page.on('request', r => { if (r.method() === 'POST' && r.url().includes('/authentication/facebook/login')) bodies.push(r.postData()); });
+  await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
+  await page.context().clearCookies();
+  await page.goto('$WEB/auth/register/user?redirect=%2Flegal%2Fterms');
+  await page.getByRole('button', { name: 'Continue with Facebook' }).waitFor();
+  await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+  await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
+  try {
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
+    await page.getByRole('alert').filter({ hasText: 'auth.register.500' }).waitFor();
+    await page.locator('input[name=email]').waitFor();
+    if (!page.url().includes('/auth/register/user')) throw new Error('left the form: ' + page.url());
+  } finally {
+    await page.unroute('**/authentication/facebook/login');
+  }
+  await clickSocial('Continue with Facebook', '/authentication/facebook/login');
+  await page.waitForURL('$WEB/legal/terms');
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  return { body: bodies[bodies.length - 1] };
+}")
+echo "$facebook" > "$EVIDENCE/facebook-signup.json"
+jq -e '.body | fromjson | .fbAccessToken == "stub-fb-token" and .roles == ["role.user"]' <<< "$facebook" > /dev/null
+
+step "Google sign-up" "Sign out and choose Google on /auth/register/user?redirect=/legal/terms; the backend is asked for the Google address, the stub returns the browser to the callback page, which posts the code with the traveller role, and the account lands on /legal/terms."
+google=$(pw.sh run-code "async page => {
+  $retry
+  const urls = [], bodies = [];
+  page.on('request', r => {
+    if (r.method() !== 'POST') return;
+    if (r.url().includes('/authentication/google/url')) urls.push(r.url());
+    if (r.url().includes('/authentication/google/login')) bodies.push(r.postData());
+  });
+  await page.context().clearCookies();
+  await page.goto('$WEB/auth/register/user?redirect=%2Flegal%2Fterms');
+  await clickSocial('Continue with Google', '/authentication/google/url');
+  await page.waitForURL('$WEB/legal/terms');
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  return { url: urls[0], body: bodies[0] };
+}")
+echo "$google" > "$EVIDENCE/google-signup.json"
+jq -e '(.url | test("context=login")) and (.body | fromjson | .roles == ["role.user"] and .authenticationCode == "stub-google-code")' <<< "$google" > /dev/null
+
+step "Twitter sign-up" "Sign out and choose Twitter on /auth/register/user?redirect=/legal/terms; the backend is asked for the Twitter address, the stub returns the browser to the callback page, which posts the traveller role with the request token, secret and verifier, and the account lands on /legal/terms."
+twitter=$(pw.sh run-code "async page => {
+  $retry
+  const urls = [], bodies = [];
+  page.on('request', r => {
+    if (r.method() !== 'POST') return;
+    if (r.url().includes('/authentication/twitter/url')) urls.push(r.url());
+    if (r.url().includes('/authentication/twitter/login')) bodies.push(r.postData());
+  });
+  await page.context().clearCookies();
+  await page.goto('$WEB/auth/register/user?redirect=%2Flegal%2Fterms');
+  await clickSocial('Continue with Twitter', '/authentication/twitter/url');
+  await page.waitForURL('$WEB/legal/terms');
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  return { url: urls[0], body: bodies[0] };
+}")
+echo "$twitter" > "$EVIDENCE/twitter-signup.json"
+jq -e '(.url | test("context=login")) and (.body | fromjson | .roles == ["role.user"] and .tokenSecret == "stub-x-request-secret" and .oauthVerifier == "stub-x-verifier")' <<< "$twitter" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/twitter-signed-in.png" > /dev/null
 
 step "Show failures" "In a fresh browser, submit a taken email, a malformed email, a failing server and a dropped connection; each leaves the form usable and shows a readable message."
 account.sh create "$taken" user Taken Account > /dev/null
