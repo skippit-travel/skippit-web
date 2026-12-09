@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# pw.sh <playwright-cli command> [args]: the Playwright CLI in this feature's browser session ($VERIFY_SESSION).
+# Every session of a run is a context of its own (cookies, storage) in one shared browser. `pw.sh open [url]` attaches
+# one; every run-code function ends by loading a hidden frame of the page's origin, so the CLI stops waiting for requests
+# at once. Output is raw on stdout; a failed call prints its "### Error" text on stderr and exits 1, so the error reaches the
+# feature's log even when the caller pipes or discards stdout. A call that runs over $VERIFY_PW_TIMEOUT seconds (default 90)
+# is stopped and fails, so a wait that never ends costs a minute, not the caller's whole limit. The Playwright version is in
+# ../pw-version.
+# Shipped by create-project-verification-skill; never edit it in the project. bin/pw-close closes sessions.
+set -uo pipefail
+: "${VERIFY_SKILL:=$(cd "$(dirname "$0")/.." && pwd)}"
+cache=$VERIFY_SKILL/.cache
+: "${VERIFY_RUN_ID:=$(cat "$cache/run-id" 2> /dev/null || echo manual)}"
+: "${VERIFY_SESSION:=manual}"
+: "${VERIFY_DIR:=$cache/manual/$VERIFY_SESSION}"
+mkdir -p "$VERIFY_DIR" "$cache/pw-out" "$cache/pw-idle"
+modules=$cache/pw/node_modules
+cli=$modules/playwright-core/lib/tools/cli-client/cli.js
+if [[ ! -f $cli ]]; then
+  (flock 8 && { [[ -f $cli ]] || npm install --silent --prefix "$cache/pw" "playwright@$(cat "$VERIFY_SKILL/pw-version")" > /dev/null; }) 8> "$cache/pw-install.lock" || exit 1
+fi
+session=$VERIFY_RUN_ID-$VERIFY_SESSION
+limit=${VERIFY_PW_TIMEOUT:-90}
+cli_in() {
+  (cd "$cache/pw-out" && timeout -k 5 "$limit" node "$cli" -s="$1" "${@:2}" 2>&1)
+  local status=$?
+  ((status == 124 || status == 137)) && printf '### Error\npw.sh: the call ran over %s s and was stopped (VERIFY_PW_TIMEOUT sets the limit)\n' "$limit"
+  return "$status"
+}
+
+for marker in "$cache/pw-idle"/*; do
+  [[ -f $marker ]] && ((EPOCHSECONDS - $(stat -c %Y "$marker") > 120)) || continue
+  cli_in "${marker##*/}" close > /dev/null
+  rm -f "$marker"
+done
+
+# A server whose endpoint stops answering is replaced; every server's pid is kept so pw-close stops them all.
+endpoint() {
+  local base=$cache/pw-server-$VERIFY_RUN_ID ws port until=$((SECONDS + 30))
+  exec 9> "$base.lock"
+  flock 9
+  if [[ -s $base.ws ]]; then
+    ws=$(cat "$base.ws") port=${ws#ws://*:} port=${port%%/*}
+    if (exec 3<> "/dev/tcp/127.0.0.1/$port") 2> /dev/null; then echo "$ws"; exec 9>&-; return; fi
+  fi
+  NODE_PATH=$modules setsid node -e "require('playwright-core').chromium.launchServer({ host: '127.0.0.1' }).then(s => console.log(s.wsEndpoint()))" \
+    > "$base.out" 2>&1 < /dev/null 9>&- &
+  echo $! >> "$base.pids"
+  until grep -q '^ws://' "$base.out" 2> /dev/null; do
+    ((SECONDS < until)) || { echo "### Error"; echo "pw.sh: the browser server did not start: $(cat "$base.out")"; exec 9>&-; return 1; }
+    sleep 0.2
+  done
+  grep -m1 '^ws://' "$base.out" > "$base.ws"
+  cat "$base.ws"
+  exec 9>&-
+}
+
+args=("$@")
+if [[ ${1:-} == run-code ]]; then
+  args=(run-code "async page => { page.setDefaultTimeout(30000); try { return await ($2)(page); } finally { await page.evaluate(() => { const frame = document.createElement('iframe'); frame.hidden = true; frame.src = '/favicon.ico?verify-settle=' + Date.now(); document.body.append(frame); }).catch(() => {}); } }" "${@:3}")
+fi
+start=$(date +%s.%N)
+if [[ ${1:-} == open ]]; then
+  [[ -z ${VERIFY_FEATURE:-} ]] && "$VERIFY_SKILL/bin/verify" room
+  grep -qxF "$session" "$VERIFY_DIR/pw-sessions" 2> /dev/null || echo "$session" >> "$VERIFY_DIR/pw-sessions"
+  grep -qxF "$session" "$cache/pw-sessions-$VERIFY_RUN_ID" 2> /dev/null || echo "$session" >> "$cache/pw-sessions-$VERIFY_RUN_ID"
+  ws=$(endpoint) || { echo "$ws" >&2; exit 1; }
+  out=$(cli_in "$session" attach --endpoint="$ws")
+  # attach, unlike open, does not grant clipboard-write; combine grantPermissions and goto into one CLI call.
+  if [[ -n ${2:-} && $2 != about:blank ]]; then
+    url_json=$(printf '%s' "$2" | sed 's/\\/\\\\/g; s/"/\\"/g')
+    out+=$'\n'$(cli_in "$session" --raw run-code "async page => { await page.context().grantPermissions(['clipboard-write']); await page.goto(\"$url_json\"); }")
+  else
+    out+=$'\n'$(cli_in "$session" --raw run-code "async page => page.context().grantPermissions(['clipboard-write'])")
+  fi
+  status=0
+else
+  out=$(cli_in "$session" --raw "${args[@]}")
+  status=$?
+fi
+[[ -z ${VERIFY_FEATURE:-} ]] && touch "$cache/pw-idle/$session"
+LC_ALL=C printf '%s %.1fs %s\n' "$(date +%T)" "$(echo "$(date +%s.%N) - $start" | bc)" "${args[*]:0:2}" | tr '\n' ' ' | cut -c1-300 >> "$VERIFY_DIR/pw-calls.log"
+echo >> "$VERIFY_DIR/pw-calls.log"
+[[ ${1:-} == open ]] && printf '%s\n' "$out" > "$VERIFY_DIR/pw-open.out"
+if ((status)) || grep -q '^### Error' <<< "$out"; then
+  printf '%s\n' "$out" >&2
+  exit 1
+fi
+[[ ${1:-} == open ]] || printf '%s\n' "$out"

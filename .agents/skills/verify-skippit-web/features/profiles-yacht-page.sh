@@ -1,0 +1,155 @@
+# Open a yacht's public page, browse its photos and details, and from it start a booking request.
+# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx
+# covers: /yachts/[id]
+# expects: an unknown yacht id renders no page content (yachts/[id].tsx: BoatPage) -> Open unknown yacht
+# expects: the page shows the yacht's name and its location (yacht.tsx: Yacht) -> Open yacht page
+# expects: the capacity line joins guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
+# expects: equipment is listed under its category (yacht.tsx: Yacht) -> Open yacht page
+# expects: check-in and check-out times show in 12-hour form with their days (yacht.tsx: Yacht) -> Open yacht page
+# expects: a yacht with a location shows a Location section with a map area (yacht.tsx: Yacht) -> Open yacht page
+# expects: Specifications lists length, beam, draught, main sail type, engine, fuel tank and water tank (yacht.tsx: Yacht) -> Open yacht page
+# expects: the extra services and extra options sections are hidden when the yacht has none (yacht.tsx: Yacht) -> Open yacht page
+# expects: more than four photos show as a mosaic of five tiles with a Show all button counting every photo (gallery.tsx: Gallery) -> Open yacht page
+# expects: a yacht with four photos shows three tiles and a Show all button counting four (gallery.tsx: Gallery) -> Open four-photo yacht
+# expects: a yacht with one photo shows one tile and no Show all button (gallery.tsx: Gallery) -> Open one-photo yacht
+# expects: Show all opens the lightbox on the first photo, a tile opens it on that photo, next and previous wrap around the full list, and closing hides it (gallery.tsx: Gallery) -> Browse photos
+# expects: on a phone only the first tile shows next to the Show all button (gallery.tsx: Gallery) -> Open yacht on a phone
+# expects: a yacht without photos has no gallery (yacht.tsx: Yacht) -> Open bare yacht
+# expects: a yacht without location, capacity or equipment hides those parts (yacht.tsx: Yacht) -> Open bare yacht
+# expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
+# expects: Request to book opens the yacht booking page with the dates and guests of the address and no departure (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
+# expects: the booking page summarises the yacht with a link back to it (product-summary.tsx: ProductSummary) -> Request to book a yacht
+# shares: platform-settings: the platform high season dates, set when missing
+
+base=verify-profiles-yacht-page
+traveller=$base-user@example.com
+
+cleanup() { for suffix in full four one bare; do yacht.sh delete "$base-$suffix" || true; done; }
+
+step "Open unknown yacht" "Open /yachts/999999999; the API answers 404 and the page renders no heading and no header."
+cleanup
+trips-settings.sh seasons > /dev/null
+full_id=$(yacht.sh create "$base-full" --images 6 --location | jq -er .yachtId)
+four_id=$(yacht.sh create "$base-four" --images 4 | jq -er .yachtId)
+one_id=$(yacht.sh create "$base-one" --images 1 | jq -er .yachtId)
+bare_id=$(yacht.sh create "$base-bare" --bare | jq -er .yachtId)
+pw.sh open "$WEB/legal/cookies" > /dev/null
+pw.sh run-code "async page => {
+  const answered = page.waitForResponse(response => response.url().includes('/api/product/yachts/999999999'));
+  await page.goto('$WEB/yachts/999999999');
+  const status = (await answered).status();
+  if (status !== 404) throw new Error('the yacht API answered ' + status);
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  if (await page.getByRole('heading').count() || await page.getByRole('banner').count()) throw new Error('a missing yacht renders page content');
+}" > /dev/null
+
+step "Open yacht page" "Open the yacht with six photos and a location; it shows the name, location, capacity, equipment by category, check-in and check-out facts, a Location section, the specifications and a five-tile gallery with Show all 6 photos."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$full_id');
+  await page.getByRole('heading', { level: 1, name: '$base-full' }).waitFor();
+  await page.getByText('Lavrio', { exact: true }).waitFor();
+  await page.getByText('8 guests · 3 cabins · 8 berths · 2 bathrooms', { exact: true }).waitFor();
+  await page.getByRole('heading', { level: 2, name: 'Equipment on board' }).waitFor();
+  const equipment = (await page.getByRole('heading', { level: 3, name: 'Navigation' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
+  if (equipment !== 'GPS') throw new Error('Navigation lists ' + equipment);
+  const fact = async label => (await page.locator('dt').filter({ hasText: new RegExp('^' + label + '\$') }).locator('xpath=following-sibling::dd').innerText()).trim();
+  const expected = { 'Check-in time': '5:00 pm', 'Check-out time': '9:00 am', 'Check-in days': 'SATURDAY', 'Check-out days': 'SATURDAY', 'Length': '12', 'Beam': '4', 'Draught': '2', 'Main sail type': 'Full batten', 'Engine': '40', 'Fuel tank': '150', 'Water tank': '300' };
+  for (const [label, value] of Object.entries(expected)) {
+    const shown = await fact(label);
+    if (shown !== value) throw new Error(label + ' shows ' + shown + ', expected ' + value);
+  }
+  await page.getByRole('heading', { level: 2, name: 'Location' }).waitFor();
+  const mapHeight = await page.getByRole('heading', { level: 2, name: 'Location' }).locator('xpath=following-sibling::div').evaluate(element => element.getBoundingClientRect().height);
+  if (mapHeight !== 420) throw new Error('the map area is ' + mapHeight + ' px high');
+  for (const title of ['Extra services', 'Extra options']) {
+    if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);
+  }
+  if (await page.getByRole('button', { name: /^Open photo/ }).count() !== 5) throw new Error('expected five photo tiles');
+  await page.getByRole('button', { name: 'Show all 6 photos' }).waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-page.png" > /dev/null
+
+step "Browse photos" "Choose Show all 6 photos; the lightbox opens on photo 1, next and previous move through the photos and wrap from the first to the sixth and back, Escape closes it, and choosing tile 3 opens photo 3."
+pw.sh run-code "async page => {
+  const shows = number => page.waitForFunction(number => { const current = document.querySelector('.ril-image-current'); return !!current && (current.getAttribute('src') ?? '').endsWith('?photo=' + number) && current.style.transition === ''; }, number);
+  await page.getByRole('button', { name: 'Show all 6 photos' }).click();
+  await shows(1);
+  await page.locator('.ril-next-button').click();
+  await shows(2);
+  await page.locator('.ril-prev-button').click();
+  await shows(1);
+  await page.locator('.ril-prev-button').click();
+  await shows(6);
+  await page.locator('.ril-next-button').click();
+  await shows(1);
+  await page.keyboard.press('Escape');
+  await page.locator('.ril-image-current').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Open photo 3' }).click();
+  await shows(3);
+  await page.locator('.ril-close').click();
+  await page.locator('.ril-image-current').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Open photo 3' }).waitFor();
+}" > /dev/null
+
+step "Open four-photo yacht" "Open the yacht with four photos; three tiles show, with Show all 4 photos."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$four_id');
+  await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
+  await page.getByRole('button', { name: 'Show all 4 photos' }).waitFor();
+  const tiles = await page.getByRole('button', { name: /^Open photo/ }).count();
+  if (tiles !== 3) throw new Error('expected three photo tiles, found ' + tiles);
+}" > /dev/null
+
+step "Open one-photo yacht" "Open the yacht with one photo; one tile shows and there is no Show all button."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$one_id');
+  await page.getByRole('heading', { level: 1, name: '$base-one' }).waitFor();
+  await page.getByRole('button', { name: 'Open photo 1' }).waitFor();
+  if (await page.getByRole('button', { name: /^Open photo/ }).count() !== 1) throw new Error('expected one photo tile');
+  if (await page.getByRole('button', { name: /Show all/ }).count()) throw new Error('one photo offers Show all');
+}" > /dev/null
+
+step "Open yacht on a phone" "On a 390 px wide screen the six-photo yacht shows its first tile and Show all 6 photos, and the other tiles are hidden."
+VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh open "$WEB/legal/cookies" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('$WEB/yachts/$full_id');
+  await page.getByRole('button', { name: 'Open photo 1' }).waitFor();
+  await page.getByRole('button', { name: 'Show all 6 photos' }).waitFor();
+  const tiles = await page.getByRole('button', { name: /^Open photo/ }).count();
+  if (tiles !== 1) throw new Error('expected one visible photo tile on a phone, found ' + tiles);
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh screenshot --filename="$EVIDENCE/yacht-phone.png" > /dev/null
+
+step "Open bare yacht" "Open the yacht with no photos, location, capacity, equipment or times; it shows only its name, the check-in heading without facts and three specifications."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$bare_id');
+  await page.getByRole('heading', { level: 1, name: '$base-bare' }).waitFor();
+  if (await page.getByRole('button', { name: /Open photo|Show all/ }).count()) throw new Error('a yacht without photos shows a gallery');
+  for (const title of ['Equipment on board', 'Location', 'Extra services', 'Extra options']) {
+    if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);
+  }
+  if (await page.getByText(/guests|cabins|berths|bathrooms/).count()) throw new Error('the page shows a capacity line');
+  await page.getByRole('heading', { level: 2, name: 'Check-in and check-out' }).waitFor();
+  const labels = (await page.locator('dt').allTextContents()).sort().join();
+  if (labels !== 'Beam,Length,Main sail type') throw new Error('facts shown: ' + labels);
+}" > /dev/null
+
+step "Request to book a yacht" "A signed-in traveller opens the six-photo yacht with dates and guests in the address and chooses Request to book; /book/yachts/<id> opens with the same dates and guests, no departure, and a summary of the yacht."
+account.sh create "$traveller" user Verify Traveller > /dev/null
+signin.sh "$traveller" "/yachts/$full_id?from=2027-06-10&to=2027-06-13&guests=3"
+pw.sh run-code "async page => {
+  await page.getByRole('heading', { level: 1, name: '$base-full' }).waitFor();
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/book\/yachts\/$full_id\?/);
+  const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
+  const expected = JSON.stringify({ from: '2027-06-10', guests: '3', to: '2027-06-13' });
+  if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
+  await page.getByRole('heading', { level: 1, name: 'Request to book' }).waitFor();
+  const link = page.getByRole('link', { name: '$base-full Yacht' });
+  await link.waitFor();
+  const href = await link.getAttribute('href');
+  if (!href.startsWith('/yachts/$full_id')) throw new Error('summary link is ' + href);
+  if (await link.getAttribute('target') !== '_blank') throw new Error('summary link does not open a new tab');
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-booking-page.png" > /dev/null

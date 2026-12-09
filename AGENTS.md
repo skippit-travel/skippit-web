@@ -38,16 +38,36 @@ None of them needs the backend.
 Mailpit and fakes of its outside APIs) and, with `--app`, this frontend in a container.
 [`local-stack/README.md`](local-stack/README.md) lists its commands, services and switches.
 
-- To check your work against the running app, start your own stack: `local-stack/stack up --app --stubs --name <name>`, with a name no one else uses, such as your task id. `--app` runs the app in a container, and `--stubs` replaces every shared service with a stub; never call a shared service without the user's permission for that run.
-- Read ports and addresses from `local-stack/stack env --name <name>`. Never assume a port. Open the frontend at `SKIPPIT_WEB_URL`, always on `localhost`, never `127.0.0.1`: it is a different origin to the backend and the browser. Emails land in Mailpit at `BACKEND_SKIPPIT_MAIL_UI_URL`, and their links point to your stack's frontend.
-- When you are done, run `local-stack/stack destroy --name <name>`, also after a failure.
-- Never run `up`, `down` or `destroy` without `--name`: the default name is the developer's own stack.
+- Agents check their work through the verify skill (see [Verification](#verification)), which starts and removes its
+  own named stack. Never run `local-stack/stack up`, `down` or `destroy` without `--name`: the default name is the
+  developer's own stack.
 - Tests need no stack: they are unit tests that use no services and never read a stack's settings.
 
-Lint, typecheck and build are not enough for UI work: start your stack and drive the page. Create an account through
-**Signup** and confirm it with the link from Mailpit. In the container the frontend is a production build and the
-browser calls the backend directly; developers run `corepack yarn dev` against their own stack, with the backend
-routes forwarded.
+## Verification
+
+Before calling work on skippit-web complete, verify it with
+[verify-skippit-web](.agents/skills/verify-skippit-web/SKILL.md). Run
+`.agents/skills/verify-skippit-web/bin/verify up`. For a bug, drive the feature that shows it
+before the fix, and see it fail. Update the recipes for behavior the change adds, alters
+or removes. Drive only that feature until it passes. Then run `verify affected` once,
+drive by name the features it lists that your change alters, fix failures, and run
+`verify down` at the end. `verify affected` drives the recipes the change edited and the
+features that check the code it edited. Run `verify all` only when asked. A refactor is
+verified too, even though it is meant to change no behavior.
+
+Never attach to or change services and data the verification did not create. Report each
+driven feature as pass, fail or blocked, include proof for the feature of the change
+(embedded `.png` screenshot for a UI, or a short verbatim response, output, or log excerpt
+otherwise, with absolute paths checked after `verify down`), and report cleanup failures
+separately.
+
+Run the focused checks relevant to the change as well:
+
+- Tests: `corepack yarn test`
+- Lint and type checks: `corepack yarn lint` and `corepack yarn typecheck`
+
+`/verify-skippit-web full` drives every feature, repairs the failing ones and records what no recipe
+covers. `/maintain-project-verification-skill` brings this skill up to date with its generator.
 
 ## Code layout
 

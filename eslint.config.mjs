@@ -25,7 +25,7 @@ const filesWithEffects = [
 ];
 
 export default tseslint.config(
-  { ignores: ['.next/', 'node_modules/', '.yarn/', 'public/'] },
+  { ignores: ['.next/', 'node_modules/', '.yarn/', 'public/', '.agents/'] },
   tseslint.configs.recommended,
   react.configs.flat.recommended,
   {
