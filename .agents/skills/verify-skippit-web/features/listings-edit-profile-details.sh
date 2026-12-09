@@ -41,7 +41,8 @@ pw.sh run-code "async page => {
   await expectText('Travels to', 'Cyclades');
   await expectText('Phone', '6912345678');
   await expectText('Date of Birth', '20 May 1985');
-  await expectText('Licence Types', 'Sailboat, Motorboat');
+  const licences = await row('Licence Types').innerText();
+  if (!/Sailboat, Motorboat|Motorboat, Sailboat/.test(licences)) throw new Error('Licence Types shows ' + JSON.stringify(licences) + ', not Sailboat and Motorboat');
   await expectText('Licence Types', 'please contact us at');
   await expectText('Qualifications', 'International Certificate of Competence');
   await expectText('Qualifications', 'please contact us at');

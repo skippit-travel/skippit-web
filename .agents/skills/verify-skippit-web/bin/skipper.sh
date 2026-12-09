@@ -59,7 +59,7 @@ multipart() {
   out=$(curl -sS --max-time 30 -H "Authorization: Bearer $token" -H 'Accept: application/json' "$@" -w '\n%{http_code}' "$API$path")
   status=${out##*$'\n'} response=${out%$'\n'*}
   if ((status >= 400)); then
-    echo "skipper.sh: POST $path (multipart $*) -> HTTP $status: $response" >&2
+    echo "skipper.sh: POST $path -> HTTP $status: $response (multipart $*)" >&2
     exit 1
   fi
   printf '%s\n' "$response"

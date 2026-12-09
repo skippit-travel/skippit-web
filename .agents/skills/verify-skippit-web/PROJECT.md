@@ -194,6 +194,11 @@ No feature waits on a timer the run must shorten:
   the account `role.business` for good, even after the listing is DELETED, and a profile photo
   belongs to the account. A feature that needs a traveller, an empty company list or no photo
   makes a fresh account per drive (epoch suffix).
+- Two registrations that overlap swap the new accounts' `skp_user` and `skp_user_details` ids,
+  and the backend's media calls compare one with the other (a product defect): such an account
+  cannot save a profile photo through the wizard (`STEP_2` answers 406 "userPhoto") or delete
+  one. `account.sh create` registers one account at a time, so its accounts keep equal ids; an
+  account a recipe registers through the UI can still drift.
 - Global rows that features change carry a `# shares:` group: `platform-settings` (admin
   settings: high season, commission, `skipPayment`), `nausys` (the sync and the stub yacht's
   dates; `yacht.sh` yachts are source MMK so the sync leaves them alone), `email-templates`,

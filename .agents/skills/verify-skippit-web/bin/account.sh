@@ -37,7 +37,9 @@ case $command in
     case $role in user | admin) code=role.user ;; business) code=role.business ;; *) echo "account.sh: role must be user, business or admin" >&2; exit 2 ;; esac
     body=$(jq -nc --arg e "$email" --arg f "$first" --arg l "$last" --arg p "$PASSWORD" --arg r "$code" \
       '{email: $e, firstName: $f, lastName: $l, password: $p, passwordRepeat: $p, acceptTerms: true, roles: [$r]}')
-    "$bin/api.sh" POST /authentication/register "$body" > /dev/null
+    # one registration at a time: the backend's media calls compare the details id with the user id, and two
+    # registrations that overlap swap those ids (see PROJECT.md, Gotchas)
+    flock "$cache/.register.lock" "$bin/api.sh" POST /authentication/register "$body" > /dev/null
     link=$("$bin/mail.sh" link "$email" /auth/verify/)
     token=${link##*/auth/verify/}
     token=${token%%[?#]*}
