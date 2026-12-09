@@ -1,7 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 to 5 (foundation, app shell, auth, search and listings, bookings and
-payments) are merged; layer 6 (messaging) is in review.
+Status: in progress. Layers 1 to 6 (foundation, app shell, auth, search and listings, bookings and
+payments, messaging) are merged; layer 7 (settings) is in review.
 
 ## Objective
 
@@ -112,6 +112,17 @@ screen it touches is checked in the running app at desktop and phone widths.
      the approve, reject and cancel actions for the business, and a link to the booking page.
    - One `Avatar` component replaces the messaging and booking avatars.
 7. Settings: personal settings, companies, payouts.
+   - Every settings page shares one layout: the breadcrumb, the page title and a narrow column.
+     The breadcrumb is restyled for every page that uses it.
+   - Personal details are rows with an "Edit" link that opens the form in place. The password row
+     shows when it was last changed.
+   - Companies and bank accounts share one list with a delete button per item and an empty state.
+   - The company form groups its fields in titled sections. The skipper listing wizard uses the
+     same fields, so it changes too.
+   - The country select, the phone field and the delete confirmation stay on MUI until layer 8,
+     which owns the rest of their users.
+   - Validation messages go through translations. Fixed on the way: the company form showed raw
+     keys for most of its errors.
 8. Business: dashboard, listings, the skipper listing wizard, availability, business bookings.
 9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users.
 10. Cleanup: remove MUI, MUI X, Emotion, Sass, the SCSS files and the Roboto font, turn on

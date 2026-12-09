@@ -1,48 +1,33 @@
-import withAuth from 'auth/with-auth';
-import useI18n from 'i18n/use-i18n';
-import ROUTES from 'utils/vars/routes';
-import Card from 'components/general/card';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import Link from 'next/link';
-import AddIcon from '@mui/icons-material/Add';
+import withAuth from 'auth/with-auth';
+import useI18n from 'i18n/use-i18n';
+import ROUTES from 'utils/vars/routes';
 import PayoutDef from 'utils/shapes/settings/payout-def';
-import LayoutDefault from 'components/layout/layout-default';
-import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
-import PayoutOption from 'components/settings/payout/payout-option';
-import styles from 'pages/settings/payout/settings-payout-page.module.scss';
+import SettingsList from 'components/settings/settings-list';
+import SettingsLayout from 'components/settings/settings-layout';
 
 const SettingsPayoutPage = () => {
   const { t } = useI18n();
   const { data: payouts, mutate } = useSWR<PayoutDef[]>(paths.settingsPayouts);
 
-  const onDelete = (id: number) => () => {
+  const onDelete = (id: number) => {
     api.del(paths.settingsPayout(id)).then(() => mutate());
   };
 
   return (
-    <LayoutDefault>
-      <Breadcrumb />
-      <div className={styles.container}>
-        {
-          payouts?.map(payout => (
-            <Card key={payout.id} className={styles.item}>
-              <PayoutOption
-                bankName={payout.bankName}
-                onDelete={onDelete(payout.id)}
-              />
-            </Card>
-          ))
-        }
-        <Link href={ROUTES.SETTINGS_PAYOUT_ADD} className={styles.addPayout}>
-          <Card className={styles.item}>
-            {t('settings.payout.options.add')}
-            <AddIcon className={styles.addIcon} />
-          </Card>
-        </Link>
-      </div>
-    </LayoutDefault>
+    <SettingsLayout title={t('settings.payout.title')}>
+      {payouts && (
+        <SettingsList
+          items={payouts.map(payout => ({ id: payout.id, label: payout.bankName }))}
+          emptyLabel={t('settings.payout.empty')}
+          addHref={ROUTES.SETTINGS_PAYOUT_ADD}
+          addLabel={t('settings.payout.options.add')}
+          onDelete={onDelete}
+        />
+      )}
+    </SettingsLayout>
   );
 };
 

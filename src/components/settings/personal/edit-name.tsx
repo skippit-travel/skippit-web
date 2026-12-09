@@ -1,11 +1,8 @@
-import useI18n from 'i18n/use-i18n';
+import { useState } from 'react';
 import { Formik, Form } from 'formik';
-import React, { useState } from 'react';
+import useI18n from 'i18n/use-i18n';
 import TextField from 'components/general/fields/text-field';
-import Button from '@mui/material/Button';
-import LinkButton from 'components/general/button/link-button';
-import settingsStyles from 'components/settings/personal/settings-components.module.scss';
-import styles from 'components/settings/personal/edit-name.module.scss';
+import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
 export type NameValues = { firstName: string; lastName: string };
 
@@ -19,54 +16,17 @@ const EditName = ({ firstName = '', lastName = '', onSubmit }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
-    <section className={`${settingsStyles.settingsSection} ${editing ? settingsStyles.isEditing : ''}`}>
-      <label className={settingsStyles.settingsLabel}>{t('settings.name')}</label>
-      {
-        !editing && (
-          <>
-            <span>{`${firstName} ${lastName}`}</span>
-            <div className={settingsStyles.settingsEdit}>
-              <LinkButton
-                type="button"
-                onClick={() => setEditing(true)}
-              >
-                Edit
-              </LinkButton>
-            </div>
-          </>
-        )
-      }
-      {
-        editing && (
-          <Formik
-            initialValues={{ firstName, lastName }}
-            onSubmit={values => onSubmit(values, setEditing)}
-            onReset={() => setEditing(false)}
-          >
-            {() => (
-              <Form>
-                <TextField
-                  name="firstName"
-                  label={t('user.firstName')}
-                  placeholder={t('user.firstName')}
-                  className={styles.textField}
-                />
-                <TextField
-                  name="lastName"
-                  label={t('user.lastName')}
-                  placeholder={t('user.lastName')}
-                  className={styles.textField}
-                />
-                <div className={settingsStyles.settingsButtons}>
-                  <Button type="submit">Save</Button>
-                  <Button type="reset" color="error">Cancel</Button>
-                </div>
-              </Form>
-            )}
-          </Formik>
-        )
-      }
-    </section>
+    <SettingsRow label={t('settings.name')} value={`${firstName} ${lastName}`} editing={editing} onEdit={() => setEditing(true)}>
+      <Formik initialValues={{ firstName, lastName }} onSubmit={values => onSubmit(values, setEditing)} onReset={() => setEditing(false)}>
+        <Form noValidate className="flex flex-col gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <TextField name="firstName" label={t('user.firstName')} autoComplete="given-name" />
+            <TextField name="lastName" label={t('user.lastName')} autoComplete="family-name" />
+          </div>
+          <SettingsActions />
+        </Form>
+      </Formik>
+    </SettingsRow>
   );
 };
 

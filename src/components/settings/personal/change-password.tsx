@@ -1,23 +1,19 @@
 import { useState } from 'react';
-import useI18n from 'i18n/use-i18n';
 import { Formik, Form, type FormikErrors } from 'formik';
+import useI18n from 'i18n/use-i18n';
+import { format } from 'utils/date';
 import TextField from 'components/general/fields/text-field';
-import Button from '@mui/material/Button';
-import LinkButton from 'components/general/button/link-button';
-import settingsStyles from 'components/settings/personal/settings-components.module.scss';
-import styles from 'components/settings/personal/change-password.module.scss';
+import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
 export type PasswordValues = { passwordOld: string; passwordNew: string; passwordRepeat: string };
 
 function validate(values: PasswordValues) {
   const errors: FormikErrors<PasswordValues> = {};
-  if (!values.passwordOld) errors.passwordOld = 'Enter old password!';
-  if (!values.passwordNew) errors.passwordNew = 'Enter new password!';
-  else if (values.passwordNew.length < 8) errors.passwordNew = 'Password should be at least 8 characters';
-  if (!values.passwordRepeat) errors.passwordRepeat = 'Enter new password again!';
-  if (values.passwordNew && values.passwordRepeat && values.passwordNew !== values.passwordRepeat) {
-    errors.passwordRepeat = 'Passwords do not match';
-  }
+  if (!values.passwordOld) errors.passwordOld = 'settings.change.password.old.required';
+  if (!values.passwordNew) errors.passwordNew = 'settings.change.password.new.required';
+  else if (values.passwordNew.length < 8) errors.passwordNew = 'settings.change.password.new.length';
+  if (!values.passwordRepeat) errors.passwordRepeat = 'settings.change.password.repeat.required';
+  else if (values.passwordNew !== values.passwordRepeat) errors.passwordRepeat = 'settings.change.password.repeat.match';
   return errors;
 }
 
@@ -26,72 +22,30 @@ type Props = {
   onSubmit: (values: PasswordValues, setEditing: (editing: boolean) => void) => void;
 };
 
-const ChangePassword = ({ lastChanged = '', onSubmit }: Props) => {
+const ChangePassword = ({ lastChanged, onSubmit }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
-    <section className={`${settingsStyles.settingsSection} ${editing ? settingsStyles.isEditing : ''}`}>
-      <label className={settingsStyles.settingsLabel}>{t('settings.change.password')}</label>
-      {
-        !editing && (
-          <>
-            <span>{`${t('settings.change.password.last')}: ${lastChanged}`}</span>
-            <div className={settingsStyles.settingsEdit}>
-              <LinkButton
-                type="button"
-                onClick={() => setEditing(true)}
-              >
-                Edit
-              </LinkButton>
-            </div>
-          </>
-        )
-      }
-      {
-        editing && (
-          <Formik
-            initialValues={{
-              passwordOld: '',
-              passwordNew: '',
-              passwordRepeat: '',
-            }}
-            validate={validate}
-            onSubmit={values => onSubmit(values, setEditing)}
-            onReset={() => setEditing(false)}
-          >
-            {() => (
-              <Form>
-                <TextField
-                  type="password"
-                  name="passwordOld"
-                  label={t('settings.change.password.old')}
-                  placeholder={t('settings.change.password.old')}
-                  className={styles.passwordField}
-                />
-                <TextField
-                  type="password"
-                  name="passwordNew"
-                  label={t('settings.change.password.new')}
-                  placeholder={t('settings.change.password.new')}
-                  className={styles.passwordField}
-                />
-                <TextField
-                  type="password"
-                  name="passwordRepeat"
-                  label={t('settings.change.password.repeat')}
-                  placeholder={t('settings.change.password.repeat')}
-                  className={styles.passwordField}
-                />
-                <div className={settingsStyles.settingsButtons}>
-                  <Button type="submit">Save</Button>
-                  <Button type="reset" color="error">Cancel</Button>
-                </div>
-              </Form>
-            )}
-          </Formik>
-        )
-      }
-    </section>
+    <SettingsRow
+      label={t('settings.change.password')}
+      value={lastChanged ? t('settings.change.password.last', { date: format(new Date(lastChanged), 'd MMM yyyy') }) : '••••••••'}
+      editing={editing}
+      onEdit={() => setEditing(true)}
+    >
+      <Formik
+        initialValues={{ passwordOld: '', passwordNew: '', passwordRepeat: '' }}
+        validate={validate}
+        onSubmit={values => onSubmit(values, setEditing)}
+        onReset={() => setEditing(false)}
+      >
+        <Form noValidate className="flex flex-col gap-4">
+          <TextField type="password" name="passwordOld" label={t('settings.change.password.old')} autoComplete="current-password" />
+          <TextField type="password" name="passwordNew" label={t('settings.change.password.new')} autoComplete="new-password" />
+          <TextField type="password" name="passwordRepeat" label={t('settings.change.password.repeat')} autoComplete="new-password" />
+          <SettingsActions />
+        </Form>
+      </Formik>
+    </SettingsRow>
   );
 };
 

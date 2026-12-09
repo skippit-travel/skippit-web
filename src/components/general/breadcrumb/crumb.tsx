@@ -1,7 +1,5 @@
 import useSWR from 'swr';
 import Link from 'next/link';
-import Typography from '@mui/material/Typography';
-import styles from 'components/general/breadcrumb/crumb.module.scss';
 
 type Props = {
   label: string;
@@ -16,10 +14,10 @@ function Crumb({ label: defaultLabel, href: defaultHref, isLast, hrefGenerator, 
   const { data: href = defaultHref } = useSWR(hrefGenerator ? ['crumb-href', defaultHref] : null, hrefGenerator ?? null);
 
   if (isLast) {
-    return <Typography className={styles.current}>{label}</Typography>;
+    return <span aria-current="page" className="font-medium text-ink">{label}</span>;
   }
   return (
-    <Link href={href} className={styles.link}>
+    <Link href={href} className="text-muted no-underline hover:text-ink">
       {label}
     </Link>
   );
