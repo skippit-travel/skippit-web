@@ -1,7 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 to 7 (foundation, app shell, auth, search and listings, bookings and
-payments, messaging, settings) are merged; layer 8 (business) is in review.
+Status: in progress. Layers 1 to 8 (foundation, app shell, auth, search and listings, bookings and
+payments, messaging, settings, business) are merged; layer 9 (admin) is in review.
 
 ## Objective
 
@@ -145,5 +145,21 @@ screen it touches is checked in the running app at desktop and phone widths.
      and SCSS. They move in layer 9 with the admin screens.
 9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users, plus the legal pages
    and the public newsletter pages.
+   - `DataTable` is built on TanStack Table and keeps the DataGrid features we used: a search box,
+     sorting by column and pages of 15 rows. `CrudTable` adds and edits a row in a dialog with the
+     shared Formik fields, then saves it at once: the extra "save this record?" step is gone.
+     Deleting asks first, as before.
+   - Admin pages share a sidebar (a scrolling row on phones) and the page title.
+   - The email template editor has one tab per language (Radix Tabs) and marks tabs with errors.
+   - Deleting availabilities and email templates now asks for confirmation.
+   - The legal pages share one article layout; the public newsletter pages reuse the auth layout.
+   - Fixed on the way: the newsletter sign-up pages always failed (they sent `accountTypes`, the
+     backend expects `crewTypes`), "New template" ignored the chosen event, a template saved
+     with an empty body showed no error, the admin areas page could not show disabled area
+     groups, and a select with an unknown value showed its first option instead of the
+     placeholder.
 10. Cleanup: remove MUI, MUI X, Emotion, Sass, the SCSS files and the Roboto font, turn on
     Preflight, and update the agent guide.
+    - Still on MUI or SCSS after layer 9: the notification close button, the loading spinner, the
+      not-found page (its image overflows phones), `global.scss`, the MUI theme in `_app.tsx`, and
+      the unused date-range, price-range, price and numeric-format inputs, which can be deleted.

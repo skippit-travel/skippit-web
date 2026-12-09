@@ -1,7 +1,7 @@
 type NewsletterDef = {
   id: number;
   email: string;
-  accountTypes: string[];
+  crewTypes: string[];
   type: string;
   insertedAt: string;
 };

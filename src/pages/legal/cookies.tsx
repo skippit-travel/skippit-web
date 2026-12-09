@@ -1,16 +1,14 @@
 import useI18n from 'i18n/use-i18n';
-import LayoutDefault from 'components/layout/layout-default';
-import Typography from '@mui/material/Typography';
+import LegalPage from 'components/legal/legal-page';
 
-const TermsPage = () => {
+const CookiesPage = () => {
   const { t } = useI18n();
   return (
-    <LayoutDefault title="Cookie Policy">
-      <Typography variant="h3">Cookie Policy</Typography>
+    <LegalPage title="Cookie Policy">
       <p>{t('legal.cookies.p1')}</p>
       <p>{t('legal.cookies.p2')}</p>
-    </LayoutDefault>
+    </LegalPage>
   );
-}
+};
 
-export default TermsPage;
+export default CookiesPage;

@@ -1,10 +1,12 @@
 import { useRouter } from 'next/router';
+import useI18n from 'i18n/use-i18n';
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import useSWR from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import LayoutCms from 'components/layout/cms/layout-cms';
+import { useNotification } from 'components/general/notification';
 import { useState } from 'react';
 import EmailTemplateTest from 'components/cms/email/email-template-test';
 import {
@@ -34,6 +36,8 @@ function transformToFormFormat(test: EmailTemplateTestDef) {
 type TemplateWithTest = EmailTemplateFormDef & { test?: EmailTemplateTestDef };
 
 const EmailTemplateTestWrapper = () => {
+  const { t } = useI18n();
+  const { enqueueNotification } = useNotification();
   const router = useRouter();
   const { id } = router.query;
   const [locale, setLocale] = useState<string>();
@@ -44,21 +48,23 @@ const EmailTemplateTestWrapper = () => {
     if (config.context === 'save') {
       await api.put(`${paths.adminEmailTemplatesTest}/${id}`, transformValues(values));
       await mutate();
+      enqueueNotification(t('admin.email.test.saved'), { variant: 'success' });
     }
     if (config.context === 'send') {
       await api.post(`${paths.adminEmailTemplatesTest}/${id}`, transformValues(values));
+      enqueueNotification(t('admin.email.test.sent'), { variant: 'success' });
     }
   };
 
-  if (!template) return null;
+  if (!template || typeof id !== 'string') return null;
   const templateLocales = Object.keys(template.translations ?? {});
   const title = template.translations?.[locale ?? template.test?.locale ?? templateLocales[0]]?.subject;
   const locales = templateLocales.map(locale => ({ label: locale, value: locale }));
   const test = { ...EmptyTemplateTest, ...(template.test && transformToFormFormat(template.test)), locale: templateLocales[0] };
 
   return (
-    <LayoutCms>
-      <EmailTemplateTest title={title} locales={locales} initialValues={test} onSubmit={onSubmit} onLocaleChange={setLocale} />
+    <LayoutCms title={t('admin.email.test.title', { event: template.event })}>
+      <EmailTemplateTest title={title} templateId={id} locales={locales} initialValues={test} onSubmit={onSubmit} onLocaleChange={setLocale} />
     </LayoutCms>
   );
 };

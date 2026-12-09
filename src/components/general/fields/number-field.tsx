@@ -1,12 +1,33 @@
-import { ComponentProps } from 'react';
-import NumberInput from 'components/general/inputs/number-input';
+import { useId } from 'react';
 import useFormField from 'components/general/fields/use-form-field';
+import FieldFrame from 'components/general/inputs/field-frame';
+import { controlClass } from 'components/general/inputs/control-class';
 
-type Props = Omit<ComponentProps<typeof NumberInput>, 'name' | 'value' | 'error'> & { name: string };
+type Props = {
+  name: string;
+  label?: string;
+  placeholder?: string;
+  required?: boolean;
+  className?: string;
+};
 
-const NumberField = ({ name, ...props }: Props) => {
+const NumberField = ({ name, label, required, className, ...props }: Props) => {
   const { field, error } = useFormField<number | ''>(name);
-  return <NumberInput {...field} {...props} error={Boolean(error)} helperText={error} />;
+  const errorId = useId();
+  return (
+    <FieldFrame label={label} required={required} error={error} errorId={errorId} className={className}>
+      <input
+        {...field}
+        {...props}
+        type="number"
+        value={field.value ?? ''}
+        required={required}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className={`${controlClass(Boolean(error))} h-12`}
+      />
+    </FieldFrame>
+  );
 };
 
 export default NumberField;
