@@ -1,17 +1,12 @@
-import Image from 'next/image';
 import { useState } from 'react';
+import { Award } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
-import { useDropzone } from 'react-dropzone';
-import Button from '@mui/material/Button';
-import Modal from 'components/layout/modal/modal';
-import DialogTitle from '@mui/material/DialogTitle';
-import DialogContent from '@mui/material/DialogContent';
+import Modal, { ModalActions } from 'components/layout/modal/modal';
 import SelectInput from 'components/general/inputs/select-input';
-import TextInput from 'components/general/inputs/text-input';
-import ClassOutlinedIcon from '@mui/icons-material/ClassOutlined';
-import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+import ImageDropField from 'components/general/photo/image-drop-field';
+import { controlClass } from 'components/general/inputs/control-class';
+import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 import type QualificationDef from 'utils/shapes/commons/qualification-def';
-import styles from 'components/business/profile/qualifications/add-qualification-modal.module.scss';
 
 export type NewQualification = { file: File; qualification?: number; other?: string };
 
@@ -23,93 +18,60 @@ type Props = {
   close: () => void;
 };
 
+const OTHER = 'other';
+
 const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualification, close }: Props) => {
   const { t } = useI18n();
-  const [qualification, setQualification] = useState<number | 'other' | ''>('');
+  const [qualification, setQualification] = useState<number | typeof OTHER | ''>('');
   const [other, setOther] = useState('');
   const [photo, setPhoto] = useState<File>();
-  const [blobUrl, setBlobUrl] = useState<string>();
-  const optionsLocal = [...options.map(option => ({ value: option.id, label: option.title })), { value: 'other', label: 'Other' }];
-
-  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
-    noClick: true,
-    accept: {
-      'image/jpeg': ['.jpg', '.jpeg'],
-      'image/pjpeg': ['.pjpeg'],
-      'image/png': ['.png'],
-    },
-    onDrop: acceptedFiles => {
-      setPhoto(acceptedFiles[0]);
-      setBlobUrl(URL.createObjectURL(acceptedFiles[0]));
-    },
-  });
+  const selectOptions = [
+    ...options.map(option => ({ value: option.id, label: option.title })),
+    { value: OTHER, label: t('listing.crew.licence.other') },
+  ];
+  const isValid = Boolean(photo) && (typeof qualification === 'number' || (qualification === OTHER && other.trim() !== ''));
 
   return (
-    <Modal open={isOpen} onClose={close}>
-      <DialogTitle>{t(`listing.crew.licence.${translationCode}.modal.title`)}</DialogTitle>
-      <DialogContent className={styles.container}>
-        <div className={styles.selectField}>
-          <SelectInput
-            name="qualification"
-            label={t(`listing.crew.licence.${translationCode}.modal.select`)}
-            options={optionsLocal}
-            value={qualification}
-            onChange={event => {
-              const { value } = event.target;
-              if (typeof value === 'number' || value === 'other') setQualification(value);
-            }}
-          />
-        </div>
-        {qualification === 'other' && (
-          <TextInput
-            name="other"
-            placeholder={t(`listing.crew.licence.${translationCode}.other`)}
-            label={t(`listing.crew.licence.${translationCode}.other`)}
-            variant="outlined"
-            value={other}
-            onChange={e => setOther(e.target.value)}
-            className={styles.textInput}
-          />
+    <Modal open={isOpen} onClose={close} title={t(`listing.crew.licence.${translationCode}.modal.title`)}>
+      <form
+        noValidate
+        className="flex flex-col gap-5"
+        onSubmit={event => {
+          event.preventDefault();
+          if (!photo || !isValid) return;
+          onAddQualification({
+            file: photo,
+            qualification: typeof qualification === 'number' ? qualification : undefined,
+            other: qualification === OTHER ? other : undefined,
+          });
+          close();
+        }}
+      >
+        <SelectInput
+          name="qualification"
+          label={t(`listing.crew.licence.${translationCode}.modal.select`)}
+          placeholder={t('listing.crew.licence.select')}
+          options={selectOptions}
+          value={qualification}
+          onChange={value => setQualification(value === OTHER ? OTHER : Number(value))}
+        />
+        {qualification === OTHER && (
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-ink">{t(`listing.crew.licence.${translationCode}.other`)}</span>
+            <input name="other" value={other} onChange={event => setOther(event.target.value)} className={`${controlClass()} h-12`} />
+          </label>
         )}
-        <div {...getRootProps()} className={`${styles.uploadContainer} ${isDragActive ? styles.isDragActive : ''}`}>
-          <input {...getInputProps()} />
-          {blobUrl && <Image src={blobUrl} alt="qualification" width={50} height={50} className={styles.uploadImage} />}
-          {!blobUrl && <ClassOutlinedIcon fontSize="large" />}
-          <div className={styles.uploadDescription}>
-            <span className={styles.uploadDescriptionTitle}>{t(`listing.crew.licence.${translationCode}.modal.upload.description`)}</span>
-            <span className={styles.uploadDescriptionExtensions}>
-              {t(`listing.crew.licence.${translationCode}.modal.upload.extensions`)}
-            </span>
-          </div>
-          <button onClick={open} className={styles.uploadButton}>
-            <FileUploadOutlinedIcon fontSize="small" />
-            Upload
-          </button>
-        </div>
-        <div className={styles.buttons}>
-          <Button type="button" color="secondary" onClick={close} className={styles.cancel}>
-            Cancel
-          </Button>
-          <Button
-            type="button"
-            color="primary"
-            variant="contained"
-            disabled={!qualification || !photo}
-            onClick={() => {
-              if (!photo) return;
-              onAddQualification({
-                file: photo,
-                qualification: typeof qualification === 'number' ? qualification : undefined,
-                other: qualification === 'other' ? other : undefined,
-              });
-              close();
-            }}
-            className={styles.submit}
-          >
-            OK
-          </Button>
-        </div>
-      </DialogContent>
+        <ImageDropField
+          title={t(`listing.crew.licence.${translationCode}.modal.upload.description`)}
+          hint={t(`listing.crew.licence.${translationCode}.modal.upload.extensions`)}
+          icon={Award}
+          onDrop={setPhoto}
+        />
+        <ModalActions>
+          <button type="button" onClick={close} className={secondaryButtonClass}>{t('settings.cancel')}</button>
+          <button type="submit" disabled={!isValid} className={primaryButtonClass}>{t('listing.crew.licence.add')}</button>
+        </ModalActions>
+      </form>
     </Modal>
   );
 };

@@ -12,6 +12,8 @@ import MessageStatus from 'utils/vars/messaging/message-status';
 // eslint-disable-next-line import/no-anonymous-default-export
 export default {
   'options.all': 'All',
+  'options.search': 'Search',
+  'options.empty': 'No matches',
   [AccountType.SKIPPER]: 'Skipper',
   [AccountType.DECKHAND]: 'Deckhand',
   [AccountType.HOSTESS]: 'Host/Hostess',
@@ -234,6 +236,7 @@ export default {
 
   'ConfirmModal.confirm': 'Confirm',
   'ConfirmModal.cancel': 'Cancel',
+  'modal.close': 'Close',
 
   'validation.error.email.invalid': 'Email does not have proper format',
   'validation.error.email.null': 'Email is missing',
@@ -246,6 +249,7 @@ export default {
   'general.not.found': 'Not Found',
   'UploadGallery.add': 'Add Photo',
   'UploadGallery.alt': 'Gallery %{index}',
+  'UploadGallery.delete': 'Delete photo %{index}',
   'Pagination.more': 'Show more',
 
   'SignUpModal.title': 'Join Skippit',
@@ -388,6 +392,7 @@ export default {
   'BusinessBookingsItemMenu.reject': 'Reject',
 
   'business.listings.title': 'Listings',
+  'business.listings.empty': 'No listings yet.',
   [`useCrewListings.${Status.ACTIVE}.message`]: 'Are you sure you want to make this listing online?',
   [`useCrewListings.${Status.HIDDEN}.message`]: 'Are you sure you want to hide this listing?',
   'useCrewListings.delete.message': 'Are you sure you want to delete this listing?',
@@ -406,6 +411,8 @@ export default {
   'listing.crew.title.STEP_2': 'Listing | Profile',
   'listing.crew.title.STEP_3': 'Listing | Licence',
   'listing.crew.title.STEP_4': 'Listing | Company Details',
+  'listing.crew.steps': 'Listing steps',
+  'listing.crew.step.error': 'This step has errors',
   'listing.crew.aside.personal': 'Personal Details',
   'listing.crew.aside.profile': 'Profile',
   'listing.crew.aside.licence': 'Licence',
@@ -419,6 +426,7 @@ export default {
   'listing.crew.STEP_1.lastName.null': 'Last name is required',
   'listing.crew.personal.displayName': 'Display name on public profile:',
   'listing.crew.personal.dob.title': 'Date of birth',
+  'listing.crew.personal.dob.select': 'Select your date of birth',
   'listing.crew.personal.dob.description': 'Fill out your date of birth. You should be above 18 years old to be part of Skippit.',
   'listing.crew.STEP_1.birthday.null': 'Date of birth is required',
   'listing.crew.STEP_1.birthday.not.adult': 'You should be at least 18 years old',
@@ -450,7 +458,10 @@ export default {
   'listing.crew.profile.working-area.description':
     'Select the areas that you are willing to start your trips. This will help customers find you as they will select specific islands to start their adventure.',
   'listing.crew.profile.working-area.select': 'Select working areas',
-  'listing.crew.STEP_2.regions.null': 'Working areas is required',
+  'listing.crew.profile.regions.title': 'Regions',
+  'listing.crew.profile.regions.description': 'Choose the regions you can travel to. Guests see them on your profile.',
+  'listing.crew.profile.regions.select': 'Select regions',
+  'listing.crew.STEP_2.regions.null': 'Choose at least one region',
   'listing.crew.STEP_2.areaGroups.null': 'Working areas is required',
   'listing.crew.profile.tags.title': 'What do you like to do?',
   'listing.crew.profile.tags.description':
@@ -469,10 +480,14 @@ export default {
   'listing.crew.licence.photos.title': 'Licence photos',
   'listing.crew.licence.photos.description':
     'Upload a picture of all the qualifications you have selected above or at least one that proves you can navigate the types of yachts you selected previously. This will help us verify your selections.',
-  'listing.crew.licence.add-licence': 'Add Licence',
+  'listing.crew.licence.add-licence': 'Add licence',
+  'listing.crew.licence.add': 'Add',
+  'listing.crew.licence.select': 'Choose one',
+  'listing.crew.licence.other': 'Other',
+  'listing.crew.licence.remove': 'Remove %{name}',
   'listing.crew.licence.add-licence-form.select': 'Licence',
   'listing.crew.licence.add-licence-form.other': 'Custom licence title',
-  'listing.crew.licence.add-qualification': 'Add Qualification',
+  'listing.crew.licence.add-qualification': 'Add qualification',
   'listing.crew.licence.add-qualification.field': 'Qualification',
   'listing.crew.licence.licence.modal.title': 'Add a Licence',
   'listing.crew.licence.licence.modal.select': 'Licence',
@@ -485,10 +500,11 @@ export default {
   'listing.crew.licence.qualification.modal.upload.description': 'Upload a photo of your qualification',
   'listing.crew.licence.qualification.modal.upload.extensions': 'JPG or PNG',
 
-  'listing.crew.company': 'Select company',
+  'listing.crew.company': 'Company',
+  'listing.crew.company.select': 'Select a company',
   'listing.crew.company.or': 'or',
   'listing.crew.company.new.button': 'Add new company',
-  'listing.crew.company.new.title': 'Adding new company',
+  'listing.crew.company.new.title': 'New company',
   'listing.crew.company.name.title': 'Company Name',
   'listing.crew.company.name.description':
     'Please enter in registered name the official name of the company. In the brand name enter how you would like the name to be displayed on the website',
@@ -496,6 +512,7 @@ export default {
   'listing.crew.company.brandName': 'Brand name',
   'listing.crew.company.location.title': 'Location details',
   'listing.crew.company.country': 'Country',
+  'listing.crew.company.country.select': 'Select a country',
   'listing.crew.company.city': 'City',
   'listing.crew.company.state': 'State',
   'listing.crew.company.zip': 'Zip code',
@@ -503,7 +520,7 @@ export default {
   'listing.crew.company.address2': 'Secondary address',
   'listing.crew.company.contact.title': 'Contact details',
   'listing.crew.company.phone.title': 'Phone',
-  'listing.crew.company.phone': 'Phone *',
+  'listing.crew.company.phone': 'Phone',
   'listing.crew.company.email': 'Email',
   'listing.crew.company.website': 'Website',
   'listing.crew.company.vat.title': 'VAT',
@@ -527,7 +544,7 @@ export default {
   'listing.crew.STEP_4.company.vatNumber.null': 'Vat number is required',
   'listing.crew.STEP_4.company.directorName.null': 'Director name is required',
 
-  'CrewListingCompanyPreview.title': 'Preview company details (%{company})',
+  'CrewListingCompanyPreview.title': 'Company details',
   'CrewListingCompanyPreview.registeredName': 'Registered name',
   'CrewListingCompanyPreview.brandName': 'Brand name',
   'CrewListingCompanyPreview.country': 'Country',
@@ -542,11 +559,15 @@ export default {
   'CrewListingCompanyPreview.directorName': 'Director name',
 
   'listing.crew.identity.card.title': 'Upload Identity Card image',
-  'listing.crew.identity.card.front': 'Upload an image of the front of your identity card',
-  'listing.crew.identity.card.back': 'Upload an image of the back of your identity card',
+  'listing.crew.identity.card.front': 'Front of your identity card',
+  'listing.crew.identity.card.back': 'Back of your identity card',
   'listing.crew.identity.card.front.required': 'Front image of identity card is required',
   'listing.crew.identity.card.back.required': 'Back image of identity card is required',
   'listing.crew.identity.card.extensions': 'JPG or PNG',
+  'listing.crew.identity.card.description': 'We need both sides of your identity card to confirm who you are.',
+  'listing.crew.identity.card.submit': 'Submit',
+  'ImageDropField.upload': 'Upload',
+  'ImageDropField.replace': 'Replace',
 
   'business.listing.profile.licence.type.title': 'Licence Type',
   'business.listing.profile.licence.type.description':
@@ -566,7 +587,7 @@ export default {
   'business.listing.profile.basics.bio.description':
     'This summary will be part of your profile and will help attract customers. We believe that a short and genuine description of yourself will encourage customers to click your profile and hire you.',
   'business.listing.profile.basics.bio.placeholder':
-    "Example: Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.",
+    'Example: I have skippered in the Cyclades for ten years and know the quiet bays the crowds miss. I speak Greek and English, and I love cooking fresh fish on board.',
   'business.listing.profile.basics.phone.title': 'Phone number',
   'business.listing.profile.basics.phone.description':
     'Fill out a valid phone number in case we need to contact you in the future. This will be kept private and will not be posted on your profile.',
@@ -589,6 +610,7 @@ export default {
   'business.listing.profile.photos.description':
     'It is important to have a nice gallery to show guests what is like traveling with you.  upload at least 3 pictures with the highest quality possible.',
   'business.listing.profile.back': 'Back',
+  'business.listing.profile.cancel': 'Cancel',
   'business.listing.profile.save.exit': 'Save & Exit',
   'business.listing.profile.next': 'Next',
   'business.listing.profile.submit': 'Submit for Review',
@@ -617,7 +639,7 @@ export default {
     'If you want to edit your qualifications, please contact us at <a href="mailto:support@skippit.com">support@skippit.com</a>',
   'business.listing.profile.edit.phone': 'Phone',
   'business.listing.profile.edit.birth': 'Date of Birth',
-  'ListingAvailabilityPage.title': 'Setup Availability',
+  'ListingAvailabilityPage.title': 'Availability',
   'business.listing.profile.availability.minDays': 'Minimum days',
   'business.listing.profile.availability.minDays.description':
     'Minimum days is the minimum length (in days) for the bookings you are interested. i.e if you put 3days then you will only be available for bookings that are 3days or more',
@@ -633,16 +655,18 @@ export default {
   'business.account.book.config.form.add': 'Add pricing period',
   'Availability.options.save.success': 'Availability options saved successfully!',
   'AvailabilityCalendar.today': 'Today',
+  'AvailabilityCalendar.hint': 'Click a start day and an end day to set a daily price, or set it for the whole month or season.',
+  'AvailabilityCalendar.previous': 'Previous month',
+  'AvailabilityCalendar.next': 'Next month',
   'AvailabilityCalendar.select.month': 'Select month',
   'AvailabilityCalendar.select.season': 'Select season',
   'AvailabilityCalendar.clear': 'Clear calendar',
   'AvailabilityCalendar.confirm.message': 'This will delete all dates. Are you sure?',
-  'Month.initial': 'Initial: ',
-  'Month.discount': 'Discount: ',
-  'Month.final': 'Final: ',
+  'Month.final': 'Final price',
   'CostModal.title': 'Daily price',
   'CostModal.amount': 'Amount',
   'CostModal.discount': 'Discount',
+  'CostModal.description': 'The price per day for the dates you selected.',
   'CostModal.done': 'Done',
   'CostModal.cancel': 'Cancel',
 
@@ -656,6 +680,7 @@ export default {
   'settings.title': 'Settings',
   'settings.edit': 'Edit',
   'settings.save': 'Save',
+  'settings.done': 'Done',
   'settings.cancel': 'Cancel',
   'settings.delete': 'Delete %{name}',
   'settings.profile.photo.title': 'Profile Photo',

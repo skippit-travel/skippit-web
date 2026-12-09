@@ -1,12 +1,10 @@
 import useI18n from 'i18n/use-i18n';
-import Button from '@mui/material/Button';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { format, addMonths } from 'utils/date';
 import Month from 'components/general/availability/calendar/month';
 import CostModal from 'components/general/availability/calendar/cost-modal';
-import NavigateBeforeIcon from '@mui/icons-material/NavigateBefore';
-import NavigateNextIcon from '@mui/icons-material/NavigateNext';
 import useAvailabilityCalendar from 'hooks/availability/use-availability-calendar';
-import styles from 'components/general/availability/calendar/availability-calendar.module.scss';
+import { secondaryButtonClass } from 'components/general/button/button-class';
 
 type Props = {
   data: {
@@ -19,6 +17,9 @@ type Props = {
   onClear: () => void;
 };
 
+const navButtonClass =
+  'flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-tint';
+
 const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
   const { t } = useI18n();
   const {
@@ -29,57 +30,59 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
     hoverDate,
     isCostOpen,
     setCurrentMonth,
-
     isHoverMode,
     isInRange,
     isSelected,
-
     handleDateHover,
     handleSelectMonth,
     handleSelectSeason,
     handleClearCalendar,
     handleCostClose,
     handleCostSubmit,
-
     onDateClick,
   } = useAvailabilityCalendar(onSubmit, onClear);
 
   return (
-    <div>
-      <header className={styles.header}>
-        <div className={styles.navigation}>
-          <button onClick={() => setCurrentMonth(state => addMonths(state, -1))} className={styles.navigationButton}>
-            <NavigateBeforeIcon />
+    <div className="flex flex-col gap-5 font-sans">
+      <p className="m-0 text-[15px] text-muted">{t('AvailabilityCalendar.hint')}</p>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          <button type="button" aria-label={t('AvailabilityCalendar.previous')} onClick={() => setCurrentMonth(state => addMonths(state, -1))} className={navButtonClass}>
+            <ChevronLeft className="size-4" aria-hidden />
           </button>
-          <span className={styles.navigationMonth}>{format(currentMonth, 'MMMM yyyy')}</span>
-          <button onClick={() => setCurrentMonth(state => addMonths(state, 1))} className={styles.navigationButton}>
-            <NavigateNextIcon />
+          <button type="button" aria-label={t('AvailabilityCalendar.next')} onClick={() => setCurrentMonth(state => addMonths(state, 1))} className={navButtonClass}>
+            <ChevronRight className="size-4" aria-hidden />
           </button>
-          <Button onClick={() => setCurrentMonth(new Date())}>{t('AvailabilityCalendar.today')}</Button>
+          <h2 className="m-0 ml-2 min-w-40 font-display text-xl font-semibold tracking-tight text-ink">{format(currentMonth, 'MMMM yyyy')}</h2>
+          <button
+            type="button"
+            onClick={() => setCurrentMonth(new Date())}
+            className="cursor-pointer border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline"
+          >
+            {t('AvailabilityCalendar.today')}
+          </button>
         </div>
-        <div className={styles.actions}>
-          <Button onClick={handleSelectMonth}>{t('AvailabilityCalendar.select.month')}</Button>
-          <Button onClick={handleSelectSeason}>{t('AvailabilityCalendar.select.season')}</Button>
-          <Button color="error" onClick={handleClearCalendar}>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={handleSelectMonth} className={secondaryButtonClass}>{t('AvailabilityCalendar.select.month')}</button>
+          <button type="button" onClick={handleSelectSeason} className={secondaryButtonClass}>{t('AvailabilityCalendar.select.season')}</button>
+          <button type="button" onClick={handleClearCalendar} className="inline-flex h-11 cursor-pointer items-center rounded-control border border-line bg-white px-5 font-sans text-[15px] font-semibold text-danger hover:bg-danger-tint">
             {t('AvailabilityCalendar.clear')}
-          </Button>
+          </button>
         </div>
-      </header>
-      <div className={styles.monthContainer}>
-        <Month
-          contentRef={hoverRef}
-          month={currentMonth}
-          hoverDate={hoverDate}
-          startDate={startDate}
-          endDate={endDate}
-          availabilityDates={data}
-          isHoverMode={isHoverMode}
-          isInRange={isInRange}
-          isSelected={isSelected}
-          onDateClick={onDateClick}
-          handleDateHover={handleDateHover}
-        />
       </div>
+      <Month
+        contentRef={hoverRef}
+        month={currentMonth}
+        hoverDate={hoverDate}
+        startDate={startDate}
+        endDate={endDate}
+        availabilityDates={data}
+        isHoverMode={isHoverMode}
+        isInRange={isInRange}
+        isSelected={isSelected}
+        onDateClick={onDateClick}
+        handleDateHover={handleDateHover}
+      />
       <CostModal isOpen={isCostOpen} handleClose={handleCostClose} handleSubmit={handleCostSubmit} />
     </div>
   );

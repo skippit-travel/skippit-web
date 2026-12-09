@@ -105,13 +105,12 @@ export default function useCrewListing(id: number | undefined) {
   };
 
   const onUploadIdentityCard = async (values: IdentityCardValues) => {
-    if (!id || !values.front || !values.back) return;
-
     const _identityCardErrors = validateIdentityCard(values);
     if (Object.keys(_identityCardErrors).length) {
       setIdentityCardErrors(_identityCardErrors);
       return;
     }
+    if (!id || !values.front || !values.back) return;
 
     const config = {
       headers: {

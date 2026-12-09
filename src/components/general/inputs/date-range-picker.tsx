@@ -19,7 +19,7 @@ type Props = {
   onCloseAutoFocus?: (event: Event) => void;
 };
 
-const dayPickerClassNames = {
+export const dayPickerClassNames = {
   root: 'relative font-sans text-body',
   months: 'flex gap-8',
   month: 'flex flex-col gap-3 [&:nth-child(3)]:hidden md:[&:nth-child(3)]:flex',

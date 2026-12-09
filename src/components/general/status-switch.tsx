@@ -1,60 +1,30 @@
 import useI18n from 'i18n/use-i18n';
-import Stack from '@mui/material/Stack';
-import Switch from '@mui/material/Switch';
 import Status from 'utils/vars/commons/status';
-import Typography from '@mui/material/Typography';
-import type { SwitchProps } from '@mui/material/Switch';
-import styles from 'components/general/status-switch.module.scss';
 
-type Props = Omit<SwitchProps, 'onChange'> & { status?: Status; onChange: (status: Status) => void; className?: string };
+type Props = { status?: Status; onChange: (status: Status) => void };
 
-const StatusSwitch = ({ status = Status.DRAFT, onChange, className = '', ...props }: Props) => {
+const StatusSwitch = ({ status = Status.DRAFT, onChange }: Props) => {
   const { t } = useI18n();
+  const label = t(`StatusSwitch.${status}`);
+  if (status === Status.DRAFT || status === Status.PENDING) {
+    return <span className="rounded-full bg-tint-strong px-2.5 py-0.5 text-xs font-semibold text-ink">{label}</span>;
+  }
+  if (status !== Status.ACTIVE && status !== Status.HIDDEN) return null;
+  const isActive = status === Status.ACTIVE;
   return (
-    <div className={className}>
-      {
-        status === Status.DRAFT && (
-          <div className={styles.draft}>
-            <span className={styles.dot}></span>
-            <Typography component="span" className={styles.label}>{t(`StatusSwitch.${Status.DRAFT}`)}</Typography>
-          </div>
-        )
-      }
-      {
-        status === Status.PENDING && (
-          <div className={styles.draft}>
-            <span className={styles.dot}></span>
-            <Typography component="span" className={styles.label}>{t(`StatusSwitch.${Status.PENDING}`)}</Typography>
-          </div>
-        )
-      }
-      {
-        (status === Status.ACTIVE || status === Status.HIDDEN) && (
-          <Stack direction="row" spacing={1} alignItems="center">
-            {
-              status === Status.ACTIVE && (
-                <Typography>{t(`StatusSwitch.${Status.ACTIVE}`)}</Typography>
-              )
-            }
-            {
-              status === Status.HIDDEN && (
-                <Typography>{t(`StatusSwitch.${Status.HIDDEN}`)}</Typography>
-              )
-            }
-            <Switch
-              focusVisibleClassName=".Mui-focusVisible"
-              disableRipple
-              className={styles.switch}
-              onChange={() => onChange(status === Status.ACTIVE ? Status.HIDDEN : Status.ACTIVE)}
-              checked={status === Status.ACTIVE}
-              {...props}
-            />
-          </Stack>
-        )
-      }
-    </div>
+    <label className="inline-flex cursor-pointer items-center gap-2.5 font-sans text-sm font-medium text-ink">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={isActive}
+        onClick={() => onChange(isActive ? Status.HIDDEN : Status.ACTIVE)}
+        className={`relative h-6 w-11 shrink-0 cursor-pointer rounded-full border-0 p-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${isActive ? 'bg-primary' : 'bg-line'}`}
+      >
+        <span className={`absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow-raised transition-transform ${isActive ? 'translate-x-5' : ''}`} />
+      </button>
+      {label}
+    </label>
   );
 };
-
 
 export default StatusSwitch;

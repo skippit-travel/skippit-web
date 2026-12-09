@@ -47,15 +47,17 @@ const ListingAvailabilityPage = () => {
 
   return (
     <LayoutDefault isBusinessView>
-      <Breadcrumb
-        homeCrumb={DashboardHomeCrumb}
-        hideCrumbs={['business', 'skippers']}
-        getHrefGenerator={getAvailabilityHrefGenerator}
-        getTextGenerator={getAvailabilityTextGenerator}
-        getDefaultTextGenerator={getAvailabilityDefaultTextGenerator}
-      />
-      <LayoutTitle title={t('ListingAvailabilityPage.title')} />
-      <AvailabilityCalendar data={availabilityDates} onSubmit={onSubmitAvailabilityDates} onClear={onClearAvailabilityDates} />
+      <div className="mx-auto w-full max-w-5xl">
+        <Breadcrumb
+          homeCrumb={DashboardHomeCrumb}
+          hideCrumbs={['business', 'skippers']}
+          getHrefGenerator={getAvailabilityHrefGenerator}
+          getTextGenerator={getAvailabilityTextGenerator}
+          getDefaultTextGenerator={getAvailabilityDefaultTextGenerator}
+        />
+        <LayoutTitle title={t('ListingAvailabilityPage.title')} />
+        <AvailabilityCalendar data={availabilityDates} onSubmit={onSubmitAvailabilityDates} onClear={onClearAvailabilityDates} />
+      </div>
     </LayoutDefault>
   );
 };

@@ -1,14 +1,9 @@
 import Image from 'next/image';
-import useI18n from 'i18n/use-i18n';
 import Link from 'next/link';
-import StatusSwitch from 'components/general/status-switch';
-import Typography from '@mui/material/Typography';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
-import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
-import EventAvailableIcon from '@mui/icons-material/EventAvailable';
+import { CalendarDays, Eye, Pencil, Trash2 } from 'lucide-react';
+import useI18n from 'i18n/use-i18n';
 import Status from 'utils/vars/commons/status';
-import styles from 'components/business/crew-listing-teaser.module.scss';
+import StatusSwitch from 'components/general/status-switch';
 
 type Props = {
   status: Status;
@@ -21,38 +16,40 @@ type Props = {
   onDelete: () => void;
 };
 
+const actionClass =
+  'inline-flex h-10 cursor-pointer items-center gap-2 rounded-control border-0 bg-transparent px-3 font-sans text-[15px] font-semibold no-underline';
+
 const CrewListingTeaser = ({ status, name, userPhoto, edit, availability, preview, onChangeStatus, onDelete }: Props) => {
   const { t } = useI18n();
   return (
-    <div className={styles.listingItem}>
-      <div className={styles.top}>
-        <Image width={80} height={80} src={userPhoto} alt={t('CrewListingTeaser.user-photo-alt')} className={styles.userPhoto} />
-        <div className={styles.topRight}>
-          <Typography variant="h5">{name}</Typography>
-          <StatusSwitch status={status} onChange={onChangeStatus} className={styles.statusSwitch} />
+    <article className="flex flex-col gap-4 rounded-panel border border-line p-5 font-sans">
+      <div className="flex items-center gap-4">
+        <Image width={64} height={64} src={userPhoto} alt={t('CrewListingTeaser.user-photo-alt')} className="size-16 shrink-0 rounded-full object-cover ring-1 ring-line" />
+        <div className="flex min-w-0 flex-col items-start gap-2">
+          <h2 className="m-0 truncate font-display text-xl font-semibold tracking-tight text-ink">{name}</h2>
+          <StatusSwitch status={status} onChange={onChangeStatus} />
         </div>
       </div>
-      <div className={styles.bottom}>
-        <Link href={edit} className={styles.actionLink}>
-          <EditIcon className={styles.actionIcon} />
+      <div className="-mx-3 -mb-2 flex flex-wrap gap-1 border-t border-line pt-3">
+        <Link href={edit} className={`${actionClass} text-ink hover:bg-tint`}>
+          <Pencil className="size-4" aria-hidden />
           {t('CrewListingTeaser.edit')}
         </Link>
-        <Link href={availability} className={styles.actionLink}>
-          <EventAvailableIcon className={styles.actionIcon} />
+        <Link href={availability} className={`${actionClass} text-ink hover:bg-tint`}>
+          <CalendarDays className="size-4" aria-hidden />
           {t('CrewListingTeaser.availability')}
         </Link>
-        <Link href={preview} target="_blank" className={styles.actionLink}>
-          <RemoveRedEyeIcon className={styles.actionIcon} />
+        <Link href={preview} target="_blank" className={`${actionClass} text-ink hover:bg-tint`}>
+          <Eye className="size-4" aria-hidden />
           {t('CrewListingTeaser.preview')}
         </Link>
-        <button onClick={onDelete} className={`${styles.actionLink} ${styles.delete}`}>
-          <DeleteIcon className={styles.actionIcon} />
+        <button type="button" onClick={onDelete} className={`${actionClass} text-danger hover:bg-danger-tint sm:ml-auto`}>
+          <Trash2 className="size-4" aria-hidden />
           {t('CrewListingTeaser.delete')}
         </button>
       </div>
-    </div>
+    </article>
   );
 };
-
 
 export default CrewListingTeaser;

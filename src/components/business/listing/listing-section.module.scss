@@ -1,9 +1,0 @@
-.section {
-  &:not(:first-child) {
-    padding-top: var(--space-medium);
-  }
-  &:not(:last-child) {
-    padding-bottom: var(--space-large);
-    border-bottom: 1px solid var(--border-color-primary);
-  }
-}

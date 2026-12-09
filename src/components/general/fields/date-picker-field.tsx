@@ -1,8 +1,7 @@
-import { ComponentProps } from 'react';
 import DatePickerInput from 'components/general/inputs/date-picker-input';
 import useFormField from 'components/general/fields/use-form-field';
 
-type Props = Omit<ComponentProps<typeof DatePickerInput>, 'name' | 'value' | 'error' | 'onChange'> & { name: string };
+type Props = { name: string; label?: string; placeholder?: string; maxDate?: Date; required?: boolean; className?: string };
 
 const DatePickerField = ({ name, ...props }: Props) => {
   const { field, helpers, error } = useFormField<Date | string | null>(name);

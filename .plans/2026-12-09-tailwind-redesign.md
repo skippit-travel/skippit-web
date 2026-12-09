@@ -1,7 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 to 6 (foundation, app shell, auth, search and listings, bookings and
-payments, messaging) are merged; layer 7 (settings) is in review.
+Status: in progress. Layers 1 to 7 (foundation, app shell, auth, search and listings, bookings and
+payments, messaging, settings) are merged; layer 8 (business) is in review.
 
 ## Objective
 
@@ -124,6 +124,26 @@ screen it touches is checked in the running app at desktop and phone widths.
    - Validation messages go through translations. Fixed on the way: the company form showed raw
      keys for most of its errors.
 8. Business: dashboard, listings, the skipper listing wizard, availability, business bookings.
-9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users.
+   - The shared select, multi-select, date picker, phone field, modal and confirm dialog are
+     rebuilt for every screen that uses them, admin included. Single selects are native `<select>`
+     elements; multi-selects are a searchable checkbox list in a popover, which also replaces the
+     profile editor's MUI autocomplete. The date picker has month and year dropdowns. The phone
+     field keeps `react-phone-input-2` with its plain theme.
+   - `TextInput` and `NumberInput` stay on MUI until layer 9: only admin screens use them now.
+   - The wizard is a focused page: a top bar with Cancel and "Save & exit", the steps as a sidebar
+     from `lg` up and a numbered row on phones, one column, and a footer pinned to the bottom
+     with Back and Next. Next still saves a draft and moves on; the step marker shows "!" for a
+     step with errors.
+   - The regions and area groups sections had the same title; regions now has its own.
+   - The listing editor reuses the settings rows from layer 7.
+   - The dashboard showed the same bookings list as the bookings page, so it now re-exports that
+     page. Pending bookings show Approve and Reject buttons instead of a status menu.
+   - Fixed on the way: the identity card dialog never showed its "required" errors, the listing
+     bio placeholder was lorem ipsum, and cancelling a listing confirmation left an unhandled
+     promise rejection.
+   - Not covered by any layer yet: the legal pages and the newsletter landing pages still use MUI
+     and SCSS. They move in layer 9 with the admin screens.
+9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users, plus the legal pages
+   and the public newsletter pages.
 10. Cleanup: remove MUI, MUI X, Emotion, Sass, the SCSS files and the Roboto font, turn on
     Preflight, and update the agent guide.

@@ -32,7 +32,7 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
           <SelectField
             name="company.country.id"
             label={t('listing.crew.company.country')}
-            variant="outlined"
+            placeholder={t('listing.crew.company.country.select')}
             options={countries}
             required
             errorName="company.country"
@@ -46,7 +46,7 @@ const CompanyFormFields = ({ countries, onUploadLogo, onDeleteLogo }: Props) => 
       </FormSection>
       <FormSection title={t('listing.crew.company.contact.title')}>
         <div className={gridClass}>
-          <PhoneField name="company.phone" label={t('listing.crew.company.phone')} />
+          <PhoneField name="company.phone" label={t('listing.crew.company.phone')} required />
           <TextField type="email" name="company.email" label={t('listing.crew.company.email')} required />
           <TextField name="company.website" label={t('listing.crew.company.website')} />
         </div>

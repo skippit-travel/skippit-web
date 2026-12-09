@@ -2,26 +2,17 @@ import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
 import useI18n from 'i18n/use-i18n';
 import LayoutDefault from 'components/layout/layout-default';
-import Typography from '@mui/material/Typography';
+import LayoutTitle from 'components/layout/layout-title';
 import useBusinessBookings from 'hooks/booking/use-business-bookings';
 import BusinessBookingsList from 'components/bookings/list/business-bookings-list';
-import styles from 'pages/business/bookings/business-bookings-page.module.scss';
 
 const BusinessBookingsPage = () => {
   const { t } = useI18n();
-  const {
-    bookings,
-    pagination,
-    filter,
-    onApprove,
-    onReject,
-    onFilterChange,
-    loadMore
-  } = useBusinessBookings();
+  const { bookings, pagination, filter, onApprove, onReject, onFilterChange, loadMore } = useBusinessBookings();
   return (
     <LayoutDefault isBusinessView>
-      <Typography variant="h5" component="h3" gutterBottom>{t('BusinessDashboard.title')}</Typography>
-      <div className={styles.container}>
+      <div className="mx-auto w-full max-w-3xl">
+        <LayoutTitle title={t('BusinessDashboard.title')} />
         <BusinessBookingsList
           data={bookings}
           pagination={pagination}

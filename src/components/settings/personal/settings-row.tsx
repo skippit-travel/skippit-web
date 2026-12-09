@@ -4,21 +4,21 @@ import useI18n from 'i18n/use-i18n';
 type Props = {
   label: string;
   value?: ReactNode;
-  editing: boolean;
-  onEdit: () => void;
-  children: ReactNode;
+  editing?: boolean;
+  onEdit?: () => void;
+  children?: ReactNode;
 };
 
-const SettingsRow = ({ label, value, editing, onEdit, children }: Props) => {
+const SettingsRow = ({ label, value, editing = false, onEdit, children }: Props) => {
   const { t } = useI18n();
   return (
     <div className="flex flex-col gap-5 p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h2 className="m-0 text-base font-semibold text-ink">{label}</h2>
-          {!editing && <p className="m-0 mt-1 text-[15px] break-words text-muted">{value}</p>}
+          {!editing && <div className="mt-1 text-[15px] break-words text-muted">{value}</div>}
         </div>
-        {!editing && (
+        {!editing && onEdit && (
           <button
             type="button"
             onClick={onEdit}

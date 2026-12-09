@@ -1,12 +1,46 @@
-import { ComponentProps } from 'react';
-import SelectInput from 'components/general/inputs/select-input';
+import SelectInput, { type OptionValue, type SelectOption } from 'components/general/inputs/select-input';
+import MultiSelectInput from 'components/general/inputs/multi-select-input';
 import useFormField from 'components/general/fields/use-form-field';
 
-type Props = Omit<ComponentProps<typeof SelectInput>, 'name' | 'value' | 'error'> & { name: string; errorName?: string };
+type Props = {
+  name: string;
+  errorName?: string;
+  label?: string;
+  placeholder?: string;
+  options: SelectOption[];
+  required?: boolean;
+  multiple?: boolean;
+  allOption?: boolean;
+  onChange?: (value: OptionValue) => void;
+  className?: string;
+};
 
-const SelectField = ({ name, errorName, ...props }: Props) => {
-  const { field, error } = useFormField<string | number | (string | number)[]>(name, errorName);
-  return <SelectInput {...field} {...props} error={error} />;
+const SelectField = ({ name, errorName, multiple, allOption, onChange, ...props }: Props) => {
+  const { field, helpers, error } = useFormField<OptionValue | OptionValue[] | null>(name, errorName);
+  const onBlur = () => helpers.setTouched(true);
+  if (multiple || allOption) {
+    return (
+      <MultiSelectInput
+        {...props}
+        name={name}
+        value={Array.isArray(field.value) ? field.value : []}
+        error={error}
+        allOption={allOption}
+        onChange={helpers.setValue}
+        onBlur={onBlur}
+      />
+    );
+  }
+  return (
+    <SelectInput
+      {...props}
+      name={name}
+      value={Array.isArray(field.value) ? null : field.value}
+      error={error}
+      onChange={onChange ?? helpers.setValue}
+      onBlur={onBlur}
+    />
+  );
 };
 
 export default SelectField;

@@ -1,76 +1,44 @@
+import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
-import routes from 'utils/vars/routes';
-import Link from 'next/link';
-import { useState } from 'react';
-import Menu from '@mui/material/Menu';
-import MenuItem from '@mui/material/MenuItem';
+import ROUTES from 'utils/vars/routes';
+import type BookingDef from 'utils/shapes/booking-def';
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
-import BookingTeaserColumn from 'components/bookings/list/booking-teaser-column';
-import BookingTeaserStatus from 'components/bookings/list/booking-teaser-status';
-import BookingTeaserContainer from 'components/bookings/list/booking-teaser-container';
-import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
-import styles from 'components/bookings/list/business-booking-teaser.module.scss';
+import BookingBadges from 'components/bookings/booking-badges';
+import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 
-type Props = {
-  id: number;
-  client: string;
-  guests: number;
-  amount: number;
-  from: string;
-  to: string;
-  bookStatus: string;
-  paymentStatus: string;
-  onApprove: () => void;
-  onReject: () => void;
-};
+type Props = { booking: BookingDef; onApprove: () => void; onReject: () => void };
 
-const BusinessBookingTeaser = ({ id, client, guests, amount, from, to, bookStatus, paymentStatus, onApprove, onReject }: Props) => {
+const BusinessBookingTeaser = ({ booking, onApprove, onReject }: Props) => {
   const { t } = useI18n();
-  const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
-  const close = () => setAnchorEl(null);
+  const href = `${ROUTES.BUSINESS_BOOKINGS}/${booking.id}`;
+  const dates = `${format(new Date(booking.from), 'd MMM')} – ${format(new Date(booking.to), 'd MMM yyyy')}`;
   return (
-    <BookingTeaserContainer>
-      <BookingTeaserColumn area="id"><Link href={`${routes.BUSINESS_BOOKINGS}/${id}`}>#{id}</Link></BookingTeaserColumn>
-      <BookingTeaserColumn area='client'>{client}</BookingTeaserColumn>
-      <BookingTeaserColumn area='guests'>{t('BusinessBookingTeaser.guests', { smart_count: guests })}</BookingTeaserColumn>
-      <BookingTeaserColumn area='amount'>{formatCurrency(amount)}</BookingTeaserColumn>
-      <BookingTeaserColumn area='dates'>{`${format(new Date(from), 'dd MMMM')} - ${format(new Date(to), 'dd MMMM')}`}</BookingTeaserColumn>
-      {
-        BookingStatus.APPROVAL_PENDING !== bookStatus && (
-          <BookingTeaserStatus status={getClassForBookingStatus(bookStatus)} isMarginLeft>{t(bookStatus)}</BookingTeaserStatus>
-        )
-      }
-      {
-        BookingStatus.APPROVAL_PENDING === bookStatus && (
-          <div className={`${styles.statusContainer} ${styles.isMarginLeft}`}>
-            <button
-              type="button"
-              onClick={event => setAnchorEl(event.currentTarget)}
-              className={`${styles.statusTrigger} ${styles[getClassForBookingStatus(bookStatus)]}`}
-            >
-              {t(bookStatus)}
-            </button>
-            <Menu
-              anchorEl={anchorEl}
-              open={Boolean(anchorEl)}
-              onClose={close}
-              onClick={close}
-              anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
-              disableScrollLock
-            >
-              <MenuItem onClick={onApprove}>{t('BusinessBookingTeaser.approve')}</MenuItem>
-              <MenuItem onClick={onReject}>{t('BusinessBookingTeaser.reject')}</MenuItem>
-            </Menu>
-          </div>
-        )
-      }
-      <BookingTeaserStatus status={getClassForPaymentStatus(paymentStatus)}>{t(paymentStatus)}</BookingTeaserStatus>
-    </BookingTeaserContainer>
+    <article className="flex flex-col gap-4 rounded-panel border border-line p-4 font-sans sm:p-5">
+      <div className="flex items-start gap-4">
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <Link href={href} className="truncate font-display text-lg font-semibold tracking-tight text-ink no-underline hover:underline">
+            {booking.user.name}
+          </Link>
+          <span className="text-sm text-muted">
+            {[booking.product.name, dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 })].join(' · ')}
+          </span>
+          <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
+        </div>
+        <div className="shrink-0 text-right">
+          <span className="block font-semibold text-ink">{formatCurrency((booking.offer.total ?? 0) / 100)}</span>
+          <Link href={href} className="text-xs text-muted no-underline hover:underline">#{booking.id}</Link>
+        </div>
+      </div>
+      {booking.bookStatus === BookingStatus.APPROVAL_PENDING && (
+        <div className="flex flex-wrap gap-3 border-t border-line pt-4">
+          <button type="button" onClick={onApprove} className={primaryButtonClass}>{t('BusinessBookingTeaser.approve')}</button>
+          <button type="button" onClick={onReject} className={secondaryButtonClass}>{t('BusinessBookingTeaser.reject')}</button>
+        </div>
+      )}
+    </article>
   );
 };
-
 
 export default BusinessBookingTeaser;
