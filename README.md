@@ -19,6 +19,8 @@ Next.js frontend for Skippit, a marketplace for booking yachts and skippers.
 
 1. Start the backend: follow **Quick start** in `../skippit-back/README.md`. It runs PostgreSQL,
    MinIO and Mailpit in Docker and Spring on `http://localhost:8080`.
+   Or run `local-stack/stack up` here, which starts the backend's own local stack for you; see
+   `local-stack/README.md`.
 2. From this directory:
 
    ```bash
