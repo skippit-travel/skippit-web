@@ -64,6 +64,9 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
   location Lavrio (LAV). Checked: `api.sh GET /api/commons/countries` returns
   `[{"id":1,"iso":"GR","code":"GR","name":"Greece"}]`. A fresh backend has no countries,
   regions or locations; the company form and the listing wizard need them.
+  The baseline also sets high-season dates (2027-06-01 to 2027-09-30) in the admin settings:
+  without them `POST /api/bookings` and `/api/bookings/overview` answer 500 (NPE in
+  `BookingService.isHighSeason`).
 - Reference data from the backend's migrations: 3 roles, 9 languages, 22 qualifications,
   4 tags, 104 areas in 9 area groups, 10 email templates.
 - Ids are database sequences shared by every feature: never expect a fixed id.
@@ -136,7 +139,10 @@ No feature waits on a timer the run must shorten:
 
 - Public skipper search (`/api/search/crew`, `/search`) lists only ACTIVE listings available
   on every day from `from` up to the day before `to`; without dates it checks today, which is
-  outside `skipper.sh`'s window. Search with dates inside the printed window. A listing's
+  outside `skipper.sh`'s window. Search with dates inside the printed window, and keep the
+  range to 7 days at most: the search's cost grows steeply with it (50 days over 5 listings
+  took 1.7 s and about 260 MB of PostgreSQL memory, a backend defect that killed the run's
+  database at its 256 MB limit; 3 days took 0.04 s). A listing's
   public name is "<firstName> <first letter of lastName>.", such as `verify-x v.`.
 - Prices in `/availability/dates` and the search `priceFrom`/`priceTo` are in cents; search
   results carry the price in `offer`.
