@@ -13,7 +13,7 @@ const AuthContainer = ({ title, subtitle, children }: AuthContainerProps) => (
     <div className="grid flex-1 lg:grid-cols-2">
       <div className="flex justify-center px-4 py-12 sm:px-6 lg:items-center lg:py-16">
         <div className="w-full max-w-[420px]">
-          <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink">{title}</h1>
+          <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink">{title}</h1>
           {subtitle && <p className="m-0 mt-3 text-base text-muted">{subtitle}</p>}
           {children && <div className="mt-8">{children}</div>}
         </div>

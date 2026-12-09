@@ -100,11 +100,13 @@ each module from its own path.
 - All user-visible text goes through `const { t } = useI18n()`, with keys in `i18n.en.ts`.
 - Style components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
   theme: colors named by their job, `primary` (actions), `ink` (headings, dark surfaces), `tint`
-  (tinted surfaces), `body`, `muted`, `line` and `danger` (errors), each with its `-hover`,
-  `-strong` or `-tint` shade where needed (Tailwind's own palette is removed, and components never
-  use raw color values, so the palette changes in that one file), `font-display` and `font-sans`,
+  (tinted surfaces), `body`, `muted`, `line`, `focus` (focus rings) and `danger` (errors), each
+  with its `-hover`, `-strong` or `-tint` shade where needed (Tailwind's own palette is removed,
+  and components never use raw color values, so the palette changes in that one file), the
+  brand fonts `font-display` (Montserrat) and `font-sans` (Nunito Sans),
   `rounded-control`, `rounded-panel`, `shadow-raised`, `max-w-page`, and Tailwind's default
-  spacing, type sizes and breakpoints. The design direction and the migration order are in
+  spacing, type sizes and breakpoints. The colors and fonts follow the logo and brand guide
+  (`.plans/2026-12-09-logo-brand-colors.md`); the layout direction and the migration order are in
   `.plans/2026-12-09-tailwind-redesign.md`.
 - No SCSS or CSS modules: ESLint rejects them. Shared class strings live next to their
   components (`button-class.ts`, `menu-class.ts`) and never set a color, so callers can add one.

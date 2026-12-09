@@ -2,7 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
 
 const toneClasses: Record<string, string> = {
-  success: 'bg-tint text-primary',
+  success: 'bg-ink text-white',
   warning: 'bg-tint-strong text-ink',
   error: 'bg-danger-tint text-danger',
   primary: 'bg-tint text-ink',

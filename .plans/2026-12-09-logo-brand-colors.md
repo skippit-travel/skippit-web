@@ -29,6 +29,8 @@ theme values change:
   sky blue: `#EBF4FF` and `#D7E8FF`.
 - `body` `#222B38`, `muted` `#5F6B7A` (4.9:1 on `tint`), `line` `#DAE2EC`: cool neutrals that
   follow `ink`.
+- A new `focus` color, `#2E7BD6`, a deeper shade of the logo's sky blue, takes over the input
+  borders, rings and outlines that showed focus in `primary`: a scarlet ring read as an error.
 - `danger` moves to a crimson `#B4123C` on `#FDEEF2`, so errors no longer look like the scarlet
   actions.
 - Cream is not used as a surface: next to white it is too faint to read as a band. It stays a

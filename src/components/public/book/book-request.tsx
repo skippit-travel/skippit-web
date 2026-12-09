@@ -83,7 +83,7 @@ const BookRequest = ({ productType, overview }: Props) => {
                 rows={6}
                 onChange={e => setMessage(e.target.value)}
                 placeholder={t('BookRequest.message.placeholder')}
-                className="w-full resize-y rounded-control border border-line bg-white px-3.5 py-3 font-sans text-base text-body outline-none placeholder:text-muted focus:border-primary focus:ring-3 focus:ring-primary/20"
+                className="w-full resize-y rounded-control border border-line bg-white px-3.5 py-3 font-sans text-base text-body outline-none placeholder:text-muted focus:border-focus focus:ring-3 focus:ring-focus/20"
               />
             </label>
           </ProductSection>

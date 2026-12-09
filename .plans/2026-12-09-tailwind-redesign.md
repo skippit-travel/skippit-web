@@ -12,21 +12,11 @@ merged and deployed together.
 
 Calm and photo-led. Greek sea photography carries the feeling; the interface stays quiet.
 
-- Colors, named by their job so the palette can follow the upcoming logo by changing only the
-  values:
-  - `primary` `#1A817B` for actions (4.7:1 with white text), with `primary-hover` `#177570`. It
-    continues today's teal.
-  - `ink` `#08394F` for headings and dark surfaces, with `ink-hover` `#0B4A66`.
-  - `tint` `#E8F1F0` for tinted surfaces, plus `tint-strong` `#D6E6E4`.
-  - `body` `#1F3440` for body text, `muted` `#6A7F86` for secondary text, `line` `#D5E1E0` for
-    borders.
-  - `danger` `#B42318` for error text and borders (6.6:1 with white), on `danger-tint` `#FDF0EE`
-    behind error messages.
-  - When the palette changes, `primary` must keep at least 4.5:1 contrast with white text. A
-    bright logo color that fails this goes into the logo and small highlights, and `primary`
-    takes a darker shade of it.
-- Type: Bricolage Grotesque for headings (large, tight, with its optical size axis) and
-  Instrument Sans for body and UI.
+- Colors are named by their job, so the palette follows the logo by changing only the values.
+  The values and fonts now come from the logo and brand guide:
+  `.plans/2026-12-09-logo-brand-colors.md`. `primary` must keep at least 4.5:1 contrast with
+  white text; a bright logo color that fails this stays in the logo, and `primary` takes a
+  darker shade of it.
 - Shape: 12px corners on panels, 8px on controls, pill corners only on segmented switches.
 - Home is "search first": a short headline and the search panel open the page on a Foam band,
   and photo tiles of the departure marinas start right below. There is no full-screen hero photo.
@@ -42,7 +32,7 @@ Calm and photo-led. Greek sea photography carries the feeling; the interface sta
   and the custom breakpoint names goes away, because no component uses Tailwind yet. Tailwind's
   default color palette is removed so only design colors exist. Default spacing, type sizes and
   breakpoints (`sm`, `md`, `lg`, `xl`) stay.
-- Fonts are loaded with `next/font` in `_app.tsx` and exposed as CSS variables, so they are served
+- Fonts (originally Bricolage Grotesque and Instrument Sans) are loaded with `next/font` in `_app.tsx` and exposed as CSS variables, so they are served
   from the app itself.
 - Preflight stays off and utilities stay unlayered until MUI is gone. The last layer turns on
   Preflight and replaces `global.scss`.

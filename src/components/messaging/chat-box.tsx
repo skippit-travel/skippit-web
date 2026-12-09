@@ -107,7 +107,7 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
       </div>
       <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
       <form onSubmit={handleSubmit} className="border-t border-line px-4 py-3 sm:px-6">
-        <div className="flex items-end gap-2 rounded-panel border border-line bg-white py-1.5 pr-1.5 pl-4 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20">
+        <div className="flex items-end gap-2 rounded-panel border border-line bg-white py-1.5 pr-1.5 pl-4 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/20">
           <AutoGrowTextarea
             value={message}
             autoComplete="off"

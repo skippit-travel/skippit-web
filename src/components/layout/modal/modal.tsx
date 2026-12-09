@@ -28,7 +28,7 @@ const Modal = ({ open, onClose, title, description, dismissible = true, children
           className="fixed top-1/2 left-1/2 z-[1300] flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto rounded-panel bg-white p-6 font-sans text-body shadow-raised sm:p-8"
         >
           <div>
-            <Dialog.Title className="m-0 pr-10 font-display text-2xl font-bold tracking-tight text-ink">{title}</Dialog.Title>
+            <Dialog.Title className="m-0 pr-10 font-display text-2xl font-semibold tracking-tight text-ink">{title}</Dialog.Title>
             {description && <Dialog.Description className="m-0 mt-2 text-base text-muted">{description}</Dialog.Description>}
           </div>
           {children}

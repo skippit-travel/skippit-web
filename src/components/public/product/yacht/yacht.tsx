@@ -57,7 +57,7 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
       <ProductContainer>
         <ProductMain>
           <ProductSection>
-            <h1 className="m-0 font-display text-4xl font-bold tracking-tight text-ink lg:text-5xl">{data.name}</h1>
+            <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{data.name}</h1>
             {data.location && (
               <p className="m-0 mt-3 flex items-center gap-1.5 text-[15px] text-muted">
                 <MapPin size={16} aria-hidden="true" />

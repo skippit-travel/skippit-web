@@ -22,7 +22,7 @@ const BecomeSkipperBand = () => {
         <Image src="/img/boat.jpg" alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
       </div>
       <div className="px-4 py-12 sm:px-10 lg:px-16 lg:py-20">
-        <h2 className="font-display text-3xl font-bold tracking-tight text-white lg:text-4xl">{t('home.join.title')}</h2>
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-white lg:text-4xl">{t('home.join.title')}</h2>
         <p className="mt-4 max-w-md text-white/80">{t('home.join.text')}</p>
         <dl className="mt-8 max-w-lg divide-y divide-white/15 border-y border-white/15">
           {POINTS.map(point => (
