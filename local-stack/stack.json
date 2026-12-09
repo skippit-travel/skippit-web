@@ -1,0 +1,24 @@
+{
+  "app": "skippit-web",
+  "ports": {"WEB_PORT": 3000},
+  "switches": {
+    "app": {"default": "host", "modes": {
+      "host": {"vars": {"SKIPPIT_PUBLIC_API_URL": "", "SKIPPIT_PUBLIC_CHAT_URL": ""}},
+      "container": {"vars": {"SKIPPIT_PUBLIC_API_URL": "${BACKEND_SKIPPIT_API_URL}", "SKIPPIT_PUBLIC_CHAT_URL": "${BACKEND_SKIPPIT_API_URL}"}}}},
+    "backend": {"default": "stack", "modes": {
+      "stack": {"stack": "skippit-travel/skippit-backend", "vars": {},
+        "dependencies": {"backend": {"modes": {"web": "given"}, "env": {"SKIPPIT_WEB_ADDR": "localhost:${WEB_PORT}"}}}}}},
+    "maps": {"default": "stub", "shared": true, "modes": {
+      "stub": {"vars": {"SKIPPIT_GOOGLE_MAPS_API_KEY": ""}},
+      "real": {"vars": {"SKIPPIT_GOOGLE_MAPS_API_KEY": "${SKIPPIT_GOOGLE_MAPS_API_KEY}"}}}},
+    "analytics": {"default": "stub", "shared": true, "modes": {
+      "stub": {"vars": {"SKIPPIT_GOOGLE_ANALYTICS_ID": ""}},
+      "real": {"vars": {"SKIPPIT_GOOGLE_ANALYTICS_ID": "${SKIPPIT_GOOGLE_ANALYTICS_ID}"}}}},
+    "facebook": {"default": "stub", "shared": true, "modes": {
+      "stub": {"vars": {"SKIPPIT_FACEBOOK_APP_ID": ""}},
+      "real": {"vars": {"SKIPPIT_FACEBOOK_APP_ID": "924575568367239"},
+        "dependencies": {"backend": {"modes": {"facebook": "real"}}}}}}
+  },
+  "vars": {"PORT": "${WEB_PORT}", "SKIPPIT_WEB_URL": "http://localhost:${WEB_PORT}"},
+  "provides": ["SKIPPIT_WEB_URL"]
+}

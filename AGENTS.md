@@ -22,7 +22,7 @@ with `corepack yarn`.
 
 ```bash
 corepack yarn install --immutable
-corepack yarn dev          # http://localhost:3000, forwards backend routes to localhost:8080
+corepack yarn dev          # reads local-stack/.stack.env; without it, port 3000 and backend on localhost:8080
 corepack yarn lint
 corepack yarn typecheck
 corepack yarn test         # Node test runner, test/*.test.mjs
@@ -32,19 +32,22 @@ corepack yarn build        # then `corepack yarn start` serves the production bu
 CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request.
 None of them needs the backend.
 
-## Verifying a change
+## Local stack
 
-Lint, typecheck and build are not enough for UI work. Run the app and drive the page:
+`local-stack/stack` runs this repo's isolated local stack: the backend's own local stack (Spring, PostgreSQL, MinIO,
+Mailpit and fakes of its outside APIs) and, with `--app`, this frontend in a container.
+[`local-stack/README.md`](local-stack/README.md) lists its commands, services and switches.
 
-1. Start the backend as described in `../skippit-back/README.md` (Compose services, then Spring
-   with the `dev` profile on port 8080).
-2. Run `corepack yarn dev` here. Leave `SKIPPIT_PUBLIC_API_URL` and `SKIPPIT_PUBLIC_CHAT_URL`
-   empty: in development Next forwards `/api`, `/authentication`, `/oauth` and `/chat`, including
-   WebSockets, to `http://localhost:8080`.
-3. Open `http://localhost:3000`, never `127.0.0.1`: it is a different origin to the backend and
-   the browser.
-4. Create an account through **Signup**. Confirmation and password emails land in Mailpit at
-   `http://localhost:8025`.
+- To check your work against the running app, start your own stack: `local-stack/stack up --app --stubs --name <name>`, with a name no one else uses, such as your task id. `--app` runs the app in a container, and `--stubs` replaces every shared service with a stub; never call a shared service without the user's permission for that run.
+- Read ports and addresses from `local-stack/stack env --name <name>`. Never assume a port. Open the frontend at `SKIPPIT_WEB_URL`, always on `localhost`, never `127.0.0.1`: it is a different origin to the backend and the browser. Emails land in Mailpit at `BACKEND_SKIPPIT_MAIL_UI_URL`, and their links point to your stack's frontend.
+- When you are done, run `local-stack/stack destroy --name <name>`, also after a failure.
+- Never run `up`, `down` or `destroy` without `--name`: the default name is the developer's own stack.
+- Tests need no stack: they are unit tests that use no services and never read a stack's settings.
+
+Lint, typecheck and build are not enough for UI work: start your stack and drive the page. Create an account through
+**Signup** and confirm it with the link from Mailpit. In the container the frontend is a production build and the
+browser calls the backend directly; developers run `corepack yarn dev` against their own stack, with the backend
+routes forwarded.
 
 ## Code layout
 
@@ -106,7 +109,7 @@ each module from its own path.
   requires.
 - Remote images must match `images.remotePatterns` in `next.config.js`, which is fixed at build
   time. A new media host needs a rebuild.
-- The development rewrites to `localhost:8080` exist only in `next dev`. Production builds have
+- The development rewrites to the stack's backend (or `localhost:8080` without a stack) exist only in `next dev`. Production builds have
   no `/api` routes.
 
 ## Configuration
