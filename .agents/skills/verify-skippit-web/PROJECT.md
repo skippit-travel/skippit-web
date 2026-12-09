@@ -118,6 +118,12 @@ No feature waits on a timer the run must shorten:
   link; `mail.sh text <email>` prints the newest email's subject and text.
 - `db.sh "select status from skp_user where email = 'x@example.com'"` prints rows as TSV.
 - `seed.sh` adds the baseline rows (launch runs it).
+- `skipper.sh create verify-<feature>` prints
+  `{"skipperId":..,"ownerEmail":"verify-<feature>-owner@example.com","ownerId":..,"firstName":"verify-<feature>","lastName":"verify-<feature>-Skipper","from":"<today+30>","to":"<today+89>"}`:
+  a business owner with a published (ACTIVE) skipper listing, every wizard field filled,
+  admin-approved, bookable every day of the window at 150 EUR (`--from --to --amount` change
+  it). About 1.5 s fresh, 0.2 s when it exists. `skipper.sh delete verify-<feature>` marks the
+  listing DELETED (cleanup).
 - `pw.sh run-code "async page => { ... }"` drives the feature's browser session; `pw.sh open
   <url>` starts it (`signin.sh` already does).
 
@@ -128,6 +134,18 @@ No feature waits on a timer the run must shorten:
 
 ## Gotchas
 
+- Public skipper search (`/api/search/crew`, `/search`) lists only ACTIVE listings available
+  on every day from `from` up to the day before `to`; without dates it checks today, which is
+  outside `skipper.sh`'s window. Search with dates inside the printed window. A listing's
+  public name is "<firstName> <first letter of lastName>.", such as `verify-x v.`.
+- Prices in `/availability/dates` and the search `priceFrom`/`priceTo` are in cents; search
+  results carry the price in `offer`.
+- An owner can have one listing that is not DELETED; a second `POST
+  /api/business/listings/skippers` answers 400. Use one owner per feature (`skipper.sh` does).
+- Saving the wizard (`PUT /api/business/listings/skippers/<id>`) drops every qualification
+  whose id the body does not list, and ignores photos: photos come only from uploads to
+  `/api/media` (`uploadType=USER`, or `GALLERY` with `owner=<skipperId>`). Uploads need a
+  `meta` field (`{}`) and a real image.
 - The backend replaces the refresh token on every `/authentication/refresh` (each page load
   calls it), so a saved browser storage state signs in only once. Use `signin.sh` per session.
 - `/authentication` writes without `X-Skippit-Request: 1` and a localhost `Origin` answer 403

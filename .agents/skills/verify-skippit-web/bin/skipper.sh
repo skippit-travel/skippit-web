@@ -3,9 +3,10 @@
 #   <prefix>-owner@example.com a published (ACTIVE) skipper listing through the backend's REST API: every wizard field,
 #   photos, a qualification, identity card, admin approval, and bookable dates (default: 60 days from 30 days ahead,
 #   150 EUR a day). An owner that already has an ACTIVE listing keeps it; only its dates are set again. Prints one JSON line.
-# skipper.sh delete <prefix>: delete that owner's listings.
+# skipper.sh delete <prefix>: mark that owner's listings DELETED through the admin status endpoint (the owner's DELETE
+#   endpoint answers 500: the backend builds invalid SQL for it).
 # Example: skipper.sh create verify-search-skipper-results
-#   {"skipperId":12,"ownerEmail":"verify-search-skipper-results-owner@example.com","ownerId":40,"firstName":"verify-search-skipper-results","lastName":"verify-search-skipper-results-Skipper","from":"2027-01-08","to":"2027-03-08"}
+#   {"skipperId":5,"ownerEmail":"verify-search-skipper-results-owner@example.com","ownerId":7,"firstName":"verify-search-skipper-results","lastName":"verify-search-skipper-results-Skipper","from":"2027-01-08","to":"2027-03-08"}
 set -euo pipefail
 : "${VERIFY_SKILL:=$(cd "$(dirname "$0")/.." && pwd)}"
 source "$VERIFY_SKILL/bin/env.sh"
@@ -21,11 +22,13 @@ mkdir -p "$fixtures"
 
 owned_listings() { "$bin/api.sh" --as "$owner" GET "$listings?size=100"; }
 
+ensure_admin() { flock "$fixtures/admin.lock" "$bin/account.sh" create "$admin" admin > /dev/null; }
+
 delete_listings() {
   local page id
   page=$(owned_listings)
   for id in $(jq -r '.content[].id' <<< "$page"); do
-    "$bin/api.sh" --as "$owner" DELETE "$listings/$id" > /dev/null
+    "$bin/api.sh" --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=DELETED" > /dev/null
   done
 }
 
@@ -65,6 +68,7 @@ multipart() {
 case $command in
   delete)
     [[ -n $("$bin/db.sh" "select id from skp_user where lower(email) = lower('$owner')") ]] || exit 0
+    ensure_admin
     delete_listings
     ;;
   create)
@@ -81,7 +85,7 @@ case $command in
     owner_id=$("$bin/account.sh" create "$owner" business "$first" "$last")
     skipper_id=$(owned_listings | jq -r '[.content[] | select(.status == "ACTIVE") | .id][0] // empty')
     if [[ -z $skipper_id ]]; then
-      flock "$fixtures/admin.lock" "$bin/account.sh" create "$admin" admin > /dev/null
+      ensure_admin
       delete_listings
       skipper_id=$("$bin/api.sh" --as "$owner" POST "$listings" | jq -er '.id')
       multipart /api/media -F uploadType=USER -F "file=@$(image user 2f6f9f);type=image/png" --form-string 'meta={}' > /dev/null
