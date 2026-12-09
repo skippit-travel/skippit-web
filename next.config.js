@@ -55,7 +55,10 @@ const nextConfig = {
 const backendUrl = process.env.BACKEND_SKIPPIT_API_URL || 'http://localhost:8080';
 
 module.exports = phase => {
-  if (phase === PHASE_DEVELOPMENT_SERVER && process.env.LOCAL_STACK_SUMMARY) console.log(process.env.LOCAL_STACK_SUMMARY);
+  // next dev loads this file once in its CLI process and several times in its server worker
+  if (phase === PHASE_DEVELOPMENT_SERVER && process.env.LOCAL_STACK_SUMMARY && !process.env.NEXT_PRIVATE_WORKER) {
+    console.log(process.env.LOCAL_STACK_SUMMARY);
+  }
   return {
     ...nextConfig,
     ...(phase === PHASE_DEVELOPMENT_SERVER && {
