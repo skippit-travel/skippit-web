@@ -1,10 +1,9 @@
 import useI18n from 'i18n/use-i18n';
 import { useRouter } from 'next/router';
 import type { ParsedUrlQuery } from 'querystring';
-import Breadcrumbs from '@mui/material/Breadcrumbs';
+import { ChevronRight } from 'lucide-react';
 import Crumb from 'components/general/breadcrumb/crumb';
 import { DefaultHomeCrumb } from 'utils/breadcrumb-utils';
-import styles from 'components/general/breadcrumb/breadcrumb.module.scss';
 
 type Generator = (param: string, query: ParsedUrlQuery) => (() => Promise<string>) | undefined;
 type CrumbItem = { href: string; label: string; hrefGenerator?: () => Promise<string>; textGenerator?: () => Promise<string> };
@@ -54,18 +53,22 @@ const Breadcrumb = ({
   const breadcrumbs: CrumbItem[] = hideHomeCrumb ? crumbs : [homeCrumb, ...crumbs];
 
   return (
-    <Breadcrumbs aria-label="breadcrumb" className={styles.breadcrumb}>
-      {breadcrumbs.map((crumb, index) => (
-        <Crumb
-          key={crumb.label}
-          label={t(crumb.label)}
-          href={crumb.href}
-          isLast={index === breadcrumbs.length - 1}
-          hrefGenerator={crumb.hrefGenerator}
-          textGenerator={crumb.textGenerator}
-        />
-      ))}
-    </Breadcrumbs>
+    <nav aria-label={t('breadcrumb.label')} className="mb-4 font-sans text-sm">
+      <ol className="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-muted">
+        {breadcrumbs.map((crumb, index) => (
+          <li key={crumb.label} className="flex items-center gap-1.5">
+            {index > 0 && <ChevronRight className="size-3.5" aria-hidden />}
+            <Crumb
+              label={t(crumb.label)}
+              href={crumb.href}
+              isLast={index === breadcrumbs.length - 1}
+              hrefGenerator={crumb.hrefGenerator}
+              textGenerator={crumb.textGenerator}
+            />
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 };
 
