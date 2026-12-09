@@ -5,6 +5,7 @@
 # stack's production container (--app); with VERIFY_APP=dev it runs as `next dev` on the host, with the stack's values.
 # A second call runs `stack up` again: Docker rebuilds and recreates only the images whose files changed (frontend
 # source, or the backend clone's source), and with VERIFY_APP=dev a running next dev is kept (it reloads by itself).
+# Then bin/seed.sh adds the baseline reference data (fixture admin, Greece, Cyclades, Lavrio) when missing.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 mkdir -p "$RUN" "$LOGS"
@@ -56,4 +57,5 @@ until page_ready 2> /dev/null; do # slow: next dev compiles the home page on its
   [[ $VERIFY_APP != dev ]] || dev_alive || { echo "launch: next dev exited:" >&2; tail -n 20 "$LOGS/next-dev.log" >&2; exit 1; }
   sleep 0.5
 done
+"$VERIFY_SKILL/bin/seed.sh"
 echo "launch: run $VERIFY_RUN_ID ready ($VERIFY_APP): $SKIPPIT_WEB_URL, backend $BACKEND_SKIPPIT_API_URL"

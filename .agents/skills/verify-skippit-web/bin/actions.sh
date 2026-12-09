@@ -96,7 +96,7 @@ for top in ("src/components", "src/pages"):
             element_start = text.rfind("<", 0, match.start())
             found = label.search(text[element_start:element_start + 600])
             if found:
-                out.append(("%s button" % (found.group(1) or found.group(2)), path))
+                out.append(("%s button" % (found.group(1) or found.group(2)).replace(".", " ").replace("-", " "), path))
 
 seen = set()
 for name, path in out:
