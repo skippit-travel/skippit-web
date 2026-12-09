@@ -8,7 +8,8 @@ import SearchLayout from 'components/public/search/search-layout';
 import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults from 'hooks/search/use-search-results';
-import BusinessProfileTeaser from 'components/public/product/crew/business-profile-teaser';
+import ResultTile from 'components/public/search/result-tile';
+import { format } from 'utils/date';
 
 const SearchBusinessAccounts = () => {
   const { t } = useI18n();
@@ -26,7 +27,17 @@ const SearchBusinessAccounts = () => {
       {!!results?.length && (
         <ResultsGrid hasMore={pagination.hasMore} loadMore={loadMore}>
           {results?.map(item => (
-            <BusinessProfileTeaser key={item.id} account={item} offer={item.offer} href={getSkipperHref(item.id, skipperParams)} />
+            <ResultTile
+              key={item.id}
+              href={getSkipperHref(item.id, skipperParams)}
+              photo={item.user?.photo?.medium ?? '/img/user-placeholder.png'}
+              name={item.name}
+              details={[
+                item.completedTrips ? t('BusinessProfileTeaser.completedTrips', { smart_count: item.completedTrips }) : t('BusinessProfileTeaser.newMember'),
+                t('public.search.tile.member.since', { date: format(new Date(item.insertedAt), 'MMM yyyy') }),
+              ].join(' · ')}
+              offer={item.offer}
+            />
           ))}
         </ResultsGrid>
       )}

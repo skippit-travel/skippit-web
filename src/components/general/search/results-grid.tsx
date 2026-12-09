@@ -1,6 +1,5 @@
 import { ReactNode } from 'react';
 import Pagination from 'components/general/search/pagination';
-import styles from 'components/general/search/results-grid.module.scss';
 
 type Props = {
   hasMore: boolean;
@@ -9,13 +8,9 @@ type Props = {
 };
 
 const ResultsGrid = ({ hasMore, loadMore, children }: Props) => (
-  <div className={styles.container}>
-    <section className={styles.grid}>
-      {children}
-    </section>
-    {
-      hasMore && loadMore && <Pagination loadMore={loadMore} />
-    }
+  <div>
+    <section className="grid gap-x-6 gap-y-10 sm:grid-cols-2">{children}</section>
+    {hasMore && loadMore && <Pagination loadMore={loadMore} />}
   </div>
 );
 

@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import * as Popover from '@radix-ui/react-popover';
-import { DayPicker, DateRange as DayPickerRange } from 'react-day-picker';
+import { DayPicker, DateRange as DayPickerRange, Matcher } from 'react-day-picker';
 import { startOfToday } from 'date-fns';
 import { format } from 'utils/date';
 
@@ -13,6 +13,8 @@ type Props = {
   onOpenChange: (open: boolean) => void;
   renderTrigger: (position: 'start' | 'end', text: string | null) => ReactNode;
   disablePast?: boolean;
+  isDayDisabled?: (day: Date) => boolean;
+  singleTrigger?: boolean;
   className?: string;
   onCloseAutoFocus?: (event: Event) => void;
 };
@@ -36,11 +38,26 @@ const dayPickerClassNames = {
   range_start: 'rounded-l-full bg-tint',
   range_end: 'rounded-r-full bg-tint',
   range_middle: 'bg-tint [&>button]:rounded-none [&>button]:!bg-transparent [&>button]:!text-body [&>button]:hover:!bg-tint-strong',
-  disabled: '[&>button]:text-muted/40',
+  disabled: '[&>button]:text-muted/40 [&>button]:line-through',
   outside: 'invisible',
 };
 
-const DateRangePicker = ({ value: [start, end], onChange, open, onOpenChange, renderTrigger, disablePast = false, className = '', onCloseAutoFocus }: Props) => {
+const DateRangePicker = ({
+  value: [start, end],
+  onChange,
+  open,
+  onOpenChange,
+  renderTrigger,
+  disablePast = false,
+  isDayDisabled,
+  singleTrigger = false,
+  className = '',
+  onCloseAutoFocus,
+}: Props) => {
+  const disabled: Matcher[] = [];
+  if (disablePast) disabled.push({ before: startOfToday() });
+  if (isDayDisabled) disabled.push(isDayDisabled);
+
   const onSelect = (range: DayPickerRange | undefined, clickedDay: Date) => {
     if (start && end) {
       onChange([clickedDay, null]);
@@ -55,7 +72,7 @@ const DateRangePicker = ({ value: [start, end], onChange, open, onOpenChange, re
     <Popover.Root open={open} onOpenChange={onOpenChange}>
       <Popover.Anchor className={className}>
         <Popover.Trigger asChild>{renderTrigger('start', start && format(start, 'd MMM yyyy'))}</Popover.Trigger>
-        <Popover.Trigger asChild>{renderTrigger('end', end && format(end, 'd MMM yyyy'))}</Popover.Trigger>
+        {!singleTrigger && <Popover.Trigger asChild>{renderTrigger('end', end && format(end, 'd MMM yyyy'))}</Popover.Trigger>}
       </Popover.Anchor>
       <Popover.Portal>
         <Popover.Content
@@ -74,7 +91,7 @@ const DateRangePicker = ({ value: [start, end], onChange, open, onOpenChange, re
             selected={{ from: start ?? undefined, to: end ?? undefined }}
             onSelect={onSelect}
             defaultMonth={start ?? undefined}
-            disabled={disablePast ? { before: startOfToday() } : undefined}
+            disabled={disabled}
             startMonth={disablePast ? startOfToday() : undefined}
             classNames={dayPickerClassNames}
           />

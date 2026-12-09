@@ -1,15 +1,7 @@
 import { ReactNode } from 'react';
-import styles from 'components/public/product/product-main.module.scss';
 
-type Props = {
-  className?: string,
-  children: ReactNode
-};
-
-const ProductMain = ({ className, children }: Props) => (
-  <div className={`${styles.main} ${className}`}>
-    { children }
-  </div>
+const ProductMain = ({ children }: { children: ReactNode }) => (
+  <div className="flex min-w-0 flex-col divide-y divide-line">{children}</div>
 );
 
 export default ProductMain;
