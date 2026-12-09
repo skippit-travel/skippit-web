@@ -39,6 +39,9 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
   and `local-stack/` out of the build context, so recipe edits never rebuild), and the backend
   container when a file of the backend clone changed. With `VERIFY_APP=dev`, `next dev`
   reloads changed source by itself.
+- `verify all` from no run (images cached) took 182 s: about 25 s to bring the run up and
+  157 s to drive the 57 features. At that load the backend used about 1.0 GB of its 1.75 GB
+  limit, PostgreSQL 194 MB of its 256 MB and the frontend 118 MB of its 256 MB.
 - `bin/cleanup.sh`: closes the run's browser sessions, stops `next dev`, stops both Compose
   projects (`down -t 1`), runs `stack destroy` (containers, volumes, built images, stack files
   of both stacks) and checks that none remains. The backend's log is kept in
