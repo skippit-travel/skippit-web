@@ -89,6 +89,8 @@ No feature waits on a timer the run must shorten:
 - Nausys sync scheduler: off in the run; an admin starts the sync from `/admin`.
 - Storage deletion drain, every 10 minutes (compiled in): removes deleted media objects from
   MinIO. No screen shows it; recipes check the deletion where the API shows it.
+- Chat reconnect, 5 s (`reconnectDelay` in `src/hooks/messaging/use-chat.ts`): short enough to
+  wait for.
 
 ## Stubs
 
