@@ -6,6 +6,7 @@
 # expects: the last sync times show as "Last synced: dd/MM/yyyy h:mm am or pm" (use-nausys-sync.ts: useNausysSync, handleSynced) -> Open dashboard
 # expects: a sync that never ran shows "Last synced: never" (use-nausys-sync.ts: handleSynced) -> Never synced
 # expects: the admin layout shows the header, the title, the footer and the Admin navigation with a link to every admin page (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Open dashboard
+# expects: on a wide screen the admin layout takes the whole width, with the Admin navigation at the left edge of the page and the content filling the rest (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Full width layout
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
 # expects: Sync now of the commons posts the sync and refreshes its last sync time (index.tsx: doCommonsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync commons
 # expects: Sync now of the yachts posts the sync and refreshes its last sync time (index.tsx: doYachtsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync yachts
@@ -50,6 +51,20 @@ pw.sh run-code "async page => {
   if (JSON.stringify(links) !== JSON.stringify(expected)) throw new Error('aside links: ' + JSON.stringify(links));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/dashboard.png" > /dev/null
+
+step "Full width layout" "At a 1920 px wide window, the Admin navigation starts at the left edge of the page and the dashboard content reaches past the 1240 px page width to near the right edge."
+pw.sh run-code "async page => {
+  await page.setViewportSize({ width: 1920, height: 1000 });
+  try {
+    const nav = await page.getByRole('navigation', { name: 'Admin', exact: true }).boundingBox();
+    if (!nav || nav.x !== 0) throw new Error('Admin navigation starts at x=' + nav?.x);
+    const title = await page.getByRole('main').getByRole('heading', { level: 1, name: 'Dashboard', exact: true }).boundingBox();
+    if (!title || title.x + title.width < 1800) throw new Error('content ends at x=' + (title && title.x + title.width));
+    await page.screenshot({ path: '$EVIDENCE/dashboard-wide.png' });
+  } finally {
+    await page.setViewportSize({ width: 1280, height: 800 });
+  }
+}" > /dev/null
 
 step "Never synced" "With the sync times answered as never run, both cards show Last synced: never."
 pw.sh run-code "async page => {
