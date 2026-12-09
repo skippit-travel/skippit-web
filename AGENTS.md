@@ -61,6 +61,9 @@ driven feature as pass, fail or blocked, include proof for the feature of the ch
 otherwise, with absolute paths checked after `verify down`), and report cleanup failures
 separately.
 
+Never write tests (unit, integration, regression or end-to-end) unless the user asks for them.
+Running the existing tests is still part of the checks below.
+
 Run the focused checks relevant to the change as well:
 
 - Tests: `corepack yarn test`
@@ -118,7 +121,18 @@ each module from its own path.
   `CrudTable` with their path: every `/api/admin` collection has the same contract (`GET` list,
   `POST` create, `PUT /{id}` update, `DELETE /{id}`), and rows are saved one at a time.
 - Pages render on the server: do not read `window` or `document` during render.
-- No comments, except to explain code a reader would mistake for a bug.
+
+## Comments
+
+- No comments in code, whether inline, at the end of a line, or above a function or class.
+  Use clear names instead.
+- The only exception is code a careful reader would mistake for a bug. Explain why it is not: a
+  workaround (`// lib X drops the last row on a full page, fetch one extra`), a deliberate choice
+  (`// no retry: not idempotent`), an ordering that matters, or an exception swallowed on purpose.
+- Never comment on what a variable holds, what the next line does, block labels
+  (`// Step 2: validate`), history (`// added for X`), or notes to the reviewer.
+- Before committing, check every comment you added. If a reader wouldn't mistake the code for a
+  bug without it, delete it.
 
 ## Gotchas
 
