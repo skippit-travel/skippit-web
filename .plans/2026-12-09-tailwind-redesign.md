@@ -1,7 +1,7 @@
 # Tailwind redesign and MUI removal
 
-Status: in progress. Layers 1 to 4 (foundation, app shell, auth, search and listings) are merged;
-layer 5 (bookings and payments) is in review.
+Status: in progress. Layers 1 to 5 (foundation, app shell, auth, search and listings, bookings and
+payments) are merged; layer 6 (messaging) is in review.
 
 ## Objective
 
@@ -103,6 +103,14 @@ screen it touches is checked in the running app at desktop and phone widths.
    - The payment page shows an error message instead of a blank page or a browser alert when
      Braintree fails.
 6. Messaging: chat for users and businesses.
+   - Three panes from `xl` up (conversations, chat, booking), two from `lg` (the booking opens as
+     a side sheet from a "Booking" button), and one on phones: the list at `/messages`, the chat at
+     `/messages/{id}` with a back button.
+   - Opening Messages no longer jumps to the first conversation, so the list works on phones. Wide
+     screens show "Select a conversation" until one is picked.
+   - The booking panel shows the status badges, the product summary, the trip facts, the price,
+     the approve, reject and cancel actions for the business, and a link to the booking page.
+   - One `Avatar` component replaces the messaging and booking avatars.
 7. Settings: personal settings, companies, payouts.
 8. Business: dashboard, listings, the skipper listing wizard, availability, business bookings.
 9. Admin: CRUD tables on TanStack Table, email templates, newsletter, users.

@@ -1,35 +1,36 @@
 import useI18n from 'i18n/use-i18n';
-import Button from '@mui/material/Button';
 import BookingStatus from 'utils/vars/bookings/booking-status';
-import styles from 'components/messaging/business-booking-actions.module.scss';
 
 type Props = {
   status?: string;
-  onApprove?: () => void;
-  onReject?: () => void;
-  onCancel?: () => void;
-  className?: string;
+  onApprove: () => void;
+  onReject: () => void;
+  onCancel: () => void;
 };
 
-const BusinessBookingActions = ({ status, onApprove, onReject, onCancel, className }: Props) => {
+const buttonClass = 'h-11 flex-1 cursor-pointer rounded-control font-sans text-[15px] font-semibold';
+const dangerClass = `${buttonClass} border border-danger/40 bg-white text-danger hover:bg-danger-tint`;
+
+const BusinessBookingActions = ({ status, onApprove, onReject, onCancel }: Props) => {
   const { t } = useI18n();
-  return (
-    <div className={`${styles.container} ${className}`}>
-      {status && BookingStatus.APPROVAL_PENDING !== status && (
-        <span className={`${styles.status} ${status.toLowerCase()}`}>{t(`BusinessBookingActions.${status}`)}</span>
-      )}
-      {BookingStatus.APPROVAL_PENDING === status && (
-        <>
-          <Button onClick={onApprove} color="success" variant="contained" className={styles.action}>{t('BusinessBookingActions.approve')}</Button>
-          <Button onClick={onReject} color="error" variant="outlined" className={styles.action}>{t('BusinessBookingActions.reject')}</Button>
-        </>
-      )}
-      {BookingStatus.APPROVED === status && (
-        <Button onClick={onCancel} color="error" variant="outlined" className={styles.action}>{t('BusinessBookingActions.cancel')}</Button>
-      )}
-    </div>
-  );
+  if (BookingStatus.APPROVAL_PENDING === status) {
+    return (
+      <div className="flex gap-3">
+        <button type="button" onClick={onApprove} className={`${buttonClass} border-0 bg-primary text-white hover:bg-primary-hover`}>
+          {t('BusinessBookingActions.approve')}
+        </button>
+        <button type="button" onClick={onReject} className={dangerClass}>{t('BusinessBookingActions.reject')}</button>
+      </div>
+    );
+  }
+  if (BookingStatus.APPROVED === status) {
+    return (
+      <div className="flex">
+        <button type="button" onClick={onCancel} className={dangerClass}>{t('BusinessBookingActions.cancel')}</button>
+      </div>
+    );
+  }
+  return null;
 };
-
 
 export default BusinessBookingActions;

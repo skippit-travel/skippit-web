@@ -1,31 +1,31 @@
-import { useIdToken } from 'auth/auth-store';
+import Link from 'next/link';
+import * as Dialog from '@radix-ui/react-dialog';
+import { ChevronLeft, Info, SendHorizontal, X } from 'lucide-react';
+import { useRef, useState, KeyboardEvent, FormEvent, ReactNode, UIEvent } from 'react';
 import useI18n from 'i18n/use-i18n';
-import Button from '@mui/material/Button';
+import { useIdToken } from 'auth/auth-store';
 import useChat from 'hooks/messaging/use-chat';
 import useOnScreen from 'hooks/general/use-on-screen';
 import UserDef from 'utils/shapes/commons/user-def';
+import Avatar from 'components/general/avatar';
 import MessageMe from 'components/messaging/message-me';
-import SendRoundedIcon from '@mui/icons-material/SendRounded';
-import MessageImage from 'components/messaging/message-image';
 import MessageOther from 'components/messaging/message-other';
 import ScrollToBottom from 'components/messaging/scroll-to-bottom';
-import Typography from '@mui/material/Typography';
 import AutoGrowTextarea from 'components/general/inputs/auto-grow-textarea';
-import { useRef, useState, KeyboardEvent, ChangeEvent, FormEvent, UIEvent } from 'react';
-import styles from 'components/messaging/chat-box.module.scss';
 
 type Props = {
-  participant: UserDef,
-  conversationId: number,
+  participant: UserDef;
+  conversationId: number;
+  details?: ReactNode;
 };
 
 const BOTTOM_THRESHOLD = 16;
 
-const ChatBox = ({ conversationId, participant }: Props) => {
+const ChatBox = ({ conversationId, participant, details }: Props) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
-  const disableSend = !message.length || message.trim() === '';
+  const disableSend = message.trim() === '';
   const { messages, hasMore, cursor, hasNew, loadOlder, send, setFollowing } = useChat(conversationId);
   const chatRef = useRef<HTMLDivElement>(null);
   const [atBottom, setAtBottom] = useState(true);
@@ -41,8 +41,8 @@ const ChatBox = ({ conversationId, participant }: Props) => {
     chatRef.current?.scrollTo({ top: 0 });
   }
 
-  function _sendMessage() {
-    if (me === undefined) return;
+  function sendMessage() {
+    if (me === undefined || disableSend) return;
     send(message, me);
     setMessage('');
     scrollToBottom();
@@ -50,53 +50,84 @@ const ChatBox = ({ conversationId, participant }: Props) => {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!disableSend) _sendMessage();
+    sendMessage();
   }
 
-  function handleKeyPress(event: KeyboardEvent<HTMLTextAreaElement>) {
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Enter' && !event.shiftKey) {
       event.preventDefault();
-      !disableSend && _sendMessage();
+      sendMessage();
     }
   }
 
-  if (!conversationId) return null;
   return (
-    <div className={styles.chatBox}>
-      <div className={styles.header}>
-        <MessageImage name={participant.name} photo={participant.photo} />
-        <Typography variant="h3">{participant.name}</Typography>
-      </div>
-      <div ref={chatRef} onScroll={handleScroll} className={styles.messages}>
-        <div className={styles.messageList}>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <header className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-6">
+        <Link href={{ query: {} }} aria-label={t('ChatBox.back')} className="-ml-2 flex size-10 items-center justify-center rounded-control text-ink hover:bg-tint lg:hidden">
+          <ChevronLeft className="size-5" aria-hidden />
+        </Link>
+        <Avatar name={participant.name} photo={participant.photo} />
+        <h2 className="m-0 min-w-0 flex-1 truncate font-display text-xl font-semibold tracking-tight text-ink">{participant.name}</h2>
+        {details && (
+          <Dialog.Root>
+            <Dialog.Trigger className="flex h-10 cursor-pointer items-center gap-2 rounded-control border border-line bg-white px-3 font-sans text-sm font-semibold text-ink hover:border-ink xl:hidden">
+              <Info className="size-4" aria-hidden />
+              {t('ChatBox.details')}
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-[1300] bg-ink/40" />
+              <Dialog.Content
+                aria-describedby={undefined}
+                className="fixed inset-y-0 right-0 z-[1300] w-full max-w-sm overflow-y-auto bg-white p-6 font-sans text-body shadow-raised"
+              >
+                <Dialog.Title className="sr-only">{t('ChatBox.details')}</Dialog.Title>
+                <Dialog.Close
+                  aria-label={t('ChatBox.close')}
+                  className="absolute top-4 right-4 flex size-10 cursor-pointer items-center justify-center rounded-control border-0 bg-transparent text-muted hover:bg-ink/5 hover:text-ink"
+                >
+                  <X className="size-5" aria-hidden />
+                </Dialog.Close>
+                {details}
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+        )}
+      </header>
+      <div ref={chatRef} onScroll={handleScroll} className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 py-6 sm:px-6">
+        <div className="flex flex-col gap-4">
           <div ref={topRef} />
-          {messages.map((message, index) =>
-            me === message.sender.id ? (
-              <MessageMe key={message.id ?? message.uuid} message={message} isLast={messages.length === index + 1} />
+          {messages.map((item, index) =>
+            me === item.sender.id ? (
+              <MessageMe key={item.id ?? item.uuid} message={item} isLast={messages.length === index + 1} />
             ) : (
-              <MessageOther key={message.id ?? message.uuid} message={message} />
+              <MessageOther key={item.id ?? item.uuid} message={item} />
             )
           )}
         </div>
       </div>
       <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
-      <div className={styles.inputField}>
-        <form onSubmit={handleSubmit} className={styles.form}>
+      <form onSubmit={handleSubmit} className="border-t border-line px-4 py-3 sm:px-6">
+        <div className="flex items-end gap-2 rounded-panel border border-line bg-white py-1.5 pr-1.5 pl-4 focus-within:border-primary focus-within:ring-3 focus-within:ring-primary/20">
           <AutoGrowTextarea
             value={message}
             autoComplete="off"
-            onKeyDown={handleKeyPress}
-            onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setMessage(e.target.value)}
+            onKeyDown={handleKeyDown}
+            onChange={e => setMessage(e.target.value)}
             placeholder={t('ChatBox.input.placeholder')}
-            className={styles.input}
+            className="flex-1 self-center"
           />
-          <Button type="submit" className={styles.sendButton} disabled={disableSend}>
-            <SendRoundedIcon/>
-          </Button>
-        </form>
-      </div>
+          <button
+            type="submit"
+            aria-label={t('ChatBox.send')}
+            disabled={disableSend}
+            className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-primary text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+          >
+            <SendHorizontal className="size-5" aria-hidden />
+          </button>
+        </div>
+      </form>
     </div>
   );
-}
+};
 
 export default ChatBox;

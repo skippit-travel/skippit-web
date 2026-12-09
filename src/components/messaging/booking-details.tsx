@@ -1,59 +1,55 @@
+import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import ROUTES from 'utils/vars/routes';
-import Divider from 'components/general/divider';
-import BookingDef, { type BookingProductDef } from 'utils/shapes/booking-def';
-import Product from 'utils/vars/product';
 import { format } from 'utils/date';
-import Typography from '@mui/material/Typography';
-import BusinessBookingActions from 'components/messaging/business-booking-actions';
-import ProductSummary from 'components/public/product/product-summary';
+import ROUTES from 'utils/vars/routes';
+import type BookingDef from 'utils/shapes/booking-def';
+import BookingBadges from 'components/bookings/booking-badges';
 import OfferBreakdown from 'components/public/book/offer-breakdown';
-import styles from 'components/messaging/booking-details.module.scss';
+import ProductSummary from 'components/public/product/product-summary';
+import BusinessBookingActions from 'components/messaging/business-booking-actions';
 
 type Props = {
-  product: BookingProductDef;
   booking: BookingDef;
-  bookingMeInfo: {
-    isBusiness: boolean;
-  };
+  isBusiness: boolean;
   onApprove: () => void;
   onReject: () => void;
   onCancel: () => void;
 };
 
-const BookingDetails = ({ product, booking, bookingMeInfo, onApprove, onReject, onCancel }: Props) => {
+const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: Props) => {
   const { t } = useI18n();
+  const productHref = `${'user' in booking.product ? ROUTES.PROFILES : ROUTES.YACHTS}/${booking.product.id}`;
+  const facts = [
+    { label: t('BookRequest.details.checkIn'), value: format(new Date(booking.from), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.checkOut'), value: format(new Date(booking.to), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.guests'), value: booking.guests },
+  ];
   return (
-    <div className={styles.container}>
-      <Typography variant="h3" className={styles.title}>
-        {t('BookingDetails.title')}
-      </Typography>
-      {Product.SKIPPER === product.type && <ProductSummary product={product} href={`${ROUTES.PROFILES}/${product.id}`} />}
-      <Divider className={styles.divider} />
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetails.checkIn')}</span>
-        <span className={styles.detailItemValue}>{format(new Date(booking.from), 'dd MMMM')}</span>
+    <div className="flex flex-col gap-6 font-sans text-body">
+      <div className="flex flex-col gap-2">
+        <h2 className="m-0 font-display text-xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h2>
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
       </div>
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetails.checkOut')}</span>
-        <span className={styles.detailItemValue}>{format(new Date(booking.to), 'dd MMMM')}</span>
+      <ProductSummary product={booking.product} href={productHref} />
+      <dl className="m-0 flex flex-col gap-2 border-t border-line pt-5 text-[15px]">
+        {facts.map(fact => (
+          <div key={fact.label} className="flex justify-between gap-4">
+            <dt className="text-muted">{fact.label}</dt>
+            <dd className="m-0 font-medium text-ink">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="border-t border-line pt-5">
+        <h3 className="m-0 mb-3 font-display text-lg font-semibold tracking-tight text-ink">{t('OverviewOffer.offer')}</h3>
+        <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
       </div>
-      <div className={styles.detailItem}>
-        <span className={styles.detailItemLabel}>{t('BookingDetails.guests')}</span>
-        <span className={styles.detailItemValue}>{booking.guests}</span>
-      </div>
-      <Divider className={styles.divider} />
-      <Typography variant="h3">{t('OverviewOffer.offer')}</Typography>
-      <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
-      {bookingMeInfo.isBusiness && (
-        <BusinessBookingActions
-          status={booking.bookStatus}
-          onApprove={onApprove}
-          onReject={onReject}
-          onCancel={onCancel}
-          className={styles.businessBookingActions}
-        />
-      )}
+      {isBusiness && <BusinessBookingActions status={booking.bookStatus} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />}
+      <Link
+        href={`${isBusiness ? ROUTES.BUSINESS_BOOKINGS : ROUTES.TRIPS}/${booking.id}`}
+        className="text-[15px] font-semibold text-primary no-underline hover:underline"
+      >
+        {t('BookingDetails.view')}
+      </Link>
     </div>
   );
 };
