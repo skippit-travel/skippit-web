@@ -21,17 +21,25 @@ const BankPage = () => {
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
   const [failed, setFailed] = useState(false);
+  const [paying, setPaying] = useState(false);
 
   const onBuy = () => {
-    if (!instance) return;
+    if (!instance || paying) return;
     setFailed(false);
-    instance.requestPaymentMethod().then(({ nonce }) => {
-      const { bookingId, requireApproval } = router.query;
-      api
-        .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
-        .then(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }))
-        .catch(() => setFailed(true));
-    });
+    setPaying(true);
+    const { bookingId, requireApproval } = router.query;
+    instance
+      .requestPaymentMethod()
+      .then(({ nonce }) =>
+        api
+          .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
+          .then(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }))
+          .catch(() => {
+            setFailed(true);
+            setPaying(false);
+          })
+      )
+      .catch(() => setPaying(false));
   };
 
   return (
@@ -46,7 +54,7 @@ const BankPage = () => {
             <button
               type="button"
               onClick={onBuy}
-              disabled={!instance}
+              disabled={!instance || paying}
               className="mt-6 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
             >
               {t('BankPage.pay')}
