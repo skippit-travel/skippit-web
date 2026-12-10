@@ -1,5 +1,5 @@
 # Choose licence types and add or remove licences and qualifications on step 3 of the skipper listing wizard.
-# touches: src/components/business/profile/crew-listing-licence.tsx src/components/business/profile/qualifications/add-qualification-modal.tsx src/components/business/profile/qualifications/qualification-item.tsx src/hooks/listings/use-crew-listing.ts src/pages/listing/crew/[id]/[step].tsx
+# touches: src/components/business/profile/crew-listing-licence.tsx src/components/business/profile/qualifications/add-qualification-modal.tsx src/components/business/profile/qualifications/qualification-item.tsx src/components/general/photo/image-drop-field.tsx src/components/layout/modal/modal.tsx src/hooks/listings/use-crew-listing.ts src/pages/listing/crew/[id]/[step].tsx src/components/general/notification.tsx
 # covers: /listing/crew/[id]/[step]
 # expects: the licence step shows a Motorboat and a Sailboat checkbox and the Add licence and Add qualification buttons (crew-listing-licence.tsx: CrewListingLicence) -> Open licence step
 # expects: after an empty step is saved, the licence type and qualification errors show under their fields (crew-listing-licence.tsx: errorOf) -> Show required errors
@@ -8,7 +8,9 @@
 # expects: Add licence (the listing crew licence add licence button of crew-listing-licence.tsx) opens the Add a Licence dialog with the licences and Other (crew-listing-licence.tsx: CrewListingLicence, add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: Add stays disabled until a choice and a photo are both given (add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: choosing Other shows a custom title field, and Add stays disabled while the title is blank (add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
+# expects: a file that is not a JPEG or PNG is refused with "Choose a JPG or PNG image.", and closing that toast keeps the dialog open with its choices (image-drop-field.tsx: ImageDropField; use-image-dropzone.ts: useImageDropzone; modal.tsx: Modal; notification.tsx: NotificationProvider, keepOpenOnToast) -> Refuse a text file
 # expects: Cancel closes the dialog without adding anything and the next dialog starts empty (add-qualification-modal.tsx: AddQualificationModal, crew-listing-licence.tsx: CrewListingLicence) -> Cancel licence dialog
+# expects: an Add the backend fails shows "The upload failed. Please try again.", keeps the dialog open with its choices and lists nothing (add-qualification-modal.tsx: AddQualificationModal; use-crew-listing.ts: onAddQualification) -> Add listed licence
 # expects: Add uploads the photo with the chosen licence, stores it on the listing and lists it (use-crew-listing.ts: onAddQualification, [step].tsx: onAddQualification) -> Add listed licence
 # expects: a listed licence shows the title of its option (crew-listing-licence.tsx: getQualification) -> Add listed licence
 # expects: a listed licence shows its photo as a thumbnail (qualification-item.tsx: QualificationItem) -> Add listed licence
@@ -91,6 +93,20 @@ pw.sh run-code "async page => {
   if (await add.isDisabled()) throw new Error('Add is disabled with Other, a title and a photo');
 }" > /dev/null
 
+step "Refuse a text file" "In the open dialog choose a .txt file; a toast asks for a JPG or PNG image. Close the toast; the dialog stays open with the custom title still typed."
+printf 'not an image\n' > "$VERIFY_DIR/not-an-image.txt"
+pw.sh run-code "async page => {
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('input[type=file]').setInputFiles('$VERIFY_DIR/not-an-image.txt');
+  const toast = page.getByRole('alert').filter({ hasText: 'Choose a JPG or PNG image.' });
+  await toast.waitFor();
+  await toast.getByRole('button', { name: 'Close' }).click();
+  await toast.waitFor({ state: 'detached' });
+  await dialog.getByRole('heading', { name: 'Add a Licence' }).waitFor();
+  const title = await dialog.getByRole('textbox', { name: 'Custom licence title' }).inputValue();
+  if (title !== 'verify-wizard-licence-draft') throw new Error('the dialog lost its custom title: ' + title);
+}" > /dev/null
+
 step "Cancel licence dialog" "Choose Cancel; the dialog closes, nothing is listed or stored, and Add licence opens a dialog with no choice, no photo and Add disabled."
 pw.sh run-code "async page => {
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
@@ -108,15 +124,24 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET /api/business/listings/skippers/$id | jq -e '(.values.qualifications // []) | length == 0' > /dev/null
 
-step "Add listed licence" "Choose a licence and a photo and choose Add; the dialog closes and the licence is listed with its title and thumbnail and stored on the listing."
+step "Add listed licence" "Choose a licence and a photo and choose Add while the upload fails; an error toast shows, the dialog stays open and nothing is listed. Choose Add again; the dialog closes and the licence is listed with its title and thumbnail and stored on the listing."
 pw.sh run-code "async page => {
-  await page.getByRole('button', { name: 'Add licence' }).click();
-  const dialog = page.getByRole('dialog');
-  await dialog.getByRole('heading', { name: 'Add a Licence' }).waitFor();
-  await dialog.getByRole('combobox').selectOption('3');
-  await dialog.locator('input[type=file]').setInputFiles('$photo');
-  await dialog.getByRole('button', { name: 'Add', exact: true }).click();
-  await dialog.waitFor({ state: 'detached' });
+  await page.route('**/skippers/$id/qualifications', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.getByRole('button', { name: 'Add licence' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('combobox').selectOption('3');
+    await dialog.locator('input[type=file]').setInputFiles('$photo');
+    await dialog.getByRole('button', { name: 'Add', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'The upload failed. Please try again.' }).waitFor();
+    await dialog.getByRole('heading', { name: 'Add a Licence' }).waitFor();
+    if (await page.getByRole('main').getByRole('listitem').filter({ hasText: 'Offshore certificate' }).count()) throw new Error('a failed upload is listed');
+  } finally {
+    await page.unroute('**/skippers/$id/qualifications');
+  }
+  if ((await page.getByRole('dialog').getByRole('combobox').inputValue()) !== '3') throw new Error('the dialog lost its licence choice');
+  await page.getByRole('dialog').getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
   const item = page.getByRole('main').getByRole('listitem').filter({ hasText: 'Offshore certificate' });
   await item.waitFor();
   await item.locator('img').waitFor();

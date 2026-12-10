@@ -12,6 +12,7 @@ import MessageMe from 'components/messaging/message-me';
 import MessageOther from 'components/messaging/message-other';
 import ScrollToBottom from 'components/messaging/scroll-to-bottom';
 import AutoGrowTextarea from 'components/general/inputs/auto-grow-textarea';
+import { keepOpenOnToast } from 'components/general/notification';
 
 type Props = {
   participant: UserDef;
@@ -78,6 +79,7 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
               <Dialog.Overlay className="fixed inset-0 z-[1300] bg-ink/40" />
               <Dialog.Content
                 aria-describedby={undefined}
+                onInteractOutside={keepOpenOnToast}
                 className="fixed inset-y-0 right-0 z-[1300] w-full max-w-sm overflow-y-auto bg-white p-6 font-sans text-body shadow-raised"
               >
                 <Dialog.Title className="sr-only">{t('ChatBox.details')}</Dialog.Title>

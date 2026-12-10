@@ -15,12 +15,14 @@
 # expects: an empty submit shows "Enter the VAT number" (company-form-page.tsx: validate) -> Submit empty form
 # expects: an empty submit shows "Enter the director’s name" (company-form-page.tsx: validate) -> Submit empty form
 # expects: a save the backend refuses (no phone number typed) stores no company (use-company-form.ts: onSubmit) -> Save without phone
-# expects: a save returns to the companies list even when the backend refused it (use-company-form.ts: onSubmit) -> Save without phone
+# expects: a save the backend refuses shows "The company could not be saved. Check the details and try again." and keeps the form open (use-company-form.ts: onSubmit) -> Save without phone
 # expects: Save stores a new company with every field entered and lists it by registered name (use-company-form.ts: onSubmit; company-form-page.tsx: onSubmit) -> Save new company
 # expects: the edit page titles itself with the company name, shows the Edit breadcrumb and fills every field with the stored values (companies/[id].tsx: CompanyEditPage; use-company-form.ts: useCompanyForm; company-form-page.tsx: CompanyFormPage) -> Open edit page
 # expects: Back returns to the companies list without saving (form-actions.tsx: FormActions) -> Back from edit
 # expects: Save on an existing company updates it with every changed field (use-company-form.ts: onSubmit) -> Save edit
+# expects: a logo upload the backend fails shows "The upload failed. Please try again." and no Delete button (use-upload-company-logo.ts: onUpload) -> Upload logo
 # expects: choosing a logo on an existing company uploads it at once and shows Delete (use-upload-company-logo.ts: useUploadCompanyLogo, onUpload) -> Upload logo
+# expects: a logo delete the backend fails shows "The image could not be deleted. Please try again." and keeps the logo and the fields (use-upload-company-logo.ts: onDelete) -> Delete logo
 # expects: Delete on the logo removes it from the company (use-upload-company-logo.ts: onDelete) -> Delete logo
 # expects: Delete on the logo resets every field of the form to empty (use-upload-company-logo.ts: onDelete) -> Delete logo
 # expects: choosing a logo on a new company creates a draft company that the list shows as Company #id (use-upload-company-logo.ts: onUpload; companies/index.tsx: SettingsCompaniesPage) -> Add company with logo first
@@ -106,17 +108,19 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET /api/companies | jq -e 'length == 0' > /dev/null
 
-step "Save without phone" "Fill every field, country included, except the phone and choose Save; the backend refuses it, the list opens and no company is stored."
+step "Save without phone" "Fill every field, country included, except the phone and choose Save; the backend refuses it, an error toast says the company could not be saved, the form stays open and no company is stored."
 fill_company "$name_a" "$n-brand" Attica Lavrio 19500 "1 Harbour Road" "Pier 4" "" "company-$stamp@example.com" https://verify.example.com EL 123456789 "Ann Director" yes
-save_to_list
-pw.sh run-code "async page => { await page.getByText('No companies yet.', { exact: true }).waitFor(); }" > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('alert').filter({ hasText: 'The company could not be saved. Check the details and try again.' }).waitFor();
+  if (!page.url().endsWith('/settings/companies/add')) throw new Error('the form closed after a refused save: ' + page.url());
+  const name = await page.locator('input[name=\"company.registeredName\"]').inputValue();
+  if (name !== '$name_a') throw new Error('the form lost its values: ' + name);
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/company-save-refused.png" > /dev/null
 api.sh --as "$owner" GET /api/companies | jq -e 'length == 0' > /dev/null
 
-step "Save new company" "Add a company with every field filled and choose Save; the list shows its registered name and the backend stores every field."
-pw.sh run-code "async page => {
-  await page.getByRole('link', { name: 'Add company' }).click();
-  await page.waitForURL('**/settings/companies/add');
-}" > /dev/null
+step "Save new company" "Add the phone to the open form and choose Save; the list shows its registered name and the backend stores every field."
 fill_company "$name_a" "$n-brand" Attica Lavrio 19500 "1 Harbour Road" "Pier 4" 6941234567 "company-$stamp@example.com" https://verify.example.com EL 123456789 "Ann Director" yes
 save_to_list
 pw.sh run-code "async page => { await page.getByRole('link', { name: '$name_a', exact: true }).waitFor(); }" > /dev/null
@@ -162,19 +166,37 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET "/api/companies/$id" | tee "$EVIDENCE/company-edited.json" | jq -e --arg n "$n" --arg r "$name_b" --arg e "edited-$stamp@example.com" '.registeredName == $r and .brandName == ($n + "-brand-2") and .state == "Cyclades" and .city == "Syros" and .zip == "84100" and .address == "2 Quay Street" and .address2 == "Berth 9" and .phone.value == "306987654321" and .email == $e and .website == "https://edited.example.com" and .vatCode == "GR" and .vatNumber == "987654321" and .directorName == "Bob Director" and .country.iso == "GR"' > /dev/null
 
-step "Upload logo" "Open the company and choose a logo file; the Delete button shows and the backend holds the logo before any Save."
+step "Upload logo" "Open the company and choose a logo while the upload fails; an error toast shows and no Delete button. Choose it again; the Delete button shows and the backend holds the logo before any Save."
 pw.sh run-code "async page => {
   await page.getByRole('link', { name: '$name_b', exact: true }).click();
   await page.waitForURL('**/settings/companies/$id');
   await page.waitForFunction(() => document.querySelector('input[name=\"company.vatNumber\"]')?.value);
+  await page.route('**/api/companies/$id/logo', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.locator('input[type=\"file\"]').setInputFiles('$logo');
+    await page.getByRole('alert').filter({ hasText: 'The upload failed. Please try again.' }).waitFor();
+    if (await page.getByRole('button', { name: 'Delete', exact: true }).count()) throw new Error('Delete shows after a failed upload');
+  } finally {
+    await page.unroute('**/api/companies/$id/logo');
+  }
   await page.locator('input[type=\"file\"]').setInputFiles('$logo');
   await page.getByRole('button', { name: 'Delete', exact: true }).waitFor();
 }" > /dev/null
 wait_for 15 logo_is_set > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/logo-uploaded.png" > /dev/null
 
-step "Delete logo" "Choose Delete on the logo; it disappears from the page and the company, and every field of the form is emptied."
+step "Delete logo" "Choose Delete on the logo while the delete fails; an error toast shows and the logo and fields stay. Choose Delete again; it disappears from the page and the company, and every field of the form is emptied."
 pw.sh run-code "async page => {
+  await page.route('**/api/companies/$id/logo', route => route.request().method() === 'DELETE' ? route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }) : route.continue());
+  try {
+    await page.getByRole('button', { name: 'Delete', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'The image could not be deleted. Please try again.' }).waitFor();
+    await page.getByRole('button', { name: 'Delete', exact: true }).waitFor();
+    const name = await page.locator('input[name=\"company.registeredName\"]').inputValue();
+    if (name !== '$name_b') throw new Error('a failed delete emptied the form: ' + name);
+  } finally {
+    await page.unroute('**/api/companies/$id/logo');
+  }
   await page.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('button', { name: 'Delete', exact: true }).waitFor({ state: 'detached' });
   await page.waitForFunction(() => document.querySelector('input[name=\"company.registeredName\"]')?.value === '');

@@ -1,5 +1,5 @@
 # Read a booking's details beside its conversation, and approve, reject or cancel it as the skipper's owner.
-# touches: src/components/messaging/booking-details.tsx src/components/messaging/business-booking-actions.tsx src/components/messaging/messages-page.tsx src/hooks/messaging/use-business-booking-actions.ts
+# touches: src/components/messaging/booking-details.tsx src/components/messaging/business-booking-actions.tsx src/components/messaging/messages-page.tsx src/hooks/messaging/use-business-booking-actions.ts src/components/messaging/chat-box.tsx
 # expects: the open conversation shows its booking in a side panel with the booking number and the book and payment status badges (booking-details.tsx: BookingDetails; messages-page.tsx: MessagesPage) -> Open details as client
 # expects: the panel's product summary links to the skipper's public profile (booking-details.tsx: BookingDetails) -> Open details as client
 # expects: the panel lists the check-in date, the check-out date and the guests (booking-details.tsx: BookingDetails) -> Open details as client
@@ -20,6 +20,9 @@
 # expects: Reject asks for confirmation with the reject message (use-business-booking-actions.ts: act) -> Reject request
 # expects: Confirming Reject stores the booking as REJECTED and the panel shows it at once (messages-page.tsx: onReject; use-business-booking-actions.ts: useBusinessBookingActions, act) -> Reject request
 # expects: a rejected booking offers no action to its owner (business-booking-actions.tsx: BusinessBookingActions) -> Reject request
+# expects: an approve or reject the backend fails shows "The booking could not be approved. Please try again." or "The booking could not be rejected. Please try again." and leaves the booking pending (use-business-booking-actions.ts: act) -> Show failed approve and reject
+# expects: closing a failure toast keeps the booking details drawer open (chat-box.tsx: ChatBox; notification.tsx: keepOpenOnToast) -> Open details in dialog
+# expects: a cancel the backend fails shows "The booking could not be cancelled. Please try again." and leaves the booking approved (use-business-booking-actions.ts: act) -> Show failed cancel
 
 prefix=verify-msg-actions-$EPOCHSECONDS
 
@@ -89,6 +92,28 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 }" > /dev/null
 test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVAL_PENDING
 
+step "Show failed approve and reject" "The owner confirms Approve, then Reject, while the backend fails both; each shows its error toast and the booking stays pending with both buttons."
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  const panel = page.locator('aside');
+  const fail = route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' });
+  await page.route(/[/]api[/]bookings[/]$id1[/](approve|reject)\$/, fail);
+  try {
+    for (const [button, message] of [['Approve', 'The booking could not be approved. Please try again.'], ['Reject', 'The booking could not be rejected. Please try again.']]) {
+      await panel.getByRole('button', { name: button, exact: true }).click();
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'Confirm' }).click();
+      await dialog.waitFor({ state: 'detached' });
+      await page.getByRole('alert').filter({ hasText: message }).waitFor();
+      await panel.getByRole('button', { name: button, exact: true }).waitFor();
+    }
+  } finally {
+    await page.unroute(/[/]api[/]bookings[/]$id1[/](approve|reject)\$/);
+  }
+  await panel.getByText('Pending approval', { exact: true }).waitFor();
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh screenshot --filename="$EVIDENCE/owner-approve-failed.png" > /dev/null
+test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVAL_PENDING
+
 step "Approve booking" "The owner chooses Approve and confirms; the panel shows Approved and only Cancel booking, and the booking is stored as approved."
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   const panel = page.locator('aside');
@@ -111,6 +136,25 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await dialog.getByRole('heading', { name: 'You are about to cancel this book request. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await dialog.waitFor({ state: 'detached' });
+  await panel.getByText('Approved', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: 'Cancel booking' }).waitFor();
+}" > /dev/null
+test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVED
+
+step "Show failed cancel" "The owner confirms Cancel booking while the backend fails it; an error toast shows and the booking stays approved with Cancel booking."
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  const panel = page.locator('aside');
+  const fail = route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' });
+  await page.route('**/api/bookings/$id1/cancel', fail);
+  try {
+    await panel.getByRole('button', { name: 'Cancel booking' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Confirm' }).click();
+    await dialog.waitFor({ state: 'detached' });
+    await page.getByRole('alert').filter({ hasText: 'The booking could not be cancelled. Please try again.' }).waitFor();
+  } finally {
+    await page.unroute('**/api/bookings/$id1/cancel');
+  }
   await panel.getByText('Approved', { exact: true }).waitFor();
   await panel.getByRole('button', { name: 'Cancel booking' }).waitFor();
 }" > /dev/null
@@ -139,7 +183,7 @@ pw.sh run-code "async page => {
   if (await panel.getByRole('button').count()) throw new Error('a client sees action buttons in the booking panel');
 }" > /dev/null
 
-step "Open details in dialog" "On a narrower screen the owner opens the pending second booking's conversation; the side panel is hidden and the chat header's Booking button opens the same details with Approve and Reject in a dialog."
+step "Open details in dialog" "On a narrower screen the owner opens the pending second booking's conversation; the side panel is hidden and the chat header's Booking button opens the same details with Approve and Reject in a dialog. A failed Reject shows a toast, and closing it keeps the dialog open."
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await page.setViewportSize({ width: 1000, height: 900 });
   await page.goto('$WEB/business/messages/$conv2');
@@ -149,6 +193,20 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await dialog.getByRole('button', { name: 'Approve', exact: true }).waitFor();
   await dialog.getByRole('button', { name: 'Reject', exact: true }).waitFor();
   if (await page.locator('aside').getByRole('heading', { name: 'Booking #$id2' }).isVisible()) throw new Error('the side panel shows on a narrow screen');
+  await page.route('**/api/bookings/$id2/reject', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await dialog.getByRole('button', { name: 'Reject', exact: true }).click();
+    const confirm = page.getByRole('dialog').filter({ hasText: 'You are about to reject this book request. Are you sure?' });
+    await confirm.getByRole('button', { name: 'Confirm' }).click();
+    await confirm.waitFor({ state: 'detached' });
+    const toast = page.getByRole('alert').filter({ hasText: 'The booking could not be rejected. Please try again.' });
+    await toast.waitFor();
+    await toast.getByRole('button', { name: 'Close' }).click();
+    await toast.waitFor({ state: 'detached' });
+    await dialog.getByRole('heading', { name: 'Booking #$id2' }).waitFor();
+  } finally {
+    await page.unroute('**/api/bookings/$id2/reject');
+  }
   await dialog.getByRole('button', { name: 'Close' }).click();
   await dialog.waitFor({ state: 'detached' });
   await page.setViewportSize({ width: 1440, height: 900 });

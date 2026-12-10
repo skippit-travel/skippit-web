@@ -43,11 +43,12 @@ const CrewListingProfile = ({
       owner: skipperId,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => setValues(state => ({ ...state, galleryPhotos: [...(state.galleryPhotos ?? []), res.data] }))));
+      onUploaded: image => setValues(state => ({ ...state, galleryPhotos: [...(state.galleryPhotos ?? []), image] })),
+    });
   };
 
   const onDeleteImage = (id: number) => {
-    onDelete(id).then(() => setValues(state => ({ ...state, galleryPhotos: state.galleryPhotos?.filter(image => image.id !== id) })));
+    onDelete(id, () => setValues(state => ({ ...state, galleryPhotos: state.galleryPhotos?.filter(image => image.id !== id) })));
   };
 
   const error = (name: string) => {

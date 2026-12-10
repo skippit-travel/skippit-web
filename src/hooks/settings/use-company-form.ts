@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import useUploadCompanyLogo from 'hooks/file/use-upload-company-logo';
+import { useNotification } from 'components/general/notification';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 import type CompanyDef from 'utils/shapes/general/company-def';
@@ -18,15 +19,18 @@ export default function useCompanyForm(id?: string) {
   const countries = countryData.map(country => ({ value: country.id, label: t(country.name) }));
   const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
+  const { notifyError } = useNotification();
 
   const onSubmit = async (values: { company: CompanyDef }) => {
     try {
       if (values.company.id) await api.put(paths.companies, values.company);
       else await api.post(paths.companies, values.company);
-      await mutate(paths.companies);
-    } finally {
-      router.push(ROUTES.SETTINGS_COMPANIES);
+    } catch {
+      notifyError('settings.company.save.failed');
+      return;
     }
+    await mutate(paths.companies);
+    router.push(ROUTES.SETTINGS_COMPANIES);
   };
 
   return {

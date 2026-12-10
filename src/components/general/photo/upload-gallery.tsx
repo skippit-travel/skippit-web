@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import useI18n from 'i18n/use-i18n';
-import { useDropzone } from 'react-dropzone';
+import useImageDropzone from 'hooks/file/use-image-dropzone';
 import { ImagePlus, X } from 'lucide-react';
 import { ImageDef } from 'utils/shapes/general/image-shape';
 
@@ -13,14 +13,7 @@ type Props = {
 
 const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: Props) => {
   const { t } = useI18n();
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: {
-      'image/jpeg': ['.jpg', '.jpeg'],
-      'image/pjpeg': ['.pjpeg'],
-      'image/png': ['.png'],
-    },
-    onDrop: onUpload,
-  });
+  const { getRootProps, getInputProps, isDragActive } = useImageDropzone({ onDropAccepted: onUpload });
   return (
     <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-3 font-sans">
       {values.map((photo, index) => (

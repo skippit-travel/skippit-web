@@ -6,10 +6,11 @@
 # expects: choosing an image clears the message of its side only (use-crew-listing.ts: updateIdentityCardErrors, crew-listing-identity-card-modal.tsx: CrewListingIdentityCardModal) -> Choosing a side clears its message
 # expects: Submit with only one side shows the other side's message and uploads nothing (use-crew-listing.ts: onUploadIdentityCard) -> Choosing a side clears its message
 # expects: Cancel closes the dialog and forgets the chosen images (use-crew-listing.ts: closeIdentityCardModal, crew-listing-identity-card-modal.tsx: close) -> Cancel forgets images
+# expects: an identity card upload the backend fails with another status than 406 shows "The upload failed. Please try again." and keeps the dialog open (use-crew-listing.ts: onUploadIdentityCard) -> Upload both sides
 # expects: both sides are stored as the listing's identity card images (use-crew-listing.ts: onUploadIdentityCard) -> Upload both sides
 # expects: the uploaded listing is submitted for review (use-crew-listing.ts: onUploadIdentityCard) -> Upload both sides
 # expects: after the upload the owner moves on to the availability page (use-crew-listing.ts: onUploadIdentityCard) -> Upload both sides
-# expects: a listing the backend no longer accepts for editing opens no dialog on Submit and shows no error (use-crew-listing.ts: submit) -> Resubmit is ignored
+# expects: a listing the backend no longer accepts for editing opens no dialog on Submit and shows "Your listing could not be saved. Please try again." (use-crew-listing.ts: submit; use-listing.ts: onSubmit) -> Resubmit is refused
 # expects: a refused upload (406) keeps the dialog open, uploads nothing and marks the failing steps (use-crew-listing.ts: onUploadIdentityCard) -> Upload refused
 # expects: when saving returns validation errors Submit opens no dialog and marks the failing steps (use-crew-listing.ts: submit) -> Save refused
 
@@ -76,11 +77,19 @@ pw.sh run-code "async page => {
   await dialog.getByText('Front image of identity card is required').waitFor();
 }" > /dev/null
 
-step "Upload both sides" "Choose a front and a back image and choose Submit; the owner lands on the availability page, both images are stored and the listing is PENDING."
+step "Upload both sides" "Choose a front and a back image and choose Submit while the upload fails; an error toast shows and the dialog stays. Choose Submit again; the owner lands on the availability page, both images are stored and the listing is PENDING."
 pw.sh run-code "async page => {
   const dialog = page.getByRole('dialog');
   await dialog.locator('input[type=file]').nth(0).setInputFiles('$front');
   await dialog.locator('input[type=file]').nth(1).setInputFiles('$back');
+  await page.route('**/api/business/listings/skippers/$id', route => route.request().method() === 'POST' ? (route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }))(route) : route.continue());
+  try {
+    await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'The upload failed. Please try again.' }).waitFor();
+    await dialog.getByRole('button', { name: 'Submit', exact: true }).waitFor();
+  } finally {
+    await page.unroute('**/api/business/listings/skippers/$id');
+  }
   await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
   await page.waitForURL('**/business/listings/skippers/$id/availability', { timeout: 30000 });
 }" > /dev/null
@@ -89,7 +98,7 @@ db.sh "select original_filename from skp_file where product_fk = $id and upload_
 grep -qx 'wizard-id-front.png' "$EVIDENCE/identity-files.txt"
 test "$(api.sh --as "$owner" GET /api/business/listings/skippers/$id/status)" = '"PENDING"'
 
-step "Resubmit is ignored" "Open the last step of the submitted listing again and choose Submit for Review; the save is refused, no dialog opens and the page stays."
+step "Resubmit is refused" "Open the last step of the submitted listing again and choose Submit for Review; the save is refused, an error toast says the listing could not be saved, no dialog opens and the page stays."
 pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/company');
   await page.getByRole('button', { name: 'Submit for Review' }).waitFor();
@@ -98,6 +107,7 @@ pw.sh run-code "async page => {
   const response = await saved;
   if (response.status() < 400) throw new Error('saving a submitted listing answered ' + response.status());
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  await page.getByRole('alert').filter({ hasText: 'Your listing could not be saved. Please try again.' }).waitFor();
   if (await page.getByRole('dialog').count()) throw new Error('a refused save opened the identity card dialog');
   await page.getByRole('button', { name: 'Submit for Review' }).waitFor();
 }" > /dev/null

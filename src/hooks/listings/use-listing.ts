@@ -3,6 +3,7 @@ import Permission from 'auth/permission';
 import { checkPermissions, refreshToken, useAuthenticated } from 'auth/auth-store';
 import CrewStep from 'utils/vars/product/crew/crew-step';
 import { stepOrder, type ListingStep, type ListingSteps } from 'utils/helpers/listing/listing-types';
+import { useNotification } from 'components/general/notification';
 
 export type DraftSaveOptions = { navigation?: 'back' | 'next'; redirectStep?: ListingStep; redirectPath?: string };
 type StepValues = { step: CrewStep };
@@ -37,6 +38,7 @@ function getLastVisitedStep(steps: ListingSteps, lastVisitedStep: CrewStep, curr
 export default function useListing<V extends StepValues>({ steps, draftSave, submit }: Options<V>) {
   const router = useRouter();
   const { authorities } = useAuthenticated();
+  const { notifyError } = useNotification();
   const currentStep = stepKeys(steps).find(stepKey => steps[stepKey].path === router.asPath);
 
   const onDraftSave = (values: V, { navigation, redirectStep, redirectPath }: DraftSaveOptions) => {
@@ -59,13 +61,13 @@ export default function useListing<V extends StepValues>({ steps, draftSave, sub
       } else if (redirectPath) {
         router.push(redirectPath);
       }
-    });
+    }, () => notifyError('listing.save.failed'));
   };
 
   const onSubmit = (values: V) => {
     const step = stepKeys(steps).find(stepKey => steps[stepKey].isLast) ?? values.step;
 
-    return submit({ ...values, step });
+    return submit({ ...values, step }).catch(() => notifyError('listing.save.failed'));
   };
 
   return {

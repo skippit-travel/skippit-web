@@ -1,9 +1,12 @@
 # Change your profile photo, email and password on Personal & Security.
-# touches: src/pages/settings/personal.tsx src/components/settings/personal/edit-email.tsx src/components/settings/personal/change-password.tsx src/components/settings/personal/upload-photo.tsx
+# touches: src/pages/settings/personal.tsx src/components/settings/personal/edit-email.tsx src/components/settings/personal/change-password.tsx src/components/settings/personal/upload-photo.tsx src/hooks/file/use-upload.ts src/hooks/file/use-image-dropzone.ts
 # covers: /settings/personal
 # expects: the personal page shows the placeholder photo, the account's email and the date the password was last changed, and no Delete button without a photo (personal.tsx: PersonalSettingsPage; upload-photo.tsx: UploadPhoto; change-password.tsx: ChangePassword) -> Open personal page
-# expects: a file that is not a JPEG or PNG is ignored and nothing is uploaded (upload-photo.tsx: UploadPhoto; personal.tsx: onUploadLocal, onUpload) -> Ignore unsupported file
+# expects: a file that is not a JPEG or PNG is refused with "Choose a JPG or PNG image." and nothing is uploaded (upload-photo.tsx: UploadPhoto; use-image-dropzone.ts: useImageDropzone, rejectionMessage) -> Refuse unsupported file
+# expects: an image larger than 10 MB is refused with "Choose an image smaller than 10 MB." and nothing is uploaded (use-image-dropzone.ts: useImageDropzone, rejectionMessage) -> Refuse unsupported file
+# expects: an upload the backend fails shows "The upload failed. Please try again." and keeps the placeholder (use-upload.ts: onUpload; personal.tsx: onUploadLocal) -> Upload photo
 # expects: choosing an image uploads it as the profile photo, shows it and offers Delete (personal.tsx: onUploadLocal, onUpload; upload-photo.tsx: UploadPhoto) -> Upload photo
+# expects: a delete the backend fails shows "The image could not be deleted. Please try again." and keeps the photo (use-upload.ts: onDelete; personal.tsx: onDeleteLocal) -> Delete photo
 # expects: Delete removes the photo, shows the placeholder again and hides Delete (personal.tsx: onDeleteLocal, onDelete; upload-photo.tsx: UploadPhoto) -> Delete photo
 # expects: an account whose password was never set shows dots instead of a last-changed date (change-password.tsx: ChangePassword) -> Show unset password
 # expects: Cancel closes the email form and keeps the old email (edit-email.tsx: EditEmail) -> Cancel email edit
@@ -48,11 +51,15 @@ pw.sh run-code "async page => {
   if (await page.getByRole('button', { name: 'Delete' }).count()) throw new Error('Delete shows without a photo');
 }" > /dev/null
 
-step "Ignore unsupported file" "Choose a .txt file in the photo picker; nothing is uploaded, the placeholder stays and no Delete button appears."
+step "Refuse unsupported file" "Choose a .txt file, then a PNG over 10 MB, in the photo picker; each shows a toast saying why, nothing is uploaded, the placeholder stays and no Delete button appears."
 printf 'not an image\n' > "$unsupported"
+oversized=$VERIFY_DIR/oversized.png
+head -c $((11 * 1024 * 1024)) /dev/zero > "$oversized"
 pw.sh run-code "async page => {
   await page.locator('input[type=file]').setInputFiles('$unsupported');
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.getByRole('alert').filter({ hasText: 'Choose a JPG or PNG image.' }).waitFor();
+  await page.locator('input[type=file]').setInputFiles('$oversized');
+  await page.getByRole('alert').filter({ hasText: 'Choose an image smaller than 10 MB.' }).waitFor();
   if (await page.getByRole('button', { name: 'Delete' }).count()) throw new Error('Delete shows after an unsupported file');
   const src = await page.getByRole('img', { name: 'Profile' }).getAttribute('src');
   if (!src.includes('user-placeholder')) throw new Error('the photo changed: ' + src);
@@ -61,6 +68,14 @@ api.sh --as "$user" GET /api/settings/image | tee "$EVIDENCE/image-none.json" | 
 
 step "Upload photo" "Choose a PNG; it uploads, the profile photo shows from the media host and a Delete button appears."
 pw.sh run-code "async page => {
+  await page.route('**/api/media', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.locator('input[type=file]').setInputFiles('$photo');
+    await page.getByRole('alert').filter({ hasText: 'The upload failed. Please try again.' }).waitFor();
+    if (await page.getByRole('button', { name: 'Delete' }).count()) throw new Error('Delete shows after a failed upload');
+  } finally {
+    await page.unroute('**/api/media');
+  }
   await page.locator('input[type=file]').setInputFiles('$photo');
   await page.getByRole('button', { name: 'Delete' }).waitFor();
   const src = await page.getByRole('img', { name: 'Profile' }).getAttribute('src');
@@ -71,6 +86,14 @@ api.sh --as "$user" GET /api/settings/image | tee "$EVIDENCE/image.json" | jq -e
 
 step "Delete photo" "Choose Delete; the placeholder shows again, Delete disappears and the stored photo is gone."
 pw.sh run-code "async page => {
+  await page.route('**/api/media/*', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.getByRole('button', { name: 'Delete' }).click();
+    await page.getByRole('alert').filter({ hasText: 'The image could not be deleted. Please try again.' }).waitFor();
+    await page.getByRole('button', { name: 'Delete' }).waitFor();
+  } finally {
+    await page.unroute('**/api/media/*');
+  }
   await page.getByRole('button', { name: 'Delete' }).click();
   await page.getByRole('button', { name: 'Delete' }).waitFor({ state: 'detached' });
   const src = await page.getByRole('img', { name: 'Profile' }).getAttribute('src');

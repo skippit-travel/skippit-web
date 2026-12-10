@@ -3,6 +3,7 @@
 # covers: /auth/forgot, /auth/forgot/change
 # expects: the forgot page shows its title, the explanation, the email field with focus, the send button and a link back to log in (index.tsx: ForgotPasswordPage) -> Open forgot page
 # expects: an empty email is refused with "Enter your email" (index.tsx: validate) -> Refuse empty email
+# expects: a reset request the backend fails shows "We could not send the reset link. Please try again." and keeps the form (index.tsx: onSubmit) -> Show request failure
 # expects: an address with no account gets the same success notice in place of the form and no email, so nobody learns which addresses exist (index.tsx: ForgotPasswordPage, onSubmit) -> Request for unknown address
 # expects: an address with an account gets the success notice, a stored reset token and an email with a link to /auth/forgot/change (index.tsx: ForgotPasswordPage, onSubmit) -> Request for known address
 # expects: the change page shows its title, the new password and repeat fields and the change button (change.tsx: ForgotPasswordChangePage) -> Refuse empty passwords
@@ -12,6 +13,8 @@
 # expects: a repeat that differs from the new password is refused with "Passwords do not match" (change.tsx: validate) -> Refuse weak passwords
 # expects: a form that fails validation sends nothing and keeps the old password (change.tsx: validate, ForgotPasswordChangePage) -> Refuse weak passwords
 # expects: a token the backend does not know leaves the form open, shows no success notice and keeps the old password (change.tsx: onSubmit, ForgotPasswordChangePage) -> Refuse unknown token
+# expects: a token the backend does not know or that expired shows "This link has expired or was already used. Ask for a new reset link." (change.tsx: onSubmit) -> Refuse unknown token
+# expects: another failure of the change shows "We could not change your password. Please try again." and keeps the form (change.tsx: onSubmit) -> Refuse unknown token
 # expects: a valid token with matching passwords shows the success notice with a Log in link in place of the form (change.tsx: ForgotPasswordChangePage, onSubmit) -> Change password
 # expects: the new password logs in, the old one no longer does and the token works once (change.tsx: onSubmit) -> Change password
 
@@ -44,6 +47,21 @@ pw.sh run-code "async page => {
   await page.getByText('Enter your email', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Send reset link' }).waitFor();
 }" > /dev/null
+
+step "Show request failure" "Enter an address and choose Send reset link while the backend fails; an error toast shows and the form stays."
+pw.sh run-code "async page => {
+  await page.route('**/authentication/forgot', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.locator('input[name=username]').fill('$unknown');
+    await page.getByRole('button', { name: 'Send reset link' }).click();
+    await page.getByRole('alert').filter({ hasText: 'We could not send the reset link. Please try again.' }).waitFor();
+    await page.getByRole('button', { name: 'Send reset link' }).waitFor();
+    if (await page.getByText('Check your inbox.', { exact: false }).count()) throw new Error('a failed request shows the success notice');
+  } finally {
+    await page.unroute('**/authentication/forgot');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/request-failed.png" > /dev/null
 
 step "Request for unknown address" "Enter an address that has no account and choose Send reset link; the success notice replaces the form."
 pw.sh run-code "async page => {
@@ -93,7 +111,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 test "$(token_status "$old_password")" = 200
 
-step "Refuse unknown token" "Open the change page with a token the backend does not know, enter matching passwords and choose Change password; the form stays, no success notice shows and the old password still logs in."
+step "Refuse unknown token" "Open the change page with a token the backend does not know, enter matching passwords and choose Change password; the expired-link toast shows, the form stays, no success notice shows and the old password still logs in. Choose it again while the backend fails; the generic failure toast shows."
 pw.sh run-code "async page => {
   await page.goto('$WEB/auth/forgot/change?token=verify-auth-forgot-password-unknown');
   await page.getByRole('heading', { name: 'Choose a new password' }).waitFor();
@@ -103,8 +121,20 @@ pw.sh run-code "async page => {
   const [res] = await Promise.all([page.waitForResponse(r => r.url().includes('/authentication/forgot') && r.request().method() === 'PUT'), page.getByRole('button', { name: 'Change password' }).click()]);
   if (res.status() < 400) throw new Error('an unknown token was answered with ' + res.status());
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.getByRole('alert').filter({ hasText: 'This link has expired or was already used. Ask for a new reset link.' }).waitFor();
   if (await page.getByText('Your password is changed.', { exact: false }).count()) throw new Error('an unknown token shows the success notice');
   await page.locator('input[name=passwordNew]').waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/link-expired.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.route('**/authentication/forgot', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.getByRole('button', { name: 'Change password' }).click();
+    await page.getByRole('alert').filter({ hasText: 'We could not change your password. Please try again.' }).waitFor();
+    await page.locator('input[name=passwordNew]').waitFor();
+  } finally {
+    await page.unroute('**/authentication/forgot');
+  }
 }" > /dev/null
 test "$(token_status "$old_password")" = 200
 

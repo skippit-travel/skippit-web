@@ -9,14 +9,16 @@ import AuthContainer from 'components/auth/auth-container';
 import TextField from 'components/general/fields/text-field';
 import Alert from 'components/general/alert';
 import { AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
+import { useNotification } from 'components/general/notification';
 
 function ForgotPasswordPage() {
   const { t } = useI18n();
   const [sent, setSent] = useState(false);
+  const { notifyError } = useNotification();
 
   const onSubmit = (values: ForgotValues) =>
     api.post(paths.authForgot, values.username, { headers: { 'Content-Type': 'text/plain' } })
-      .then(() => setSent(true));
+      .then(() => setSent(true), () => notifyError('auth.forgot.failed'));
 
   return (
     <AuthContainer title={t('auth.forgot.title')} subtitle={sent ? undefined : t('auth.forgot.subtitle')}>

@@ -4,6 +4,7 @@ import useI18n from 'i18n/use-i18n';
 import Modal, { ModalActions } from 'components/layout/modal/modal';
 import SelectInput from 'components/general/inputs/select-input';
 import ImageDropField from 'components/general/photo/image-drop-field';
+import { useNotification } from 'components/general/notification';
 import { controlClass } from 'components/general/inputs/control-class';
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 import type QualificationDef from 'utils/shapes/commons/qualification-def';
@@ -25,6 +26,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
   const [qualification, setQualification] = useState<number | typeof OTHER | ''>('');
   const [other, setOther] = useState('');
   const [photo, setPhoto] = useState<File>();
+  const { notifyError } = useNotification();
   const selectOptions = [
     ...options.map(option => ({ value: option.id, label: option.title })),
     { value: OTHER, label: t('listing.crew.licence.other') },
@@ -43,8 +45,7 @@ const AddQualificationModal = ({ isOpen, translationCode, options, onAddQualific
             file: photo,
             qualification: typeof qualification === 'number' ? qualification : undefined,
             other: qualification === OTHER ? other : undefined,
-          });
-          close();
+          }).then(close, () => notifyError('upload.failed'));
         }}
       >
         <SelectInput

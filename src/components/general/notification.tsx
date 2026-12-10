@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import { useState, type ReactNode, type Ref } from 'react';
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
 import {
   SnackbarContent,
@@ -29,6 +29,7 @@ const Toast = ({ id, message, variant, ref }: CustomContentProps & { ref?: Ref<H
   return (
     <SnackbarContent
       ref={ref}
+      data-toast
       role={variant === 'error' ? 'alert' : 'status'}
       className="flex w-full items-center gap-3 rounded-panel bg-white py-2 pr-2 pl-4 font-sans text-[15px] text-body shadow-raised sm:w-96"
     >
@@ -53,27 +54,41 @@ const NotificationProvider = ({
   maxSnack = 3,
   autoHideDuration = 5000,
   children,
-}: Props) => (
-  <SnackbarProvider
-    maxSnack={maxSnack}
-    anchorOrigin={position}
-    autoHideDuration={autoHideDuration}
-    Components={{ default: Toast, success: Toast, error: Toast, warning: Toast, info: Toast }}
-    classes={{
-      containerAnchorOriginTopLeft: 'top-22!',
-      containerAnchorOriginTopCenter: 'top-22!',
-      containerAnchorOriginTopRight: 'top-22!',
-    }}
-  >
-    {children}
-  </SnackbarProvider>
-);
+}: Props) => {
+  const [toastRoot, setToastRoot] = useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      {/* An open Radix dialog marks the rest of the page aria-hidden but spares [aria-live] elements, so toasts stay readable. "off": each toast is its own live region. */}
+      <div ref={setToastRoot} aria-live="off" />
+      <SnackbarProvider
+        domRoot={toastRoot ?? undefined}
+        maxSnack={maxSnack}
+        anchorOrigin={position}
+        autoHideDuration={autoHideDuration}
+        Components={{ default: Toast, success: Toast, error: Toast, warning: Toast, info: Toast }}
+        classes={{
+          containerAnchorOriginTopLeft: 'top-22!',
+          containerAnchorOriginTopCenter: 'top-22!',
+          containerAnchorOriginTopRight: 'top-22!',
+        }}
+      >
+        {children}
+      </SnackbarProvider>
+    </>
+  );
+};
 
 function useNotification() {
+  const { t } = useI18n();
   const { enqueueSnackbar } = useSnackbar();
   return {
-    enqueueNotification: enqueueSnackbar
-  }
+    enqueueNotification: enqueueSnackbar,
+    notifyError: (key: string) => enqueueSnackbar(t(key), { variant: 'error' }),
+  };
 }
 
-export { NotificationProvider, useNotification };
+function keepOpenOnToast(event: Event) {
+  if (event.target instanceof Element && event.target.closest('[data-toast]')) event.preventDefault();
+}
+
+export { NotificationProvider, useNotification, keepOpenOnToast };

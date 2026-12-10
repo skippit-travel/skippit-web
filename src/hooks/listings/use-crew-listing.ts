@@ -1,6 +1,7 @@
 import useI18n from 'i18n/use-i18n';
 import { useRouter } from 'next/router';
 import useUpload from 'hooks/file/use-upload';
+import { useNotification } from 'components/general/notification';
 import useSWR from 'swr';
 import api, { isAxiosError } from 'actions/api';
 import type { NestedRecord } from 'utils/object-utils';
@@ -47,17 +48,19 @@ export default function useCrewListing(id: number | undefined) {
   const { onUpload, onDelete } = useUpload();
   const [isIdentityCardModalOpen, setIsIdentityCardModalOpen] = useState(false);
   const [identityCardErrors, setIdentityCardErrors] = useState<Record<string, string>>({});
+  const { notifyError } = useNotification();
 
   const onUploadUserPhoto = (setFieldValue: SetFieldValue) => (acceptedFiles: File[]) => {
     onUpload({
       uploadType: UploadType.USER,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => setFieldValue('userPhoto', res.data)));
+      onUploaded: image => setFieldValue('userPhoto', image),
+    });
   };
 
   const onDeleteUserPhoto = (setFieldValue: SetFieldValue) => () => {
     if (!crew.userPhoto?.id) return;
-    onDelete(crew.userPhoto.id).then(() => setFieldValue('userPhoto', undefined));
+    onDelete(crew.userPhoto.id, () => setFieldValue('userPhoto', undefined));
   };
 
   const onAddQualification = (setFieldValue: SetFieldValue) => async (values: NewQualification) => {
@@ -75,10 +78,7 @@ export default function useCrewListing(id: number | undefined) {
     });
 
     const res = await api.post<SkipperQualificationDef[]>(paths.businessSkipperQualifications(id), formData, config);
-    setFieldValue(
-      'qualifications',
-      res.data.map(transformQualification)
-    );
+    setFieldValue('qualifications', res.data.map(transformQualification));
   };
 
   const draftSave = (values: CrewFormValues) => {
@@ -91,11 +91,9 @@ export default function useCrewListing(id: number | undefined) {
 
   const submit = async (values: CrewFormValues) => {
     if (!id) return;
-    try {
-      const res = await api.put<Listing>(paths.businessSkipper(id), transformValues(values));
-      if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
-      else setErrors(transformErrors(res.data.errors ?? {}, 'crew'));
-    } catch {}
+    const res = await api.put<Listing>(paths.businessSkipper(id), transformValues(values));
+    if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
+    else setErrors(transformErrors(res.data.errors ?? {}, 'crew'));
   };
 
   const closeIdentityCardModal = () => setIsIdentityCardModalOpen(false);
@@ -133,6 +131,8 @@ export default function useCrewListing(id: number | undefined) {
       .catch(err => {
         if (isAxiosError<NestedRecord>(err) && err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(transformErrors(err.response.data, 'crew'));
+        } else {
+          notifyError('upload.failed');
         }
       });
   };

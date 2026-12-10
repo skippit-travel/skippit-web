@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import useI18n from 'i18n/use-i18n';
 import { MouseEvent } from 'react';
-import { useDropzone } from 'react-dropzone';
+import useImageDropzone from 'hooks/file/use-image-dropzone';
 
 const imagePlaceholder = '/img/image-placeholder.jpg';
 
@@ -14,16 +14,11 @@ type Props = {
 
 const UploadPhoto = ({ value, placeholder = imagePlaceholder, onUpload, onDelete }: Props) => {
   const { t } = useI18n();
-  const { getRootProps, getInputProps, open, isDragActive } = useDropzone({
-    onDrop: onUpload,
+  const { getRootProps, getInputProps, open, isDragActive } = useImageDropzone({
+    onDropAccepted: onUpload,
     noDrag: false,
     noClick: true,
     multiple: false,
-    accept: {
-      'image/jpeg': ['.jpg', '.jpeg'],
-      'image/pjpeg': ['.pjpeg'],
-      'image/png': ['.png'],
-    },
   });
 
   return (

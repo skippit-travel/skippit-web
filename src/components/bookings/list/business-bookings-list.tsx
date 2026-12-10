@@ -21,9 +21,7 @@ const BusinessBookingsList = ({ data, pagination, filter, onFilterChange, loadMo
   const { t } = useI18n();
 
   const confirm = (message: string, action: () => unknown) => {
-    showConfirmationModal({ message })
-      .then(action)
-      .catch(() => {});
+    showConfirmationModal({ message }).then(action, () => {});
   };
 
   return (
