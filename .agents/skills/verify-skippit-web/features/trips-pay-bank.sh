@@ -44,6 +44,7 @@ paid=$(book 0)
 approval=$(book 2)
 refused=$(book 4)
 double=$(book 6)
+foreign=$(book 8)
 signin.sh "$client" "/payments/bank?bookingId=$paid"
 pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Payment', level: 1 }).waitFor();
@@ -223,11 +224,15 @@ VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
 
 step "Pay another traveller's booking" "The other traveller opens the payment page of the client's unpaid booking and pays; the backend answers 404 and the page says the booking already has a payment or can no longer be paid."
 VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
-  await page.goto('$WEB/payments/bank?bookingId=$approval');
+  await page.goto('$WEB/payments/bank?bookingId=$foreign');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
   $(fake_card "$valid_card")
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   $loaded
+  const answered = page.waitForResponse(r => r.url().includes('/braintree/checkout'));
   await page.getByRole('button', { name: 'Pay now' }).click();
+  const status = (await answered).status();
+  if (status !== 404) throw new Error('checkout of another traveller\'s booking answered ' + status);
   await page.getByText('This booking already has a payment or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
 }" > /dev/null
+api.sh --as "$client" GET "/api/bookings/$foreign" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
