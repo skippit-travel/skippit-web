@@ -16,7 +16,6 @@ export default function useBusinessBookingActions(bookingId: number | undefined,
       await api.put(path(bookingId));
     } catch {
       notifyError(`BusinessBookingActions.${action}.failed`);
-      return;
     }
     await onChanged();
   };

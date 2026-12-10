@@ -15,7 +15,6 @@ export default function useBusinessBookings() {
       await api.put(paths.bookingApprove(id));
     } catch {
       notifyError('BusinessBookingActions.approve.failed');
-      return;
     }
     await mutate();
   }
@@ -25,7 +24,6 @@ export default function useBusinessBookings() {
       await api.put(paths.bookingReject(id));
     } catch {
       notifyError('BusinessBookingActions.reject.failed');
-      return;
     }
     await mutate();
   }

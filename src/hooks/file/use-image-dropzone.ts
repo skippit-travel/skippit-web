@@ -22,6 +22,6 @@ export default function useImageDropzone(options: Options) {
 function rejectionMessage(rejections: FileRejection[]) {
   const codes = rejections.flatMap(rejection => rejection.errors.map(error => error.code));
   if (codes.includes(ErrorCode.TooManyFiles)) return 'upload.rejected.count';
-  if (codes.includes(ErrorCode.FileTooLarge)) return 'upload.rejected.size';
-  return 'upload.rejected.type';
+  if (codes.includes(ErrorCode.FileInvalidType)) return 'upload.rejected.type';
+  return 'upload.rejected.size';
 }

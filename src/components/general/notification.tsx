@@ -79,4 +79,8 @@ function useNotification() {
   };
 }
 
-export { NotificationProvider, useNotification };
+function keepOpenOnToast(event: Event) {
+  if (event.target instanceof Element && event.target.closest('[data-toast]')) event.preventDefault();
+}
+
+export { NotificationProvider, useNotification, keepOpenOnToast };

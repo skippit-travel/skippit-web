@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
+import { keepOpenOnToast } from 'components/general/notification';
 
 type Props = {
   open: boolean;
@@ -17,15 +18,15 @@ const Modal = ({ open, onClose, title, description, dismissible = true, children
   const preventDismiss = (event: Event) => {
     if (!dismissible) event.preventDefault();
   };
-  const preventDismissOutsideOrFromToast = (event: Event) => {
-    if (!dismissible || (event.target instanceof Element && event.target.closest('[data-toast]'))) event.preventDefault();
-  };
   return (
     <Dialog.Root open={open} onOpenChange={next => !next && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-[1300] bg-ink/40" />
         <Dialog.Content
-          onInteractOutside={preventDismissOutsideOrFromToast}
+          onInteractOutside={event => {
+            keepOpenOnToast(event);
+            preventDismiss(event);
+          }}
           onEscapeKeyDown={preventDismiss}
           {...(!description && { 'aria-describedby': undefined })}
           className="fixed top-1/2 left-1/2 z-[1300] flex max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-5 overflow-y-auto rounded-panel bg-white p-6 font-sans text-body shadow-raised sm:p-8"
