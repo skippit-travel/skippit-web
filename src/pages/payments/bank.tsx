@@ -3,10 +3,11 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { Lock } from 'lucide-react';
-import api from 'actions/api';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import Alert from 'components/general/alert';
 import LayoutDefault from 'components/layout/layout-default';
 import LayoutTitle from 'components/layout/layout-title';
@@ -20,12 +21,12 @@ const BankPage = () => {
   const router = useRouter();
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
-  const [failed, setFailed] = useState(false);
+  const [failure, setFailure] = useState<'declined' | 'notPayable'>();
   const [paying, setPaying] = useState(false);
 
   const onBuy = () => {
     if (!instance || paying) return;
-    setFailed(false);
+    setFailure(undefined);
     setPaying(true);
     const { bookingId, requireApproval } = router.query;
     instance
@@ -33,12 +34,14 @@ const BankPage = () => {
       .then(({ nonce }) =>
         api
           .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
-          .then(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }))
-          .catch(() => {
-            instance.clearSelectedPaymentMethod();
-            setFailed(true);
-            setPaying(false);
-          })
+          .then(
+            () => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }),
+            (error: unknown) => {
+              instance.clearSelectedPaymentMethod();
+              setFailure(isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT ? 'notPayable' : 'declined');
+              setPaying(false);
+            }
+          )
       )
       .catch(() => setPaying(false));
   };
@@ -51,7 +54,8 @@ const BankPage = () => {
         {clientToken && (
           <>
             <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } } }} onInstance={inst => setInstance(inst)} />
-            {failed && <Alert tone="error">{t('BankPage.failed')}</Alert>}
+            {failure === 'declined' && <Alert tone="error">{t('BankPage.failed')}</Alert>}
+            {failure === 'notPayable' && <Alert tone="error">{t('BankPage.notPayable')}</Alert>}
             <button
               type="button"
               onClick={onBuy}

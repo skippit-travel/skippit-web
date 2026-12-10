@@ -8,6 +8,7 @@
 # expects: Pay now is disabled while a payment is in flight, so a double click posts one checkout (bank.tsx: onBuy, BankPage) -> Double click Pay now
 # expects: a card form with invalid details posts nothing, shows no failure message and enables Pay now again (bank.tsx: onBuy) -> Pay with an invalid card form
 # expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
+# expects: paying a booking that is already paid shows that it is already paid or no longer payable, not a card failure (bank.tsx: onBuy, BankPage) -> Pay a paid booking
 # expects: the request sent page shows the title, the explanation, the booking number and the amount (success.tsx: PaymentSuccessPage) -> Open request sent
 # expects: View your trip opens the booking's details (success.tsx: PaymentSuccessPage) -> View your trip
 # expects: the request sent page without a booking id, or for a booking that is not the traveller's, shows Not Found (success.tsx: PaymentSuccessPage) -> Request sent without a booking
@@ -155,6 +156,21 @@ pw.sh run-code "async page => {
   await page.waitForURL('**/book/success?bookingId=$refused');
 }" > /dev/null
 wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$refused"
+
+step "Pay a paid booking" "Open the payment page of the booking paid earlier and pay again; the backend refuses it and the page says the booking is already paid or no longer payable."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/payments/bank?bookingId=$paid');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('This booking is already paid or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
+  if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a paid booking shows the card failure message');
+  if (!page.url().includes('/payments/bank?bookingId=$paid')) throw new Error('page moved to ' + page.url());
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/payment-not-payable.png" > /dev/null
+api.sh --as "$client" GET "/api/bookings/$paid" | jq -e '.paymentStatus == "PAYMENT_CONFIRMED"' > /dev/null
 
 step "Open request sent" "Open the request sent page of a booking; the title, explanation, booking number and amount show."
 total=$(api.sh --as "$client" GET "/api/bookings/$paid" | jq .offer.total)
