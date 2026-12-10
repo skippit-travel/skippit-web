@@ -10,7 +10,7 @@
 # expects: choosing Other shows a custom title field, and Add stays disabled while the title is blank (add-qualification-modal.tsx: AddQualificationModal) -> Validate licence dialog
 # expects: a file that is not a JPEG or PNG is refused with "Choose a JPG or PNG image.", and closing that toast keeps the dialog open with its choices (image-drop-field.tsx: ImageDropField; use-image-dropzone.ts: useImageDropzone; modal.tsx: Modal; notification.tsx: keepOpenOnToast) -> Refuse a text file
 # expects: Cancel closes the dialog without adding anything and the next dialog starts empty (add-qualification-modal.tsx: AddQualificationModal, crew-listing-licence.tsx: CrewListingLicence) -> Cancel licence dialog
-# expects: an Add the backend fails shows "The upload failed. Please try again." and lists nothing (use-crew-listing.ts: onAddQualification) -> Add listed licence
+# expects: an Add the backend fails shows "The upload failed. Please try again.", keeps the dialog open with its choices and lists nothing (add-qualification-modal.tsx: AddQualificationModal; use-crew-listing.ts: onAddQualification) -> Add listed licence
 # expects: Add uploads the photo with the chosen licence, stores it on the listing and lists it (use-crew-listing.ts: onAddQualification, [step].tsx: onAddQualification) -> Add listed licence
 # expects: a listed licence shows the title of its option (crew-listing-licence.tsx: getQualification) -> Add listed licence
 # expects: a listed licence shows its photo as a thumbnail (qualification-item.tsx: QualificationItem) -> Add listed licence
@@ -124,7 +124,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET /api/business/listings/skippers/$id | jq -e '(.values.qualifications // []) | length == 0' > /dev/null
 
-step "Add listed licence" "Choose a licence and a photo and choose Add while the upload fails; an error toast shows and nothing is listed. Do it again; the dialog closes and the licence is listed with its title and thumbnail and stored on the listing."
+step "Add listed licence" "Choose a licence and a photo and choose Add while the upload fails; an error toast shows, the dialog stays open and nothing is listed. Choose Add again; the dialog closes and the licence is listed with its title and thumbnail and stored on the listing."
 pw.sh run-code "async page => {
   await page.route('**/skippers/$id/qualifications', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
   try {
@@ -133,19 +133,15 @@ pw.sh run-code "async page => {
     await dialog.getByRole('combobox').selectOption('3');
     await dialog.locator('input[type=file]').setInputFiles('$photo');
     await dialog.getByRole('button', { name: 'Add', exact: true }).click();
-    await dialog.waitFor({ state: 'detached' });
     await page.getByRole('alert').filter({ hasText: 'The upload failed. Please try again.' }).waitFor();
+    await dialog.getByRole('heading', { name: 'Add a Licence' }).waitFor();
     if (await page.getByRole('main').getByRole('listitem').filter({ hasText: 'Offshore certificate' }).count()) throw new Error('a failed upload is listed');
   } finally {
     await page.unroute('**/skippers/$id/qualifications');
   }
-  await page.getByRole('button', { name: 'Add licence' }).click();
-  const dialog = page.getByRole('dialog');
-  await dialog.getByRole('heading', { name: 'Add a Licence' }).waitFor();
-  await dialog.getByRole('combobox').selectOption('3');
-  await dialog.locator('input[type=file]').setInputFiles('$photo');
-  await dialog.getByRole('button', { name: 'Add', exact: true }).click();
-  await dialog.waitFor({ state: 'detached' });
+  if ((await page.getByRole('dialog').getByRole('combobox').inputValue()) !== '3') throw new Error('the dialog lost its licence choice');
+  await page.getByRole('dialog').getByRole('button', { name: 'Add', exact: true }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
   const item = page.getByRole('main').getByRole('listitem').filter({ hasText: 'Offshore certificate' });
   await item.waitFor();
   await item.locator('img').waitFor();

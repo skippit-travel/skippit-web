@@ -77,12 +77,8 @@ export default function useCrewListing(id: number | undefined) {
       other: values.other,
     });
 
-    try {
-      const res = await api.post<SkipperQualificationDef[]>(paths.businessSkipperQualifications(id), formData, config);
-      setFieldValue('qualifications', res.data.map(transformQualification));
-    } catch {
-      notifyError('upload.failed');
-    }
+    const res = await api.post<SkipperQualificationDef[]>(paths.businessSkipperQualifications(id), formData, config);
+    setFieldValue('qualifications', res.data.map(transformQualification));
   };
 
   const draftSave = (values: CrewFormValues) => {
