@@ -1,5 +1,5 @@
 # Edit a skipper listing's description, languages, working areas, phone and birth date in place on its profile page.
-# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx
+# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx src/components/general/inputs/date-picker-input.tsx
 # covers: /business/listings/skippers/[id]
 # expects: the page shows the listing's name, breadcrumbs and a View profile link to its public profile (index.tsx: BusinessListingsSkippersPage) -> Open profile
 # expects: each row shows its current value: description, languages, working areas, phone, birth date, licence types and qualifications (business-profile-edit.tsx: BusinessProfileEdit, labelsOf) -> Open profile
@@ -10,7 +10,7 @@
 # expects: Save stores the chosen languages and shows their names (index.tsx: onLanguagesSubmit, save) -> Save languages
 # expects: Save stores the chosen working areas and shows their names (index.tsx: onRegionSubmit, save) -> Save working areas
 # expects: Save stores the phone number with its dial code and shows it as +<dial code> <number> (index.tsx: onPhoneSubmit, save) -> Save phone
-# expects: Save stores the birth date as picked and shows it as d MMM yyyy, and no date later than 18 years ago can be chosen (index.tsx: onBirthSubmit, save; business-profile-edit.tsx: BusinessProfileEdit) -> Save birth date
+# expects: Save stores the birth date as picked and shows it as d MMM yyyy, and no date later than 18 years ago can be chosen (index.tsx: onBirthSubmit, save; business-profile-edit.tsx: BusinessProfileEdit; date-picker-input.tsx: DatePickerInput; date.ts: formatDateOnly, parseDateOnly) -> Save birth date
 # expects: every saved value is still there after a reload (index.tsx: BusinessListingsSkippersPage) -> Reload profile, Save birth date
 
 prefix=verify-listings-edit-profile
