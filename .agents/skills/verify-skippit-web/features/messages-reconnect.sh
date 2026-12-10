@@ -3,8 +3,8 @@
 # expects: a message sent while the chat socket is down shows no bubble and keeps its text in the field (use-chat.ts: send, chat-box.tsx: sendMessage) -> Send while offline
 # expects: while the chat socket is down the chat says the connection is lost and Send is disabled (use-chat.ts: connect, chat-box.tsx: ChatBox) -> Send while offline
 # expects: after the socket reconnects the notice hides and Send works again (use-chat.ts: connect) -> Reconnect
-# expects: messages the other participant sent while the socket was down show after the reconnect without a reload, below the messages already shown (use-chat.ts: connect, loadMissed) -> Reconnect
-# expects: messages recovered after the reconnect are marked read (use-chat.ts: loadMissed, markRead) -> Reconnect
+# expects: messages the other participant sent while the socket was down show after the reconnect without a reload, below the messages already shown (use-chat.ts: connect, reloadMessages, loadMessages) -> Reconnect
+# expects: messages recovered after the reconnect are marked read (use-chat.ts: connect, markRead) -> Reconnect
 
 prefix=verify-msg-reconnect
 client=$prefix-client@example.com
