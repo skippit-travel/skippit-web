@@ -48,7 +48,7 @@ step "Open newsletter" "Two people subscribe through the backend; open /admin/ne
 cleanup
 api.sh POST /api/newsletter "$(jq -nc --arg e "${p}1@example.com" '{email: $e, crewTypes: ["SKIPPER", "CLIENT"]}')" > /dev/null
 api.sh POST /api/newsletter "$(jq -nc --arg e "${p}2@example.com" '{email: $e, crewTypes: ["COOK"]}')" > /dev/null
-subscribers=$(admin_api GET /api/newsletter | tee "$EVIDENCE/newsletter.json" | jq -c --arg p "$p" 'map(select(.email | startswith($p))) | sort_by(.email)')
+subscribers=$(admin_api GET /api/admin/newsletter | tee "$EVIDENCE/newsletter.json" | jq -c --arg p "$p" 'map(select(.email | startswith($p))) | sort_by(.email)')
 test "$(jq length <<< "$subscribers")" = 2
 inserted_1=$(LC_ALL=C date -d "$(jq -r '.[0].insertedAt' <<< "$subscribers")" '+%d %b %Y, %H:%M')
 inserted_2=$(LC_ALL=C date -d "$(jq -r '.[1].insertedAt' <<< "$subscribers")" '+%d %b %Y, %H:%M')

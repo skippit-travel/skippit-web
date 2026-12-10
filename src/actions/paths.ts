@@ -34,6 +34,7 @@ export const paths = {
   adminEmailTemplates: `${admin}/email/templates`,
   adminEmailTemplate: (id: Id) => `${admin}/email/templates/${id}`,
   adminEmailTemplatesTest: `${admin}/email/templates/test`,
+  adminNewsletter: `${admin}/newsletter`,
   adminListingsSkippers: `${admin}/listings/skippers`,
   adminListingsSkipper: (id: Id) => `${admin}/listings/skippers/${id}`,
   adminListingsSkipperStatus: (id: Id) => `${admin}/listings/skippers/${id}/status`,
