@@ -51,9 +51,9 @@ const SearchLayout = ({ product, children }: Props) => {
               sort: filters.sort ?? 'insertedAt:ASC',
               from: filters.from ? new Date(filters.from as string) : null,
               to: filters.to ? new Date(filters.to as string) : null,
-              licenceTypes: filters.licenceTypes || [],
+              licenceTypes: (searchesSkippers && filters.licenceTypes) || [],
               locations: filters.locations?.[0] ?? '',
-              languages: filters.languages || [],
+              languages: (searchesSkippers && filters.languages) || [],
               price: [filters.priceFrom ?? PRICE_FROM_DEFAULT, filters.priceTo ?? PRICE_TO_DEFAULT],
             }}
             onSubmit={onSubmit}
