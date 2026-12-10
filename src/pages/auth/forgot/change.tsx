@@ -2,24 +2,30 @@ import { Formik, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
-import api from 'actions/api';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
 import AuthContainer from 'components/auth/auth-container';
 import TextField from 'components/general/fields/text-field';
 import Alert from 'components/general/alert';
 import { AuthForm, AuthLink, AuthSubmitButton } from 'components/auth/auth-components';
+import { useNotification } from 'components/general/notification';
 
 function ForgotPasswordChangePage() {
   const { t } = useI18n();
   const router = useRouter();
   const [changed, setChanged] = useState(false);
+  const { notifyError } = useNotification();
 
   const onSubmit = (values: ChangeValues) => {
     const { token } = router.query;
     return api.put(paths.authForgot, { token, ...values })
-      .then(() => setChanged(true));
+      .then(
+        () => setChanged(true),
+        err => notifyError(isAxiosError(err) && err.response?.status === HttpResponseCode.NOT_FOUND ? 'auth.forgot.change.expired' : 'auth.forgot.change.failed')
+      );
   };
 
   return (

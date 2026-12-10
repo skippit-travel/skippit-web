@@ -28,12 +28,13 @@ const PersonalSettingsPage = () => {
     onUpload({
       uploadType: UploadType.USER,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => mutatePhoto(res.data, { revalidate: false })));
+      onUploaded: image => mutatePhoto(image, { revalidate: false }),
+    });
   }
 
   function onDeleteLocal() {
     if (!photo) return;
-    onDelete(photo.id).then(() => mutatePhoto('', { revalidate: false }));
+    onDelete(photo.id, () => mutatePhoto('', { revalidate: false }));
   }
 
   function changeSuccess(setEditing: SetEditingDef) {

@@ -20,6 +20,8 @@
 # expects: Reject asks for confirmation with the reject message (use-business-booking-actions.ts: act) -> Reject request
 # expects: Confirming Reject stores the booking as REJECTED and the panel shows it at once (messages-page.tsx: onReject; use-business-booking-actions.ts: useBusinessBookingActions, act) -> Reject request
 # expects: a rejected booking offers no action to its owner (business-booking-actions.tsx: BusinessBookingActions) -> Reject request
+# expects: an approve or reject the backend fails shows "The booking could not be approved. Please try again." or "The booking could not be rejected. Please try again." and leaves the booking pending (use-business-booking-actions.ts: act) -> Show failed approve and reject
+# expects: a cancel the backend fails shows "The booking could not be cancelled. Please try again." and leaves the booking approved (use-business-booking-actions.ts: act) -> Show failed cancel
 
 prefix=verify-msg-actions-$EPOCHSECONDS
 
@@ -89,6 +91,28 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 }" > /dev/null
 test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVAL_PENDING
 
+step "Show failed approve and reject" "The owner confirms Approve, then Reject, while the backend fails both; each shows its error toast and the booking stays pending with both buttons."
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  const panel = page.locator('aside');
+  const fail = route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' });
+  await page.route(/[/]api[/]bookings[/]$id1[/](approve|reject)\$/, fail);
+  try {
+    for (const [button, message] of [['Approve', 'The booking could not be approved. Please try again.'], ['Reject', 'The booking could not be rejected. Please try again.']]) {
+      await panel.getByRole('button', { name: button, exact: true }).click();
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'Confirm' }).click();
+      await dialog.waitFor({ state: 'detached' });
+      await page.getByRole('alert').filter({ hasText: message }).waitFor();
+      await panel.getByRole('button', { name: button, exact: true }).waitFor();
+    }
+  } finally {
+    await page.unroute(/[/]api[/]bookings[/]$id1[/](approve|reject)\$/);
+  }
+  await panel.getByText('Pending approval', { exact: true }).waitFor();
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh screenshot --filename="$EVIDENCE/owner-approve-failed.png" > /dev/null
+test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVAL_PENDING
+
 step "Approve booking" "The owner chooses Approve and confirms; the panel shows Approved and only Cancel booking, and the booking is stored as approved."
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   const panel = page.locator('aside');
@@ -111,6 +135,25 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await dialog.getByRole('heading', { name: 'You are about to cancel this book request. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await dialog.waitFor({ state: 'detached' });
+  await panel.getByText('Approved', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: 'Cancel booking' }).waitFor();
+}" > /dev/null
+test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVED
+
+step "Show failed cancel" "The owner confirms Cancel booking while the backend fails it; an error toast shows and the booking stays approved with Cancel booking."
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  const panel = page.locator('aside');
+  const fail = route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' });
+  await page.route('**/api/bookings/$id1/cancel', fail);
+  try {
+    await panel.getByRole('button', { name: 'Cancel booking' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('button', { name: 'Confirm' }).click();
+    await dialog.waitFor({ state: 'detached' });
+    await page.getByRole('alert').filter({ hasText: 'The booking could not be cancelled. Please try again.' }).waitFor();
+  } finally {
+    await page.unroute('**/api/bookings/$id1/cancel');
+  }
   await panel.getByText('Approved', { exact: true }).waitFor();
   await panel.getByRole('button', { name: 'Cancel booking' }).waitFor();
 }" > /dev/null

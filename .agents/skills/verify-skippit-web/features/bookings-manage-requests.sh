@@ -7,6 +7,8 @@
 # expects: Approve and Reject buttons show only on a request that awaits approval (business-booking-teaser.tsx: BusinessBookingTeaser) -> Open pending list, Filter upcoming
 # expects: Approve asks for confirmation with the approve message (business-bookings-list.tsx: BusinessBookingsList, confirm) -> Cancel approve
 # expects: Cancel in the confirmation closes it and leaves the request pending (business-bookings-list.tsx: confirm) -> Cancel approve
+# expects: an approve the backend fails shows "The booking could not be approved. Please try again." and leaves the request pending (use-business-bookings.ts: onApprove; business-bookings-list.tsx: confirm) -> Show failed approve and reject
+# expects: a reject the backend fails shows "The booking could not be rejected. Please try again." and leaves the request pending (use-business-bookings.ts: onReject; business-bookings-list.tsx: confirm) -> Show failed approve and reject
 # expects: Confirming Approve stores the booking as APPROVED and drops it from the pending list (use-business-bookings.ts: onApprove; bookings/index.tsx: onApprove) -> Approve request
 # expects: approving a request emails the client (use-business-bookings.ts: onApprove) -> Approve request
 # expects: Reject asks for confirmation with the reject message (business-bookings-list.tsx: BusinessBookingsList, confirm) -> Reject request
@@ -96,6 +98,27 @@ pw.sh run-code "async page => {
   await card($approve_id).getByRole('button', { name: 'Approve' }).waitFor();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 }" > /dev/null
+status_is "$approve_id" APPROVAL_PENDING
+
+step "Show failed approve and reject" "Confirm Approve, then Reject, on a request while the backend fails both; each shows its error toast, the request stays in the list and stays pending."
+pw.sh run-code "async page => {
+  const card = id => page.locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
+  const fail = route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' });
+  await page.route(/[/]api[/]bookings[/][0-9]+[/](approve|reject)\$/, fail);
+  try {
+    for (const [button, message] of [['Approve', 'The booking could not be approved. Please try again.'], ['Reject', 'The booking could not be rejected. Please try again.']]) {
+      await card($approve_id).getByRole('button', { name: button }).click();
+      const dialog = page.getByRole('dialog');
+      await dialog.getByRole('button', { name: 'Confirm' }).click();
+      await dialog.waitFor({ state: 'detached' });
+      await page.getByRole('alert').filter({ hasText: message }).waitFor();
+      await card($approve_id).getByRole('button', { name: button }).waitFor();
+    }
+  } finally {
+    await page.unroute(/[/]api[/]bookings[/][0-9]+[/](approve|reject)\$/);
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/approve-failed.png" > /dev/null
 status_is "$approve_id" APPROVAL_PENDING
 
 step "Approve request" "Choose Approve and Confirm; the request leaves the pending list, the booking is APPROVED and the client gets an email."

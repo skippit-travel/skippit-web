@@ -26,11 +26,12 @@ const RegisterUploadPhotoPage = () => {
     onUpload({
       uploadType: UploadType.USER,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => mutate(res.data, { revalidate: false })));
+      onUploaded: image => mutate(image, { revalidate: false }),
+    });
   }
   function onDeleteLocal() {
     if (!photo) return;
-    onDelete(photo.id).then(() => mutate('', { revalidate: false }));
+    onDelete(photo.id, () => mutate('', { revalidate: false }));
   }
 
   return (

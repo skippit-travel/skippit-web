@@ -75,15 +75,16 @@ const BusinessProfileEdit = ({
   };
 
   function onDropImageLocal(acceptedFiles: File[]) {
-    return onDropImage({
+    onDropImage({
       owner: profile.id,
       uploadType: UploadType.GALLERY,
       files: acceptedFiles,
-    }).forEach(p => p.then(res => setGalleryPhotos(state => [...state, res.data])));
+      onUploaded: image => setGalleryPhotos(state => [...state, image]),
+    });
   }
 
   function onDeleteImageLocal(id: number) {
-    return onDeleteImage(id).then(() => setGalleryPhotos(state => state.filter(image => image.id !== id)));
+    onDeleteImage(id, () => setGalleryPhotos(state => state.filter(image => image.id !== id)));
   }
 
   const tip = (html: string) => (

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Upload } from 'lucide-react';
-import { useDropzone } from 'react-dropzone';
+import useImageDropzone from 'hooks/file/use-image-dropzone';
 import useI18n from 'i18n/use-i18n';
 
 type Props = {
@@ -16,18 +16,12 @@ type Props = {
 const ImageDropField = ({ title, hint, icon: Icon, error, onDrop }: Props) => {
   const { t } = useI18n();
   const [previewUrl, setPreviewUrl] = useState<string>();
-  const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
+  const { getRootProps, getInputProps, isDragActive, open } = useImageDropzone({
     noClick: true,
     multiple: false,
-    accept: {
-      'image/jpeg': ['.jpg', '.jpeg'],
-      'image/pjpeg': ['.pjpeg'],
-      'image/png': ['.png'],
-    },
-    onDrop: acceptedFiles => {
-      if (!acceptedFiles[0]) return;
-      onDrop(acceptedFiles[0]);
-      setPreviewUrl(URL.createObjectURL(acceptedFiles[0]));
+    onDropAccepted: ([file]) => {
+      onDrop(file);
+      setPreviewUrl(URL.createObjectURL(file));
     },
   });
   return (

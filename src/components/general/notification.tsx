@@ -70,10 +70,12 @@ const NotificationProvider = ({
 );
 
 function useNotification() {
+  const { t } = useI18n();
   const { enqueueSnackbar } = useSnackbar();
   return {
-    enqueueNotification: enqueueSnackbar
-  }
+    enqueueNotification: enqueueSnackbar,
+    notifyError: (key: string) => enqueueSnackbar(t(key), { variant: 'error' }),
+  };
 }
 
 export { NotificationProvider, useNotification };
