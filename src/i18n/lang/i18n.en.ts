@@ -893,8 +893,9 @@ export default {
   'BankPage.title': 'Payment',
   'BankPage.pay': 'Pay now',
   'BankPage.secure': 'Payments are processed securely by Braintree.',
-  'BankPage.failed': 'The payment didn’t go through. Check your card details and try again.',
-  'BankPage.notPayable': 'This booking is already paid or can no longer be paid. Check it in your trips.',
+  'BankPage.declined': 'The payment didn’t go through. Check your card details and try again.',
+  'BankPage.notPayable': 'This booking already has a payment or can no longer be paid. Check it in your trips.',
+  'BankPage.unconfirmed': 'We couldn’t confirm the payment. Check your trips before you try again.',
   'BankPage.unavailable': 'Payments are unavailable right now. Please try again later.',
 
   'BusinessBookingTeaser.guests': '%{smart_count} guest |||| %{smart_count} guests',

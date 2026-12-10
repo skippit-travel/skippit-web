@@ -8,7 +8,9 @@
 # expects: Pay now is disabled while a payment is in flight, so a double click posts one checkout (bank.tsx: onBuy, BankPage) -> Double click Pay now
 # expects: a card form with invalid details posts nothing, shows no failure message and enables Pay now again (bank.tsx: onBuy) -> Pay with an invalid card form
 # expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
-# expects: paying a booking that is already paid shows that it is already paid or no longer payable, not a card failure (bank.tsx: onBuy, BankPage) -> Pay a paid booking
+# expects: paying a booking that already has a payment (409) shows that it already has a payment or can no longer be paid, not a card failure (bank.tsx: onBuy, paymentFailure) -> Pay a paid booking
+# expects: a checkout whose reply never arrives says the payment could not be confirmed and to check the trips (bank.tsx: onBuy, paymentFailure) -> Payment unconfirmed
+# expects: paying another traveller's booking (404) shows that it already has a payment or can no longer be paid (bank.tsx: onBuy, paymentFailure) -> Pay another traveller's booking
 # expects: the request sent page shows the title, the explanation, the booking number and the amount (success.tsx: PaymentSuccessPage) -> Open request sent
 # expects: View your trip opens the booking's details (success.tsx: PaymentSuccessPage) -> View your trip
 # expects: the request sent page without a booking id, or for a booking that is not the traveller's, shows Not Found (success.tsx: PaymentSuccessPage) -> Request sent without a booking
@@ -165,12 +167,26 @@ pw.sh run-code "async page => {
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   $loaded
   await page.getByRole('button', { name: 'Pay now' }).click();
-  await page.getByText('This booking is already paid or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
+  await page.getByText('This booking already has a payment or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
   if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a paid booking shows the card failure message');
   if (!page.url().includes('/payments/bank?bookingId=$paid')) throw new Error('page moved to ' + page.url());
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/payment-not-payable.png" > /dev/null
 api.sh --as "$client" GET "/api/bookings/$paid" | jq -e '.paymentStatus == "PAYMENT_CONFIRMED"' > /dev/null
+
+step "Payment unconfirmed" "Drop the checkout request and pay; the page says the payment could not be confirmed and to check the trips, not that the card failed."
+pw.sh run-code "async page => {
+  await page.route('**/api/payments/braintree/checkout*', route => route.abort('failed'));
+  await page.goto('$WEB/payments/bank?bookingId=$paid');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('We couldn’t confirm the payment. Check your trips before you try again.', { exact: true }).waitFor();
+  if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a lost reply shows the card failure message');
+  await page.unroute('**/api/payments/braintree/checkout*');
+}" > /dev/null
 
 step "Open request sent" "Open the request sent page of a booking; the title, explanation, booking number and amount show."
 total=$(api.sh --as "$client" GET "/api/bookings/$paid" | jq .offer.total)
@@ -203,4 +219,15 @@ VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
   await page.goto('$WEB/book/success?bookingId=$paid');
   await page.getByAltText('Not Found').waitFor();
   if (await page.getByRole('heading', { name: 'Request sent' }).count()) throw new Error('another traveller sees the request sent page');
+}" > /dev/null
+
+step "Pay another traveller's booking" "The other traveller opens the payment page of the client's unpaid booking and pays; the backend answers 404 and the page says the booking already has a payment or can no longer be paid."
+VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
+  await page.goto('$WEB/payments/bank?bookingId=$approval');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('This booking already has a payment or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
 }" > /dev/null
