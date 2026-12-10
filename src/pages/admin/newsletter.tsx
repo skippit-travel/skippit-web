@@ -11,7 +11,7 @@ const NO_SUBSCRIBERS: NewsletterDef[] = [];
 
 const AdminNewsletterPage = () => {
   const { t } = useI18n();
-  const { data = NO_SUBSCRIBERS } = useSWR<NewsletterDef[]>(paths.newsletter);
+  const { data = NO_SUBSCRIBERS } = useSWR<NewsletterDef[]>(paths.adminNewsletter);
   return (
     <LayoutCms title={t('admin.nav.newsletter')}>
       <NewsletterTable data={data} />
