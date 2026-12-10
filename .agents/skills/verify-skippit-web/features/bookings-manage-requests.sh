@@ -16,7 +16,7 @@
 # expects: rejecting a request emails the client (use-business-bookings.ts: onReject) -> Reject request
 # expects: the Upcoming filter lists approved requests that start after today, marks its button pressed and leaves out the rejected one (use-business-bookings.ts: onFilterChange; bookings/index.tsx: onFilterChange) -> Filter upcoming
 # expects: a filter with no booking shows the Nothing to show empty state and no Show more (business-bookings-list.tsx: BusinessBookingsList) -> Filter current
-# expects: the Currently on trip filter lists a booking that starts and ends today (use-business-bookings.ts: onFilterChange) -> Current trip
+# expects: the Currently on trip filter lists an approved booking that checks in today and checks out tomorrow (use-business-bookings.ts: onFilterChange) -> Current trip
 # expects: the All filter lists every booking whatever its status, ten to a page (use-business-bookings.ts: onFilterChange; business-bookings-list.tsx: BusinessBookingsList) -> Filter all
 
 prefix=verify-bookings-manage-$((EPOCHSECONDS % 100000))
@@ -177,15 +177,15 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Show more' }).waitFor({ state: 'detached' });
 }" > /dev/null
 
-step "Current trip" "Move one booking to start and end today, reload and choose Currently on trip; that request shows."
-today=$(TZ=Europe/Athens date +%F)
-db.sh "update skp_booking set date_from = '$today', date_to = '$today' where id = $current_id" > /dev/null
+step "Current trip" "Move the approved booking to check in today and check out tomorrow, reload and choose Currently on trip; that booking shows."
+today=$(TZ=Europe/Athens date +%F) tomorrow=$(TZ=Europe/Athens date -d tomorrow +%F)
+db.sh "update skp_booking set date_from = '$today', date_to = '$tomorrow' where id = $approve_id" > /dev/null
 pw.sh run-code "async page => {
   const card = id => page.locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
   await page.reload();
   await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'Currently on trip' }).click();
-  await card($current_id).waitFor();
+  await card($approve_id).waitFor();
   await page.waitForFunction(() => document.querySelectorAll('article').length === 1);
   await page.getByText('Nothing to show', { exact: true }).waitFor({ state: 'detached' });
 }" > /dev/null
