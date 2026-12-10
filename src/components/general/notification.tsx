@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import { useState, type ReactNode, type Ref } from 'react';
 import { CircleAlert, CircleCheck, Info, X } from 'lucide-react';
 import {
   SnackbarContent,
@@ -54,21 +54,29 @@ const NotificationProvider = ({
   maxSnack = 3,
   autoHideDuration = 5000,
   children,
-}: Props) => (
-  <SnackbarProvider
-    maxSnack={maxSnack}
-    anchorOrigin={position}
-    autoHideDuration={autoHideDuration}
-    Components={{ default: Toast, success: Toast, error: Toast, warning: Toast, info: Toast }}
-    classes={{
-      containerAnchorOriginTopLeft: 'top-22!',
-      containerAnchorOriginTopCenter: 'top-22!',
-      containerAnchorOriginTopRight: 'top-22!',
-    }}
-  >
-    {children}
-  </SnackbarProvider>
-);
+}: Props) => {
+  const [toastRoot, setToastRoot] = useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      {/* An open Radix dialog marks the rest of the page aria-hidden but spares [aria-live] elements, so toasts stay readable. "off": each toast is its own live region. */}
+      <div ref={setToastRoot} aria-live="off" />
+      <SnackbarProvider
+        domRoot={toastRoot ?? undefined}
+        maxSnack={maxSnack}
+        anchorOrigin={position}
+        autoHideDuration={autoHideDuration}
+        Components={{ default: Toast, success: Toast, error: Toast, warning: Toast, info: Toast }}
+        classes={{
+          containerAnchorOriginTopLeft: 'top-22!',
+          containerAnchorOriginTopCenter: 'top-22!',
+          containerAnchorOriginTopRight: 'top-22!',
+        }}
+      >
+        {children}
+      </SnackbarProvider>
+    </>
+  );
+};
 
 function useNotification() {
   const { t } = useI18n();
