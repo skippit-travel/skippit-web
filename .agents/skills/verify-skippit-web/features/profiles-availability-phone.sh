@@ -79,6 +79,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   const expected = JSON.stringify({ departure, from: '$d1', guests: '2', to: '$d2' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
   await page.getByRole('button', { name: 'Request to book' }).waitFor();
+  await page.getByText('Guests', { exact: true }).scrollIntoViewIfNeeded();
 }" > /dev/null
 VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-booking-page.png" > /dev/null
 
@@ -93,7 +94,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
 }" > /dev/null
 
-step "Request yacht on phone" "On the phone-width screen open the yacht page with dates; Request to book on the bar opens a dialog with Guests and no Departure; typing 3 guests and Request to book opens /book/yachts/<id> with the dates and guests."
+step "Request yacht on phone" "On the phone-width screen open the yacht page with dates; Request to book on the bar opens a dialog with Guests and no Departure; typing 3 guests and Request to book opens /book/yachts/<id> with the dates and guests, whose Request to book sends the request."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$yacht_id?from=2027-06-10&to=2027-06-13');
   await page.getByRole('button', { name: /^€/ }).waitFor();
@@ -107,7 +108,10 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
   const expected = JSON.stringify({ from: '2027-06-10', guests: '3', to: '2027-06-13' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/(payments\/bank|book\/success)\?bookingId=\d+/);
 }" > /dev/null
+VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-yacht-request-sent.png" > /dev/null
 
 step "Open unavailable on phone" "On the phone-width screen open a profile with dates the skipper is not available on; the bar says Not available and Request to book is disabled."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
