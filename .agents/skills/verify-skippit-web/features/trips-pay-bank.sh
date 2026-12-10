@@ -5,8 +5,12 @@
 # expects: when the client token cannot be loaded the page says payments are unavailable and offers no Pay now (bank.tsx: BankPage) -> Payments unavailable
 # expects: Pay now posts the booking id, the card nonce and settle=true, marks the booking paid and goes to the request sent page (bank.tsx: onBuy) -> Pay now
 # expects: with requireApproval in the link the payment is only authorised (settle=false) and the link's query reaches the request sent page (bank.tsx: onBuy) -> Pay with approval required
-# expects: a card form with invalid details posts nothing and shows no failure message (bank.tsx: onBuy) -> Pay with an invalid card form
-# expects: a payment the backend refuses shows the failure message and stays on the page, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
+# expects: Pay now is disabled while a payment is in flight, so a double click posts one checkout (bank.tsx: onBuy, BankPage) -> Double click Pay now
+# expects: a card form with invalid details posts nothing, shows no failure message and enables Pay now again (bank.tsx: onBuy) -> Pay with an invalid card form
+# expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
+# expects: paying a booking that already has a payment (409) shows that it already has a payment or can no longer be paid, not a card failure (bank.tsx: onBuy, paymentFailure) -> Pay a paid booking
+# expects: a checkout whose reply never arrives says the payment could not be confirmed and to check the trips (bank.tsx: onBuy, paymentFailure) -> Payment unconfirmed
+# expects: paying another traveller's booking (404) shows that it already has a payment or can no longer be paid (bank.tsx: onBuy, paymentFailure) -> Pay another traveller's booking
 # expects: the request sent page shows the title, the explanation, the booking number and the amount (success.tsx: PaymentSuccessPage) -> Open request sent
 # expects: View your trip opens the booking's details (success.tsx: PaymentSuccessPage) -> View your trip
 # expects: the request sent page without a booking id, or for a booking that is not the traveller's, shows Not Found (success.tsx: PaymentSuccessPage) -> Request sent without a booking
@@ -20,11 +24,11 @@ eur() { awk -v c="$1" 'BEGIN { printf "€%.2f", c / 100 }'; }
 loaded='await page.locator("div.fixed.inset-0:has(> svg.animate-spin)").waitFor({ state: "detached" });'
 frames='await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));'
 fake_card() {
-  echo "await page.getByRole('button', { name: 'Pay now' }).evaluate(el => { const key = Object.keys(el).find(k => k.startsWith('__reactFiber')); let fiber = el[key]; while (fiber.return) fiber = fiber.return; const todo = [fiber]; while (todo.length) { const node = todo.pop(); if (node.memoizedProps && typeof node.memoizedProps.onInstance === 'function') { node.memoizedProps.onInstance({ requestPaymentMethod: async () => $1 }); return; } if (node.sibling) todo.push(node.sibling); if (node.child) todo.push(node.child); } throw new Error('no Drop-in element found'); });"
+  echo "await page.getByRole('button', { name: 'Pay now' }).evaluate(el => { const key = Object.keys(el).find(k => k.startsWith('__reactFiber')); let fiber = el[key]; while (fiber.return) fiber = fiber.return; const todo = [fiber]; while (todo.length) { const node = todo.pop(); if (node.memoizedProps && typeof node.memoizedProps.onInstance === 'function') { node.memoizedProps.onInstance({ requestPaymentMethod: async () => $1, clearSelectedPaymentMethod: () => { window.verifyClearedPaymentMethods = (window.verifyClearedPaymentMethods || 0) + 1; } }); return; } if (node.sibling) todo.push(node.sibling); if (node.child) todo.push(node.child); } throw new Error('no Drop-in element found'); });"
 }
 valid_card='({ nonce: "verify-fake-nonce" })'
+declined_card='({ nonce: "stub-declined-nonce" })'
 invalid_card='Promise.reject(new Error("invalid card"))'
-accept_checkout='await page.route("**/api/payments/braintree/checkout*", async route => { const response = await route.fetch(); await route.fulfill({ response, status: 200, contentType: "application/json", body: "{}" }); });'
 book() {
   api.sh --as "$client" POST /api/bookings "$(jq -nc --argjson p "$sid" --arg f "$(date -d "$from + $1 days" +%F)" --arg t "$(date -d "$from + $(($1 + 1)) days" +%F)" '{product: $p, from: $f, to: $t, guests: 2, departure: 1}')" | jq -er .bookingId
 }
@@ -39,6 +43,8 @@ from=$(jq -r .from <<< "$skipper")
 paid=$(book 0)
 approval=$(book 2)
 refused=$(book 4)
+double=$(book 6)
+foreign=$(book 8)
 signin.sh "$client" "/payments/bank?bookingId=$paid"
 pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Payment', level: 1 }).waitFor();
@@ -60,7 +66,6 @@ pw.sh run-code "async page => {
 
 step "Pay now" "Open the payment page, let the card form return a nonce and choose Pay now; the checkout request carries the booking, the nonce and settle=true, the booking is paid and the request sent page opens."
 pw.sh run-code "async page => {
-  $accept_checkout
   await page.goto('$WEB/payments/bank?bookingId=$paid');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
   $(fake_card "$valid_card")
@@ -76,7 +81,6 @@ wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentSt
 
 step "Pay with approval required" "Open the payment page with requireApproval=true and pay; the checkout request has settle=false, the booking stays unpaid and the request sent page keeps the link's query."
 pw.sh run-code "async page => {
-  $accept_checkout
   await page.goto('$WEB/payments/bank?bookingId=$approval&requireApproval=true');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
   $(fake_card "$valid_card")
@@ -90,7 +94,31 @@ pw.sh run-code "async page => {
 }" | tee "$EVIDENCE/checkout-approval.json" | jq -e --arg b "$approval" '.bookingId == $b and .settle == "false"' > /dev/null
 api.sh --as "$client" GET "/api/bookings/$approval" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
 
-step "Pay with an invalid card form" "Let the card form refuse to give a nonce and choose Pay now; no checkout request is sent, no failure message shows and the page stays."
+step "Double click Pay now" "Double-click Pay now while the checkout is held unanswered; Pay now is disabled until it answers, one checkout is sent and the request sent page opens."
+pw.sh run-code "async page => {
+  let checkouts = 0;
+  let release;
+  const held = new Promise(done => { release = done; });
+  await page.route('**/api/payments/braintree/checkout*', async route => {
+    checkouts++;
+    await held;
+    await route.continue();
+  });
+  await page.goto('$WEB/payments/bank?bookingId=$double');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).dblclick();
+  const disabledInFlight = await page.getByRole('button', { name: 'Pay now' }).isDisabled();
+  release();
+  await page.waitForURL('**/book/success?bookingId=$double');
+  await page.unroute('**/api/payments/braintree/checkout*');
+  return { checkouts, disabledInFlight };
+}" | tee "$EVIDENCE/double-click.json" | jq -e '.checkouts == 1 and .disabledInFlight' > /dev/null
+wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$double"
+
+step "Pay with an invalid card form" "Let the card form refuse to give a nonce and choose Pay now; no checkout request is sent, no failure message shows, the page stays and Pay now is enabled again."
 pw.sh run-code "async page => {
   await page.goto('$WEB/payments/bank?bookingId=$refused');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
@@ -104,32 +132,62 @@ pw.sh run-code "async page => {
   if (checkouts) throw new Error('an invalid card form sent ' + checkouts + ' checkouts');
   if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('an invalid card form shows the failure message');
   if (!page.url().includes('/payments/bank')) throw new Error('page moved to ' + page.url());
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
 }" > /dev/null
 
-step "Payment fails" "Make the checkout request fail and choose Pay now; the failure message shows and the page stays on the payment page."
+step "Payment fails" "Pay with a card the Braintree stub declines; the backend refuses it, the failure message shows and the page stays on the payment page."
 pw.sh run-code "async page => {
-  await page.route('**/api/payments/braintree/checkout*', route => route.abort('failed'));
   await page.goto('$WEB/payments/bank?bookingId=$refused');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
-  $(fake_card "$valid_card")
+  $(fake_card "$declined_card")
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   $loaded
   await page.getByRole('button', { name: 'Pay now' }).click();
   await page.getByText('The payment didn’t go through. Check your card details and try again.', { exact: true }).waitFor();
   if (!page.url().includes('/payments/bank?bookingId=$refused')) throw new Error('page moved to ' + page.url());
+  if (await page.evaluate(() => window.verifyClearedPaymentMethods) !== 1) throw new Error('the declined card was not cleared from the card form');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/payment-failed.png" > /dev/null
 api.sh --as "$client" GET "/api/bookings/$refused" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
 
-step "Pay again" "Let the checkout through and choose Pay now again; the failure message goes and the request sent page opens."
+step "Pay again" "Pay again with a card the stub accepts; the failure message goes and the request sent page opens."
 pw.sh run-code "async page => {
-  await page.unroute('**/api/payments/braintree/checkout*');
-  $accept_checkout
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   await page.getByRole('button', { name: 'Pay now' }).click();
   await page.getByText('The payment didn’t go through. Check your card details and try again.').waitFor({ state: 'detached' });
   await page.waitForURL('**/book/success?bookingId=$refused');
 }" > /dev/null
 wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$refused"
+
+step "Pay a paid booking" "Open the payment page of the booking paid earlier and pay again; the backend refuses it and the page says the booking is already paid or no longer payable."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/payments/bank?bookingId=$paid');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('This booking already has a payment or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
+  if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a paid booking shows the card failure message');
+  if (!page.url().includes('/payments/bank?bookingId=$paid')) throw new Error('page moved to ' + page.url());
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/payment-not-payable.png" > /dev/null
+api.sh --as "$client" GET "/api/bookings/$paid" | jq -e '.paymentStatus == "PAYMENT_CONFIRMED"' > /dev/null
+
+step "Payment unconfirmed" "Drop the checkout request and pay; the page says the payment could not be confirmed and to check the trips, not that the card failed."
+pw.sh run-code "async page => {
+  await page.route('**/api/payments/braintree/checkout*', route => route.abort('failed'));
+  await page.goto('$WEB/payments/bank?bookingId=$paid');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('We couldn’t confirm the payment. Check your trips before you try again.', { exact: true }).waitFor();
+  if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a lost reply shows the card failure message');
+  await page.unroute('**/api/payments/braintree/checkout*');
+}" > /dev/null
 
 step "Open request sent" "Open the request sent page of a booking; the title, explanation, booking number and amount show."
 total=$(api.sh --as "$client" GET "/api/bookings/$paid" | jq .offer.total)
@@ -163,3 +221,18 @@ VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
   await page.getByAltText('Not Found').waitFor();
   if (await page.getByRole('heading', { name: 'Request sent' }).count()) throw new Error('another traveller sees the request sent page');
 }" > /dev/null
+
+step "Pay another traveller's booking" "The other traveller opens the payment page of the client's unpaid booking and pays; the backend answers 404 and the page says the booking already has a payment or can no longer be paid."
+VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
+  await page.goto('$WEB/payments/bank?bookingId=$foreign');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  const answered = page.waitForResponse(r => r.url().includes('/braintree/checkout'));
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  const status = (await answered).status();
+  if (status !== 404) throw new Error('checkout of another traveller\'s booking answered ' + status);
+  await page.getByText('This booking already has a payment or can no longer be paid. Check it in your trips.', { exact: true }).waitFor();
+}" > /dev/null
+api.sh --as "$client" GET "/api/bookings/$foreign" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null

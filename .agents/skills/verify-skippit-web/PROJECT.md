@@ -99,8 +99,9 @@ No feature waits on a timer the run must shorten:
 
 - Mailpit catches every email. `bin/mail.sh link|text|count <address>` reads it.
 - Braintree stub: `GET /api/payments/braintree/client_token` returns `stub-client-token`;
-  sale and settlement always succeed. The browser drop-in cannot use that token, so the card
-  payment UI never completes; no declines or validation errors.
+  sale and settlement succeed, and a nonce containing `stub-declined-nonce` makes the backend
+  answer 402. The browser drop-in cannot use that token, so the card payment UI never completes
+  and recipes hand the page a fake Drop-in instance with the nonce they choose.
 - Nausys stub: one company, one yacht priced 5 to 25 June 2027, one item of each catalogue
   type. `POST /api/admin/nausys/sync/commons` and `/sync/yachts` (admin) answer at once and fill
   the `nss_*` tables. After both syncs `GET /api/search/yachts` still lists no yacht: the
@@ -235,9 +236,8 @@ No feature waits on a timer the run must shorten:
   `printf %.2f` follows the decimal-comma locale.
 - File uploads: use `setInputFiles(path)` on the file input (`png.sh` makes fixtures);
   `waitForEvent('filechooser')` leaves a pending chooser that breaks every later call.
-- The Braintree stub's checkout reply makes the backend answer 500 after it stores the
-  payment, and the Drop-in never gets an instance: see `features/trips-pay-bank.sh` for the
-  route and the fake instance.
+- The Drop-in never gets an instance from the stub's client token: see
+  `features/trips-pay-bank.sh` for the fake instance.
 - The Facebook button appears only after `window.FB` loads: fulfil
   `**/connect.facebook.net/**` with a fake SDK before `goto` (see
   `features/auth-social-signin.sh`).
