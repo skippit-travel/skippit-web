@@ -10,9 +10,9 @@ import MessageStatus from 'utils/vars/messaging/message-status';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
 import type MessageDef from 'utils/shapes/messaging/message-def';
 
-type ChatState = { messages: MessageDef[]; hasMore: boolean; cursor?: string; hasNew: boolean };
+type ChatState = { messages: MessageDef[]; hasMore: boolean; cursor?: string; hasNew: boolean; connection: 'connecting' | 'connected' | 'disconnected' };
 
-const EMPTY_STATE: ChatState = { messages: [], hasMore: false, hasNew: false };
+const EMPTY_STATE: ChatState = { messages: [], hasMore: false, hasNew: false, connection: 'connecting' };
 
 function createChat(conversationId: number) {
   let state = EMPTY_STATE;
@@ -75,6 +75,11 @@ function createChat(conversationId: number) {
       onConnect: () => {
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES(conversationId), onMessage);
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), onMessageUpdate);
+        if (state.connection === 'disconnected') loadMessages();
+        setState({ connection: 'connected' });
+      },
+      onWebSocketClose: () => {
+        if (client === stomp) setState({ connection: 'disconnected' });
       },
     });
     client = stomp;
@@ -109,9 +114,11 @@ function createChat(conversationId: number) {
     getServerSnapshot: () => EMPTY_STATE,
     loadOlder: (cursor?: string) => loadMessages(cursor),
     send(content: string, senderId: number) {
+      if (!client?.connected) return false;
       const message = { uuid: crypto.randomUUID(), content, status: MessageStatus.SENT, insertedAt: new Date().toISOString(), sender: { id: senderId } };
+      client.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(message) });
       setState({ messages: [...state.messages, message] });
-      client?.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(message) });
+      return true;
     },
     setFollowing(isFollowing: boolean) {
       following = isFollowing;

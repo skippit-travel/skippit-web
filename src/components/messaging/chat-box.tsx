@@ -26,8 +26,8 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
-  const disableSend = message.trim() === '';
-  const { messages, hasMore, cursor, hasNew, loadOlder, send, setFollowing } = useChat(conversationId);
+  const { messages, hasMore, cursor, hasNew, connection, loadOlder, send, setFollowing } = useChat(conversationId);
+  const disableSend = message.trim() === '' || connection !== 'connected';
   const chatRef = useRef<HTMLDivElement>(null);
   const [atBottom, setAtBottom] = useState(true);
   const topRef = useOnScreen(hasMore ? () => loadOlder(cursor) : undefined);
@@ -43,8 +43,7 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
   }
 
   function sendMessage() {
-    if (me === undefined || disableSend) return;
-    send(message, me);
+    if (me === undefined || disableSend || !send(message, me)) return;
     setMessage('');
     scrollToBottom();
   }
@@ -109,6 +108,9 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
       </div>
       <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
       <form onSubmit={handleSubmit} className="border-t border-line px-4 py-3 sm:px-6">
+        <p role="status" className="m-0 pb-2 text-sm text-danger empty:hidden">
+          {connection === 'disconnected' ? t('ChatBox.offline') : null}
+        </p>
         <div className="flex items-end gap-2 rounded-panel border border-line bg-white py-1.5 pr-1.5 pl-4 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/20">
           <AutoGrowTextarea
             value={message}

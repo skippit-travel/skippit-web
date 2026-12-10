@@ -127,6 +127,7 @@ pw.sh run-code "async page => { await page.evaluate(() => { window.verifyNoReloa
 owner_pw run-code "async page => {
   const box = page.getByRole('textbox', { name: 'Write a message' });
   await box.fill('$reply_text');
+  await page.locator('button[aria-label=\"Send\"]:enabled').waitFor();
   await box.press('Enter');
   await page.locator('p').filter({ hasText: '$reply_text' }).waitFor();
 }" > /dev/null
