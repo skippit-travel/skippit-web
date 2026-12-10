@@ -20,8 +20,8 @@
 # expects: Request to book stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
 # expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates and guests (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a profile link without guests leaves the guests field empty (use-book-params.ts: useBookParams) -> Continue from profile
-# expects: a skipper request with the departure code of the app's own link is stored (book-request.tsx: onBook) -> Request with a location code
-# known failure: Request with a location code
+# expects: a skipper request with the departure code of the app's own link is stored with that departure (book-request.tsx: onBook) -> Request with a location code
+# expects: a request the server refuses shows an error and the page stays (book-request.tsx: onBook) -> Request refused
 # shares: platform-settings: the platform's skipPayment flag
 
 prefix=verify-trips-req-$((EPOCHSECONDS % 100000))
@@ -113,7 +113,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 
 step "Request without guests" "Open the request page without guests and choose Request to book; nothing is sent, the page stays and no booking exists."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&departure=1');
+  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&departure=LAV');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   let posts = 0;
@@ -130,7 +130,7 @@ message="$prefix hello skipper"
 client_mail=$(count_mail "$client")
 owner_mail=$(count_mail "$owner")
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&guests=2&departure=1');
+  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&guests=2&departure=LAV');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   await page.getByRole('textbox').fill('$message');
@@ -154,7 +154,7 @@ trips-settings.sh skip-payment true
 c=$(date -d "$from + 20 days" +%F)
 d=$(date -d "$from + 22 days" +%F)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$c&to=$d&guests=2&departure=1');
+  await page.goto('$WEB/book/skippers/$sid?from=$c&to=$d&guests=2&departure=LAV');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
@@ -221,4 +221,24 @@ pw.sh run-code "async page => {
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL('**/payments/bank?bookingId=*', { timeout: 8000 });
+  return page.url();
+}" | tee "$EVIDENCE/location-code-request.txt" > /dev/null
+code_booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/location-code-request.txt")
+departure_id=$(jq -r .requestParams.departure.id <<< "$overview")
+db.sh "select departure_fk from skp_booking where id = $code_booking" | tee "$EVIDENCE/location-code-departure.txt" | grep -qx "$departure_id"
+
+step "Request refused" "Request the skipper from a link whose departure code matches no location; the server refuses the request, an error shows and the page stays."
+i=$(date -d "$from + 50 days" +%F)
+j=$(date -d "$from + 52 days" +%F)
+pw.sh run-code "async page => {
+  await page.goto('$WEB/book/skippers/$sid?from=$i&to=$j&guests=2&departure=NOWHERE');
+  await page.getByRole('heading', { name: 'Price details' }).waitFor();
+  $loaded
+  const answered = page.waitForResponse(r => r.request().method() === 'POST' && r.url().includes('/api/bookings'));
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  const status = (await answered).status();
+  if (status !== 400) throw new Error('the refused request answered ' + status);
+  await page.getByRole('alert').filter({ hasText: 'We could not send your booking request. Please try again.' }).waitFor();
+  if (!page.url().includes('/book/skippers/$sid')) throw new Error('page moved to ' + page.url());
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/request-refused.png" > /dev/null
