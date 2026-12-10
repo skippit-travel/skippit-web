@@ -4,7 +4,8 @@
 # pick-dates.sh <trigger regex> <from YYYY-MM-DD> <to YYYY-MM-DD>: in the feature's browser session ($VERIFY_SESSION), open the
 #   date picker of a product page's availability widget through the button whose name matches the regex (desktop: '^Check-in',
 #   phone bar: '^Add dates$'), page forward to the month of each date, click both days, and return once the address carries
-#   from and to (the picker pushes them into the query). Calendar day buttons are named like "Sunday, January 10th, 2027" and
+#   from and to (the picker pushes them into the query). It waits for from in the address before the second click: the picker reads
+#   its value from the address, so a click before that lands on the old range. Calendar day buttons are named like "Sunday, January 10th, 2027" and
 #   each month grid like "January 2027". Example: pick-dates.sh '^Check-in' 2027-01-10 2027-01-13
 set -euo pipefail
 : "${VERIFY_SKILL:=$(cd "$(dirname "$0")/.." && pwd)}"
@@ -45,6 +46,7 @@ fi
   };
   await page.getByRole('button', { name: new RegExp('$trigger') }).click();
   await pick('$(month "$from")', '$(day_pattern "$from")');
+  await page.waitForFunction(from => new URL(location.href).searchParams.get('from') === from, '$from');
   await pick('$(month "$to")', '$(day_pattern "$to")');
   await page.waitForFunction(([from, to]) => location.search.includes('from=' + from) && location.search.includes('to=' + to), ['$from', '$to']);
 }" > /dev/null

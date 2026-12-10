@@ -17,7 +17,6 @@ import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
-import ProductAvailabilityWidgetMobile from 'components/public/product/product-availability-widget-mobile';
 
 const Gallery = dynamic(import('components/general/photo/gallery'));
 
@@ -142,7 +141,6 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
           meInfo={meInfo}
           onBook={onBook}
         />
-        <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} meInfo={meInfo} onBook={onBook} />
       </ProductAside>
     </ProductContainer>
   );

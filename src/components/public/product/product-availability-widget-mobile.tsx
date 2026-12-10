@@ -1,34 +1,28 @@
 import useI18n from 'i18n/use-i18n';
-import { useState } from 'react';
+import { ComponentProps, useState } from 'react';
 import { useRouter } from 'next/router';
-import { OfferDef } from 'utils/shapes/offer-shape';
+import Product from 'utils/vars/product';
 import { format, equalDateNoTime } from 'utils/date';
-import { MeInfoDef } from 'utils/shapes/me-info-shape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import Modal from 'components/layout/modal/modal';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
+import ProductAvailabilityForm from 'components/public/product/product-availability-form';
 
-type Props = {
-  from?: string;
-  to?: string;
-  availableDates: Date[];
-  offer?: OfferDef | null;
-  meInfo?: MeInfoDef;
-  onBook: () => void;
-};
-
-const ProductAvailabilityWidgetMobile = ({ from, to, availableDates, offer, meInfo, onBook }: Props) => {
+const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAvailabilityForm>) => {
+  const { type, from, to, departure, guests, availableDates, offer, meInfo, onBook } = props;
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const [datesOpen, setDatesOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
 
   function onBookLocal() {
-    if (from && to) {
+    if (from && to && guests && (type !== Product.SKIPPER || departure)) {
       onBook();
       return;
     }
-    setDatesOpen(true);
+    setFormOpen(true);
   }
 
   function onRangeChange([rangeFrom, rangeTo]: DateRange) {
@@ -72,6 +66,9 @@ const ProductAvailabilityWidgetMobile = ({ from, to, availableDates, offer, meIn
       >
         {t('BusinessProfileCheckAvailabilityMobile.request')}
       </button>
+      <Modal open={formOpen} onClose={() => setFormOpen(false)} title={t('BusinessProfileCheckAvailabilityMobile.request')}>
+        <ProductAvailabilityForm {...props} />
+      </Modal>
     </div>
   );
 };
