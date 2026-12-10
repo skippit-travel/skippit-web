@@ -29,11 +29,10 @@ const BankPage = () => {
     if (!instance || paying) return;
     setFailure(undefined);
     setPaying(true);
-    const { bookingId, requireApproval } = router.query;
     instance.requestPaymentMethod().then(
       ({ nonce }) =>
         api
-          .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
+          .post(paths.braintreeCheckout, {}, { params: { bookingId: router.query.bookingId, nonce } })
           .then(
             () => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }),
             (error: unknown) => {

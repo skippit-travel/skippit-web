@@ -3,8 +3,8 @@
 # covers: /payments/bank, /book/success
 # expects: the payment page shows the Payment title, a disabled Pay now button until the card form is ready and the secure payment note (bank.tsx: BankPage) -> Open payment page
 # expects: when the client token cannot be loaded the page says payments are unavailable and offers no Pay now (bank.tsx: BankPage) -> Payments unavailable
-# expects: Pay now posts the booking id, the card nonce and settle=true, marks the booking paid and goes to the request sent page (bank.tsx: onBuy) -> Pay now
-# expects: with requireApproval in the link the payment is only authorised (settle=false) and the link's query reaches the request sent page (bank.tsx: onBuy) -> Pay with approval required
+# expects: Pay now posts only the booking id and the card nonce; a booking that waits for the host's approval is only authorised, stays unpaid, and the request sent page opens (bank.tsx: onBuy) -> Pay now
+# expects: a booking of a listing that skips approval is paid at once, and the link's query reaches the request sent page (bank.tsx: onBuy) -> Pay without approval
 # expects: Pay now is disabled while a payment is in flight, so a double click posts one checkout (bank.tsx: onBuy, BankPage) -> Double click Pay now
 # expects: a card form with invalid details posts nothing, shows no failure message and enables Pay now again (bank.tsx: onBuy) -> Pay with an invalid card form
 # expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
@@ -41,7 +41,6 @@ skipper=$(skipper.sh create "$prefix")
 sid=$(jq -r .skipperId <<< "$skipper")
 from=$(jq -r .from <<< "$skipper")
 paid=$(book 0)
-approval=$(book 2)
 refused=$(book 4)
 double=$(book 6)
 foreign=$(book 8)
@@ -64,7 +63,7 @@ pw.sh run-code "async page => {
   await page.unroute('**/api/payments/braintree/client_token');
 }" > /dev/null
 
-step "Pay now" "Open the payment page, let the card form return a nonce and choose Pay now; the checkout request carries the booking, the nonce and settle=true, the booking is paid and the request sent page opens."
+step "Pay now" "Open the payment page of a booking that waits for approval, let the card form return a nonce and choose Pay now; the checkout request carries only the booking and the nonce, the booking stays unpaid with its transaction stored, and the request sent page opens."
 pw.sh run-code "async page => {
   await page.goto('$WEB/payments/bank?bookingId=$paid');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
@@ -76,23 +75,23 @@ pw.sh run-code "async page => {
   const query = await page.evaluate(u => Object.fromEntries(new URL(u).searchParams), (await posted).url());
   await page.waitForURL('**/book/success?bookingId=$paid');
   return query;
-}" | tee "$EVIDENCE/checkout-paid.json" | jq -e --arg b "$paid" '.bookingId == $b and .nonce == "verify-fake-nonce" and .settle == "true"' > /dev/null
-wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$paid"
+}" | tee "$EVIDENCE/checkout-paid.json" | jq -e --arg b "$paid" '. == {bookingId: $b, nonce: "verify-fake-nonce"}' > /dev/null
+test -n "$(db.sh "select braintree_id from skp_booking where id = $paid")"
+api.sh --as "$client" GET "/api/bookings/$paid" | tee "$EVIDENCE/booking-paid.json" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
 
-step "Pay with approval required" "Open the payment page with requireApproval=true and pay; the checkout request has settle=false, the booking stays unpaid and the request sent page keeps the link's query."
+step "Pay without approval" "Let the host turn approval off, book again, open the payment page with requireApproval=false and pay; the booking is paid at once and the request sent page keeps the link's query."
+api.sh --as "$(jq -r .ownerEmail <<< "$skipper")" POST "/api/business/listings/skippers/$sid/availability" '{"requireApproval":false}' | jq -e '.requireApproval == false' > /dev/null
+direct=$(book 2)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/payments/bank?bookingId=$approval&requireApproval=true');
+  await page.goto('$WEB/payments/bank?bookingId=$direct&requireApproval=false');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
   $(fake_card "$valid_card")
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   $loaded
-  const posted = page.waitForRequest(r => r.url().includes('/braintree/checkout'));
   await page.getByRole('button', { name: 'Pay now' }).click();
-  const query = await page.evaluate(u => Object.fromEntries(new URL(u).searchParams), (await posted).url());
-  await page.waitForURL('**/book/success?bookingId=$approval&requireApproval=true');
-  return query;
-}" | tee "$EVIDENCE/checkout-approval.json" | jq -e --arg b "$approval" '.bookingId == $b and .settle == "false"' > /dev/null
-api.sh --as "$client" GET "/api/bookings/$approval" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
+  await page.waitForURL('**/book/success?bookingId=$direct&requireApproval=false');
+}" > /dev/null
+wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$direct"
 
 step "Double click Pay now" "Double-click Pay now while the checkout is held unanswered; Pay now is disabled until it answers, one checkout is sent and the request sent page opens."
 pw.sh run-code "async page => {
@@ -116,7 +115,7 @@ pw.sh run-code "async page => {
   await page.unroute('**/api/payments/braintree/checkout*');
   return { checkouts, disabledInFlight };
 }" | tee "$EVIDENCE/double-click.json" | jq -e '.checkouts == 1 and .disabledInFlight' > /dev/null
-wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$double"
+test -n "$(db.sh "select braintree_id from skp_booking where id = $double")"
 
 step "Pay with an invalid card form" "Let the card form refuse to give a nonce and choose Pay now; no checkout request is sent, no failure message shows, the page stays and Pay now is enabled again."
 pw.sh run-code "async page => {
@@ -158,9 +157,9 @@ pw.sh run-code "async page => {
   await page.getByText('The payment didn’t go through. Check your card details and try again.').waitFor({ state: 'detached' });
   await page.waitForURL('**/book/success?bookingId=$refused');
 }" > /dev/null
-wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$refused"
+test -n "$(db.sh "select braintree_id from skp_booking where id = $refused")"
 
-step "Pay a paid booking" "Open the payment page of the booking paid earlier and pay again; the backend refuses it and the page says the booking is already paid or no longer payable."
+step "Pay a paid booking" "Open the payment page of the booking authorized earlier and pay again; the backend refuses it and the page says the booking is already paid or no longer payable."
 pw.sh run-code "async page => {
   await page.goto('$WEB/payments/bank?bookingId=$paid');
   await page.getByRole('button', { name: 'Pay now' }).waitFor();
@@ -173,7 +172,7 @@ pw.sh run-code "async page => {
   if (!page.url().includes('/payments/bank?bookingId=$paid')) throw new Error('page moved to ' + page.url());
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/payment-not-payable.png" > /dev/null
-api.sh --as "$client" GET "/api/bookings/$paid" | jq -e '.paymentStatus == "PAYMENT_CONFIRMED"' > /dev/null
+api.sh --as "$client" GET "/api/bookings/$paid" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
 
 step "Payment unconfirmed" "Drop the checkout request and pay; the page says the payment could not be confirmed and to check the trips, not that the card failed."
 pw.sh run-code "async page => {
