@@ -17,6 +17,7 @@ import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
 import FactList from 'components/general/fact-list';
 import LayoutTitle from 'components/layout/layout-title';
 import { trackLoading } from 'components/general/loading/loading-store';
+import { useNotification } from 'components/general/notification';
 import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
@@ -25,7 +26,7 @@ import OverviewOffer from 'components/public/book/overview/overview-offer';
 type Props = {
   productType: Product;
   overview?: {
-    requestParams: { from?: string; to?: string; guests?: number; departure?: { name: string } };
+    requestParams: { from?: string; to?: string; guests?: number; departure?: { id: number; name: string } };
     product: SkipperTeaserDef | YachtTeaserDef;
     offer: OfferDef | null;
     cancellation: { fullRefundDate: string; partialRefundDate: string } | null;
@@ -36,8 +37,9 @@ const BookRequest = ({ productType, overview }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const { id, ...backQuery } = router.query;
-  const { from, to, guests, departure } = router.query;
+  const { from, to, guests } = router.query;
   const [message, setMessage] = useState('');
+  const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
@@ -45,12 +47,16 @@ const BookRequest = ({ productType, overview }: Props) => {
 
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
-    trackLoading(api.post<{ bookingId: number; skipPayment: boolean }>(paths.bookings, { product: id, from, to, guests, departure, message })).then(res => {
-      router.push({
-        pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
-        query: { bookingId: res.data.bookingId },
-      });
-    });
+    const departure = overview?.requestParams.departure?.id;
+    trackLoading(api.post<{ bookingId: number; skipPayment: boolean }>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
+      res => {
+        router.push({
+          pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
+          query: { bookingId: res.data.bookingId },
+        });
+      },
+      () => notifyError('BookRequest.failed')
+    );
   };
 
   return (

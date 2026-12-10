@@ -883,6 +883,7 @@ export default {
   'BookRequest.explanation.title': 'Your booking is confirmed once the host accepts your request, within 24 hours.',
   'BookRequest.explanation.charge': 'You won’t be charged until then.',
   'BookRequest.submit': 'Request to book',
+  'BookRequest.failed': 'We could not send your booking request. Please try again.',
 
   'BookSuccess.title': 'Request sent',
   'BookSuccess.description': 'The host will reply within 24 hours. We’ll email you as soon as they do.',
