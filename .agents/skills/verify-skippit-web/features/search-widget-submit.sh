@@ -19,7 +19,9 @@
 # expects: Search with dates but no marina opens the marina panel and stays on the home page (search-widget.tsx: submit) -> Search without marina
 # expects: choosing a boat type closes the menu, shows it on the boat type button and marks it checked when the menu opens again (search-widget.tsx: SearchWidget) -> Boat type before marina
 # expects: choosing a marina after a boat type was chosen leaves focus on the marina button (search-widget.tsx: onLocationChange, search-widget.tsx: onWhereClosed) -> Boat type before marina
-# expects: the Yachts button switches the product and Search sends the boat type to the yacht results (search-widget.tsx: SearchWidget, search-widget.tsx: submit, search-hooks.ts: useSearch) -> Search yachts
+# expects: the Yachts button switches the product and hides the boat type menu, which only skippers have (search-widget.tsx: SearchWidget) -> Search yachts
+# expects: Search on Yachts opens the yacht results with the dates and the marina, and leaves out a boat type chosen for skippers (search-widget.tsx: submit, search-hooks.ts: useSearch) -> Search yachts
+# expects: choosing a marina after both dates on Yachts leaves focus on the marina button (search-widget.tsx: onLocationChange, search-widget.tsx: onWhereClosed) -> Yacht marina focus
 # expects: choosing a marina before any date leaves focus off the boat type button (search-widget.tsx: onLocationChange, search-widget.tsx: onWhereClosed) -> Marina before dates
 # expects: picking both dates after a marina does not open the marina panel and returns focus to a date button (search-widget.tsx: onDatesChange, search-widget.tsx: onDatesClosed) -> Marina before dates
 
@@ -162,13 +164,31 @@ pw.sh run-code "async page => {
   await page.waitForFunction(() => document.activeElement.tagName === 'BUTTON' && document.activeElement.textContent.startsWith('Where'));
 }" > /dev/null
 
-step "Search yachts" "Choose Yachts and Search; the yacht results open with the dates, the marina and the Sailboat type."
+step "Search yachts" "Choose Yachts; the boat type menu is gone. Search opens the yacht results with the dates and the marina, without the Sailboat type chosen for skippers."
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Yachts' }).click();
   await page.getByRole('button', { name: 'Yachts', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'Skippers', pressed: false }).waitFor();
+  await page.getByRole('button', { name: /^Type of boat/ }).waitFor({ state: 'detached' });
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/widget-yachts.png" > /dev/null
+pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  $(at_url "/search/yachts?from=$from&to=$to&locations=LAV&licenceTypes=SAILBOAT")
+  $(at_url "/search/yachts?from=$from&to=$to&locations=LAV")
+}" > /dev/null
+
+step "Yacht marina focus" "On a fresh home page choose Yachts and both dates, then Lavrio; the panel closes and focus returns to the Where button."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/');
+  $ready
+  await page.getByRole('button', { name: 'Yachts' }).click();
+  await page.getByRole('button', { name: 'Yachts', pressed: true }).waitFor();
+  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: '$from_label', exact: true }).click();
+  await page.getByRole('button', { name: '$to_label', exact: true }).click();
+  await page.getByRole('option', { name: 'Lavrio' }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.waitForFunction(() => document.activeElement.tagName === 'BUTTON' && document.activeElement.textContent.startsWith('Where'));
 }" > /dev/null
 
 step "Marina before dates" "On a fresh home page choose Lavrio first, then both dates; focus stays off the boat type button, the marina panel stays closed and focus returns to a date button."

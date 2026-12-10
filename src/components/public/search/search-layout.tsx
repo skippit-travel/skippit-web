@@ -26,6 +26,7 @@ const SearchLayout = ({ product, children }: Props) => {
   const options = useSearchOptions();
   const [datesOpen, setDatesOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const searchesSkippers = product === Product.SKIPPER;
 
   const onSubmit = (values: SearchFormValues) => {
     setFiltersOpen(false);
@@ -96,18 +97,20 @@ const SearchLayout = ({ product, children }: Props) => {
                     </Field>
                   </label>
                 )}
-                <fieldset className="m-0 border-0 p-0">
-                  <legend className={legendClass}>{t('public.search.filters.licence-type')}</legend>
-                  <div className="flex flex-col gap-2">
-                    {options.licenceTypes.map(option => (
-                      <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
-                        <Field type="checkbox" name="licenceTypes" value={option.value} className={checkboxClass} />
-                        {option.label}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                {options.languages.length > 0 && (
+                {searchesSkippers && (
+                  <fieldset className="m-0 border-0 p-0">
+                    <legend className={legendClass}>{t('public.search.filters.licence-type')}</legend>
+                    <div className="flex flex-col gap-2">
+                      {options.licenceTypes.map(option => (
+                        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
+                          <Field type="checkbox" name="licenceTypes" value={option.value} className={checkboxClass} />
+                          {option.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                {searchesSkippers && options.languages.length > 0 && (
                   <fieldset className="m-0 border-0 p-0">
                     <legend className={legendClass}>{t('public.search.filters.languages')}</legend>
                     <div className="flex max-h-48 flex-col gap-2 overflow-y-auto">

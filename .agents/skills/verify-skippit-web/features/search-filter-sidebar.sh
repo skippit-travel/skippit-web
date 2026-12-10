@@ -14,6 +14,7 @@
 # expects: a minimum above 0 alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
 # expects: a maximum below 1000 alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
+# expects: the yacht results offer no Type of boat or Languages filter, which only skippers have (search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the Where select is left out when the backend has no marinas (search-layout.tsx: SearchLayout) -> Hide empty options
 # expects: the Languages group is left out when the backend has no languages (search-layout.tsx: SearchLayout) -> Hide empty options
 # expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, filtersOpen) -> Phone filters toggle
@@ -127,15 +128,19 @@ pw.sh run-code "async page => {
   $(at_url "/search?sort=insertedAt:ASC&priceTo=300")
 }" > /dev/null
 
-step "Yacht results" "Open /search/yachts, pick Price cheap first and Lavrio, and Show results; the page stays on /search/yachts with those filters."
+step "Yacht results" "Open /search/yachts; it has no Type of boat or Languages filter. Pick Price cheap first and Lavrio, and Show results; the page stays on /search/yachts with those filters."
 pw.sh run-code "async page => {
   await page.goto('$WEB/search/yachts');
   $ready
+  await page.getByRole('spinbutton', { name: 'Min (€)' }).waitFor();
+  if (await page.getByRole('group', { name: 'Type of boat' }).count()) throw new Error('Type of boat shows on the yacht results');
+  if (await page.getByRole('group', { name: 'Languages' }).count()) throw new Error('Languages show on the yacht results');
   await page.getByRole('combobox', { name: 'Sort by' }).selectOption('price:ASC');
   await page.getByRole('combobox', { name: 'Where' }).selectOption('LAV');
   await page.getByRole('button', { name: 'Show results' }).click();
   $(at_url "/search/yachts?sort=price:ASC&locations=LAV")
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-filters.png" > /dev/null
 
 step "Hide empty options" "With the backend answering no marinas and no languages, /search has no Where select and no Languages group, but still has Type of boat."
 pw.sh run-code "async page => {
