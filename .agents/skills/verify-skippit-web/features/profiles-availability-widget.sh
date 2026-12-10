@@ -1,23 +1,26 @@
 # Use the availability widget of a skipper profile and a yacht page: pick dates, departure and guests, see the price, and request to book.
-# touches: src/components/public/product/product-availability-widget-mobile.tsx src/components/public/product/product-availability-widget.tsx
-# expects: without an offer the widget asks for dates, shows empty check-in and check-out fields, a Departure field with the marina placeholder and an empty Guests field (product-availability-widget.tsx: ProductAvailabilityWidget) -> Open without dates
-# expects: Request to book is disabled while there is no offer (product-availability-widget.tsx: ProductAvailabilityWidget) -> Open without dates
-# expects: only days the listing is available on can be picked (product-availability-widget.tsx: ProductAvailabilityWidget; use-check-availability.ts: useCheckAvailability) -> Pick dates
-# expects: choosing a range puts from and to in the address and keeps the other parameters (product-availability-widget.tsx: onRangeChange) -> Pick dates
-# expects: the chosen dates show in the fields and the offer lists the days, Skippit fees, VAT and total (product-availability-widget.tsx: ProductAvailabilityWidget) -> Pick dates
-# expects: choosing a departure puts it in the address (product-availability-widget.tsx: onLocationChange) -> Choose departure and guests
-# expects: typing guests puts the number in the address (product-availability-widget.tsx: onGuestsChange) -> Choose departure and guests
-# expects: Request to book without a departure focuses the Departure field and stays on the page (product-availability-widget.tsx: onBookLocal) -> Request without departure
-# expects: Request to book without guests focuses the Guests field and stays on the page (product-availability-widget.tsx: onBookLocal) -> Request without guests
-# expects: Request to book with departure, guests and dates opens the booking page of the skipper (product-availability-widget.tsx: onBookLocal) -> Request with everything
-# expects: dates the listing is not available on show Not available, no offer and a disabled Request to book (product-availability-widget.tsx: ProductAvailabilityWidget) -> Open unavailable dates
-# expects: the owner of the listing sees the offer but cannot request to book it, on the wide widget and on the phone bar (product-availability-widget.tsx: ProductAvailabilityWidget; product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open as owner
-# expects: a yacht widget has no Departure field (product-availability-widget.tsx: ProductAvailabilityWidget) -> Open yacht widget
-# expects: on a yacht Request to book asks for guests without asking for a departure and stays on the page (product-availability-widget.tsx: onBookLocal) -> Open yacht widget
-# expects: on a phone the bar shows Add dates and a disabled Request to book while the wide widget is hidden (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open phone bar
+# touches: src/components/public/product/product-availability-widget-mobile.tsx src/components/public/product/product-availability-widget.tsx src/components/public/product/product-availability-form.tsx
+# expects: without an offer the widget asks for dates, shows empty check-in and check-out fields, a Departure field with the marina placeholder and an empty Guests field (product-availability-form.tsx: ProductAvailabilityForm) -> Open without dates
+# expects: Request to book is disabled while there is no offer (product-availability-form.tsx: ProductAvailabilityForm) -> Open without dates
+# expects: only days the listing is available on can be picked (product-availability-form.tsx: ProductAvailabilityForm; use-check-availability.ts: useCheckAvailability) -> Pick dates
+# expects: choosing a range puts from and to in the address and keeps the other parameters (product-availability-form.tsx: onRangeChange) -> Pick dates
+# expects: the chosen dates show in the fields and the offer lists the days, Skippit fees, VAT and total (product-availability-form.tsx: ProductAvailabilityForm) -> Pick dates
+# expects: choosing a departure puts it in the address (product-availability-form.tsx: onLocationChange) -> Choose departure and guests
+# expects: typing guests puts the number in the address (product-availability-form.tsx: onGuestsChange) -> Choose departure and guests
+# expects: Request to book without a departure focuses the Departure field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without departure
+# expects: Request to book without guests focuses the Guests field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without guests
+# expects: Request to book with departure, guests and dates opens the booking page of the skipper (product-availability-form.tsx: onBookLocal) -> Request with everything
+# expects: dates the listing is not available on show Not available, no offer and a disabled Request to book (product-availability-form.tsx: ProductAvailabilityForm) -> Open unavailable dates
+# expects: the owner of the listing sees the offer but cannot request to book it, on the wide widget and on the phone bar (product-availability-form.tsx: ProductAvailabilityForm; product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open as owner
+# expects: a yacht widget has no Departure field (product-availability-form.tsx: ProductAvailabilityForm) -> Open yacht widget
+# expects: on a yacht Request to book asks for guests without asking for a departure and stays on the page (product-availability-form.tsx: onBookLocal) -> Open yacht widget
+# expects: on a phone the bar shows Add dates and a disabled Request to book while the wide widget is hidden (product-availability-widget.tsx: ProductAvailabilityWidget; product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open phone bar
 # expects: choosing a range on the phone bar puts from and to in the address (product-availability-widget-mobile.tsx: onRangeChange) -> Pick dates on phone
 # expects: with dates the phone bar shows the total and the date range (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Pick dates on phone
-# expects: Request to book on the phone bar opens the booking page with the dates (product-availability-widget-mobile.tsx: onBookLocal) -> Pick dates on phone
+# expects: Request to book on the phone bar without a departure or guests opens a dialog with the widget's dates, Departure and Guests fields (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone
+# expects: Request to book in the phone dialog with dates, a departure and guests opens the booking page with all four (product-availability-form.tsx: onBookLocal) -> Request on phone
+# expects: Request to book on the phone bar with dates, a departure and guests in the address opens the booking page directly (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone with everything
+# expects: on a yacht the phone dialog asks for guests without a Departure field and opens the yacht booking page (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
 # expects: unavailable dates show Not available on the phone bar with a disabled Request to book (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open unavailable on phone
 # shares: platform-settings: the platform high season dates, set when missing
 
@@ -185,18 +188,64 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (await page.getByRole('button', { name: /^Check-in/ }).count()) throw new Error('the wide widget shows on a phone');
 }" > /dev/null
 
-step "Pick dates on phone" "On the phone bar choose Add dates and pick two days; the address gets from and to, the bar shows the total and the date range, and Request to book opens /book/skippers/<id> with the dates."
+step "Pick dates on phone" "On the phone bar choose Add dates and pick two days; the address gets from and to, and the bar shows the total and the date range."
 VERIFY_SESSION=$phone pick-dates.sh '^Add dates$' "$d1" "$d2"
 range="$(LC_ALL=C date -d "$d1" +'%-d %b') – $(LC_ALL=C date -d "$d2" +'%-d %b')"
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
-  const total = '$(money total)';
-  await page.getByRole('button', { name: total + ' $range' }).waitFor();
-  await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.waitForURL(/\/book\/skippers\/$id\?/);
+  await page.getByRole('button', { name: '$(money total) $range' }).waitFor();
   const query = await page.evaluate(() => Object.fromEntries(new URL(location.href).searchParams));
-  if (query.from !== '$d1' || query.to !== '$d2') throw new Error('booking address query is ' + JSON.stringify(query));
+  if (query.from !== '$d1' || query.to !== '$d2') throw new Error('address query is ' + JSON.stringify(query));
+}" > /dev/null
+
+step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values."
+VERIFY_SESSION=$phone pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Request to book' });
+  await dialog.getByRole('button', { name: 'Check-in $label1' }).waitFor();
+  await dialog.getByRole('button', { name: 'Check-out $label2' }).waitFor();
+  await dialog.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Lavrio' });
+  await dialog.getByRole('spinbutton', { name: 'Guests' }).fill('2');
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('guests') === '2');
+}" > /dev/null
+VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-dialog.png" > /dev/null
+VERIFY_SESSION=$phone pw.sh run-code "async page => {
+  const dialog = page.getByRole('dialog', { name: 'Request to book' });
+  const departure = await dialog.getByRole('combobox', { name: 'Departure' }).inputValue();
+  await dialog.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/book\/skippers\/$id\?/);
+  const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
+  const expected = JSON.stringify({ departure, from: '$d1', guests: '2', to: '$d2' });
+  if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
+  await page.getByRole('button', { name: 'Request to book' }).waitFor();
 }" > /dev/null
 VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-booking-page.png" > /dev/null
+
+step "Request on phone with everything" "On the phone-width screen open a profile with dates, a departure and guests in the address; Request to book on the bar opens /book/skippers/<id> with them and no dialog."
+VERIFY_SESSION=$phone pw.sh run-code "async page => {
+  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&guests=4&departure=LAV');
+  await page.getByRole('button', { name: '$(money total) $range' }).waitFor();
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/book\/skippers\/$id\?/);
+  const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
+  const expected = JSON.stringify({ departure: 'LAV', from: '$d1', guests: '4', to: '$d2' });
+  if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
+}" > /dev/null
+
+step "Request yacht on phone" "On the phone-width screen open the yacht page with dates; Request to book on the bar opens a dialog with Guests and no Departure; typing 3 guests and Request to book opens /book/yachts/<id> with the dates and guests."
+VERIFY_SESSION=$phone pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$yacht_id?from=2027-06-10&to=2027-06-13');
+  await page.getByRole('button', { name: /^€/ }).waitFor();
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Request to book' });
+  await dialog.getByRole('spinbutton', { name: 'Guests' }).fill('3');
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('guests') === '3');
+  if (await dialog.getByRole('combobox', { name: 'Departure' }).count()) throw new Error('the yacht dialog has a Departure field');
+  await dialog.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/book\/yachts\/$yacht_id\?/);
+  const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
+  const expected = JSON.stringify({ from: '2027-06-10', guests: '3', to: '2027-06-13' });
+  if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
+}" > /dev/null
 
 step "Open unavailable on phone" "On the phone-width screen open a profile with dates the skipper is not available on; the bar says Not available and Request to book is disabled."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {

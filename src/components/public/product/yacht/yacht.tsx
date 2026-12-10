@@ -12,7 +12,6 @@ import ProductAside from 'components/public/product/product-aside';
 import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
-import ProductAvailabilityWidgetMobile from 'components/public/product/product-availability-widget-mobile';
 
 type Props = {
   data: YachtDef;
@@ -142,7 +141,6 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             offer={offer}
             onBook={onBook}
           />
-          <ProductAvailabilityWidgetMobile from={from} to={to} availableDates={availableDates} offer={offer} onBook={onBook} />
         </ProductAside>
       </ProductContainer>
     </>
