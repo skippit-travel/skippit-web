@@ -29,6 +29,7 @@ const Toast = ({ id, message, variant, ref }: CustomContentProps & { ref?: Ref<H
   return (
     <SnackbarContent
       ref={ref}
+      data-toast
       role={variant === 'error' ? 'alert' : 'status'}
       className="flex w-full items-center gap-3 rounded-panel bg-white py-2 pr-2 pl-4 font-sans text-[15px] text-body shadow-raised sm:w-96"
     >

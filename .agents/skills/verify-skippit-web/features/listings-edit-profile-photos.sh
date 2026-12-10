@@ -1,5 +1,5 @@
 # Add and remove gallery photos in the Photos section of a skipper listing's profile page.
-# touches: src/components/business/profile/edit/business-profile-edit.tsx src/hooks/file/use-upload.ts src/pages/business/listings/skippers/[id]/index.tsx
+# touches: src/components/business/profile/edit/business-profile-edit.tsx src/components/general/photo/upload-gallery.tsx src/hooks/file/use-upload.ts src/hooks/file/use-image-dropzone.ts src/pages/business/listings/skippers/[id]/index.tsx
 # covers: /business/listings/skippers/[id]
 # expects: the Photos section shows the listing's gallery photos with an Edit button and no add or delete controls (business-profile-edit.tsx: BusinessProfileEdit) -> Open photos
 # expects: Edit opens the gallery editor with an Add Photo tile, a delete button on every photo and a Done button (business-profile-edit.tsx: BusinessProfileEdit) -> Open gallery editor

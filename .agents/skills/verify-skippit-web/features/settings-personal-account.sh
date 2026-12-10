@@ -1,5 +1,5 @@
 # Change your profile photo, email and password on Personal & Security.
-# touches: src/pages/settings/personal.tsx src/components/settings/personal/edit-email.tsx src/components/settings/personal/change-password.tsx src/components/settings/personal/upload-photo.tsx
+# touches: src/pages/settings/personal.tsx src/components/settings/personal/edit-email.tsx src/components/settings/personal/change-password.tsx src/components/settings/personal/upload-photo.tsx src/hooks/file/use-upload.ts src/hooks/file/use-image-dropzone.ts
 # covers: /settings/personal
 # expects: the personal page shows the placeholder photo, the account's email and the date the password was last changed, and no Delete button without a photo (personal.tsx: PersonalSettingsPage; upload-photo.tsx: UploadPhoto; change-password.tsx: ChangePassword) -> Open personal page
 # expects: a file that is not a JPEG or PNG is refused with "Choose a JPG or PNG image." and nothing is uploaded (upload-photo.tsx: UploadPhoto; use-image-dropzone.ts: useImageDropzone, rejectionMessage) -> Refuse unsupported file
