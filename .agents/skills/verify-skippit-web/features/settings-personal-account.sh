@@ -13,7 +13,7 @@
 # expects: an email that belongs to another account is refused with its message, and the form stays open (personal.tsx: putEmail; edit-email.tsx: EditEmail) -> Refuse taken email
 # expects: Cancel clears the email error and restores the stored email in the field (edit-email.tsx: EditEmail) -> Cancel clears email error
 # expects: another error status of the email save shows a readable message under the form and keeps the old email (personal.tsx: putEmail; edit-email.tsx: EditEmail) -> Refuse malformed email
-# expects: a failed request with no response shows no error message and keeps the form open (personal.tsx: putEmail) -> Email save offline
+# expects: a failed request with no response shows "Your change could not be saved. Please try again.", no message under the form, and keeps the form open (personal.tsx: putEmail, notifySaveFailed) -> Email save offline
 # known failure: Refuse malformed email
 # expects: Save stores the new email, closes the form, clears an earlier error and shows the new email after a reload (personal.tsx: putEmail, changeSuccess; edit-email.tsx: EditEmail) -> Save email
 # expects: leaving the current password empty shows its message (change-password.tsx: validate) -> Password validation
@@ -23,6 +23,7 @@
 # expects: a repeat that differs from the new password shows the match message (change-password.tsx: validate) -> Password validation
 # expects: an invalid password form sends no request (change-password.tsx: ChangePassword, validate) -> Password validation
 # expects: Cancel closes the password form and discards what was typed (change-password.tsx: ChangePassword) -> Cancel password edit
+# expects: a wrong current password is refused with "Your current password is not correct" under the form, the form stays open, Cancel clears the message, and the stored password is unchanged (personal.tsx: putPassword; change-password.tsx: ChangePassword) -> Refuse wrong old password
 # expects: Save stores the new password, closes the form and shows its last-changed date (personal.tsx: putPassword, changeSuccess; change-password.tsx: ChangePassword) -> Save password
 
 stamp=$EPOCHSECONDS
@@ -144,7 +145,7 @@ pw.sh run-code "async page => {
   if (await page.getByRole('alert').filter({ hasText: 'already an account' }).count()) throw new Error('the error is still shown');
 }" > /dev/null
 
-step "Email save offline" "Cancel and edit again, block the email request and choose Save; no error message shows and the form stays open."
+step "Email save offline" "Cancel and edit again, block the email request and choose Save; a toast says the change could not be saved, no message shows under the form and the form stays open."
 pw.sh run-code "async page => {
   const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../..');
   await page.getByRole('button', { name: 'Cancel' }).click();
@@ -160,8 +161,9 @@ pw.sh run-code "async page => {
   } finally {
     await page.unroute('**/settings/personal/email');
   }
+  await page.getByRole('alert').filter({ hasText: 'Your change could not be saved. Please try again.' }).waitFor();
   await page.getByRole('textbox', { name: 'Email' }).waitFor();
-  if ((await page.getByRole('alert').allTextContents()).join('').trim()) throw new Error('an error message is shown');
+  if ((await row.getByRole('alert').allTextContents()).join('').trim()) throw new Error('an error message is shown under the form');
 }" > /dev/null
 api.sh --as "$user" GET /api/settings/personal | jq -e --arg e "$user" '.email == $e' > /dev/null
 
@@ -222,6 +224,29 @@ pw.sh run-code "async page => {
   if (await row.getByText('Use at least 8 characters').count() + await row.getByText('The passwords don’t match').count()) throw new Error('a validation message was kept');
   await row.getByRole('button', { name: 'Cancel' }).click();
 }" > /dev/null
+
+step "Refuse wrong old password" "Fill a wrong current password and a valid new one and choose Save; 'Your current password is not correct' shows under the form, the form stays open, Cancel clears the message and the old password still signs in."
+pw.sh run-code "async page => {
+  const row = page.getByRole('heading', { name: 'Change password', exact: true }).locator('xpath=../../..');
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await row.locator('input[name=passwordOld]').fill('Wrong-old-1');
+  await row.locator('input[name=passwordNew]').fill('$newpassword');
+  await row.locator('input[name=passwordRepeat]').fill('$newpassword');
+  const saved = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().includes('/settings/personal/password'));
+  await row.getByRole('button', { name: 'Save' }).click();
+  const status = (await saved).status();
+  if (status !== 400) throw new Error('the backend answered ' + status);
+  await row.getByRole('alert').filter({ hasText: 'Your current password is not correct' }).waitFor();
+  await row.locator('input[name=passwordOld]').waitFor();
+  await page.screenshot({ path: '$EVIDENCE/password-wrong-old.png' });
+  await row.getByRole('button', { name: 'Cancel' }).click();
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await row.locator('input[name=passwordOld]').waitFor();
+  if (await row.getByRole('alert').count()) throw new Error('the message is still shown after Cancel');
+  await row.getByRole('button', { name: 'Cancel' }).click();
+}" > /dev/null
+body=$(jq -nc --arg u "$changed" --arg p "$PASSWORD" '{grant_type: "client_credentials", username: $u, password: $p, scope: "token idtoken"}')
+api.sh POST /authentication/token "$body" | jq -e '.access_token | length > 0' > /dev/null
 
 step "Save password" "Fill all three fields and choose Save; the form closes, 'Last changed' shows today's date and the backend accepts the new password and refuses the old one."
 pw.sh run-code "async page => {

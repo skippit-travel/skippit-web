@@ -14,12 +14,15 @@ import EditName, { type NameValues } from 'components/settings/personal/edit-nam
 import EditEmail, { type EmailValues } from 'components/settings/personal/edit-email';
 import UploadPhoto from 'components/settings/personal/upload-photo';
 import ChangePassword, { type PasswordValues } from 'components/settings/personal/change-password';
+import { useNotification } from 'components/general/notification';
 
 type SetEditingDef = (editing: boolean) => void;
 
 const PersonalSettingsPage = () => {
   const { t } = useI18n();
+  const { notifyError } = useNotification();
   const [error, setError] = useState<number>();
+  const [passwordRefused, setPasswordRefused] = useState(false);
   const { data: settings = {}, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
   const { data: photo, mutate: mutatePhoto } = useSWR<ImageDef | ''>(paths.settingsImage);
   const { onUpload, onDelete } = useUpload();
@@ -44,8 +47,15 @@ const PersonalSettingsPage = () => {
     });
   }
 
+  function notifySaveFailed() {
+    notifyError('settings.personal.save.failed');
+  }
+
   function putName(values: NameValues, setEditing: SetEditingDef) {
-    api.put(paths.settingsPersonalName, values).then(() => changeSuccess(setEditing));
+    api
+      .put(paths.settingsPersonalName, values)
+      .then(() => changeSuccess(setEditing))
+      .catch(notifySaveFailed);
   }
 
   function putEmail(values: EmailValues, setEditing: SetEditingDef) {
@@ -53,13 +63,25 @@ const PersonalSettingsPage = () => {
       .put(paths.settingsPersonalEmail, values)
       .then(() => changeSuccess(setEditing))
       .catch(err => {
-        if (!isAxiosError(err) || !err.response) throw err;
+        if (!isAxiosError(err) || !err.response) {
+          notifySaveFailed();
+          return;
+        }
         setError(err.response.status);
       });
   }
 
   function putPassword(values: PasswordValues, setEditing: SetEditingDef) {
-    api.put(paths.settingsPersonalPassword, values).then(() => changeSuccess(setEditing));
+    api
+      .put(paths.settingsPersonalPassword, values)
+      .then(() => {
+        setPasswordRefused(false);
+        changeSuccess(setEditing);
+      })
+      .catch(err => {
+        if (isAxiosError(err) && err.response?.status === 400) setPasswordRefused(true);
+        else notifySaveFailed();
+      });
   }
 
   return (
@@ -75,7 +97,12 @@ const PersonalSettingsPage = () => {
         </div>
         <EditName firstName={settings.firstName} lastName={settings.lastName} onSubmit={putName} />
         <EditEmail email={settings.email} error={error} onSubmit={putEmail} setError={setError} />
-        <ChangePassword lastChanged={settings.passwordLastChanged} onSubmit={putPassword} />
+        <ChangePassword
+          lastChanged={settings.passwordLastChanged}
+          refused={passwordRefused}
+          onSubmit={putPassword}
+          setRefused={setPasswordRefused}
+        />
       </div>
     </SettingsLayout>
   );

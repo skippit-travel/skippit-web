@@ -6,7 +6,7 @@
 # expects: the Personal & Security link opens the personal page with a breadcrumb, its title and the account's current name (settings-item.tsx: SettingsItem; settings-layout.tsx: SettingsLayout; settings-row.tsx: SettingsRow; personal.tsx: PersonalSettingsPage) -> Open personal page
 # expects: Edit opens the name form filled with the current names and hides the old value and the Edit button (edit-name.tsx: EditName; settings-row.tsx: SettingsRow) -> Open name form
 # expects: Cancel closes the name form and keeps the old name (edit-name.tsx: EditName; settings-row.tsx: SettingsActions) -> Cancel edit
-# expects: a blank name is refused by the backend and the form stays open with the stored name unchanged (personal.tsx: putName) -> Refuse blank name
+# expects: a blank name is refused by the backend with "Your change could not be saved. Please try again.", and the form stays open with the stored name unchanged (personal.tsx: putName, notifySaveFailed) -> Refuse blank name
 # expects: Save stores both names, closes the form and shows the new name (personal.tsx: putName, changeSuccess; settings-row.tsx: SettingsActions) -> Save name
 # expects: the Settings breadcrumb returns to the settings hub (settings-layout.tsx: SettingsLayout) -> Back to hub
 
@@ -78,7 +78,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$user" GET /api/settings/personal | jq -e '.firstName == "Verify" and .lastName == "Traveller"' > /dev/null
 
-step "Refuse blank name" "Edit the name, clear both fields and choose Save; the backend refuses it, the form stays open and the stored name is unchanged."
+step "Refuse blank name" "Edit the name, clear both fields and choose Save; the backend refuses it, a toast says the change could not be saved, the form stays open and the stored name is unchanged."
 pw.sh run-code "async page => {
   const row = page.getByRole('heading', { name: 'Name', exact: true }).locator('xpath=../..');
   await row.getByRole('button', { name: 'Edit' }).click();
@@ -88,7 +88,9 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Save' }).click();
   const status = (await saved).status();
   if (status !== 400) throw new Error('the backend answered ' + status);
+  await page.getByRole('alert').filter({ hasText: 'Your change could not be saved. Please try again.' }).waitFor();
   await page.getByRole('textbox', { name: 'First name' }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/name-refused.png' });
   await page.getByRole('button', { name: 'Cancel' }).click();
   await page.getByRole('textbox', { name: 'First name' }).waitFor({ state: 'detached' });
   await page.getByText('Verify Traveller', { exact: true }).waitFor();

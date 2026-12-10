@@ -19,10 +19,12 @@ function validate(values: PasswordValues) {
 
 type Props = {
   lastChanged?: string;
+  refused: boolean;
   onSubmit: (values: PasswordValues, setEditing: (editing: boolean) => void) => void;
+  setRefused: (refused: boolean) => void;
 };
 
-const ChangePassword = ({ lastChanged, onSubmit }: Props) => {
+const ChangePassword = ({ lastChanged, refused, onSubmit, setRefused }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
@@ -36,13 +38,16 @@ const ChangePassword = ({ lastChanged, onSubmit }: Props) => {
         initialValues={{ passwordOld: '', passwordNew: '', passwordRepeat: '' }}
         validate={validate}
         onSubmit={values => onSubmit(values, setEditing)}
-        onReset={() => setEditing(false)}
+        onReset={() => {
+          setRefused(false);
+          setEditing(false);
+        }}
       >
         <Form noValidate className="flex flex-col gap-4">
           <TextField type="password" name="passwordOld" label={t('settings.change.password.old')} autoComplete="current-password" />
           <TextField type="password" name="passwordNew" label={t('settings.change.password.new')} autoComplete="new-password" />
           <TextField type="password" name="passwordRepeat" label={t('settings.change.password.repeat')} autoComplete="new-password" />
-          <SettingsActions />
+          <SettingsActions error={refused ? t('settings.change.password.old.wrong') : undefined} />
         </Form>
       </Formik>
     </SettingsRow>
