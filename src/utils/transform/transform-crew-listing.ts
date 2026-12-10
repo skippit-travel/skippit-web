@@ -60,7 +60,7 @@ function transformCrewListingCommon(data: ApiCrewListing) {
     name: data.name ?? '',
     bio: data.bio ?? '',
     phone: data.phone ?? InitialPhone,
-    birthday: data.birthday ? new Date(data.birthday) : null,
+    birthday: data.birthday ?? null,
     licenceTypes: data.licenceTypes ?? [],
     // (STD-54) Initialize types to skipper since we don't have any other products yet
     // TODO: Implement properly when we add more products

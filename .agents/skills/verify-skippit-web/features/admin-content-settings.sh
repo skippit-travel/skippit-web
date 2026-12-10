@@ -1,13 +1,12 @@
 # Open the platform settings in the admin area, change pricing, season and cancellation values, and save them.
-# touches: src/pages/admin/settings.tsx src/components/cms/skippit-settings.tsx src/components/general/notification.tsx
+# touches: src/pages/admin/settings.tsx src/components/cms/skippit-settings.tsx src/components/general/notification.tsx src/components/general/fields/date-picker-field.tsx src/components/general/inputs/date-picker-input.tsx
 # covers: /admin/settings
 # shares: platform-settings: the one row of platform settings (VAT, commission, high season, refund days)
 # expects: the form shows the stored settings, a FIXED commission in euros instead of cents (settings.tsx: SkippitSettingsPage) -> Open settings
-# expects: the high season dates show as dates and the checkbox, type and refund day fields show their stored values (settings.tsx: SkippitSettingsPage) -> Open settings
+# expects: the high season dates show as dates and the checkbox, type and refund day fields show their stored values (settings.tsx: SkippitSettingsPage, date-picker-input.tsx: DatePickerInput, date.ts: parseDateOnly) -> Open settings
 # expects: the notification's Close button (the modal close button) removes the notification (notification.tsx: Toast) -> Close notification
-# known failure: Store high season dates
 # expects: Save sends a FIXED commission in cents with every other field, reloads the stored values and notifies "Settings saved." (settings.tsx: onSubmit) -> Save fixed commission
-# expects: the picked high season dates are stored as the same calendar days (settings.tsx: onSubmit) -> Store high season dates
+# expects: the picked high season dates are stored as the same calendar days (settings.tsx: onSubmit, date-picker-field.tsx: DatePickerField, date-picker-input.tsx: DatePickerInput, date.ts: formatDateOnly) -> Store high season dates
 # expects: Save sends a PERCENTAGE commission unchanged (settings.tsx: onSubmit) -> Save percentage commission
 
 admin=verify-admin-content-settings-admin@example.com

@@ -1,5 +1,5 @@
 # Walk a new skipper listing through its first wizard step: fill the personal details, save drafts with Next, Back, the side nav and Save & Exit.
-# touches: src/components/business/profile/crew-listing-personal-details.tsx src/components/layout/listing/listing-buttons.tsx src/components/layout/listing/listing-nav.tsx src/hooks/listings/use-crew-listing.ts src/hooks/listings/use-listing.ts src/pages/listing/crew/[id]/[step].tsx
+# touches: src/components/business/profile/crew-listing-personal-details.tsx src/components/layout/listing/listing-buttons.tsx src/components/layout/listing/listing-nav.tsx src/hooks/listings/use-crew-listing.ts src/hooks/listings/use-listing.ts src/pages/listing/crew/[id]/[step].tsx src/components/general/fields/date-picker-field.tsx src/components/general/inputs/date-picker-input.tsx
 # covers: /listing/crew/[id]/[step]
 # expects: the tab title and the heading name the current step, which comes from the address (use-listing.ts: useListing; [step].tsx: SkipperListingPage) -> Open step one
 # expects: a draft's saved values prefill the personal details form (use-crew-listing.ts: useCrewListing) -> Open step one
@@ -28,8 +28,7 @@
 # expects: a nav click on an unknown step saves the draft and opens the clicked step (use-listing.ts: onDraftSave) -> Unknown step
 # expects: a listing id that is not a number sends no save (use-crew-listing.ts: draftSave) -> Invalid listing id
 # expects: an account without business rights refreshes its token after a save (use-listing.ts: onDraftSave) -> Traveller refresh
-# expects: a picked birthday is stored as that calendar day (crew-listing-personal-details.tsx: CrewListingPersonalDetails) -> Birthday stored as picked
-# known failure: Birthday stored as picked
+# expects: a picked birthday is stored as that calendar day (crew-listing-personal-details.tsx: CrewListingPersonalDetails, date-picker-field.tsx: DatePickerField, date-picker-input.tsx: DatePickerInput, date.ts: formatDateOnly, parseDateOnly) -> Birthday stored as picked
 
 prefix=verify-wizard-steps
 owner=$prefix-owner@example.com

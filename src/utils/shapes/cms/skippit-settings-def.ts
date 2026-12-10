@@ -3,8 +3,8 @@ type SkippitSettingsDef = {
   commission: '' | number;
   commissionType?: string;
   skipPayment?: boolean;
-  highSeasonDateFrom?: Date | null;
-  highSeasonDateTo?: Date | null;
+  highSeasonDateFrom?: string | null;
+  highSeasonDateTo?: string | null;
   lowSeasonFullRefundDays?: '' | number;
   lowSeasonPartialRefundDays?: '' | number;
   highSeasonFullRefundDays?: '' | number;
