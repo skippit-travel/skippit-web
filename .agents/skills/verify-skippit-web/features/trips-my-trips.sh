@@ -1,5 +1,5 @@
 # A traveller reads their trips list, loads more, and opens a booking's details page.
-# touches: src/components/bookings/details/booking-details-content.tsx src/components/bookings/details/booking-details-page.tsx src/hooks/booking/use-user-bookings.ts src/pages/trips/[id].tsx src/pages/trips/index.tsx
+# touches: src/components/bookings/details/booking-details-content.tsx src/components/bookings/details/booking-details-page.tsx src/hooks/booking/use-user-bookings.ts src/pages/trips/[id].tsx src/pages/trips/index.tsx src/components/public/book/offer-breakdown.tsx
 # covers: /trips, /trips/[id]
 # expects: the trips page shows the Trips title and the traveller's bookings, newest first, ten to a page (trips/index.tsx: UserBookingsPage; use-user-bookings.ts: useUserBookings) -> Open trips
 # expects: a traveller with no bookings sees the empty message and no Show more (user-bookings-list.tsx: UserBookingsList) -> Open empty trips
@@ -14,7 +14,7 @@
 # expects: the side card links the skipper's profile and lists the price details of the booking (booking-details-page.tsx: BookingDetailsPage) -> Open skipper trip
 # expects: a yacht trip has no Message button, links the yacht and shows the High season note (booking-details-page.tsx: BookingDetailsPage; booking-details-content.tsx: BookingDetailsContent) -> Open yacht trip
 # expects: a booking of another account shows no details (booking-details-page.tsx: BookingDetailsPage) -> Open another traveller's trip
-# expects: the trip details show the requested check-in and check-out and the number of days priced (booking-details-content.tsx: BookingDetailsContent, formatDay; booking-details-page.tsx: BookingDetailsPage) -> Check trip dates
+# expects: the trip details show the requested check-in and check-out and the number of days priced (booking-details-content.tsx: BookingDetailsContent, formatDay; booking-details-page.tsx: BookingDetailsPage; offer-breakdown.tsx: OfferBreakdown) -> Check trip dates
 # shares: platform-settings: the high season dates that decide a booking's season
 
 prefix=verify-trips-my-trips-$((EPOCHSECONDS % 100000))

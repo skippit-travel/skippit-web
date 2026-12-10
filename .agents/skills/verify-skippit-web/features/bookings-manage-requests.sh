@@ -47,7 +47,7 @@ for offset in $(seq 1 10); do
   body=$(jq -nc --argjson p "$skipper_id" --arg f "$from" --arg t "$to" --argjson g "$guests" --arg m "$prefix-$offset" '{product: $p, from: $f, to: $t, guests: $g, departure: 1, message: $m}')
   ids+=("$(api.sh --as "$client" POST /api/bookings "$body" | jq -er .bookingId)")
 done
-approve_id=${ids[0]} reject_id=${ids[1]} current_id=${ids[2]}
+approve_id=${ids[0]} reject_id=${ids[1]} pending_id=${ids[2]}
 signin.sh "$owner" /business/bookings
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
@@ -146,7 +146,7 @@ pw.sh run-code "async page => {
   await dialog.getByRole('heading', { name: 'You are about to reject this book request. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Confirm' }).click();
   await dialog.waitFor({ state: 'detached' });
-  await card($current_id).waitFor();
+  await card($pending_id).waitFor();
   await card($reject_id).waitFor({ state: 'detached' });
   await page.waitForFunction(() => document.querySelectorAll('article').length === 9);
 }" > /dev/null
