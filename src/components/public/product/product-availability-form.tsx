@@ -91,7 +91,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
           )}
         />
         {Product.SKIPPER === type && locations && (
-          <label className={`${fieldClass} border-t border-line`}>
+          <label className={`${fieldClass} border-t border-line focus-within:bg-tint`}>
             <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.departure')}</span>
             <select
               ref={locationRef}
@@ -104,7 +104,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
             </select>
           </label>
         )}
-        <label className={`${fieldClass} border-t border-line`}>
+        <label className={`${fieldClass} border-t border-line focus-within:bg-tint`}>
           <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.guests')}</span>
           <input
             ref={guestsRef}

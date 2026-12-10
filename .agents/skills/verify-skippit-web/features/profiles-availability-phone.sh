@@ -4,6 +4,7 @@
 # expects: choosing a range on the phone bar puts from and to in the address (product-availability-widget-mobile.tsx: onRangeChange) -> Pick dates on phone
 # expects: with dates the phone bar shows the total and the date range (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Pick dates on phone
 # expects: Request to book on the phone bar without a departure or guests opens a dialog with the widget's dates, Departure and Guests fields (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone
+# expects: Request to book in the phone dialog without a departure keeps the dialog open, focuses Departure and tints its field (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog with dates, a departure and guests opens the booking page with all four (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book on the phone bar with dates, a departure and guests in the address opens the booking page directly (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone with everything
 # expects: on a yacht the phone dialog asks for guests without a Departure field and opens the yacht booking page (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
@@ -52,12 +53,18 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (query.from !== '$d1' || query.to !== '$d2') throw new Error('address query is ' + JSON.stringify(query));
 }" > /dev/null
 
-step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values."
+step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; its Request to book focuses and tints Departure; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   const dialog = page.getByRole('dialog', { name: 'Request to book' });
   await dialog.getByRole('button', { name: 'Check-in $label1' }).waitFor();
   await dialog.getByRole('button', { name: 'Check-out $label2' }).waitFor();
+  await dialog.getByRole('button', { name: 'Request to book' }).click();
+  const departureField = dialog.locator('label', { has: page.getByRole('combobox', { name: 'Departure' }) });
+  await page.waitForFunction(() => document.activeElement?.tagName === 'SELECT');
+  const tint = await departureField.evaluate(label => getComputedStyle(label).backgroundColor);
+  if (tint === 'rgba(0, 0, 0, 0)') throw new Error('the focused Departure field is not tinted');
+  if (!(await page.evaluate(() => location.pathname)).startsWith('/profiles/')) throw new Error('the page moved without a departure');
   await dialog.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Lavrio' });
   await dialog.getByRole('spinbutton', { name: 'Guests' }).fill('2');
   await page.waitForFunction(() => new URL(location.href).searchParams.get('guests') === '2');
