@@ -67,7 +67,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 }" > /dev/null
 wait_for 15 stored "$missed_text"
 
-step "Reconnect" "The chat origin answers again; within the reconnect delay the notice hides, the owner's message shows without a reload, and the kept text sends and is stored."
+step "Reconnect" "The chat origin answers again; within the reconnect delay the notice hides, the owner's message shows once below the first one without a reload and is marked read, the unsent text is still in the field, and a new message sends and is stored."
 pw.sh run-code "async page => {
   await page.unroute('**/chat/**');
   await page.getByRole('status').filter({ hasText: 'Connection lost' }).waitFor({ state: 'detached', timeout: 20000 });
