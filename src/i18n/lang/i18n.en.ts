@@ -1007,6 +1007,7 @@ export default {
   'ChatBox.details': 'Booking',
   'ChatBox.close': 'Close',
   'ChatBox.send': 'Send',
+  'ChatBox.offline': 'Connection lost. You can send messages again once the chat reconnects.',
   'ScrollToBottom.new': 'New messages',
   'ScrollToBottom.label': 'Scroll to the latest message',
   'BookingDetails.view': 'View booking',

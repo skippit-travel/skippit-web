@@ -10,9 +10,9 @@ import MessageStatus from 'utils/vars/messaging/message-status';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
 import type MessageDef from 'utils/shapes/messaging/message-def';
 
-type ChatState = { messages: MessageDef[]; hasMore: boolean; cursor?: string; hasNew: boolean };
+type ChatState = { messages: MessageDef[]; hasMore: boolean; cursor?: string; hasNew: boolean; connection: 'connecting' | 'connected' | 'disconnected' };
 
-const EMPTY_STATE: ChatState = { messages: [], hasMore: false, hasNew: false };
+const EMPTY_STATE: ChatState = { messages: [], hasMore: false, hasNew: false, connection: 'connecting' };
 
 function createChat(conversationId: number) {
   let state = EMPTY_STATE;
@@ -37,16 +37,26 @@ function createChat(conversationId: number) {
       const res = await api.get<{ content: MessageDef[]; last: boolean }>(paths.conversationMessages(conversationId), { cursor });
       if (started !== generation) return;
       const page = transformMessages(res.data.content.reverse());
-      setState({ messages: cursor ? [...page, ...state.messages] : page, hasMore: !res.data.last, cursor: page[0]?.insertedAt });
+      const newestId = page.at(-1)?.id ?? 0;
+      // Local messages without an id are dropped: the page holds their stored copy, or their echo adds them back
+      const live = state.messages.filter(m => m.id !== undefined && m.id > newestId);
+      setState({ messages: cursor ? [...page, ...state.messages] : [...page, ...live], hasMore: !res.data.last, cursor: page[0]?.insertedAt });
     } finally {
       if (started === generation) loading = false;
     }
   }
 
+  function reloadMessages() {
+    generation += 1;
+    loading = false;
+    loadMessages();
+  }
+
   function onMessage(frame: IMessage) {
     const message = transformMessage(JSON.parse(frame.body));
-    if (message.uuid && state.messages.some(m => m.uuid === message.uuid)) {
-      setState({ messages: state.messages.map(m => (m.uuid === message.uuid ? message : m)) });
+    const isSame = (m: MessageDef) => (message.uuid !== undefined && m.uuid === message.uuid) || (message.id !== undefined && m.id === message.id);
+    if (state.messages.some(isSame)) {
+      setState({ messages: state.messages.map(m => (isSame(m) ? message : m)) });
       return;
     }
     markRead();
@@ -75,6 +85,14 @@ function createChat(conversationId: number) {
       onConnect: () => {
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES(conversationId), onMessage);
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), onMessageUpdate);
+        if (state.connection === 'disconnected') {
+          reloadMessages();
+          markRead();
+        }
+        setState({ connection: 'connected' });
+      },
+      onWebSocketClose: () => {
+        if (client === stomp) setState({ connection: 'disconnected' });
       },
     });
     client = stomp;
@@ -82,11 +100,9 @@ function createChat(conversationId: number) {
   }
 
   function start() {
-    generation += 1;
-    loading = false;
     following = true;
     state = EMPTY_STATE;
-    loadMessages();
+    reloadMessages();
     connect();
     markRead();
   }
@@ -109,9 +125,11 @@ function createChat(conversationId: number) {
     getServerSnapshot: () => EMPTY_STATE,
     loadOlder: (cursor?: string) => loadMessages(cursor),
     send(content: string, senderId: number) {
+      if (!client?.connected) return false;
       const message = { uuid: crypto.randomUUID(), content, status: MessageStatus.SENT, insertedAt: new Date().toISOString(), sender: { id: senderId } };
+      client.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(message) });
       setState({ messages: [...state.messages, message] });
-      client?.publish({ destination: WSEndpoint.CHAT(conversationId), body: JSON.stringify(message) });
+      return true;
     },
     setFollowing(isFollowing: boolean) {
       following = isFollowing;
