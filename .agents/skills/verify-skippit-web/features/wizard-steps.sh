@@ -21,6 +21,7 @@
 # expects: the last step shows Submit for Review instead of Next (listing-buttons.tsx: ListingButtons) -> Jump forward
 # expects: a nav jump to a later step never lowers the furthest visited step (use-listing.ts: getLastVisitedStep) -> Keep furthest step
 # expects: Back on the last step records that step as visited (use-listing.ts: getLastVisitedStep) -> Back from last step
+# expects: a draft save the backend fails shows "Your listing could not be saved. Please try again." and stays on the step (use-listing.ts: onDraftSave) -> Save and exit
 # expects: Save & Exit saves the draft and opens the business listings (use-listing.ts: onDraftSave, [step].tsx: SkipperListingPage) -> Save and exit
 # expects: an address that is no step shows the generic title and no step heading ([step].tsx: SkipperListingPage) -> Unknown step
 # expects: Next on an unknown step saves the draft and stays on the page (use-listing.ts: onDraftSave) -> Unknown step
@@ -216,11 +217,19 @@ pw.sh run-code "async page => {
 }" > /dev/null
 listing | jq -e '.values.step == "STEP_4"' > /dev/null
 
-step "Save and exit" "Change the first name and choose Save & Exit; the business listings page opens and the draft stores the new name."
+step "Save and exit" "Change the first name and choose Save & Exit while the save fails; an error toast shows and the step stays. Choose it again; the business listings page opens and the draft stores the new name."
 pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/personal');
   await page.waitForFunction(() => document.querySelector('input[name=firstName]')?.value === '$first');
   await page.getByRole('textbox', { name: 'First name' }).fill('$exitname');
+  await page.route('**/api/business/listings/skippers/$id', route => route.request().method() === 'PUT' ? (route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }))(route) : route.continue());
+  try {
+    await page.getByRole('button', { name: 'Save & Exit' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Your listing could not be saved. Please try again.' }).waitFor();
+    if (!page.url().endsWith('/listing/crew/$id/personal')) throw new Error('a failed save left the step: ' + page.url());
+  } finally {
+    await page.unroute('**/api/business/listings/skippers/$id');
+  }
   await page.getByRole('button', { name: 'Save & Exit' }).click();
   await page.waitForURL('**/business/listings');
 }" > /dev/null
