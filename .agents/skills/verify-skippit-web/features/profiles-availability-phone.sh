@@ -12,7 +12,7 @@
 # shares: platform-settings: the platform high season dates, set when missing
 
 skp=verify-profiles-avail-phone
-yacht=$skp-yacht
+yacht=$skp-y$((EPOCHSECONDS % 100000))
 traveller=$skp-user@example.com
 phone=$VERIFY_FEATURE
 
@@ -27,6 +27,8 @@ from=$(jq -r .from <<< "$info")
 to=$(jq -r .to <<< "$info")
 d1=$(date -d "$from +2 days" +%F)
 d2=$(date -d "$from +5 days" +%F)
+d3=$(date -d "$from +10 days" +%F)
+d4=$(date -d "$from +13 days" +%F)
 gone1=$(date -d "$to +10 days" +%F)
 gone2=$(date -d "$to +13 days" +%F)
 label1=$(LC_ALL=C date -d "$d1" +'%-d %b %Y')
@@ -53,7 +55,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (query.from !== '$d1' || query.to !== '$d2') throw new Error('address query is ' + JSON.stringify(query));
 }" > /dev/null
 
-step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; its Request to book focuses and tints Departure; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values."
+step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; its Request to book focuses and tints Departure; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values, whose Request to book sends the request."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   const dialog = page.getByRole('dialog', { name: 'Request to book' });
@@ -82,15 +84,20 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.getByText('Guests', { exact: true }).scrollIntoViewIfNeeded();
 }" > /dev/null
 VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-booking-page.png" > /dev/null
+VERIFY_SESSION=$phone pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.waitForURL(/\/(payments\/bank|book\/success)\?bookingId=\d+/);
+}" > /dev/null
+VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-skipper-request-sent.png" > /dev/null
 
 step "Request on phone with everything" "On the phone-width screen open a profile with dates, a departure and guests in the address; Request to book on the bar opens /book/skippers/<id> with them and no dialog."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&guests=4&departure=LAV');
-  await page.getByRole('button', { name: '$(money total) $range' }).waitFor();
+  await page.goto('$WEB/profiles/$id?from=$d3&to=$d4&guests=4&departure=LAV');
+  await page.getByRole('button', { name: '$(money total) $(LC_ALL=C date -d "$d3" +'%-d %b') – $(LC_ALL=C date -d "$d4" +'%-d %b')' }).waitFor();
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/skippers\/$id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ departure: 'LAV', from: '$d1', guests: '4', to: '$d2' });
+  const expected = JSON.stringify({ departure: 'LAV', from: '$d3', guests: '4', to: '$d4' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
 }" > /dev/null
 
