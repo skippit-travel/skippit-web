@@ -11,7 +11,7 @@ import Alert from 'components/general/alert';
 import LayoutDefault from 'components/layout/layout-default';
 import LayoutTitle from 'components/layout/layout-title';
 
-type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }> };
+type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }>; clearSelectedPaymentMethod: () => void };
 
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
@@ -35,6 +35,7 @@ const BankPage = () => {
           .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce, settle: !requireApproval || requireApproval === 'false' } })
           .then(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }))
           .catch(() => {
+            instance.clearSelectedPaymentMethod();
             setFailed(true);
             setPaying(false);
           })
