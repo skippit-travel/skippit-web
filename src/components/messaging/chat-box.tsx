@@ -108,8 +108,8 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
       </div>
       <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
       <form onSubmit={handleSubmit} className="border-t border-line px-4 py-3 sm:px-6">
-        <p role="status" className="m-0 pb-2 text-sm text-danger empty:hidden">
-          {connection === 'disconnected' ? t('ChatBox.offline') : null}
+        <p role="status" className="m-0 text-sm text-danger">
+          {connection === 'disconnected' && <span className="block pb-2">{t('ChatBox.offline')}</span>}
         </p>
         <div className="flex items-end gap-2 rounded-panel border border-line bg-white py-1.5 pr-1.5 pl-4 focus-within:border-focus focus-within:ring-3 focus-within:ring-focus/20">
           <AutoGrowTextarea

@@ -3,7 +3,8 @@
 # expects: a message sent while the chat socket is down shows no bubble and keeps its text in the field (use-chat.ts: send, chat-box.tsx: sendMessage) -> Send while offline
 # expects: while the chat socket is down the chat says the connection is lost and Send is disabled (use-chat.ts: connect, chat-box.tsx: ChatBox) -> Send while offline
 # expects: after the socket reconnects the notice hides and Send works again (use-chat.ts: connect) -> Reconnect
-# expects: messages the other participant sent while the socket was down show after the reconnect without a reload (use-chat.ts: connect, loadMessages) -> Reconnect
+# expects: messages the other participant sent while the socket was down show after the reconnect without a reload, below the messages already shown (use-chat.ts: connect, loadMissed) -> Reconnect
+# expects: messages recovered after the reconnect are marked read (use-chat.ts: loadMissed, markRead) -> Reconnect
 
 prefix=verify-msg-reconnect
 client=$prefix-client@example.com
@@ -72,6 +73,8 @@ pw.sh run-code "async page => {
   await page.getByRole('status').filter({ hasText: 'Connection lost' }).waitFor({ state: 'detached', timeout: 20000 });
   await page.locator('p').filter({ hasText: '$missed_text' }).waitFor();
   if (!(await page.evaluate(() => window.verifyNoReload === true))) throw new Error('the page reloaded');
+  const order = await page.locator('.flex-col-reverse p').filter({ hasText: /^$prefix-(first|missed)\$/ }).allInnerTexts();
+  if (order.join() !== '$prefix-first,$missed_text') throw new Error('expected the first message, then the missed one, once each: ' + order.join());
   const box = page.getByRole('textbox', { name: 'Write a message' });
   if (await box.inputValue() !== '$offline_text') throw new Error('the field lost the kept text');
   await box.fill('$after_text');
@@ -81,3 +84,5 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/reconnected.png" > /dev/null
 wait_for 15 stored "$after_text"
+missed_read() { test "$(db.sh "select status from msg_message where conversation_fk = $cid and content = '$missed_text'")" = READ; }
+wait_for 15 missed_read

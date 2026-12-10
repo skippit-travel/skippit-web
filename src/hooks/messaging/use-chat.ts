@@ -43,6 +43,18 @@ function createChat(conversationId: number) {
     }
   }
 
+  async function loadMissed() {
+    const started = generation;
+    const res = await api.get<{ content: MessageDef[] }>(paths.conversationMessages(conversationId));
+    if (started !== generation) return;
+    const latest = transformMessages(res.data.content.reverse());
+    // History rows carry no uuid, so local messages the server never echoed are dropped: their stored copy is in `latest`, or a late echo adds them back
+    const confirmed = state.messages.flatMap(m => (m.id === undefined ? [] : [latest.find(l => l.id === m.id) ?? m]));
+    const missed = latest.filter(l => !confirmed.some(m => m.id === l.id));
+    setState({ messages: [...confirmed, ...missed], hasNew: state.hasNew || (missed.length > 0 && !following) });
+    markRead();
+  }
+
   function onMessage(frame: IMessage) {
     const message = transformMessage(JSON.parse(frame.body));
     if (message.uuid && state.messages.some(m => m.uuid === message.uuid)) {
@@ -75,7 +87,7 @@ function createChat(conversationId: number) {
       onConnect: () => {
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES(conversationId), onMessage);
         stomp.subscribe(WSTopic.CONVERSATIONS_MESSAGES_UPDATES(conversationId), onMessageUpdate);
-        if (state.connection === 'disconnected') loadMessages();
+        if (state.connection === 'disconnected') loadMissed();
         setState({ connection: 'connected' });
       },
       onWebSocketClose: () => {
