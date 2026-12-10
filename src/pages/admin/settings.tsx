@@ -23,22 +23,15 @@ const InitialSettings: SkippitSettingsDef = {
   highSeasonPartialRefundDays: ''
 };
 
-type SkippitSettingsResponse = Omit<SkippitSettingsDef, 'highSeasonDateFrom' | 'highSeasonDateTo'> & {
-  highSeasonDateFrom?: string | null;
-  highSeasonDateTo?: string | null;
-};
-
 const SkippitSettingsPage = () => {
   const { t } = useI18n();
   const { enqueueNotification } = useNotification();
-  const { data, mutate } = useSWR<SkippitSettingsResponse>(paths.adminSettings);
+  const { data, mutate } = useSWR<SkippitSettingsDef>(paths.adminSettings);
   const settings: SkippitSettingsDef = data
     ? {
         ...InitialSettings,
         ...data,
         commission: CommissionType.FIXED === data.commissionType ? Number(data.commission) / 100 : data.commission,
-        highSeasonDateFrom: data.highSeasonDateFrom ? new Date(data.highSeasonDateFrom) : null,
-        highSeasonDateTo: data.highSeasonDateTo ? new Date(data.highSeasonDateTo) : null,
       }
     : InitialSettings;
 

@@ -5,7 +5,6 @@
 # expects: the form shows the stored settings, a FIXED commission in euros instead of cents (settings.tsx: SkippitSettingsPage) -> Open settings
 # expects: the high season dates show as dates and the checkbox, type and refund day fields show their stored values (settings.tsx: SkippitSettingsPage) -> Open settings
 # expects: the notification's Close button (the modal close button) removes the notification (notification.tsx: Toast) -> Close notification
-# known failure: Store high season dates
 # expects: Save sends a FIXED commission in cents with every other field, reloads the stored values and notifies "Settings saved." (settings.tsx: onSubmit) -> Save fixed commission
 # expects: the picked high season dates are stored as the same calendar days (settings.tsx: onSubmit) -> Store high season dates
 # expects: Save sends a PERCENTAGE commission unchanged (settings.tsx: onSubmit) -> Save percentage commission

@@ -12,7 +12,6 @@
 # expects: Save stores the phone number with its dial code and shows it as +<dial code> <number> (index.tsx: onPhoneSubmit, save) -> Save phone
 # expects: Save stores the birth date as picked and shows it as d MMM yyyy, and no date later than 18 years ago can be chosen (index.tsx: onBirthSubmit, save; business-profile-edit.tsx: BusinessProfileEdit) -> Save birth date
 # expects: every saved value is still there after a reload (index.tsx: BusinessListingsSkippersPage) -> Reload profile, Save birth date
-# known failure: Save birth date
 
 prefix=verify-listings-edit-profile
 cleanup() { skipper.sh delete "$prefix" || true; }

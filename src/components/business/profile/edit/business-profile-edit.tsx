@@ -1,7 +1,7 @@
 import { FormEvent, ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import PhoneDef from 'utils/shapes/general/phone-def';
-import { format, getMaxAllowedBirth } from 'utils/date';
+import { format, getMaxAllowedBirth, parseDateOnly } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import type useUpload from 'hooks/file/use-upload';
 import type { CrewListingView } from 'utils/transform/transform-crew-listing';
@@ -27,7 +27,7 @@ type Props = {
   onLanguagesSubmit: (value: OptionValue[]) => void;
   onRegionSubmit: (value: OptionValue[]) => void;
   onPhoneSubmit: (value: PhoneDef) => void;
-  onBirthSubmit: (value: Date | null) => void;
+  onBirthSubmit: (value: string | null) => void;
 };
 
 const EditForm = ({ onSubmit, onCancel, children }: { onSubmit: () => void; onCancel: () => void; children: ReactNode }) => (
@@ -67,7 +67,7 @@ const BusinessProfileEdit = ({
   const [languages, setLanguages] = useState<OptionValue[]>(profile.languages.map(language => language.value));
   const [regions, setRegions] = useState<OptionValue[]>(profile.regions.map(region => region.value));
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
-  const [birthdate, setBirthdate] = useState<Date | null>(profile.birthday);
+  const [birthdate, setBirthdate] = useState(profile.birthday);
 
   const cancel = (reset: () => void) => () => {
     reset();
@@ -174,7 +174,7 @@ const BusinessProfileEdit = ({
       </SettingsRow>
       <SettingsRow
         label={t('business.listing.profile.edit.birth')}
-        value={birthdate ? format(birthdate, 'd MMM yyyy') : ''}
+        value={birthdate ? format(parseDateOnly(birthdate), 'd MMM yyyy') : ''}
         editing={editing === 'birth'}
         onEdit={() => setEditing('birth')}
       >

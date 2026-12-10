@@ -12,6 +12,7 @@ import {
   startOfMonth,
   endOfMonth,
   differenceInYears,
+  parse,
   Interval,
   DateArg,
 } from 'date-fns';
@@ -31,6 +32,14 @@ export {
 };
 
 type DateDef = DateArg<Date>;
+
+export function formatDateOnly(date: Date) {
+  return format(date, 'yyyy-MM-dd');
+}
+
+export function parseDateOnly(value: string) {
+  return parse(value, 'yyyy-MM-dd', new Date());
+}
 
 export function nowNoTime() {
   const dateNow = new Date();

@@ -29,7 +29,6 @@
 # expects: a listing id that is not a number sends no save (use-crew-listing.ts: draftSave) -> Invalid listing id
 # expects: an account without business rights refreshes its token after a save (use-listing.ts: onDraftSave) -> Traveller refresh
 # expects: a picked birthday is stored as that calendar day (crew-listing-personal-details.tsx: CrewListingPersonalDetails) -> Birthday stored as picked
-# known failure: Birthday stored as picked
 
 prefix=verify-wizard-steps
 owner=$prefix-owner@example.com

@@ -3,7 +3,7 @@ import * as Popover from '@radix-ui/react-popover';
 import { DayPicker } from 'react-day-picker';
 import { addYears, startOfToday, subYears } from 'date-fns';
 import { CalendarDays } from 'lucide-react';
-import { format } from 'utils/date';
+import { format, formatDateOnly, parseDateOnly } from 'utils/date';
 import FieldFrame from 'components/general/inputs/field-frame';
 import { controlClass } from 'components/general/inputs/control-class';
 import { dayPickerClassNames } from 'components/general/inputs/date-range-picker';
@@ -12,11 +12,11 @@ type Props = {
   name: string;
   label?: string;
   placeholder?: string;
-  value: Date | null;
+  value: string | null;
   maxDate?: Date;
   error?: string;
   required?: boolean;
-  onChange: (value: Date) => void;
+  onChange: (value: string) => void;
   className?: string;
 };
 
@@ -32,6 +32,7 @@ const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, requ
   const errorId = useId();
   const [open, setOpen] = useState(false);
   const endMonth = maxDate ?? addYears(startOfToday(), 5);
+  const selected = value ? parseDateOnly(value) : undefined;
   return (
     <FieldFrame label={label} required={required} error={error} errorId={errorId} className={className}>
       <Popover.Root open={open} onOpenChange={setOpen}>
@@ -42,7 +43,7 @@ const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, requ
             aria-describedby={error ? errorId : undefined}
             className={`${controlClass(Boolean(error))} flex h-12 cursor-pointer items-center justify-between gap-3 text-left`}
           >
-            <span className={value ? '' : 'text-muted'}>{value ? format(value, 'd MMM yyyy') : placeholder}</span>
+            <span className={selected ? '' : 'text-muted'}>{selected ? format(selected, 'd MMM yyyy') : placeholder}</span>
             <CalendarDays className="size-4 shrink-0 text-muted" aria-hidden />
           </button>
         </Popover.Trigger>
@@ -58,13 +59,13 @@ const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, requ
               required
               captionLayout="dropdown"
               weekStartsOn={1}
-              selected={value ?? undefined}
-              defaultMonth={value ?? maxDate}
+              selected={selected}
+              defaultMonth={selected ?? maxDate}
               startMonth={subYears(endMonth, 90)}
               endMonth={endMonth}
               disabled={maxDate ? { after: maxDate } : undefined}
               onSelect={day => {
-                onChange(day);
+                onChange(formatDateOnly(day));
                 setOpen(false);
               }}
               classNames={classNames}

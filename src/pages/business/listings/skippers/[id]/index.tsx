@@ -55,7 +55,7 @@ const BusinessListingsSkippersPage = () => {
     save(paths.businessSkipperPhone(id), { phone: value });
   }
 
-  function onBirthSubmit(value: Date | null) {
+  function onBirthSubmit(value: string | null) {
     save(paths.businessSkipperBirth(id), { birthday: value });
   }
 

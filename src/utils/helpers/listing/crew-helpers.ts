@@ -1,4 +1,4 @@
-import { isAdult } from 'utils/date';
+import { isAdult, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { parsePhoneNumber } from 'awesome-phonenumber';
 import CrewStep from 'utils/vars/product/crew/crew-step';
@@ -17,7 +17,7 @@ export type CrewFormValues = {
   name?: string;
   firstName: string;
   lastName: string;
-  birthday: Date | null;
+  birthday: string | null;
   phone?: PhoneDef;
   languages: number[];
   userPhoto?: ImageDef | null;
@@ -109,7 +109,7 @@ export function getValidate(step: CrewStep | undefined) {
       if (!values.firstName) errors['firstName'] = 'listing.crew.STEP_1.firstName.null';
       if (!values.lastName) errors['lastName'] = 'listing.crew.STEP_1.lastName.null';
       if (!values.birthday) errors['birthday'] = 'listing.crew.STEP_1.birthday.null';
-      else if (!isAdult(values.birthday)) errors['birthday'] = 'listing.crew.STEP_1.birthday.not.adult';
+      else if (!isAdult(parseDateOnly(values.birthday))) errors['birthday'] = 'listing.crew.STEP_1.birthday.not.adult';
       if (!values.phone?.rawValue) {
         errors['phone'] = 'listing.crew.STEP_1.phone.null';
       } else {
