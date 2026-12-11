@@ -30,7 +30,6 @@
 # expects: a company without a phone is not saved and shows "Phone is required" (company-form-page.tsx: validate) -> Phone required
 # expects: Save on a draft company completes it and lists it by registered name (use-company-form.ts: onSubmit) -> Complete draft
 # expects: a company without a country is not saved and shows "Choose a country" (company-form-page.tsx: validate) -> Save without country
-# known failure: Save without country
 
 n=verify-settings-companies-manage
 stamp=$EPOCHSECONDS
@@ -257,5 +256,6 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.getByText('Choose a country', { exact: true }).waitFor({ timeout: 6000 });
   if (!page.url().endsWith('/settings/companies/add')) throw new Error('the form closed: ' + page.url());
+  await page.screenshot({ path: '$EVIDENCE/company-no-country.png' });
 }" > /dev/null
 api.sh --as "$owner" GET /api/companies | jq -e --arg r "$n-no-country-$stamp" 'map(select(.registeredName == $r)) | length == 0' > /dev/null

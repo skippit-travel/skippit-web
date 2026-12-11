@@ -3,7 +3,7 @@
 # covers: /newsletter/launch/client
 # expects: the page shows the launch description, the form title, an Email field and the Keep me updated button (client.tsx: LaunchNewsletterClientPage; launch-newsletter-form-client.tsx: LaunchNewsletterFormClient) -> Open page
 # expects: an empty email is refused with "Please enter your email" and nothing is sent (client.tsx: validate) -> Submit empty
-# expects: a malformed email is refused, nothing is sent and the form stays (client.tsx: validate; launch-newsletter-form-client.tsx: LaunchNewsletterFormClient) -> Malformed email
+# expects: a malformed email is refused with "Enter a valid email address", nothing is sent and the form stays (client.tsx: validate; launch-newsletter-form-client.tsx: LaunchNewsletterFormClient) -> Malformed email
 # expects: a 409 answer shows "You have already registered your interest!" and keeps the form (client.tsx: onSubmit, LaunchNewsletterClientPage) -> Already registered
 # expects: an error status shows an error alert and keeps the form (client.tsx: onSubmit, LaunchNewsletterClientPage) -> Server error
 # expects: a request that gets no response shows no message and keeps the form (client.tsx: onSubmit) -> Network failure
@@ -11,8 +11,6 @@
 # expects: an accepted signup posts the email with the CLIENT crew type and replaces the form with the success message (client.tsx: onSubmit, LaunchNewsletterClientPage; launch-newsletter-form-client.tsx: LaunchNewsletterFormClient) -> Show success
 # expects: a valid email is stored by the backend as a launch newsletter signup (client.tsx: onSubmit) -> Submit signup
 # expects: an error status shows a readable message, never its raw newsletter.launch.client.form.<status> key (client.tsx: LaunchNewsletterClientPage) -> Show readable server error
-# known failure: Malformed email
-# known failure: Show readable server error
 
 prefix=verify-home-newsletter-client
 page_url=$WEB/newsletter/launch/client
@@ -150,7 +148,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 wait_for 10 test "$(db.sh "select count(*) from skp_newsletter where email = '$prefix-4@example.com' and type = 'LAUNCH'")" = 1
 
-step "Malformed email" "Type text that is not an email and choose Keep me updated; the signup is refused, no request is sent and the form stays."
+step "Malformed email" "Type text that is not an email and choose Keep me updated; Enter a valid email address shows, no request is sent and the form stays."
 pw.sh run-code "async page => {
   await page.goto('$page_url');
   $ready
@@ -158,8 +156,10 @@ pw.sh run-code "async page => {
   const sent = page.waitForRequest(r => r.url().includes('/api/newsletter') && r.method() === 'POST', { timeout: 3000 }).then(() => true, () => false);
   await page.getByRole('button', { name: 'Keep me updated' }).click();
   if (await sent) throw new Error('a malformed email was sent to the backend');
+  await page.getByText('Enter a valid email address', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Keep me updated' }).waitFor();
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/malformed-email.png" > /dev/null
 
 step "Show readable server error" "Submit an email while the backend answers 500; the error alert shows a readable message and not a raw newsletter.launch key."
 pw.sh run-code "async page => {

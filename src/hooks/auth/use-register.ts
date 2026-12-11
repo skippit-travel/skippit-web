@@ -12,7 +12,7 @@ import useSocialAuth from 'hooks/auth/use-social-auth';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
 import type { RegisterValues } from 'components/auth/register/register-form';
 
-type ValidationErrors = { validationErrors?: { code: string }[] };
+type ValidationErrors = { errors?: { code: string }[] };
 
 export default function useRegister(roles: string[]) {
   const { t } = useI18n();
@@ -28,6 +28,12 @@ export default function useRegister(roles: string[]) {
     else {
       router.push({ pathname: ROUTES.REGISTER_PHOTO, query: router.query });
     }
+  }
+
+  function showFailure(err: unknown) {
+    const response = isAxiosError<ValidationErrors>(err) ? err.response : undefined;
+    const keys = response?.data.errors?.map(error => error.code) ?? [`auth.register.${response?.status}`];
+    setErrors(keys.map(key => t(key, { _: t('general.failed') })));
   }
 
   function onSubmit(values: RegisterValues, { setSubmitting }: FormikHelpers<RegisterValues>) {
@@ -47,11 +53,7 @@ export default function useRegister(roles: string[]) {
         }
       })
       .catch(err => {
-        if (isAxiosError<ValidationErrors>(err) && err.response?.status === HttpResponseCode.BAD_REQUEST) {
-          setErrors(err.response.data.validationErrors?.map(e => t(e.code)));
-        } else {
-          setErrors([t(`auth.register.${isAxiosError(err) ? err.response?.status : undefined}`)]);
-        }
+        showFailure(err);
         setSubmitting(false);
       });
   }
@@ -60,7 +62,7 @@ export default function useRegister(roles: string[]) {
     try {
       await facebookSuccess(token);
     } catch (err) {
-      setErrors([t(`auth.register.${isAxiosError(err) ? err.response?.status : undefined}`)]);
+      showFailure(err);
     }
   }
 

@@ -35,7 +35,7 @@ function LoginPage() {
       await login(values.username, values.password);
     } catch (err) {
       if (!isAxiosError(err) || !err.response) throw err;
-      setErrors([t(`auth.login.${err.response.status}`)]);
+      setErrors([t(`auth.login.${err.response.status}`, { _: t('general.failed') })]);
     }
   }
 
@@ -44,7 +44,7 @@ function LoginPage() {
       await facebookSuccess(token);
     } catch (err) {
       if (!isAxiosError(err) || !err.response) throw err;
-      setErrors([t(`auth.login.${err.response.status}`)]);
+      setErrors([t(`auth.login.${err.response.status}`, { _: t('general.failed') })]);
     }
   }
 

@@ -31,7 +31,6 @@
 # expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
 # expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin) -> Facebook login fails
 # expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
-# known failure: Show readable server errors
 
 user=verify-auth-login-1@example.com
 origin=$WEB

@@ -261,6 +261,7 @@ export default {
   'validation.error.terms.not-accepted': 'Terms are not accepted',
 
   'general.not.found': 'Not Found',
+  'general.failed': 'Something went wrong. Please try again.',
   'UploadGallery.add': 'Add Photo',
   'UploadGallery.alt': 'Gallery %{index}',
   'UploadGallery.delete': 'Delete photo %{index}',
@@ -297,7 +298,7 @@ export default {
   'RegisterForm.terms': 'terms and conditions',
   'RegisterForm.terms.required': 'Accept the terms and conditions to continue',
   'RegisterForm.register': 'Create account',
-  'RegisterForm.409': 'There is already an account with this email',
+  'auth.register.409': 'There is already an account with this email',
   'auth.login.title': 'Welcome back',
   'auth.login.email': 'Email',
   'auth.login.password': 'Password',
