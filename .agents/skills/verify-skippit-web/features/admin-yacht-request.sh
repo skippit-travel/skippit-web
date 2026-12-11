@@ -5,8 +5,8 @@
 # expects: the message a customer writes to the charter company goes with the request (book-request.tsx: BookRequest) -> Ask for a yacht
 # expects: a request for a yacht from Nausys shows the customer's message and the charter company's name, with its phone and email as links, all in view on a 1280px wide screen (bookings-table.tsx: BookingsTable) -> Read the request
 # expects: Approve also says the yacht is booked at Nausys, and when Nausys refuses the page says so and the request stays (use-admin-bookings.ts: useAdminBookings) -> Nausys refuses
-# expects: a yacht Nausys only held shows until when it is held, stays in the pending list once the customer paid, and Book at Nausys books it after a confirmation (bookings-table.tsx: BookingsTable, NausysStatus; use-admin-bookings.ts: useAdminBookings) -> Book at Nausys
-# expects: a canceled booking still booked at Nausys says to ask the charter company (bookings-table.tsx: NausysStatus) -> Canceled booking
+# expects: a yacht Nausys only held shows until when it is held, stays in the Needs action list once the customer paid, and Book at Nausys books it after a confirmation (bookings-table.tsx: BookingsTable, NausysStatus; use-admin-bookings.ts: useAdminBookings) -> Book at Nausys
+# expects: a canceled booking still booked at Nausys stays in the Needs action list and says to ask the charter company (bookings-table.tsx: NausysStatus) -> Canceled booking
 # expects: the search finds a request by its charter company (bookings-table.tsx: BookingsTable) -> Read the request
 
 prefix=verify-adm-yacht-$((EPOCHSECONDS % 100000))
@@ -74,13 +74,13 @@ on_page "
   await press('Approve');
   await confirmation('Approve booking #$booking and charge $total to the customer’s card? The yacht is then booked at Nausys, and only the charter company can cancel that.');
   await confirmDialog(page, 'Confirm');
-  await page.getByRole('alert').filter({ hasText: 'Nausys did not give the yacht for these dates at this price. Ask the charter company.' }).waitFor();
+  await page.getByRole('alert').filter({ hasText: 'Nausys did not confirm the yacht for these dates at this price. Try again, or ask the charter company.' }).waitFor();
   await row.getByRole('button', { name: 'Approve', exact: true }).waitFor();
 " > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh screenshot --filename="$EVIDENCE/refused.png" > /dev/null
 test "$(db.sh "select book_status from skp_booking where id = $booking")" = APPROVAL_PENDING
 
-step "Book at Nausys" "Nausys holds the yacht but does not book it: the approved and paid booking stays in the pending list and shows until when the yacht is held. The admin chooses Book at Nausys, and the list says it is booked."
+step "Book at Nausys" "Nausys holds the yacht but does not book it: the approved and paid booking stays in the Needs action list and shows until when the yacht is held. The admin chooses Book at Nausys, and the list says it is booked."
 curl -fsS -X POST "$stub/pass/booking/v6/createOption" > /dev/null
 curl -fsS -X POST "$stub/fail/booking/v6/createBooking" > /dev/null
 on_page "
@@ -103,11 +103,10 @@ on_page "
 " > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh screenshot --filename="$EVIDENCE/booked.png" > /dev/null
 
-step "Canceled booking" "The admin cancels the booking; the list says to ask the charter company to cancel it at Nausys."
+step "Canceled booking" "The admin cancels the booking; the Needs action list says to ask the charter company to cancel it at Nausys."
 api.sh --as "$admin" PUT "/api/bookings/$booking/cancel" > /dev/null
 on_page "
   await page.reload();
-  await page.getByRole('button', { name: 'All', exact: true }).click();
   await search(page, 'Stub Charter');
   await row.getByText(/^Still booked at Nausys \\(#[0-9]+\\)\. Ask the charter company to cancel it\.\$/).waitFor();
 " > /dev/null

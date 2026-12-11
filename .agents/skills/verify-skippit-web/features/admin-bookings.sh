@@ -63,7 +63,7 @@ on_page "
   await page.getByRole('navigation', { name: 'Admin', exact: true }).getByRole('link', { name: 'Bookings', exact: true }).click();
   await page.waitForURL('**/admin/bookings');
   await page.getByRole('heading', { level: 1, name: 'Bookings', exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
+  await page.getByRole('button', { name: 'Needs action', pressed: true }).waitFor();
   await search(page, '$prefix');
   await rowById(page, $rejected).waitFor();
   const table = await page.locator('table').evaluate(el => ({ needs: el.scrollWidth, has: el.parentElement.clientWidth }));

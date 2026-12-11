@@ -21,11 +21,13 @@ type Props = {
 const OPTION = 'OPTION';
 const RESERVATION = 'RESERVATION';
 
+const isStranded = ({ bookStatus, nausysReservation }: Pick<AdminBookingDef, 'bookStatus' | 'nausysReservation'>) =>
+  nausysReservation?.status === RESERVATION && bookStatus !== BookingStatus.APPROVED;
+
 const NausysStatus = ({ booking: { bookStatus, nausysReservation } }: { booking: AdminBookingDef }) => {
   const { t } = useI18n();
   const { id, status, optionTill } = nausysReservation ?? {};
-  const isStranded = status === RESERVATION && bookStatus !== BookingStatus.APPROVED;
-  if (isStranded) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.nausys.stranded', { id })}</span>;
+  if (isStranded({ bookStatus, nausysReservation })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.nausys.stranded', { id })}</span>;
   if (status === RESERVATION) return <span className="text-sm text-muted">{t('admin.bookings.nausys.reservation', { id })}</span>;
   if (status === OPTION) return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.nausys.option', { id, until: optionTill })}</span>;
   return null;
@@ -38,7 +40,9 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
   const canBookAtNausys = ({ bookStatus, booksAtNausys, nausysReservation }: AdminBookingDef) =>
     bookStatus === BookingStatus.APPROVED && booksAtNausys && !!nausysReservation && nausysReservation.status !== RESERVATION;
   const isPaidWithoutYacht = (booking: AdminBookingDef) => canBookAtNausys(booking) && booking.paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
-  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || isPaidWithoutYacht(booking)) : bookings;
+  const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
+  const needsYachtFixed = (booking: AdminBookingDef) => !isOver(booking) && (isPaidWithoutYacht(booking) || isStranded(booking));
+  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsYachtFixed(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
