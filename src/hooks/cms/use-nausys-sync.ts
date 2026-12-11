@@ -8,7 +8,7 @@ import useI18n, { type Translate } from 'i18n/use-i18n';
 import type * as Api from 'utils/shapes/api-types';
 
 type SyncDates = Api.LastNausysSyncDto;
-type SyncType = keyof SyncDates;
+export type SyncType = keyof SyncDates;
 
 function handleSynced(t: Translate, insertedAt?: string | null) {
   if (!insertedAt) return t('admin.dashboard.never');
@@ -20,7 +20,7 @@ export default function useNausysSync() {
   const { notifyError } = useNotification();
   const [syncing, setSyncing] = useState<SyncType>();
   const { data, mutate } = useSWR<SyncDates>(paths.adminNausysSync);
-  const nausysSync = data ? { commons: handleSynced(t, data.commons), yachts: handleSynced(t, data.yachts) } : { commons: null, yachts: null };
+  const lastSync = (type: SyncType) => (data ? handleSynced(t, data[type]) : null);
 
   const doSync = async (type: SyncType) => {
     setSyncing(type);
@@ -33,5 +33,5 @@ export default function useNausysSync() {
     setSyncing(undefined);
   };
 
-  return { nausysSync, syncing, doSync };
+  return { lastSync, syncing, doSync };
 }

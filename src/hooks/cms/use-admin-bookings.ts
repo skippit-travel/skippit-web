@@ -22,26 +22,30 @@ export default function useAdminBookings() {
   const { notifyError } = useNotification();
   const { data: bookings = NO_BOOKINGS, mutate } = useSWR<AdminBookingDef[]>(paths.adminBookings);
 
-  const act = (action: 'approve' | 'reject', path: (id: number) => string) => async (id: number) => {
+  const act = (action: 'approve' | 'reject' | 'nausys', send: (id: number) => Promise<unknown>) => async (id: number) => {
     const booking = (await trackLoading(mutate()))?.find(row => row.id === id);
     if (!booking) return;
-    const message = t(`admin.bookings.${action}.confirm.${paymentOf(booking)}`, {
+    const question = t(`admin.bookings.${action}.confirm.${paymentOf(booking)}`, {
       id,
       total: formatCurrency((booking.total ?? 0) / 100),
     });
+    const isBookedAtNausys = action === 'approve' && booking.booksAtNausys;
+    const message = isBookedAtNausys ? `${question} ${t(`admin.bookings.approve.nausys.${paymentOf(booking)}`)}` : question;
     const confirmed = await showConfirmationModal({ message }).then(() => true, () => false);
     if (!confirmed) return;
     try {
-      await trackLoading(api.put(path(id)));
+      await trackLoading(send(id));
     } catch (error) {
-      const isConflict = isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT;
-      notifyError(`admin.bookings.${action}.${isConflict ? 'conflict' : 'failed'}`);
+      const status = isAxiosError(error) ? error.response?.status : undefined;
+      if (status === HttpResponseCode.FAILED_DEPENDENCY) notifyError('admin.bookings.nausys.refused');
+      else notifyError(`admin.bookings.${action}.${status === HttpResponseCode.CONFLICT ? 'conflict' : 'failed'}`);
     }
     await mutate();
   };
 
-  const onApprove = act('approve', paths.bookingApprove);
-  const onReject = act('reject', paths.bookingReject);
+  const onApprove = act('approve', id => api.put(paths.bookingApprove(id)));
+  const onReject = act('reject', id => api.put(paths.bookingReject(id)));
+  const onBookAtNausys = act('nausys', id => api.post(paths.adminBookingNausys(id)));
 
-  return { bookings, onApprove, onReject };
+  return { bookings, onApprove, onReject, onBookAtNausys };
 }

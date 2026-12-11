@@ -135,15 +135,15 @@ as_owner pw.sh run-code "async page => {
 as_admin signin.sh "$admin" /admin/bookings
 as_admin pw.sh run-code "async page => {
   $lib
-  await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
+  await page.getByRole('button', { name: 'Needs action', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await search(page, '$prefix');
   await rowById(page, $bid).waitFor();
   const scope = rowById(page, $bid);
   $only_pending_payment
-  await page.getByRole('button', { name: 'Pending approval' }).click();
-  await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
-  if (await rowById(page, $bid).count()) throw new Error('the pending list shows an unpaid instant booking');
+  await page.getByRole('button', { name: 'Needs action' }).click();
+  await page.getByRole('button', { name: 'Needs action', pressed: true }).waitFor();
+  if (await rowById(page, $bid).count()) throw new Error('the Needs action list shows an unpaid instant booking');
 }" > /dev/null
 
 step "See it confirmed" "Once the booking is paid, the page after the payment says Booking confirmed, and the customer's trip and the owner's Upcoming list show it approved and paid."

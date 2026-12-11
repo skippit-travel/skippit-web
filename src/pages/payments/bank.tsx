@@ -13,7 +13,7 @@ import LayoutDefault from 'components/layout/layout-default';
 import LayoutTitle from 'components/layout/layout-title';
 
 type DropinInstance = { requestPaymentMethod: () => Promise<{ nonce: string }>; clearSelectedPaymentMethod: () => void };
-type PaymentFailure = 'declined' | 'notPayable' | 'unconfirmed';
+type PaymentFailure = 'declined' | 'notPayable' | 'yachtNotHeld' | 'unconfirmed';
 
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
@@ -77,6 +77,7 @@ const paymentFailure = (error: unknown): PaymentFailure => {
   const status = isAxiosError(error) ? error.response?.status : undefined;
   if (status === HttpResponseCode.PAYMENT_REQUIRED) return 'declined';
   if (status === HttpResponseCode.CONFLICT || status === HttpResponseCode.NOT_FOUND) return 'notPayable';
+  if (status === HttpResponseCode.FAILED_DEPENDENCY) return 'yachtNotHeld';
   return 'unconfirmed';
 };
 

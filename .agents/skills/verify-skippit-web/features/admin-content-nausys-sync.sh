@@ -2,14 +2,15 @@
 # touches: src/components/layout/cms/aside-cms.tsx src/components/layout/cms/layout-cms.tsx src/hooks/cms/use-nausys-delete-availabilities.ts src/hooks/cms/use-nausys-sync.ts src/pages/admin/index.tsx
 # covers: /admin
 # shares: nausys: the Nausys sync log and the availability dates of the Nausys yacht
-# expects: the dashboard shows a card per sync with its title, Sync now buttons and the Delete availabilities button (index.tsx: CmsDashboard, SyncCard) -> Open dashboard
-# expects: the last sync times show as "Last synced: dd/MM/yyyy h:mm am or pm" (use-nausys-sync.ts: useNausysSync, handleSynced) -> Open dashboard
+# expects: the dashboard shows a card per sync with its title, Sync now buttons and the Delete availabilities button (index.tsx: CmsDashboard, SyncCard, lastSync) -> Open dashboard
+# expects: the last sync times show as "Last synced: dd/MM/yyyy h:mm am or pm" (use-nausys-sync.ts: useNausysSync, handleSynced, lastSync) -> Open dashboard
 # expects: a sync that never ran shows "Last synced: never" (use-nausys-sync.ts: handleSynced) -> Never synced
 # expects: the admin layout shows the header, the title, the footer and the Admin navigation with a link to every admin page (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Open dashboard
 # expects: on a wide screen the admin layout takes the whole width, with the Admin navigation at the left edge of the page and the content filling the rest (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Full width layout
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
 # expects: Sync now of the commons posts the sync and refreshes its last sync time (index.tsx: CmsDashboard; use-nausys-sync.ts: doSync, useNausysSync) -> Sync commons
 # expects: Sync now of the yachts posts the sync and refreshes its last sync time (index.tsx: CmsDashboard; use-nausys-sync.ts: doSync, useNausysSync) -> Sync yachts
+# expects: Sync now of the reservations posts the sync and refreshes its last sync time (index.tsx: CmsDashboard; use-nausys-sync.ts: doSync, useNausysSync) -> Sync reservations
 # expects: the Sync now buttons wait while a sync runs (index.tsx: CmsDashboard) -> Failed sync
 # expects: a sync that fails says so and keeps the last sync time (use-nausys-sync.ts: doSync) -> Failed sync
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
@@ -31,20 +32,22 @@ cleanup() {
 account.sh create "$admin" admin Verify Admin > /dev/null
 api.sh --as "$admin" POST /api/admin/nausys/sync/commons > /dev/null
 api.sh --as "$admin" POST /api/admin/nausys/sync/yachts > /dev/null
+api.sh --as "$admin" POST /api/admin/nausys/sync/reservations > /dev/null
 
-step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 14 admin pages show, both sync cards show a last sync time, and Sync now and Delete availabilities are offered."
+step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 14 admin pages show, the three sync cards show a last sync time, and Sync now and Delete availabilities are offered."
 signin.sh "$admin" /admin
 pw.sh run-code "async page => {
   const main = page.getByRole('main');
   await main.getByRole('heading', { name: 'Nausys commons', exact: true }).waitFor();
   await main.getByRole('heading', { name: 'Nausys yachts', exact: true }).waitFor();
   await main.getByRole('heading', { level: 1, name: 'Dashboard', exact: true }).waitFor();
-  if (await main.getByRole('button', { name: 'Sync now' }).count() !== 2) throw new Error('expected two Sync now buttons');
+  await main.getByRole('heading', { name: 'Nausys reservations', exact: true }).waitFor();
+  if (await main.getByRole('button', { name: 'Sync now' }).count() !== 3) throw new Error('expected three Sync now buttons');
   await main.getByRole('button', { name: 'Delete availabilities' }).waitFor();
   const pattern = /^Last synced: \d{2}\/\d{2}\/\d{4} \d{1,2}:\d{2} (am|pm)$/;
   await main.getByText(pattern).first().waitFor();
   const times = await main.locator('p').allTextContents();
-  if (times.filter(t => pattern.test(t)).length !== 2) throw new Error('last sync times: ' + JSON.stringify(times));
+  if (times.filter(t => pattern.test(t)).length !== 3) throw new Error('last sync times: ' + JSON.stringify(times));
   if (await page.title() !== 'Dashboard') throw new Error('title ' + await page.title());
   await page.getByRole('banner').getByRole('button', { name: 'Open account menu' }).waitFor();
   await page.getByRole('contentinfo').getByText('Skippit Ltd.').waitFor();
@@ -68,14 +71,14 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-step "Never synced" "With the sync times answered as never run, both cards show Last synced: never."
+step "Never synced" "With the sync times answered as never run, the cards show Last synced: never."
 pw.sh run-code "async page => {
   const origin = await page.evaluate(() => location.origin);
-  await page.route('**/api/admin/nausys/sync', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ commons: null, yachts: '' }) }));
+  await page.route('**/api/admin/nausys/sync', route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ commons: null, yachts: '', reservations: null }) }));
   try {
     await page.reload();
     await page.getByRole('main').getByText('Last synced: never', { exact: true }).first().waitFor();
-    if (await page.getByRole('main').getByText('Last synced: never', { exact: true }).count() !== 2) throw new Error('expected two never synced');
+    if (await page.getByRole('main').getByText('Last synced: never', { exact: true }).count() !== 3) throw new Error('expected three never synced');
   } finally {
     await page.unroute('**/api/admin/nausys/sync');
   }
@@ -105,6 +108,17 @@ pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section').getByText('Last synced: $expected', { exact: true }).waitFor();
 }" > /dev/null
 
+step "Sync reservations" "Choose Sync now under the reservations; the backend logs a new read of the reservations and the card shows its time."
+before=$(sync_rows RESERVATIONS)
+pw.sh run-code "async page => {
+  await page.getByRole('heading', { name: 'Nausys reservations', exact: true }).locator('xpath=ancestor::section').getByRole('button', { name: 'Sync now' }).click();
+}" > /dev/null
+wait_for 15 more_rows RESERVATIONS "$before" > /dev/null
+reservations_read=$(shown reservations)
+pw.sh run-code "async page => {
+  await page.getByRole('heading', { name: 'Nausys reservations', exact: true }).locator('xpath=ancestor::section').getByText('Last synced: $reservations_read', { exact: true }).waitFor();
+}" > /dev/null
+
 step "Failed sync" "With Nausys refusing the yachts sync, choose Sync now; the page says the sync failed and keeps the last sync time."
 pw.sh run-code "async page => {
   let answer;
@@ -113,7 +127,7 @@ pw.sh run-code "async page => {
   try {
     const card = page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section');
     await card.getByRole('button', { name: 'Sync now' }).click();
-    for (const button of [0, 1]) await page.getByRole('button', { name: 'Sync now', disabled: true }).nth(button).waitFor();
+    for (const button of [0, 1, 2]) await page.getByRole('button', { name: 'Sync now', disabled: true }).nth(button).waitFor();
     answer();
     await page.getByRole('alert').filter({ hasText: 'The sync with Nausys failed. Please try again.' }).waitFor();
     await card.getByText('Last synced: $expected', { exact: true }).waitFor();

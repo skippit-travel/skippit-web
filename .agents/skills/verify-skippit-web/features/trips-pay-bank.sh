@@ -10,6 +10,7 @@
 # expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
 # expects: paying a booking that already has a payment (409) shows that it already has a payment or can no longer be paid, not a card failure (bank.tsx: onBuy, paymentFailure) -> Pay a paid booking
 # expects: a checkout whose reply never arrives says the payment could not be confirmed and to check the trips (bank.tsx: onBuy, paymentFailure) -> Payment unconfirmed
+# expects: a checkout that Nausys refuses (424) says that the yacht could not be held and the card was not charged (bank.tsx: onBuy, paymentFailure) -> Yacht not held
 # expects: paying another traveller's booking (404) shows that it already has a payment or can no longer be paid (bank.tsx: onBuy, paymentFailure) -> Pay another traveller's booking
 # expects: the request sent page shows the title, the explanation, the booking number and the amount (success.tsx: PaymentSuccessPage) -> Open request sent
 # expects: View your trip opens the booking's details (success.tsx: PaymentSuccessPage) -> View your trip
@@ -187,6 +188,19 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Pay now' }).click();
   await page.getByText('We couldn’t confirm the payment. Check your trips before you try again.', { exact: true }).waitFor();
   if (await page.getByText('The payment didn’t go through. Check your card details and try again.').count()) throw new Error('a lost reply shows the card failure message');
+  await page.unroute('**/api/payments/braintree/checkout*');
+}" > /dev/null
+
+step "Yacht not held" "Let the checkout answer that Nausys does not hold the yacht and pay; the page says that the yacht could not be held and the card was not charged."
+pw.sh run-code "async page => {
+  await page.route('**/api/payments/braintree/checkout*', route => route.fulfill({ status: 424, json: {} }));
+  await page.goto('$WEB/payments/bank?bookingId=$paid');
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
+  $(fake_card "$valid_card")
+  await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
+  $loaded
+  await page.getByRole('button', { name: 'Pay now' }).click();
+  await page.getByText('The charter company couldn’t hold the yacht for your dates, so your card wasn’t charged. Please try again later.', { exact: true }).waitFor();
   await page.unroute('**/api/payments/braintree/checkout*');
 }" > /dev/null
 

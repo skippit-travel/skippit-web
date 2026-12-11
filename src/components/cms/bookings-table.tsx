@@ -3,6 +3,8 @@ import useI18n from 'i18n/use-i18n';
 import { format, parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
+import BookingStatus from 'utils/vars/bookings/booking-status';
+import PaymentStatus from 'utils/vars/bookings/payment-status';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
@@ -13,13 +15,35 @@ type Props = {
   bookings: AdminBookingDef[];
   onApprove: (id: number) => void;
   onReject: (id: number) => void;
+  onBookAtNausys: (id: number) => void;
 };
 
-const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
+const OPTION = 'OPTION';
+const RESERVATION = 'RESERVATION';
+
+const isStranded = ({ bookStatus, nausysReservation }: Pick<AdminBookingDef, 'bookStatus' | 'nausysReservation'>) =>
+  nausysReservation?.status === RESERVATION && bookStatus !== BookingStatus.APPROVED;
+
+const NausysStatus = ({ booking: { bookStatus, nausysReservation } }: { booking: AdminBookingDef }) => {
+  const { t } = useI18n();
+  const { id, status, optionTill } = nausysReservation ?? {};
+  if (isStranded({ bookStatus, nausysReservation })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.nausys.stranded', { id })}</span>;
+  if (status === RESERVATION) return <span className="text-sm text-muted">{t('admin.bookings.nausys.reservation', { id })}</span>;
+  if (status === OPTION) return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.nausys.option', { id, until: optionTill })}</span>;
+  if (bookStatus === BookingStatus.APPROVED) return <span className="text-sm text-danger">{t('admin.bookings.nausys.none')}</span>;
+  return null;
+};
+
+const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props) => {
   const { t } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
-  const rows = pendingOnly ? bookings.filter(awaitsApproval) : bookings;
+  const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
+  const isPaid = ({ bookStatus, paymentStatus }: AdminBookingDef) => bookStatus === BookingStatus.APPROVED && paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
+  const canBookAtNausys = (booking: AdminBookingDef) =>
+    isPaid(booking) && !isOver(booking) && booking.booksAtNausys && !!booking.nausysReservation && booking.nausysReservation.status !== RESERVATION;
+  const needsYachtFixed = (booking: AdminBookingDef) => canBookAtNausys(booking) || (!isOver(booking) && isStranded(booking));
+  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsYachtFixed(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
@@ -74,16 +98,24 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
           <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
           <span className="text-sm text-muted">{payment(original)}</span>
           <RefundStatus refundAmount={original.refundAmount} refundedAt={original.refundedAt} />
+          {original.nausysReservation && <NausysStatus booking={original} />}
         </span>
       ),
     }),
     column.display({
       id: 'actions',
       header: () => <span className="sr-only">{t('admin.bookings.actions')}</span>,
-      cell: ({ row: { original } }) => awaitsApproval(original) && (
+      cell: ({ row: { original } }) => (
         <div className="flex justify-end gap-2">
-          <button type="button" onClick={() => onApprove(original.id)} className={smallButtonClass}>{t('admin.bookings.approve')}</button>
-          <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
+          {awaitsApproval(original) && (
+            <>
+              <button type="button" onClick={() => onApprove(original.id)} className={smallButtonClass}>{t('admin.bookings.approve')}</button>
+              <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
+            </>
+          )}
+          {canBookAtNausys(original) && (
+            <button type="button" onClick={() => onBookAtNausys(original.id)} className={smallButtonClass}>{t('admin.bookings.nausys.book')}</button>
+          )}
         </div>
       ),
     }),
