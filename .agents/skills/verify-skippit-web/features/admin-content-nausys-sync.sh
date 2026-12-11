@@ -107,7 +107,7 @@ pw.sh run-code "async page => {
 
 step "Failed sync" "With Nausys refusing the yachts sync, choose Sync now; the page says the sync failed and keeps the last sync time."
 pw.sh run-code "async page => {
-  await page.route('**/api/admin/nausys/sync/yachts', async route => { await new Promise(resolve => setTimeout(resolve, 1000)); await route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }); });
+  await page.route('**/api/admin/nausys/sync/yachts', async route => { await page.waitForTimeout(1000); await route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }); });
   try {
     const card = page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section');
     await card.getByRole('button', { name: 'Sync now' }).click();
