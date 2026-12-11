@@ -5404,6 +5404,7 @@ export interface components {
         AdminBookingResponse: {
             bookStatus?: components["schemas"]["BookStatus"];
             cardAuthorized?: boolean;
+            charterCompany?: components["schemas"]["CharterCompanyResponse"];
             customerEmail?: string;
             customerName?: string;
             /** Format: date */
@@ -5412,6 +5413,8 @@ export interface components {
             guests?: number;
             /** Format: int64 */
             id?: number;
+            marina?: string;
+            message?: string;
             paymentStatus?: components["schemas"]["PaymentStatus"];
             productName?: string;
             /** Format: int32 */
@@ -5704,6 +5707,11 @@ export interface components {
             passwordOld?: string;
             passwordRepeat: string;
             token?: string;
+        };
+        CharterCompanyResponse: {
+            email?: string;
+            name?: string;
+            phone?: string;
         };
         /** @enum {string} */
         CommissionType: "FIXED" | "PERCENTAGE";
@@ -6781,6 +6789,7 @@ export type BookingRef = components['schemas']['BookingRef'];
 export type BookingResponse = components['schemas']['BookingResponse'];
 export type CancellationResponse = components['schemas']['CancellationResponse'];
 export type ChangePasswordDto = components['schemas']['ChangePasswordDto'];
+export type CharterCompanyResponse = components['schemas']['CharterCompanyResponse'];
 export type CommissionType = components['schemas']['CommissionType'];
 export type CommonsDto = components['schemas']['CommonsDto'];
 export type CompanyCreateDto = components['schemas']['CompanyCreateDto'];

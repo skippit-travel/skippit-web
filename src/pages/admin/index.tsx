@@ -25,24 +25,25 @@ const SyncCard = ({ title, lastSync, children }: { title: string; lastSync: stri
 const CmsDashboard = () => {
   const { t } = useI18n();
   const deleteAvailabilities = useNausysDeleteAvailabilities();
-  const [nausysSync, doCommonsSync, doYachtsSync] = useNausysSync();
+  const { nausysSync, syncing, doSync } = useNausysSync();
   const onDeleteAvailabilities = () => showConfirmationModal({ message: t('admin.dashboard.deleteAvailabilities.confirm') })
     .then(deleteAvailabilities, () => {});
+
+  const syncButton = (type: 'commons' | 'yachts') => (
+    <button type="button" onClick={() => doSync(type)} disabled={!!syncing} className={primaryButtonClass}>
+      <RefreshCw className={`size-4 ${syncing === type ? 'animate-spin' : ''}`} aria-hidden />
+      {t('admin.dashboard.sync')}
+    </button>
+  );
 
   return (
     <LayoutCms title={t('admin.nav.dashboard')}>
       <div className="grid gap-4 md:grid-cols-2">
         <SyncCard title={t('admin.dashboard.commons')} lastSync={nausysSync.commons}>
-          <button type="button" onClick={doCommonsSync} className={primaryButtonClass}>
-            <RefreshCw className="size-4" aria-hidden />
-            {t('admin.dashboard.sync')}
-          </button>
+          {syncButton('commons')}
         </SyncCard>
         <SyncCard title={t('admin.dashboard.yachts')} lastSync={nausysSync.yachts}>
-          <button type="button" onClick={doYachtsSync} className={primaryButtonClass}>
-            <RefreshCw className="size-4" aria-hidden />
-            {t('admin.dashboard.sync')}
-          </button>
+          {syncButton('yachts')}
           <button type="button" onClick={onDeleteAvailabilities} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
             <Trash2 className="size-4" aria-hidden />
             {t('admin.dashboard.deleteAvailabilities')}
