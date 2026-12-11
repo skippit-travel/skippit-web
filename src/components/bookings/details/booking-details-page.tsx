@@ -2,6 +2,7 @@ import useSWR from 'swr';
 import { useParams } from 'next/navigation';
 import useI18n from 'i18n/use-i18n';
 import { useIdToken } from 'auth/auth-store';
+import useCancelBooking from 'hooks/booking/use-cancel-booking';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
@@ -15,8 +16,9 @@ const BookingDetailsPage = ({ path }: Props) => {
   const { t } = useI18n();
   const params = useParams();
   const { id: me } = useIdToken();
-  const { data } = useSWR<BookingDef>(typeof params?.id === 'string' ? path(params.id) : null);
+  const { data, mutate } = useSWR<BookingDef>(typeof params?.id === 'string' ? path(params.id) : null);
   const booking = data && transformBooking(data);
+  const onCancel = useCancelBooking(booking?.id, mutate);
 
   if (!booking) return null;
   const productUser = 'user' in booking.product ? booking.product.user : undefined;
@@ -36,6 +38,15 @@ const BookingDetailsPage = ({ path }: Props) => {
         <BookingDetailsContent booking={booking} counterpart={counterpart} />
         <aside className="max-lg:order-first lg:sticky lg:top-6">
           <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
+          {!isClient && booking.customerCanCancel && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="mt-4 h-11 w-full cursor-pointer rounded-control border border-danger/40 bg-white font-sans text-[15px] font-semibold text-danger hover:bg-danger-tint"
+            >
+              {t('CancelBooking.cancel')}
+            </button>
+          )}
         </aside>
       </div>
     </>

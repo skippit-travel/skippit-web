@@ -5466,6 +5466,7 @@ export interface components {
             bookStatus: components["schemas"]["BookStatus"];
             cancellation?: components["schemas"]["CancellationResponse"];
             conversation?: components["schemas"]["ConversationRefResponse"];
+            customerCanCancel: boolean;
             /** Format: date */
             from: string;
             /** Format: int32 */
@@ -5714,7 +5715,7 @@ export interface components {
             url: string;
         };
         /** @enum {string} */
-        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_CANCELED" | "NEW_MESSAGE";
+        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_REQUEST_EXPIRED" | "BOOKING_CANCELED" | "BOOKING_CANCELED_BUSINESS" | "NEW_MESSAGE";
         EmailTemplateDto: {
             event: components["schemas"]["EmailEvent"];
             status?: components["schemas"]["Status"];
