@@ -54,10 +54,10 @@ jq -e --arg first "$first" --arg second "$second" '. == [{
 }]' "$EVIDENCE/android.body" > /dev/null
 
 step "Read with one setting" "With only one setting, the site serves that file and answers 404 for the other."
-start_site ABCDE12345 ' , '
+start_site ABCDE12345 ''
 test "$(read_file only-apple "$site$apple")" = 200
 test "$(read_file missing-android "$site$android")" = 404
-start_site ' ' "$first"
+start_site '' "$first"
 test "$(read_file missing-apple "$site$apple")" = 404
 test "$(read_file only-android "$site$android")" = 200
 jq -e --arg first "$first" '.[0].target.sha256_cert_fingerprints == [$first]' "$EVIDENCE/only-android.body" > /dev/null
