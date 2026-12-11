@@ -35,7 +35,7 @@ const SearchLayout = ({ product, children }: Props) => {
   };
 
   return (
-    <LayoutDefault>
+    <LayoutDefault title={t(`meta.search.${product}.title`)} description={t(`meta.search.${product}.description`)}>
       <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
         <aside className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
           <button

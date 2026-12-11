@@ -7,7 +7,7 @@ import ResultsGrid from 'components/general/search/results-grid';
 import SearchLayout from 'components/public/search/search-layout';
 import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
-import useSearchResults from 'hooks/search/use-search-results';
+import useSearchResults, { serverRenderSearch } from 'hooks/search/use-search-results';
 import ResultTile from 'components/public/search/result-tile';
 import { format } from 'utils/date';
 
@@ -44,5 +44,7 @@ const SearchBusinessAccounts = () => {
     </SearchLayout>
   );
 };
+
+SearchBusinessAccounts.getInitialProps = serverRenderSearch(paths.searchCrew);
 
 export default SearchBusinessAccounts;

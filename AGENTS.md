@@ -100,6 +100,9 @@ each module from its own path.
 - Read backend data with SWR: `useSWR(paths.x)` or `useSWR([paths.x, query])`, using the global
   fetcher from `_app.tsx`. Write with `api.post`, `api.put` or `api.del`, then `mutate`. ESLint
   bans `axios` outside `src/actions`.
+- Public pages load their data on the server for the first page view: give the page
+  `getInitialProps = serverRender(...)` (`src/actions/server-render.ts`) with the same SWR keys its
+  hooks read. Those requests are always signed out: never read cookies or session state there.
 - All user-visible text goes through `const { t } = useI18n()`, with keys in `i18n.en.ts`.
 - Style components with Tailwind 4 (`src/styles/tailwind.css`) and the redesign tokens in its
   theme: colors named by their job, `primary` (actions), `ink` (headings, dark surfaces), `tint`
@@ -154,7 +157,8 @@ each module from its own path.
   flags) come from `SKIPPIT_*` environment variables. `src/utils/public-config.ts` reads them on
   the server in `App.getInitialProps` and embeds them in the page, so one image serves every
   environment. `.env.example` lists them all.
-- Everything in the frontend environment reaches the browser. Never put server secrets there.
+- Except `BACKEND_SKIPPIT_API_URL` (the server's own address for the backend), everything in the
+  frontend environment reaches the browser. Never put server secrets there.
 
 ## Deployment
 

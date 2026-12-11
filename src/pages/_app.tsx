@@ -15,7 +15,7 @@ type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 const montserrat = Montserrat({ subsets: ['latin'] });
 const nunitoSans = Nunito_Sans({ subsets: ['latin'] });
 
-export default function App({ Component, pageProps, publicConfig }: SkippitAppProps) {
+export default function App({ Component, pageProps: { fallback = {}, ...pageProps }, publicConfig }: SkippitAppProps) {
   setPublicConfig(publicConfig);
   return (
     <>
@@ -32,7 +32,7 @@ export default function App({ Component, pageProps, publicConfig }: SkippitAppPr
         }
       `}</style>
       <PrivatePageContext.Provider value={'requiresAuth' in Component}>
-        <SWRConfig value={swrConfig}>
+        <SWRConfig value={{ ...swrConfig, fallback }}>
           <NotificationProvider>
             <Component {...pageProps} />
             <Loading />

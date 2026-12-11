@@ -7,6 +7,7 @@ services:
     environment:
       HOSTNAME: 0.0.0.0
       PORT: "3000"
+      SKIPPIT_PUBLIC_SITE_URL: ${SKIPPIT_WEB_URL}
       SKIPPIT_PUBLIC_API_URL: ${SKIPPIT_PUBLIC_API_URL}
       SKIPPIT_PUBLIC_CHAT_URL: ${SKIPPIT_PUBLIC_CHAT_URL}
       SKIPPIT_GOOGLE_MAPS_API_KEY: ${SKIPPIT_GOOGLE_MAPS_API_KEY}
@@ -22,7 +23,7 @@ services:
       timeout: 5s
       retries: 30
 
-  media-forward:
+  backend-forward:
     profiles: [app-container]
     image: alpine/socat:1.8.0.3
     network_mode: service:app
@@ -30,17 +31,21 @@ services:
       app:
         condition: service_started
     environment:
+      API_URL: ${BACKEND_SKIPPIT_API_URL}
       MEDIA_URL: ${BACKEND_SKIPPIT_MEDIA_URL}
       GATEWAY_IP: ${LOCAL_STACK_GATEWAY_IP}
     entrypoint: ["sh", "-c"]
     command:
       - |
-        port=$${MEDIA_URL#http://localhost:}
-        port=$${port%%/*}
-        exec socat TCP-LISTEN:$$port,fork,reuseaddr TCP:$$GATEWAY_IP:$$port
+        for url in $$API_URL $$MEDIA_URL; do
+          port=$${url#http://localhost:}
+          port=$${port%%/*}
+          socat TCP-LISTEN:$$port,fork,reuseaddr TCP:$$GATEWAY_IP:$$port &
+        done
+        wait
     mem_limit: 256m
     healthcheck:
-      test: ["CMD-SHELL", "port=$${MEDIA_URL#http://localhost:}; nc -z 127.0.0.1 $${port%%/*}"]
+      test: ["CMD-SHELL", "for url in $$API_URL $$MEDIA_URL; do port=$${url#http://localhost:}; nc -z 127.0.0.1 $${port%%/*} || exit 1; done"]
       interval: 5s
       timeout: 5s
       retries: 10

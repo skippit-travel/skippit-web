@@ -4,6 +4,9 @@ import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { paths } from 'actions/paths';
+import { serverRender } from 'actions/server-render';
+import useI18n from 'i18n/use-i18n';
+import { toMetaDescription } from 'utils/meta';
 import useBookParams from 'hooks/book/use-book-params';
 import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
 import { HttpResponseCode } from 'utils/vars/commons/http';
@@ -16,6 +19,7 @@ import BusinessProfile from 'components/public/product/crew/business-profile';
 type CommonLocation = { name: string; code: number };
 
 const SkipperPage = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
@@ -34,7 +38,10 @@ const SkipperPage = () => {
   };
 
   return (
-    <LayoutDefault>
+    <LayoutDefault
+      title={profile && t('meta.profile.title', { name: profile.name })}
+      description={profile && (toMetaDescription(profile.bio) || t('meta.profile.description', { name: profile.name }))}
+    >
       {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
       {!error && (
         <BusinessProfile
@@ -53,5 +60,10 @@ const SkipperPage = () => {
     </LayoutDefault>
   );
 };
+
+SkipperPage.getInitialProps = serverRender(({ id }) => [
+  { key: paths.productCrew(encodeURIComponent(String(id))), required: true },
+  { key: paths.commonsLocations },
+]);
 
 export default SkipperPage;

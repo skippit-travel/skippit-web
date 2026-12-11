@@ -56,7 +56,7 @@ instead, which runs it in a container on a free port.
 | Service | What it runs |
 | --- | --- |
 | `app` | The frontend from the repo `Dockerfile`, a production build (only with `--app`). The browser calls the backend stack directly at `BACKEND_SKIPPIT_API_URL`. |
-| `media-forward` | Passes `localhost:<MinIO port>` inside the `app` container on to the backend stack's MinIO, so Next's image optimizer can fetch uploaded photos (only with `--app`). |
+| `backend-forward` | Passes `localhost:<API port>` and `localhost:<MinIO port>` inside the `app` container on to the backend stack, so Next can render public pages and its image optimizer can fetch uploaded photos (only with `--app`). |
 | backend stack | `skippit-travel/skippit-backend`'s local stack, started with `--app` and `--mode web=given`, so its emails and social-login redirects point to this frontend. |
 
 ## Switches

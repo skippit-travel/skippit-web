@@ -77,6 +77,7 @@ export const paths = {
 
   searchCrew: '/api/search/crew',
   searchYachts: '/api/search/yachts',
+  searchSitemap: '/api/search/sitemap',
   productCrew: (id: Id) => `/api/product/crew/${id}`,
   productCrewMeInfo: (id: Id) => `/api/product/crew/${id}/me-info`,
   productYacht: (id: Id) => `/api/product/yachts/${id}`,
