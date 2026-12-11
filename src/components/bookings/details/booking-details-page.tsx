@@ -40,7 +40,7 @@ const BookingDetailsPage = ({ path }: Props) => {
         <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />
         <aside className="max-lg:order-first lg:sticky lg:top-6">
           <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
-          {!isClient && booking.customerCanCancel && (
+          {me === booking.user.id && booking.customerCanCancel && (
             <button
               type="button"
               onClick={onCancel}
