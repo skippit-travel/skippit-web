@@ -1,5 +1,5 @@
 # Manage a business account's skipper listings: see each listing's status, hide and show an active one, and delete one.
-# touches: src/components/general/status-switch.tsx src/hooks/listings/use-crew-listings.ts src/pages/business/listings/index.tsx src/components/business/crew-listing-teaser.tsx src/pages/business/dashboard.tsx
+# touches: src/components/general/status-switch.tsx src/hooks/listings/use-crew-listings.ts src/pages/business/listings/index.tsx src/components/business/crew-listing-teaser.tsx src/pages/business/dashboard.tsx src/utils/helpers/listing/crew-helpers.ts
 # covers: /business/listings, /business/dashboard
 # expects: an account without listings sees "No listings yet." (index.tsx: ListingsPage) -> Open empty list
 # expects: each listing shows its name and links to edit it, its availability and its public preview (index.tsx: ListingsPage) -> Open listings

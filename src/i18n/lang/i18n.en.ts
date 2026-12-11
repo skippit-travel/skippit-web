@@ -719,6 +719,7 @@ export default {
   'listing.crew.STEP_4.company.directorName.null': 'Director name is required',
 
   'CrewListingCompanyPreview.title': 'Company details',
+  'CrewListingCompanyPreview.edit': 'Edit in Settings',
   'CrewListingCompanyPreview.registeredName': 'Registered name',
   'CrewListingCompanyPreview.brandName': 'Brand name',
   'CrewListingCompanyPreview.country': 'Country',
