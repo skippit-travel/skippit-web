@@ -2,7 +2,7 @@
 # touches: src/pages/.well-known/apple-app-site-association.tsx src/pages/.well-known/assetlinks.json.tsx src/utils/server-config.ts yeet/compose.yml
 # covers: /.well-known/apple-app-site-association, /.well-known/assetlinks.json
 # expects: with its setting empty, each file answers 404 (apple-app-site-association.tsx: getServerSideProps; assetlinks.json.tsx: getServerSideProps) -> Read without settings, Read with one setting
-# expects: iOS reads the app's id and the paths it opens, as JSON without a redirect (apple-app-site-association.tsx: getServerSideProps) -> Read with both settings
+# expects: iOS reads the app's id and the paths it opens, in English and Greek, as JSON without a redirect (apple-app-site-association.tsx: getServerSideProps) -> Read with both settings
 # expects: Android reads the app's package and every signing certificate, as JSON without a redirect (assetlinks.json.tsx: getServerSideProps) -> Read with both settings
 # expects: several fingerprints are separated by commas, and spaces around a value do not matter (server-config.ts: getAppleTeamId, getAndroidFingerprints) -> Read with both settings
 
@@ -44,7 +44,7 @@ jq -e '. == {
       components: ([
         "/auth/verify/*", "/auth/forgot/change", "/trips", "/trips/*", "/messages", "/messages/*",
         "/business/bookings/*", "/business/messages", "/business/messages/*", "/profiles/*", "/yachts/*"
-      ] | map({ "/": . }))
+      ] | map(., "/el" + .) | map({ "/": . }))
     }]
   }
 }' "$EVIDENCE/apple.body" > /dev/null
