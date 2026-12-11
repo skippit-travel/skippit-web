@@ -1,5 +1,4 @@
 # Confirm an email address from the link in the confirmation email, then add (and remove) a profile photo on the page that follows signup.
-# known failure: Delete stored photo
 # touches: src/auth/with-auth.tsx src/pages/auth/verify/[token].tsx src/pages/register/photo.tsx
 # covers: /auth/verify/[token], /register/photo
 # expects: while the confirmation call runs the page reads "Verifying your email…" (verify/[token].tsx: VerifyEmailPage) -> Confirm email

@@ -7,7 +7,7 @@ export const getPageKey = (path: string, query: Query, index: number): [string, 
 const isLastPage = (page: Page<unknown>) => page.page.number >= page.page.totalPages - 1;
 
 export default function usePages<T>(path: string | null, query: Query = {}, fetch: (key: [string, Query]) => Promise<Page<T>> = fetcher) {
-  const { data, size, setSize, mutate } = useSWRInfinite<
+  const { data, setSize, mutate } = useSWRInfinite<
     Page<T>,
     Error,
     (index: number, previous: Page<T> | null) => [string, Query] | null
@@ -16,7 +16,7 @@ export default function usePages<T>(path: string | null, query: Query = {}, fetc
   return {
     items: data?.flatMap(page => page.content),
     hasMore: !!last && !isLastPage(last),
-    loadMore: () => setSize(size + 1),
+    loadMore: () => setSize((data?.length ?? 0) + 1),
     mutate,
   };
 }

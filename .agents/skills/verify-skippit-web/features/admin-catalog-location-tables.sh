@@ -18,7 +18,6 @@
 # expects: a location saved without a Nausys mapping is stored without one (locations.tsx: AdminLocationsPage) -> Location without mapping
 # expects: a location saved with no region is sent without one and refused with the save error notification (locations.tsx: AdminLocationsPage) -> Location without region
 # expects: the Nausys location column shows each location's saved mapping even when the Nausys locations answer arrives after the locations list (locations.tsx: AdminLocationsPage) -> Late Nausys answer
-# known failure: Late Nausys answer
 
 admin=verify-admin-catalog-location-tables-1@example.com
 p=verify-admin-catalog-location-tables-
@@ -93,6 +92,7 @@ pw.sh run-code "async page => { $lib
   await saveRecord(dialog);
   await page.reload();
   await search(page, '${p}country-1');
+  await rowById(page, '$country').waitFor();
   const shown = await texts(rowById(page, '$country'));
   if (shown.slice(1, 5).join() !== 'ACTIVE,${p}country-1-edited,VD,${p}country-1-EN') throw new Error('the country shows ' + shown.join('|'));
 }" > /dev/null
@@ -145,6 +145,7 @@ pw.sh run-code "async page => { $lib
   await saveRecord(dialog);
   await page.reload();
   await search(page, '${p}region-1');
+  await rowById(page, '$region').waitFor();
   const cells = await texts(rowById(page, '$region'));
   if (cells.slice(1, 5).join() !== 'ACTIVE,${p}region-1-edited,${p}region-1-EN,Greece') throw new Error('the region shows ' + cells.join('|'));
 }" > /dev/null
@@ -252,6 +253,9 @@ db.sh "select external_location_id || ' ' || source from skp_location_mapping wh
 pw.sh run-code "async page => { $lib
   $reload_holding
   await reloadHolding(page, '/api/admin/nausys/locations', '/api/admin/locations');
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').first().waitFor({ state: 'detached' });
+  await settle(page);
   await search(page, '${p}location-1');
   await rowById(page, '$location').getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor({ timeout: 10000 });
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/late-nausys-answer.png" > /dev/null

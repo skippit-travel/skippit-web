@@ -2,7 +2,6 @@
 # touches: src/components/settings/settings-list.tsx src/pages/settings/companies/index.tsx
 # covers: /settings/companies
 # expects: the delete button removes the company and keeps the other companies in the list (companies/index.tsx: onDelete; settings-list.tsx: SettingsList) -> Delete company
-# known failure: Delete company
 
 n=verify-settings-companies-delete
 stamp=$EPOCHSECONDS
@@ -31,8 +30,8 @@ pw.sh run-code "async page => {
 }" > /dev/null
 first_is_deleted() { api.sh --as "$owner" GET "/api/companies/$first" | jq -e '.status == "DELETED"'; }
 wait_for 15 first_is_deleted > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/after-delete.png" > /dev/null
 pw.sh run-code "async page => {
   await page.getByRole('link', { name: '$name_b', exact: true }).waitFor();
   await page.getByRole('link', { name: '$name_a', exact: true }).waitFor({ state: 'detached', timeout: 10000 });
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/after-delete.png" > /dev/null

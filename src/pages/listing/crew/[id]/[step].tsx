@@ -69,7 +69,7 @@ const SkipperListingPage = () => {
                 regionsOptions={commons.regions}
                 areaGroupsOptions={commons.areaGroups}
                 onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}
-                onDeleteUserPhoto={onDeleteUserPhoto(setFieldValue)}
+                onDeleteUserPhoto={onDeleteUserPhoto(values.userPhoto?.id, setFieldValue)}
                 onUpload={onUpload}
                 onDelete={onDelete}
               />
