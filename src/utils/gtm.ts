@@ -10,3 +10,11 @@ export const pageview = (url: string) => {
     page: url,
   });
 };
+
+export const getAnalyticsScript = (id: string) => `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', '${id}');
+`;
