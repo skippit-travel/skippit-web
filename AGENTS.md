@@ -30,7 +30,7 @@ corepack yarn build        # then `corepack yarn start` serves the production bu
 ```
 
 CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request
-and before every deploy. None of them needs the backend.
+and before every workflow deploy. None of them needs the backend.
 
 ## Local stack
 

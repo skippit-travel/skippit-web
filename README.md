@@ -44,8 +44,8 @@ Stop Next with Ctrl+C. Stop the backend and its services as its README describes
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs these on every pull request and before every deploy. They need no
-backend:
+CI (`.github/workflows/ci.yml`) runs these on every pull request and before every workflow deploy. They
+need no backend:
 
 ```bash
 corepack yarn lint
