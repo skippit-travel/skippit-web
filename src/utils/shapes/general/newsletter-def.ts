@@ -4,6 +4,7 @@ type NewsletterDef = {
   crewTypes: string[];
   type: string;
   insertedAt: string;
+  confirmedAt?: string;
 };
 
 export default NewsletterDef;

@@ -11,7 +11,7 @@
 # expects: a 429 answer shows "Too many attempts. Please try again later." and keeps the form (business.tsx: onSubmit, LaunchNewsletterBusinessPage) -> Too many sign-ups
 # expects: a request that gets no response shows neither an alert nor the success message (business.tsx: onSubmit) -> No response
 # expects: a valid submit posts the email and the chosen account types and stores the signup (business.tsx: onSubmit) -> Sign up
-# expects: after a successful signup a success message replaces the form (business.tsx: LaunchNewsletterBusinessPage) -> Sign up
+# expects: after a successful signup a message to check the email replaces the form (business.tsx: LaunchNewsletterBusinessPage) -> Sign up
 
 prefix=verify-home-newsletter-business-
 existing=${prefix}existing@example.com
@@ -68,8 +68,9 @@ pw.sh run-code "async page => {
   if (!shown.includes('Cook') || !shown.includes('Other') || shown.includes('Skipper')) throw new Error('the select shows ' + shown);
 }" > /dev/null
 
-step "Duplicate email" "Submit an email that is already registered; the backend answers 409, an error alert shows and the form stays."
+step "Duplicate email" "Submit an email that is already registered and confirmed; the backend answers 409, an error alert shows and the form stays."
 api.sh POST /api/newsletter "{\"email\":\"$existing\",\"crewTypes\":[\"DECKHAND\"]}" > /dev/null
+api.sh PUT "/api/newsletter?token=$(db.sh "select unsubscribe_token from skp_newsletter where email = '$existing'")" > /dev/null
 pw.sh run-code "async page => {
   $open_form
   await page.locator('button[name=crewTypes]').click();
@@ -127,7 +128,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 test "$(db.sh "select count(*) from skp_newsletter where email = '$noresponse'")" = 0
 
-step "Sign up" "Choose Cook and Other, type an email and choose Keep me updated; the signup is stored with both types and a success message replaces the form."
+step "Sign up" "Choose Cook and Other, type an email and choose Keep me updated; the signup is stored with both types and a message to check the email replaces the form."
 pw.sh run-code "async page => {
   $open_form
   await page.locator('button[name=crewTypes]').click();
@@ -142,7 +143,7 @@ pw.sh run-code "async page => {
   ]);
   if (response.status() !== 200) throw new Error('POST /api/newsletter answered ' + response.status() + ' to ' + response.request().postData());
   await page.getByRole('button', { name: 'Keep me updated' }).waitFor({ state: 'detached' });
-  await page.getByRole('status').filter({ hasText: 'Thanks for registering your interest to Skippit' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Check your email and open the link in it to confirm' }).waitFor();
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/signed-up.png" > /dev/null
 db.sh "select email, type, crew_types from skp_newsletter where email = '$signup'" | tee "$EVIDENCE/signup-row.tsv" | grep -q "$signup.*LAUNCH.*\[\"COOK\", \"OTHER\"\]"
