@@ -8,6 +8,7 @@
 # expects: a submit without an email is refused with "Please enter your email" (business.tsx: validate) -> Empty submit
 # expects: the select offers Skipper, Deckhand, Host/Hostess, Cook and Other, and several can be chosen (launch-newsletter-form-business.tsx: LaunchNewsletterFormBusiness) -> Choose account types
 # expects: an error status from the backend shows an error alert and keeps the form (business.tsx: onSubmit, LaunchNewsletterBusinessPage) -> Duplicate email
+# expects: a 429 answer shows "Too many attempts. Please try again later." and keeps the form (business.tsx: onSubmit, LaunchNewsletterBusinessPage) -> Too many sign-ups
 # expects: a request that gets no response shows neither an alert nor the success message (business.tsx: onSubmit) -> No response
 # expects: a valid submit posts the email and the chosen account types and stores the signup (business.tsx: onSubmit) -> Sign up
 # expects: after a successful signup a success message replaces the form (business.tsx: LaunchNewsletterBusinessPage) -> Sign up
@@ -89,6 +90,19 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/duplicate.png" > /dev/null
 test "$(db.sh "select count(*) from skp_newsletter where email = '$existing'")" = 1
+
+step "Too many sign-ups" "Submit while the backend answers 429; an alert says Too many attempts and the form stays."
+pw.sh run-code "async page => {
+  await page.route('**/api/newsletter', route => route.fulfill({ status: 429, contentType: 'application/json', headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '{}' }));
+  try {
+    await page.getByRole('button', { name: 'Keep me updated' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
+    await page.getByRole('button', { name: 'Keep me updated' }).waitFor();
+  } finally {
+    await page.unroute('**/api/newsletter');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/too-many.png" > /dev/null
 
 step "No response" "Submit while the request fails without any response; no alert shows, the form stays and nothing is stored."
 pw.sh run-code "async page => {

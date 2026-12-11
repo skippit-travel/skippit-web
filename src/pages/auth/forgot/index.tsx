@@ -1,9 +1,10 @@
 import { Formik, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
 import { useState } from 'react';
-import api from 'actions/api';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import withRedirectAuthenticated from 'auth/with-redirect-authenticated';
 import AuthContainer from 'components/auth/auth-container';
 import TextField from 'components/general/fields/text-field';
@@ -18,7 +19,10 @@ function ForgotPasswordPage() {
 
   const onSubmit = (values: ForgotValues) =>
     api.post(paths.authForgot, values.username, { headers: { 'Content-Type': 'text/plain' } })
-      .then(() => setSent(true), () => notifyError('auth.forgot.failed'));
+      .then(
+        () => setSent(true),
+        err => notifyError(isAxiosError(err) && err.response?.status === HttpResponseCode.TOO_MANY_REQUESTS ? 'auth.forgot.429' : 'auth.forgot.failed')
+      );
 
   return (
     <AuthContainer title={t('auth.forgot.title')} subtitle={sent ? undefined : t('auth.forgot.subtitle')}>

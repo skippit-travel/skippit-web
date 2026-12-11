@@ -21,6 +21,7 @@
 # expects: an email that already has an account shows "There is already an account with this email" and the form stays usable (use-register.ts: onSubmit) -> Show failures
 # expects: a 400 answer shows the message of its validation code (use-register.ts: onSubmit) -> Show failures
 # expects: another failed status shows the readable text of its auth.register.<status> key (use-register.ts: onSubmit) -> Show failures
+# expects: a 429 answer shows "Too many attempts. Please try again later." in an alert and keeps the form (use-register.ts: onSubmit) -> Too many attempts
 # expects: a request that gets no response shows a readable message and leaves the form usable (use-register.ts: onSubmit) -> Show failures
 # expects: choosing Facebook with an SDK answer that carries a token posts it with the traveller role to the facebook login endpoint (user.tsx: onFacebook; use-register.ts: useRegister, onFacebook, onFacebookLogin) -> Facebook sign-up
 # expects: a failing Facebook login keeps the form and signs no one in (use-register.ts: onFacebookLogin) -> Facebook sign-up
@@ -76,6 +77,21 @@ pw.sh run-code "async page => {
   if (!page.url().includes('/auth/register/user')) throw new Error('left the form: ' + page.url());
 }" > /dev/null
 test "$(db.sh "select count(*) from skp_user where email = '$unfinished'")" = 0
+
+step "Too many attempts" "Fill every field, tick the terms and choose Create account while the backend answers 429; an alert says Too many attempts and the form stays."
+pw.sh run-code "async page => {
+  await page.route('**/authentication/register', route => route.fulfill({ status: 429, contentType: 'application/json', headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '{}' }));
+  try {
+    $(fill_form "$user" Pia Lee "$password" "$password")
+    await page.getByRole('checkbox').check();
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
+    await page.locator('button:enabled', { hasText: 'Create account' }).waitFor();
+  } finally {
+    await page.unroute('**/authentication/register');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/too-many-attempts.png" > /dev/null
 
 step "Register" "Fill every field, tick the terms and choose Create account; the button is disabled while the request runs, the pending traveller account is stored, the verification email is sent and the photo step opens with the return path."
 pw.sh run-code "async page => {
