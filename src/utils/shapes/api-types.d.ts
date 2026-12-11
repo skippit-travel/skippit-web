@@ -275,6 +275,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/bookings/{bookingId}/nausys-booking": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    bookingId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/countries": {
         parameters: {
             query?: never;
@@ -5403,6 +5438,7 @@ export interface components {
         };
         AdminBookingResponse: {
             bookStatus?: components["schemas"]["BookStatus"];
+            booksAtNausys?: boolean;
             cardAuthorized?: boolean;
             charterCompany?: components["schemas"]["CharterCompanyResponse"];
             customerEmail?: string;
@@ -5415,6 +5451,7 @@ export interface components {
             id?: number;
             marina?: string;
             message?: string;
+            nausysReservation?: components["schemas"]["NausysReservationResponse"];
             paymentStatus?: components["schemas"]["PaymentStatus"];
             productName?: string;
             /** Format: int32 */
@@ -6054,6 +6091,8 @@ export interface components {
             /** Format: date-time */
             commons?: string;
             /** Format: date-time */
+            reservations?: string;
+            /** Format: date-time */
             yachts?: string;
         };
         LaunchNewsletterDto: {
@@ -6105,6 +6144,12 @@ export interface components {
             /** Format: int64 */
             senderId: number;
             status: components["schemas"]["MessageStatus"];
+        };
+        NausysReservationResponse: {
+            /** Format: int64 */
+            id?: number;
+            optionTill?: string;
+            status?: string;
         };
         NausysSyncResponse: {
             /** Format: int64 */
@@ -6842,6 +6887,7 @@ export type LocationTeaserResponse = components['schemas']['LocationTeaserRespon
 export type MessageResponse = components['schemas']['MessageResponse'];
 export type MessageStatus = components['schemas']['MessageStatus'];
 export type MessageTeaserResponse = components['schemas']['MessageTeaserResponse'];
+export type NausysReservationResponse = components['schemas']['NausysReservationResponse'];
 export type NausysSyncResponse = components['schemas']['NausysSyncResponse'];
 export type NewsletterResponse = components['schemas']['NewsletterResponse'];
 export type NewsletterType = components['schemas']['NewsletterType'];

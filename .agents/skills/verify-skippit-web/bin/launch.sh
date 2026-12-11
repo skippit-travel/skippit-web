@@ -39,6 +39,8 @@ if [[ -d $worktree ]]; then
   echo "launch: backend at $(git -C "$worktree" rev-parse --short HEAD) of $(recorded backend-ref)"
 fi
 
+export SKIPPIT_NAUSYS_BOOKINGS_ENABLED=true # off in production: here the yachts are booked at the backend's fake Nausys
+
 app=()
 [[ $VERIFY_APP == build ]] && app=(--app)
 echo "$VERIFY_RUN_ID" > "$RUN/web-stack"

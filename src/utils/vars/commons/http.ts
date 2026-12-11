@@ -6,6 +6,7 @@ export enum HttpResponseCode {
   NOT_FOUND = 404,
   NOT_ACCEPTABLE = 406,
   CONFLICT = 409,
+  FAILED_DEPENDENCY = 424,
   TOO_MANY_REQUESTS = 429,
 }
 
