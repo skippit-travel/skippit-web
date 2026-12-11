@@ -23,6 +23,19 @@ marked_pids() {
   done
   return 0
 }
+# The skippit-backend clone next to this repo's main clone, the one local-stack/stack starts by itself. Other sessions
+# share it: the run adds and removes its own worktree there, and never touches its branch or files.
+backend_clone() {
+  local main folder url
+  main=$(dirname "$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir)")
+  for folder in "$(dirname "$main")"/*/; do
+    [[ -d $folder/.git ]] || continue
+    url=$(git -C "$folder" remote get-url origin 2> /dev/null) || continue
+    [[ ${url%.git} == *[/:]skippit-travel/skippit-backend ]] && { echo "${folder%/}"; return; }
+  done
+  echo "launch: no clone of skippit-travel/skippit-backend next to $main" >&2
+  return 1
+}
 project_resources() {
   local kind
   for kind in container volume network; do

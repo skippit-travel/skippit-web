@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # launch.sh: start or reuse the run's environment: a named local stack of this checkout (local-stack/stack up --stubs),
 # which starts the backend's own named stack (Spring, PostgreSQL, MinIO, Mailpit and the fakes of Nausys, Braintree,
-# Google, Facebook and X) from the skippit-backend clone next to this repo. With VERIFY_APP=build the frontend runs as the
+# Google, Facebook and X) from the skippit-backend clone next to this repo, or with VERIFY_BACKEND_REF=<branch> at the
+# run's first call from a detached worktree of origin/<branch> in .cache/backend/<run id>. With VERIFY_APP=build the frontend runs as the
 # stack's production container (--app); with VERIFY_APP=dev it runs as `next dev` on the host, with the stack's values.
 # A second call runs `stack up` again: Docker rebuilds and recreates only the images whose files changed (frontend
 # source, or the backend clone's source), and with VERIFY_APP=dev a running next dev is kept (it reloads by itself).
@@ -17,11 +18,32 @@ if [[ $VERIFY_APP == dev ]]; then
     { tail -n 20 "$LOGS/yarn-install.log" >&2; exit 1; }
 fi
 
+worktree=$VERIFY_SKILL/.cache/backend/$VERIFY_RUN_ID
+ref=${VERIFY_BACKEND_REF:-}
+if [[ -n $ref ]]; then
+  if [[ ( -f $RUN/web-stack || -d $worktree ) && $(recorded backend-ref) != "$ref" ]]; then
+    echo "launch: run $VERIFY_RUN_ID already uses another backend; run 'verify down', then 'verify up' with VERIFY_BACKEND_REF=$ref" >&2
+    exit 1
+  fi
+  if [[ ! -d $worktree ]]; then
+    clone=$(backend_clone)
+    git -C "$clone" fetch -q --no-write-fetch-head origin "$ref"
+    rm -rf "$VERIFY_SKILL/.cache/passed" # those features passed on another backend
+    echo "$ref" > "$RUN/backend-ref"
+    git -C "$clone" worktree add -q --detach "$worktree" "origin/$ref"
+  fi
+fi
+use=()
+if [[ -d $worktree ]]; then
+  use=(--use "backend=$worktree")
+  echo "launch: backend at $(git -C "$worktree" rev-parse --short HEAD) of $(recorded backend-ref)"
+fi
+
 app=()
 [[ $VERIFY_APP == build ]] && app=(--app)
 echo "$VERIFY_RUN_ID" > "$RUN/web-stack"
-echo "launch: local-stack/stack up ${app[*]} --stubs --name $VERIFY_RUN_ID"
-timeout -k 30 1800 "$STACK" up "${app[@]}" --stubs --name "$VERIFY_RUN_ID" >> "$LOGS/stack-up.log" 2>&1 || # slow: a first start builds the frontend and backend images
+echo "launch: local-stack/stack up ${app[*]} ${use[*]} --stubs --name $VERIFY_RUN_ID"
+timeout -k 30 1800 "$STACK" up "${app[@]}" "${use[@]}" --stubs --name "$VERIFY_RUN_ID" >> "$LOGS/stack-up.log" 2>&1 || # slow: a first start builds the frontend and backend images
   { tail -n 30 "$LOGS/stack-up.log" >&2; exit 1; }
 status=$("$STACK" status --name "$VERIFY_RUN_ID")
 dependency=$(sed -n 's/^Dependency backend: //p' <<< "$status")
