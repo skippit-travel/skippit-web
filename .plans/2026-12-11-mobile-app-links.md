@@ -2,7 +2,7 @@
 
 ## Goal
 
-A link to `https://skippit.gr`, in an email or on the web, opens the Skippit mobile app on a phone
+A link to the website, in an email or on the web, opens the Skippit mobile app on a phone
 that has it. iOS calls these universal links and Android calls them app links. Both work only when
 the website proves that it owns the app, through a file under `/.well-known/`.
 

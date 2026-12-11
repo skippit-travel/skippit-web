@@ -17,7 +17,7 @@ cleanup() { docker rm -fv "$probe" > /dev/null 2>&1 || true; }
 read_file() { curl -sS --max-time 30 -o "$EVIDENCE/$1.body" -D "$EVIDENCE/$1.headers" -w '%{http_code}' "$2"; }
 start_site() {
   cleanup
-  docker run -d --name "$probe" --memory 256m -p 127.0.0.1::3000 -e HOSTNAME=0.0.0.0 \
+  docker run -d --name "$probe" --label "VERIFY_SKIPPIT_WEB_RUN=$VERIFY_RUN_ID" --memory 256m -p 127.0.0.1::3000 -e HOSTNAME=0.0.0.0 \
     -e SKIPPIT_APPLE_TEAM_ID="$1" -e SKIPPIT_ANDROID_CERT_SHA256="$2" "$image" > /dev/null
   site=http://$(docker port "$probe" 3000)
   wait_for 30 curl -fsS -o /dev/null "$site/robots.txt"
