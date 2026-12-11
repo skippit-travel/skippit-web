@@ -2,7 +2,7 @@
 # touches: src/components/layout/cms/aside-cms.tsx src/components/layout/cms/layout-cms.tsx src/hooks/cms/use-nausys-delete-availabilities.ts src/hooks/cms/use-nausys-sync.ts src/pages/admin/index.tsx
 # covers: /admin
 # shares: nausys: the Nausys sync log and the availability dates of the Nausys yacht
-# expects: the dashboard shows a card per sync with its title, Sync now buttons and the Delete availabilities button (index.tsx: CmsDashboard, SyncCard) -> Open dashboard
+# expects: the dashboard loads `lastSync` and shows a card per sync with its title, Sync now buttons and the Delete availabilities button (index.tsx: CmsDashboard, SyncCard) -> Open dashboard
 # expects: the last sync times show as "Last synced: dd/MM/yyyy h:mm am or pm" (use-nausys-sync.ts: useNausysSync, handleSynced) -> Open dashboard
 # expects: a sync that never ran shows "Last synced: never" (use-nausys-sync.ts: handleSynced) -> Never synced
 # expects: the admin layout shows the header, the title, the footer and the Admin navigation with a link to every admin page (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Open dashboard

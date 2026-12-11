@@ -30,6 +30,7 @@ const NausysStatus = ({ booking: { bookStatus, nausysReservation } }: { booking:
   if (isStranded({ bookStatus, nausysReservation })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.nausys.stranded', { id })}</span>;
   if (status === RESERVATION) return <span className="text-sm text-muted">{t('admin.bookings.nausys.reservation', { id })}</span>;
   if (status === OPTION) return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.nausys.option', { id, until: optionTill })}</span>;
+  if (bookStatus === BookingStatus.APPROVED) return <span className="text-sm text-danger">{t('admin.bookings.nausys.none')}</span>;
   return null;
 };
 
@@ -37,11 +38,11 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
   const { t } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
-  const canBookAtNausys = ({ bookStatus, booksAtNausys, nausysReservation }: AdminBookingDef) =>
-    bookStatus === BookingStatus.APPROVED && booksAtNausys && !!nausysReservation && nausysReservation.status !== RESERVATION;
-  const isPaidWithoutYacht = (booking: AdminBookingDef) => canBookAtNausys(booking) && booking.paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
-  const needsYachtFixed = (booking: AdminBookingDef) => !isOver(booking) && (isPaidWithoutYacht(booking) || isStranded(booking));
+  const isPaid = ({ bookStatus, paymentStatus }: AdminBookingDef) => bookStatus === BookingStatus.APPROVED && paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
+  const canBookAtNausys = (booking: AdminBookingDef) =>
+    isPaid(booking) && !isOver(booking) && booking.booksAtNausys && !!booking.nausysReservation && booking.nausysReservation.status !== RESERVATION;
+  const needsYachtFixed = (booking: AdminBookingDef) => canBookAtNausys(booking) || (!isOver(booking) && isStranded(booking));
   const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsYachtFixed(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
