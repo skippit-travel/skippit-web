@@ -1,5 +1,6 @@
 import { ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
+import useCountries from 'hooks/settings/use-countries';
 import Status from 'utils/vars/commons/status';
 import FactList from 'components/general/fact-list';
 import { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
@@ -25,6 +26,7 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
   const { t } = useI18n();
+  const { countryName } = useCountries();
   const [isRejecting, setIsRejecting] = useState(false);
   const { company } = skipper;
 
@@ -96,7 +98,7 @@ const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
             facts={[
               { label: t('AdminSkipperListing.companyRegisteredName'), value: company?.registeredName },
               { label: t('AdminSkipperListing.companyBrandName'), value: company?.brandName },
-              { label: t('AdminSkipperListing.companyCountry'), value: company?.country?.name && t(company.country.name) },
+              { label: t('AdminSkipperListing.companyCountry'), value: countryName(company?.country?.id) },
               { label: t('AdminSkipperListing.companyState'), value: company?.state },
               { label: t('AdminSkipperListing.companyCity'), value: company?.city },
               { label: t('AdminSkipperListing.companyZip'), value: company?.zip },

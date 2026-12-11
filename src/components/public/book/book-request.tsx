@@ -9,7 +9,6 @@ import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
@@ -38,7 +37,7 @@ type Props = {
 };
 
 const BookRequest = ({ productType, overview }: Props) => {
-  const { t, formatDate } = useI18n();
+  const { t, formatCurrency, formatDate } = useI18n();
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;

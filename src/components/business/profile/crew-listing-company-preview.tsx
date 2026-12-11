@@ -2,15 +2,17 @@ import Link from 'next/link';
 import { ExternalLink } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
+import useCountries from 'hooks/settings/use-countries';
 import CompanyDef from 'utils/shapes/general/company-def';
 import FactList from 'components/general/fact-list';
 
 const CrewListingCompanyPreview = ({ company }: { company: CompanyDef }) => {
   const { t } = useI18n();
+  const { countryName } = useCountries();
   const facts = [
     { label: t('CrewListingCompanyPreview.registeredName'), value: company.registeredName },
     { label: t('CrewListingCompanyPreview.brandName'), value: company.brandName },
-    { label: t('CrewListingCompanyPreview.country'), value: company.country.name && t(company.country.name) },
+    { label: t('CrewListingCompanyPreview.country'), value: countryName(company.country.id) },
     { label: t('CrewListingCompanyPreview.city'), value: company.city },
     { label: t('CrewListingCompanyPreview.state'), value: company.state },
     { label: t('CrewListingCompanyPreview.zip'), value: company.zip },

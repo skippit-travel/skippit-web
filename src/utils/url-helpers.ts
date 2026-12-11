@@ -1,4 +1,10 @@
+import type { Language } from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
+
+export function localizedPath(path: string, language: Language) {
+  if (language === 'en') return path;
+  return path === ROUTES.HOME ? `/${language}` : `/${language}${path}`;
+}
 
 export function toSearchParams(params: Record<string, unknown>) {
   const searchParams = new URLSearchParams();

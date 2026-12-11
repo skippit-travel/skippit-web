@@ -4,13 +4,13 @@ import ROUTES from 'utils/vars/routes';
 import { paths } from 'actions/paths';
 import { getSiteUrl } from 'utils/server-config';
 import { fetchPublic } from 'actions/server-render';
-import { getSkipperHref, getYachtHref } from 'utils/url-helpers';
+import { getSkipperHref, getYachtHref, localizedPath } from 'utils/url-helpers';
 
 type PublicListings = Api.SitemapResponse;
 
 const localizedUrls = (siteUrl: string, path: string) => {
   const english = `${siteUrl}${path}`;
-  const greek = `${siteUrl}/el${path === ROUTES.HOME ? '' : path}`;
+  const greek = `${siteUrl}${localizedPath(path, 'el')}`;
   const alternates = [['en', english], ['el', greek], ['x-default', english]]
     .map(([language, url]) => `<xhtml:link rel="alternate" hreflang="${language}" href="${url}"/>`)
     .join('');

@@ -3,6 +3,7 @@
 # covers: src/components/layout/language-switcher.tsx onSwitch
 # shares: social-stub: the one Google, Facebook and X stub profile every social sign-in and link uses
 # expects: the English page links to the same page in Greek, and the Greek one back to English (language-switcher.tsx: LanguageSwitcher) -> Switch language
+# expects: switching language loads the page anew, so maps, the payment form and fetched data never keep the old language (language-switcher.tsx: onSwitch) -> Switch language
 # expects: a Greek page has Greek text, a Greek title, Greek letters in the Greek fonts, and lang="el" (use-i18n.ts: getI18n; _app.tsx: App) -> Switch language
 # expects: the chosen language is remembered for the next visit to the home page (language-switcher.tsx: onSwitch) -> Remember language
 # expects: a first visit with a Greek browser opens the Greek home page, any other browser the English one, and other pages never redirect (next.config.js: nextConfig) -> First visit
@@ -31,14 +32,17 @@ has() {
   sed 's/<script id="__NEXT_DATA__".*//' "$EVIDENCE/$1.html" | grep -qF -- "$2" || { echo "$1.html does not hold: $2" >&2; return 1; }
 }
 saved_language() { db.sh "select coalesce(locale, '-') from skp_user where email = '$1'"; }
+has_google_language() { test "$(db.sh "select coalesce(locale, '-') from skp_user where google_id is not null order by last_login desc limit 1")" = "$1"; }
 has_language() { test "$(saved_language "$1")" = "$2"; }
 
-step "Switch language" "Choose Ελληνικά in the footer of the skipper search; the same page opens in Greek. English goes back."
+step "Switch language" "Choose Ελληνικά in the footer of the skipper search; the same page loads anew in Greek. English goes back."
 pw.sh open "$WEB/search?guests=3" > /dev/null
 pw.sh run-code "async page => {
+  await page.evaluate(() => { window.keptByPage = true; });
   await page.getByRole('contentinfo').getByRole('link', { name: 'Ελληνικά' }).click();
   await page.waitForURL('$WEB/el/search?guests=3');
   await page.waitForFunction(() => document.documentElement.lang === 'el' && document.title === 'Βρείτε σκίπερ στην Ελλάδα | Skippit');
+  if (await page.evaluate(() => window.keptByPage)) throw new Error('the page did not load anew');
   await page.getByRole('contentinfo').getByRole('link', { name: 'English' }).click();
   await page.waitForURL('$WEB/search?guests=3');
   await page.waitForFunction(() => document.documentElement.lang === 'en' && document.title === 'Find a skipper in Greece | Skippit');
@@ -170,6 +174,7 @@ pw.sh run-code "async page => {
 wait_for 10 has_language "$user" en
 
 step "Google login in Greek" "Choose Google on the Greek login page; after Google's stub sends the browser back, the account is on the Greek site and its emails are in Greek."
+db.sh "update skp_user set locale = null where google_id is not null" > /dev/null
 pw.sh run-code "async page => {
   await page.context().clearCookies();
   await page.goto('$WEB/el/auth/login?redirect=/legal/terms');
@@ -178,4 +183,5 @@ pw.sh run-code "async page => {
   await page.waitForURL(/[/]el[/](legal[/]terms|register[/]photo)/);
   await page.getByRole('button', { name: 'Άνοιγμα μενού λογαριασμού' }).waitFor();
 }" > /dev/null
+wait_for 10 has_google_language el
 pw.sh screenshot --filename="$EVIDENCE/google-greek.png" > /dev/null

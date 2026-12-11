@@ -23,6 +23,7 @@ function createI18n(locale: Language, phrases: Record<string, string>, numberLoc
 type I18n = ReturnType<typeof createI18n>;
 export type Translate = I18n['t'];
 export type FormatDate = I18n['formatDate'];
+export type FormatCurrency = I18n['formatCurrency'];
 
 const languages = {
   en: createI18n('en', english, 'en-US', enUS),

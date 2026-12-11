@@ -4,7 +4,6 @@ import { paths } from 'actions/paths';
 import usePages from 'hooks/use-pages';
 import type { YachtDef } from 'utils/shapes/product/yacht-shape';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import Avatar from 'components/general/avatar';
 import ProductSection from 'components/public/product/product-section';
@@ -21,8 +20,8 @@ const rowClass =
   'flex cursor-pointer items-center gap-4 rounded-control border border-line p-4 text-[15px] has-checked:border-ink has-focus-visible:ring-3 has-focus-visible:ring-focus/20';
 
 const SkipperPicker = ({ yachtId, from, to, selected, onSelect }: Props) => {
-  const { t } = useI18n();
-  const { data: yacht } = useSWR<YachtDef>(paths.productYacht(yachtId));
+  const { t, locale, formatCurrency } = useI18n();
+  const { data: yacht } = useSWR<YachtDef>([paths.productYacht(yachtId), { locale }]);
   const marina = yacht?.location;
   const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(
     marina?.code ? paths.searchCrew : null,

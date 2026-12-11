@@ -1,9 +1,9 @@
 import useSWR, { mutate } from 'swr';
-import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
+import useCountries from 'hooks/settings/use-countries';
 import useUploadCompanyLogo from 'hooks/file/use-upload-company-logo';
 import { useNotification } from 'components/general/notification';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
@@ -12,11 +12,9 @@ import type CompanyDef from 'utils/shapes/general/company-def';
 import type * as Api from 'utils/shapes/api-types';
 
 export default function useCompanyForm(id?: string) {
-  const { t, locale } = useI18n();
   const router = useRouter();
-  const { data: countryData = [] } = useSWR<Api.CountryResponse[]>([paths.commonsCountries, { locale }]);
+  const { countries } = useCountries();
   const { data: companyData } = useSWR<Api.CompanyDetailsResponse>(id ? paths.company(id) : null);
-  const countries = countryData.map(country => ({ value: country.id, label: t(country.name) }));
   const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
   const { notifyError } = useNotification();
@@ -34,7 +32,7 @@ export default function useCompanyForm(id?: string) {
   };
 
   return {
-    countries,
+    countries: countries.map(country => ({ value: country.id, label: country.name })),
     company,
     onSubmit,
     onUploadLogo,
