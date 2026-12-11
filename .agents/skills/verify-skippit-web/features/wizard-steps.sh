@@ -8,6 +8,7 @@
 # expects: the display name preview shows the first name and the initial of the last name, and disappears when both are empty (crew-listing-personal-details.tsx: CrewListingPersonalDetails) -> Names and display name
 # expects: a cleared required name shows its message when the field is left ([step].tsx: SkipperListingPage) -> Names and display name
 # expects: the date of birth picker offers nobody younger than 18 (crew-listing-personal-details.tsx: CrewListingPersonalDetails) -> Date of birth limit
+# expects: a click reaches the date of birth picker's month and year dropdowns, and choosing in them moves the calendar (date-picker-input.tsx: DatePickerInput) -> Date of birth dropdowns
 # expects: Next saves the draft with its step and opens the next step ([step].tsx: draftSave, [step].tsx: onDraftSave, use-crew-listing.ts: draftSave, use-listing.ts: onDraftSave, listing-buttons.tsx: ListingButtons) -> Next with missing fields
 # expects: a save reports the step's missing fields, and the nav marks that visited step with an error (use-crew-listing.ts: draftSave, listing-nav.tsx: ListingNav) -> Next with missing fields
 # expects: a business account's save does not refresh its token (use-listing.ts: onDraftSave) -> Next with missing fields
@@ -104,6 +105,24 @@ pw.sh run-code "async page => {
   if (!await page.getByRole('button', { name: 'Go to the Next Month' }).isDisabled()) throw new Error('the picker offers months after the 18 year limit');
   const years = await page.getByRole('combobox', { name: 'Choose the Year' }).locator('option').allTextContents();
   if (years[years.length - 1] !== '$maxyear') throw new Error('the last year is ' + years[years.length - 1] + ', not $maxyear');
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+}" > /dev/null
+
+step "Date of birth dropdowns" "Open the date of birth picker, click the year and month dropdowns and choose 1985 and May; the calendar shows May 1985, and its previous and next buttons still move it."
+pw.sh run-code "async page => {
+  await page.getByText('Select your date of birth').click();
+  for (const [name, option] of [['Choose the Year', '1985'], ['Choose the Month', 'May']]) {
+    const dropdown = page.getByRole('combobox', { name });
+    await dropdown.click({ trial: true });
+    await dropdown.selectOption(option);
+  }
+  await page.getByRole('grid', { name: 'May 1985' }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/date-of-birth-dropdowns.png' });
+  await page.getByRole('button', { name: 'Go to the Previous Month' }).click();
+  await page.getByRole('grid', { name: 'April 1985' }).waitFor();
+  await page.getByRole('button', { name: 'Go to the Next Month' }).click();
+  await page.getByRole('grid', { name: 'May 1985' }).waitFor();
   await page.keyboard.press('Escape');
   await page.getByRole('dialog').waitFor({ state: 'detached' });
 }" > /dev/null
