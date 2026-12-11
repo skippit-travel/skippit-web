@@ -25,22 +25,27 @@ const PaymentSuccessPage = () => {
       </LayoutDefault>
     );
   }
-  const texts = booking.bookStatus === BookingStatus.APPROVED ? 'BookSuccess.confirmed' : 'BookSuccess';
+  const { companion } = booking;
+  const isUndecidedTrip = companion?.endsWithThisBooking;
+  const texts = booking.bookStatus === BookingStatus.APPROVED && !isUndecidedTrip ? 'BookSuccess.confirmed' : 'BookSuccess';
+  const description = isUndecidedTrip ? 'BookSuccess.trip.description' : `${texts}.description`;
   return (
     <LayoutDefault>
       <div className="mx-auto flex w-full max-w-md flex-col items-center py-10 text-center">
         <CircleCheck className="size-16 text-primary" strokeWidth={1.5} aria-hidden />
         <h1 className="m-0 mt-6 font-display text-4xl font-semibold tracking-tight text-ink">{t(`${texts}.title`)}</h1>
-        <p className="m-0 mt-3 text-[15px] text-muted">{t(`${texts}.description`)}</p>
+        <p className="m-0 mt-3 text-[15px] text-muted">{t(description)}</p>
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">
           <div className="flex justify-between gap-4 py-1">
             <dt className="text-muted">{t('BookSuccess.booking')}</dt>
-            <dd className="m-0 font-semibold text-ink">#{booking.id}</dd>
+            <dd className="m-0 font-semibold text-ink">{isUndecidedTrip ? `#${booking.id}, #${companion.id}` : `#${booking.id}`}</dd>
           </div>
-          <div className="flex justify-between gap-4 py-1">
-            <dt className="text-muted">{t('BookSuccess.amount')}</dt>
-            <dd className="m-0 font-semibold text-ink">{formatCurrency(booking.offer.total / 100)}</dd>
-          </div>
+          {!isUndecidedTrip && (
+            <div className="flex justify-between gap-4 py-1">
+              <dt className="text-muted">{t('BookSuccess.amount')}</dt>
+              <dd className="m-0 font-semibold text-ink">{formatCurrency(booking.offer.total / 100)}</dd>
+            </div>
+          )}
         </dl>
         <Link
           href={`${ROUTES.TRIPS}/${booking.id}`}

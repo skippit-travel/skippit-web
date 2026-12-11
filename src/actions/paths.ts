@@ -92,6 +92,7 @@ export const paths = {
 
   bookings: '/api/bookings',
   booking: (id: Id) => `/api/bookings/${id}`,
+  trips: '/api/bookings/trips',
   bookingsOverview: '/api/bookings/overview',
   bookingMeInfo: (id: Id) => `/api/bookings/${id}/me-info`,
   bookingApprove: (id: Id) => `/api/bookings/${id}/approve`,

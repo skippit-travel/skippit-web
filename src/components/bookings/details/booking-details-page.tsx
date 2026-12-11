@@ -1,9 +1,13 @@
 import useSWR from 'swr';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import useI18n from 'i18n/use-i18n';
+import { parseDateOnly } from 'utils/date';
 import { useIdToken } from 'auth/auth-store';
 import useCancelBooking from 'hooks/booking/use-cancel-booking';
 import ROUTES from 'utils/vars/routes';
+import BookingStatus from 'utils/vars/bookings/booking-status';
+import PaymentStatus from 'utils/vars/bookings/payment-status';
 import type BookingDef from 'utils/shapes/booking-def';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 import BookingBadges from 'components/bookings/booking-badges';
@@ -12,6 +16,13 @@ import OverviewOffer from 'components/public/book/overview/overview-offer';
 import BookingDetailsContent from 'components/bookings/details/booking-details-content';
 
 type Props = { path: (id: string) => string };
+
+const canPay = ({ bookStatus, paymentStatus, companion, from }: BookingDef) =>
+  bookStatus === BookingStatus.APPROVED
+  && paymentStatus === PaymentStatus.PAYMENT_PENDING
+  && !!companion
+  && !companion.endsWithThisBooking
+  && parseDateOnly(from) > new Date();
 
 const BookingDetailsPage = ({ path }: Props) => {
   const { t } = useI18n();
@@ -40,6 +51,14 @@ const BookingDetailsPage = ({ path }: Props) => {
         <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />
         <aside className="max-lg:order-first lg:sticky lg:top-6">
           <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
+          {me === booking.user.id && canPay(booking) && (
+            <Link
+              href={{ pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: booking.id } }}
+              className="mt-4 inline-flex h-11 w-full items-center justify-center rounded-control bg-primary text-[15px] font-semibold text-white no-underline hover:bg-primary-hover"
+            >
+              {t('BankPage.pay')}
+            </Link>
+          )}
           {me === booking.user.id && booking.customerCanCancel && (
             <button
               type="button"

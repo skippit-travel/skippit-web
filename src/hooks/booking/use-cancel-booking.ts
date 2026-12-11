@@ -7,7 +7,8 @@ import { trackLoading } from 'components/general/loading/loading-store';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 import { useNotification } from 'components/general/notification';
 
-function confirmMessage(t: Translate, { cancellationRefund, offer }: BookingDef) {
+function confirmMessage(t: Translate, { cancellationRefund, offer, companion }: BookingDef) {
+  if (companion?.endsWithThisBooking) return t('CancelBooking.confirm.trip');
   if (cancellationRefund === undefined) return t('CancelBooking.confirm');
   if (cancellationRefund === 0) return t('CancelBooking.confirm.noRefund');
   return t('CancelBooking.confirm.refund', { refund: formatCurrency(cancellationRefund / 100), total: formatCurrency(offer.total / 100) });
