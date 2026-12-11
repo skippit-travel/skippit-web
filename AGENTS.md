@@ -146,6 +146,8 @@ each module from its own path.
 - `backend-client.ts` refuses absolute URLs, so the bearer token never reaches another host. It
   also adds `X-Skippit-Request: 1` to non-GET `/authentication` requests, which the backend
   requires.
+- The content security policy (`src/utils/content-security-policy.ts`) blocks any host it does not list. Add a new outside
+  service there. Inline `<script>`s need the request's nonce, so they go in `src/pages/_document.tsx`.
 - Remote images must match `images.remotePatterns` in `next.config.js`, which is fixed at build
   time. A new media host needs a rebuild.
 - The development rewrites to the stack's backend (or `localhost:8080` without a stack) exist only in `next dev`. Production builds have
