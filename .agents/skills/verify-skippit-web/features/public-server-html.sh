@@ -1,5 +1,5 @@
 # Read the public pages as a search engine does: their content, titles and descriptions in the HTML, the sitemap and robots.txt.
-# touches: src/actions/server-render.ts src/utils/server-config.ts src/components/layout/page-meta.tsx src/pages/sitemap.xml.tsx src/pages/robots.txt.tsx src/pages/index.tsx src/pages/search/index.tsx src/pages/search/yachts.tsx src/pages/profiles/[id].tsx src/pages/yachts/[id].tsx src/hooks/search/use-search-results.ts src/utils/meta.ts src/actions/swr-config.ts
+# touches: src/actions/server-render.ts src/utils/server-config.ts src/components/layout/layout-default.tsx src/pages/sitemap.xml.tsx src/pages/robots.txt.tsx src/pages/index.tsx src/pages/search/index.tsx src/pages/search/yachts.tsx src/pages/profiles/[id].tsx src/pages/yachts/[id].tsx src/hooks/search/use-search-results.ts src/utils/meta.ts src/actions/swr-config.ts
 # covers: /sitemap.xml, /robots.txt
 # expects: the home page's HTML holds the departure marinas, a title and a description (index.tsx: Home) -> Read home
 # expects: the skipper search's HTML holds the skippers free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches

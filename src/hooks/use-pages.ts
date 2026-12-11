@@ -1,5 +1,6 @@
 import useSWRInfinite from 'swr/infinite';
 import { Page, Query, fetcher } from 'actions/api';
+import { trackLoading } from 'components/general/loading/loading-store';
 
 export const getPageKey = (path: string, query: Query, index: number): [string, Query] => [path, { ...query, page: index }];
 
@@ -15,7 +16,7 @@ export default function usePages<T>(path: string | null, query: Query = {}, fetc
   return {
     items: data?.flatMap(page => page.content),
     hasMore: !!last && !isLastPage(last),
-    loadMore: () => setSize(size + 1),
+    loadMore: () => trackLoading(setSize(size + 1)),
     mutate,
   };
 }
