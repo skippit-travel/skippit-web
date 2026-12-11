@@ -6,7 +6,7 @@ import type * as Api from 'utils/shapes/api-types';
 const Review = ({ review }: { review: Api.ReviewResponse }) => {
   const { t } = useI18n();
   const { firstName, lastName } = review.user;
-  const name = [firstName, lastName && `${lastName[0]}.`].filter(Boolean).join(' ') || t('Review.anonymous');
+  const name = [firstName, lastName].filter(Boolean).join(' ') || t('Review.anonymous');
   return (
     <article className="flex flex-col gap-2">
       <StarRating rating={review.rating} />

@@ -73,7 +73,7 @@ db.sh "update skp_booking set payment_status = 'PAYMENT_PENDING' where id = $id"
 pw.sh run-code "async page => {
   await page.getByRole('textbox', { name: 'Your review' }).fill('too late');
   await page.getByRole('button', { name: 'Post review' }).click();
-  await page.getByText('Your review could not be posted. Please try again.').waitFor();
+  await page.getByText('Your review could not be posted.').waitFor();
   await page.getByRole('button', { name: 'Post review' }).waitFor({ state: 'detached' });
 }" > /dev/null
 test "$(db.sh "select count(*) from skp_review where booking_fk = $id")" = 0

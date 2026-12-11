@@ -966,7 +966,7 @@ export default {
   'ReviewForm.description.required': 'Write a few words about your trip',
   'ReviewForm.submit': 'Post review',
   'ReviewForm.public': 'Your review appears on the skipper’s profile with your first name and the first letter of your last name.',
-  'ReviewForm.failed': 'Your review could not be posted. Please try again.',
+  'ReviewForm.failed': 'Your review could not be posted.',
   'RatingField.stars': '%{smart_count} star |||| %{smart_count} stars',
   'StarRating.label': '%{rating} out of 5 stars',
   'Review.anonymous': 'Skippit customer',

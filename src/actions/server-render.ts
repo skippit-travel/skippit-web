@@ -9,7 +9,7 @@ import { isMissing } from 'utils/vars/commons/http';
 
 const TIMEOUT_MS = 3000;
 
-type PublicData = { key: ApiKey; paged?: boolean };
+type PublicData = { key: ApiKey; paged?: boolean; optional?: boolean };
 
 class BackendError extends Error {
   constructor(readonly status: number) {
@@ -31,10 +31,15 @@ export function serverRender(getData: (query: ParsedUrlQuery) => PublicData[], {
     if (typeof window !== 'undefined') return { fallback };
     try {
       await Promise.all(
-        getData(query).map(async ({ key, paged }) => {
-          const data = await fetchPublic(key);
-          if (paged) fallback[serializePages(() => key)] = [data];
-          else fallback[unstable_serialize(key)] = data;
+        getData(query).map(async ({ key, paged, optional }) => {
+          try {
+            const data = await fetchPublic(key);
+            if (paged) fallback[serializePages(() => key)] = [data];
+            else fallback[unstable_serialize(key)] = data;
+          } catch (error) {
+            if (!optional) throw error;
+            console.error(`Server render skipped optional data of ${asPath}:`, error);
+          }
         })
       );
       return { fallback };

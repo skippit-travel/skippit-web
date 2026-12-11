@@ -65,6 +65,6 @@ const SkipperPage = () => {
   );
 };
 
-SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }, { key: [paths.reviews, { crew: String(id) }] }], { required: true });
+SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }, { key: [paths.reviews, { crew: String(id) }], optional: true }], { required: true });
 
 export default SkipperPage;
