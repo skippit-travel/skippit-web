@@ -188,7 +188,7 @@ pw.sh run-code "async page => {
   await page.evaluate(() => window.next.router.push('/messages/$cid'));
   const socket = await opened;
   const url = socket.url().replace(/^ws/, 'http');
-  if (!url.startsWith('$API/chat/')) throw new Error('the chat socket went to ' + url + ', not $API/chat/');
+  if (!url.startsWith('$PAGE_API/chat/')) throw new Error('the chat socket went to ' + url + ', not $PAGE_API/chat/');
   await page.getByRole('textbox', { name: 'Write a message' }).waitFor();
   const closed = socket.waitForEvent('close', { timeout: 20000 });
   await page.evaluate(() => window.next.router.push('/messages'));

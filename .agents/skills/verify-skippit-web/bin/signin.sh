@@ -16,7 +16,7 @@ js_string() { jq -Rn --arg v "$1" '$v'; }
       headers: { 'Content-Type': 'application/json', 'X-Skippit-Request': '1' },
       body: JSON.stringify({ grant_type: 'client_credentials', username, password, scope: 'token idtoken' }) });
     return response.status;
-  }, { api: $(js_string "$API"), username: $(js_string "$email"), password: $(js_string "$PASSWORD") });
+  }, { api: $(js_string "$PAGE_API"), username: $(js_string "$email"), password: $(js_string "$PASSWORD") });
   if (status !== 200) throw new Error('signin.sh: /authentication/token answered ' + status + ' for ' + $(js_string "$email"));
   await page.goto($(js_string "$WEB$path"));
   await page.getByRole('button', { name: 'Open account menu' }).waitFor();
