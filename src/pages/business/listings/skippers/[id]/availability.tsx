@@ -9,7 +9,7 @@ import LayoutTitle from 'components/layout/layout-title';
 import LayoutDefault from 'components/layout/layout-default';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
 import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
-import { format } from 'utils/date';
+import { formatDateOnly } from 'utils/date';
 import { transformAvailabilityDates, type ApiAvailabilityDate } from 'utils/transform/transform-availability';
 import AvailabilityCalendar from 'components/general/availability/calendar/availability-calendar';
 import {
@@ -30,8 +30,8 @@ const ListingAvailabilityPage = () => {
     await api.post(paths.businessSkipperAvailabilityDates(id), null, {
       headers: { Timezone: Intl.DateTimeFormat().resolvedOptions().timeZone },
       params: {
-        startDate: format(startDate, 'yyyy-MM-dd'),
-        endDate: format(endDate, 'yyyy-MM-dd'),
+        startDate: formatDateOnly(startDate),
+        endDate: formatDateOnly(endDate),
         amount: amount * 100,
         discount,
       },

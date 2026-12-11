@@ -2,7 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import { ComponentProps, useState } from 'react';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/product';
-import { format, equalDateNoTime } from 'utils/date';
+import { equalDateNoTime, format, formatDateOnly, parseDateOnly } from 'utils/date';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import Modal from 'components/layout/modal/modal';
@@ -29,8 +29,8 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
     router.push({
       query: {
         ...router.query,
-        from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd'),
-        to: rangeTo && format(rangeTo, 'yyyy-MM-dd'),
+        from: rangeFrom && formatDateOnly(rangeFrom),
+        to: rangeTo && formatDateOnly(rangeTo),
       },
     });
   }
@@ -38,7 +38,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
   return (
     <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-3 font-sans text-body sm:px-6 lg:hidden">
       <DateRangePicker
-        value={[from ? new Date(from) : null, to ? new Date(to) : null]}
+        value={[from ? parseDateOnly(from) : null, to ? parseDateOnly(to) : null]}
         onChange={onRangeChange}
         open={datesOpen}
         onOpenChange={setDatesOpen}
@@ -52,7 +52,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
             {offer && (
               <>
                 <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>
-                {from && to && <span className="block text-sm text-muted underline">{`${format(new Date(from), 'd MMM')} – ${format(new Date(to), 'd MMM')}`}</span>}
+                {from && to && <span className="block text-sm text-muted underline">{`${format(parseDateOnly(from), 'd MMM')} – ${format(parseDateOnly(to), 'd MMM')}`}</span>}
               </>
             )}
           </button>

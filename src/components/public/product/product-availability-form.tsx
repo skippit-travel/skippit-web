@@ -5,7 +5,7 @@ import { OfferDef } from 'utils/shapes/offer-shape';
 import { MeInfoDef } from 'utils/shapes/me-info-shape';
 import { useState, ChangeEvent, useRef } from 'react';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
-import { format, equalDateNoTime } from 'utils/date';
+import { equalDateNoTime, formatDateOnly, parseDateOnly } from 'utils/date';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
 import OfferBreakdown from 'components/public/book/offer-breakdown';
 
@@ -53,8 +53,8 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
     router.push({
       query: {
         ...router.query,
-        from: rangeFrom && format(rangeFrom, 'yyyy-MM-dd'),
-        to: rangeTo && format(rangeTo, 'yyyy-MM-dd'),
+        from: rangeFrom && formatDateOnly(rangeFrom),
+        to: rangeTo && formatDateOnly(rangeTo),
       },
     });
   }
@@ -74,7 +74,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
       </p>
       <div className="overflow-hidden rounded-control border border-line">
         <DateRangePicker
-          value={[from ? new Date(from) : null, to ? new Date(to) : null]}
+          value={[from ? parseDateOnly(from) : null, to ? parseDateOnly(to) : null]}
           onChange={onRangeChange}
           open={datesOpen}
           onOpenChange={setDatesOpen}

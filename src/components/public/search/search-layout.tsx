@@ -1,5 +1,6 @@
 import useI18n from 'i18n/use-i18n';
 import { Field, Form, Formik } from 'formik';
+import { parseDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
 import { useState, ReactNode } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
@@ -49,8 +50,8 @@ const SearchLayout = ({ product, children }: Props) => {
           <Formik
             initialValues={{
               sort: filters.sort ?? 'insertedAt:ASC',
-              from: filters.from ? new Date(filters.from as string) : null,
-              to: filters.to ? new Date(filters.to as string) : null,
+              from: filters.from ? parseDateOnly(filters.from as string) : null,
+              to: filters.to ? parseDateOnly(filters.to as string) : null,
               licenceTypes: (searchesSkippers && filters.licenceTypes) || [],
               locations: filters.locations?.[0] ?? '',
               languages: (searchesSkippers && filters.languages) || [],

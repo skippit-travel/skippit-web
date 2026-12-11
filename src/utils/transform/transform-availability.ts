@@ -1,4 +1,4 @@
-import { getNoTime } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 
 export type ApiAvailabilityDate = { id: number; amount: number; discount: number; amountFinal: number; date: string };
 
@@ -13,6 +13,6 @@ function transformAvailabilityDate(availabilityDate: ApiAvailabilityDate) {
     amount: availabilityDate.amount / 100,
     discount: availabilityDate.discount,
     amountFinal: availabilityDate.amountFinal / 100,
-    date: getNoTime(availabilityDate.date)
+    date: parseDateOnly(availabilityDate.date)
   };
 }

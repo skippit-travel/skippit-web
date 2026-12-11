@@ -6,6 +6,7 @@ import Product from 'utils/vars/product';
 import LicenceType from 'utils/vars/commons/licence-type';
 import type Option from 'utils/types/option';
 import type { SearchOptions } from 'utils/types/search';
+import { parseDateOnly } from 'utils/date';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
 import Combobox from 'components/general/inputs/combobox';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
@@ -24,8 +25,8 @@ const SearchWidget = ({ options }: Props) => {
   const filters = useSearchFilters();
   const [product, setProduct] = useState(Product.SKIPPER);
   const [dates, setDates] = useState<DateRange>([
-    filters.from ? new Date(filters.from as string) : null,
-    filters.to ? new Date(filters.to as string) : null,
+    filters.from ? parseDateOnly(filters.from as string) : null,
+    filters.to ? parseDateOnly(filters.to as string) : null,
   ]);
   const [location, setLocation] = useState<Option | null>(null);
   const [licenceType, setLicenceType] = useState('');

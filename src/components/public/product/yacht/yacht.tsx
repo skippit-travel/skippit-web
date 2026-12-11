@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import FactList from 'components/general/fact-list';
-import { format } from 'utils/date';
+import { format, formatDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import Gallery from 'components/general/photo/gallery';
@@ -36,7 +36,7 @@ const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']
 
 const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props) => {
   const { t } = useI18n();
-  const now = format(new Date(), 'yyyy-MM-dd');
+  const now = formatDateOnly(new Date());
   const checkIn = data.checkInTime ? format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
   const checkOut = data.checkOutTime ? format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
   const capacity = [

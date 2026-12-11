@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import { format } from 'utils/date';
+import { format, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingStatus from 'utils/vars/bookings/booking-status';
@@ -13,7 +13,7 @@ type Props = { booking: BookingDef; onApprove: () => void; onReject: () => void 
 const BusinessBookingTeaser = ({ booking, onApprove, onReject }: Props) => {
   const { t } = useI18n();
   const href = `${ROUTES.BUSINESS_BOOKINGS}/${booking.id}`;
-  const dates = `${format(new Date(booking.from), 'd MMM')} – ${format(new Date(booking.to), 'd MMM yyyy')}`;
+  const dates = `${format(parseDateOnly(booking.from), 'd MMM')} – ${format(parseDateOnly(booking.to), 'd MMM yyyy')}`;
   return (
     <article className="flex flex-col gap-4 rounded-panel border border-line p-4 font-sans sm:p-5">
       <div className="flex items-start gap-4">
