@@ -107,11 +107,14 @@ pw.sh run-code "async page => {
 
 step "Failed sync" "With Nausys refusing the yachts sync, choose Sync now; the page says the sync failed and keeps the last sync time."
 pw.sh run-code "async page => {
-  await page.route('**/api/admin/nausys/sync/yachts', async route => { await page.waitForTimeout(1000); await route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }); });
+  let answer;
+  const released = new Promise(resolve => { answer = resolve; });
+  await page.route('**/api/admin/nausys/sync/yachts', async route => { await released; await route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }); });
   try {
     const card = page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section');
     await card.getByRole('button', { name: 'Sync now' }).click();
-    if (await page.getByRole('button', { name: 'Sync now', disabled: true }).count() !== 2) throw new Error('a Sync now button does not wait');
+    for (const button of [0, 1]) await page.getByRole('button', { name: 'Sync now', disabled: true }).nth(button).waitFor();
+    answer();
     await page.getByRole('alert').filter({ hasText: 'The sync with Nausys failed. Please try again.' }).waitFor();
     await card.getByText('Last synced: $expected', { exact: true }).waitFor();
   } finally {
