@@ -146,7 +146,7 @@ pw.sh screenshot --filename="$EVIDENCE/yacht-filters.png" > /dev/null
 step "Hide empty options" "With the backend answering no marinas and no languages, /search has no Where select and no Languages group, but still has Type of boat."
 pw.sh run-code "async page => {
   const empty = route => route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '[]' });
-  await page.route('**/api/commons/locations', empty);
+  await page.route('**/api/commons/locations?*', empty);
   await page.route('**/api/commons/languages', empty);
   try {
     await page.goto('$WEB/search');
@@ -156,7 +156,7 @@ pw.sh run-code "async page => {
     if (await page.getByRole('combobox', { name: 'Where' }).count()) throw new Error('Where shows without marinas');
     if (await page.getByRole('group', { name: 'Languages' }).count()) throw new Error('Languages show without languages');
   } finally {
-    await page.unroute('**/api/commons/locations');
+    await page.unroute('**/api/commons/locations?*');
     await page.unroute('**/api/commons/languages');
   }
 }" > /dev/null
