@@ -205,7 +205,7 @@ No feature waits on a timer the run must shorten:
   settings: high season, commission, `skipPayment`), `nausys` (the sync and the stub yacht's
   dates; `yacht.sh` yachts are source MMK so the sync leaves them alone), `email-templates`,
   `social-stub` (the Google, Facebook and X stubs each return one fixed profile).
-- `skp_newsletter.email` is unique (409): use your own `verify-<feature>-N@example.com` and
+- `skp_newsletter.email` is unique (409 once it is confirmed): use your own `verify-<feature>-N@example.com` and
   remove it with `DELETE /api/newsletter?token=` (token from `db.sh`).
 - Conversations exist only with a booking (`booking.sh create`); a conversation without one,
   or a message posted through `POST /api/conversations/<id>/messages` (stored without a

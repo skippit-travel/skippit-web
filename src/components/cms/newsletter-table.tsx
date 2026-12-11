@@ -3,6 +3,8 @@ import { format } from 'utils/date';
 import NewsletterDef from 'utils/shapes/general/newsletter-def';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
 
+const formatTime = (time: string) => format(new Date(time), 'dd MMM yyyy, HH:mm');
+
 const NewsletterTable = ({ data }: { data: NewsletterDef[] }) => {
   const { t } = useI18n();
   const column = createColumns<NewsletterDef>();
@@ -14,7 +16,12 @@ const NewsletterTable = ({ data }: { data: NewsletterDef[] }) => {
     column.accessor(row => new Date(row.insertedAt), {
       id: 'insertedAt',
       header: t('admin.field.insertedAt'),
-      cell: ({ row }) => format(new Date(row.original.insertedAt), 'dd MMM yyyy, HH:mm'),
+      cell: ({ row }) => formatTime(row.original.insertedAt),
+    }),
+    column.accessor(row => row.confirmedAt && new Date(row.confirmedAt), {
+      id: 'confirmedAt',
+      header: t('admin.field.confirmedAt'),
+      cell: ({ row }) => row.original.confirmedAt && formatTime(row.original.confirmedAt),
     }),
   ]);
   return <DataTable rows={data} columns={columns} />;

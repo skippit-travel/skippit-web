@@ -143,7 +143,7 @@ pw.sh run-code "async page => {
     await page.getByRole('button', { name: 'Keep me updated' }).click();
     const body = (await posted).postDataJSON();
     if (body.email !== '$prefix-3@example.com' || JSON.stringify(body.crewTypes) !== '[\"CLIENT\"]') throw new Error('the request carried ' + JSON.stringify(body));
-    await page.getByRole('status').filter({ hasText: 'Thanks for registering your interest to Skippit' }).waitFor();
+    await page.getByRole('status').filter({ hasText: 'Check your email and open the link in it to confirm' }).waitFor();
     await page.getByRole('button', { name: 'Keep me updated' }).waitFor({ state: 'detached' });
     await page.getByRole('heading', { name: 'Hire the best crew and create your own sailing adventure' }).waitFor();
   } finally {
@@ -161,7 +161,7 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Keep me updated' }).click();
   const response = await answered;
   if (response.status() !== 200) throw new Error('POST /api/newsletter answered ' + response.status() + ' ' + await response.text() + ' to the page signup');
-  await page.getByRole('status').filter({ hasText: 'Thanks for registering your interest to Skippit' }).waitFor();
+  await page.getByRole('status').filter({ hasText: 'Check your email and open the link in it to confirm' }).waitFor();
 }" > /dev/null
 wait_for 10 test "$(db.sh "select count(*) from skp_newsletter where email = '$prefix-4@example.com' and type = 'LAUNCH'")" = 1
 
