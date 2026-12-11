@@ -8,8 +8,9 @@
 # expects: the admin layout shows the header, the title, the footer and the Admin navigation with a link to every admin page (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Open dashboard
 # expects: on a wide screen the admin layout takes the whole width, with the Admin navigation at the left edge of the page and the content filling the rest (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Full width layout
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
-# expects: Sync now of the commons posts the sync and refreshes its last sync time (index.tsx: doCommonsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync commons
-# expects: Sync now of the yachts posts the sync and refreshes its last sync time (index.tsx: doYachtsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync yachts
+# expects: Sync now of the commons posts the sync and refreshes its last sync time (index.tsx: CmsDashboard; use-nausys-sync.ts: doSync, useNausysSync) -> Sync commons
+# expects: Sync now of the yachts posts the sync and refreshes its last sync time (index.tsx: CmsDashboard; use-nausys-sync.ts: doSync, useNausysSync) -> Sync yachts
+# expects: the Sync now buttons wait while a sync runs (index.tsx: CmsDashboard) -> Failed sync
 # expects: a sync that fails says so and keeps the last sync time (use-nausys-sync.ts: doSync) -> Failed sync
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
 # expects: confirming Delete availabilities removes the availability dates of Nausys yachts (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
@@ -106,10 +107,11 @@ pw.sh run-code "async page => {
 
 step "Failed sync" "With Nausys refusing the yachts sync, choose Sync now; the page says the sync failed and keeps the last sync time."
 pw.sh run-code "async page => {
-  await page.route('**/api/admin/nausys/sync/yachts', route => route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  await page.route('**/api/admin/nausys/sync/yachts', async route => { await new Promise(resolve => setTimeout(resolve, 1000)); await route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }); });
   try {
     const card = page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section');
     await card.getByRole('button', { name: 'Sync now' }).click();
+    if (await page.getByRole('button', { name: 'Sync now', disabled: true }).count() !== 2) throw new Error('a Sync now button does not wait');
     await page.getByRole('alert').filter({ hasText: 'The sync with Nausys failed. Please try again.' }).waitFor();
     await card.getByText('Last synced: $expected', { exact: true }).waitFor();
   } finally {

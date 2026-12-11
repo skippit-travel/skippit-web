@@ -14,14 +14,14 @@ message='Hello, we are four friends and would love to visit Paros and Naxos. We 
 
 cleanup() {
   db.sh "delete from skp_booking where user_fk = (select id from skp_user where email = '$customer')" > /dev/null || true
+  yacht.sh delete "$prefix" || true
 }
 
 step "Ask for a yacht" "The customer opens the request page of the yacht from Nausys, writes to the charter company and sends the request."
 trips-settings.sh seasons
 account.sh create "$admin" admin Verify Admin > /dev/null
 account.sh create "$customer" user Verify Sailor > /dev/null
-api.sh --as "$admin" POST /api/admin/nausys/sync/commons > /dev/null
-api.sh --as "$admin" POST /api/admin/nausys/sync/yachts > /dev/null
+yacht.sh create "$prefix" > /dev/null
 yacht=$(db.sh "select min(id) from skp_yacht where name = 'Stub Breeze'")
 signin.sh "$customer" "/book/yachts/$yacht?from=2027-06-19&to=2027-06-21&guests=4"
 pw.sh run-code "async page => {
