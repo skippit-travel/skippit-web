@@ -9,6 +9,7 @@ import { format, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
+import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
@@ -22,6 +23,7 @@ import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 import OverviewOffer from 'components/public/book/overview/overview-offer';
+import SkipperPicker from 'components/public/book/skipper-picker';
 import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
@@ -41,15 +43,37 @@ const BookRequest = ({ productType, overview }: Props) => {
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;
   const [message, setMessage] = useState('');
+  const [skipper, setSkipper] = useState<SkipperTeaserDef>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
-  const texts = overview?.requireApproval === false ? 'BookInstant' : 'BookRequest';
+  const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
+  const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
   const formatDay = (date?: string) => (date ? format(parseDateOnly(date), 'EEE, d MMM yyyy') : undefined);
 
+  const messageTitle = () => {
+    if (skipper) return 'BookRequest.message.title.trip';
+    return productType === Product.SKIPPER ? 'BookRequest.message.title.skipper' : 'BookRequest.message.title.yacht';
+  };
+
+  const onBookTrip = (skipperId: number) => {
+    const trip = { yacht: id, skipper: skipperId, from, to, guests, message };
+    trackLoading(api.post<Api.CreatedTripResponse>(paths.trips, trip)).then(
+      ({ data: { skipPayment, yachtBookingId, skipperBookingId } }) => {
+        router.push(
+          skipPayment
+            ? { pathname: ROUTES.BOOK_SUCCESS, query: { bookingId: yachtBookingId } }
+            : { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: yachtBookingId, skipperBookingId } }
+        );
+      },
+      () => notifyError('BookRequest.failed')
+    );
+  };
+
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
+    if (skipper) return onBookTrip(skipper.id);
     const departure = overview?.requestParams.departure?.id;
     trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
       res => {
@@ -83,7 +107,10 @@ const BookRequest = ({ productType, overview }: Props) => {
               />
             </ProductSection>
           )}
-          <ProductSection title={t(productType === Product.SKIPPER ? 'BookRequest.message.title.skipper' : 'BookRequest.message.title.yacht')}>
+          {productType === Product.YACHT && overview?.offer && id && from && to && (
+            <SkipperPicker yachtId={String(id)} from={String(from)} to={String(to)} selected={skipper} onSelect={setSkipper} />
+          )}
+          <ProductSection title={t(messageTitle())}>
             <label className="flex flex-col gap-3">
               <span className="text-[15px] text-muted">{t('BookRequest.message.description')}</span>
               <textarea
@@ -105,8 +132,8 @@ const BookRequest = ({ productType, overview }: Props) => {
             <div className="flex gap-4 rounded-panel bg-tint p-5">
               <CalendarClock className="size-6 shrink-0 text-primary" aria-hidden />
               <p className="m-0 text-[15px]">
-                <span className="block font-semibold text-ink">{t(`${texts}.explanation.title`)}</span>
-                <span className="block text-muted">{t(`${texts}.explanation.charge`)}</span>
+                <span className="block font-semibold text-ink">{t(`${explanation}.explanation.title`)}</span>
+                <span className="block text-muted">{t(`${explanation}.explanation.charge`)}</span>
               </p>
             </div>
             <button
@@ -128,6 +155,21 @@ const BookRequest = ({ productType, overview }: Props) => {
               productHref={`${productPath}/${overview.product.id}?${toSearchParams({ from, to })}`}
               offer={overview.offer}
             />
+          )}
+          {skipper?.offer && overview?.offer && from && to && (
+            <div className="mt-6 flex flex-col gap-6">
+              <OverviewOffer
+                from={String(from)}
+                to={String(to)}
+                product={skipper}
+                productHref={`${ROUTES.PROFILES}/${skipper.id}?${toSearchParams({ from, to })}`}
+                offer={skipper.offer}
+              />
+              <p className="m-0 flex justify-between gap-4 rounded-panel bg-tint p-6 font-semibold text-ink">
+                <span>{t('BookTrip.total')}</span>
+                <span>{formatCurrency(overview.offer.total + skipper.offer.total)}</span>
+              </p>
+            </div>
           )}
         </aside>
       </div>

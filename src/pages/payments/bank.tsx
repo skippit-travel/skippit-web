@@ -18,12 +18,34 @@ type PaymentFailure = 'declined' | 'notPayable' | 'yachtNotHeld' | 'unconfirmed'
 const DropIn = dynamic(import('braintree-web-drop-in-react'), { ssr: false });
 
 const BankPage = () => {
+  const { query } = useRouter();
+  return (
+    <LayoutDefault>
+      <BankForm key={String(query.bookingId)} />
+    </LayoutDefault>
+  );
+};
+
+const BankForm = () => {
   const { t } = useI18n();
   const router = useRouter();
+  const { bookingId, skipperBookingId, yachtBookingId } = router.query;
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
   const [failure, setFailure] = useState<PaymentFailure>();
   const [paying, setPaying] = useState(false);
+
+  const onPaid = () =>
+    router.push(
+      skipperBookingId
+        ? { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: skipperBookingId, yachtBookingId: bookingId } }
+        : { pathname: ROUTES.BOOK_SUCCESS, query: { ...router.query, bookingId: yachtBookingId ?? bookingId } }
+    );
+
+  const title = () => {
+    if (skipperBookingId) return 'BankPage.title.yacht';
+    return yachtBookingId ? 'BankPage.title.skipper' : 'BankPage.title';
+  };
 
   const onBuy = () => {
     if (!instance || paying) return;
@@ -32,9 +54,9 @@ const BankPage = () => {
     instance.requestPaymentMethod().then(
       ({ nonce }) =>
         api
-          .post(paths.braintreeCheckout, {}, { params: { bookingId: router.query.bookingId, nonce } })
+          .post(paths.braintreeCheckout, {}, { params: { bookingId, nonce } })
           .then(
-            () => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }),
+            onPaid,
             (error: unknown) => {
               setFailure(paymentFailure(error));
               setPaying(false);
@@ -46,30 +68,28 @@ const BankPage = () => {
   };
 
   return (
-    <LayoutDefault>
-      <div className="mx-auto w-full max-w-lg">
-        <LayoutTitle title={t('BankPage.title')} />
-        {tokenError && <Alert tone="error">{t('BankPage.unavailable')}</Alert>}
-        {clientToken && (
-          <>
-            <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } } }} onInstance={inst => setInstance(inst)} />
-            {failure && <Alert tone="error">{t(`BankPage.${failure}`)}</Alert>}
-            <button
-              type="button"
-              onClick={onBuy}
-              disabled={!instance || paying}
-              className="mt-6 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
-            >
-              {t('BankPage.pay')}
-            </button>
-            <p className="m-0 mt-4 flex items-center justify-center gap-1.5 text-sm text-muted">
-              <Lock className="size-3.5" aria-hidden />
-              {t('BankPage.secure')}
-            </p>
-          </>
-        )}
-      </div>
-    </LayoutDefault>
+    <div className="mx-auto w-full max-w-lg">
+      <LayoutTitle title={t(title())} />
+      {tokenError && <Alert tone="error">{t('BankPage.unavailable')}</Alert>}
+      {clientToken && (
+        <>
+          <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } } }} onInstance={inst => setInstance(inst)} />
+          {failure && <Alert tone="error">{t(`BankPage.${failure}`)}</Alert>}
+          <button
+            type="button"
+            onClick={onBuy}
+            disabled={!instance || paying}
+            className="mt-6 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+          >
+            {t('BankPage.pay')}
+          </button>
+          <p className="m-0 mt-4 flex items-center justify-center gap-1.5 text-sm text-muted">
+            <Lock className="size-3.5" aria-hidden />
+            {t('BankPage.secure')}
+          </p>
+        </>
+      )}
+    </div>
   );
 };
 

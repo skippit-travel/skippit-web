@@ -4,6 +4,7 @@ import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { HttpResponseCode } from 'utils/vars/commons/http';
+import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { trackLoading } from 'components/general/loading/loading-store';
@@ -25,12 +26,15 @@ export default function useAdminBookings() {
   const act = (action: 'approve' | 'reject' | 'nausys', send: (id: number) => Promise<unknown>) => async (id: number) => {
     const booking = (await trackLoading(mutate()))?.find(row => row.id === id);
     if (!booking) return;
-    const question = t(`admin.bookings.${action}.confirm.${paymentOf(booking)}`, {
+    const isFirstOfTrip = action === 'approve' && booking.companionStatus === BookingStatus.APPROVAL_PENDING;
+    const payment = isFirstOfTrip ? 'trip' : paymentOf(booking);
+    const question = t(`admin.bookings.${action}.confirm.${payment}`, {
       id,
+      companionId: booking.companionId,
       total: formatCurrency((booking.total ?? 0) / 100),
     });
     const isBookedAtNausys = action === 'approve' && booking.booksAtNausys;
-    const message = isBookedAtNausys ? `${question} ${t(`admin.bookings.approve.nausys.${paymentOf(booking)}`)}` : question;
+    const message = isBookedAtNausys ? `${question} ${t(`admin.bookings.approve.nausys.${payment}`)}` : question;
     const confirmed = await showConfirmationModal({ message }).then(() => true, () => false);
     if (!confirmed) return;
     try {

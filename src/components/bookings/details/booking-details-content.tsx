@@ -10,6 +10,7 @@ import Review from 'components/general/review';
 import FactList from 'components/general/fact-list';
 import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
+import CompanionBooking from 'components/bookings/details/companion-booking';
 import ReviewForm from 'components/bookings/details/review-form';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 
@@ -51,6 +52,11 @@ const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
       {booking.review && (
         <ProductSection title={t('BookingDetailsContent.review')}>
           <Review review={booking.review} />
+        </ProductSection>
+      )}
+      {booking.companion && (
+        <ProductSection title={t('CompanionBooking.title')}>
+          <CompanionBooking companion={booking.companion} isClient={counterpart.isClient} />
         </ProductSection>
       )}
       <ProductSection title={t('BookingDetailsContent.trip')}>

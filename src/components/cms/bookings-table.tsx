@@ -62,9 +62,12 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
     column.accessor(row => [row.productName, row.marina, row.charterCompany?.name].filter(Boolean).join(' '), {
       id: 'product',
       header: t('admin.bookings.product'),
-      cell: ({ row: { original: { productName, marina, charterCompany } } }) => (
+      cell: ({ row: { original: { productName, marina, charterCompany, companionId, companionStatus } } }) => (
         <>
           <span className="block">{[productName, marina].filter(Boolean).join(', ')}</span>
+          {companionId && companionStatus && (
+            <span className="block text-sm whitespace-normal text-muted">{t('admin.bookings.companion', { id: companionId, status: t(companionStatus) })}</span>
+          )}
           {charterCompany && (
             <span className="block text-sm text-muted">
               <span className="block">{charterCompany.name}</span>

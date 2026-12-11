@@ -1892,6 +1892,45 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/bookings/trips": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CreateTripDto"];
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CreatedTripResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/bookings/{bookingId}": {
         parameters: {
             query?: never;
@@ -5441,6 +5480,9 @@ export interface components {
             booksAtNausys?: boolean;
             cardAuthorized?: boolean;
             charterCompany?: components["schemas"]["CharterCompanyResponse"];
+            /** Format: int64 */
+            companionId?: number;
+            companionStatus?: components["schemas"]["BookStatus"];
             customerEmail?: string;
             customerName?: string;
             /** Format: date */
@@ -5762,6 +5804,13 @@ export interface components {
             regions: components["schemas"]["RegionResponse"][];
             tags: components["schemas"]["TagResponse"][];
         };
+        CompanionBookingResponse: {
+            bookStatus: components["schemas"]["BookStatus"];
+            endsWithThisBooking: boolean;
+            /** Format: int64 */
+            id: number;
+            product: components["schemas"]["ProductTeaserResponse"];
+        };
         CompanyCreateDto: {
             address?: string;
             address2?: string;
@@ -5909,11 +5958,31 @@ export interface components {
             /** Format: date */
             to?: string;
         };
+        CreateTripDto: {
+            /** Format: date */
+            from: string;
+            /** Format: int32 */
+            guests: number;
+            message?: string;
+            /** Format: int64 */
+            skipper: number;
+            /** Format: date */
+            to: string;
+            /** Format: int64 */
+            yacht: number;
+        };
         CreatedBookingResponse: {
             /** Format: int64 */
             bookingId: number;
             requireApproval?: boolean;
             skipPayment?: boolean;
+        };
+        CreatedTripResponse: {
+            skipPayment?: boolean;
+            /** Format: int64 */
+            skipperBookingId: number;
+            /** Format: int64 */
+            yachtBookingId: number;
         };
         /** @enum {string} */
         CrewType: "SKIPPER" | "DECKHAND" | "HOSTESS" | "COOK" | "CLIENT" | "OTHER";
@@ -6837,6 +6906,7 @@ export type ChangePasswordDto = components['schemas']['ChangePasswordDto'];
 export type CharterCompanyResponse = components['schemas']['CharterCompanyResponse'];
 export type CommissionType = components['schemas']['CommissionType'];
 export type CommonsDto = components['schemas']['CommonsDto'];
+export type CompanionBookingResponse = components['schemas']['CompanionBookingResponse'];
 export type CompanyCreateDto = components['schemas']['CompanyCreateDto'];
 export type CompanyDetailsDto = components['schemas']['CompanyDetailsDto'];
 export type CompanyDetailsResponse = components['schemas']['CompanyDetailsResponse'];
@@ -6848,7 +6918,9 @@ export type CountryDto = components['schemas']['CountryDto'];
 export type CountryResponse = components['schemas']['CountryResponse'];
 export type CountryTeaserResponse = components['schemas']['CountryTeaserResponse'];
 export type CreateBookingDto = components['schemas']['CreateBookingDto'];
+export type CreateTripDto = components['schemas']['CreateTripDto'];
 export type CreatedBookingResponse = components['schemas']['CreatedBookingResponse'];
+export type CreatedTripResponse = components['schemas']['CreatedTripResponse'];
 export type CrewType = components['schemas']['CrewType'];
 export type DayOfWeek = components['schemas']['DayOfWeek'];
 export type DocDto = components['schemas']['DocDto'];
