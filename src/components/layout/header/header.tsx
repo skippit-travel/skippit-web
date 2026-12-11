@@ -58,7 +58,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
               >
                 <span className="relative">
                   <Icon className="size-[18px]" aria-hidden />
-                  <UnreadBadge count={unread} className="absolute -top-3 left-2" />
+                  <UnreadBadge count={unread} className="absolute -top-3 -right-1.5" />
                 </span>
                 <span className="hidden md:inline">{label}</span>
               </Link>
