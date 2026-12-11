@@ -18,7 +18,7 @@ const NO_NAUSYS_LOCATIONS: NssLocationDef[] = [];
 
 const AdminLocationsPage = () => {
   const { t } = useI18n();
-  const { data: nssLocations = NO_NAUSYS_LOCATIONS } = useSWR<NssLocationDef[]>(paths.adminNausysLocations);
+  const { data: nssLocations = NO_NAUSYS_LOCATIONS, isLoading: isLoadingNausys } = useSWR<NssLocationDef[]>(paths.adminNausysLocations);
   const { data: regions = NO_REGIONS } = useSWR<RegionDef[]>(paths.adminRegions);
   const nausysOptions = nssLocations.map(location => ({ value: location.nausysId, label: location.name }));
   const column = createColumns<LocationDef>();
@@ -37,6 +37,7 @@ const AdminLocationsPage = () => {
   return (
     <LayoutCms title={t('admin.nav.locations')}>
       <CrudTable
+        key={isLoadingNausys ? 'loading' : 'loaded'}
         path={paths.adminLocations}
         columns={columns}
         emptyRow={{ ...EMPTY_LOCATION, nausysLocationMapping: EMPTY_NAUSYS_LOCATION_MAPPING }}

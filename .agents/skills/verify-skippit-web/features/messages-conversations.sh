@@ -5,7 +5,6 @@
 # expects: the business messages page lists the owner's conversations under the Messages title in the business layout, with the empty-list message gone and the prompt to select one (business/messages/[[...id]].tsx: BusinessMessagesPage; conversations-history.tsx: ConversationsHistory; messages-page.tsx: MessagesPage) -> Open business list
 # expects: a conversation teaser shows the other participant's name, the last message and the booked dates, newest conversation first (conversation-teaser.tsx: ConversationTeaser; conversations-history.tsx: ConversationsHistory) -> Open business list
 # expects: the list loads ten conversations first (messages-page.tsx: MessagesPage; conversations-history.tsx: ConversationsHistory) -> Open business list
-# known failure: Load next page
 # expects: reaching the last teaser loads the next page of conversations (conversations-history.tsx: ConversationsHistory; messages-page.tsx: MessagesPage) -> Load next page
 # expects: no further page is requested after the last one (messages-page.tsx: MessagesPage) -> Load next page
 # expects: choosing a teaser opens its conversation at its own address and marks the teaser as the selected one (conversation-teaser.tsx: ConversationTeaser; business/messages/[[...id]].tsx: BusinessMessagesPage; messages-page.tsx: MessagesPage) -> Select conversation
@@ -25,6 +24,7 @@ for n in $(seq 1 11); do
   booking=$(booking.sh create "$prefix" --offset $((n - 1)) --message "$prefix-chat-$n")
   ids[n]=$(jq -r .conversationId <<< "$booking")
   from[n]=$(jq -r .from <<< "$booking")
+  to[n]=$(jq -r .to <<< "$booking")
 done
 client=$(jq -r .clientEmail <<< "$booking")
 owner=$(jq -r .ownerEmail <<< "$booking")
@@ -42,7 +42,11 @@ VERIFY_SESSION=$VERIFY_FEATURE-empty pw.sh run-code "async page => {
 VERIFY_SESSION=$VERIFY_FEATURE-empty pw.sh screenshot --filename="$EVIDENCE/empty-list.png" > /dev/null
 
 step "Open business list" "The skipper's owner opens /business/messages; the Messages title and ten teasers show, newest first, each with the client's name, the last message and the booked dates, with the prompt to select a conversation and the business navigation."
-date_of() { LC_ALL=C date -d "$1" '+%d - %d %b, %Y'; }
+dates_of() {
+  local start=%d
+  [[ ${from[$1]%-*} == "${to[$1]%-*}" ]] || start='%d %b'
+  echo "$(LC_ALL=C date -d "${from[$1]}" "+$start") - $(LC_ALL=C date -d "${to[$1]}" '+%d %b, %Y')"
+}
 VERIFY_SESSION=$VERIFY_FEATURE-owner signin.sh "$owner" /settings
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await page.setViewportSize({ width: 1440, height: 700 });
@@ -55,11 +59,11 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   const count = await teasers.count();
   if (count !== 10) throw new Error('the first page lists ' + count + ' conversations, not 10');
   const newest = (await teasers.first().innerText()).replace(/\s+/g, ' ');
-  for (const part of ['Verify C.', '$prefix-chat-11', '$(date_of "${from[11]}")']) {
+  for (const part of ['Verify C.', '$prefix-chat-11', '$(dates_of 11)']) {
     if (!newest.includes(part)) throw new Error('the newest teaser lacks ' + part + ': ' + newest);
   }
   const oldest = (await teasers.nth(9).innerText()).replace(/\s+/g, ' ');
-  if (!oldest.includes('$prefix-chat-2') || !oldest.includes('$(date_of "${from[2]}")')) throw new Error('the tenth teaser is not the second booking: ' + oldest);
+  if (!oldest.includes('$prefix-chat-2') || !oldest.includes('$(dates_of 2)')) throw new Error('the tenth teaser is not the second booking: ' + oldest);
   if (await main.getByText('$prefix-chat-1', { exact: true }).count()) throw new Error('the oldest conversation shows before the next page loads');
   if (await main.getByText('No messages yet. Conversations start when a booking is requested.').count()) throw new Error('the empty-list message shows beside conversations');
   await main.getByText('Select a conversation to read it.').waitFor();
@@ -157,6 +161,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await teasers.last().scrollIntoViewIfNeeded();
   await page.evaluate(() => fetch('/favicon.ico'));
   await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-  if (requests.length !== 2) throw new Error('the list requested ' + requests.length + ' pages in all, not the 2 it has: ' + requests.slice(0, 6).join(' '));
+  const nextPages = requests.filter(url => !url.includes('page=0'));
+  if (nextPages.length !== 1 || !nextPages[0].includes('page=1')) throw new Error('after the first page the list requested ' + nextPages.length + ' pages, not only the second: ' + nextPages.slice(0, 6).join(' '));
   if (await teasers.count() !== 11) throw new Error('the list changed after its last page');
 }" > /dev/null

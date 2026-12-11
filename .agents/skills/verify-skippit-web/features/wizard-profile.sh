@@ -1,7 +1,6 @@
 # Upload and delete the profile photo and the gallery photos on step 2 of the skipper listing wizard.
 # touches: src/components/business/profile/crew-listing-profile.tsx src/hooks/listings/use-crew-listing.ts src/pages/listing/crew/[id]/[step].tsx
 # covers: /listing/crew/[id]/[step]
-# known failure: Delete photo right after upload
 # expects: after an empty step is saved, a missing profile photo and a missing gallery photo show their required messages (crew-listing-profile.tsx: error, crew-listing-profile.tsx: errorOf) -> Show required errors
 # expects: uploading a profile photo stores it on the owner, shows it with a Delete button and clears its required message (use-crew-listing.ts: onUploadUserPhoto, [step].tsx: onUploadUserPhoto, crew-listing-profile.tsx: errorOf) -> Upload profile photo
 # expects: uploading gallery photos stores each one on the listing, lists them in upload order and clears the gallery message (crew-listing-profile.tsx: onDropImage, [step].tsx: onUpload) -> Upload gallery photos

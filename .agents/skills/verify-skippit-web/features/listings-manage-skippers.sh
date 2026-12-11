@@ -13,7 +13,6 @@
 # expects: Delete listing asks for confirmation, and Cancel keeps the listing (use-crew-listings.ts: confirm, onDelete; index.tsx: onDelete) -> Cancel delete
 # expects: confirming Delete listing removes the listing from the page and from the backend (use-crew-listings.ts: onDelete; index.tsx: onDelete) -> Delete listing
 # expects: /business/dashboard opens the business bookings page (dashboard.tsx: default) -> Open dashboard
-# known failure: Delete listing
 
 active_prefix=verify-listings-manage
 draft_prefix=$active_prefix-draft

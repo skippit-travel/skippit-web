@@ -58,9 +58,9 @@ export default function useCrewListing(id: number | undefined) {
     });
   };
 
-  const onDeleteUserPhoto = (setFieldValue: SetFieldValue) => () => {
-    if (!crew.userPhoto?.id) return;
-    onDelete(crew.userPhoto.id, () => setFieldValue('userPhoto', undefined));
+  const onDeleteUserPhoto = (photoId: number | undefined, setFieldValue: SetFieldValue) => () => {
+    if (!photoId) return;
+    onDelete(photoId, () => setFieldValue('userPhoto', undefined));
   };
 
   const onAddQualification = (setFieldValue: SetFieldValue) => async (values: NewQualification) => {

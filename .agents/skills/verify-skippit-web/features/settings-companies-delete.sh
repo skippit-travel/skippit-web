@@ -2,7 +2,6 @@
 # touches: src/components/settings/settings-list.tsx src/pages/settings/companies/index.tsx
 # covers: /settings/companies
 # expects: the delete button removes the company and keeps the other companies in the list (companies/index.tsx: onDelete; settings-list.tsx: SettingsList) -> Delete company
-# known failure: Delete company
 
 n=verify-settings-companies-delete
 stamp=$EPOCHSECONDS

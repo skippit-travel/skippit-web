@@ -18,7 +18,6 @@
 # expects: a location saved without a Nausys mapping is stored without one (locations.tsx: AdminLocationsPage) -> Location without mapping
 # expects: a location saved with no region is sent without one and refused with the save error notification (locations.tsx: AdminLocationsPage) -> Location without region
 # expects: the Nausys location column shows each location's saved mapping even when the Nausys locations answer arrives after the locations list (locations.tsx: AdminLocationsPage) -> Late Nausys answer
-# known failure: Late Nausys answer
 
 admin=verify-admin-catalog-location-tables-1@example.com
 p=verify-admin-catalog-location-tables-

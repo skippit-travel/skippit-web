@@ -4,6 +4,7 @@ import { paths } from 'actions/paths';
 import withAuth from 'auth/with-auth';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
+import Status from 'utils/vars/commons/status';
 import CompanyDef from 'utils/shapes/general/company-def';
 import SettingsList from 'components/settings/settings-list';
 import SettingsLayout from 'components/settings/settings-layout';
@@ -20,7 +21,7 @@ const SettingsCompaniesPage = () => {
     <SettingsLayout title={t('settings.companies.title')}>
       {companies && (
         <SettingsList
-          items={companies.map(company => ({
+          items={companies.filter(company => company.status !== Status.DELETED).map(company => ({
             id: Number(company.id),
             label: company.registeredName ?? t('settings.company.fallback', { id: company.id }),
             href: `${ROUTES.SETTINGS_COMPANIES}/${company.id}`,
