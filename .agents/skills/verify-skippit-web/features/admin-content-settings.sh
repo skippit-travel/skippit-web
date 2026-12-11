@@ -7,6 +7,7 @@
 # expects: the notification's Close button (the modal close button) removes the notification (notification.tsx: Toast) -> Close notification
 # expects: Save sends a FIXED commission in cents with every other field, reloads the stored values and notifies "Settings saved." (settings.tsx: onSubmit) -> Save fixed commission
 # expects: the picked high season dates are stored as the same calendar days (settings.tsx: onSubmit, date-picker-field.tsx: DatePickerField, date-picker-input.tsx: DatePickerInput, date.ts: formatDateOnly) -> Store high season dates
+# expects: a partial refund above 100% is not sent and the field says why (skippit-settings.tsx: SkippitSettings) -> Refuse a wrong percent
 # expects: Save sends a PERCENTAGE commission unchanged (settings.tsx: onSubmit) -> Save percentage commission
 
 admin=verify-admin-content-settings-admin@example.com
@@ -74,6 +75,16 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/settings-saved.png" > /dev/null
 api.sh --as "$admin" GET /api/admin/settings | tee "$EVIDENCE/settings-fixed.json" | jq -e '.vat == 21 and .commissionType == "FIXED" and .commission == 1750 and .skipPayment == false and .lowSeasonFullRefundDays == 70 and .lowSeasonPartialRefundDays == 35 and .highSeasonFullRefundDays == 100 and .highSeasonPartialRefundDays == 65 and .partialRefundPercent == 25' > /dev/null
+
+step "Refuse a wrong percent" "Enter a partial refund of 150% and choose Save; the field shows the browser's message, nothing is saved, and the old value is put back."
+pw.sh run-code "async page => {
+  const field = page.getByRole('spinbutton', { name: 'Partial refund (%)', exact: true });
+  await field.fill('150');
+  await page.getByRole('button', { name: 'Save' }).click();
+  if (!(await field.evaluate(el => el === document.activeElement && el.validity.rangeOverflow))) throw new Error('the form accepted 150');
+  await field.fill('25');
+}" > /dev/null
+api.sh --as "$admin" GET /api/admin/settings | jq -e '.partialRefundPercent == 25' > /dev/null
 
 step "Save percentage commission" "Choose the PERCENTAGE type, enter commission 12 and Save; the backend stores 12 unchanged and the type PERCENTAGE."
 pw.sh run-code "async page => {
