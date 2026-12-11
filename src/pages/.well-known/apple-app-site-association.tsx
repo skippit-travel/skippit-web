@@ -13,7 +13,7 @@ const APP_PATHS = [
   '/business/messages/*',
   '/profiles/*',
   '/yachts/*',
-];
+].flatMap(path => [path, `/el${path}`]);
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
   const teamId = getAppleTeamId();
