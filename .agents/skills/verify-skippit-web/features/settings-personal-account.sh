@@ -14,7 +14,9 @@
 # expects: Cancel clears the email error and restores the stored email in the field (edit-email.tsx: EditEmail) -> Cancel clears email error
 # expects: another error status of the email save shows a readable message under the form and keeps the old email (personal.tsx: putEmail; edit-email.tsx: EditEmail) -> Refuse malformed email
 # expects: a failed request with no response shows "Your change could not be saved. Please try again.", no message under the form, and keeps the form open (personal.tsx: putEmail, notifySaveFailed) -> Email save offline
-# known failure: Refuse malformed email
+# expects: the email form asks for the current password, and sends nothing without it (edit-email.tsx: EditEmail, validate) -> Refuse email without password
+# expects: a wrong current password shows its message with how to set one, keeps the form open and the stored email unchanged (personal.tsx: putEmail, emailErrorKey) -> Refuse email without password
+# expects: an account with no email yet, such as one made with Google, adds its first one without being asked for a password (edit-email.tsx: EditEmail, validate) -> Add first email
 # expects: Save stores the new email, closes the form, clears an earlier error and shows the new email after a reload (personal.tsx: putEmail, changeSuccess; edit-email.tsx: EditEmail) -> Save email
 # expects: leaving the current password empty shows its message (change-password.tsx: validate) -> Password validation
 # expects: leaving the new password empty shows its message (change-password.tsx: validate) -> Password validation
@@ -121,11 +123,31 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$user" GET /api/settings/personal | jq -e --arg e "$user" '.email == $e' > /dev/null
 
+step "Refuse email without password" "Edit the email and choose Save with no password, then with a wrong one; 'Enter your current password' and then 'Your current password is not correct' show, the form stays open and the stored email is unchanged."
+pw.sh run-code "async page => {
+  const requests = [];
+  page.on('request', r => { if (r.method() === 'PUT' && r.url().includes('/settings/personal/email')) requests.push(r.url()); });
+  const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../../..');
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).fill('$changed');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await row.getByText('Enter your current password', { exact: true }).waitFor();
+  if (requests.length) throw new Error('the form was sent without a password');
+  await row.locator('input[name=password]').fill('Wrong-pass-1');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await row.getByRole('alert').filter({ hasText: 'Your current password is not correct. If you never set one, log out and choose “Forgot password”.' }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/email-wrong-password.png' });
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).waitFor({ state: 'detached' });
+}" > /dev/null
+test "$(db.sh "select count(*) from skp_user where email = '$user'")" = 1
+
 step "Refuse taken email" "Edit the email, enter another account's address and choose Save; 'There is already an account with this email' shows, the form stays open and the stored email is unchanged."
 pw.sh run-code "async page => {
   const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../..');
   await row.getByRole('button', { name: 'Edit' }).click();
   await page.getByRole('textbox', { name: 'Email' }).fill('$other');
+  await page.locator('input[name=password]').fill('$PASSWORD');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('alert').filter({ hasText: 'There is already an account with this email' }).waitFor();
   await page.getByRole('textbox', { name: 'Email' }).waitFor();
@@ -152,6 +174,7 @@ pw.sh run-code "async page => {
   await page.getByRole('textbox', { name: 'Email' }).waitFor({ state: 'detached' });
   await row.getByRole('button', { name: 'Edit' }).click();
   await page.getByRole('textbox', { name: 'Email' }).fill('$changed');
+  await page.locator('input[name=password]').fill('$PASSWORD');
   await page.route('**/settings/personal/email', route => route.abort());
   try {
     const failed = page.waitForEvent('requestfailed', r => r.url().includes('/settings/personal/email'));
@@ -171,6 +194,7 @@ step "Save email" "Save a new address; the form closes, the new email shows afte
 pw.sh run-code "async page => {
   const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../..');
   await page.getByRole('textbox', { name: 'Email' }).fill('$other');
+  await page.locator('input[name=password]').fill('$PASSWORD');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('alert').filter({ hasText: 'There is already an account with this email' }).waitFor();
   await page.getByRole('textbox', { name: 'Email' }).fill('$changed');
@@ -270,6 +294,7 @@ pw.sh run-code "async page => {
   const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../..');
   await row.getByRole('button', { name: 'Edit' }).click();
   await page.getByRole('textbox', { name: 'Email' }).fill('not-an-email');
+  await page.locator('input[name=password]').fill('$newpassword');
   const saved = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().includes('/settings/personal/email'));
   await page.getByRole('button', { name: 'Save' }).click();
   const status = (await saved).status();
@@ -284,3 +309,18 @@ pw.sh run-code "async page => {
   if (!alerts) throw new Error('no error is shown under the form');
   if (/settings\\.personal\\.email\\./.test(alerts)) throw new Error('the error shows a raw translation key: ' + alerts);
 }" > /dev/null
+
+step "Add first email" "The account loses its email and password, as one made with Google has none; its email form asks for no password and Save stores the new address."
+db.sh "update skp_user set email = null, password = 'SOCIAL_PASSWORD_SSO' where email = '$changed'" > /dev/null
+pw.sh run-code "async page => {
+  await page.reload();
+  const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../../..');
+  await page.getByRole('heading', { name: 'Verify Account' }).or(page.getByText('Verify Account', { exact: true })).first().waitFor();
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).fill('first-$changed');
+  if (await page.locator('input[name=password]').count()) throw new Error('an account with no email is asked for a password');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).waitFor({ state: 'detached' });
+  await row.getByText('first-$changed', { exact: true }).waitFor();
+}" > /dev/null
+test "$(db.sh "select count(*) from skp_user where email = 'first-$changed'")" = 1

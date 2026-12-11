@@ -1,25 +1,33 @@
 import { useState } from 'react';
-import { Formik, Form } from 'formik';
+import { Formik, Form, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
 import TextField from 'components/general/fields/text-field';
 import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
-export type EmailValues = { email: string };
+export type EmailValues = { email: string; password: string };
 
 type Props = {
   email?: string;
-  error?: number;
+  error?: string;
   onSubmit: (values: EmailValues, setEditing: (editing: boolean) => void) => void;
-  setError: (error: number | undefined) => void;
+  setError: (error: string | undefined) => void;
 };
 
 const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
+
+  function validate(values: EmailValues) {
+    const errors: FormikErrors<EmailValues> = {};
+    if (email && !values.password) errors.password = 'settings.change.password.old.required';
+    return errors;
+  }
+
   return (
     <SettingsRow label={t('settings.email')} value={email} editing={editing} onEdit={() => setEditing(true)}>
       <Formik
-        initialValues={{ email }}
+        initialValues={{ email, password: '' }}
+        validate={validate}
         onSubmit={values => onSubmit(values, setEditing)}
         onReset={() => {
           setError(undefined);
@@ -28,7 +36,8 @@ const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
       >
         <Form noValidate className="flex flex-col gap-4">
           <TextField type="email" name="email" label={t('user.email')} autoComplete="email" />
-          <SettingsActions error={error ? t(`settings.personal.email.${error}`) : undefined} />
+          {email && <TextField type="password" name="password" label={t('settings.change.password.old')} autoComplete="current-password" />}
+          <SettingsActions error={error ? t(error) : undefined} />
         </Form>
       </Formik>
     </SettingsRow>

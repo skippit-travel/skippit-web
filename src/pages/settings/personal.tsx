@@ -16,12 +16,18 @@ import UploadPhoto from 'components/settings/personal/upload-photo';
 import ChangePassword, { type PasswordValues } from 'components/settings/personal/change-password';
 import { useNotification } from 'components/general/notification';
 
+function emailErrorKey({ status, data }: { status: number; data?: { error?: string } }) {
+  if (status === 409) return 'settings.personal.email.409';
+  if (data?.error === 'error.email.change.password.not.match') return 'settings.personal.email.password.wrong';
+  return 'settings.personal.save.failed';
+}
+
 type SetEditingDef = (editing: boolean) => void;
 
 const PersonalSettingsPage = () => {
   const { t } = useI18n();
   const { notifyError } = useNotification();
-  const [error, setError] = useState<number>();
+  const [emailError, setEmailError] = useState<string>();
   const [passwordRefused, setPasswordRefused] = useState(false);
   const { data: settings = {}, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
   const { data: photo, mutate: mutatePhoto } = useSWR<ImageDef | ''>(paths.settingsImage);
@@ -42,7 +48,7 @@ const PersonalSettingsPage = () => {
 
   function changeSuccess(setEditing: SetEditingDef) {
     mutateSettings().then(() => {
-      setError(undefined);
+      setEmailError(undefined);
       setEditing(false);
     });
   }
@@ -67,7 +73,7 @@ const PersonalSettingsPage = () => {
           notifySaveFailed();
           return;
         }
-        setError(err.response.status);
+        setEmailError(emailErrorKey(err.response));
       });
   }
 
@@ -96,7 +102,7 @@ const PersonalSettingsPage = () => {
           />
         </div>
         <EditName firstName={settings.firstName} lastName={settings.lastName} onSubmit={putName} />
-        <EditEmail email={settings.email} error={error} onSubmit={putEmail} setError={setError} />
+        <EditEmail email={settings.email} error={emailError} onSubmit={putEmail} setError={setEmailError} />
         <ChangePassword
           lastChanged={settings.passwordLastChanged}
           refused={passwordRefused}
