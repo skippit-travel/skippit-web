@@ -9,7 +9,7 @@ import useI18n from 'i18n/use-i18n';
 import { toMetaDescription } from 'utils/meta';
 import useBookParams from 'hooks/book/use-book-params';
 import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
-import { HttpResponseCode } from 'utils/vars/commons/http';
+import { isMissing } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/layout-default';
 import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
@@ -42,8 +42,9 @@ const SkipperPage = () => {
       title={profile && t('meta.profile.title', { name: profile.name })}
       description={profile && (toMetaDescription(profile.bio) || t('meta.profile.description', { name: profile.name }))}
     >
-      {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
-      {!error && (
+      {isMissing(error?.response?.status) ? (
+        <NotFoundComponent />
+      ) : (
         <BusinessProfile
           profile={profile}
           meInfo={meInfo}

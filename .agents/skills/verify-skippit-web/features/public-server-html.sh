@@ -11,6 +11,8 @@
 # expects: an unknown or malformed skipper or yacht id answers 404 (server-render.ts: serverRender) -> Read unknown pages
 # expects: a signed-in owner's cookie never changes the HTML: the owner's draft profile still answers 404 without the owner's data (server-render.ts: fetchPublic) -> Read as a signed-in owner
 # expects: content the server rendered is not covered by the loading overlay while the browser refreshes it (swr-config.ts: showLoadingUntilFirstData) -> Open in a browser
+# expects: a product page keeps the server's content when the browser's refresh of it fails (profiles/[id].tsx: SkipperPage; yachts/[id].tsx: BoatPage) -> Open in a browser
+# expects: a malformed skipper or yacht id shows the Not Found image (http.ts: isMissing) -> Open malformed ids
 # expects: the browser takes over the server's HTML without rendering it again (server-render.ts: serverRender) -> Open in a browser
 # expects: the sitemap lists the public pages and every active skipper and yacht, and no draft (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
 # expects: a skipper that stops being active leaves the sitemap (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
@@ -101,7 +103,7 @@ grep -qiE '^cache-control:.*(private|no-store)' "$EVIDENCE/home-headers.txt"
 if grep -qi '^set-cookie' "$EVIDENCE/home-headers.txt"; then exit 1; fi
 curl -fsS -b "$jar" -H 'Content-Type: application/json' -H 'X-Skippit-Request: 1' -H "Origin: $WEB" --data '{"grant_type":"refresh_token","scope":"token"}' "$API/authentication/refresh" | jq -e .access_token > /dev/null
 
-step "Open in a browser" "A browser opens the skipper, the yacht, the search and home with the backend's answers held back; the content shows with no loading overlay, and no page reports a hydration error."
+step "Open in a browser" "A browser opens the skipper, the yacht, the search and home with every backend answer held back, and the backend then refuses them; the content shows with no loading overlay, stays, and no page reports a hydration error."
 pw.sh open "$WEB/legal/cookies" > /dev/null
 pw.sh run-code "async page => {
   const errors = [];
@@ -109,11 +111,11 @@ pw.sh run-code "async page => {
   page.on('pageerror', error => errors.push(String(error).slice(0, 300)));
   const held = [];
   let holding = true;
-  await page.route(/\/api\/(product|search|commons)\//, route => holding ? held.push(route) : route.continue());
+  await page.route(/\/api\//, route => holding ? held.push(route) : route.continue());
   try {
     for (const [path, heading] of [['/profiles/$id', '$name'], ['/yachts/$yacht_id', '$yacht'], ['/search?from=$from&to=$(date -d "$from +2 days" +%F)', '$name'], ['/', 'Find a skipper for your week at sea']]) {
       holding = true;
-      const asked = page.waitForRequest(/\/api\/(product|search|commons)\//);
+      const asked = page.waitForRequest(/\/api\//);
       await page.goto('$WEB' + path);
       await asked;
       await page.getByRole('heading', { name: heading }).first().waitFor();
@@ -121,12 +123,24 @@ pw.sh run-code "async page => {
       await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached', timeout: 15000 });
       if (path.startsWith('/profiles')) await page.screenshot({ path: '$EVIDENCE/profile-first-view.png' });
       holding = false;
-      for (const route of held.splice(0)) await route.continue().catch(() => {});
+      const refused = page.waitForResponse(response => response.status() === 503);
+      for (const route of held.splice(0)) await route.fulfill({ status: 503, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' } });
+      await refused;
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      if (!await page.getByRole('heading', { name: heading }).first().isVisible()) throw new Error(path + ' lost its content when its refresh failed');
     }
   } finally {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   }
   if (errors.length) throw new Error(errors.join(' | '));
+}" > /dev/null
+
+step "Open malformed ids" "A browser opens /profiles/abc and /yachts/abc; both show the Not Found image."
+pw.sh run-code "async page => {
+  for (const path of ['/profiles/abc', '/yachts/abc']) {
+    await page.goto('$WEB' + path);
+    await page.getByRole('img', { name: 'Not Found' }).waitFor();
+  }
 }" > /dev/null
 
 step "Read sitemap" "The sitemap lists the public pages, the active skipper and the yacht, not the draft; a skipper that becomes hidden leaves it; robots.txt names it."

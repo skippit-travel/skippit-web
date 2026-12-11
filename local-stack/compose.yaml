@@ -26,6 +26,7 @@ services:
   backend-forward:
     profiles: [app-container]
     image: alpine/socat:1.8.0.3
+    init: true
     network_mode: service:app
     depends_on:
       app:

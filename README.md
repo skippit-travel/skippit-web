@@ -89,8 +89,9 @@ The same image supports two arrangements:
   credentials and adds `X-Skippit-Request: 1` to authentication requests. It refuses absolute
   URLs, so the bearer token never goes to another host.
 - The Next.js server also calls the backend, signed out, to render the public pages and
-  `/sitemap.xml`. It uses `BACKEND_SKIPPIT_API_URL`, or else `SKIPPIT_PUBLIC_API_URL`. When the
-  backend is slow or down, the page is sent without its data and the browser loads it.
+  `/sitemap.xml`. It uses `BACKEND_SKIPPIT_API_URL`, or else `SKIPPIT_PUBLIC_API_URL`: the
+  same-origin arrangement has to set the first. When the backend is slow or down, the page is sent
+  without its data and the browser loads it.
 - Social callbacks (`/auth/login/{google,twitter}`, `/auth/link/{google,twitter}`) and email links
   stay on the frontend origin in both arrangements. Register them on that hostname only.
 - Serve the app from one canonical origin per environment. The edge redirects every alias (for

@@ -8,7 +8,7 @@ import { serverRender } from 'actions/server-render';
 import useBookParams from 'hooks/book/use-book-params';
 import { YachtDef } from 'utils/shapes/product/yacht-shape';
 import Yacht from 'components/public/product/yacht/yacht';
-import { HttpResponseCode } from 'utils/vars/commons/http';
+import { isMissing } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/layout-default';
 import { transformYacht } from 'utils/transform/transform-yacht';
 import useCheckAvailability from 'hooks/book/use-check-availability';
@@ -32,17 +32,20 @@ const BoatPage = () => {
   const yacht = data && [data.name, data.location?.name].filter(Boolean).join(', ');
   return (
     <LayoutDefault title={yacht && t('meta.yacht.title', { yacht })} description={yacht && t('meta.yacht.description', { yacht })}>
-      {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
-      {data && (
-        <Yacht
-          data={transformYacht(data)}
-          from={from}
-          to={to}
-          guests={guests}
-          availableDates={availableDates}
-          offer={offer}
-          onBook={onBook}
-        />
+      {isMissing(error?.response?.status) ? (
+        <NotFoundComponent />
+      ) : (
+        data && (
+          <Yacht
+            data={transformYacht(data)}
+            from={from}
+            to={to}
+            guests={guests}
+            availableDates={availableDates}
+            offer={offer}
+            onBook={onBook}
+          />
+        )
       )}
     </LayoutDefault>
   );

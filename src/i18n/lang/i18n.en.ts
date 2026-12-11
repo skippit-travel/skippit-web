@@ -200,6 +200,7 @@ export default {
   'meta.profile.description': 'See the profile of %{name} and book your skipper for a sailing trip on Skippit.',
   'meta.yacht.title': '%{yacht} | Yacht charter on Skippit',
   'meta.yacht.description': 'Charter %{yacht}: see photos, equipment, specifications and available dates on Skippit.',
+  'meta.legal.title': '%{title} | Skippit',
   'meta.privacy.description': 'How Skippit collects, uses and protects your personal data, and the rights you have over it.',
   'meta.terms.description': 'The terms for booking a skipper or a yacht on Skippit: payment, cancellations, refunds and liability.',
   'meta.cookies.description': 'How Skippit uses cookies.',
