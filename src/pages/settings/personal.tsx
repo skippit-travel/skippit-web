@@ -18,7 +18,7 @@ import { useNotification } from 'components/general/notification';
 
 function emailErrorKey({ status, data }: { status: number; data?: { error?: string } }) {
   if (status === 409) return 'settings.personal.email.409';
-  if (data?.error === 'error.email.change.password.not.match') return 'settings.personal.email.password.wrong';
+  if (data?.error === 'error.email.change.password.not.match') return 'settings.change.password.old.wrong';
   return 'settings.personal.save.failed';
 }
 
@@ -65,6 +65,7 @@ const PersonalSettingsPage = () => {
   }
 
   function putEmail(values: EmailValues, setEditing: SetEditingDef) {
+    setEmailError(undefined);
     api
       .put(paths.settingsPersonalEmail, values)
       .then(() => changeSuccess(setEditing))
@@ -102,7 +103,13 @@ const PersonalSettingsPage = () => {
           />
         </div>
         <EditName firstName={settings.firstName} lastName={settings.lastName} onSubmit={putName} />
-        <EditEmail email={settings.email} error={emailError} onSubmit={putEmail} setError={setEmailError} />
+        <EditEmail
+          email={settings.email}
+          hasPassword={settings.hasPassword}
+          error={emailError}
+          onSubmit={putEmail}
+          setError={setEmailError}
+        />
         <ChangePassword
           lastChanged={settings.passwordLastChanged}
           refused={passwordRefused}

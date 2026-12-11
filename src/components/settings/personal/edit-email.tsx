@@ -8,18 +8,19 @@ export type EmailValues = { email: string; password: string };
 
 type Props = {
   email?: string;
+  hasPassword?: boolean;
   error?: string;
   onSubmit: (values: EmailValues, setEditing: (editing: boolean) => void) => void;
   setError: (error: string | undefined) => void;
 };
 
-const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
+const EditEmail = ({ email = '', hasPassword, error, onSubmit, setError }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
 
   function validate(values: EmailValues) {
     const errors: FormikErrors<EmailValues> = {};
-    if (email && !values.password) errors.password = 'settings.change.password.old.required';
+    if (hasPassword && !values.password) errors.password = 'settings.change.password.old.required';
     return errors;
   }
 
@@ -36,7 +37,7 @@ const EditEmail = ({ email = '', error, onSubmit, setError }: Props) => {
       >
         <Form noValidate className="flex flex-col gap-4">
           <TextField type="email" name="email" label={t('user.email')} autoComplete="email" />
-          {email && <TextField type="password" name="password" label={t('settings.change.password.old')} autoComplete="current-password" />}
+          {hasPassword && <TextField type="password" name="password" label={t('settings.change.password.old')} autoComplete="current-password" />}
           <SettingsActions error={error ? t(error) : undefined} />
         </Form>
       </Formik>
