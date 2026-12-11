@@ -20,6 +20,7 @@
 # expects: a skipper or yacht that stops being active leaves the sitemap (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
 # expects: robots.txt allows every page and names the sitemap (robots.txt.tsx: getServerSideProps) -> Read sitemap
 # expects: with the backend down, home and search answer 200 with their own content, and product pages 503 (server-render.ts: serverRender) -> Backend down or slow
+# expects: a profile whose reviews cannot be loaded is still sent whole, with 200 (server-render.ts: serverRender) -> Backend down or slow
 # expects: with a backend that never answers, pages are sent within seconds (server-render.ts: fetchPublic) -> Backend down or slow
 # expects: the sitemap answers 503 while the backend is down, and 404 without a site address (sitemap.xml.tsx: getServerSideProps) -> Backend down or slow
 
@@ -173,18 +174,20 @@ for path in "/profiles/$id" "/yachts/$yacht_id"; do
 done
 db.sh "update skp_product set status = 'ACTIVE' where id in ($id, $yacht_id)" > /dev/null
 
-step "Backend down or slow" "Copies of the frontend image whose backend refuses or never answers send home and search with status 200 and product pages with 503, within seconds; the sitemap answers 503, and 404 without a site address."
+step "Backend down or slow" "Copies of the frontend image whose backend refuses or never answers send home and search with status 200 and product pages with 503, within seconds; the sitemap answers 503, and 404 without a site address. A copy whose backend fails only for reviews sends the profile with 200."
 app=$(docker ps -q --filter "label=com.docker.compose.project=$(cat "$VERIFY_RUN_DIR/web-project")" --filter 'label=com.docker.compose.service=app')
 test -n "$app" || { echo "this step needs the frontend image: run with VERIFY_APP=build" >&2; exit 1; }
-docker run --rm --name "$probe" --network none --memory 768m --entrypoint sh "$(docker inspect "$app" --format '{{.Config.Image}}')" -c '
+docker run --rm --name "$probe" --env PROFILE="$(api.sh GET "/api/product/crew/$id")" --network none --memory 768m --entrypoint sh "$(docker inspect "$app" --format '{{.Config.Image}}')" -c '
   node -e "require(\"net\").createServer(() => {}).listen(9001)" &
+  node -e "require(\"http\").createServer((request, response) => { if (!request.url.startsWith(\"/api/product/crew/\")) response.statusCode = 500; response.end(process.env.PROFILE); }).listen(9002)" &
   HOSTNAME=127.0.0.1 PORT=4001 SKIPPIT_PUBLIC_SITE_URL=https://example.com BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9 node server.js > /dev/null 2>&1 &
   HOSTNAME=127.0.0.1 PORT=4002 SKIPPIT_PUBLIC_SITE_URL=https://example.com BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9001 node server.js > /dev/null 2>&1 &
   HOSTNAME=127.0.0.1 PORT=4003 BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9 node server.js > /dev/null 2>&1 &
+  HOSTNAME=127.0.0.1 PORT=4004 BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9002 node server.js > /dev/null 2>&1 &
   node -e "
     (async () => {
       const pages = [\"/\", \"/search\", \"/search/yachts\", \"/legal/terms\", \"/profiles/1\", \"/yachts/1\", \"/sitemap.xml\", \"/robots.txt\"];
-      for (const [kind, port, paths] of [[\"down\", 4001, pages], [\"slow\", 4002, pages], [\"no-site\", 4003, [\"/sitemap.xml\", \"/robots.txt\"]]]) {
+      for (const [kind, port, paths] of [[\"down\", 4001, pages], [\"slow\", 4002, pages], [\"no-site\", 4003, [\"/sitemap.xml\", \"/robots.txt\"]], [\"no-reviews\", 4004, [\"/profiles/1\"]]]) {
         for (let tries = 0; tries < 100; tries++) {
           try { await fetch(\"http://127.0.0.1:\" + port + \"/favicon.ico\"); break; } catch { await new Promise(done => setTimeout(done, 200)); }
         }
@@ -192,7 +195,7 @@ docker run --rm --name "$probe" --network none --memory 768m --entrypoint sh "$(
           const began = Date.now();
           const response = await fetch(\"http://127.0.0.1:\" + port + path);
           const body = await response.text();
-          console.log(kind, path, response.status, body.includes(\"<header\") ? \"page\" : \"-\", Date.now() - began);
+          console.log(kind, path, response.status, kind === \"no-reviews\" && !body.includes(\">\" + JSON.parse(process.env.PROFILE).name + \"</h1>\") ? \"no-profile\" : body.includes(\"<header\") ? \"page\" : \"-\", Date.now() - began);
         }
       }
     })();
@@ -215,5 +218,6 @@ slow /yachts/1 503 page
 slow /sitemap.xml 503 -
 slow /robots.txt 200 -
 no-site /sitemap.xml 404 -
-no-site /robots.txt 200 -"
+no-site /robots.txt 200 -
+no-reviews /profiles/1 200 page"
 awk '$5 > 8000 { print "too slow: " $0; slow = 1 } END { exit slow }' "$EVIDENCE/backend-outage.txt"

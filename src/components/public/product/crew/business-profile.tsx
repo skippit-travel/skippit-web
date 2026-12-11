@@ -15,13 +15,16 @@ import ProductMain from 'components/public/product/product-main';
 import ProductAside from 'components/public/product/product-aside';
 import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
+import SkipperReviews from 'components/public/product/crew/skipper-reviews';
 import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
+import type * as Api from 'utils/shapes/api-types';
 
 const Gallery = dynamic(import('components/general/photo/gallery'));
 
 type Props = {
   profile?: SkipperDef;
+  reviews: Api.ReviewResponse[];
   meInfo?: MeInfoDef;
   from?: string;
   to?: string;
@@ -47,7 +50,7 @@ const DetailList = ({ title, items }: { title: string; items: { key: string | nu
   );
 };
 
-const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
+const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
   const { t } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
 
@@ -126,6 +129,12 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
                 {t('BusinessProfile.cv')}
               </a>
             )}
+          </ProductSection>
+        )}
+
+        {reviews.length > 0 && (
+          <ProductSection title={t('BusinessProfile.reviews')}>
+            <SkipperReviews reviews={reviews} />
           </ProductSection>
         )}
       </ProductMain>

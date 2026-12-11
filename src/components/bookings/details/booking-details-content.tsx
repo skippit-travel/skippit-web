@@ -6,17 +6,20 @@ import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
 import Avatar from 'components/general/avatar';
+import Review from 'components/general/review';
 import FactList from 'components/general/fact-list';
 import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
+import ReviewForm from 'components/bookings/details/review-form';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 
 type Props = {
   booking: BookingDef;
   counterpart: { name: string; photo?: ImageUrls; role: string; isClient: boolean };
+  onChanged: () => unknown;
 };
 
-const BookingDetailsContent = ({ booking, counterpart }: Props) => {
+const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
   const { t } = useI18n();
   const formatDay = (date: Date) => format(date, 'EEE, d MMM yyyy');
   const messageHref = `${counterpart.isClient ? ROUTES.BUSINESS_MESSAGES : ROUTES.MESSAGES}/${booking.conversation?.id}`;
@@ -40,6 +43,16 @@ const BookingDetailsContent = ({ booking, counterpart }: Props) => {
           )}
         </div>
       </ProductSection>
+      {!counterpart.isClient && booking.customerCanReview && (
+        <ProductSection title={t('BookingDetailsContent.review.write')}>
+          <ReviewForm booking={booking} onChanged={onChanged} />
+        </ProductSection>
+      )}
+      {booking.review && (
+        <ProductSection title={t('BookingDetailsContent.review')}>
+          <Review review={booking.review} />
+        </ProductSection>
+      )}
       <ProductSection title={t('BookingDetailsContent.trip')}>
         <FactList
           facts={[
