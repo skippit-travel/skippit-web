@@ -8,7 +8,7 @@ const BusinessMessagesPage = () => {
   const { query } = useRouter();
   return (
     <LayoutDefault isBusinessView fullWidth fullHeight hideFooter>
-      <MessagesPage conversationId={Number(query.id?.[0])} />
+      <MessagesPage conversationId={query.id ? Number(query.id[0]) : undefined} />
     </LayoutDefault>
   );
 };
