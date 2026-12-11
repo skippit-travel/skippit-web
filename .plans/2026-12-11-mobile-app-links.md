@@ -19,7 +19,7 @@ the app itself, so only the Apple file lists them.
 ## Paths the app opens
 
 `/auth/verify/*`, `/auth/forgot/change`, `/trips`, `/trips/*`, `/messages`, `/messages/*`,
-`/business/bookings/*`, `/business/messages`, `/business/messages/*`, `/profiles/*`, `/yachts/*`.
+`/business/bookings/*`, `/business/messages`, `/business/messages/*`, `/profiles/*`, `/yachts/*`. Each opens the app under `/el`, the site in Greek, too.
 
 The mobile app uses the same list. Everything else stays in the browser, in particular the social
 login callbacks (`/auth/login/*`, `/auth/link/*`), `/payments/*`, `/book/*`, `/newsletter/*`,
