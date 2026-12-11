@@ -149,6 +149,7 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
           locations={locations}
           offer={offer}
           meInfo={meInfo}
+          instant={profile.requireApproval === false}
           onBook={onBook}
         />
       </ProductAside>

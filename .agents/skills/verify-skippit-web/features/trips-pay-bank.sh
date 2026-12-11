@@ -4,7 +4,7 @@
 # expects: the payment page shows the Payment title, a disabled Pay now button until the card form is ready and the secure payment note (bank.tsx: BankPage) -> Open payment page
 # expects: when the client token cannot be loaded the page says payments are unavailable and offers no Pay now (bank.tsx: BankPage) -> Payments unavailable
 # expects: Pay now posts only the booking id and the card nonce; a booking that waits for the host's approval is only authorised, stays unpaid, and the request sent page opens (bank.tsx: onBuy) -> Pay now
-# expects: a booking of a listing that skips approval is paid at once, and the link's query reaches the request sent page (bank.tsx: onBuy) -> Pay without approval
+# expects: a booking of a listing that skips approval is paid at once, and the page that opens says the booking is confirmed and keeps the link's query (bank.tsx: onBuy; success.tsx: PaymentSuccessPage) -> Pay without approval
 # expects: Pay now is disabled while a payment is in flight, so a double click posts one checkout (bank.tsx: onBuy, BankPage) -> Double click Pay now
 # expects: a card form with invalid details posts nothing, shows no failure message and enables Pay now again (bank.tsx: onBuy) -> Pay with an invalid card form
 # expects: a card the backend declines shows the failure message, clears the card from the card form and stays on the page with the booking unpaid, and the next attempt hides it and succeeds (bank.tsx: onBuy, BankPage) -> Payment fails, Pay again
@@ -79,7 +79,7 @@ pw.sh run-code "async page => {
 test -n "$(db.sh "select braintree_id from skp_booking where id = $paid")"
 api.sh --as "$client" GET "/api/bookings/$paid" | tee "$EVIDENCE/booking-paid.json" | jq -e '.paymentStatus == "PAYMENT_PENDING"' > /dev/null
 
-step "Pay without approval" "Let the host turn approval off, book again, open the payment page with requireApproval=false and pay; the booking is paid at once and the request sent page keeps the link's query."
+step "Pay without approval" "Let the host turn approval off, book again, open the payment page with requireApproval=false and pay; the booking is paid at once, and the page that opens says it is confirmed and keeps the link's query."
 api.sh --as "$(jq -r .ownerEmail <<< "$skipper")" POST "/api/business/listings/skippers/$sid/availability" '{"requireApproval":false}' | jq -e '.requireApproval == false' > /dev/null
 direct=$(book 2)
 pw.sh run-code "async page => {
@@ -90,6 +90,8 @@ pw.sh run-code "async page => {
   $loaded
   await page.getByRole('button', { name: 'Pay now' }).click();
   await page.waitForURL('**/book/success?bookingId=$direct&requireApproval=false');
+  await page.getByRole('heading', { name: 'Booking confirmed', level: 1 }).waitFor();
+  await page.getByText('Your dates are booked. You’ll find the details in your trips.', { exact: true }).waitFor();
 }" > /dev/null
 wait_for 15 bash -c 'api.sh --as "$0" GET "/api/bookings/$1" | jq -e ".paymentStatus == \"PAYMENT_CONFIRMED\""' "$client" "$direct"
 

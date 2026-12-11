@@ -5280,6 +5280,7 @@ export interface components {
             id?: number;
             paymentStatus?: components["schemas"]["PaymentStatus"];
             productName?: string;
+            requireApproval?: boolean;
             /** Format: date */
             to?: string;
             /** Format: int32 */
@@ -5481,6 +5482,7 @@ export interface components {
             paymentStatus: components["schemas"]["PaymentStatus"];
             product: components["schemas"]["ProductTeaserResponse"];
             productType: components["schemas"]["ProductType"];
+            requireApproval?: boolean;
             review?: components["schemas"]["ReviewResponse"];
             /** Format: date */
             to: string;
@@ -5517,6 +5519,7 @@ export interface components {
             paymentStatus: components["schemas"]["PaymentStatus"];
             product: components["schemas"]["ProductTeaserResponse"];
             productType: components["schemas"]["ProductType"];
+            requireApproval?: boolean;
             /** Format: date */
             to: string;
             user: components["schemas"]["UserNameResponse"];
@@ -5637,6 +5640,7 @@ export interface components {
             paymentStatus: components["schemas"]["PaymentStatus"];
             product: components["schemas"]["ProductTeaserResponse"];
             productType: components["schemas"]["ProductType"];
+            requireApproval?: boolean;
             /** Format: date */
             to: string;
             user: components["schemas"]["UserNameResponse"];
@@ -5721,7 +5725,7 @@ export interface components {
             url: string;
         };
         /** @enum {string} */
-        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_REQUEST_EXPIRED" | "BOOKING_CANCELED" | "BOOKING_CANCELED_BUSINESS" | "NEW_MESSAGE";
+        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_REQUEST_EXPIRED" | "INSTANT_BOOKING_USER" | "INSTANT_BOOKING_BUSINESS" | "INSTANT_BOOKING_EXPIRED" | "BOOKING_CANCELED" | "BOOKING_CANCELED_BUSINESS" | "NEW_MESSAGE";
         EmailTemplateDto: {
             event: components["schemas"]["EmailEvent"];
             status?: components["schemas"]["Status"];

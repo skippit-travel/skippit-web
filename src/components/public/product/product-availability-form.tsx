@@ -19,13 +19,14 @@ type Props = {
   locations?: { label: string; value?: string }[];
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
+  instant?: boolean;
   onBook: (offer?: OfferDef) => void;
 };
 
 const fieldClass = 'flex h-14 w-full flex-col justify-center border-0 bg-transparent px-3.5 text-left font-sans outline-none focus-visible:bg-tint';
 const fieldLabelClass = 'text-xs font-semibold text-ink';
 
-const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableDates, locations, offer, meInfo, onBook }: Props) => {
+const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableDates, locations, offer, meInfo, instant, onBook }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
@@ -130,7 +131,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
         disabled={!isBookEnabled}
         className="mt-5 h-12 w-full cursor-pointer rounded-control border-0 bg-primary font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
       >
-        {t('BusinessProfileCheckAvailability.request')}
+        {t(`BusinessProfileCheckAvailability.${instant ? 'instant' : 'request'}`)}
       </button>
       <p className="m-0 mt-3 text-center text-sm text-muted">{t('BusinessProfileCheckAvailability.no-charge')}</p>
     </div>
