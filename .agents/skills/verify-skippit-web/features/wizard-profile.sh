@@ -94,3 +94,4 @@ pw.sh run-code "async page => {
   await main.getByRole('button', { name: 'Delete', exact: true }).waitFor({ state: 'detached', timeout: 10000 });
 }" > /dev/null
 api.sh --as "$owner" GET /api/business/listings/skippers/$id | jq -e '.values.userPhoto == null' > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/photo-deleted-after-upload.png" > /dev/null

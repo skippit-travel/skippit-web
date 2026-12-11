@@ -165,3 +165,4 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   if (nextPages.length !== 1 || !nextPages[0].includes('page=1')) throw new Error('after the first page the list requested ' + nextPages.length + ' pages, not only the second: ' + nextPages.slice(0, 6).join(' '));
   if (await teasers.count() !== 11) throw new Error('the list changed after its last page');
 }" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh screenshot --filename="$EVIDENCE/next-page.png" > /dev/null
