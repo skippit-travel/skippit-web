@@ -13,7 +13,7 @@ const CompanionBooking = ({ companion, isClient }: Props) => {
   return (
     <div className="flex flex-col gap-3 text-[15px]">
       <div className="flex flex-wrap items-center gap-3">
-        {isClient ? <span className="font-semibold text-ink">{name}</span> : <Link href={`${ROUTES.TRIPS}/${companion.id}`} className="font-semibold">{name}</Link>}
+        {isClient ? <span className="font-semibold text-ink">{name}</span> : <Link href={`${ROUTES.TRIPS}/${companion.id}`} className="font-semibold underline">{name}</Link>}
         <BookingBadges bookStatus={companion.bookStatus} />
       </div>
       {companion.endsWithThisBooking && <p className="m-0 text-muted">{t('CompanionBooking.endsTogether')}</p>}

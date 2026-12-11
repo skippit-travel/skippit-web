@@ -7,10 +7,10 @@
 # expects: with no skipper picked, Request to book still asks for the yacht alone (book-request.tsx: onBook) -> Yacht alone
 # expects: a yacht without a marina offers no skipper, and a marina without a free one says so (skipper-picker.tsx: SkipperPicker) -> No skipper
 # expects: a trip the server refuses shows an error, the page stays and nothing is booked (book-request.tsx: onBookTrip) -> Refused
-# expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm; success.tsx: PaymentSuccessPage) -> Request and pay
+# expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
-# expects: the admin's list names the other booking of a trip with its status, and Approve says that the customer is charged once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
+# expects: the admin's list names the other booking of a trip with its status, Reject that the other booking is canceled too, and Approve whether the customer is charged now or once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
 # expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
 # expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage, canPay) -> Cancel the trip, Pay later
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
@@ -169,13 +169,17 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   if (await page.getByRole('link', { name: 'Yacht: $yacht_name' }).count()) throw new Error('the skipper gets a link to the customer’s trip');
 }" > /dev/null
 
-step "The admin accepts" "The admin finds the yacht's request, which names the skipper's booking. Approve says that the customer is charged once both are approved, and nothing is charged."
+step "The admin accepts" "The admin finds the yacht's request, which names the skipper's booking. Reject says that the skipper's is canceled too, and Approve that the customer is charged once both are approved. After it nothing is charged, and Approve of the skipper's booking says that both cards are charged now."
 VERIFY_SESSION=$VERIFY_FEATURE-admin signin.sh "$admin" /admin/bookings
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   $lib
   await search(page, '$yacht_name');
   const row = rowById(page, $y);
   await row.getByText('Trip with booking #$s: Pending approval', { exact: true }).waitFor();
+  await row.getByRole('button', { name: 'Reject', exact: true }).click();
+  await page.getByRole('dialog').getByText(/Booking #$s of the same trip is canceled too\.\$/).waitFor();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
   await row.getByRole('button', { name: 'Approve', exact: true }).click();
   await page.getByRole('dialog').getByText('Approve booking #$y? It is one trip with booking #$s: the customer is charged once that is approved too.').waitFor();
 }" > /dev/null
@@ -184,6 +188,10 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   $lib
   await confirmDialog(page, 'Confirm');
   await rowById(page, $y).waitFor({ state: 'detached' });
+  await search(page, '$skipper');
+  await rowById(page, $s).getByRole('button', { name: 'Approve', exact: true }).click();
+  await page.getByRole('dialog').getByText('Approve booking #$s? Booking #$y of the same trip is already approved, so the customer’s cards for both are charged now.').waitFor();
+  await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
 }" > /dev/null
 test "$(db.sh "select book_status || '|' || payment_status from skp_booking where id = $y")" = "APPROVED|PAYMENT_PENDING"
 

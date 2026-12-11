@@ -26,8 +26,9 @@ const PaymentSuccessPage = () => {
     );
   }
   const { companion } = booking;
-  const texts = booking.bookStatus === BookingStatus.APPROVED ? 'BookSuccess.confirmed' : 'BookSuccess';
-  const description = companion?.endsWithThisBooking ? 'BookSuccess.trip.description' : `${texts}.description`;
+  const isUndecidedTrip = companion?.endsWithThisBooking;
+  const texts = booking.bookStatus === BookingStatus.APPROVED && !isUndecidedTrip ? 'BookSuccess.confirmed' : 'BookSuccess';
+  const description = isUndecidedTrip ? 'BookSuccess.trip.description' : `${texts}.description`;
   return (
     <LayoutDefault>
       <div className="mx-auto flex w-full max-w-md flex-col items-center py-10 text-center">

@@ -1,6 +1,7 @@
 import useSWR from 'swr';
 import useI18n from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
+import { useIdToken } from 'auth/auth-store';
 import usePages from 'hooks/use-pages';
 import type { YachtDef } from 'utils/shapes/product/yacht-shape';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
@@ -23,25 +24,27 @@ const rowClass =
 const SkipperPicker = ({ yachtId, from, to, selected, onSelect }: Props) => {
   const { t } = useI18n();
   const { data: yacht } = useSWR<YachtDef>(paths.productYacht(yachtId));
+  const { id: me } = useIdToken();
   const marina = yacht?.location;
   const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(
     marina?.code ? paths.searchCrew : null,
     { locations: marina?.code, types: 'SKIPPER', from, to, size: 5 }
   );
   if (!marina?.code || !items) return null;
+  const skippers = items.filter(skipper => skipper.user.id !== me);
 
   return (
     <ProductSection title={t('SkipperPicker.title')}>
       <p className="m-0 mb-4 text-[15px] text-muted">
-        {t(items.length ? 'SkipperPicker.description' : 'SkipperPicker.none', { marina: marina.name })}
+        {t(skippers.length ? 'SkipperPicker.description' : 'SkipperPicker.none', { marina: marina.name })}
       </p>
-      {items.length > 0 && (
+      {skippers.length > 0 && (
         <div className="flex flex-col gap-3">
           <label className={rowClass}>
             <input type="radio" name="skipper" checked={!selected} onChange={() => onSelect(undefined)} className="size-5 shrink-0 accent-ink" />
             <span className="font-semibold text-ink">{t('SkipperPicker.without')}</span>
           </label>
-          {items.map(transformProfileTeaser).map(skipper => (
+          {skippers.map(transformProfileTeaser).map(skipper => (
             <label key={skipper.id} className={rowClass}>
               <input type="radio" name="skipper" checked={selected?.id === skipper.id} onChange={() => onSelect(skipper)} className="size-5 shrink-0 accent-ink" />
               <Avatar name={skipper.name} photo={skipper.user.photo} className="size-12 text-lg" />
