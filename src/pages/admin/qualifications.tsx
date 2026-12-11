@@ -10,8 +10,9 @@ import TextField from 'components/general/fields/text-field';
 import SelectField from 'components/general/fields/select-field';
 import { createColumns } from 'components/cms/table/data-table';
 import { QualificationTypeOptions } from 'utils/vars/commons/qualification-type';
+import type * as Api from 'utils/shapes/api-types';
 
-type Qualification = { id: number; title: string; country: string; type: string; status: string };
+type Qualification = Api.AdminQualificationResponse;
 
 const AdminQualificationsPage = () => {
   const { t } = useI18n();

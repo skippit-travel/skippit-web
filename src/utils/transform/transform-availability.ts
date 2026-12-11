@@ -1,6 +1,7 @@
 import { parseDateOnly } from 'utils/date';
+import type * as Api from 'utils/shapes/api-types';
 
-export type ApiAvailabilityDate = { id: number; amount: number; discount: number; amountFinal: number; date: string };
+export type ApiAvailabilityDate = Api.AvailabilityDateResponse;
 
 export function transformAvailabilityDates(dates?: ApiAvailabilityDate[] | null) {
   if (!dates) return [];

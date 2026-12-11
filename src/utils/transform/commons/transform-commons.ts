@@ -1,19 +1,8 @@
 import type { Translate } from 'i18n/use-i18n';
-import type TagDef from 'utils/shapes/commons/tag-def';
-import type LanguageDef from 'utils/shapes/commons/language-def';
-import type AreaGroupDef from 'utils/shapes/commons/area-group-def';
-import type QualificationDef from 'utils/shapes/commons/qualification-def';
-import type { CountryDef, RegionDef } from 'utils/shapes/commons/location-shapes';
 import { QualificationType } from 'utils/vars/commons/qualification-type';
+import type * as Api from 'utils/shapes/api-types';
 
-export type ApiCommons = {
-  tags: TagDef[];
-  countries: CountryDef[];
-  regions: RegionDef[];
-  languages: LanguageDef[];
-  areaGroups: AreaGroupDef[];
-  qualifications: QualificationDef[];
-};
+export type ApiCommons = Api.CommonsDto;
 
 export default function transformCommons(commons: ApiCommons, t: Translate) {
   return {

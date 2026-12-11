@@ -22,6 +22,7 @@ import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 import OverviewOffer from 'components/public/book/overview/overview-offer';
+import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
   productType: Product;
@@ -48,7 +49,7 @@ const BookRequest = ({ productType, overview }: Props) => {
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
     const departure = overview?.requestParams.departure?.id;
-    trackLoading(api.post<{ bookingId: number; skipPayment: boolean }>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
+    trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
       res => {
         router.push({
           pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,

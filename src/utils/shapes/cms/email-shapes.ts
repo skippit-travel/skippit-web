@@ -1,4 +1,5 @@
 import Status from 'utils/vars/commons/status';
+import type * as Api from 'utils/shapes/api-types';
 
 export type EmailTranslationDef = {
   id: '' | number;
@@ -18,12 +19,7 @@ export type EmailTemplateTestDef = {
   params: EmailParamDef[];
 };
 
-export type EmailTemplateDef = {
-  id: number;
-  event: string;
-  translations: { [locale: string]: EmailTranslationDef };
-  test?: EmailTemplateTestDef;
-};
+export type EmailTemplateDef = Api.EmailTemplateResponse;
 
 export const EmptyTemplateTest: EmailTemplateTestDef = {
   locale: '',
@@ -36,9 +32,12 @@ export const EmptyTranslation: EmailTranslationDef = {
   subject: '',
   body: '',
 };
-export type EmailTemplateFormDef = Omit<EmailTemplateDef, 'id'> & {
+export type EmailTemplateFormDef = Omit<EmailTemplateDef, 'id' | 'event' | 'test' | 'translations'> & {
+  event: EmailTemplateDef['event'] | '';
   id: '' | number;
-}
+  translations: { [locale: string]: EmailTranslationDef };
+  test?: EmailTemplateTestDef;
+};
 export const getEmptyTemplate = (event?: string) => ({
   id: '',
   event: event ?? '',

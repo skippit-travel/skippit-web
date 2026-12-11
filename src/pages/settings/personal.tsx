@@ -42,7 +42,7 @@ const PersonalSettingsPage = () => {
   }
 
   function onDeleteLocal() {
-    if (!photo) return;
+    if (!photo || !photo.id) return;
     onDelete(photo.id, () => mutatePhoto('', { revalidate: false }));
   }
 

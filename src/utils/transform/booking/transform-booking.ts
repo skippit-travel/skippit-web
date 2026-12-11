@@ -1,7 +1,6 @@
 import Product from 'utils/vars/product';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { BookingProductDef } from 'utils/shapes/booking-def';
-import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 import { transformUser } from 'utils/transform/transform-user';
@@ -9,15 +8,9 @@ import transformOffer from 'utils/transform/booking/transform-offer';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import { transformSkipper } from 'utils/transform/product/transform-skipper';
+import type * as Api from 'utils/shapes/api-types';
 
-type ApiBookOverview<P> = {
-  requestParams: { from?: string; to?: string; guests?: number; departure?: { id: number; name: string } };
-  product: P;
-  offer: OfferDef | null;
-  cancellation: { fullRefundDate: string; partialRefundDate: string } | null;
-  isHighSeason: boolean;
-  requireApproval: boolean;
-};
+type ApiBookOverview<P> = Omit<Api.BookingOverviewResponse, 'product'> & { product: P };
 
 function transformBookingProduct(product: BookingProductDef): BookingProductDef {
   if (product.type === Product.SKIPPER) return transformSkipper(product);

@@ -1,18 +1,7 @@
-import { ImageDef } from 'utils/shapes/general/image-shape';
-import { QualificationType } from 'utils/vars/commons/qualification-type';
+import type * as Api from 'utils/shapes/api-types';
 
-type QualificationDef = {
-  id: number;
-  title: string;
-  country?: string;
-  type: QualificationType;
-};
+type QualificationDef = Api.QualificationResponse;
 
-export type SkipperQualificationDef = {
-  id: number;
-  qualification: QualificationDef;
-  other: string;
-  photo: ImageDef;
-};
+export type SkipperQualificationDef = Api.SkipperProfileQualificationResponse & Partial<Pick<Api.SkipperQualificationResponse, 'photo'>>;
 
 export default QualificationDef;

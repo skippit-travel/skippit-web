@@ -1,9 +1,5 @@
-type PayoutDef = {
-  id: number;
-  holderName: string;
-  bankName: string;
-  swift: string;
-  iban: string;
-};
+import type * as Api from 'utils/shapes/api-types';
+
+type PayoutDef = Api.PayoutOptionResponse;
 
 export default PayoutDef;

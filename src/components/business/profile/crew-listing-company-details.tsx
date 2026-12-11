@@ -5,7 +5,6 @@ import useI18n from 'i18n/use-i18n';
 import Status from 'utils/vars/commons/status';
 import SelectField from 'components/general/fields/select-field';
 import type { OptionValue } from 'components/general/inputs/select-input';
-import type CompanyDef from 'utils/shapes/general/company-def';
 import type useCrewListing from 'hooks/listings/use-crew-listing';
 import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
 import type { transformCrewListingCompanies } from 'utils/transform/transform-crew-listing';
@@ -30,7 +29,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
   const { values, setFieldValue } = useFormikContext<CrewFormValues>();
 
   const listedCompany = values.company.id ? companies.find(company => company.id === values.company.id) : undefined;
-  let selectedCompany: Partial<CompanyDef> = {};
+  let selectedCompany: { status?: string } = {};
   if (values.company.id) selectedCompany = listedCompany ?? {};
   else if (values.company.status) selectedCompany = values.company;
 

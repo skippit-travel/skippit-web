@@ -1,18 +1,6 @@
-type TranslationDef = {
-  textEN: string;
-  textEL?: string;
-  textDE?: string;
-  textHR?: string;
-  textIT?: string;
-  textSI?: string;
-  textRU?: string;
-  textCZ?: string;
-  textFR?: string;
-  textPL?: string;
-  textSK?: string;
-  textNL?: string;
-  textES?: string;
-};
+import type * as Api from 'utils/shapes/api-types';
+
+type TranslationDef = Api.Translation;
 
 export const TRANSLATION_EMPTY = {
   textEN: '',

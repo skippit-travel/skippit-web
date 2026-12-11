@@ -22,7 +22,7 @@ const UploadGallery = ({ values, onUpload, onDelete, disableEditing = false }: P
           {!disableEditing && (
             <button
               type="button"
-              onClick={() => onDelete(photo.id)}
+              onClick={() => photo.id && onDelete(photo.id)}
               aria-label={t('UploadGallery.delete', { index: index + 1 })}
               className="absolute top-1.5 right-1.5 flex size-8 cursor-pointer items-center justify-center rounded-full border-0 bg-ink/70 text-white hover:bg-danger"
             >

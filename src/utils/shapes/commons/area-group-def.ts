@@ -1,6 +1,5 @@
-type AreaGroupDef = {
-  id: number,
-  code: string,
-  label?: string,
-};
+import type * as Api from 'utils/shapes/api-types';
+
+type AreaGroupDef = Api.AreaGroupResponse;
+
 export default AreaGroupDef;

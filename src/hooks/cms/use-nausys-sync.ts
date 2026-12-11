@@ -3,8 +3,9 @@ import { format } from 'utils/date';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n, { type Translate } from 'i18n/use-i18n';
+import type * as Api from 'utils/shapes/api-types';
 
-type SyncDates = { commons?: string | null; yachts?: string | null };
+type SyncDates = Api.LastNausysSyncDto;
 type SyncType = keyof SyncDates;
 
 function handleSynced(t: Translate, insertedAt?: string | null) {

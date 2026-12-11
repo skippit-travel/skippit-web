@@ -1,4 +1,3 @@
-export type MeInfoDef = {
-  isOwner?: boolean,
-  isBusiness?: boolean,
-};
+import type * as Api from 'utils/shapes/api-types';
+
+export type MeInfoDef = Api.UserInfoDto;

@@ -1,3 +1,4 @@
+import type * as Api from 'utils/shapes/api-types';
 import type { GetServerSideProps } from 'next';
 import ROUTES from 'utils/vars/routes';
 import { paths } from 'actions/paths';
@@ -5,7 +6,7 @@ import { getSiteUrl } from 'utils/server-config';
 import { fetchPublic } from 'actions/server-render';
 import { getSkipperHref, getYachtHref } from 'utils/url-helpers';
 
-type PublicListings = { skippers: number[]; yachts: number[] };
+type PublicListings = Api.SitemapResponse;
 
 const PAGES = [ROUTES.HOME, ROUTES.SEARCH_SKIPPERS, ROUTES.SEARCH_YACHTS, ROUTES.LEGAL_TERMS, ROUTES.LEGAL_PRIVACY, ROUTES.LEGAL_COOKIES];
 

@@ -1,7 +1,5 @@
-type phone = {
-  dialCode: string,
-  rawValue: string,
-  value: string,
-};
+import type * as Api from 'utils/shapes/api-types';
 
-export default phone;
+type PhoneDef = Api.PhoneResponse;
+
+export default PhoneDef;

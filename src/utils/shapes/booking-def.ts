@@ -1,30 +1,8 @@
-import UserDef from 'utils/shapes/commons/user-def';
-import { OfferDef } from 'utils/shapes/offer-shape';
-import Product from 'utils/vars/product';
-import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
-import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
+import type * as Api from 'utils/shapes/api-types';
+import type UserDef from 'utils/shapes/commons/user-def';
 
-export type BookingProductDef = (SkipperTeaserDef & { type: Product.SKIPPER }) | (YachtTeaserDef & { type: Product.YACHT });
+export type BookingProductDef = Api.ProductTeaserResponse;
 
-type BookingDef = {
-  id: number,
-  user: UserDef,
-  bookStatus?: string,
-  paymentStatus?: string,
-  insertedAt?: string,
-  crew?: object,
-  amount?: number,
-  commission?: number,
-  vat?: number,
-  total?: number,
-  from: string,
-  to: string,
-  guests?: number,
-  offer: OfferDef,
-  product: BookingProductDef,
-  conversation?: { id: number },
-  isHighSeason?: boolean,
-  cancellation?: { fullRefundDate: string, partialRefundDate: string },
-};
+type BookingDef = Omit<Api.BookingDetailsResponse, 'user' | 'product'> & { user: UserDef; product: BookingProductDef };
 
 export default BookingDef;

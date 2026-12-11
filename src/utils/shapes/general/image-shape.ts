@@ -1,15 +1,5 @@
-import { UploadType } from 'utils/vars/commons/file-vars';
+import type * as Api from 'utils/shapes/api-types';
 
-export type ImageUrls = {
-  original: string,
-  small: string,
-  medium: string,
-  large: string,
-  thumbnail: string,
-};
+export type ImageUrls = Pick<Api.ImageResponse, 'original' | 'small' | 'medium' | 'large' | 'thumbnail'>;
 
-export type ImageDef = ImageUrls & {
-  id: number,
-  uploadType: UploadType,
-  alt: string,
-};
+export type ImageDef = Api.ImageResponse;

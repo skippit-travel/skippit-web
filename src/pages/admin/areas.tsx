@@ -13,9 +13,10 @@ import NumberField from 'components/general/fields/number-field';
 import SelectField from 'components/general/fields/select-field';
 import CheckboxField from 'components/general/fields/checkbox-field';
 import { createColumns } from 'components/cms/table/data-table';
+import type * as Api from 'utils/shapes/api-types';
 
-type AreaGroup = { id: number; code: string };
-type Area = { id: number; code: string; keywords: string; order: number; isPort: boolean; areaGroup: { id: number } | null; status: string };
+type AreaGroup = Api.AdminAreaGroupResponse;
+type Area = Api.AdminAreaResponse;
 
 const NO_GROUPS: AreaGroup[] = [];
 

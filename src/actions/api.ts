@@ -1,5 +1,6 @@
 import type { AxiosRequestConfig } from 'axios';
 import backendClient from 'actions/backend-client';
+import type * as Api from 'utils/shapes/api-types';
 
 export { isAxiosError } from 'axios';
 
@@ -9,7 +10,7 @@ export type ApiKey = string | readonly [string, Query];
 
 export type Page<T> = {
   content: T[];
-  page: { size: number; number: number; totalElements: number; totalPages: number };
+  page: Api.PageMetadata;
 };
 
 const api = {

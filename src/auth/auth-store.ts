@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { mutate } from 'swr';
 import type { AxiosError, AxiosInstance } from 'axios';
+import type * as Api from 'utils/shapes/api-types';
 import Globals from 'utils/globals';
 import { paths } from 'actions/paths';
 import { decodeJwt, isExpired } from 'auth/jwt-utils';
@@ -12,8 +13,8 @@ declare module 'axios' {
 }
 
 type Jwt = { accessToken: string; expiration: number; authorities: string[] };
-export type IdToken = { id: number; name?: string; username?: string };
-type Tokens = { access_token: string; id_token?: IdToken };
+export type IdToken = Api.IdToken;
+type Tokens = Api.JwtToken;
 type AuthState = { initialized: boolean; jwt: Jwt | null; idToken: IdToken | null };
 
 const initialState: AuthState = { initialized: false, jwt: null, idToken: null };

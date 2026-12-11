@@ -23,7 +23,7 @@ const licenceIcons: Record<string, typeof Anchor> = { [LicenceType.SAILBOAT]: Sa
 const SearchWidget = ({ options }: Props) => {
   const { t } = useI18n();
   const filters = useSearchFilters();
-  const [product, setProduct] = useState(Product.SKIPPER);
+  const [product, setProduct] = useState<Product>(Product.SKIPPER);
   const [dates, setDates] = useState<DateRange>([
     filters.from ? parseDateOnly(filters.from as string) : null,
     filters.to ? parseDateOnly(filters.to as string) : null,

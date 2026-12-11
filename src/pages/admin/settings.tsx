@@ -9,6 +9,7 @@ import CommissionType from 'utils/vars/admin/commission-type';
 import SkippitSettings from 'components/cms/skippit-settings';
 import { useNotification } from 'components/general/notification';
 import SkippitSettingsDef from 'utils/shapes/cms/skippit-settings-def';
+import type * as Api from 'utils/shapes/api-types';
 
 const InitialSettings: SkippitSettingsDef = {
   vat: '',
@@ -26,12 +27,12 @@ const InitialSettings: SkippitSettingsDef = {
 const SkippitSettingsPage = () => {
   const { t } = useI18n();
   const { enqueueNotification } = useNotification();
-  const { data, mutate } = useSWR<SkippitSettingsDef>(paths.adminSettings);
+  const { data, mutate } = useSWR<Api.SkippitSettings>(paths.adminSettings);
   const settings: SkippitSettingsDef = data
     ? {
         ...InitialSettings,
         ...data,
-        commission: CommissionType.FIXED === data.commissionType ? Number(data.commission) / 100 : data.commission,
+        commission: CommissionType.FIXED === data.commissionType ? Number(data.commission) / 100 : data.commission ?? '',
       }
     : InitialSettings;
 

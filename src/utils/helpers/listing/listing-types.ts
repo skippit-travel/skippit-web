@@ -10,7 +10,7 @@ export type StepDef = {
   isLast?: boolean,
 };
 
-export type ListingStep = Exclude<CrewStep, CrewStep.STEP_0>;
+export type ListingStep = Exclude<CrewStep, typeof CrewStep.STEP_0>;
 
 export type ListingSteps = Record<ListingStep, StepDef>;
 

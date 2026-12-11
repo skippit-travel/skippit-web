@@ -13,7 +13,7 @@ type CompanyDef = {
   zip: string,
   address: string,
   address2?: string,
-  phone: PhoneDef,
+  phone?: PhoneDef,
   email: string,
   website?: string,
   vatCode: string,

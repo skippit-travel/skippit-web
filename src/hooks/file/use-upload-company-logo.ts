@@ -5,6 +5,7 @@ import { useNotification } from 'components/general/notification';
 import { getFormData } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import type { ImageDef } from 'utils/shapes/general/image-shape';
+import type * as Api from 'utils/shapes/api-types';
 
 type CompanyId = number | string | undefined | null;
 type SetFieldValue = (field: string, value: unknown) => unknown;
@@ -27,7 +28,7 @@ export default function useUploadCompanyLogo() {
         setFieldValue('company.logo', res.data);
       }
       else {
-        const res = await trackLoading(api.post<{ id: number; logo: ImageDef }>(paths.companyLogo(), formData, config));
+        const res = await trackLoading(api.post<Api.CompanyDetailsResponse>(paths.companyLogo(), formData, config));
         setFieldValue('company.id', res.data.id);
         setFieldValue('company.logo', res.data.logo);
       }
