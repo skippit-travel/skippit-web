@@ -33,7 +33,7 @@ const RejectListingModal = ({ onReject, onClose }: Props) => {
   };
 
   return (
-    <Modal open onClose={onClose} title={t('AdminSkipperListing.reject.message')} description={t('AdminSkipperListing.reject.description')}>
+    <Modal open onClose={onClose} title={t('AdminSkipperListing.reject.message')} description={t('AdminSkipperListing.reject.description')} dismissible={!isSaving}>
       <form
         className="flex flex-col gap-5"
         onSubmit={event => {
@@ -53,7 +53,7 @@ const RejectListingModal = ({ onReject, onClose }: Props) => {
           />
         </FieldFrame>
         <ModalActions>
-          <button type="button" onClick={onClose} className={secondaryButtonClass}>{t('ConfirmModal.cancel')}</button>
+          <button type="button" onClick={onClose} disabled={isSaving} className={secondaryButtonClass}>{t('ConfirmModal.cancel')}</button>
           <button type="submit" disabled={isSaving || !reason.trim()} className={primaryButtonClass}>{t('AdminSkipperListing.reject')}</button>
         </ModalActions>
       </form>

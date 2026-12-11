@@ -127,7 +127,10 @@ export default function useCrewListing(id: number | undefined) {
 
     return api
       .post(paths.businessSkipper(id), formData, config)
-      .then(() => router.push(getSkipperListingLastStep(id).next ?? ''))
+      .then(() => {
+        mutate();
+        return router.push(getSkipperListingLastStep(id).next ?? '');
+      })
       .catch(err => {
         if (isAxiosError<NestedRecord>(err) && err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(transformErrors(err.response.data, 'crew'));
