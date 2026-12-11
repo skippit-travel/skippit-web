@@ -97,6 +97,7 @@ export const paths = {
   businessBooking: (id: Id) => `/api/business/bookings/${id}`,
 
   conversations: '/api/conversations',
+  conversationsUnreadCount: '/api/conversations/unread-count',
   conversation: (id: Id) => `/api/conversations/${id}`,
   conversationRead: (id: Id) => `/api/conversations/${id}/read`,
   conversationMessages: (id: Id) => `/api/conversations/${id}/messages`,

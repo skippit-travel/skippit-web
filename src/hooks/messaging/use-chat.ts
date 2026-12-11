@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { getAccessToken, getAuthState, getSession } from 'auth/auth-store';
+import { refreshConversations } from 'hooks/messaging/use-unread-count';
 import { getPublicConfig } from 'utils/public-config';
 import { WSTopic, WSEndpoint } from 'utils/ws-utils';
 import MessageStatus from 'utils/vars/messaging/message-status';
@@ -27,7 +28,10 @@ function createChat(conversationId: number) {
     listeners.forEach(listener => listener());
   };
 
-  const markRead = () => api.put(paths.conversationRead(conversationId));
+  function markRead() {
+    if (document.hidden) return;
+    api.put(paths.conversationRead(conversationId)).then(refreshConversations);
+  }
 
   async function loadMessages(cursor?: string) {
     if (loading) return;
@@ -105,9 +109,11 @@ function createChat(conversationId: number) {
     reloadMessages();
     connect();
     markRead();
+    document.addEventListener('visibilitychange', markRead);
   }
 
   function stop() {
+    document.removeEventListener('visibilitychange', markRead);
     client?.deactivate();
     client = undefined;
   }

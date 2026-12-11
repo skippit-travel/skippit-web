@@ -8,6 +8,7 @@ type ConversationDef = {
   participant1?: UserDef,
   participant2?: UserDef,
   lastMessage?: MessageDef,
+  isUnread: boolean,
   booking: BookingDef,
   updatedAt?: string,
 };

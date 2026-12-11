@@ -5,6 +5,7 @@
 # expects: after the socket reconnects the notice hides and Send works again (use-chat.ts: connect) -> Reconnect
 # expects: messages the other participant sent while the socket was down show after the reconnect without a reload, below the messages already shown (use-chat.ts: connect, reloadMessages, loadMessages) -> Reconnect
 # expects: messages recovered after the reconnect are marked read (use-chat.ts: connect, markRead) -> Reconnect
+# expects: a connection that goes silent without closing is noticed, announced and replaced (use-chat.ts: connect) -> Silent connection
 
 prefix=verify-msg-reconnect
 client=$prefix-client@example.com
@@ -86,3 +87,14 @@ pw.sh screenshot --filename="$EVIDENCE/reconnected.png" > /dev/null
 wait_for 15 stored "$after_text"
 missed_read() { test "$(db.sh "select status from msg_message where conversation_fk = $cid and content = '$missed_text'")" = READ; }
 wait_for 15 missed_read
+
+step "Silent connection" "The open chat socket stops receiving anything, heartbeats included, without closing; within 45 s the chat says the connection is lost, then reconnects by itself, and a new message sends."
+pw.sh run-code "async page => {
+  await page.evaluate(() => window.verifySockets.filter(s => s.url.includes('/chat/') && s.readyState === 1).forEach(s => { s.onmessage = () => {}; }));
+  const notice = page.getByRole('status').filter({ hasText: 'Connection lost' });
+  await notice.waitFor({ timeout: 45000 }); // slow: the client gives a silent connection 20 s, checked every 10 s
+  await notice.waitFor({ state: 'detached', timeout: 20000 });
+  await page.getByRole('textbox', { name: 'Write a message' }).fill('$prefix-silent');
+  await page.getByRole('button', { name: 'Send' }).click();
+}" > /dev/null
+wait_for 15 stored "$prefix-silent"
