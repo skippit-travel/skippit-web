@@ -1,10 +1,11 @@
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import Status from 'utils/vars/commons/status';
 import FactList from 'components/general/fact-list';
 import { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
 import PhotoStrip from 'components/cms/listings/photo-strip';
 import QualificationItem from 'components/cms/listings/qualification-item';
+import RejectListingModal from 'components/cms/listings/reject-listing-modal';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 import 'react-image-lightbox/style.css';
@@ -12,6 +13,7 @@ import 'react-image-lightbox/style.css';
 type Props = {
   skipper: ListingSkipperDef;
   changeStatus: (id: number, status: string) => void;
+  reject: (id: number, reason: string) => Promise<void>;
 };
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
@@ -21,12 +23,13 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
   </section>
 );
 
-const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
+const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
   const { t } = useI18n();
+  const [isRejecting, setIsRejecting] = useState(false);
   const { company } = skipper;
 
-  const confirmStatus = (message: string, status: Status) => () => showConfirmationModal({ message: t(message) })
-    .then(() => changeStatus(skipper.id, status), () => {});
+  const approve = () => showConfirmationModal({ message: t('AdminSkipperListing.confirm.message') })
+    .then(() => changeStatus(skipper.id, Status.ACTIVE), () => {});
 
   return (
     <div className="flex flex-col">
@@ -34,16 +37,24 @@ const AdminSkipperListing = ({ skipper, changeStatus }: Props) => {
         <span className="self-start rounded-full sm:self-center bg-tint-strong px-2.5 py-0.5 text-xs font-semibold text-ink">{skipper.status}</span>
         {skipper.status === Status.PENDING && (
           <div className="flex gap-3 sm:ml-auto">
-            <button type="button" onClick={confirmStatus('AdminSkipperListing.reject.message', Status.REJECTED)} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
+            <button type="button" onClick={() => setIsRejecting(true)} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
               {t('AdminSkipperListing.reject')}
             </button>
-            <button type="button" onClick={confirmStatus('AdminSkipperListing.confirm.message', Status.ACTIVE)} className={primaryButtonClass}>
+            <button type="button" onClick={approve} className={primaryButtonClass}>
               {t('AdminSkipperListing.approve')}
             </button>
+            {isRejecting && (
+              <RejectListingModal onReject={reason => reject(skipper.id, reason)} onClose={() => setIsRejecting(false)} />
+            )}
           </div>
         )}
       </div>
       <div className="flex flex-col divide-y divide-line">
+        {skipper.rejectionReason && (
+          <Section title={t('AdminSkipperListing.rejectionReason')}>
+            <p className="m-0 max-w-prose text-base break-words whitespace-pre-line text-ink">{skipper.rejectionReason}</p>
+          </Section>
+        )}
         <Section title={t('AdminSkipperListing.step1')}>
           <FactList
             facts={[

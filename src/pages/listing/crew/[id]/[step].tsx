@@ -15,6 +15,8 @@ import CrewListingLicence from 'components/business/profile/crew-listing-licence
 import { getValidate, getSkipperListingSteps } from 'utils/helpers/listing/crew-helpers';
 import CrewListingCompanyDetails from 'components/business/profile/crew-listing-company-details';
 import CrewListingPersonalDetails from 'components/business/profile/crew-listing-personal-details';
+import ListingRejectionNotice from 'components/business/listing/listing-rejection-notice';
+import Status from 'utils/vars/commons/status';
 
 const SkipperListingPage = () => {
   const { t } = useI18n();
@@ -26,6 +28,7 @@ const SkipperListingPage = () => {
     commons,
     companies,
     crew,
+    listingValues,
     onUploadUserPhoto,
     onDeleteUserPhoto,
     onAddQualification,
@@ -62,6 +65,7 @@ const SkipperListingPage = () => {
             onSaveExit={() => onDraftSave(values, { redirectPath: ROUTES.BUSINESS_LISTINGS })}
             onDraftSave={options => onDraftSave(values, options)}
           >
+            {listingValues?.status === Status.REJECTED && <ListingRejectionNotice reason={listingValues.rejectionReason} />}
             {currentStep === CrewStep.STEP_1 && <CrewListingPersonalDetails languagesOptions={commons.languages} />}
             {currentStep === CrewStep.STEP_2 && (
               <CrewListingProfile

@@ -10,6 +10,7 @@ import type { ApiCommons } from 'utils/transform/commons/transform-commons';
 import type { NewQualification } from 'components/business/profile/qualifications/add-qualification-modal';
 import { paths } from 'actions/paths';
 import { transformErrors } from 'utils/listing-helpers';
+import Status from 'utils/vars/commons/status';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
@@ -39,7 +40,7 @@ export default function useCrewListing(id: number | undefined) {
   const router = useRouter();
   const [submitErrors, setErrors] = useState<NestedRecord>();
   const { data: commonsData } = useSWR<ApiCommons>(paths.commons);
-  const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies);
+  const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies, { revalidateOnFocus: true });
   const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
   const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];
@@ -127,7 +128,10 @@ export default function useCrewListing(id: number | undefined) {
 
     return api
       .post(paths.businessSkipper(id), formData, config)
-      .then(() => router.push(getSkipperListingLastStep(id).next ?? ''))
+      .then(() => {
+        mutate(listing && { ...listing, values: { ...listing.values, status: Status.PENDING, rejectionReason: undefined } });
+        return router.push(getSkipperListingLastStep(id).next ?? '');
+      })
       .catch(err => {
         if (isAxiosError<NestedRecord>(err) && err.response?.status === HttpResponseCode.NOT_ACCEPTABLE) {
           setErrors(transformErrors(err.response.data, 'crew'));

@@ -1,12 +1,13 @@
 # Manage a business account's skipper listings: see each listing's status, hide and show an active one, and delete one.
-# touches: src/components/general/status-switch.tsx src/hooks/listings/use-crew-listings.ts src/pages/business/listings/index.tsx src/components/business/crew-listing-teaser.tsx src/pages/business/dashboard.tsx
+# touches: src/components/general/status-switch.tsx src/hooks/listings/use-crew-listings.ts src/pages/business/listings/index.tsx src/components/business/crew-listing-teaser.tsx src/pages/business/dashboard.tsx src/utils/helpers/listing/crew-helpers.ts
 # covers: /business/listings, /business/dashboard
 # expects: an account without listings sees "No listings yet." (index.tsx: ListingsPage) -> Open empty list
 # expects: each listing shows its name and links to edit it, its availability and its public preview (index.tsx: ListingsPage) -> Open listings
 # expects: an active listing shows an Active switch that is on (status-switch.tsx: StatusSwitch) -> Open listings
 # expects: a draft listing shows a Draft badge with no switch, and its Edit link opens the first step of the listing wizard (index.tsx: ListingsPage; status-switch.tsx: StatusSwitch) -> Open draft listing
 # expects: a pending listing shows a Pending confirmation badge with no switch (status-switch.tsx: StatusSwitch) -> Open pending listing
-# expects: a listing in any other status, such as rejected, shows no status control (status-switch.tsx: StatusSwitch) -> Open rejected listing
+# expects: a rejected listing shows a Rejected badge with no switch, and its Edit link opens the first step of the listing wizard (status-switch.tsx: StatusSwitch; crew-helpers.ts: getSkipperEditUrl) -> Open rejected listing
+# expects: a listing in any other status, such as disabled, shows no status control (status-switch.tsx: StatusSwitch) -> Open disabled listing
 # expects: switching an active listing off asks for confirmation, and Cancel changes nothing (use-crew-listings.ts: confirm, onChangeStatus; index.tsx: onChangeStatus; show-confirmation-modal.tsx: handleClose) -> Cancel hide
 # expects: confirming hides the listing: the switch turns off with the label Hidden and the backend stores HIDDEN (use-crew-listings.ts: onChangeStatus; index.tsx: onChangeStatus; status-switch.tsx: StatusSwitch; show-confirmation-modal.tsx: handleClose) -> Hide listing
 # expects: switching a hidden listing on asks for confirmation and, once confirmed, makes it Active again (use-crew-listings.ts: onChangeStatus; index.tsx: onChangeStatus; status-switch.tsx: StatusSwitch) -> Show listing
@@ -118,15 +119,26 @@ pw.sh run-code "async page => {
   if (await card.getByRole('switch').count()) throw new Error('a pending listing shows a switch');
 }" > /dev/null
 
-step "Open rejected listing" "A rejected listing shows no status badge and no switch."
+step "Open rejected listing" "A rejected listing shows a Rejected badge and no switch; its Edit link leads to the first wizard step."
 api.sh --as "$admin" PUT "/api/admin/listings/skippers/$pending_id/status?status=REJECTED" > /dev/null
 pw.sh run-code "async page => {
   await page.reload();
   const card = page.getByRole('article');
-  await card.getByRole('link', { name: 'Edit', exact: true }).waitFor();
+  await card.getByText('Rejected', { exact: true }).waitFor();
   if (await card.getByRole('switch').count()) throw new Error('a rejected listing shows a switch');
+  const edit = await card.getByRole('link', { name: 'Edit', exact: true }).getAttribute('href');
+  if (edit !== '/listing/crew/$pending_id/personal') throw new Error('Edit links to ' + edit);
+}" > /dev/null
+
+step "Open disabled listing" "A disabled listing shows no status badge and no switch."
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$pending_id/status?status=DISABLED" > /dev/null
+pw.sh run-code "async page => {
+  await page.reload();
+  const card = page.getByRole('article');
+  await card.getByRole('link', { name: 'Edit', exact: true }).waitFor();
+  if (await card.getByRole('switch').count()) throw new Error('a disabled listing shows a switch');
   const text = await card.innerText();
-  if (/Draft|Pending|Active|Hidden/.test(text)) throw new Error('a rejected listing shows a status: ' + text);
+  if (/Draft|Pending|Active|Hidden|Rejected/.test(text)) throw new Error('a disabled listing shows a status: ' + text);
 }" > /dev/null
 
 step "Open dashboard" "The business owner opens /business/dashboard; it shows the Bookings page."

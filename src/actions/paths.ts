@@ -39,6 +39,7 @@ export const paths = {
   adminListingsSkippers: `${admin}/listings/skippers`,
   adminListingsSkipper: (id: Id) => `${admin}/listings/skippers/${id}`,
   adminListingsSkipperStatus: (id: Id) => `${admin}/listings/skippers/${id}/status`,
+  adminListingsSkipperReject: (id: Id) => `${admin}/listings/skippers/${id}/reject`,
 
   users: '/api/users',
   commons: '/api/commons',
