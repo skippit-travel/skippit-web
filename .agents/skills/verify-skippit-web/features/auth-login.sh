@@ -9,6 +9,7 @@
 # expects: an empty password is refused with "Enter your password" and nothing is sent (login.tsx: validate) -> Refuse missing password
 # expects: wrong credentials (403) show "Wrong email or password" in an alert and keep the form (login.tsx: onSubmit; auth-components.tsx: AuthErrors) -> Refuse wrong password
 # expects: a 400 answer shows the same "Wrong email or password" message (login.tsx: onSubmit) -> Show other failures
+# expects: a 429 answer shows "Too many attempts. Please try again later." in an alert and keeps the form (login.tsx: onSubmit) -> Too many attempts
 # expects: any other refusal status shows a readable message, never its raw auth.login.<status> key (login.tsx: onSubmit) -> Show readable server errors
 # expects: a request that gets no response shows no message and leaves the form usable (login.tsx: onSubmit) -> Show other failures
 # expects: the log-in button is disabled while the request is running (auth-components.tsx: AuthSubmitButton; login.tsx: LoginPage) -> Show other failures
@@ -121,6 +122,19 @@ pw.sh run-code "async page => {
     await page.unroute('**/authentication/token');
   }
 }" > /dev/null
+
+step "Too many attempts" "Choose Log in while the backend answers 429; an alert says Too many attempts and the form stays."
+pw.sh run-code "async page => {
+  await page.route('**/authentication/token', route => route.fulfill({ status: 429, contentType: 'application/json', headers: $cors, body: '{}' }));
+  try {
+    await page.getByRole('button', { name: 'Log in' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
+    await page.getByRole('button', { name: 'Log in' }).waitFor();
+  } finally {
+    await page.unroute('**/authentication/token');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/too-many-attempts.png" > /dev/null
 
 step "Log in and return" "A signed-out visitor opens /settings/personal and is sent to the login page; logging in returns to /settings/personal, the token request has the marker and no bearer, and /api calls have a bearer, cookies and no marker, all to the configured origin."
 pw.sh run-code "async page => {

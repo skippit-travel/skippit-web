@@ -8,6 +8,7 @@
 # expects: an error status shows an error alert and keeps the form (client.tsx: onSubmit, LaunchNewsletterClientPage) -> Server error
 # expects: a request that gets no response shows no message and keeps the form (client.tsx: onSubmit) -> Network failure
 # expects: a 400 answer shows "Something went wrong" and keeps the form (client.tsx: onSubmit, LaunchNewsletterClientPage) -> Bad request
+# expects: a 429 answer shows "Too many attempts. Please try again later." and keeps the form (client.tsx: onSubmit, LaunchNewsletterClientPage) -> Too many sign-ups
 # expects: an accepted signup posts the email with the CLIENT crew type and replaces the form with the success message (client.tsx: onSubmit, LaunchNewsletterClientPage; launch-newsletter-form-client.tsx: LaunchNewsletterFormClient) -> Show success
 # expects: a valid email is stored by the backend as a launch newsletter signup (client.tsx: onSubmit) -> Submit signup
 # expects: an error status shows a readable message, never its raw newsletter.launch.client.form.<status> key (client.tsx: LaunchNewsletterClientPage) -> Show readable server error
@@ -115,6 +116,20 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/bad-request.png" > /dev/null
+
+step "Too many sign-ups" "Submit an email while the backend answers 429; Too many attempts shows and the form stays."
+pw.sh run-code "async page => {
+  $cors
+  await page.route('**/api/newsletter', answer(429, '{}'));
+  try {
+    await page.getByRole('button', { name: 'Keep me updated' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
+    await page.getByRole('button', { name: 'Keep me updated' }).waitFor();
+  } finally {
+    await page.unroute('**/api/newsletter');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/too-many.png" > /dev/null
 
 step "Show success" "Submit an email while the backend answers 200; the request carries the email and the CLIENT crew type and the success message replaces the form."
 pw.sh run-code "async page => {

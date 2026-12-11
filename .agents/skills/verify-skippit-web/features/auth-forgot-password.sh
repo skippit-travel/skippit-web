@@ -4,6 +4,7 @@
 # expects: the forgot page shows its title, the explanation, the email field with focus, the send button and a link back to log in (index.tsx: ForgotPasswordPage) -> Open forgot page
 # expects: an empty email is refused with "Enter your email" (index.tsx: validate) -> Refuse empty email
 # expects: a reset request the backend fails shows "We could not send the reset link. Please try again." and keeps the form (index.tsx: onSubmit) -> Show request failure
+# expects: a 429 answer shows "Too many attempts. Please try again later." and keeps the form (index.tsx: onSubmit) -> Too many attempts
 # expects: an address with no account gets the same success notice in place of the form and no email, so nobody learns which addresses exist (index.tsx: ForgotPasswordPage, onSubmit) -> Request for unknown address
 # expects: an address with an account gets the success notice, a stored reset token and an email with a link to /auth/forgot/change (index.tsx: ForgotPasswordPage, onSubmit) -> Request for known address
 # expects: the change page shows its title, the new password and repeat fields and the change button (change.tsx: ForgotPasswordChangePage) -> Refuse empty passwords
@@ -62,6 +63,21 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/request-failed.png" > /dev/null
+
+step "Too many attempts" "Reload, enter an address and choose Send reset link while the backend answers 429; a toast says Too many attempts and the form stays."
+pw.sh run-code "async page => {
+  await page.reload();
+  await page.route('**/authentication/forgot', route => route.fulfill({ status: 429, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    await page.locator('input[name=username]').fill('$unknown');
+    await page.getByRole('button', { name: 'Send reset link' }).click();
+    await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
+    await page.getByRole('button', { name: 'Send reset link' }).waitFor();
+  } finally {
+    await page.unroute('**/authentication/forgot');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/too-many-attempts.png" > /dev/null
 
 step "Request for unknown address" "Enter an address that has no account and choose Send reset link; the success notice replaces the form."
 pw.sh run-code "async page => {
