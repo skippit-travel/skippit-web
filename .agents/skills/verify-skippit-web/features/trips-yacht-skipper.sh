@@ -15,7 +15,7 @@
 # expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage, canPay) -> Cancel the trip, Pay later
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
 
-prefix=verify-trips-yacht-skipper-$((EPOCHSECONDS % 100000))
+prefix=verify-ys-$((EPOCHSECONDS % 100000))
 client=$prefix-client@example.com
 admin=verify-adm-yacht-admin@example.com
 yacht_name=$prefix-yacht
@@ -39,7 +39,7 @@ pay="await page.getByRole('button', { name: 'Pay now' }).waitFor();
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Pay now' && !b.disabled));
   $loaded
   await page.getByRole('button', { name: 'Pay now' }).click();"
-pick="const option = page.getByRole('radio', { name: /$skipper-Skipper/ });
+pick="const option = page.getByRole('radio', { name: /$skipper v\\./ });
   await page.getByRole('radio').nth(1).waitFor();
   while (!await option.count()) {
     const shown = await page.getByRole('radio').count();
