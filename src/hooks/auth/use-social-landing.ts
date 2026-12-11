@@ -2,6 +2,7 @@ import { useRouter } from 'next/router';
 import { useEffect, useRef, useState } from 'react';
 import type { ParsedUrlQuery } from 'querystring';
 import type { AxiosResponse } from 'axios';
+import saveLanguage from 'actions/save-language';
 import ROUTES from 'utils/vars/routes';
 import { useAuthenticated } from 'auth/auth-store';
 import { HttpResponseCode } from 'utils/vars/commons/http';
@@ -63,21 +64,25 @@ export default function useSocialLanding(provider: SocialProvider, context: Soci
     const attempt = consumeAttempt(provider, context, callback.matches);
     const fail = () => {
       setFailed(true);
-      if (context === 'link') router.push(attempt?.returnPath ?? ROUTES.HOME);
+      if (context === 'link') router.push(attempt?.returnPath ?? ROUTES.HOME, undefined, { locale: attempt?.locale });
     };
     if (callback.cancelled || !attempt || (context === 'link' && !accessToken)) {
       fail();
       return;
     }
 
+    const { locale } = attempt;
     exchange(callback.payload(attempt), context)
       .then(res => {
         if (context === 'link') {
-          router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS);
-        } else if (res.status === HttpResponseCode.CREATED) {
-          router.push(ROUTES.REGISTER_PHOTO);
+          router.push(ROUTES.SETTINGS_LINKED_ACCOUNTS, undefined, { locale });
+          return;
+        }
+        saveLanguage(locale);
+        if (res.status === HttpResponseCode.CREATED) {
+          router.push(ROUTES.REGISTER_PHOTO, undefined, { locale });
         } else {
-          router.push(attempt.returnPath ?? ROUTES.HOME);
+          router.push(attempt.returnPath ?? ROUTES.HOME, undefined, { locale });
         }
       })
       .catch(fail);

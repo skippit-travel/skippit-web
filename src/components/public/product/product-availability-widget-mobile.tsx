@@ -2,8 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import { ComponentProps, useState } from 'react';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/product';
-import { equalDateNoTime, format, formatDateOnly, parseDateOnly } from 'utils/date';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
+import { equalDateNoTime, formatDateOnly, parseDateOnly } from 'utils/date';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
 import Modal from 'components/layout/modal/modal';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
@@ -11,7 +10,7 @@ import ProductAvailabilityForm from 'components/public/product/product-availabil
 
 const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAvailabilityForm>) => {
   const { type, from, to, departure, guests, availableDates, offer, meInfo, instant, onBook } = props;
-  const { t } = useI18n();
+  const { t, formatCurrency, formatDate } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const bookLabel = t(`BusinessProfileCheckAvailabilityMobile.${instant ? 'instant' : 'request'}`);
@@ -53,7 +52,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
             {offer && (
               <>
                 <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>
-                {from && to && <span className="block text-sm text-muted underline">{`${format(parseDateOnly(from), 'd MMM')} – ${format(parseDateOnly(to), 'd MMM')}`}</span>}
+                {from && to && <span className="block text-sm text-muted underline">{`${formatDate(parseDateOnly(from), 'd MMM')} – ${formatDate(parseDateOnly(to), 'd MMM')}`}</span>}
               </>
             )}
           </button>

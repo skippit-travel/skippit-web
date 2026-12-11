@@ -1,7 +1,9 @@
+import useI18n from 'i18n/use-i18n';
 import LegalPage from 'components/legal/legal-page';
+import TermsGreek from 'components/legal/terms-greek';
 
-const TermsAndConditionsPage = () => (
-  <LegalPage title="Terms & Conditions" description="meta.terms.description">
+const TermsEnglish = () => (
+  <>
     <p>Please read the following terms and conditions carefully before renting a skipper and boat from Skippit. By making a reservation and renting our skipper and boat services, you agree to abide by these terms and conditions.</p>
 
     <h2>1. Reservation and Payment:</h2>
@@ -65,7 +67,16 @@ const TermsAndConditionsPage = () => (
     </ul>
 
     <p>By renting a skipper and boat from [Your Company Name], you acknowledge that you have read, understood, and agreed to these terms and conditions. Failure to comply with these terms may result in the cancellation of your rental without a refund. If you have any questions or concerns, please contact us before making a reservation.</p>
-  </LegalPage>
+  </>
 );
+
+const TermsAndConditionsPage = () => {
+  const { t, locale } = useI18n();
+  return (
+    <LegalPage title={t('legal.terms.title')} description="meta.terms.description">
+      {locale === 'el' ? <TermsGreek /> : <TermsEnglish />}
+    </LegalPage>
+  );
+};
 
 export default TermsAndConditionsPage;

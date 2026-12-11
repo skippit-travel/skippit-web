@@ -8,6 +8,15 @@ import { getSkipperHref, getYachtHref } from 'utils/url-helpers';
 
 type PublicListings = Api.SitemapResponse;
 
+const localizedUrls = (siteUrl: string, path: string) => {
+  const english = `${siteUrl}${path}`;
+  const greek = `${siteUrl}/el${path === ROUTES.HOME ? '' : path}`;
+  const alternates = [['en', english], ['el', greek], ['x-default', english]]
+    .map(([language, url]) => `<xhtml:link rel="alternate" hreflang="${language}" href="${url}"/>`)
+    .join('');
+  return [english, greek].map(url => `<url><loc>${url}</loc>${alternates}</url>\n`).join('');
+};
+
 const PAGES = [ROUTES.HOME, ROUTES.SEARCH_SKIPPERS, ROUTES.SEARCH_YACHTS, ROUTES.LEGAL_TERMS, ROUTES.LEGAL_PRIVACY, ROUTES.LEGAL_COOKIES];
 
 export const getServerSideProps: GetServerSideProps = async ({ res }) => {
@@ -18,8 +27,8 @@ export const getServerSideProps: GetServerSideProps = async ({ res }) => {
     const urls = [...PAGES, ...skippers.map(id => getSkipperHref(id)), ...yachts.map(id => getYachtHref(id))];
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.end(
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-        .map(url => `<url><loc>${siteUrl}${url}</loc></url>\n`)
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls
+        .map(path => localizedUrls(siteUrl, path))
         .join('')}</urlset>\n`
     );
   } catch (error) {

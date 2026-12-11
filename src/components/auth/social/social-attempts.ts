@@ -1,5 +1,6 @@
 import { safeLocalPath } from 'utils/helpers/router-helpers';
 import type { SocialContext } from 'auth/auth-actions';
+import type { Language } from 'i18n/use-i18n';
 
 export type SocialProvider = 'google' | 'twitter';
 type Correlation = { state?: string; token?: string; tokenSecret?: string };
@@ -7,6 +8,7 @@ export type SocialAttempt = Correlation & {
   provider: SocialProvider;
   context: SocialContext;
   roles: string[];
+  locale: Language;
   returnPath: string | null;
   createdAt: number;
 };
@@ -27,9 +29,9 @@ export function createState() {
 export function startAttempt(
   provider: SocialProvider,
   context: SocialContext,
-  { roles, returnPath, ...correlation }: Correlation & { roles: string[]; returnPath: unknown }
+  { roles, locale, returnPath, ...correlation }: Correlation & { roles: string[]; locale: Language; returnPath: unknown }
 ) {
-  const attempt: SocialAttempt = { provider, context, roles, returnPath: safeLocalPath(returnPath), createdAt: Date.now(), ...correlation };
+  const attempt: SocialAttempt = { provider, context, roles, locale, returnPath: safeLocalPath(returnPath), createdAt: Date.now(), ...correlation };
   window.sessionStorage.setItem(key(provider, context), JSON.stringify(attempt));
 }
 

@@ -5,6 +5,10 @@ const nextConfig = {
   output: 'standalone',
   devIndicators: false,
   poweredByHeader: false,
+  i18n: {
+    locales: ['en', 'el'],
+    defaultLocale: 'en',
+  },
   experimental: {
     reactCompiler: true,
   },
@@ -52,6 +56,8 @@ const nextConfig = {
     return [
       {
         source: '/:path*',
+        // without this the headers skip files that have no language, such as images
+        locale: false,
         headers: [
           { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },

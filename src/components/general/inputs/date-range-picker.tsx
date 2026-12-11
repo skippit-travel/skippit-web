@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import { DayPicker, DateRange as DayPickerRange, Matcher } from 'react-day-picker';
 import { startOfToday } from 'date-fns';
-import { format } from 'utils/date';
+import useI18n from 'i18n/use-i18n';
 
 export type DateRange = [Date | null, Date | null];
 
@@ -54,6 +54,7 @@ const DateRangePicker = ({
   className = '',
   onCloseAutoFocus,
 }: Props) => {
+  const { formatDate, dateLocale } = useI18n();
   const disabled: Matcher[] = [];
   if (disablePast) disabled.push({ before: startOfToday() });
   if (isDayDisabled) disabled.push(isDayDisabled);
@@ -71,8 +72,8 @@ const DateRangePicker = ({
   return (
     <Popover.Root open={open} onOpenChange={onOpenChange}>
       <Popover.Anchor className={className}>
-        <Popover.Trigger asChild>{renderTrigger('start', start && format(start, 'd MMM yyyy'))}</Popover.Trigger>
-        {!singleTrigger && <Popover.Trigger asChild>{renderTrigger('end', end && format(end, 'd MMM yyyy'))}</Popover.Trigger>}
+        <Popover.Trigger asChild>{renderTrigger('start', start && formatDate(start, 'd MMM yyyy'))}</Popover.Trigger>
+        {!singleTrigger && <Popover.Trigger asChild>{renderTrigger('end', end && formatDate(end, 'd MMM yyyy'))}</Popover.Trigger>}
       </Popover.Anchor>
       <Popover.Portal>
         <Popover.Content
@@ -85,6 +86,7 @@ const DateRangePicker = ({
         >
           <DayPicker
             mode="range"
+            locale={dateLocale}
             min={1}
             numberOfMonths={2}
             weekStartsOn={1}

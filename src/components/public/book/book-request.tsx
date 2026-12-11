@@ -5,7 +5,7 @@ import { ChevronLeft, CalendarClock } from 'lucide-react';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
@@ -38,7 +38,7 @@ type Props = {
 };
 
 const BookRequest = ({ productType, overview }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;
@@ -50,7 +50,7 @@ const BookRequest = ({ productType, overview }: Props) => {
   const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
-  const formatDay = (date?: string) => (date ? format(parseDateOnly(date), 'EEE, d MMM yyyy') : undefined);
+  const formatDay = (date?: string) => (date ? formatDate(parseDateOnly(date), 'EEE, d MMM yyyy') : undefined);
 
   const messageTitle = () => {
     if (skipper) return 'BookRequest.message.title.trip';

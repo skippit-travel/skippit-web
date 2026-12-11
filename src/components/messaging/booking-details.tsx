@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingBadges from 'components/bookings/booking-badges';
@@ -17,11 +17,11 @@ type Props = {
 };
 
 const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const productHref = `${'user' in booking.product ? ROUTES.PROFILES : ROUTES.YACHTS}/${booking.product.id}`;
   const facts = [
-    { label: t('BookRequest.details.checkIn'), value: format(parseDateOnly(booking.from), 'EEE, d MMM yyyy') },
-    { label: t('BookRequest.details.checkOut'), value: format(parseDateOnly(booking.to), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.checkIn'), value: formatDate(parseDateOnly(booking.from), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.checkOut'), value: formatDate(parseDateOnly(booking.to), 'EEE, d MMM yyyy') },
     { label: t('BookRequest.details.guests'), value: booking.guests },
   ];
   return (

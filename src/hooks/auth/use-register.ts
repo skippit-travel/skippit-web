@@ -15,7 +15,7 @@ import type { RegisterValues } from 'components/auth/register/register-form';
 type ValidationErrors = { errors?: { code: string }[] };
 
 export default function useRegister(roles: string[]) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const createDraftSkipper = useCreateDraftSkipper();
   const [errors, setErrors] = useState<string[]>();
@@ -45,6 +45,7 @@ export default function useRegister(roles: string[]) {
       password: values.password,
       passwordRepeat: values.passwordRepeat,
       acceptTerms: values.acceptTerms,
+      locale,
     };
     return trackLoading(api.post(paths.authRegister, submitValues, { skipAuthRefresh: true }))
       .then(res => {

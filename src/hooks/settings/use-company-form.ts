@@ -12,9 +12,9 @@ import type CompanyDef from 'utils/shapes/general/company-def';
 import type * as Api from 'utils/shapes/api-types';
 
 export default function useCompanyForm(id?: string) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
-  const { data: countryData = [] } = useSWR<Api.CountryResponse[]>(paths.commonsCountries);
+  const { data: countryData = [] } = useSWR<Api.CountryResponse[]>([paths.commonsCountries, { locale }]);
   const { data: companyData } = useSWR<Api.CompanyDetailsResponse>(id ? paths.company(id) : null);
   const countries = countryData.map(country => ({ value: country.id, label: t(country.name) }));
   const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;

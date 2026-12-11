@@ -1,7 +1,9 @@
+import useI18n from 'i18n/use-i18n';
 import LegalPage from 'components/legal/legal-page';
+import PrivacyGreek from 'components/legal/privacy-greek';
 
-const PrivacyPolicyPage = () => (
-  <LegalPage title="Privacy Policy" description="meta.privacy.description">
+const PrivacyEnglish = () => (
+  <>
     <p>This Privacy Policy explains how Skippit collects, uses, and protects the personal data of our customers, website visitors, and individuals who interact with our services. We are committed to safeguarding your privacy and ensuring the security of your personal information.</p>
 
     <h2>1. Data Collection and Usage</h2>
@@ -54,7 +56,16 @@ const PrivacyPolicyPage = () => (
 
     <h2>8. Changes to this Privacy Policy</h2>
     <p>We reserve the right to update this Privacy Policy to reflect changes in our data practices or legal requirements. Updates will be posted on our website.</p>
-  </LegalPage>
+  </>
 );
+
+const PrivacyPolicyPage = () => {
+  const { t, locale } = useI18n();
+  return (
+    <LegalPage title={t('legal.privacy.title')} description="meta.privacy.description">
+      {locale === 'el' ? <PrivacyGreek /> : <PrivacyEnglish />}
+    </LegalPage>
+  );
+};
 
 export default PrivacyPolicyPage;

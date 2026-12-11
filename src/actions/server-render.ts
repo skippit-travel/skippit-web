@@ -3,6 +3,7 @@ import type { ParsedUrlQuery } from 'querystring';
 import { unstable_serialize } from 'swr';
 import { unstable_serialize as serializePages } from 'swr/infinite';
 import type { ApiKey } from 'actions/api';
+import { getI18n, type Language } from 'i18n/use-i18n';
 import { toSearchParams } from 'utils/url-helpers';
 import { getServerApiUrl } from 'utils/server-config';
 import { isMissing } from 'utils/vars/commons/http';
@@ -25,13 +26,13 @@ export async function fetchPublic<T>(key: ApiKey): Promise<T> {
   return res.json();
 }
 
-export function serverRender(getData: (query: ParsedUrlQuery) => PublicData[], { required = false } = {}) {
-  return async ({ query, asPath, res }: NextPageContext) => {
+export function serverRender(getData: (query: ParsedUrlQuery, locale: Language) => PublicData[], { required = false } = {}) {
+  return async ({ query, locale, asPath, res }: NextPageContext) => {
     const fallback: Record<string, unknown> = {};
     if (typeof window !== 'undefined') return { fallback };
     try {
       await Promise.all(
-        getData(query).map(async ({ key, paged, optional }) => {
+        getData(query, getI18n(locale).locale).map(async ({ key, paged, optional }) => {
           try {
             const data = await fetchPublic(key);
             if (paged) fallback[serializePages(() => key)] = [data];

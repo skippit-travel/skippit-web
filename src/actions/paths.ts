@@ -58,6 +58,7 @@ export const paths = {
   settingsPersonal: '/api/settings/personal',
   settingsPersonalName: '/api/settings/personal/name',
   settingsPersonalEmail: '/api/settings/personal/email',
+  settingsPersonalLocale: '/api/settings/personal/locale',
   settingsPersonalPassword: '/api/settings/personal/password',
   settingsPayouts: '/api/settings/payouts',
   settingsPayout: (id: Id) => `/api/settings/payouts/${id}`,

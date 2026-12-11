@@ -11,6 +11,7 @@ import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
 import ROUTES from 'utils/vars/routes';
 import UnreadBadge from 'components/general/unread-badge';
 import SignUpModal from 'components/auth/register/sign-up-modal';
+import LanguageSwitcher from 'components/layout/language-switcher';
 import UserMenuDropdown from 'components/layout/header/user-menu-dropdown';
 
 type Props = {
@@ -66,6 +67,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
           </nav>
         )}
         <div className="flex items-center gap-1.5">
+          <LanguageSwitcher className={`${navLinkClass} hidden lg:flex`} />
           {!isBusiness && (
             isAuthenticated ? (
               <button type="button" onClick={createDraftSkipper} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>

@@ -1,16 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import { getProductThumbnail } from 'utils/media-utils';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 
 const UserBookingTeaser = ({ booking }: { booking: BookingDef }) => {
-  const { t } = useI18n();
-  const dates = `${format(parseDateOnly(booking.from), 'd MMM')} – ${format(parseDateOnly(booking.to), 'd MMM yyyy')}`;
+  const { t, formatCurrency, formatDate } = useI18n();
+  const dates = `${formatDate(parseDateOnly(booking.from), 'd MMM')} – ${formatDate(parseDateOnly(booking.to), 'd MMM yyyy')}`;
   return (
     <Link
       href={`${ROUTES.TRIPS}/${booking.id}`}

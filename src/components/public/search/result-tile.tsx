@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { OfferDef } from 'utils/shapes/offer-shape';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 
 type Props = {
   href: string;
@@ -14,7 +13,7 @@ type Props = {
 };
 
 const ResultTile = ({ href, photo, name, details, offer }: Props) => {
-  const { t } = useI18n();
+  const { t, formatCurrency } = useI18n();
   return (
     <Link href={href} className="group flex flex-col text-body no-underline">
       <div className="relative aspect-[4/3] overflow-hidden rounded-panel bg-tint">

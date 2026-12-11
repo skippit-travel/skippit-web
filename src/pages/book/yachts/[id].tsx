@@ -1,5 +1,6 @@
 import useSWR from 'swr';
 import { useRouter } from 'next/router';
+import useI18n from 'i18n/use-i18n';
 import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
 import type { Query } from 'actions/api';
@@ -10,8 +11,9 @@ import { transformBookYachtOverview } from 'utils/transform/booking/transform-bo
 
 const BookYachtPage = () => {
   const { id, from, to, guests } = useRouter().query;
+  const { locale } = useI18n();
   const { data } = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
-    id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests } satisfies Query] : null
+    id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests, locale } satisfies Query] : null
   );
   return (
     <LayoutDefault>

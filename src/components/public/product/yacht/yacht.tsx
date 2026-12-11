@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import FactList from 'components/general/fact-list';
-import { format, formatDateOnly } from 'utils/date';
+import { formatDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import Gallery from 'components/general/photo/gallery';
@@ -35,10 +35,10 @@ const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']
 );
 
 const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const now = formatDateOnly(new Date());
-  const checkIn = data.checkInTime ? format(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
-  const checkOut = data.checkOutTime ? format(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
+  const checkIn = data.checkInTime ? formatDate(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
+  const checkOut = data.checkOutTime ? formatDate(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
   const capacity = [
     data.maxPersons && t('yacht.capacity.guests', { smart_count: data.maxPersons }),
     data.cabins && t('yacht.capacity.cabins', { smart_count: data.cabins }),
@@ -98,8 +98,8 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
               facts={[
                 { label: t('yacht.check.in.time'), value: checkIn },
                 { label: t('yacht.check.out.time'), value: checkOut },
-                { label: t('yacht.check.in.days'), value: data.checkInDays?.join(', ') },
-                { label: t('yacht.check.out.days'), value: data.checkOutDays?.join(', ') },
+                { label: t('yacht.check.in.days'), value: data.checkInDays?.map(day => t(day)).join(', ') },
+                { label: t('yacht.check.out.days'), value: data.checkOutDays?.map(day => t(day)).join(', ') },
               ]}
             />
           </ProductSection>

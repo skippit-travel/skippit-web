@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Permission from 'auth/permission';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
+import LanguageSwitcher from 'components/layout/language-switcher';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
 
 type Props = {
@@ -33,6 +34,7 @@ const Footer = ({ isAuthenticated = false, authorities = [] }: Props) => {
               )}
             </li>
           )}
+          <li><LanguageSwitcher className={linkClass} /></li>
         </ul>
       </div>
     </footer>

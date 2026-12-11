@@ -9,10 +9,9 @@ import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults, { serverRenderSearch } from 'hooks/search/use-search-results';
 import ResultTile from 'components/public/search/result-tile';
-import { format } from 'utils/date';
 
 const SearchBusinessAccounts = () => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const params = useSearchParams();
   const skipperParams = {
     from: params.get('from') ?? undefined,
@@ -34,7 +33,7 @@ const SearchBusinessAccounts = () => {
               name={item.name}
               details={[
                 item.completedTrips ? t('BusinessProfileTeaser.completedTrips', { smart_count: item.completedTrips }) : t('BusinessProfileTeaser.newMember'),
-                t('public.search.tile.member.since', { date: format(new Date(item.insertedAt), 'MMM yyyy') }),
+                t('public.search.tile.member.since', { date: formatDate(new Date(item.insertedAt), 'MMM yyyy') }),
               ].join(' · ')}
               offer={item.offer}
             />

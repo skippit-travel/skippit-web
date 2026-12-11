@@ -1,8 +1,9 @@
 import Head from 'next/head';
-import { Montserrat, Nunito_Sans } from 'next/font/google';
+import { Manrope, Montserrat, Nunito_Sans, Open_Sans } from 'next/font/google';
 import NextApp, { AppContext, AppProps } from 'next/app';
 import { SWRConfig } from 'swr';
 import { swrConfig } from 'actions/swr-config';
+import { I18nProvider, getI18n } from 'i18n/use-i18n';
 import Loading from 'components/general/loading/loading';
 import { PrivatePageContext } from 'auth/private-page';
 import GoogleAnalytics from 'components/settings/google-analytics';
@@ -14,8 +15,13 @@ type SkippitAppProps = AppProps & { publicConfig: PublicConfig };
 
 const montserrat = Montserrat({ subsets: ['latin'] });
 const nunitoSans = Nunito_Sans({ subsets: ['latin'] });
+const greekDisplay = Manrope({ subsets: ['greek'], preload: false, adjustFontFallback: false });
+const greekSans = Open_Sans({ subsets: ['greek'], preload: false, adjustFontFallback: false });
 
-export default function App({ Component, pageProps: { fallback = {}, ...pageProps }, publicConfig }: SkippitAppProps) {
+// The brand fonts have no Greek letters, and the Arial fallback that follows each of them does: without this order Greek shows in Arial.
+const withGreek = (brandFont: string, greekFont: string) => brandFont.replace(',', `, ${greekFont},`);
+
+export default function App({ Component, pageProps: { fallback = {}, ...pageProps }, router, publicConfig }: SkippitAppProps) {
   setPublicConfig(publicConfig);
   return (
     <>
@@ -27,18 +33,20 @@ export default function App({ Component, pageProps: { fallback = {}, ...pageProp
       </Head>
       <style jsx global>{`
         :root {
-          --font-montserrat: ${montserrat.style.fontFamily};
-          --font-nunito-sans: ${nunitoSans.style.fontFamily};
+          --font-montserrat: ${withGreek(montserrat.style.fontFamily, greekDisplay.style.fontFamily)};
+          --font-nunito-sans: ${withGreek(nunitoSans.style.fontFamily, greekSans.style.fontFamily)};
         }
       `}</style>
-      <PrivatePageContext.Provider value={'requiresAuth' in Component}>
-        <SWRConfig value={{ ...swrConfig, fallback }}>
-          <NotificationProvider>
-            <Component {...pageProps} />
-            <Loading />
-          </NotificationProvider>
-        </SWRConfig>
-      </PrivatePageContext.Provider>
+      <I18nProvider value={getI18n(router.locale)}>
+        <PrivatePageContext.Provider value={'requiresAuth' in Component}>
+          <SWRConfig value={{ ...swrConfig, fallback }}>
+            <NotificationProvider>
+              <Component {...pageProps} />
+              <Loading />
+            </NotificationProvider>
+          </SWRConfig>
+        </PrivatePageContext.Provider>
+      </I18nProvider>
       <GoogleAnalytics />
     </>
   );
