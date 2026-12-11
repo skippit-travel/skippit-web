@@ -30,7 +30,6 @@
 # expects: Request to book opens the booking page of the skipper with the dates, guests and departure of the profile address ([id].tsx: SkipperPage) -> Traveller starts a booking
 # expects: the booking page summarises a new skipper with a link back to the profile (product-summary.tsx: ProductSummary) -> Traveller starts a booking
 # shares: platform-settings: the platform high season dates, set when missing
-# known failure: Show custom qualification
 
 skp=verify-profiles-skipper-profile
 draft=verify-profiles-skipper-draft

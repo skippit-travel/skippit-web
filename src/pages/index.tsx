@@ -44,4 +44,4 @@ export default function Home() {
   );
 }
 
-Home.getInitialProps = serverRender(() => [{ key: paths.commonsLocations }]);
+Home.getInitialProps = serverRender(() => [{ key: paths.commonsLocations }, { key: paths.commonsLanguages }]);

@@ -33,7 +33,7 @@ pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Find a skipper for your week at sea', level: 1 }).waitFor();
   await page.getByText('Hire a licensed skipper or charter a yacht, and set sail from a Greek marina.', { exact: true }).waitFor();
   const title = await page.title();
-  if (title !== 'Skippit') throw new Error('document title is ' + title);
+  if (title !== 'Skippers and yacht charters in Greece | Skippit') throw new Error('document title is ' + title);
 }" > /dev/null
 
 step "Marina tiles" "Under the hero, the marina section has its title and text, and a tile per marina the backend lists, each linking to the skipper search for that marina."
