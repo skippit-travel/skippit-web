@@ -31,6 +31,7 @@ type Props = {
     product: SkipperTeaserDef | YachtTeaserDef;
     offer: OfferDef | null;
     cancellation: { fullRefundDate: string; partialRefundDate: string } | null;
+    requireApproval?: boolean;
   };
 };
 
@@ -43,6 +44,7 @@ const BookRequest = ({ productType, overview }: Props) => {
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
+  const texts = overview?.requireApproval === false ? 'BookInstant' : 'BookRequest';
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
   const formatDay = (date?: string) => (date ? format(parseDateOnly(date), 'EEE, d MMM yyyy') : undefined);
 
@@ -56,7 +58,7 @@ const BookRequest = ({ productType, overview }: Props) => {
           query: { bookingId: res.data.bookingId },
         });
       },
-      () => notifyError('BookRequest.failed')
+      () => notifyError(`${texts}.failed`)
     );
   };
 
@@ -66,7 +68,7 @@ const BookRequest = ({ productType, overview }: Props) => {
         <ChevronLeft className="size-4" aria-hidden />
         {t('BookRequest.back')}
       </Link>
-      <LayoutTitle title={t('BookRequest.title')} />
+      <LayoutTitle title={t(`${texts}.title`)} />
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <ProductMain>
           {overview && (
@@ -103,8 +105,8 @@ const BookRequest = ({ productType, overview }: Props) => {
             <div className="flex gap-4 rounded-panel bg-tint p-5">
               <CalendarClock className="size-6 shrink-0 text-primary" aria-hidden />
               <p className="m-0 text-[15px]">
-                <span className="block font-semibold text-ink">{t('BookRequest.explanation.title')}</span>
-                <span className="block text-muted">{t('BookRequest.explanation.charge')}</span>
+                <span className="block font-semibold text-ink">{t(`${texts}.explanation.title`)}</span>
+                <span className="block text-muted">{t(`${texts}.explanation.charge`)}</span>
               </p>
             </div>
             <button
@@ -113,7 +115,7 @@ const BookRequest = ({ productType, overview }: Props) => {
               disabled={!isBookEnabled}
               className="h-12 cursor-pointer rounded-control border-0 bg-primary px-8 font-sans text-base font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted sm:self-start"
             >
-              {t('BookRequest.submit')}
+              {t(`${texts}.submit`)}
             </button>
           </section>
         </ProductMain>

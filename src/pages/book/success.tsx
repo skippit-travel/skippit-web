@@ -7,6 +7,7 @@ import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
+import BookingStatus from 'utils/vars/bookings/booking-status';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import LayoutDefault from 'components/layout/layout-default';
 import NotFoundComponent from 'components/general/not-found-component';
@@ -24,12 +25,13 @@ const PaymentSuccessPage = () => {
       </LayoutDefault>
     );
   }
+  const texts = booking.bookStatus === BookingStatus.APPROVED ? 'BookSuccess.confirmed' : 'BookSuccess';
   return (
     <LayoutDefault>
       <div className="mx-auto flex w-full max-w-md flex-col items-center py-10 text-center">
         <CircleCheck className="size-16 text-primary" strokeWidth={1.5} aria-hidden />
-        <h1 className="m-0 mt-6 font-display text-4xl font-semibold tracking-tight text-ink">{t('BookSuccess.title')}</h1>
-        <p className="m-0 mt-3 text-[15px] text-muted">{t('BookSuccess.description')}</p>
+        <h1 className="m-0 mt-6 font-display text-4xl font-semibold tracking-tight text-ink">{t(`${texts}.title`)}</h1>
+        <p className="m-0 mt-3 text-[15px] text-muted">{t(`${texts}.description`)}</p>
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">
           <div className="flex justify-between gap-4 py-1">
             <dt className="text-muted">{t('BookSuccess.booking')}</dt>

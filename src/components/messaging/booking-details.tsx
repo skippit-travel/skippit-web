@@ -28,7 +28,7 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
     <div className="flex flex-col gap-6 font-sans text-body">
       <div className="flex flex-col gap-2">
         <h2 className="m-0 font-display text-xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h2>
-        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
       </div>
       <ProductSummary product={booking.product} href={productHref} />
       <dl className="m-0 flex flex-col gap-2 border-t border-line pt-5 text-[15px]">
@@ -43,7 +43,7 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
         <h3 className="m-0 mb-3 font-display text-lg font-semibold tracking-tight text-ink">{t('OverviewOffer.offer')}</h3>
         <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
       </div>
-      {isBusiness && <BusinessBookingActions status={booking.bookStatus} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />}
+      {isBusiness && <BusinessBookingActions booking={booking} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />}
       <Link
         href={`${isBusiness ? ROUTES.BUSINESS_BOOKINGS : ROUTES.TRIPS}/${booking.id}`}
         className="text-[15px] font-semibold text-primary no-underline hover:underline"

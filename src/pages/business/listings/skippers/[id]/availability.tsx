@@ -8,6 +8,8 @@ import { paths } from 'actions/paths';
 import LayoutTitle from 'components/layout/layout-title';
 import LayoutDefault from 'components/layout/layout-default';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
+import Switch from 'components/general/switch';
+import { useNotification } from 'components/general/notification';
 import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
 import { formatDateOnly } from 'utils/date';
 import { transformAvailabilityDates } from 'utils/transform/transform-availability';
@@ -21,6 +23,7 @@ import type * as Api from 'utils/shapes/api-types';
 
 const ListingAvailabilityPage = () => {
   const { t } = useI18n();
+  const { notifyError } = useNotification();
   const params = useParams();
   const id = params?.id?.toString();
   const { data, mutate } = useSWR<Api.AvailabilityResponse>(id ? paths.businessSkipperAvailability(id) : null);
@@ -37,6 +40,17 @@ const ListingAvailabilityPage = () => {
         discount,
       },
     });
+    await mutate();
+  };
+
+  const onChangeInstant = async (instant: boolean) => {
+    if (!id || !data) return;
+    try {
+      const options: Api.AvailabilityDto = { minDays: data.minDays, maxDays: data.maxDays, requireApproval: !instant };
+      await api.post(paths.businessSkipperAvailability(id), options);
+    } catch {
+      notifyError('ListingAvailabilityPage.instant.failed');
+    }
     await mutate();
   };
 
@@ -57,6 +71,12 @@ const ListingAvailabilityPage = () => {
           getDefaultTextGenerator={getAvailabilityDefaultTextGenerator}
         />
         <LayoutTitle title={t('ListingAvailabilityPage.title')} />
+        {data && (
+          <section className="mb-8 rounded-panel border border-line p-5 font-sans">
+            <Switch checked={data.requireApproval === false} label={t('ListingAvailabilityPage.instant')} onChange={onChangeInstant} />
+            <p className="m-0 mt-2 text-[15px] text-muted">{t('ListingAvailabilityPage.instant.description')}</p>
+          </section>
+        )}
         <AvailabilityCalendar data={availabilityDates} onSubmit={onSubmitAvailabilityDates} onClear={onClearAvailabilityDates} />
       </div>
     </LayoutDefault>

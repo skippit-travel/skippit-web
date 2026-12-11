@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { format, parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
-import BookingStatus from 'utils/vars/bookings/booking-status';
+import { awaitsApproval } from 'utils/helpers/booking-helpers';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
@@ -17,9 +17,8 @@ type Props = {
 const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
   const { t } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
-  const isPending = (booking: AdminBookingDef) => booking.bookStatus === BookingStatus.APPROVAL_PENDING;
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
-  const rows = pendingOnly ? bookings.filter(isPending) : bookings;
+  const rows = pendingOnly ? bookings.filter(awaitsApproval) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
@@ -55,7 +54,7 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
       header: t('admin.field.status'),
       cell: ({ row: { original } }) => (
         <span className="flex flex-col items-start gap-1 whitespace-nowrap">
-          <BookingBadges bookStatus={original.bookStatus} />
+          <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
           <span className="text-sm text-muted">{payment(original)}</span>
         </span>
       ),
@@ -63,7 +62,7 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
     column.display({
       id: 'actions',
       header: () => <span className="sr-only">{t('admin.bookings.actions')}</span>,
-      cell: ({ row: { original } }) => isPending(original) && (
+      cell: ({ row: { original } }) => awaitsApproval(original) && (
         <div className="flex justify-end gap-2">
           <button type="button" onClick={() => onApprove(original.id)} className={smallButtonClass}>{t('admin.bookings.approve')}</button>
           <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>

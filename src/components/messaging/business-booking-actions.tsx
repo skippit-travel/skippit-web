@@ -1,8 +1,10 @@
 import useI18n from 'i18n/use-i18n';
+import type BookingDef from 'utils/shapes/booking-def';
+import { awaitsApproval } from 'utils/helpers/booking-helpers';
 import BookingStatus from 'utils/vars/bookings/booking-status';
 
 type Props = {
-  status?: string;
+  booking: BookingDef;
   onApprove: () => void;
   onReject: () => void;
   onCancel: () => void;
@@ -11,9 +13,9 @@ type Props = {
 const buttonClass = 'h-11 flex-1 cursor-pointer rounded-control font-sans text-[15px] font-semibold';
 const dangerClass = `${buttonClass} border border-danger/40 bg-white text-danger hover:bg-danger-tint`;
 
-const BusinessBookingActions = ({ status, onApprove, onReject, onCancel }: Props) => {
+const BusinessBookingActions = ({ booking, onApprove, onReject, onCancel }: Props) => {
   const { t } = useI18n();
-  if (BookingStatus.APPROVAL_PENDING === status) {
+  if (awaitsApproval(booking)) {
     return (
       <div className="flex gap-3">
         <button type="button" onClick={onApprove} className={`${buttonClass} border-0 bg-primary text-white hover:bg-primary-hover`}>
@@ -23,7 +25,7 @@ const BusinessBookingActions = ({ status, onApprove, onReject, onCancel }: Props
       </div>
     );
   }
-  if (BookingStatus.APPROVED === status) {
+  if (booking.bookStatus === BookingStatus.APPROVED) {
     return (
       <div className="flex">
         <button type="button" onClick={onCancel} className={dangerClass}>{t('BusinessBookingActions.cancel')}</button>

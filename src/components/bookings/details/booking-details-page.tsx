@@ -32,7 +32,7 @@ const BookingDetailsPage = ({ path }: Props) => {
     <>
       <div className="mb-8 flex flex-col gap-3">
         <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h1>
-        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
       </div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />

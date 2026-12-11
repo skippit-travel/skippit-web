@@ -3,7 +3,7 @@ import useI18n from 'i18n/use-i18n';
 import { format, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
-import BookingStatus from 'utils/vars/bookings/booking-status';
+import { awaitsApproval } from 'utils/helpers/booking-helpers';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
@@ -24,14 +24,14 @@ const BusinessBookingTeaser = ({ booking, onApprove, onReject }: Props) => {
           <span className="text-sm text-muted">
             {[booking.product.name, dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 })].join(' · ')}
           </span>
-          <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
+          <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
         </div>
         <div className="shrink-0 text-right">
           <span className="block font-semibold text-ink">{formatCurrency((booking.offer.total ?? 0) / 100)}</span>
           <Link href={href} className="text-xs text-muted no-underline hover:underline">#{booking.id}</Link>
         </div>
       </div>
-      {booking.bookStatus === BookingStatus.APPROVAL_PENDING && (
+      {awaitsApproval(booking) && (
         <div className="flex flex-wrap gap-3 border-t border-line pt-4">
           <button type="button" onClick={onApprove} className={primaryButtonClass}>{t('BusinessBookingTeaser.approve')}</button>
           <button type="button" onClick={onReject} className={secondaryButtonClass}>{t('BusinessBookingTeaser.reject')}</button>

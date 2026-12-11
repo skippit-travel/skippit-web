@@ -21,6 +21,7 @@ export function transformProfile(profile: SkipperDef): SkipperDef {
     id: profile.id,
     type: profile.type,
     status: profile.status,
+    requireApproval: profile.requireApproval,
     insertedAt: profile.insertedAt,
     name: profile.name,
     bio: profile.bio,

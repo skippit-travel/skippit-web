@@ -9,6 +9,7 @@ type AdminBookingDef = {
   total?: number;
   bookStatus: string;
   paymentStatus: string;
+  requireApproval?: boolean;
   cardAuthorized: boolean;
 };
 

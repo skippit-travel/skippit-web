@@ -10,10 +10,11 @@ import DateRangePicker, { DateRange } from 'components/general/inputs/date-range
 import ProductAvailabilityForm from 'components/public/product/product-availability-form';
 
 const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAvailabilityForm>) => {
-  const { type, from, to, departure, guests, availableDates, offer, meInfo, onBook } = props;
+  const { type, from, to, departure, guests, availableDates, offer, meInfo, instant, onBook } = props;
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
+  const bookLabel = t(`BusinessProfileCheckAvailabilityMobile.${instant ? 'instant' : 'request'}`);
   const [datesOpen, setDatesOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
 
@@ -64,9 +65,9 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
         disabled={!isBookEnabled}
         className="h-12 shrink-0 cursor-pointer rounded-control border-0 bg-primary px-5 font-sans text-[15px] font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
       >
-        {t('BusinessProfileCheckAvailabilityMobile.request')}
+        {bookLabel}
       </button>
-      <Modal open={formOpen} onClose={() => setFormOpen(false)} title={t('BusinessProfileCheckAvailabilityMobile.request')}>
+      <Modal open={formOpen} onClose={() => setFormOpen(false)} title={bookLabel}>
         <ProductAvailabilityForm {...props} />
       </Modal>
     </div>

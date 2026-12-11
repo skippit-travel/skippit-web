@@ -1,4 +1,5 @@
 import useI18n from 'i18n/use-i18n';
+import BookingStatus from 'utils/vars/bookings/booking-status';
 import { getClassForBookingStatus, getClassForPaymentStatus } from 'utils/helpers/booking-helpers';
 
 const toneClasses: Record<string, string> = {
@@ -8,12 +9,13 @@ const toneClasses: Record<string, string> = {
   primary: 'bg-tint text-ink',
 };
 
-type Props = { bookStatus?: string; paymentStatus?: string };
+type Props = { bookStatus: string; paymentStatus?: string; requireApproval?: boolean };
 
-const BookingBadges = ({ bookStatus, paymentStatus }: Props) => {
+const BookingBadges = ({ bookStatus, paymentStatus, requireApproval }: Props) => {
   const { t } = useI18n();
+  const showBookStatus = bookStatus !== BookingStatus.APPROVAL_PENDING || requireApproval !== false;
   const badges = [
-    bookStatus && { status: bookStatus, tone: getClassForBookingStatus(bookStatus) },
+    showBookStatus && { status: bookStatus, tone: getClassForBookingStatus(bookStatus) },
     paymentStatus && { status: paymentStatus, tone: getClassForPaymentStatus(paymentStatus) },
   ].filter(badge => !!badge);
   return (
