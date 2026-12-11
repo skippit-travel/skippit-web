@@ -30,7 +30,7 @@ type Props = {
     requestParams: { from?: string; to?: string; guests?: number; departure?: { id: number; name: string } };
     product: SkipperTeaserDef | YachtTeaserDef;
     offer: OfferDef | null;
-    cancellation: { fullRefundDate: string; partialRefundDate: string } | null;
+    cancellation: Api.CancellationResponse | null;
     requireApproval?: boolean;
   };
 };

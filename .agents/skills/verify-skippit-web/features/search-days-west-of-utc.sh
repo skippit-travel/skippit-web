@@ -78,7 +78,7 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/book/skippers/$skipper?from=$a&to=$b&guests=2&departure=LAV');
   await page.getByText('$(text_day "$a")', { exact: true }).waitFor({ timeout: 5000 });
   await page.getByText('$(text_day "$b")', { exact: true }).waitFor({ timeout: 5000 });
-  await page.getByText('Full refund before $full', { exact: true }).waitFor({ timeout: 5000 });
+  await page.getByText('Full refund until $full', { exact: true }).waitFor({ timeout: 5000 });
   await page.getByText('No refund after $partial', { exact: true }).waitFor({ timeout: 5000 });
   $loaded
 }" > /dev/null

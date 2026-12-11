@@ -9,6 +9,7 @@ type SkippitSettingsDef = {
   lowSeasonPartialRefundDays?: '' | number;
   highSeasonFullRefundDays?: '' | number;
   highSeasonPartialRefundDays?: '' | number;
+  partialRefundPercent?: '' | number;
 };
 
 export default SkippitSettingsDef;

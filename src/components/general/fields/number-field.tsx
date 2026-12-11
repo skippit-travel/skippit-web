@@ -8,6 +8,8 @@ type Props = {
   label?: string;
   placeholder?: string;
   required?: boolean;
+  min?: number;
+  max?: number;
   className?: string;
 };
 

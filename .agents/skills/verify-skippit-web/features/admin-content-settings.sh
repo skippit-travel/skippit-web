@@ -7,22 +7,23 @@
 # expects: the notification's Close button (the modal close button) removes the notification (notification.tsx: Toast) -> Close notification
 # expects: Save sends a FIXED commission in cents with every other field, reloads the stored values and notifies "Settings saved." (settings.tsx: onSubmit) -> Save fixed commission
 # expects: the picked high season dates are stored as the same calendar days (settings.tsx: onSubmit, date-picker-field.tsx: DatePickerField, date-picker-input.tsx: DatePickerInput, date.ts: formatDateOnly) -> Store high season dates
+# expects: a partial refund above 100% is not sent and the field says why (skippit-settings.tsx: SkippitSettings) -> Refuse a wrong percent
 # expects: Save sends a PERCENTAGE commission unchanged (settings.tsx: onSubmit) -> Save percentage commission
 
 admin=verify-admin-content-settings-admin@example.com
-baseline='{"vat":24,"commission":10,"commissionType":"PERCENTAGE","skipPayment":false,"highSeasonDateFrom":"2027-06-01","highSeasonDateTo":"2027-09-30","lowSeasonFullRefundDays":60,"lowSeasonPartialRefundDays":30,"highSeasonFullRefundDays":90,"highSeasonPartialRefundDays":60}'
-stored='{"vat":19,"commission":1250,"commissionType":"FIXED","skipPayment":true,"highSeasonDateFrom":"2027-06-02","highSeasonDateTo":"2027-09-29","lowSeasonFullRefundDays":61,"lowSeasonPartialRefundDays":31,"highSeasonFullRefundDays":91,"highSeasonPartialRefundDays":59}'
+baseline='{"vat":24,"commission":10,"commissionType":"PERCENTAGE","skipPayment":false,"highSeasonDateFrom":"2027-06-01","highSeasonDateTo":"2027-09-30","lowSeasonFullRefundDays":60,"lowSeasonPartialRefundDays":30,"highSeasonFullRefundDays":90,"highSeasonPartialRefundDays":60,"partialRefundPercent":50}'
+stored='{"vat":19,"commission":1250,"commissionType":"FIXED","skipPayment":true,"highSeasonDateFrom":"2027-06-02","highSeasonDateTo":"2027-09-29","lowSeasonFullRefundDays":61,"lowSeasonPartialRefundDays":31,"highSeasonFullRefundDays":91,"highSeasonPartialRefundDays":59,"partialRefundPercent":40}'
 
 cleanup() { api.sh --as "$admin" PUT /api/admin/settings "$baseline" > /dev/null || true; }
 
-step "Open settings" "Open /admin/settings; the form shows the stored VAT, FIXED type, the commission in euros (12.5 for 1250 cents), Skip Payment checked, both high season dates and the four refund day values."
+step "Open settings" "Open /admin/settings; the form shows the stored VAT, FIXED type, the commission in euros (12.5 for 1250 cents), Skip Payment checked, both high season dates the four refund day values and the partial refund percent."
 account.sh create "$admin" admin Verify Admin > /dev/null
 api.sh --as "$admin" PUT /api/admin/settings "$stored" > /dev/null
 signin.sh "$admin" /admin/settings
 pw.sh run-code "async page => {
   const field = name => page.getByRole('spinbutton', { name, exact: true });
   await page.waitForFunction(() => document.querySelector('input[name=vat]')?.value === '19');
-  const expected = { 'VAT': '19', 'Commission': '12.5', 'Low season full refund days': '61', 'Low season partial refund days': '31', 'High season full refund days': '91', 'High season partial refund days': '59' };
+  const expected = { 'VAT': '19', 'Commission': '12.5', 'Low season full refund days': '61', 'Low season partial refund days': '31', 'High season full refund days': '91', 'High season partial refund days': '59', 'Partial refund (%)': '40' };
   for (const [name, value] of Object.entries(expected)) {
     const actual = await field(name).inputValue();
     if (actual !== value) throw new Error(name + ' shows ' + actual + ', expected ' + value);
@@ -44,7 +45,7 @@ pw.sh run-code "async page => {
   await toast.waitFor({ state: 'detached', timeout: 2000 });
 }" > /dev/null
 
-step "Save fixed commission" "Change every field (VAT 21, FIXED commission 17.5, Skip Payment off, high season 10 Jun to 20 Sep 2027, refund days 70, 35, 100, 65) and choose Save; the success notification shows and the backend stores the commission in cents; after a reload the form shows the new values."
+step "Save fixed commission" "Change every field (VAT 21, FIXED commission 17.5, Skip Payment off, high season 10 Jun to 20 Sep 2027, refund days 70, 35, 100, 65, partial refund 25%) and choose Save; the success notification shows and the backend stores the commission in cents; after a reload the form shows the new values."
 pw.sh run-code "async page => {
   const field = name => page.getByRole('spinbutton', { name, exact: true });
   await field('VAT').fill('21');
@@ -60,11 +61,12 @@ pw.sh run-code "async page => {
   await field('Low season partial refund days').fill('35');
   await field('High season full refund days').fill('100');
   await field('High season partial refund days').fill('65');
+  await field('Partial refund (%)').fill('25');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('status').filter({ hasText: 'Settings saved.' }).waitFor();
   await page.reload();
   await page.waitForFunction(() => document.querySelector('input[name=vat]')?.value === '21');
-  const expected = { 'VAT': '21', 'Commission': '17.5', 'Low season full refund days': '70', 'Low season partial refund days': '35', 'High season full refund days': '100', 'High season partial refund days': '65' };
+  const expected = { 'VAT': '21', 'Commission': '17.5', 'Low season full refund days': '70', 'Low season partial refund days': '35', 'High season full refund days': '100', 'High season partial refund days': '65', 'Partial refund (%)': '25' };
   for (const [name, value] of Object.entries(expected)) {
     const actual = await field(name).inputValue();
     if (actual !== value) throw new Error(name + ' shows ' + actual + ' after reload, expected ' + value);
@@ -72,7 +74,17 @@ pw.sh run-code "async page => {
   if (await page.getByRole('checkbox', { name: 'Skip Payment' }).isChecked()) throw new Error('Skip Payment still checked');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/settings-saved.png" > /dev/null
-api.sh --as "$admin" GET /api/admin/settings | tee "$EVIDENCE/settings-fixed.json" | jq -e '.vat == 21 and .commissionType == "FIXED" and .commission == 1750 and .skipPayment == false and .lowSeasonFullRefundDays == 70 and .lowSeasonPartialRefundDays == 35 and .highSeasonFullRefundDays == 100 and .highSeasonPartialRefundDays == 65' > /dev/null
+api.sh --as "$admin" GET /api/admin/settings | tee "$EVIDENCE/settings-fixed.json" | jq -e '.vat == 21 and .commissionType == "FIXED" and .commission == 1750 and .skipPayment == false and .lowSeasonFullRefundDays == 70 and .lowSeasonPartialRefundDays == 35 and .highSeasonFullRefundDays == 100 and .highSeasonPartialRefundDays == 65 and .partialRefundPercent == 25' > /dev/null
+
+step "Refuse a wrong percent" "Enter a partial refund of 150% and choose Save; the field shows the browser's message, nothing is saved, and the old value is put back."
+pw.sh run-code "async page => {
+  const field = page.getByRole('spinbutton', { name: 'Partial refund (%)', exact: true });
+  await field.fill('150');
+  await page.getByRole('button', { name: 'Save' }).click();
+  if (!(await field.evaluate(el => el === document.activeElement && el.validity.rangeOverflow))) throw new Error('the form accepted 150');
+  await field.fill('25');
+}" > /dev/null
+api.sh --as "$admin" GET /api/admin/settings | jq -e '.partialRefundPercent == 25' > /dev/null
 
 step "Save percentage commission" "Choose the PERCENTAGE type, enter commission 12 and Save; the backend stores 12 unchanged and the type PERCENTAGE."
 pw.sh run-code "async page => {

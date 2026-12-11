@@ -143,7 +143,7 @@ pw.sh run-code "async page => {
   const card = id => page.locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
   await card($reject_id).getByRole('button', { name: 'Reject' }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('heading', { name: 'You are about to reject this book request. Are you sure?' }).waitFor();
+  await dialog.getByRole('heading', { name: 'You are about to reject this book request. If the customer has paid, they get all their money back. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Confirm' }).click();
   await dialog.waitFor({ state: 'detached' });
   await card($pending_id).waitFor();

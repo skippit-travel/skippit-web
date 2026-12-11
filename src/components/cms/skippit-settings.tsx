@@ -47,6 +47,7 @@ const SkippitSettings = ({ settings, onSubmit }: Props) => {
               <NumberField name="lowSeasonPartialRefundDays" label={t('admin.settings.lowSeasonPartialRefundDays')} />
               <NumberField name="highSeasonFullRefundDays" label={t('admin.settings.highSeasonFullRefundDays')} />
               <NumberField name="highSeasonPartialRefundDays" label={t('admin.settings.highSeasonPartialRefundDays')} />
+              <NumberField name="partialRefundPercent" required min={0} max={100} label={t('admin.settings.partialRefundPercent')} />
             </div>
           </FormSection>
           <div className="pt-6">

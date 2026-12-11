@@ -9,7 +9,7 @@
 # expects: confirming Approve approves the booking, charges the card, emails the customer and drops the booking from the pending list (use-admin-bookings.ts: useAdminBookings; bookings.tsx: onApprove) -> Approve
 # expects: the confirmation says the customer gave no card yet, and approving then charges nothing (use-admin-bookings.ts: paymentOf) -> Approve without a card
 # expects: the confirmation names the charge when the customer gave a card after the page loaded (use-admin-bookings.ts: useAdminBookings) -> Card given later
-# expects: the confirmations say a customer already paid, and that rejecting does not refund them (use-admin-bookings.ts: paymentOf) -> Paid booking
+# expects: the confirmations say a customer already paid, and that rejecting gives the money back (use-admin-bookings.ts: paymentOf) -> Paid booking
 # expects: confirming Reject rejects the booking, leaves the card uncharged and emails the customer (use-admin-bookings.ts: useAdminBookings; bookings.tsx: onReject) -> Reject
 # expects: approving or rejecting a booking someone else handled meanwhile says so (use-admin-bookings.ts: useAdminBookings) -> Handled meanwhile
 # expects: an approve or a reject the backend fails says to try again and leaves the booking pending (use-admin-bookings.ts: useAdminBookings) -> Backend failure
@@ -119,13 +119,13 @@ on_page "
   await confirmDialog(page, 'Cancel');
 " > /dev/null
 
-step "Paid booking" "On a paid booking, Approve asks with the note that the customer already paid, and Reject with the note that it does not refund them."
+step "Paid booking" "On a paid booking, Approve asks with the note that the customer already paid, and Reject with the amount they get back."
 on_page "
   await press($paid, 'Approve');
   await confirmation('Approve booking #$paid? The customer has already paid.');
   await confirmDialog(page, 'Cancel');
   await press($paid, 'Reject');
-  await confirmation('Reject booking #$paid? The customer has already paid, and rejecting does not refund them.');
+  await confirmation('Reject booking #$paid? The customer has already paid and gets $(total "$paid") back.');
   await confirmDialog(page, 'Cancel');
 " > /dev/null
 test "$(stored "$paid")" = "APPROVAL_PENDING PAYMENT_CONFIRMED"

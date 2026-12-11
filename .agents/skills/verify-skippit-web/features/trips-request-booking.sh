@@ -68,8 +68,8 @@ pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Message your skipper' }).waitFor();
   if (await page.getByRole('textbox').inputValue() !== '') throw new Error('the message starts filled');
   await page.getByRole('heading', { name: 'Cancellation policy' }).waitFor();
-  await page.getByText('Full refund before $full', { exact: true }).waitFor();
-  await page.getByText('Partial refund after $full and before $partial', { exact: true }).waitFor();
+  await page.getByText('Full refund until $full', { exact: true }).waitFor();
+  await page.getByText('50% refund until $partial', { exact: true }).waitFor();
   await page.getByText('No refund after $partial', { exact: true }).waitFor();
   await page.getByText('Your booking is confirmed once the host accepts your request, within 24 hours.', { exact: true }).waitFor();
   await page.getByText('You won’t be charged until then.', { exact: true }).waitFor();
