@@ -45,7 +45,7 @@ export function validateCompany(values: CompanyDef) {
   if (!values.brandName || values.brandName === '') {
     errors.brandName = 'settings.company.brandName.required';
   }
-  if (!values.country) {
+  if (!values.country?.id) {
     errors.country = 'settings.company.country.required';
   }
   if (!values.city || values.city === '') {

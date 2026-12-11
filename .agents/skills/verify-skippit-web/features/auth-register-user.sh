@@ -29,7 +29,6 @@
 # expects: a Facebook login that works signs the account in and lands on the page of the redirect in the address (use-register.ts: onFacebookLogin) -> Facebook sign-up
 # expects: choosing Google asks the backend for the Google address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onGoogle; use-register.ts: useRegister, onGoogle) -> Google sign-up
 # expects: choosing Twitter asks the backend for the Twitter address, returns through the callback page with the traveller role and lands on the page of the redirect (user.tsx: onTwitter; use-register.ts: useRegister, onTwitter) -> Twitter sign-up
-# known failure: Show failures
 
 user=verify-auth-register-user-$((EPOCHSECONDS % 100000))@example.com
 taken=verify-auth-register-user-taken@example.com

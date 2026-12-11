@@ -8,7 +8,6 @@
 # expects: a Facebook login that works signs the account in and lands on the page of the redirect in the address (use-register.ts: onFacebookLogin) -> Facebook skipper sign-up
 # expects: choosing Google asks the backend for the Google address, returns through the callback page with the traveller and business roles and lands on the page of the redirect (skipper.tsx: onGoogle; use-register.ts: useRegister, onGoogle) -> Google skipper sign-up
 # expects: choosing Twitter asks the backend for the Twitter address, returns through the callback page with the traveller and business roles and lands on the page of the redirect (skipper.tsx: onTwitter; use-register.ts: useRegister, onTwitter) -> Twitter skipper sign-up
-# known failure: Show readable Facebook failure
 
 pw.sh open "$WEB/legal/cookies" > /dev/null
 

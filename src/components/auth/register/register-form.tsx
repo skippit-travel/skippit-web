@@ -2,6 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import { Formik, type FormikErrors, type FormikHelpers } from 'formik';
 import Link from 'next/link';
 import ROUTES from 'utils/vars/routes';
+import { isEmail } from 'utils/helpers/email-helpers';
 import TextField from 'components/general/fields/text-field';
 import CheckboxField from 'components/general/fields/checkbox-field';
 import { AuthErrors, AuthForm, AuthSubmitButton } from 'components/auth/auth-components';
@@ -20,7 +21,7 @@ export type RegisterValues = typeof InitialValues;
 const validate = (values: RegisterValues) => {
   const errors: FormikErrors<RegisterValues> = {};
   if (!values.email) errors.email = 'RegisterForm.email.required';
-  else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(values.email)) errors.email = 'RegisterForm.email.invalid';
+  else if (!isEmail(values.email)) errors.email = 'RegisterForm.email.invalid';
   if (!values.firstName) errors.firstName = 'RegisterForm.firstName.required';
   if (!values.lastName) errors.lastName = 'RegisterForm.lastName.required';
   if (!values.password) errors.password = 'RegisterForm.password.required';

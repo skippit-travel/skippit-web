@@ -3,6 +3,7 @@ import type { FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
 import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
+import { isEmail } from 'utils/helpers/email-helpers';
 import Alert from 'components/general/alert';
 import LaunchNewsletterLayout from 'components/public/newsletter/launch-newsletter-layout';
 import LaunchNewsletterFormClient, { type LaunchNewsletterValues } from 'components/public/newsletter/launch-newsletter-form-client';
@@ -28,7 +29,7 @@ const LaunchNewsletterClientPage = () => {
         <Alert tone="success">{t('newsletter.launch.client.form.success')}</Alert>
       ) : (
         <LaunchNewsletterFormClient onSubmit={onSubmit} validate={validate}>
-          {error && <Alert tone="error">{t(`newsletter.launch.client.form.${error}`)}</Alert>}
+          {error && <Alert tone="error">{t(`newsletter.launch.client.form.${error}`, { _: t('general.failed') })}</Alert>}
         </LaunchNewsletterFormClient>
       )}
     </LaunchNewsletterLayout>
@@ -38,6 +39,7 @@ const LaunchNewsletterClientPage = () => {
 const validate = (values: LaunchNewsletterValues) => {
   const errors: FormikErrors<LaunchNewsletterValues> = {};
   if (!values.email) errors.email = 'newsletter.launch.email.required';
+  else if (!isEmail(values.email)) errors.email = 'RegisterForm.email.invalid';
   return errors;
 };
 
