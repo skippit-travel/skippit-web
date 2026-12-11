@@ -9,6 +9,7 @@ import LayoutTitle from 'components/layout/layout-title';
 import LayoutDefault from 'components/layout/layout-default';
 import { DashboardHomeCrumb } from 'utils/breadcrumb-utils';
 import Switch from 'components/general/switch';
+import { trackLoading } from 'components/general/loading/loading-store';
 import { useNotification } from 'components/general/notification';
 import Breadcrumb from 'components/general/breadcrumb/breadcrumb';
 import { formatDateOnly } from 'utils/date';
@@ -43,7 +44,7 @@ const ListingAvailabilityPage = () => {
     await mutate();
   };
 
-  const onChangeInstant = async (instant: boolean) => {
+  const saveInstant = async (instant: boolean) => {
     if (!id || !data) return;
     try {
       const options: Api.AvailabilityDto = { minDays: data.minDays, maxDays: data.maxDays, requireApproval: !instant };
@@ -73,7 +74,7 @@ const ListingAvailabilityPage = () => {
         <LayoutTitle title={t('ListingAvailabilityPage.title')} />
         {data && (
           <section className="mb-8 rounded-panel border border-line p-5 font-sans">
-            <Switch checked={data.requireApproval === false} label={t('ListingAvailabilityPage.instant')} onChange={onChangeInstant} />
+            <Switch checked={data.requireApproval === false} label={t('ListingAvailabilityPage.instant')} onChange={instant => trackLoading(saveInstant(instant))} />
             <p className="m-0 mt-2 text-[15px] text-muted">{t('ListingAvailabilityPage.instant.description')}</p>
           </section>
         )}
