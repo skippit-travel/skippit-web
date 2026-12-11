@@ -6,7 +6,7 @@
 # expects: a message that arrives while another page is open raises the count and, in the list, shows with its conversation marked Unread, with no reload and no loading overlay (use-unread-count.ts: useUnreadCount; messages-page.tsx: MessagesPage; swr-config.ts: showLoadingUntilFirstData) -> New message arrives
 # expects: a message that arrives in an open chat whose tab is hidden stays unread until the tab is looked at again (use-chat.ts: markRead) -> Hidden tab
 
-prefix=verify-unread-${EPOCHSECONDS: -5}
+prefix=verify-msg-badge-${EPOCHSECONDS: -5}
 client=$prefix-client@example.com
 owner=$prefix-owner@example.com
 
