@@ -66,8 +66,12 @@ pw.sh run-code "async page => {
   await settings.getByRole('button', { name: 'Save', exact: true }).click();
   if (!(await saved).ok()) throw new Error('saving the company answered ' + (await saved).status());
   await settings.close();
-  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-  await page.getByRole('main').getByText('Piraeus', { exact: true }).waitFor();
+  // SWR ignores a focus within five seconds of the page's load
+  for (let i = 0; i < 10; i++) {
+    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+    if (await page.getByRole('main').getByText('Piraeus', { exact: true }).waitFor({ timeout: 1000 }).then(() => true, () => false)) return;
+  }
+  throw new Error('the wizard kept the old city');
 }" > /dev/null
 
 step "Submit again" "On the last step the owner chooses Submit for Review and uploads both sides of the identity card; the availability page opens, the listing is PENDING with no reason, and the wizard shows none."
