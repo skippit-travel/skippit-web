@@ -10,6 +10,7 @@
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
 # expects: Sync now of the commons posts the sync and refreshes its last sync time (index.tsx: doCommonsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync commons
 # expects: Sync now of the yachts posts the sync and refreshes its last sync time (index.tsx: doYachtsSync; use-nausys-sync.ts: doSync, useNausysSync) -> Sync yachts
+# expects: a sync that fails says so and keeps the last sync time (use-nausys-sync.ts: doSync) -> Failed sync
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
 # expects: confirming Delete availabilities removes the availability dates of Nausys yachts (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
 
@@ -102,6 +103,20 @@ expected=$(shown yachts)
 pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section').getByText('Last synced: $expected', { exact: true }).waitFor();
 }" > /dev/null
+
+step "Failed sync" "With Nausys refusing the yachts sync, choose Sync now; the page says the sync failed and keeps the last sync time."
+pw.sh run-code "async page => {
+  await page.route('**/api/admin/nausys/sync/yachts', route => route.fulfill({ status: 502, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
+  try {
+    const card = page.getByRole('heading', { name: 'Nausys yachts', exact: true }).locator('xpath=ancestor::section');
+    await card.getByRole('button', { name: 'Sync now' }).click();
+    await page.getByRole('alert').filter({ hasText: 'The sync with Nausys failed. Please try again.' }).waitFor();
+    await card.getByText('Last synced: $expected', { exact: true }).waitFor();
+  } finally {
+    await page.unroute('**/api/admin/nausys/sync/yachts');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/failed-sync.png" > /dev/null
 
 step "Cancel delete availabilities" "Choose Delete availabilities; a confirmation asks Delete all Nausys yacht availabilities?. Choose Cancel; no DELETE is sent and the Nausys yacht keeps its availability dates."
 has_dates

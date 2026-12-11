@@ -31,10 +31,26 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
         <>
           <span className="block font-semibold text-ink">{row.original.customerName}</span>
           <span className="block text-sm text-muted">{row.original.customerEmail}</span>
+          {row.original.message && <span className="mt-1 block max-w-60 text-sm whitespace-pre-line text-body">“{row.original.message}”</span>}
         </>
       ),
     }),
-    column.accessor('productName', { header: t('admin.bookings.product') }),
+    column.accessor(row => [row.productName, row.marina, row.charterCompany?.name].filter(Boolean).join(' '), {
+      id: 'product',
+      header: t('admin.bookings.product'),
+      cell: ({ row: { original: { productName, marina, charterCompany } } }) => (
+        <>
+          <span className="block">{[productName, marina].filter(Boolean).join(', ')}</span>
+          {charterCompany && (
+            <span className="block text-sm text-muted">
+              <span className="block">{charterCompany.name}</span>
+              {charterCompany.phone && <a href={`tel:${charterCompany.phone}`} className="block whitespace-nowrap">{charterCompany.phone}</a>}
+              {charterCompany.email && <a href={`mailto:${charterCompany.email}`} className="block">{charterCompany.email}</a>}
+            </span>
+          )}
+        </>
+      ),
+    }),
     column.accessor('from', {
       header: t('admin.bookings.dates'),
       cell: ({ row: { original } }) => (

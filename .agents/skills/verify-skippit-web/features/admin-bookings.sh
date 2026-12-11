@@ -14,8 +14,10 @@
 # expects: approving or rejecting a booking someone else handled meanwhile says so (use-admin-bookings.ts: useAdminBookings) -> Handled meanwhile
 # expects: an approve or a reject the backend fails says to try again and leaves the booking pending (use-admin-bookings.ts: useAdminBookings) -> Backend failure
 # expects: All adds the handled bookings with their status and payment, without buttons (bookings-table.tsx: BookingsTable) -> Show all
+# expects: a request for a yacht from Nausys shows the customer's message and the charter company's name, with its phone and email as links, all in view on a 1280px wide screen (bookings-table.tsx: BookingsTable) -> Request for a Nausys yacht
 # expects: a customer cannot open the page (bookings.tsx: AdminBookingsPage) -> Refuse a customer
 # shares: platform-settings: the platform high season dates, set when missing
+# shares: nausys: the days of the Nausys yacht
 
 prefix=verify-adm-book-$((EPOCHSECONDS % 100000))
 admin=verify-adm-book-admin@example.com
@@ -23,6 +25,7 @@ customer=$prefix@example.com
 lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")
 
 cleanup() {
+  db.sh "delete from skp_booking where user_fk = (select id from skp_user where email = '$customer')" > /dev/null || true
   db.sh "delete from skp_booking where product_fk in (select id from skp_yacht where name = '$prefix')" > /dev/null || true
   yacht.sh delete "$prefix" || true
 }
@@ -193,6 +196,23 @@ on_page "
 pw.sh screenshot --filename="$EVIDENCE/all.png" > /dev/null
 jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
   .ids == $ids and .rows == {($a): ["Approved, Payment confirmed", ""], ($b): ["Approved, Pending payment", ""], ($c): ["Rejected, Pending payment", ""]}' "$EVIDENCE/all.json" > /dev/null
+
+step "Request for a Nausys yacht" "A customer asks for a yacht from Nausys with a message; the admin's list shows the message and the charter company's name, with its phone and email as links."
+breeze=$(db.sh "select min(id) from skp_yacht where name = 'Stub Breeze'")
+nausys=$(api.sh --as "$customer" POST /api/bookings "$(jq -nc --argjson p "$breeze" '{product: $p, from: "2027-06-19", to: "2027-06-21", guests: 4, message: "Hello, we are four friends and would love to visit Paros and Naxos. We land late on Saturday."}')" | jq -er .bookingId)
+on_page "
+  await page.reload();
+  await search(page, 'Stub Charter');
+  const row = rowById(page, $nausys);
+  await row.waitFor();
+  const table = await page.locator('table').evaluate(el => ({ needs: el.scrollWidth, has: el.parentElement.clientWidth }));
+  if (table.needs > table.has) throw new Error('the table is cut off: it needs ' + table.needs + 'px and has ' + table.has);
+  return { row: await texts(row), links: await row.getByRole('link').evaluateAll(links => links.map(link => link.getAttribute('href'))) };
+" > "$EVIDENCE/nausys.json"
+pw.sh screenshot --filename="$EVIDENCE/nausys.png" > /dev/null
+jq -e '(.row[1] | contains("“Hello, we are four friends and would love to visit Paros and Naxos. We land late on Saturday.”"))
+  and (.row[2] | split("\n") | map(select(. != ""))) == ["Stub Breeze", "Stub Charter", "+30 210 000 1001", "bookings-1001@example.test"]
+  and .links == ["tel:+30 210 000 1001", "mailto:bookings-1001@example.test"]' "$EVIDENCE/nausys.json" > /dev/null
 
 step "Refuse a customer" "The customer opens /admin/bookings and lands on the home page."
 VERIFY_SESSION=$VERIFY_FEATURE-customer signin.sh "$customer" /settings

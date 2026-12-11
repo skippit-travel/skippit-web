@@ -9,6 +9,7 @@
 # expects: the yacht search is called with the dates of the URL and page 0 (use-search-results.ts: useSearchResults) -> Open results
 # expects: a page that holds every result shows no Show more button (results-grid.tsx: ResultsGrid) -> Open results
 # expects: the guests of the URL go into the yacht link (yachts.tsx: SearchYachtsPage) -> Link keeps URL params
+# expects: without dates a yacht priced ahead is a tile without a price (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> No dates
 # expects: with no free yacht the page shows the no-result message and no tile (yachts.tsx: SearchYachtsPage) -> Empty state
 
 a=verify-search-yacht-results-a
@@ -73,6 +74,18 @@ pw.sh run-code "async page => {
   const href = await linkA.getAttribute('href');
   if (href !== '/yachts/$id_a?from=$from&to=$to&guests=4') throw new Error('tile A href ' + href);
 }" > /dev/null
+
+step "No dates" "Search yachts without dates; both yachts show as tiles without a price."
+pw.sh run-code "async page => {
+  await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
+  await page.goto('$WEB/search/yachts');
+  for (const name of ['$a', '$b']) {
+    const link = page.getByRole('link', { name });
+    await link.waitFor();
+    if ((await link.innerText()).includes('€')) throw new Error(name + ' shows a price');
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-no-dates.png" > /dev/null
 
 step "Empty state" "Search yachts for dates outside every price window; the page shows the no-result message and no tile."
 pw.sh run-code "async page => {

@@ -2,6 +2,8 @@ import useSWR from 'swr';
 import { format } from 'utils/date';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
+import { trackLoading } from 'components/general/loading/loading-store';
+import { useNotification } from 'components/general/notification';
 import useI18n, { type Translate } from 'i18n/use-i18n';
 import type * as Api from 'utils/shapes/api-types';
 
@@ -15,11 +17,16 @@ function handleSynced(t: Translate, insertedAt?: string | null) {
 
 export default function useNausysSync() {
   const { t } = useI18n();
+  const { notifyError } = useNotification();
   const { data, mutate } = useSWR<SyncDates>(paths.adminNausysSync);
   const nausysSync = data ? { commons: handleSynced(t, data.commons), yachts: handleSynced(t, data.yachts) } : { commons: null, yachts: null };
 
   const doSync = async (type: SyncType) => {
-    await api.post(paths.adminNausysSyncType(type));
+    try {
+      await trackLoading(api.post(paths.adminNausysSyncType(type)));
+    } catch {
+      notifyError('admin.dashboard.sync.failed');
+    }
     await mutate();
   };
 

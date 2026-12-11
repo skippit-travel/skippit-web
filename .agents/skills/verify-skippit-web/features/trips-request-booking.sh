@@ -16,7 +16,7 @@
 # expects: a request emails the traveller and the skipper (book-request.tsx: onBook) -> Request skipper
 # expects: after the request the traveller goes to the payment page with the booking id (book-request.tsx: onBook) -> Request skipper
 # expects: when the platform skips payment the traveller goes to the request sent page instead (book-request.tsx: onBook) -> Request without payment
-# expects: the yacht request page shows the yacht's trip details without a departure, titles the message Message the yacht owner and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
+# expects: the yacht request page shows the yacht's trip details without a departure, titles the message Message the charter company and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
 # expects: Request to book stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
 # expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates and guests (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a profile link without guests leaves the guests field empty (use-book-params.ts: useBookParams) -> Continue from profile
@@ -171,7 +171,7 @@ pw.sh run-code "async page => {
   $fact
   await page.goto('$WEB/book/yachts/$yid?from=2027-06-08&to=2027-06-11&guests=3');
   await page.getByRole('heading', { name: 'Your trip' }).waitFor();
-  await page.getByRole('heading', { name: 'Message the yacht owner' }).waitFor();
+  await page.getByRole('heading', { name: 'Message the charter company' }).waitFor();
   if (await fact('Check-in') !== '$(day 2027-06-08)') throw new Error('check-in ' + await fact('Check-in'));
   if (await fact('Check-out') !== '$(day 2027-06-11)') throw new Error('check-out ' + await fact('Check-out'));
   if (await fact('Guests') !== '3') throw new Error('guests ' + await fact('Guests'));

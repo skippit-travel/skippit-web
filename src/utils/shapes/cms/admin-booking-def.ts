@@ -1,3 +1,5 @@
+import type * as Api from 'utils/shapes/api-types';
+
 type AdminBookingDef = {
   id: number;
   customerName: string;
@@ -13,6 +15,9 @@ type AdminBookingDef = {
   cardAuthorized: boolean;
   refundAmount?: number;
   refundedAt?: string;
+  message?: string;
+  marina?: string;
+  charterCompany?: Api.CharterCompanyResponse;
 };
 
 export default AdminBookingDef;
