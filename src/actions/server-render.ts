@@ -9,7 +9,7 @@ import { isMissing } from 'utils/vars/commons/http';
 
 const TIMEOUT_MS = 3000;
 
-type PublicData = { key: ApiKey; paged?: boolean; required?: boolean };
+type PublicData = { key: ApiKey; paged?: boolean };
 
 class BackendError extends Error {
   constructor(readonly status: number) {
@@ -25,23 +25,24 @@ export async function fetchPublic<T>(key: ApiKey): Promise<T> {
   return res.json();
 }
 
-export function serverRender(getData: (query: ParsedUrlQuery) => PublicData[]) {
-  return async ({ query, res }: NextPageContext) => {
+export function serverRender(getData: (query: ParsedUrlQuery) => PublicData[], { required = false } = {}) {
+  return async ({ query, asPath, res }: NextPageContext) => {
     const fallback: Record<string, unknown> = {};
     if (typeof window !== 'undefined') return { fallback };
-    await Promise.all(
-      getData(query).map(async ({ key, paged, required }) => {
-        try {
+    try {
+      await Promise.all(
+        getData(query).map(async ({ key, paged }) => {
           const data = await fetchPublic(key);
           if (paged) fallback[serializePages(() => key)] = [data];
           else fallback[unstable_serialize(key)] = data;
-        } catch (error) {
-          const missing = error instanceof BackendError && isMissing(error.status);
-          if (!missing) console.error(`Server render could not load ${unstable_serialize(key)}:`, error);
-          if (required && res) res.statusCode = missing ? 404 : 503;
-        }
-      })
-    );
-    return { fallback };
+        })
+      );
+      return { fallback };
+    } catch (error) {
+      const missing = error instanceof BackendError && isMissing(error.status);
+      if (!missing) console.error(`Server render could not load the data of ${asPath}:`, error);
+      if (required && res) res.statusCode = missing ? 404 : 503;
+      return { fallback: {} };
+    }
   };
 }

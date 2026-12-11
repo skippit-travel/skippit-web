@@ -20,7 +20,7 @@ const BoatPage = () => {
   const { id } = router.query;
   const { from, to, guests } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-  const { data, error } = useSWR<YachtDef, AxiosError>(typeof id === 'string' ? [paths.productYacht(id), { from, to }] : null, { keepPreviousData: true });
+  const { data, error } = useSWR<YachtDef, AxiosError>(typeof id === 'string' ? paths.productYacht(id) : null, { keepPreviousData: true });
 
   const onBook = () => {
     router.push({
@@ -51,8 +51,6 @@ const BoatPage = () => {
   );
 };
 
-BoatPage.getInitialProps = serverRender(({ id, from, to }) => [
-  { key: [paths.productYacht(encodeURIComponent(String(id))), { from, to }], required: true },
-]);
+BoatPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productYacht(String(id)) }], { required: true });
 
 export default BoatPage;

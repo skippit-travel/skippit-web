@@ -12,6 +12,7 @@
 # expects: a signed-in owner's cookie never changes the HTML: the owner's draft profile still answers 404 without the owner's data (server-render.ts: fetchPublic) -> Read as a signed-in owner
 # expects: content the server rendered is not covered by the loading overlay while the browser refreshes it (swr-config.ts: showLoadingUntilFirstData) -> Open in a browser
 # expects: a product page keeps the server's content when the browser's refresh of it fails (profiles/[id].tsx: SkipperPage; yachts/[id].tsx: BoatPage) -> Open in a browser
+# expects: a product page keeps its content when the visitor changes the guests after a failed refresh (profiles/[id].tsx: SkipperPage; yachts/[id].tsx: BoatPage) -> Open in a browser
 # expects: a malformed skipper or yacht id shows the Not Found image (http.ts: isMissing) -> Open malformed ids
 # expects: the browser takes over the server's HTML without rendering it again (server-render.ts: serverRender) -> Open in a browser
 # expects: the sitemap lists the public pages and every active skipper and yacht, and no draft (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
@@ -103,7 +104,7 @@ grep -qiE '^cache-control:.*(private|no-store)' "$EVIDENCE/home-headers.txt"
 if grep -qi '^set-cookie' "$EVIDENCE/home-headers.txt"; then exit 1; fi
 curl -fsS -b "$jar" -H 'Content-Type: application/json' -H 'X-Skippit-Request: 1' -H "Origin: $WEB" --data '{"grant_type":"refresh_token","scope":"token"}' "$API/authentication/refresh" | jq -e .access_token > /dev/null
 
-step "Open in a browser" "A browser opens the skipper, the yacht, the search and home with every backend answer held back, and the backend then refuses them; the content shows with no loading overlay, stays, and no page reports a hydration error."
+step "Open in a browser" "A browser opens the skipper, the yacht, the search and home with every backend answer held back, and the backend then refuses them, and the number of guests changes on the product pages; the content shows with no loading overlay, stays, and no page reports a hydration error."
 pw.sh open "$WEB/legal/cookies" > /dev/null
 pw.sh run-code "async page => {
   const errors = [];
@@ -126,8 +127,12 @@ pw.sh run-code "async page => {
       const refused = page.waitForResponse(response => response.status() === 503);
       for (const route of held.splice(0)) await route.fulfill({ status: 503, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' } });
       await refused;
+      if (/^.(profiles|yachts)/.test(path)) {
+        await page.evaluate(() => window.next.router.push({ query: { ...window.next.router.query, guests: 3 } }));
+        await page.waitForURL(/guests=3/);
+      }
       await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-      if (!await page.getByRole('heading', { name: heading }).first().isVisible()) throw new Error(path + ' lost its content when its refresh failed');
+      if (!await page.getByRole('heading', { name: heading }).first().isVisible()) throw new Error(path + ' lost its content after its refresh failed');
     }
   } finally {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
