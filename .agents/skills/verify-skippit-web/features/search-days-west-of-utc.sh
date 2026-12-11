@@ -31,12 +31,12 @@ signin.sh "$client" /settings
 timezone.sh America/Los_Angeles
 pw.sh run-code "async page => {
   await page.goto('$WEB/?from=$a&to=$b');
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
   await page.getByRole('button', { name: 'Check-in $(field_day "$a")' }).waitFor({ timeout: 5000 });
   await page.getByRole('button', { name: 'Check-out $(field_day "$b")' }).waitFor({ timeout: 5000 });
-  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
   await page.goto('$WEB/search?from=$a&to=$b');
-  await page.getByRole('button', { name: 'Check-in $(field_day "$a")' }).waitFor({ timeout: 5000 });
   await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  await page.getByRole('button', { name: 'Check-in $(field_day "$a")' }).waitFor({ timeout: 5000 });
   $loaded
   await page.getByRole('button', { name: 'Show results' }).click();
   await page.waitForURL(/sort=/);
