@@ -133,7 +133,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   const panel = page.locator('aside');
   await panel.getByRole('button', { name: 'Cancel booking' }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('heading', { name: 'You are about to cancel this book request. Are you sure?' }).waitFor();
+  await dialog.getByRole('heading', { name: 'You are about to cancel this booking. If the customer has paid, they get all their money back. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
   await dialog.waitFor({ state: 'detached' });
   await panel.getByText('Approved', { exact: true }).waitFor();
@@ -196,7 +196,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await page.route('**/api/bookings/$id2/reject', route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
   try {
     await dialog.getByRole('button', { name: 'Reject', exact: true }).click();
-    const confirm = page.getByRole('dialog').filter({ hasText: 'You are about to reject this book request. Are you sure?' });
+    const confirm = page.getByRole('dialog').filter({ hasText: 'You are about to reject this book request. If the customer has paid, they get all their money back. Are you sure?' });
     await confirm.getByRole('button', { name: 'Confirm' }).click();
     await confirm.waitFor({ state: 'detached' });
     const toast = page.getByRole('alert').filter({ hasText: 'The booking could not be rejected. Please try again.' });
@@ -217,7 +217,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   const panel = page.locator('aside');
   await panel.getByRole('button', { name: 'Reject', exact: true }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('heading', { name: 'You are about to reject this book request. Are you sure?' }).waitFor();
+  await dialog.getByRole('heading', { name: 'You are about to reject this book request. If the customer has paid, they get all their money back. Are you sure?' }).waitFor();
   await dialog.getByRole('button', { name: 'Confirm' }).click();
   await dialog.waitFor({ state: 'detached' });
   await panel.getByText('Rejected', { exact: true }).waitFor();

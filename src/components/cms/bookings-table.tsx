@@ -5,6 +5,7 @@ import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
+import RefundStatus from 'components/bookings/refund-status';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
 import { primaryButtonClass, secondaryButtonClass, smallButtonClass } from 'components/general/button/button-class';
 
@@ -56,6 +57,7 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
         <span className="flex flex-col items-start gap-1 whitespace-nowrap">
           <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
           <span className="text-sm text-muted">{payment(original)}</span>
+          <RefundStatus refundAmount={original.refundAmount} refundedAt={original.refundedAt} />
         </span>
       ),
     }),

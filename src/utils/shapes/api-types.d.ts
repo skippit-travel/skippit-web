@@ -5321,6 +5321,10 @@ export interface components {
             id?: number;
             paymentStatus?: components["schemas"]["PaymentStatus"];
             productName?: string;
+            /** Format: int32 */
+            refundAmount?: number;
+            /** Format: date-time */
+            refundedAt?: string;
             requireApproval?: boolean;
             /** Format: date */
             to?: string;
@@ -5507,6 +5511,8 @@ export interface components {
         BookingDetailsResponse: {
             bookStatus: components["schemas"]["BookStatus"];
             cancellation?: components["schemas"]["CancellationResponse"];
+            /** Format: int32 */
+            cancellationRefund?: number;
             conversation?: components["schemas"]["ConversationRefResponse"];
             customerCanCancel: boolean;
             customerCanReview: boolean;
@@ -5523,6 +5529,10 @@ export interface components {
             paymentStatus: components["schemas"]["PaymentStatus"];
             product: components["schemas"]["ProductTeaserResponse"];
             productType: components["schemas"]["ProductType"];
+            /** Format: int32 */
+            refundAmount?: number;
+            /** Format: date-time */
+            refundedAt?: string;
             requireApproval?: boolean;
             review?: components["schemas"]["ReviewResponse"];
             /** Format: date */
@@ -5570,6 +5580,8 @@ export interface components {
             fullRefundDate: string;
             /** Format: date */
             partialRefundDate: string;
+            /** Format: int32 */
+            partialRefundPercent: number;
         };
         ChangePasswordDto: {
             passwordNew: string;
@@ -5766,7 +5778,7 @@ export interface components {
             url: string;
         };
         /** @enum {string} */
-        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_REQUEST_EXPIRED" | "INSTANT_BOOKING_USER" | "INSTANT_BOOKING_BUSINESS" | "INSTANT_BOOKING_EXPIRED" | "BOOKING_CANCELED" | "BOOKING_CANCELED_BUSINESS" | "NEW_MESSAGE";
+        EmailEvent: "REGISTER" | "PASSWORD_FORGOT" | "PASSWORD_CHANGE" | "NEWSLETTER_CONFIRM" | "NEWSLETTER_SUBSCRIBE" | "NEWSLETTER_UNSUBSCRIBE" | "BOOKING_REQUEST_USER" | "BOOKING_REQUEST_BUSINESS" | "BOOKING_REQUEST_APPROVE" | "BOOKING_REQUEST_REJECT" | "BOOKING_REQUEST_EXPIRED" | "INSTANT_BOOKING_USER" | "INSTANT_BOOKING_BUSINESS" | "INSTANT_BOOKING_EXPIRED" | "BOOKING_CANCELED" | "BOOKING_CANCELED_BUSINESS" | "BOOKING_REFUNDED" | "NEW_MESSAGE";
         EmailTemplateDto: {
             event: components["schemas"]["EmailEvent"];
             status?: components["schemas"]["Status"];
@@ -6387,6 +6399,8 @@ export interface components {
             lowSeasonFullRefundDays?: number;
             /** Format: int32 */
             lowSeasonPartialRefundDays?: number;
+            /** Format: int32 */
+            partialRefundPercent?: number;
             skipPayment?: boolean;
             /** Format: int32 */
             vat?: number;
@@ -6407,6 +6421,8 @@ export interface components {
             lowSeasonFullRefundDays: number;
             /** Format: int32 */
             lowSeasonPartialRefundDays: number;
+            /** Format: int32 */
+            partialRefundPercent?: number;
             skipPayment: boolean;
             /** Format: int32 */
             vat: number;

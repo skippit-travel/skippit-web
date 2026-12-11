@@ -7,6 +7,7 @@ import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 import BookingBadges from 'components/bookings/booking-badges';
+import RefundStatus from 'components/bookings/refund-status';
 import OverviewOffer from 'components/public/book/overview/overview-offer';
 import BookingDetailsContent from 'components/bookings/details/booking-details-content';
 
@@ -18,7 +19,7 @@ const BookingDetailsPage = ({ path }: Props) => {
   const { id: me } = useIdToken();
   const { data, mutate } = useSWR<BookingDef>(typeof params?.id === 'string' ? path(params.id) : null);
   const booking = data && transformBooking(data);
-  const onCancel = useCancelBooking(booking?.id, mutate);
+  const onCancel = useCancelBooking(mutate);
 
   if (!booking) return null;
   const productUser = 'user' in booking.product ? booking.product.user : undefined;
@@ -33,6 +34,7 @@ const BookingDetailsPage = ({ path }: Props) => {
       <div className="mb-8 flex flex-col gap-3">
         <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h1>
         <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
+        <RefundStatus refundAmount={booking.refundAmount} refundedAt={booking.refundedAt} />
       </div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />

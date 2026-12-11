@@ -105,8 +105,8 @@ pw.sh run-code "async page => {
   if (await fact('Requested on') !== '$(day "$(jq -r .insertedAt <<< "$trip_json" | cut -d' ' -f1)")') throw new Error('requested on ' + await fact('Requested on'));
   if (await fact('Check-in') !== '$(day "$trip_from")') throw new Error('check-in ' + await fact('Check-in'));
   await page.getByText('Low season', { exact: true }).waitFor();
-  await page.getByText('Full refund before $(refund "$(jq -r .cancellation.fullRefundDate <<< "$trip_json")")', { exact: true }).waitFor();
-  await page.getByText('Partial refund after $(refund "$(jq -r .cancellation.fullRefundDate <<< "$trip_json")") and before $(refund "$(jq -r .cancellation.partialRefundDate <<< "$trip_json")")', { exact: true }).waitFor();
+  await page.getByText('Full refund until $(refund "$(jq -r .cancellation.fullRefundDate <<< "$trip_json")")', { exact: true }).waitFor();
+  await page.getByText('50% refund until $(refund "$(jq -r .cancellation.partialRefundDate <<< "$trip_json")")', { exact: true }).waitFor();
   await page.getByText('No refund after $(refund "$(jq -r .cancellation.partialRefundDate <<< "$trip_json")")', { exact: true }).waitFor();
   const message = page.getByRole('link', { name: 'Message', exact: true });
   if (await message.getAttribute('href') !== '/messages/$conversation') throw new Error('Message links ' + await message.getAttribute('href'));

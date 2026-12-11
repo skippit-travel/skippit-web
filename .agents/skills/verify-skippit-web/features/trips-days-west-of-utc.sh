@@ -39,7 +39,7 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/trips/$id');
   await page.getByText('$(text_day "$in")', { exact: true }).waitFor({ timeout: 5000 });
   await page.getByText('$(text_day "$out")', { exact: true }).waitFor({ timeout: 5000 });
-  await page.getByText('Full refund before $(refund_day "$(jq -r .cancellation.fullRefundDate <<< "$trip")")', { exact: true }).waitFor({ timeout: 5000 });
+  await page.getByText('Full refund until $(refund_day "$(jq -r .cancellation.fullRefundDate <<< "$trip")")', { exact: true }).waitFor({ timeout: 5000 });
   const requested = (await page.locator('dt', { hasText: 'Requested on' }).locator('xpath=following-sibling::dd').first().textContent()).trim();
   if (requested !== '$(text_day "$(jq -r .insertedAt <<< "$trip")")') throw new Error('requested on ' + requested);
   $loaded

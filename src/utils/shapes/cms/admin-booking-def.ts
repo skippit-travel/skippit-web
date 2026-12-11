@@ -11,6 +11,8 @@ type AdminBookingDef = {
   paymentStatus: string;
   requireApproval?: boolean;
   cardAuthorized: boolean;
+  refundAmount?: number;
+  refundedAt?: string;
 };
 
 export default AdminBookingDef;
