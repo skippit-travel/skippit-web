@@ -16,7 +16,7 @@ type Props = {
   departure?: string;
   guests: number | '';
   availableDates: Date[];
-  locations?: { label: string; value: number }[];
+  locations?: { label: string; value?: string }[];
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
   onBook: (offer?: OfferDef) => void;

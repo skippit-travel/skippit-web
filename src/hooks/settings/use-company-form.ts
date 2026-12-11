@@ -9,13 +9,13 @@ import { useNotification } from 'components/general/notification';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
 import type CompanyDef from 'utils/shapes/general/company-def';
-import type { CountryDef } from 'utils/shapes/commons/location-shapes';
+import type * as Api from 'utils/shapes/api-types';
 
 export default function useCompanyForm(id?: string) {
   const { t } = useI18n();
   const router = useRouter();
-  const { data: countryData = [] } = useSWR<CountryDef[]>(paths.commonsCountries);
-  const { data: companyData } = useSWR<CompanyDef>(id ? paths.company(id) : null);
+  const { data: countryData = [] } = useSWR<Api.CountryResponse[]>(paths.commonsCountries);
+  const { data: companyData } = useSWR<Api.CompanyDetailsResponse>(id ? paths.company(id) : null);
   const countries = countryData.map(country => ({ value: country.id, label: t(country.name) }));
   const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();

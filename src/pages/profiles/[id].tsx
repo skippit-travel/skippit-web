@@ -15,8 +15,9 @@ import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/not-found-component';
 import BusinessProfile from 'components/public/product/crew/business-profile';
+import type * as Api from 'utils/shapes/api-types';
 
-type CommonLocation = { name: string; code: number };
+type CommonLocation = Api.LocationTeaserResponse;
 
 const SkipperPage = () => {
   const { t } = useI18n();

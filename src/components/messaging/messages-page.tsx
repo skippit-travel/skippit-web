@@ -10,6 +10,7 @@ import BookingDetails from 'components/messaging/booking-details';
 import ConversationsHistory from 'components/messaging/conversations-history';
 import useBusinessBookingActions from 'hooks/messaging/use-business-booking-actions';
 import { transformConversation, transformConversations, type ApiConversation } from 'utils/transform/transform-messaging';
+import type * as Api from 'utils/shapes/api-types';
 
 const MessagesPage = ({ conversationId }: { conversationId?: number }) => {
   const { t } = useI18n();
@@ -17,12 +18,12 @@ const MessagesPage = ({ conversationId }: { conversationId?: number }) => {
   const { data: conversationData, mutate } = useSWR<ApiConversation>(conversationId ? paths.conversation(conversationId) : null);
   const conversation = transformConversation(conversationData, meId);
   const booking = conversation?.booking;
-  const { data: bookingMeInfo = { isBusiness: false } } = useSWR<{ isBusiness: boolean }>(booking?.id ? paths.bookingMeInfo(booking.id) : null);
+  const { data: bookingMeInfo = { isBusiness: false } } = useSWR<Api.UserInfoDto>(booking?.id ? paths.bookingMeInfo(booking.id) : null);
   const [onApprove, onReject, onCancel] = useBusinessBookingActions(booking?.id, mutate);
   const { items, hasMore, loadMore } = usePages<ApiConversation>(paths.conversations, {}, undefined, { ...conversationsRefresh, revalidateAll: true });
   const conversations = transformConversations(items, meId);
   const details = booking && (
-    <BookingDetails booking={booking} isBusiness={bookingMeInfo.isBusiness} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />
+    <BookingDetails booking={booking} isBusiness={!!bookingMeInfo.isBusiness} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />
   );
 
   return (

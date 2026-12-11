@@ -25,7 +25,7 @@ type Props = {
   availabilityDates: {
     date: Date;
     amount: number;
-    discount: number;
+    discount?: number;
     amountFinal: number;
   }[];
   isHoverMode: boolean;

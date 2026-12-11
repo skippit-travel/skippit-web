@@ -30,7 +30,7 @@ const RegisterUploadPhotoPage = () => {
     });
   }
   function onDeleteLocal() {
-    if (!photo) return;
+    if (!photo || !photo.id) return;
     onDelete(photo.id, () => mutate('', { revalidate: false }));
   }
 

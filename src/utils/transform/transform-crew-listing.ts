@@ -1,9 +1,7 @@
 import type { Translate } from 'i18n/use-i18n';
-import Status from 'utils/vars/commons/status';
 import CrewStep from 'utils/vars/product/crew/crew-step';
 import AccountType from 'utils/vars/commons/account-type';
 import { UploadType } from 'utils/vars/commons/file-vars';
-import type CompanyDef from 'utils/shapes/general/company-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
 import type { SkipperQualificationDef } from 'utils/shapes/commons/qualification-def';
 import type { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
@@ -11,9 +9,10 @@ import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
 import { getUserPlaceholderImage } from 'utils/media-utils';
 import { CompanyInitialValues } from 'utils/helpers/listing/company-helpers';
 import transformCompanyDetails from 'utils/transform/transform-company-details';
+import type * as Api from 'utils/shapes/api-types';
 
 export type ApiCrewListing = Partial<ListingSkipperDef> & Pick<ListingSkipperDef, 'id' | 'firstName' | 'lastName'> & { step: CrewStep };
-export type CrewListingTeaserDef = { id: number; status: Status; name: string; userPhoto?: ImageUrls };
+export type CrewListingTeaserDef = Omit<Api.SkipperListingTeaserResponse, 'userPhoto'> & { userPhoto?: ImageUrls };
 
 const InitialPhone = {
   dialCode: '+30',
@@ -30,7 +29,7 @@ export function transformQualification(data: SkipperQualificationDef) {
   };
 }
 
-export function transformCrewListingCompanies(companies: CompanyDef[]) {
+export function transformCrewListingCompanies(companies: Api.CompanyDetailsResponse[]) {
   return companies.map(company => ({
     ...company,
     label: company.registeredName ?? `Company #${company.id} (Draft)`,
@@ -76,7 +75,7 @@ export default function transformCrewListing(data: ApiCrewListing): CrewFormValu
     ...transformCrewListingCommon(data),
     qualifications: data.qualifications?.map(transformQualification),
     tags: data.tags?.map(tag => tag.id) ?? [],
-    languages: data.languages?.flatMap(lang => (lang.id === '' ? [] : [lang.id])) ?? [],
+    languages: data.languages?.map(lang => lang.id) ?? [],
     regions: data.regions?.map(region => region.id) ?? [],
     areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
   };

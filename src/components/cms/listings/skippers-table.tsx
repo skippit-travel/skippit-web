@@ -4,8 +4,9 @@ import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/status';
 import { smallButtonClass } from 'components/general/button/button-class';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
+import type * as Api from 'utils/shapes/api-types';
 
-export type SkipperRow = { id: number; name: string; email: string; types?: string[]; status: Status };
+export type SkipperRow = Api.SkipperListingSummaryResponse;
 
 type Props = {
   profiles: SkipperRow[];

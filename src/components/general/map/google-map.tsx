@@ -5,8 +5,8 @@ import loadGoogleMapsAPI from 'components/general/map/load-google-maps-api';
 const DEFAULT_STYLE = { width: 350, height: 350 };
 
 type Props = {
-  lat: number;
-  lng: number;
+  lat?: number;
+  lng?: number;
   markerTitle?: string;
   style?: CSSProperties;
 };
@@ -15,7 +15,7 @@ const GoogleMap = ({ lat, lng, markerTitle, style }: Props) => {
   const { googleMapsApiKey } = getPublicConfig();
 
   const mapRef = (node: HTMLDivElement | null) => {
-    if (!node) return;
+    if (!node || lat === undefined || lng === undefined) return;
     let detached = false;
     let marker: google.maps.Marker | undefined;
     loadGoogleMapsAPI(googleMapsApiKey).then(google => {

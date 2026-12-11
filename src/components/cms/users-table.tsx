@@ -1,7 +1,8 @@
 import useI18n from 'i18n/use-i18n';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
+import type * as Api from 'utils/shapes/api-types';
 
-export type UserRow = { id: number; firstName: string; lastName: string; email: string; roles?: { description: string }[] };
+export type UserRow = Api.UserResponse;
 
 const UsersTable = ({ users }: { users: UserRow[] }) => {
   const { t } = useI18n();

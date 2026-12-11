@@ -10,6 +10,7 @@ import { WSTopic, WSEndpoint } from 'utils/ws-utils';
 import MessageStatus from 'utils/vars/messaging/message-status';
 import { transformMessage, transformMessages } from 'utils/transform/transform-messaging';
 import type MessageDef from 'utils/shapes/messaging/message-def';
+import type * as Api from 'utils/shapes/api-types';
 
 type ChatState = { messages: MessageDef[]; hasMore: boolean; cursor?: string; hasNew: boolean; connection: 'connecting' | 'connected' | 'disconnected' };
 
@@ -38,7 +39,7 @@ function createChat(conversationId: number) {
     loading = true;
     const started = generation;
     try {
-      const res = await api.get<{ content: MessageDef[]; last: boolean }>(paths.conversationMessages(conversationId), { cursor });
+      const res = await api.get<Api.SliceMessageResponse>(paths.conversationMessages(conversationId), { cursor });
       if (started !== generation) return;
       const page = transformMessages(res.data.content.reverse());
       const newestId = page.at(-1)?.id ?? 0;

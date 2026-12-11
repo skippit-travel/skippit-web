@@ -8,8 +8,9 @@ import CrudTable from 'components/cms/table/crud-table';
 import StatusField from 'components/cms/table/status-field';
 import TextField from 'components/general/fields/text-field';
 import { createColumns } from 'components/cms/table/data-table';
+import type * as Api from 'utils/shapes/api-types';
 
-type Language = { id: number; code: string; description: string; iso: string; status: string };
+type Language = Api.AdminLanguageResponse;
 
 const LanguagesPage = () => {
   const { t } = useI18n();

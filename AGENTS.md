@@ -27,6 +27,7 @@ corepack yarn lint
 corepack yarn typecheck
 corepack yarn test         # Node test runner, test/*.test.mjs
 corepack yarn build        # then `corepack yarn start` serves the production build
+corepack yarn generate:api # rebuild the backend's types from ../skippit-backend/openapi.json
 ```
 
 CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request
@@ -100,6 +101,11 @@ each module from its own path.
 - Read backend data with SWR: `useSWR(paths.x)` or `useSWR([paths.x, query])`, using the global
   fetcher from `_app.tsx`. Write with `api.post`, `api.put` or `api.del`, then `mutate`. ESLint
   bans `axios` outside `src/actions`.
+- Backend types come from `src/utils/shapes/api-types.d.ts`, generated from the backend's
+  `openapi.json`. Never edit it or copy a backend type by hand: write `Api.BookingResponse` after
+  `import type * as Api from 'utils/shapes/api-types'`. The other files in `src/utils/shapes/` name
+  those types for the app, and hold the types of forms and views. When the backend's API changes,
+  run `corepack yarn generate:api` against its branch and commit the result.
 - Public pages load their data on the server for the first page view: give the page
   `getInitialProps = serverRender(...)` (`src/actions/server-render.ts`) with the same SWR keys its
   hooks read. Those requests are always signed out: never read cookies or session state there.

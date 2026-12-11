@@ -5,7 +5,6 @@ import { useNotification } from 'components/general/notification';
 import useSWR from 'swr';
 import api, { isAxiosError } from 'actions/api';
 import type { NestedRecord } from 'utils/object-utils';
-import type CompanyDef from 'utils/shapes/general/company-def';
 import type { SkipperQualificationDef } from 'utils/shapes/commons/qualification-def';
 import type { ApiCommons } from 'utils/transform/commons/transform-commons';
 import type { NewQualification } from 'components/business/profile/qualifications/add-qualification-modal';
@@ -30,6 +29,7 @@ import transformCrewListing, {
   transformQualification,
   type ApiCrewListing,
 } from 'utils/transform/transform-crew-listing';
+import type * as Api from 'utils/shapes/api-types';
 
 type Listing = { values: ApiCrewListing; errors?: NestedRecord };
 type SetFieldValue = (field: string, value: unknown) => unknown;
@@ -39,7 +39,7 @@ export default function useCrewListing(id: number | undefined) {
   const router = useRouter();
   const [submitErrors, setErrors] = useState<NestedRecord>();
   const { data: commonsData } = useSWR<ApiCommons>(paths.commons);
-  const { data: companiesData } = useSWR<CompanyDef[]>(paths.companies);
+  const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies);
   const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
   const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];

@@ -10,7 +10,7 @@ type Props = {
   data: {
     date: Date;
     amount: number;
-    discount: number;
+    discount?: number;
     amountFinal: number;
   }[];
   onSubmit: Parameters<typeof useAvailabilityCalendar>[0];

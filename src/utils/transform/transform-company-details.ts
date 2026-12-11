@@ -1,6 +1,7 @@
 import CompanyDef from 'utils/shapes/general/company-def';
+import type * as Api from 'utils/shapes/api-types';
 
-export default function transformCompanyDetails(data: Partial<CompanyDef> & Pick<CompanyDef, 'id' | 'phone'>): CompanyDef {
+export default function transformCompanyDetails(data: Api.CompanyDetailsResponse): CompanyDef {
   return {
     id: data.id,
     status: data.status,

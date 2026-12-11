@@ -12,6 +12,7 @@ import LicenceType from 'utils/vars/commons/licence-type';
 import { SearchFilters, SearchFormValues, SearchOptions } from 'utils/types/search';
 import type { ParsedUrlQueryInput } from 'querystring';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
+import type * as Api from 'utils/shapes/api-types';
 
 export function parseSearchFilters({ sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
   return {
@@ -33,12 +34,12 @@ export function useSearchFilters() {
 
 export function useSearchOptions(): SearchOptions {
   const { t } = useI18n();
-  const { data: locations = [] } = useSWR<{ name: string; code: string }[]>(paths.commonsLocations);
-  const { data: languages = [] } = useSWR<{ description: string; code: string }[]>(paths.commonsLanguages);
+  const { data: locations = [] } = useSWR<Api.LocationTeaserResponse[]>(paths.commonsLocations);
+  const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
 
   return {
-    locations: locations.map(location => ({ label: location.name, value: location.code })),
-    languages: languages.map(language => ({ label: language.description, value: language.code })),
+    locations: locations.map(location => ({ label: location.name, value: location.code ?? '' })),
+    languages: languages.map(language => ({ label: language.description ?? '', value: language.code })),
     sortBy: Object.values(SortBy).map(sortBy => ({
       label: t(sortBy),
       value: sortBy,

@@ -28,7 +28,7 @@ type Props = {
   departure: string;
   guests: number | '';
   availableDates: Array<Date>;
-  locations: { label: string; value: number }[];
+  locations: { label: string; value?: string }[];
   offer?: OfferDef | null;
   onBook: (offer?: OfferDef) => void;
 };
@@ -53,6 +53,7 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
 
   if (!profile) return null;
   const qualifications = profile.qualifications ?? [];
+  const cvUrl = profile.cv && 'url' in profile.cv ? profile.cv.url : undefined;
   const facts = [
     profile.types?.map(type => t(`BusinessProfile.type.${type}`)).join(', '),
     profile.completedTrips ? t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips }) : t('BusinessProfile.newMember'),
@@ -101,22 +102,22 @@ const BusinessProfile = ({ profile, meInfo, from, to, departure, guests, availab
 
         <ProductSection>
           <div className="grid gap-8 sm:grid-cols-3">
-            <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id, label: language.description })) ?? []} />
+            <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id ?? '', label: language.description })) ?? []} />
             <DetailList title={t('BusinessProfile.licence-types')} items={profile.licenceTypes?.map(type => ({ key: type, label: t(type) })) ?? []} />
             <DetailList title={t('BusinessProfile.travels')} items={profile.areaGroups?.map(areaGroup => ({ key: areaGroup.id, label: t(areaGroup.code) })) ?? []} />
           </div>
         </ProductSection>
 
-        {(qualifications.length > 0 || profile.cv?.url) && (
+        {(qualifications.length > 0 || cvUrl) && (
           <ProductSection title={qualifications.length > 0 ? t('BusinessProfile.qualifications') : undefined}>
             {qualifications.length > 0 && (
               <ul className="m-0 mb-5 flex list-none flex-col gap-2 p-0 text-base">
                 {qualifications.map(assoc => <li key={assoc.id}>{assoc.qualification?.title ?? assoc.other}</li>)}
               </ul>
             )}
-            {profile.cv?.url && (
+            {cvUrl && (
               <a
-                href={profile.cv.url}
+                href={cvUrl}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink no-underline hover:bg-tint"

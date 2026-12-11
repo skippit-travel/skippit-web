@@ -8,8 +8,9 @@ import CrudTable from 'components/cms/table/crud-table';
 import StatusField from 'components/cms/table/status-field';
 import TextField from 'components/general/fields/text-field';
 import { createColumns } from 'components/cms/table/data-table';
+import type * as Api from 'utils/shapes/api-types';
 
-type Tag = { id: number; title: string; status: string };
+type Tag = Api.AdminTagResponse;
 
 const TagsPage = () => {
   const { t } = useI18n();

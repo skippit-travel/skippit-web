@@ -1,43 +1,11 @@
-import type TranslationDef from 'utils/shapes/general/translation-def';
+import type * as Api from 'utils/shapes/api-types';
 
-export type CountryDef = {
-  id: number;
-  status: string;
-  code: string;
-  code2?: string;
-  iso?: string;
-  name: string;
-  nameTranslations?: TranslationDef;
-};
+export type CountryDef = Api.AdminCountryResponse;
 
-export type RegionDef = {
-  id: number;
-  status: string;
-  name: string;
-  code?: string;
-  label?: string;
-  country: CountryDef;
-  nameTranslations?: TranslationDef;
-};
+export type RegionDef = Api.AdminRegionResponse;
 
-export type LocationMappingDef = {
-  externalLocationId: string;
-  source: 'NAUSYS' | 'MMK';
-};
+export type LocationMappingDef = Omit<Api.LocationMappingDto, 'externalLocationId'> & { externalLocationId: number | '' };
 
-export type LocationDef = {
-  id: number;
-  status: string;
-  code?: string;
-  name: string;
-  latitude: number;
-  longitude: number;
-  region: RegionDef;
-  nausysLocationMapping: LocationMappingDef;
-  nameTranslations?: TranslationDef;
-};
+export type LocationDef = Omit<Api.AdminLocationResponse, 'nausysLocationMapping'> & { nausysLocationMapping?: LocationMappingDef };
 
-export type NssLocationDef = {
-  nausysId: number;
-  name: string;
-};
+export type NssLocationDef = Api.AdminNausysLocationDto;

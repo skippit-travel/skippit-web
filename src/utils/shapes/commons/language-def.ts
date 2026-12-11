@@ -1,13 +1,5 @@
-import Status from 'utils/vars/commons/status';
+import type * as Api from 'utils/shapes/api-types';
 
-type LanguageDef  = {
-  id: '' | number,
-  status: Status
-  code: string,
-  iso: string,
-  descr?: string,
-  label?: string,
-  description?: string,
-};
+type LanguageDef = Api.LanguageResponse;
 
 export default LanguageDef;

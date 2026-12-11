@@ -9,7 +9,8 @@
     "start": "next start",
     "test": "node --experimental-transform-types --no-warnings --import ./test/register.mjs --test \"test/*.test.mjs\"",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "generate:api": "yarn dlx -p typescript@5.7.2 -p openapi-typescript@7.13.0 openapi-typescript ../skippit-backend/openapi.json --output src/utils/shapes/api-types.d.ts --root-types --root-types-no-schema-prefix"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "1.3.1",
