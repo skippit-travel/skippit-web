@@ -16,6 +16,7 @@
 # expects: a Google login started in Greek ends on the Greek site and saves Greek (use-social-landing.ts: useSocialLanding; social-attempts.ts: startAttempt) -> Google login in Greek
 
 skp=verify-language-greek
+boat=verify-language-greek-yacht
 user=verify-language-greek-user@example.com
 fresh=verify-language-greek-$((EPOCHSECONDS % 100000))@example.com
 title='Σκίπερ και ναύλωση σκαφών στην Ελλάδα | Skippit'
@@ -23,6 +24,7 @@ hero='Βρείτε σκίπερ για την εβδομάδα σας στη θ�
 
 cleanup() {
   skipper.sh delete "$skp" > /dev/null || true
+  yacht.sh delete "$boat" > /dev/null || true
 }
 page() { curl -sS --max-time 30 -o "$EVIDENCE/$1.html" -w '%{http_code}' "${@:3}" "$WEB$2"; }
 has() {
@@ -70,9 +72,10 @@ test "$(page plain /)" = 200
 test "$(page search /search -H 'Accept-Language: el')" = 200
 has search 'Find a skipper in Greece | Skippit</title>'
 
-step "Greek HTML" "The HTML of the Greek home page, a skipper, the terms and the privacy policy is Greek; the cookie policy, whose text has no Greek, shows the English text."
+step "Greek HTML" "The HTML of the Greek home page, both searches, a skipper, a yacht, the terms and the privacy policy is Greek; the cookie policy, whose text has no Greek, shows the English text."
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)" --amount 1250)
 id=$(jq -r .skipperId <<< "$info")
+boat_id=$(yacht.sh create "$boat" --images 5 --location | jq -er .yachtId)
 name=$(api.sh GET "/api/product/crew/$id" | jq -er .name)
 test "$(page home /el)" = 200
 has home '<html lang="el"'
@@ -84,6 +87,16 @@ has home ">$marina</span>"
 test "$(page profile "/el/profiles/$id")" = 200
 has profile ">$name, σκίπερ | Skippit</title>"
 has profile "Μέλος από "
+test "$(page search "/el/search?from=$(date -u +%F)&to=$(date -u -d "+2 days" +%F)")" = 200
+has search '>Βρείτε σκίπερ στην Ελλάδα | Skippit</title>'
+has search ">$name</h2>"
+test "$(page search-yachts '/el/search/yachts?from=2027-06-10&to=2027-06-12')" = 200
+has search-yachts '>Ναυλώστε σκάφος στην Ελλάδα | Skippit</title>'
+has search-yachts ">$boat</h2>"
+test "$(page yacht "/el/yachts/$boat_id")" = 200
+has yacht '| Ναύλωση σκάφους στο Skippit</title>'
+has yacht ">$boat</h1>"
+has yacht '>Επιβίβαση και αποβίβαση</h2>'
 test "$(page terms /el/legal/terms)" = 200
 has terms '>Όροι και προϋποθέσεις | Skippit</title>'
 has terms '<h2>1. Κράτηση και πληρωμή:</h2>'
@@ -94,7 +107,7 @@ test "$(page cookies /el/legal/cookies)" = 200
 has cookies '>Πολιτική cookies | Skippit</title>'
 has cookies 'Lorem Ipsum is simply dummy text'
 
-step "Dates and prices" "On the skipper's Greek page with dates, the price reads 1.250,00 € and more, and the calendar names the month in Greek."
+step "Dates and prices" "On the skipper's Greek page with dates, the price reads 1.250,00 € and more, and the calendar names the month in Greek; a yacht's price reads 400,00 €."
 from=$(date -d '+20 days' +%F) to=$(date -d '+22 days' +%F)
 month=$(python3 -c "import sys; print(['Ιαν','Φεβ','Μαρ','Απρ','Μα','Ιουν','Ιουλ','Αυγ','Σεπ','Οκτ','Νοε','Δεκ'][int(sys.argv[1]) - 1])" "$(date -d '+20 days' +%m)")
 pw.sh run-code "async page => {
@@ -108,6 +121,12 @@ pw.sh run-code "async page => {
   if (!caption.startsWith('$month'.slice(0, 2))) throw new Error('the calendar shows ' + caption);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/skipper-greek.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.goto('$WEB/el/yachts/$boat_id?from=2027-06-10&to=2027-06-12&guests=2');
+  await page.getByRole('heading', { level: 1, name: '$boat' }).waitFor();
+  await page.getByText(/^400,00\s€$/).first().waitFor();
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/yacht-greek.png" > /dev/null
 
 step "Register in Greek" "Register on the Greek site; the confirmation email is in Greek and its link opens the Greek site."
 pw.sh run-code "async page => {
