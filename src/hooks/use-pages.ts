@@ -11,12 +11,12 @@ export default function usePages<T>(path: string | null, query: Query = {}, fetc
     Page<T>,
     Error,
     (index: number, previous: Page<T> | null) => [string, Query] | null
-  >((index, previous) => (!path || (previous && isLastPage(previous)) ? null : getPageKey(path, query, index)), fetch);
+  >((index, previous) => (!path || (previous && isLastPage(previous)) ? null : getPageKey(path, query, index)), key => (key[1].page ? trackLoading(fetch(key)) : fetch(key)));
   const last = data?.at(-1);
   return {
     items: data?.flatMap(page => page.content),
     hasMore: !!last && !isLastPage(last),
-    loadMore: () => trackLoading(setSize(size + 1)),
+    loadMore: () => setSize(size + 1),
     mutate,
   };
 }
