@@ -23,7 +23,7 @@ type Props = {
 
 const classNames = {
   ...dayPickerClassNames,
-  dropdowns: 'flex items-center gap-3',
+  dropdowns: 'relative z-20 flex items-center gap-3',
   dropdown_root: 'relative inline-flex items-center',
   dropdown: 'absolute inset-0 w-full cursor-pointer opacity-0',
   caption_label: 'flex items-center gap-1 rounded-control px-2 py-1 hover:bg-tint [&>svg]:size-3.5 [&>svg]:fill-ink',
