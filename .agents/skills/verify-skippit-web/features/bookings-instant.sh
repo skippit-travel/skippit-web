@@ -137,6 +137,7 @@ as_admin pw.sh run-code "async page => {
   $lib
   await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'All', exact: true }).click();
+  await search(page, '$prefix');
   await rowById(page, $bid).waitFor();
   const scope = rowById(page, $bid);
   $only_pending_payment
