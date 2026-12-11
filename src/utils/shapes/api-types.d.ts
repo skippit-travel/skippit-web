@@ -5467,6 +5467,7 @@ export interface components {
             cancellation?: components["schemas"]["CancellationResponse"];
             conversation?: components["schemas"]["ConversationRefResponse"];
             customerCanCancel: boolean;
+            customerCanReview: boolean;
             /** Format: date */
             from: string;
             /** Format: int32 */
@@ -5480,6 +5481,7 @@ export interface components {
             paymentStatus: components["schemas"]["PaymentStatus"];
             product: components["schemas"]["ProductTeaserResponse"];
             productType: components["schemas"]["ProductType"];
+            review?: components["schemas"]["ReviewResponse"];
             /** Format: date */
             to: string;
             user: components["schemas"]["UserTeaserResponse"];
@@ -5493,6 +5495,10 @@ export interface components {
             product: components["schemas"]["ProductTeaserResponse"];
             requestParams: components["schemas"]["OverviewParams"];
             requireApproval?: boolean;
+        };
+        BookingRef: {
+            /** Format: int64 */
+            id: number;
         };
         BookingResponse: {
             bookStatus: components["schemas"]["BookStatus"];
@@ -6093,6 +6099,7 @@ export interface components {
             roles?: string[];
         };
         ReviewDto: {
+            booking: components["schemas"]["BookingRef"];
             crew?: components["schemas"]["SkipperRef"];
             description: string;
             /** Format: int32 */
@@ -6102,6 +6109,8 @@ export interface components {
             description?: string;
             /** Format: int64 */
             id: number;
+            /** Format: date-time */
+            insertedAt: string;
             /** Format: int32 */
             rating: number;
             user: components["schemas"]["ReviewerResponse"];
@@ -6577,6 +6586,7 @@ export type BookStatus = components['schemas']['BookStatus'];
 export type BookingDetailsResponse = components['schemas']['BookingDetailsResponse'];
 export type BookingManagerSource = components['schemas']['BookingManagerSource'];
 export type BookingOverviewResponse = components['schemas']['BookingOverviewResponse'];
+export type BookingRef = components['schemas']['BookingRef'];
 export type BookingResponse = components['schemas']['BookingResponse'];
 export type CancellationResponse = components['schemas']['CancellationResponse'];
 export type ChangePasswordDto = components['schemas']['ChangePasswordDto'];

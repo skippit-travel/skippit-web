@@ -28,6 +28,7 @@ const SkipperPage = () => {
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
   const { data: commonLocations = [] } = useSWR<CommonLocation[]>(paths.commonsLocations);
   const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null, { keepPreviousData: true });
+  const { data: reviews = [] } = useSWR<Api.ReviewResponse[]>(typeof id === 'string' ? [paths.reviews, { crew: id }] : null);
   const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));
   const profile = profileData ? transformProfile(profileData) : undefined;
 
@@ -48,6 +49,7 @@ const SkipperPage = () => {
       ) : (
         <BusinessProfile
           profile={profile}
+          reviews={reviews}
           meInfo={meInfo}
           from={from}
           to={to}
@@ -63,6 +65,6 @@ const SkipperPage = () => {
   );
 };
 
-SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }], { required: true });
+SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }, { key: [paths.reviews, { crew: String(id) }] }], { required: true });
 
 export default SkipperPage;

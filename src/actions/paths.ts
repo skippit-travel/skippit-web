@@ -82,6 +82,7 @@ export const paths = {
   productCrew: (id: Id) => `/api/product/crew/${encodeURIComponent(id)}`,
   productCrewMeInfo: (id: Id) => `/api/product/crew/${encodeURIComponent(id)}/me-info`,
   productYacht: (id: Id) => `/api/product/yachts/${encodeURIComponent(id)}`,
+  reviews: '/api/reviews',
   availability: '/api/availability',
   availabilityCheck: (id: Id) => `/api/availability/check/${id}`,
 

@@ -35,7 +35,7 @@ const BookingDetailsPage = ({ path }: Props) => {
         <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} />
       </div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
-        <BookingDetailsContent booking={booking} counterpart={counterpart} />
+        <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />
         <aside className="max-lg:order-first lg:sticky lg:top-6">
           <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
           {!isClient && booking.customerCanCancel && (
