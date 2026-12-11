@@ -39,7 +39,7 @@ export default function useCrewListing(id: number | undefined) {
   const router = useRouter();
   const [submitErrors, setErrors] = useState<NestedRecord>();
   const { data: commonsData } = useSWR<ApiCommons>(paths.commons);
-  const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies);
+  const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies, { revalidateOnFocus: true });
   const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
   const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];

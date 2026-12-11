@@ -72,7 +72,7 @@ export function getSkipperListingSteps(id: number | string): ListingSteps {
 export const getSkipperListingUrl = (id: number | string): string =>
   Object.values(getSkipperListingSteps(id)).filter(step => step.isFirst)[0].path;
 
-export const getSkipperEditUrl = (id: number | string, status?: Status): string =>
+export const getSkipperEditUrl = (id: number | string, status?: Status) =>
   status === Status.DRAFT || status === Status.REJECTED ? getSkipperListingUrl(id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(id);
 
 export const getSkipperListingLastStep = (id: number | string): StepDef =>

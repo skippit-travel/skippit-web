@@ -4,7 +4,7 @@
 # expects: every wizard step of a rejected listing shows that it was rejected, the reason and what to do next ([step].tsx: SkipperListingPage; listing-rejection-notice.tsx: ListingRejectionNotice) -> Read reason
 # expects: the owner's public preview and the availability page link to the wizard for a rejected listing (business-profile.tsx: BusinessProfile; availability-helpers.ts: getAvailabilityHrefGenerator; crew-helpers.ts: getSkipperEditUrl) -> Links lead to wizard
 # expects: saving a rejected listing stores the change and keeps showing the reason (use-crew-listing.ts: draftSave) -> Save a change
-# expects: the company of a rejected listing, which the first submit approved, links to its form in Settings, and the wizard then shows the new details (crew-listing-company-preview.tsx: CrewListingCompanyPreview) -> Correct the company
+# expects: the company of a rejected listing, which the first submit approved, links to its form in Settings, and the wizard then shows the new details (crew-listing-company-preview.tsx: CrewListingCompanyPreview; use-crew-listing.ts: useCrewListing) -> Correct the company
 # expects: submitting a rejected listing again sends it for review and the wizard no longer shows a reason (use-crew-listing.ts: onUploadIdentityCard) -> Submit again
 # expects: a listing rejected without a reason shows the notice without one (listing-rejection-notice.tsx: ListingRejectionNotice) -> Read notice without reason
 
@@ -57,7 +57,7 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Open account menu' }).waitFor();
 }" > /dev/null
 
-step "Correct the company" "On the company step the owner follows Edit in Settings, which opens the company form in a new tab, changes the city and saves; the wizard shows the new city after a reload."
+step "Correct the company" "On the company step the owner follows Edit in Settings, which opens the company form in a new tab, changes the city and saves; the wizard shows the new city once its tab has the focus again."
 pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/company');
   const [settings] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Edit in Settings' }).click()]);
@@ -66,7 +66,7 @@ pw.sh run-code "async page => {
   await settings.getByRole('button', { name: 'Save', exact: true }).click();
   if (!(await saved).ok()) throw new Error('saving the company answered ' + (await saved).status());
   await settings.close();
-  await page.reload();
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await page.getByRole('main').getByText('Piraeus', { exact: true }).waitFor();
 }" > /dev/null
 
