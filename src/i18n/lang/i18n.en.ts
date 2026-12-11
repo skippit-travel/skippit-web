@@ -1044,11 +1044,12 @@ export default {
 
   'newsletter.unsubscribe.success.title': 'Your email has been successfully deleted from our databases',
   'newsletter.unsubscribe.not-found.title': 'Could not find anything to delete',
-  'newsletter.confirm.pending': 'Confirming your subscription…',
+  'newsletter.confirm.title': 'Confirm your subscription',
+  'newsletter.confirm.subtitle': 'One last step to get the Skippit newsletter.',
+  'newsletter.confirm.submit': 'Confirm',
   'newsletter.confirm.done.title': 'You are subscribed',
   'newsletter.confirm.done.text': "Thanks for confirming your email. We'll be in touch!",
-  'newsletter.confirm.failed.title': 'We could not confirm your subscription',
-  'newsletter.confirm.failed.text': 'Open the link in the email again, or sign up once more to get a new one.',
+  'newsletter.confirm.failed': 'We could not confirm your subscription. Try again, or sign up once more to get a new link.',
   'newsletter.launch.title': 'Hire the best crew and create your own sailing adventure',
   'newsletter.launch.subtitle': 'Create your account and get hired! Let us do the work and find your customers.',
   'newsletter.launch.mission':
