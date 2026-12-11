@@ -101,6 +101,19 @@ The same image supports two arrangements:
 `../skippit-back/docs/routing-and-auth.md` is the reference for cookies, request protection, the
 edge proxy contract and provider registrations.
 
+## Mobile app links
+
+On a phone with the Skippit app, links to the site open the app. The phone allows it because the
+site serves two files that name the app:
+
+| Address | Phone | Setting, empty answers 404 |
+| --- | --- | --- |
+| `/.well-known/apple-app-site-association` | iOS | `SKIPPIT_APPLE_TEAM_ID` |
+| `/.well-known/assetlinks.json` | Android | `SKIPPIT_ANDROID_CERT_SHA256` |
+
+`src/pages/.well-known/apple-app-site-association.tsx` lists the paths iOS opens in the app; Android
+reads its list from the app. Keep both the same.
+
 ## Docker
 
 ```bash
