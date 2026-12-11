@@ -6,6 +6,7 @@
 # expects: saving a rejected listing stores the change and keeps showing the reason (use-crew-listing.ts: draftSave) -> Save a change
 # expects: the company of a rejected listing, which the first submit approved, links to its form in Settings, and the wizard then shows the new details (crew-listing-company-preview.tsx: CrewListingCompanyPreview; use-crew-listing.ts: useCrewListing) -> Correct the company
 # expects: submitting a rejected listing again sends it for review and the wizard no longer shows a reason (use-crew-listing.ts: onUploadIdentityCard) -> Submit again
+# expects: going Back in the browser after submitting again does not show the old reason, not even for a moment (use-crew-listing.ts: onUploadIdentityCard) -> Submit again
 # expects: a listing rejected without a reason shows the notice without one (listing-rejection-notice.tsx: ListingRejectionNotice) -> Read notice without reason
 
 prefix=verify-wiz-rej-${EPOCHSECONDS: -6}
@@ -75,7 +76,7 @@ pw.sh run-code "async page => {
   throw new Error('the wizard kept the old city');
 }" > /dev/null
 
-step "Submit again" "On the last step the owner chooses Submit for Review and uploads both sides of the identity card; the availability page opens, the listing is PENDING with no reason, and the wizard shows none."
+step "Submit again" "On the last step the owner chooses Submit for Review and uploads both sides of the identity card; the availability page opens, and neither going Back while the listing is still being fetched nor reloading the wizard shows the rejection; the listing is PENDING with no reason."
 pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/company');
   await page.getByRole('alert').filter({ hasText: 'Your listing was rejected' }).waitFor();
@@ -84,9 +85,27 @@ pw.sh run-code "async page => {
   await dialog.getByRole('heading', { name: 'Upload Identity Card image' }).waitFor();
   await dialog.locator('input[type=file]').nth(0).setInputFiles('$front');
   await dialog.locator('input[type=file]').nth(1).setInputFiles('$back');
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  const listing = '**/api/business/listings/skippers/$id';
+  await page.route(listing, async route => {
+    if (route.request().method() === 'GET') await held;
+    await route.continue();
+  });
   await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
   await page.waitForURL('**/business/listings/skippers/$id/availability', { timeout: 30000 });
   await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  await page.evaluate(() => {
+    const look = () => { if (document.body.innerText.includes('Your listing was rejected')) window.sawRejection = true; };
+    new MutationObserver(look).observe(document.body, { childList: true, subtree: true });
+  });
+  await page.goBack();
+  await page.waitForURL('**/listing/crew/$id/company');
+  await page.getByRole('button', { name: 'Submit for Review' }).waitFor();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  if (await page.evaluate(() => window.sawRejection)) throw new Error('Back shows the old rejection');
+  release();
+  await page.unroute(listing, { behavior: 'wait' });
   const loaded = page.waitForResponse(response => response.url().endsWith('/api/business/listings/skippers/$id'));
   await page.goto('$WEB/listing/crew/$id/company');
   await loaded;

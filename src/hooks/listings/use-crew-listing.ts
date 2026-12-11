@@ -10,6 +10,7 @@ import type { ApiCommons } from 'utils/transform/commons/transform-commons';
 import type { NewQualification } from 'components/business/profile/qualifications/add-qualification-modal';
 import { paths } from 'actions/paths';
 import { transformErrors } from 'utils/listing-helpers';
+import Status from 'utils/vars/commons/status';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { extractExif, getFormData } from 'utils/media-utils';
@@ -128,7 +129,7 @@ export default function useCrewListing(id: number | undefined) {
     return api
       .post(paths.businessSkipper(id), formData, config)
       .then(() => {
-        mutate();
+        mutate(listing && { ...listing, values: { ...listing.values, status: Status.PENDING, rejectionReason: undefined } });
         return router.push(getSkipperListingLastStep(id).next ?? '');
       })
       .catch(err => {
