@@ -995,6 +995,7 @@ export default {
   'BankPage.secure': 'Payments are processed securely by Braintree.',
   'BankPage.declined': 'The payment didn’t go through. Check your card details and try again.',
   'BankPage.notPayable': 'This booking already has a payment or can no longer be paid. Check it in your trips.',
+  'BankPage.yachtNotHeld': 'The charter company couldn’t hold the yacht for your dates, so your card wasn’t charged. Please try again later.',
   'BankPage.unconfirmed': 'We couldn’t confirm the payment. Check your trips before you try again.',
   'BankPage.unavailable': 'Payments are unavailable right now. Please try again later.',
 
