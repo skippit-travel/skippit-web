@@ -2,6 +2,7 @@ import useSWR from 'swr';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import useI18n from 'i18n/use-i18n';
+import { parseDateOnly } from 'utils/date';
 import { useIdToken } from 'auth/auth-store';
 import useCancelBooking from 'hooks/booking/use-cancel-booking';
 import ROUTES from 'utils/vars/routes';
@@ -16,8 +17,12 @@ import BookingDetailsContent from 'components/bookings/details/booking-details-c
 
 type Props = { path: (id: string) => string };
 
-const canPay = ({ bookStatus, paymentStatus, companion }: BookingDef) =>
-  bookStatus === BookingStatus.APPROVED && paymentStatus === PaymentStatus.PAYMENT_PENDING && !!companion && !companion.endsWithThisBooking;
+const canPay = ({ bookStatus, paymentStatus, companion, from }: BookingDef) =>
+  bookStatus === BookingStatus.APPROVED
+  && paymentStatus === PaymentStatus.PAYMENT_PENDING
+  && !!companion
+  && !companion.endsWithThisBooking
+  && parseDateOnly(from) > new Date();
 
 const BookingDetailsPage = ({ path }: Props) => {
   const { t } = useI18n();

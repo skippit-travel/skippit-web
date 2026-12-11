@@ -38,9 +38,9 @@ const PaymentSuccessPage = () => {
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">
           <div className="flex justify-between gap-4 py-1">
             <dt className="text-muted">{t('BookSuccess.booking')}</dt>
-            <dd className="m-0 font-semibold text-ink">{companion ? `#${booking.id}, #${companion.id}` : `#${booking.id}`}</dd>
+            <dd className="m-0 font-semibold text-ink">{isUndecidedTrip ? `#${booking.id}, #${companion.id}` : `#${booking.id}`}</dd>
           </div>
-          {!companion && (
+          {!isUndecidedTrip && (
             <div className="flex justify-between gap-4 py-1">
               <dt className="text-muted">{t('BookSuccess.amount')}</dt>
               <dd className="m-0 font-semibold text-ink">{formatCurrency(booking.offer.total / 100)}</dd>
