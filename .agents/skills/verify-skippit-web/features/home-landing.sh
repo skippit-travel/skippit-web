@@ -84,7 +84,7 @@ step "Booking steps" "Further down, How booking works shows its note and three n
 pw.sh run-code "async page => {
   await page.reload();
   const section = page.getByRole('heading', { name: 'How booking works', level: 2 }).locator('xpath=../../..');
-  await section.getByText('You only pay once the skipper has said yes.', { exact: true }).waitFor();
+  await section.getByText('You only pay once the skipper has said yes, unless they take instant bookings.', { exact: true }).waitFor();
   const steps = await section.getByRole('listitem').evaluateAll(items => items.map(item => item.innerText.replace(/\s+/g, ' ').trim()));
   const wanted = [
     '1 Pick your dates and marina Search by week and departure marina to see who is free.',
