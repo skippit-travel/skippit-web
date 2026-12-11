@@ -76,7 +76,8 @@ pw.sh screenshot --filename="$EVIDENCE/failed.png" > /dev/null
 
 step "Server error" "Confirm while the backend answers 500; the failure message shows and the button can be chosen again."
 pw.sh run-code "async page => {
-  await page.route('**/api/newsletter?token=*', route => route.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
+  const cors = { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+  await page.route('**/api/newsletter?token=*', route => route.fulfill({ status: route.request().method() === 'OPTIONS' ? 204 : 500, headers: cors, body: '' }));
   try {
     await page.goto('$WEB/newsletter/confirm?token=${prefix}broken');
     await page.waitForLoadState('networkidle');

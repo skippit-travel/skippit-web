@@ -1,33 +1,32 @@
 import { useState } from 'react';
-import { Formik } from 'formik';
 import { useRouter } from 'next/router';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
+import Alert from 'components/general/alert';
 import AuthContainer from 'components/auth/auth-container';
-import { AuthForm, AuthSubmitButton } from 'components/auth/auth-components';
-import { useNotification } from 'components/general/notification';
+import { authButtonClass } from 'components/auth/auth-components';
 
 const ConfirmNewsletterPage = () => {
   const { t } = useI18n();
   const { token } = useRouter().query;
-  const [confirmed, setConfirmed] = useState(false);
-  const { notifyError } = useNotification();
+  const [status, setStatus] = useState<'saving' | 'confirmed' | 'failed'>();
 
-  const confirm = () =>
+  const confirm = () => {
+    setStatus('saving');
     api.put(paths.newsletter, undefined, { params: { token } })
-      .then(() => setConfirmed(true), () => notifyError('newsletter.confirm.failed'));
+      .then(() => setStatus('confirmed'), () => setStatus('failed'));
+  };
 
-  if (confirmed) return <AuthContainer title={t('newsletter.confirm.done.title')} subtitle={t('newsletter.confirm.done.text')} />;
+  if (status === 'confirmed') return <AuthContainer title={t('newsletter.confirm.done.title')} subtitle={t('newsletter.confirm.done.text')} />;
   return (
     <AuthContainer title={t('newsletter.confirm.title')} subtitle={t('newsletter.confirm.subtitle')}>
-      <Formik initialValues={{}} onSubmit={confirm}>
-        {({ isSubmitting }) => (
-          <AuthForm>
-            <AuthSubmitButton disabled={isSubmitting}>{t('newsletter.confirm.submit')}</AuthSubmitButton>
-          </AuthForm>
-        )}
-      </Formik>
+      <div className="flex flex-col gap-5">
+        {status === 'failed' && <Alert tone="error">{t('newsletter.confirm.failed')}</Alert>}
+        <button type="button" disabled={status === 'saving'} onClick={confirm} className={authButtonClass}>
+          {t('newsletter.confirm.submit')}
+        </button>
+      </div>
     </AuthContainer>
   );
 };
