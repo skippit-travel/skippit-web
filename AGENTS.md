@@ -29,8 +29,8 @@ corepack yarn test         # Node test runner, test/*.test.mjs
 corepack yarn build        # then `corepack yarn start` serves the production build
 ```
 
-CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request.
-None of them needs the backend.
+CI (`.github/workflows/ci.yml`) runs install, lint, typecheck, test and build on every pull request
+and before every deploy. None of them needs the backend.
 
 ## Local stack
 
@@ -159,7 +159,8 @@ each module from its own path.
 ## Deployment
 
 Production runs on yeet (`yeet/compose.yml`) at `https://skippit.gr`. The **Deploy to yeet**
-GitHub Actions workflow deploys it on manual dispatch. Never deploy or roll back unless asked.
+GitHub Actions workflow deploys it on manual dispatch, after CI passes. Never deploy or roll back
+unless asked.
 
 ## Further reading
 

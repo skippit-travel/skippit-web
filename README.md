@@ -44,7 +44,8 @@ Stop Next with Ctrl+C. Stop the backend and its services as its README describes
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs these on every pull request. They need no backend:
+CI (`.github/workflows/ci.yml`) runs these on every pull request and before every deploy. They need no
+backend:
 
 ```bash
 corepack yarn lint
@@ -113,9 +114,10 @@ Production runs on [yeet](https://yeet.tourik.dev) as the container app `skippit
 `yeet/compose.yml`; it has no secrets. The backend and media apps are described in
 `../skippit-back/docs/operations.md`.
 
-To deploy, run the **Deploy to yeet** workflow from the repository's Actions tab. It builds the
-image from the chosen branch and runs `yeet deploy` with the `YEET_TOKEN` repository secret. The
-same from a computer logged in with `yeet login`:
+To deploy, run the **Deploy to yeet** workflow from the repository's Actions tab. It runs
+CI on the chosen branch and stops if a check fails. Then it builds the image and runs `yeet deploy`
+with the `YEET_TOKEN` repository secret. To deploy without the checks, from a computer logged in
+with `yeet login`:
 
 ```bash
 cd yeet

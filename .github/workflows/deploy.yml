@@ -8,7 +8,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
   deploy:
+    needs: check
     runs-on: ubuntu-latest
     defaults:
       run:
