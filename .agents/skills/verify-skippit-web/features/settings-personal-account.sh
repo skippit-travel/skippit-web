@@ -169,7 +169,7 @@ pw.sh run-code "async page => {
 
 step "Email save offline" "Cancel and edit again, block the email request and choose Save; a toast says the change could not be saved, no message shows under the form and the form stays open."
 pw.sh run-code "async page => {
-  const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../..');
+  const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../../..');
   await page.getByRole('button', { name: 'Cancel' }).click();
   await page.getByRole('textbox', { name: 'Email' }).waitFor({ state: 'detached' });
   await row.getByRole('button', { name: 'Edit' }).click();
@@ -184,7 +184,7 @@ pw.sh run-code "async page => {
   } finally {
     await page.unroute('**/settings/personal/email');
   }
-  await page.getByRole('alert').filter({ hasText: 'Your change could not be saved. Please try again.' }).waitFor();
+  await page.getByRole('alert').filter({ hasText: 'Your change could not be saved. Please try again.' }).first().waitFor();
   await page.getByRole('textbox', { name: 'Email' }).waitFor();
   if ((await row.getByRole('alert').allTextContents()).join('').trim()) throw new Error('an error message is shown under the form');
 }" > /dev/null
@@ -305,9 +305,8 @@ pw.sh run-code "async page => {
 test "$(db.sh "select count(*) from skp_user where email = 'not-an-email'")" = 0
 test "$(db.sh "select count(*) from skp_user where email = '$changed'")" = 1
 pw.sh run-code "async page => {
-  const alerts = (await page.getByRole('alert').allTextContents()).join('|').trim();
-  if (!alerts) throw new Error('no error is shown under the form');
-  if (/settings\\.personal\\.email\\./.test(alerts)) throw new Error('the error shows a raw translation key: ' + alerts);
+  const row = page.getByRole('heading', { name: 'Email', exact: true }).locator('xpath=../../..');
+  await row.getByRole('alert').filter({ hasText: 'Your change could not be saved. Please try again.' }).waitFor();
 }" > /dev/null
 
 step "Account without a password" "The account loses its email and password, as one made with Google has none; its email form asks for no password, and Save stores a first address and then a corrected one."

@@ -2,21 +2,22 @@ import { useState } from 'react';
 import { Formik, Form, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
 import TextField from 'components/general/fields/text-field';
+import type SettingsDef from 'utils/shapes/settings/settings-def';
 import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
 export type EmailValues = { email: string; password: string };
 
 type Props = {
-  email?: string;
-  hasPassword?: boolean;
+  settings?: SettingsDef;
   error?: string;
   onSubmit: (values: EmailValues, setEditing: (editing: boolean) => void) => void;
   setError: (error: string | undefined) => void;
 };
 
-const EditEmail = ({ email = '', hasPassword, error, onSubmit, setError }: Props) => {
+const EditEmail = ({ settings, error, onSubmit, setError }: Props) => {
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
+  const { email = '', hasPassword } = settings ?? {};
 
   function validate(values: EmailValues) {
     const errors: FormikErrors<EmailValues> = {};
@@ -25,7 +26,7 @@ const EditEmail = ({ email = '', hasPassword, error, onSubmit, setError }: Props
   }
 
   return (
-    <SettingsRow label={t('settings.email')} value={email} editing={editing} onEdit={() => setEditing(true)}>
+    <SettingsRow label={t('settings.email')} value={email} editing={editing} onEdit={settings && (() => setEditing(true))}>
       <Formik
         initialValues={{ email, password: '' }}
         validate={validate}

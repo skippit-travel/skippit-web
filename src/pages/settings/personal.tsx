@@ -29,7 +29,7 @@ const PersonalSettingsPage = () => {
   const { notifyError } = useNotification();
   const [emailError, setEmailError] = useState<string>();
   const [passwordRefused, setPasswordRefused] = useState(false);
-  const { data: settings = {}, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
+  const { data: settings, mutate: mutateSettings } = useSWR<SettingsDef>(paths.settingsPersonal);
   const { data: photo, mutate: mutatePhoto } = useSWR<ImageDef | ''>(paths.settingsImage);
   const { onUpload, onDelete } = useUpload();
 
@@ -102,16 +102,10 @@ const PersonalSettingsPage = () => {
             onDelete={onDeleteLocal}
           />
         </div>
-        <EditName firstName={settings.firstName} lastName={settings.lastName} onSubmit={putName} />
-        <EditEmail
-          email={settings.email}
-          hasPassword={settings.hasPassword}
-          error={emailError}
-          onSubmit={putEmail}
-          setError={setEmailError}
-        />
+        <EditName firstName={settings?.firstName} lastName={settings?.lastName} onSubmit={putName} />
+        <EditEmail settings={settings} error={emailError} onSubmit={putEmail} setError={setEmailError} />
         <ChangePassword
-          lastChanged={settings.passwordLastChanged}
+          lastChanged={settings?.passwordLastChanged}
           refused={passwordRefused}
           onSubmit={putPassword}
           setRefused={setPasswordRefused}
