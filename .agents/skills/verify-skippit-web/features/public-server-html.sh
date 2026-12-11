@@ -3,6 +3,7 @@
 # covers: /sitemap.xml, /robots.txt
 # expects: the home page's HTML holds the departure marinas, a title and a description (index.tsx: Home) -> Read home
 # expects: the skipper search's HTML holds the skippers free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
+# expects: the skipper search without dates, as the sitemap lists it, holds the skippers free today (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: the yacht search's HTML holds the yachts free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: a skipper's HTML holds the profile, titled with the skipper's name and described by the bio (profiles/[id].tsx: SkipperPage) -> Read product pages
 # expects: a yacht's HTML holds the yacht, titled with its name and location (yachts/[id].tsx: BoatPage) -> Read product pages
@@ -16,7 +17,7 @@
 # expects: a malformed skipper or yacht id shows the Not Found image (http.ts: isMissing) -> Open malformed ids
 # expects: the browser takes over the server's HTML without rendering it again (server-render.ts: serverRender) -> Open in a browser
 # expects: the sitemap lists the public pages and every active skipper and yacht, and no draft (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
-# expects: a skipper that stops being active leaves the sitemap (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
+# expects: a skipper or yacht that stops being active leaves the sitemap (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
 # expects: robots.txt allows every page and names the sitemap (robots.txt.tsx: getServerSideProps) -> Read sitemap
 # expects: with the backend down, home and search answer 200 with their own content, and product pages 503 (server-render.ts: serverRender) -> Backend down or slow
 # expects: with a backend that never answers, pages are sent within seconds (server-render.ts: fetchPublic) -> Backend down or slow
@@ -43,7 +44,7 @@ has() {
 step "Read home" "The home page's HTML holds the hero, the Lavrio marina, its title and its description."
 cleanup
 trips-settings.sh seasons > /dev/null
-info=$(skipper.sh create "$skp")
+info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)")
 id=$(jq -r .skipperId <<< "$info")
 from=$(jq -r .from <<< "$info")
 yacht_id=$(yacht.sh create "$yacht" --images 1 --location | jq -er .yachtId)
@@ -53,10 +54,12 @@ has home '>Skippers and yacht charters in Greece | Skippit</title>'
 has home '<meta name="description" content="Hire a licensed skipper'
 has home '>Lavrio</span>'
 
-step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title."
+step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title; the skipper search without dates holds the skipper free today."
 test "$(page search "/search?from=$from&to=$(date -d "$from +2 days" +%F)")" = 200
 has search '>Find a skipper in Greece | Skippit</title>'
 has search ">$name</h2>"
+test "$(page search-no-dates /search)" = 200
+has search-no-dates ">$name</h2>"
 test "$(page search-yachts '/search/yachts?from=2027-06-10&to=2027-06-12')" = 200
 has search-yachts '>Charter a yacht in Greece | Skippit</title>'
 has search-yachts ">$yacht</h2>"
@@ -112,11 +115,11 @@ pw.sh run-code "async page => {
   page.on('pageerror', error => errors.push(String(error).slice(0, 300)));
   const held = [];
   let holding = true;
-  await page.route(/\/api\//, route => holding ? held.push(route) : route.continue());
+  await page.route('$API/api/**', route => holding ? held.push(route) : route.continue());
   try {
     for (const [path, heading] of [['/profiles/$id', '$name'], ['/yachts/$yacht_id', '$yacht'], ['/search?from=$from&to=$(date -d "$from +2 days" +%F)', '$name'], ['/', 'Find a skipper for your week at sea']]) {
       holding = true;
-      const asked = page.waitForRequest(/\/api\//);
+      const asked = page.waitForRequest('$API/api/**');
       await page.goto('$WEB' + path);
       await asked;
       await page.getByRole('heading', { name: heading }).first().waitFor();
@@ -148,37 +151,41 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-step "Read sitemap" "The sitemap lists the public pages, the active skipper and the yacht, not the draft; a skipper that becomes hidden leaves it; robots.txt names it."
+step "Read sitemap" "The sitemap lists the public pages, the active skipper and the yacht, not the draft; a skipper and a yacht that become hidden leave it; robots.txt names it."
 test "$(curl -sS -o "$EVIDENCE/robots.txt" -w '%{http_code} %{content_type}' "$WEB/robots.txt")" = '200 text/plain; charset=utf-8'
 test "$(cat "$EVIDENCE/robots.txt")" = "User-agent: *
 Allow: /
 
 Sitemap: $WEB/sitemap.xml"
-sitemap() { curl -fsS "$WEB/sitemap.xml" > "$EVIDENCE/sitemap.xml" && python3 -c 'import sys, xml.etree.ElementTree as x; [print(e.text) for e in x.parse(sys.argv[1]).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]' "$EVIDENCE/sitemap.xml" > "$EVIDENCE/sitemap.txt"; }
-sitemap
+sitemap() { curl -fsS "$WEB/sitemap.xml" > "$EVIDENCE/$1.xml" && python3 -c 'import sys, xml.etree.ElementTree as x; [print(e.text) for e in x.parse(sys.argv[1]).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]' "$EVIDENCE/$1.xml" > "$EVIDENCE/$1.txt"; }
+sitemap sitemap
 for path in / /search /search/yachts /legal/terms /legal/privacy /legal/cookies "/profiles/$id" "/yachts/$yacht_id"; do
   grep -qxF "$WEB$path" "$EVIDENCE/sitemap.txt" || { echo "the sitemap leaves out $path" >&2; exit 1; }
 done
 test "$(grep -cxF "$WEB/profiles/$draft_id" "$EVIDENCE/sitemap.txt")" = 0
-db.sh "update skp_product set status = 'HIDDEN' where id = $id" > /dev/null
-sitemap
-test "$(grep -cxF "$WEB/profiles/$id" "$EVIDENCE/sitemap.txt")" = 0
-db.sh "update skp_product set status = 'ACTIVE' where id = $id" > /dev/null
+db.sh "update skp_product set status = 'HIDDEN' where id in ($id, $yacht_id)" > /dev/null
+sitemap sitemap-hidden
+for path in "/profiles/$id" "/yachts/$yacht_id"; do
+  test "$(grep -cxF "$WEB$path" "$EVIDENCE/sitemap-hidden.txt")" = 0
+done
+db.sh "update skp_product set status = 'ACTIVE' where id in ($id, $yacht_id)" > /dev/null
 
 step "Backend down or slow" "Copies of the frontend image whose backend refuses or never answers send home and search with status 200 and product pages with 503, within seconds; the sitemap answers 503, and 404 without a site address."
 app=$(docker ps -q --filter "label=com.docker.compose.project=$(cat "$VERIFY_RUN_DIR/web-project")" --filter 'label=com.docker.compose.service=app')
 test -n "$app" || { echo "this step needs the frontend image: run with VERIFY_APP=build" >&2; exit 1; }
-docker run --rm --name "$probe" --network none --memory 512m --entrypoint sh "$(docker inspect "$app" --format '{{.Config.Image}}')" -c '
+docker run --rm --name "$probe" --network none --memory 768m --entrypoint sh "$(docker inspect "$app" --format '{{.Config.Image}}')" -c '
   node -e "require(\"net\").createServer(() => {}).listen(9001)" &
   HOSTNAME=127.0.0.1 PORT=4001 SKIPPIT_PUBLIC_SITE_URL=https://example.com BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9 node server.js > /dev/null 2>&1 &
-  HOSTNAME=127.0.0.1 PORT=4002 BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9001 node server.js > /dev/null 2>&1 &
+  HOSTNAME=127.0.0.1 PORT=4002 SKIPPIT_PUBLIC_SITE_URL=https://example.com BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9001 node server.js > /dev/null 2>&1 &
+  HOSTNAME=127.0.0.1 PORT=4003 BACKEND_SKIPPIT_API_URL=http://127.0.0.1:9 node server.js > /dev/null 2>&1 &
   node -e "
     (async () => {
-      for (const [kind, port] of [[\"down\", 4001], [\"slow\", 4002]]) {
+      const pages = [\"/\", \"/search\", \"/search/yachts\", \"/legal/terms\", \"/profiles/1\", \"/yachts/1\", \"/sitemap.xml\", \"/robots.txt\"];
+      for (const [kind, port, paths] of [[\"down\", 4001, pages], [\"slow\", 4002, pages], [\"no-site\", 4003, [\"/sitemap.xml\", \"/robots.txt\"]]]) {
         for (let tries = 0; tries < 100; tries++) {
           try { await fetch(\"http://127.0.0.1:\" + port + \"/favicon.ico\"); break; } catch { await new Promise(done => setTimeout(done, 200)); }
         }
-        for (const path of [\"/\", \"/search\", \"/search/yachts\", \"/legal/terms\", \"/profiles/1\", \"/yachts/1\", \"/sitemap.xml\", \"/robots.txt\"]) {
+        for (const path of paths) {
           const began = Date.now();
           const response = await fetch(\"http://127.0.0.1:\" + port + path);
           const body = await response.text();
@@ -202,6 +209,8 @@ slow /search/yachts 200 page
 slow /legal/terms 200 page
 slow /profiles/1 503 page
 slow /yachts/1 503 page
-slow /sitemap.xml 404 -
-slow /robots.txt 200 -"
+slow /sitemap.xml 503 -
+slow /robots.txt 200 -
+no-site /sitemap.xml 404 -
+no-site /robots.txt 200 -"
 awk '$5 > 8000 { print "too slow: " $0; slow = 1 } END { exit slow }' "$EVIDENCE/backend-outage.txt"
