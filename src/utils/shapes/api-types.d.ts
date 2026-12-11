@@ -5711,6 +5711,7 @@ export interface components {
             cancellation?: components["schemas"]["CancellationResponse"];
             /** Format: int32 */
             cancellationRefund?: number;
+            companion?: components["schemas"]["CompanionBookingResponse"];
             conversation?: components["schemas"]["ConversationRefResponse"];
             customerCanCancel: boolean;
             customerCanReview: boolean;
