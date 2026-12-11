@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # cleanup.sh: remove everything the run created (browser sessions, the next dev process group, the web stack and the
-# backend stack it started, with their containers, volumes, images and stack files) and check none of it remains.
+# backend stack it started, with their containers, volumes, images and stack files, and the backend worktree of
+# VERIFY_BACKEND_REF) and check none of it remains.
 # Logs stay in .cache/logs/<run id>/. With no run recorded it exits 0. Safe to repeat after a failure.
 set -uo pipefail
 source "$(dirname "$0")/common.sh"
@@ -42,6 +43,12 @@ if [[ -f $RUN/web-stack ]]; then
   [[ -n $backend_stack ]] && files+=("$backend/local-stack/.stack-$backend_stack".{json,lock,env})
   ((status)) || rm -f "${files[@]}"
   for file in "${files[@]}"; do [[ ! -e $file ]] || { echo "cleanup: $file remains" >&2; status=1; }; done
+fi
+worktree=$VERIFY_SKILL/.cache/backend/$VERIFY_RUN_ID
+if ((status == 0)) && [[ -d $worktree ]]; then
+  git --git-dir="$(git -C "$worktree" rev-parse --path-format=absolute --git-common-dir)" worktree remove --force "$worktree" >> "$LOGS/stack-destroy.log" 2>&1
+  [[ ! -d $worktree ]] || { echo "cleanup: backend worktree $worktree remains" >&2; status=1; }
+  rm -rf "$VERIFY_SKILL/.cache/passed"
 fi
 rm -f "$VERIFY_SKILL/.cache/pw-sessions-$VERIFY_RUN_ID"
 if ((status)); then

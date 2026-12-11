@@ -15,6 +15,12 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
 - `launch.sh` runs `local-stack/stack up --stubs --name <run id>` (plus `--app` with
   `VERIFY_APP=build`). That stack starts the backend's own stack under a derived name, from the
   `skippit-backend` clone next to this repo's main clone (the stack's own lookup finds it).
+- A change that needs an unmerged backend branch: push that branch, then set
+  `VERIFY_BACKEND_REF=<branch>` on the first `verify up` (and on `verify all`, which can start a
+  new run). The backend then runs from a detached worktree of `origin/<branch>` in
+  `.cache/backend/<run id>`, which `verify down` removes, and the clone keeps its branch and files.
+  Later `up`s of that run keep the same commit: to take newer pushes or another branch, run
+  `verify down`, then `verify up` with the variable again.
 - The run owns the Compose projects `skippit-web-<run id>` (frontend) and
   `skippit-skippit-web-<run id>` (backend: Spring, PostgreSQL, MinIO, Mailpit, and the stubs of
   Nausys, Braintree, Google, Facebook and X), their volumes and images, the stack files
