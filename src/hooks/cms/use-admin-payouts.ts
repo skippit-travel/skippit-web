@@ -16,12 +16,13 @@ export default function useAdminPayouts() {
   const { notifyError } = useNotification();
   const { data: payouts = NO_PAYOUTS, mutate } = useSWR<Api.AdminPayoutResponse[]>(paths.adminPayouts);
 
-  const act = (action: 'pay' | 'undo') => async ({ bookingId, amount }: Api.AdminPayoutResponse) => {
+  const act = (action: 'pay' | 'undo') => async ({ bookingId, amount, iban }: Api.AdminPayoutResponse) => {
     const message = t(`admin.payouts.${action}.confirm`, { id: bookingId, amount: formatCurrency(amount / 100) });
     const confirmed = await showConfirmationModal({ message }).then(() => true, () => false);
     if (!confirmed) return;
     try {
-      await trackLoading(api.put(paths.adminPayout(bookingId), { paid: action === 'pay' }));
+      const body: Api.PayoutDto = action === 'pay' ? { paid: true, amount, iban } : { paid: false };
+      await trackLoading(api.put(paths.adminPayout(bookingId), body));
     } catch (error) {
       const isConflict = isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT;
       notifyError(`admin.payouts.${action}.${isConflict ? 'conflict' : 'failed'}`);

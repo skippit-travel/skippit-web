@@ -9,6 +9,7 @@
 # expects: confirming moves the payout to Paid with the day it was paid and its bank account (use-admin-payouts.ts: useAdminPayouts; payouts.tsx: onPay) -> Mark as paid
 # expects: Undo asks for confirmation and makes the payout due again (use-admin-payouts.ts: useAdminPayouts; payouts.tsx: onUndo) -> Undo
 # expects: marking a payout someone else marked meanwhile says so (use-admin-payouts.ts: useAdminPayouts) -> Paid meanwhile
+# expects: marking a payout whose owner changed their bank account meanwhile says so, shows the new account and leaves the payout due (use-admin-payouts.ts: act) -> Account changed
 # expects: a change the backend fails says to try again (use-admin-payouts.ts: useAdminPayouts) -> Backend failure
 # expects: a customer cannot open the page (payouts.tsx: AdminPayoutsPage) -> Refuse a customer
 # shares: platform-settings: the days from check-out to payout
@@ -139,7 +140,7 @@ on_page "$failing
   await page.unroute(pattern);
   await rowById(page, $due).getByRole('button', { name: 'Mark as paid' }).waitFor();
 " > /dev/null
-api.sh --as "$admin" PUT "/api/admin/payouts/$half" '{"paid":true}' > /dev/null
+api.sh --as "$admin" PUT "/api/admin/payouts/$half" "{\"paid\":true,\"amount\":7500,\"iban\":\"$iban\"}" > /dev/null
 on_page "
   await page.reload();
   await search(page, '$prefix');
@@ -153,16 +154,32 @@ on_page "
 " > /dev/null
 test "$(paid_out "$due") $(paid_out "$half")" = "0 1"
 
+step "Account changed" "The owner adds another bank account while the page shows the old one; Mark as paid then says the payout changed, and the row shows the new account and stays due."
+on_page "
+  await show('Due');
+  await rowById(page, $due).getByText('$iban', { exact: true }).waitFor();
+" > /dev/null
+new_iban=DE89370400440532013000
+api.sh --as "$prefix-owner@example.com" POST /api/settings/payouts "{\"type\":\"BANK_ACCOUNT\",\"holderName\":\"New Holder\",\"bankName\":\"Verify Bank\",\"swift\":\"VRFYGRAA\",\"iban\":\"$new_iban\"}" > /dev/null
+on_page "
+  await press($due, 'Mark as paid');
+  await confirmDialog(page, 'Confirm');
+  await page.getByRole('alert').filter({ hasText: 'The payout was not marked as paid: it changed since you opened this page.' }).waitFor();
+  await rowById(page, $due).getByText('$new_iban', { exact: true }).waitFor();
+" > /dev/null
+test "$(paid_out "$due")" = 0
+on_page "await page.reload(); await search(page, '$prefix');" > /dev/null
+
 step "Paid meanwhile" "Open the confirmation, have another admin mark that payout as paid, then Confirm; the page says it could not be marked and the payout leaves Due."
 on_page "
   await show('Due');
   await press($due, 'Mark as paid');
   await page.getByRole('dialog').waitFor();
 " > /dev/null
-api.sh --as "$admin" PUT "/api/admin/payouts/$due" '{"paid":true}' > /dev/null
+api.sh --as "$admin" PUT "/api/admin/payouts/$due" "{\"paid\":true,\"amount\":15000,\"iban\":\"$new_iban\"}" > /dev/null
 on_page "
   await confirmDialog(page, 'Confirm');
-  await page.getByRole('alert').filter({ hasText: 'This payout could not be marked as paid: it is already paid, not due yet or no longer owed.' }).waitFor();
+  await page.getByRole('alert').filter({ hasText: 'The payout was not marked as paid: it changed since you opened this page.' }).waitFor();
   await rowById(page, $due).waitFor({ state: 'detached' });
 " > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/paid-meanwhile.png" > /dev/null

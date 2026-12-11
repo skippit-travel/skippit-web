@@ -466,7 +466,7 @@ export default {
   'admin.payouts.filter.paid': 'Paid',
   'admin.payouts.pay': 'Mark as paid',
   'admin.payouts.pay.confirm': 'Mark the %{amount} for booking #%{id} as paid? Do this after the bank transfer.',
-  'admin.payouts.pay.conflict': 'This payout could not be marked as paid: it is already paid, not due yet or no longer owed.',
+  'admin.payouts.pay.conflict': 'The payout was not marked as paid: it changed since you opened this page.',
   'admin.payouts.pay.failed': 'The payout could not be marked as paid. Please try again.',
   'admin.payouts.undo': 'Undo',
   'admin.payouts.undo.confirm': 'Mark the %{amount} for booking #%{id} as not paid?',

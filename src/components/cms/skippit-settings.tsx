@@ -52,7 +52,7 @@ const SkippitSettings = ({ settings, onSubmit }: Props) => {
           </FormSection>
           <FormSection title={t('admin.settings.payouts')}>
             <div className="grid gap-4 sm:grid-cols-2">
-              <NumberField name="payoutDelayDays" label={t('admin.settings.payoutDelayDays')} />
+              <NumberField name="payoutDelayDays" min={0} label={t('admin.settings.payoutDelayDays')} />
             </div>
           </FormSection>
           <div className="pt-6">

@@ -6162,6 +6162,9 @@ export interface components {
         /** @enum {string} */
         PaymentStatus: "PAYMENT_PENDING" | "PAYMENT_CONFIRMED";
         PayoutDto: {
+            /** Format: int32 */
+            amount?: number;
+            iban?: string;
             paid: boolean;
         };
         PayoutOptionDto: {
