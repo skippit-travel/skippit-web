@@ -47,7 +47,7 @@ pw.sh run-code "async page => {
   $ready
   const banner = page.getByRole('banner');
   const links = JSON.stringify(await banner.getByRole('link').evaluateAll(els => els.map(e => (e.textContent.trim() || e.querySelector('img')?.alt) + ' ' + e.getAttribute('href'))));
-  if (links !== JSON.stringify(['Skippit /', 'Become a skipper /auth/register/skipper', 'Log in /auth/login'])) throw new Error('visitor header links: ' + links);
+  if (links !== JSON.stringify(['Skippit /', 'Ελληνικά /el', 'Become a skipper /auth/register/skipper', 'Log in /auth/login'])) throw new Error('visitor header links: ' + links);
   const logo = banner.getByRole('img', { name: 'Skippit' });
   if (!(await logo.evaluate(img => img.complete && img.naturalWidth > 0 && img.getAttribute('src').endsWith('/img/logo.svg')))) throw new Error('the header logo did not load');
   const logoSvg = await logo.evaluate(img => fetch(img.currentSrc).then(r => r.text()));

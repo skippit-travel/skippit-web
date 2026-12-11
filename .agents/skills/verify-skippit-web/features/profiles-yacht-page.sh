@@ -50,7 +50,7 @@ pw.sh run-code "async page => {
   const equipment = (await page.getByRole('heading', { level: 3, name: 'Navigation' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
   if (equipment !== 'GPS') throw new Error('Navigation lists ' + equipment);
   const fact = async label => (await page.locator('dt').filter({ hasText: new RegExp('^' + label + '\$') }).locator('xpath=following-sibling::dd').innerText()).trim();
-  const expected = { 'Check-in time': '5:00 pm', 'Check-out time': '9:00 am', 'Check-in days': 'SATURDAY', 'Check-out days': 'SATURDAY', 'Length': '12', 'Beam': '4', 'Draught': '2', 'Main sail type': 'Full batten', 'Engine': '40', 'Fuel tank': '150', 'Water tank': '300' };
+  const expected = { 'Check-in time': '5:00 pm', 'Check-out time': '9:00 am', 'Check-in days': 'Saturday', 'Check-out days': 'Saturday', 'Length': '12', 'Beam': '4', 'Draught': '2', 'Main sail type': 'Full batten', 'Engine': '40', 'Fuel tank': '150', 'Water tank': '300' };
   for (const [label, value] of Object.entries(expected)) {
     const shown = await fact(label);
     if (shown !== value) throw new Error(label + ' shows ' + shown + ', expected ' + value);
