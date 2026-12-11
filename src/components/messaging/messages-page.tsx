@@ -4,6 +4,7 @@ import useI18n from 'i18n/use-i18n';
 import { useIdToken } from 'auth/auth-store';
 import { paths } from 'actions/paths';
 import usePages from 'hooks/use-pages';
+import { conversationsRefresh } from 'hooks/messaging/use-unread-count';
 import ChatBox from 'components/messaging/chat-box';
 import BookingDetails from 'components/messaging/booking-details';
 import ConversationsHistory from 'components/messaging/conversations-history';
@@ -18,7 +19,7 @@ const MessagesPage = ({ conversationId }: { conversationId?: number }) => {
   const booking = conversation?.booking;
   const { data: bookingMeInfo = { isBusiness: false } } = useSWR<{ isBusiness: boolean }>(booking?.id ? paths.bookingMeInfo(booking.id) : null);
   const [onApprove, onReject, onCancel] = useBusinessBookingActions(booking?.id, mutate);
-  const { items, hasMore, loadMore } = usePages<ApiConversation>(paths.conversations);
+  const { items, hasMore, loadMore } = usePages<ApiConversation>(paths.conversations, {}, undefined, { ...conversationsRefresh, revalidateAll: true });
   const conversations = transformConversations(items, meId);
   const details = booking && (
     <BookingDetails booking={booking} isBusiness={bookingMeInfo.isBusiness} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />

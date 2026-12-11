@@ -6,8 +6,10 @@ import { CalendarCheck, LayoutDashboard, List, Mail } from 'lucide-react';
 import Permission from 'auth/permission';
 import useI18n from 'i18n/use-i18n';
 import useLogout from 'hooks/auth/use-logout';
+import useUnreadCount from 'hooks/messaging/use-unread-count';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
 import ROUTES from 'utils/vars/routes';
+import UnreadBadge from 'components/general/unread-badge';
 import SignUpModal from 'components/auth/register/sign-up-modal';
 import UserMenuDropdown from 'components/layout/header/user-menu-dropdown';
 
@@ -25,13 +27,14 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   const logout = useLogout();
   const pathname = usePathname() ?? '';
   const createDraftSkipper = useCreateDraftSkipper();
+  const unreadCount = useUnreadCount(isAuthenticated);
   const [signUpOpen, setSignUpOpen] = useState(false);
   const isBusiness = authorities.includes(Permission.BUSINESS);
   const showBusinessNav = isBusiness && isBusinessView;
 
   const businessLinks = [
     { href: ROUTES.BUSINESS_DASHBOARD, label: t('Header.dashboard'), Icon: LayoutDashboard },
-    { href: ROUTES.BUSINESS_MESSAGES, label: t('Header.messages'), Icon: Mail },
+    { href: ROUTES.BUSINESS_MESSAGES, label: t('Header.messages'), Icon: Mail, unread: unreadCount },
     { href: ROUTES.BUSINESS_LISTINGS, label: t('Header.listings'), Icon: List },
     { href: ROUTES.BUSINESS_BOOKINGS, label: t('Header.bookings'), Icon: CalendarCheck },
   ];
@@ -45,15 +48,18 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
         </Link>
         {showBusinessNav && (
           <nav className="flex items-center sm:gap-1">
-            {businessLinks.map(({ href, label, Icon }) => (
+            {businessLinks.map(({ href, label, Icon, unread = 0 }) => (
               <Link
                 key={href}
                 href={href}
-                aria-label={label}
+                aria-label={unread ? t('header.unread', { label, smart_count: unread }) : label}
                 aria-current={pathname.startsWith(href) ? 'page' : undefined}
                 className={`${navLinkClass} aria-[current=page]:bg-tint`}
               >
-                <Icon className="size-[18px]" aria-hidden />
+                <span className="relative">
+                  <Icon className="size-[18px]" aria-hidden />
+                  <UnreadBadge count={unread} className="absolute -top-3 left-2" />
+                </span>
                 <span className="hidden md:inline">{label}</span>
               </Link>
             ))}
@@ -72,7 +78,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
             )
           )}
           {isAuthenticated ? (
-            <UserMenuDropdown authorities={authorities} onLogout={logout} />
+            <UserMenuDropdown authorities={authorities} unreadCount={unreadCount} onLogout={logout} />
           ) : (
             <>
               <Link href={ROUTES.AUTH_LOGIN} className={navLinkClass}>

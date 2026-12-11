@@ -2,13 +2,14 @@ import { format, isToday } from 'utils/date';
 import type UserDef from 'utils/shapes/commons/user-def';
 import type MessageDef from 'utils/shapes/messaging/message-def';
 import type ConversationDef from 'utils/shapes/messaging/conversation-def';
+import MessageStatus from 'utils/vars/messaging/message-status';
 import { transformUser } from 'utils/transform/transform-user';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
 
-export type ApiConversation = Omit<ConversationDef, 'participant' | 'lastMessage'> & {
+export type ApiConversation = Omit<ConversationDef, 'participant' | 'lastMessage' | 'isUnread'> & {
   participant1: UserDef;
   participant2: UserDef;
-  lastMessage?: MessageDef | null;
+  lastMessage?: (MessageDef & { senderId?: number }) | null;
 };
 
 export function transformConversation(conversation: ApiConversation | null | undefined, meId?: number): ConversationDef | null {
@@ -27,6 +28,7 @@ export function transformConversation(conversation: ApiConversation | null | und
           : format(new Date(lastMessage.insertedAt), 'dd/MM/yyyy'),
       }
       : undefined,
+    isUnread: !!lastMessage?.senderId && lastMessage.senderId !== meId && lastMessage.status !== MessageStatus.READ,
   };
 }
 

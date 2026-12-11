@@ -27,6 +27,7 @@ const ConversationsHistory = ({ selected, conversations, isEmpty, loadConversati
             participant={conversation.participant}
             lastMessage={conversation.lastMessage}
             booking={conversation.booking}
+            isUnread={conversation.isUnread}
             isSelected={conversation.id === selected}
             sentinel={index === conversations.length - 1 ? sentinelRef : undefined}
           />
