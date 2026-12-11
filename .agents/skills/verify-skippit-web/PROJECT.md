@@ -142,6 +142,7 @@ No feature waits on a timer the run must shorten:
   booking references it.
 - `wizard-draft.sh create verify-<feature>` prints a DRAFT skipper listing filled up to the
   identity card; `delete` marks it DELETED.
+- `timezone.sh America/Los_Angeles` puts the feature's open page in that time zone.
 - `pick-dates.sh <trigger regex> <from> <to>` picks a range in a product page's date picker.
 - `trips-settings.sh seasons` and `trips-settings.sh skip-payment true|false` set the platform
   settings (declare `# shares: platform-settings`).
@@ -231,8 +232,7 @@ No feature waits on a timer the run must shorten:
 - The phone field (react-phone-input-2) ignores `page.fill` or doubles the dial code: click
   it, press End (and Backspace to clear), then `pressSequentially` with a 40 ms delay.
 - Date pickers: day buttons are named like "Sunday, January 10th, 2027" (`exact: true`);
-  build them with `LC_ALL=C date`. The browser runs in Europe/Athens, where every picked date
-  is stored one day early (a product defect). Format money in `jq` or under `LC_ALL=C`:
+  build them with `LC_ALL=C date`. Format money in `jq` or under `LC_ALL=C`:
   `printf %.2f` follows the decimal-comma locale.
 - File uploads: use `setInputFiles(path)` on the file input (`png.sh` makes fixtures);
   `waitForEvent('filechooser')` leaves a pending chooser that breaks every later call.
