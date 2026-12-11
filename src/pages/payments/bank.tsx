@@ -36,11 +36,9 @@ const BankForm = () => {
   const [paying, setPaying] = useState(false);
 
   const onPaid = () =>
-    router.push(
-      skipperBookingId
-        ? { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: skipperBookingId, yachtBookingId: bookingId } }
-        : { pathname: ROUTES.BOOK_SUCCESS, query: { ...router.query, bookingId: yachtBookingId ?? bookingId } }
-    );
+    skipperBookingId
+      ? router.replace({ pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: skipperBookingId, yachtBookingId: bookingId } })
+      : router.push({ pathname: ROUTES.BOOK_SUCCESS, query: { ...router.query, bookingId: yachtBookingId ?? bookingId } });
 
   const title = () => {
     if (skipperBookingId) return 'BankPage.title.yacht';

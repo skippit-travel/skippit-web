@@ -181,7 +181,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   await row.getByRole('button', { name: 'Approve', exact: true }).click();
-  await page.getByRole('dialog').getByText('Approve booking #$y? It is one trip with booking #$s: the customer is charged once that is approved too.').waitFor();
+  await page.getByRole('dialog').getByText('Approve booking #$y? It is one trip with booking #$s: no card is charged until that is approved too.').waitFor();
 }" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh screenshot --filename="$EVIDENCE/admin.png" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
@@ -190,7 +190,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await rowById(page, $y).waitFor({ state: 'detached' });
   await search(page, '$skipper');
   await rowById(page, $s).getByRole('button', { name: 'Approve', exact: true }).click();
-  await page.getByRole('dialog').getByText('Approve booking #$s? Booking #$y of the same trip is already approved, so the customer’s cards for both are charged now.').waitFor();
+  await page.getByRole('dialog').getByText('Approve booking #$s? Booking #$y of the same trip is already approved, so any card the customer gave for either one is charged now.').waitFor();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
 }" > /dev/null
 test "$(db.sh "select book_status || '|' || payment_status from skp_booking where id = $y")" = "APPROVED|PAYMENT_PENDING"
