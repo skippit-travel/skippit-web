@@ -50,6 +50,11 @@ const SkippitSettings = ({ settings, onSubmit }: Props) => {
               <NumberField name="partialRefundPercent" required min={0} max={100} label={t('admin.settings.partialRefundPercent')} />
             </div>
           </FormSection>
+          <FormSection title={t('admin.settings.payouts')}>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <NumberField name="payoutDelayDays" label={t('admin.settings.payoutDelayDays')} />
+            </div>
+          </FormSection>
           <div className="pt-6">
             <button type="submit" disabled={isSubmitting} className={primaryButtonClass}>{t('admin.settings.save')}</button>
           </div>

@@ -1196,6 +1196,80 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/payouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AdminPayoutResponse"][];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payouts/{bookingId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    bookingId: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PayoutDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/qualifications": {
         parameters: {
             query?: never;
@@ -5384,6 +5458,29 @@ export interface components {
             /** Format: int64 */
             nausysId: number;
         };
+        AdminPayoutResponse: {
+            /** Format: int32 */
+            amount: number;
+            bankName?: string;
+            bookStatus: components["schemas"]["BookStatus"];
+            /** Format: int64 */
+            bookingId: number;
+            due: boolean;
+            /** Format: date */
+            dueDate: string;
+            /** Format: date */
+            from: string;
+            holderName?: string;
+            iban?: string;
+            ownerEmail?: string;
+            ownerName?: string;
+            /** Format: date-time */
+            paidAt?: string;
+            productName?: string;
+            swift?: string;
+            /** Format: date */
+            to: string;
+        };
         AdminQualificationDto: {
             country?: string;
             status?: components["schemas"]["Status"];
@@ -6064,6 +6161,9 @@ export interface components {
         };
         /** @enum {string} */
         PaymentStatus: "PAYMENT_PENDING" | "PAYMENT_CONFIRMED";
+        PayoutDto: {
+            paid: boolean;
+        };
         PayoutOptionDto: {
             bankName: string;
             holderName: string;
@@ -6401,6 +6501,8 @@ export interface components {
             lowSeasonPartialRefundDays?: number;
             /** Format: int32 */
             partialRefundPercent?: number;
+            /** Format: int32 */
+            payoutDelayDays?: number;
             skipPayment?: boolean;
             /** Format: int32 */
             vat?: number;
@@ -6423,6 +6525,8 @@ export interface components {
             lowSeasonPartialRefundDays: number;
             /** Format: int32 */
             partialRefundPercent?: number;
+            /** Format: int32 */
+            payoutDelayDays?: number;
             skipPayment: boolean;
             /** Format: int32 */
             vat: number;
@@ -6629,6 +6733,7 @@ export type AdminLanguageResponse = components['schemas']['AdminLanguageResponse
 export type AdminLocationDto = components['schemas']['AdminLocationDto'];
 export type AdminLocationResponse = components['schemas']['AdminLocationResponse'];
 export type AdminNausysLocationDto = components['schemas']['AdminNausysLocationDto'];
+export type AdminPayoutResponse = components['schemas']['AdminPayoutResponse'];
 export type AdminQualificationDto = components['schemas']['AdminQualificationDto'];
 export type AdminQualificationResponse = components['schemas']['AdminQualificationResponse'];
 export type AdminRegionDto = components['schemas']['AdminRegionDto'];
@@ -6720,6 +6825,7 @@ export type PagedModelSkipperListingTeaserResponse = components['schemas']['Page
 export type PagedModelSkipperSearchResultResponse = components['schemas']['PagedModelSkipperSearchResultResponse'];
 export type PagedModelYachtSearchResultResponse = components['schemas']['PagedModelYachtSearchResultResponse'];
 export type PaymentStatus = components['schemas']['PaymentStatus'];
+export type PayoutDto = components['schemas']['PayoutDto'];
 export type PayoutOptionDto = components['schemas']['PayoutOptionDto'];
 export type PayoutOptionResponse = components['schemas']['PayoutOptionResponse'];
 export type PayoutType = components['schemas']['PayoutType'];
