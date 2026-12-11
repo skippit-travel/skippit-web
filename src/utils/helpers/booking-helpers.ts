@@ -1,8 +1,14 @@
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
 
-export function awaitsApproval(booking: { bookStatus: string; requireApproval?: boolean }) {
+type BookingApproval = { bookStatus: string; requireApproval?: boolean };
+
+export function awaitsApproval(booking: BookingApproval) {
   return booking.bookStatus === BookingStatus.APPROVAL_PENDING && booking.requireApproval !== false;
+}
+
+export function isUnpaidInstant(booking: BookingApproval) {
+  return booking.bookStatus === BookingStatus.APPROVAL_PENDING && booking.requireApproval === false;
 }
 
 export function getClassForBookingStatus(status: string) {

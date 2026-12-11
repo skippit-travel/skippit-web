@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { format, parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
-import { awaitsApproval } from 'utils/helpers/booking-helpers';
+import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
@@ -49,7 +49,7 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
       header: t('admin.bookings.total'),
       cell: ({ row }) => formatCurrency((row.original.total ?? 0) / 100),
     }),
-    column.accessor(row => `${t(row.bookStatus)} ${payment(row)}`, {
+    column.accessor(row => (isUnpaidInstant(row) ? payment(row) : `${t(row.bookStatus)} ${payment(row)}`), {
       id: 'status',
       header: t('admin.field.status'),
       cell: ({ row: { original } }) => (
