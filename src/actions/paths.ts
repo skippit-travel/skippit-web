@@ -31,6 +31,8 @@ export const paths = {
   adminTags: `${admin}/tags`,
   adminUsers: `${admin}/users`,
   adminBookings: `${admin}/bookings`,
+  adminPayouts: `${admin}/payouts`,
+  adminPayout: (bookingId: Id) => `${admin}/payouts/${bookingId}`,
   adminEmailEvents: `${admin}/email/events`,
   adminEmailTemplates: `${admin}/email/templates`,
   adminEmailTemplate: (id: Id) => `${admin}/email/templates/${id}`,

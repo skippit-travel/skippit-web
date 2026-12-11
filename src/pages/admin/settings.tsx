@@ -22,7 +22,8 @@ const InitialSettings: SkippitSettingsDef = {
   lowSeasonPartialRefundDays: '',
   highSeasonFullRefundDays: '',
   highSeasonPartialRefundDays: '',
-  partialRefundPercent: ''
+  partialRefundPercent: '',
+  payoutDelayDays: ''
 };
 
 const SkippitSettingsPage = () => {

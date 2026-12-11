@@ -73,6 +73,7 @@ const ROUTES = {
   CMS_NEWSLETTER: '/admin/newsletter',
   CMS_SETTINGS: '/admin/settings',
   ADMIN_BOOKINGS: '/admin/bookings',
+  ADMIN_PAYOUTS: '/admin/payouts',
   ADMIN_LISTINGS_SKIPPERS: '/admin/listings/skippers',
 };
 

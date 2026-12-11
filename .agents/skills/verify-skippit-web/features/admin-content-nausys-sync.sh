@@ -47,7 +47,7 @@ pw.sh run-code "async page => {
   await page.getByRole('banner').getByRole('button', { name: 'Open account menu' }).waitFor();
   await page.getByRole('contentinfo').getByText('Skippit Ltd.').waitFor();
   const links = await page.getByRole('navigation', { name: 'Admin', exact: true }).getByRole('link').evaluateAll(a => a.map(l => l.textContent + ' ' + l.getAttribute('href')));
-  const expected = ['Dashboard /admin', 'Languages /admin/languages', 'Countries /admin/countries', 'Regions /admin/regions', 'Locations /admin/locations', 'Areas /admin/areas', 'Area groups /admin/area-groups', 'Qualifications /admin/qualifications', 'Tags /admin/tags', 'Users /admin/users', 'Bookings /admin/bookings', 'Skippers /admin/listings/skippers', 'Email templates /admin/email/templates', 'Newsletter /admin/newsletter', 'Settings /admin/settings'];
+  const expected = ['Dashboard /admin', 'Languages /admin/languages', 'Countries /admin/countries', 'Regions /admin/regions', 'Locations /admin/locations', 'Areas /admin/areas', 'Area groups /admin/area-groups', 'Qualifications /admin/qualifications', 'Tags /admin/tags', 'Users /admin/users', 'Bookings /admin/bookings', 'Payouts /admin/payouts', 'Skippers /admin/listings/skippers', 'Email templates /admin/email/templates', 'Newsletter /admin/newsletter', 'Settings /admin/settings'];
   if (JSON.stringify(links) !== JSON.stringify(expected)) throw new Error('aside links: ' + JSON.stringify(links));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/dashboard.png" > /dev/null
