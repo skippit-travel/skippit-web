@@ -19,9 +19,13 @@ const AdminListingsSkipperPage = () => {
     await mutate();
   };
 
+  const reject = async (id: number, reason: string) => {
+    await api.put(paths.adminListingsSkipperReject(id), { reason }).finally(() => mutate());
+  };
+
   return (
     <LayoutCms title={skipper?.name || t('AdminSkipperListing.title')}>
-      {skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} />}
+      {skipper && <AdminSkipperListing skipper={skipper} changeStatus={changeStatus} reject={reject} />}
     </LayoutCms>
   );
 };

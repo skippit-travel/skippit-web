@@ -7,7 +7,7 @@ import LayoutDefault from 'components/layout/layout-default';
 import LayoutTitle from 'components/layout/layout-title';
 import NoResults from 'components/general/search/no-results';
 import CrewListingTeaser from 'components/business/crew-listing-teaser';
-import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
+import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 import useCrewListings from 'hooks/listings/use-crew-listings';
 
 const ListingsPage = () => {
@@ -25,7 +25,7 @@ const ListingsPage = () => {
               status={crew.status}
               name={crew.name}
               userPhoto={crew.userPhoto.small}
-              edit={crew.status === Status.DRAFT ? getSkipperListingUrl(crew.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(crew.id)}
+              edit={getSkipperEditUrl(crew.id, crew.status)}
               availability={ROUTES.LISTING_CREW_AVAILABILITY(crew.id)}
               preview={ROUTES.PROFILES_ID(crew.id)}
               onChangeStatus={(status: Status) => onChangeStatus(crew.id, status)}

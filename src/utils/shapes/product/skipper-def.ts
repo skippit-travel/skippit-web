@@ -11,7 +11,7 @@ export type SkipperTeaserDef = Omit<Api.SkipperSearchResultResponse, 'user' | 'c
 type SkipperDef = Omit<Api.SkipperProfileResponse, 'user'> & { user: Partial<UserDef> };
 
 export type ListingSkipperDef = Omit<Api.SkipperProfileResponse, 'user' | 'languages' | 'qualifications' | 'requireApproval'> &
-  Pick<Api.SkipperListingDto, 'email'> & {
+  Pick<Api.SkipperListingDto, 'email' | 'rejectionReason'> & {
     firstName: string;
     lastName: string;
     birthday: string;

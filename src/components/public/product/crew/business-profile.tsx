@@ -2,9 +2,7 @@ import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import useI18n from 'i18n/use-i18n';
 import { format } from 'utils/date';
-import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
-import Status from 'utils/vars/commons/status';
 import Link from 'next/link';
 import { Paperclip, Pencil } from 'lucide-react';
 import { OfferDef } from 'utils/shapes/offer-shape';
@@ -16,7 +14,7 @@ import ProductAside from 'components/public/product/product-aside';
 import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
 import SkipperReviews from 'components/public/product/crew/skipper-reviews';
-import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
+import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
 import type * as Api from 'utils/shapes/api-types';
 
@@ -81,7 +79,7 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
             </div>
             {meInfo?.isOwner && (
               <Link
-                href={profile.status === Status.DRAFT ? getSkipperListingUrl(profile.id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(profile.id)}
+                href={getSkipperEditUrl(profile.id, profile.status)}
                 className="flex h-10 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink no-underline hover:bg-tint"
               >
                 <Pencil size={16} aria-hidden="true" />

@@ -1,5 +1,5 @@
 # Review skipper listings as an admin: change a listing's status from the table, read its details, approve or reject it, and open its photos.
-# touches: src/components/cms/listings/admin-skipper-listing.tsx src/components/cms/listings/photo-strip.tsx src/components/cms/listings/qualification-item.tsx src/components/cms/listings/skippers-table.tsx src/components/general/fact-list.tsx src/pages/admin/listings/skippers/[id].tsx src/pages/admin/listings/skippers/index.tsx
+# touches: src/components/cms/listings/admin-skipper-listing.tsx src/components/cms/listings/photo-strip.tsx src/components/cms/listings/qualification-item.tsx src/components/cms/listings/reject-listing-modal.tsx src/components/cms/listings/skippers-table.tsx src/components/general/fact-list.tsx src/pages/admin/listings/skippers/[id].tsx src/pages/admin/listings/skippers/index.tsx
 # covers: /admin/listings/skippers, /admin/listings/skippers/[id]
 # expects: the table lists a listing with its id, name link, email, types and status (skippers/index.tsx: AdminListingsSkippersPage, skippers-table.tsx: SkippersTable) -> List skipper
 # expects: each row offers the buttons Set Active, Set Draft and Set Pending except its current status (skippers-table.tsx: SkippersTable) -> List skipper
@@ -11,12 +11,14 @@
 # expects: the review page shows the licence types and the qualifications (admin-skipper-listing.tsx: AdminSkipperListing, qualification-item.tsx: QualificationItem) -> Read details
 # expects: the review page shows the company details (admin-skipper-listing.tsx: AdminSkipperListing) -> Read details
 # expects: a detail the listing lacks is left out of the list (fact-list.tsx: FactList) -> Read details
-# expects: Approve asks for confirmation that says Approve this skipper? (admin-skipper-listing.tsx: AdminSkipperListing, confirmStatus) -> Cancel approve
-# expects: cancelling the approval keeps the status (admin-skipper-listing.tsx: confirmStatus) -> Cancel approve
-# expects: Reject asks for confirmation that says Reject this skipper? (admin-skipper-listing.tsx: AdminSkipperListing, confirmStatus) -> Cancel reject
-# expects: cancelling the rejection keeps the status (admin-skipper-listing.tsx: confirmStatus) -> Cancel reject
-# expects: confirming Reject sets the status REJECTED and the page shows it without Reject and Approve (admin-skipper-listing.tsx: confirmStatus; skippers/[id].tsx: changeStatus) -> Reject
-# expects: confirming Approve sets the status ACTIVE and the page shows it without Reject and Approve (admin-skipper-listing.tsx: confirmStatus; skippers/[id].tsx: changeStatus) -> Approve
+# expects: Approve asks for confirmation that says Approve this skipper? (admin-skipper-listing.tsx: approve) -> Cancel approve
+# expects: cancelling the approval keeps the status (admin-skipper-listing.tsx: approve) -> Cancel approve
+# expects: Reject opens a dialog that asks for the reason, and its Reject button stays off until a reason is written (admin-skipper-listing.tsx: AdminSkipperListing; reject-listing-modal.tsx: RejectListingModal) -> Cancel reject
+# expects: cancelling the rejection keeps the status and forgets the reason (reject-listing-modal.tsx: RejectListingModal) -> Cancel reject
+# expects: a rejection the backend fails shows an error and keeps the dialog open with the reason (reject-listing-modal.tsx: save) -> Reject fails
+# expects: rejecting a listing that is no longer pending says so, closes the dialog and shows the new status (reject-listing-modal.tsx: save; skippers/[id].tsx: reject) -> Reject too late
+# expects: rejecting sends the reason, sets the status REJECTED and the page shows both without Reject and Approve (reject-listing-modal.tsx: save; skippers/[id].tsx: reject) -> Reject
+# expects: confirming Approve sets the status ACTIVE and the page shows it without Reject and Approve (admin-skipper-listing.tsx: approve; skippers/[id].tsx: changeStatus) -> Approve
 # expects: the profile photo opens in a lightbox that closes (photo-strip.tsx: PhotoStrip) -> Open photos
 # expects: a gallery photo opens in a lightbox that closes (photo-strip.tsx: PhotoStrip) -> Open photos
 # expects: the identification card photos open in a lightbox that moves to the next and previous photo (photo-strip.tsx: PhotoStrip) -> Open photos
@@ -138,26 +140,72 @@ pw.sh run-code "async page => {
 }" > /dev/null
 status_is PENDING
 
-step "Cancel reject" "Choose Reject; a confirmation says Reject this skipper?. Choose Cancel; the page still shows the status PENDING and the backend status is PENDING."
+step "Cancel reject" "Choose Reject; a dialog says Reject this skipper? and its Reject button is off until a reason is written. Write one and choose Cancel; the page and the backend keep PENDING, and the reopened dialog is empty."
 pw.sh run-code "async page => {
+  const dialog = page.getByRole('dialog');
+  const send = dialog.getByRole('button', { name: 'Reject', exact: true });
   await page.getByRole('button', { name: 'Reject' }).click();
-  await page.getByRole('dialog').getByRole('heading', { name: 'Reject this skipper?' }).waitFor();
-  await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
-  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await dialog.getByRole('heading', { name: 'Reject this skipper?' }).waitFor();
+  if (await send.isEnabled()) throw new Error('Reject is on without a reason');
+  await dialog.locator('[name=reason]').fill('   ');
+  if (await send.isEnabled()) throw new Error('Reject is on with a blank reason');
+  await dialog.locator('[name=reason]').fill('Forget this');
+  if (!(await send.isEnabled())) throw new Error('Reject is off with a reason');
+  await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await dialog.waitFor({ state: 'detached' });
   await page.getByRole('main').getByText('PENDING', { exact: true }).waitFor();
-  await page.getByRole('button', { name: 'Reject' }).waitFor();
+  await page.getByRole('button', { name: 'Reject' }).click();
+  if (await dialog.locator('[name=reason]').inputValue()) throw new Error('the reopened dialog kept the reason');
 }" > /dev/null
 status_is PENDING
 
-step "Reject" "Choose Reject and Confirm; the page shows the status REJECTED without Reject and Approve, and the backend status is REJECTED."
+step "Reject fails" "Write a reason and choose Reject while the backend answers 500; an error shows and the dialog stays open with the reason."
 pw.sh run-code "async page => {
-  await page.getByRole('button', { name: 'Reject' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click();
-  await page.getByRole('main').getByText('REJECTED', { exact: true }).waitFor();
+  const dialog = page.getByRole('dialog');
+  await dialog.locator('[name=reason]').fill('The ID photo is blurred.');
+  await page.route('**/api/admin/listings/skippers/$id/reject', route => route.request().method() === 'PUT' ? route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }) : route.continue());
+  try {
+    await dialog.getByRole('button', { name: 'Reject', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'The listing could not be rejected. Please try again.' }).waitFor();
+  } finally {
+    await page.unroute('**/api/admin/listings/skippers/$id/reject');
+  }
+  if (await dialog.locator('[name=reason]').inputValue() !== 'The ID photo is blurred.') throw new Error('the dialog lost the reason');
+  await dialog.getByRole('button', { name: 'Reject', exact: true }).waitFor();
+}" > /dev/null
+status_is PENDING
+
+step "Reject too late" "While the dialog is open the listing is approved elsewhere; choose Reject; a message says it is no longer waiting for review, the dialog closes and the page shows ACTIVE."
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=ACTIVE" > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('dialog').getByRole('button', { name: 'Reject', exact: true }).click();
+  await page.getByRole('alert').filter({ hasText: 'it is no longer waiting for review' }).waitFor();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.getByRole('main').getByText('ACTIVE', { exact: true }).waitFor();
+}" > /dev/null
+status_is ACTIVE
+
+step "Reject" "On the pending listing choose Reject, write a reason of two lines and send it; the page shows the status REJECTED and the reason without Reject and Approve, and the backend holds both."
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=PENDING" > /dev/null
+pw.sh run-code "async page => {
+  const dialog = page.getByRole('dialog');
+  await page.reload();
+  await page.getByRole('button', { name: 'Reject' }).click();
+  await dialog.locator('[name=reason]').fill('The ID photo is blurred.\nPlease take a new one.');
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/reject-dialog.png" > /dev/null
+pw.sh run-code "async page => {
+  const main = page.getByRole('main');
+  await page.getByRole('dialog').getByRole('button', { name: 'Reject', exact: true }).click();
+  await main.getByText('REJECTED', { exact: true }).waitFor();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  const reason = await main.getByRole('heading', { name: 'Rejection reason', exact: true }).locator('xpath=following-sibling::p[1]').innerText();
+  if (reason !== 'The ID photo is blurred.\nPlease take a new one.') throw new Error('the reason shows ' + reason);
   if (await page.getByRole('button', { name: 'Reject' }).count() + await page.getByRole('button', { name: 'Approve' }).count()) throw new Error('Reject or Approve shows for a rejected listing');
 }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/rejected-detail.png" > /dev/null
 status_is REJECTED
+api.sh --as "$admin" GET /api/admin/listings/skippers/$id | jq -e '.rejectionReason == "The ID photo is blurred.\nPlease take a new one."' > /dev/null
 
 step "Approve" "From the table set the rejected row to PENDING (it offers all three buttons), open it and choose Approve and Confirm; the page shows the status ACTIVE without Reject and Approve, and the backend status is ACTIVE."
 pw.sh run-code "async page => {

@@ -10,6 +10,9 @@ const StatusSwitch = ({ status = Status.DRAFT, onChange }: Props) => {
   if (status === Status.DRAFT || status === Status.PENDING) {
     return <span className="rounded-full bg-tint-strong px-2.5 py-0.5 text-xs font-semibold text-ink">{label}</span>;
   }
+  if (status === Status.REJECTED) {
+    return <span className="rounded-full bg-danger-tint px-2.5 py-0.5 text-xs font-semibold text-danger">{label}</span>;
+  }
   if (status !== Status.ACTIVE && status !== Status.HIDDEN) return null;
   return <Switch checked={status === Status.ACTIVE} label={label} onChange={checked => onChange(checked ? Status.ACTIVE : Status.HIDDEN)} />;
 };

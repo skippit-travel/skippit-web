@@ -823,6 +823,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/listings/skippers/{skipperId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    skipperId: number;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["SkipperRejectDto"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SkipperListingSummaryResponse"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/listings/skippers/{skipperId}/status": {
         parameters: {
             query?: never;
@@ -6207,6 +6248,7 @@ export interface components {
             phone?: components["schemas"]["PhoneDto"];
             qualifications?: components["schemas"]["SkipperQualificationDto"][];
             regions?: components["schemas"]["RegionDto"][];
+            rejectionReason?: string;
             requireApproval?: boolean;
             status?: components["schemas"]["Status"];
             step?: components["schemas"]["SkipperStep"];
@@ -6294,6 +6336,9 @@ export interface components {
         };
         SkipperRegionsEditDto: {
             regions: components["schemas"]["EntityRef"][];
+        };
+        SkipperRejectDto: {
+            reason: string;
         };
         SkipperSearchResultResponse: {
             /** Format: int32 */
@@ -6700,6 +6745,7 @@ export type SkipperQualificationDto = components['schemas']['SkipperQualificatio
 export type SkipperQualificationResponse = components['schemas']['SkipperQualificationResponse'];
 export type SkipperRef = components['schemas']['SkipperRef'];
 export type SkipperRegionsEditDto = components['schemas']['SkipperRegionsEditDto'];
+export type SkipperRejectDto = components['schemas']['SkipperRejectDto'];
 export type SkipperSearchResultResponse = components['schemas']['SkipperSearchResultResponse'];
 export type SkipperStep = components['schemas']['SkipperStep'];
 export type SkipperTagsEditDto = components['schemas']['SkipperTagsEditDto'];

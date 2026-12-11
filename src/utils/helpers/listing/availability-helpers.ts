@@ -3,7 +3,7 @@ import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/status';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
-import { getSkipperListingUrl } from 'utils/helpers/listing/crew-helpers';
+import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 
 export function getAvailabilityHrefGenerator(param: string, query: ParsedUrlQuery) {
   const id = String(query.id);
@@ -11,7 +11,7 @@ export function getAvailabilityHrefGenerator(param: string, query: ParsedUrlQuer
     listings: async () => ROUTES.BUSINESS_LISTINGS,
     id: async () => {
       const res = await api.get<Status>(paths.businessSkipperStatus(id));
-      return res.data === Status.DRAFT ? getSkipperListingUrl(id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(id);
+      return getSkipperEditUrl(id, res.data);
     },
   }[param];
 }

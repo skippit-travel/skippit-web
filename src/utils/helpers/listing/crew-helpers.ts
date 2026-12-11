@@ -1,6 +1,7 @@
 import { isAdult, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { parsePhoneNumber } from 'awesome-phonenumber';
+import Status from 'utils/vars/commons/status';
 import CrewStep from 'utils/vars/product/crew/crew-step';
 import { CompanyEmpty } from 'utils/helpers/listing/company-helpers';
 import type CompanyDef from 'utils/shapes/general/company-def';
@@ -70,6 +71,9 @@ export function getSkipperListingSteps(id: number | string): ListingSteps {
 
 export const getSkipperListingUrl = (id: number | string): string =>
   Object.values(getSkipperListingSteps(id)).filter(step => step.isFirst)[0].path;
+
+export const getSkipperEditUrl = (id: number | string, status?: Status): string =>
+  status === Status.DRAFT || status === Status.REJECTED ? getSkipperListingUrl(id) : ROUTES.BUSINESS_LISTINGS_SKIPPERS(id);
 
 export const getSkipperListingLastStep = (id: number | string): StepDef =>
   Object.values(getSkipperListingSteps(id)).filter(step => step.isLast)[0];

@@ -1,0 +1,87 @@
+# Fix a rejected skipper listing: read the reason in the wizard, change the listing and submit it for review again.
+# touches: src/components/business/listing/listing-rejection-notice.tsx src/pages/listing/crew/[id]/[step].tsx src/utils/helpers/listing/crew-helpers.ts src/utils/helpers/listing/availability-helpers.ts src/components/public/product/crew/business-profile.tsx src/hooks/listings/use-crew-listing.ts
+# covers: /listing/crew/[id]/[step]
+# expects: every wizard step of a rejected listing shows that it was rejected, the reason and what to do next ([step].tsx: SkipperListingPage; listing-rejection-notice.tsx: ListingRejectionNotice) -> Read reason
+# expects: the owner's public preview and the availability page link to the wizard for a rejected listing (business-profile.tsx: BusinessProfile; availability-helpers.ts: getAvailabilityHrefGenerator; crew-helpers.ts: getSkipperEditUrl) -> Links lead to wizard
+# expects: saving a rejected listing stores the change and keeps showing the reason (use-crew-listing.ts: draftSave) -> Save a change
+# expects: submitting a rejected listing again sends it for review and the wizard no longer shows a reason (use-crew-listing.ts: onUploadIdentityCard) -> Submit again
+# expects: a listing rejected without a reason shows the notice without one (listing-rejection-notice.tsx: ListingRejectionNotice) -> Read notice without reason
+
+prefix=verify-wiz-rej-${EPOCHSECONDS: -6}
+owner=$prefix-owner@example.com
+admin=verify-fixture-admin@example.com
+front=$(png.sh wizard-id-front d9d9d9)
+back=$(png.sh wizard-id-back a0a0a0)
+cleanup() { skipper.sh delete "$prefix" > /dev/null || true; }
+id=$(skipper.sh create "$prefix" | jq -er .skipperId)
+set_status() { api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=$1" > /dev/null; }
+set_status PENDING
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/reject" '{"reason":"The ID photo is blurred.\nPlease take a new one."}' > /dev/null
+
+step "Read reason" "The owner opens each wizard step of the rejected listing; each shows that it was rejected, the two lines of the reason and what to do next."
+signin.sh "$owner" /business/listings
+pw.sh screenshot --filename="$EVIDENCE/listings-rejected.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('article').getByRole('link', { name: 'Edit', exact: true }).click();
+  await page.waitForURL('**/listing/crew/$id/personal');
+  const steps = ['company', 'licence', 'profile', 'personal'];
+  for (const step of steps) {
+    await page.goto('$WEB/listing/crew/$id/' + step);
+    const notice = page.getByRole('alert').filter({ hasText: 'Your listing was rejected' });
+    await notice.waitFor();
+    const text = await notice.innerText();
+    for (const part of ['The ID photo is blurred.\nPlease take a new one.', 'Change what is needed, then submit it for review again.']) {
+      if (!text.includes(part)) throw new Error(step + ' shows ' + text);
+    }
+  }
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/wizard-rejected.png" > /dev/null
+
+step "Save a change" "On the personal step the owner changes the first name and chooses Next; the profile step opens with the reason still there, and the backend holds the new name, REJECTED and the reason."
+pw.sh run-code "async page => {
+  await page.locator('input[name=firstName]').fill('Changed');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.waitForURL('**/listing/crew/$id/profile');
+  await page.getByRole('alert').filter({ hasText: 'The ID photo is blurred.' }).waitFor();
+}" > /dev/null
+api.sh --as "$owner" GET /api/business/listings/skippers/$id | jq -e '.values.firstName == "Changed" and .values.status == "REJECTED" and (.values.rejectionReason | startswith("The ID photo"))' > /dev/null
+
+step "Links lead to wizard" "The owner's preview of the rejected listing has an Edit link to the wizard, and so does the listing's crumb on the availability page."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/profiles/$id');
+  await page.locator('main a[href=\"/listing/crew/$id/personal\"]').waitFor();
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  await page.goto('$WEB/business/listings/skippers/$id/availability');
+  await page.getByRole('navigation').locator('a[href=\"/listing/crew/$id/personal\"]').waitFor();
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+}" > /dev/null
+
+step "Submit again" "On the last step the owner chooses Submit for Review and uploads both sides of the identity card; the availability page opens, the listing is PENDING with no reason, and the wizard shows none."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/listing/crew/$id/company');
+  await page.getByRole('alert').filter({ hasText: 'Your listing was rejected' }).waitFor();
+  await page.getByRole('button', { name: 'Submit for Review' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('heading', { name: 'Upload Identity Card image' }).waitFor();
+  await dialog.locator('input[type=file]').nth(0).setInputFiles('$front');
+  await dialog.locator('input[type=file]').nth(1).setInputFiles('$back');
+  await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
+  await page.waitForURL('**/business/listings/skippers/$id/availability', { timeout: 30000 });
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  const loaded = page.waitForResponse(response => response.url().endsWith('/api/business/listings/skippers/$id'));
+  await page.goto('$WEB/listing/crew/$id/company');
+  await loaded;
+  await page.getByRole('button', { name: 'Submit for Review' }).waitFor();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  if (await page.getByText('Your listing was rejected').count()) throw new Error('a submitted listing still shows the rejection');
+}" > /dev/null
+api.sh --as "$owner" GET /api/business/listings/skippers/$id | jq -e '.values.status == "PENDING" and (.values | has("rejectionReason") | not)' > /dev/null
+
+step "Read notice without reason" "The listing is rejected without a reason; the wizard shows that it was rejected and what to do next, and no empty line."
+set_status REJECTED
+pw.sh run-code "async page => {
+  await page.reload();
+  const notice = page.getByRole('alert').filter({ hasText: 'Your listing was rejected' });
+  await notice.waitFor();
+  if (await notice.locator('p').count() !== 2) throw new Error('the notice shows ' + await notice.innerText());
+}" > /dev/null
