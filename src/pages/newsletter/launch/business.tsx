@@ -8,13 +8,13 @@ import LaunchNewsletterLayout from 'components/public/newsletter/launch-newslett
 import LaunchNewsletterFormBusiness, { type LaunchNewsletterValues } from 'components/public/newsletter/launch-newsletter-form-business';
 
 const LaunchNewsletterBusinessPage = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [error, setError] = useState<number>();
   const [success, setSuccess] = useState(false);
 
   const onSubmit = async (values: LaunchNewsletterValues) => {
     try {
-      await api.post(paths.newsletter, values);
+      await api.post(paths.newsletter, { ...values, locale });
       setSuccess(true);
     } catch (err) {
       if (!isAxiosError(err) || !err.response) throw err;

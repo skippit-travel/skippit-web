@@ -96,8 +96,9 @@ const Month = ({
   onDateClick,
   handleDateHover,
 }: Props) => {
-  const { t } = useI18n();
+  const { t, formatCurrency } = useI18n();
   const weeks = getWeeks(month);
+  const formatAmount = (amount: number) => formatCurrency(amount, { trailingZeroDisplay: 'stripIfInteger' });
 
   function getCellClass(day: WeekDayDef) {
     if (day.isEmpty) return 'bg-tint/40';
@@ -134,12 +135,12 @@ const Month = ({
                         <span className="mt-auto flex flex-col text-[11px] leading-tight sm:text-sm">
                           {!!availability.discount && (
                             <span className="hidden opacity-70 sm:block">
-                              <span className="line-through">&euro;{availability.amount}</span> −{availability.discount}%
+                              <span className="line-through">{formatAmount(availability.amount)}</span> −{availability.discount}%
                             </span>
                           )}
                           <span className="font-semibold">
                             <span className="sr-only">{t('Month.final')}</span>
-                            &euro;{availability.amountFinal}
+                            {formatAmount(availability.amountFinal)}
                           </span>
                         </span>
                       )}

@@ -44,6 +44,14 @@ export default {
   [Language.TURKISH]: 'Turkish',
   [Language.ITALIAN]: 'Italian',
   [Language.RUSSIAN]: 'Russian',
+
+  MONDAY: 'Monday',
+  TUESDAY: 'Tuesday',
+  WEDNESDAY: 'Wednesday',
+  THURSDAY: 'Thursday',
+  FRIDAY: 'Friday',
+  SATURDAY: 'Saturday',
+  SUNDAY: 'Sunday',
   [SortBy.DEFAULT]: 'Default',
   [SortBy.PRICE_ASC]: 'Price cheap first',
   [SortBy.PRICE_DESC]: 'Price expensive first',
@@ -929,6 +937,7 @@ export default {
   'settings.change.password.old.wrong': 'Your current password is not correct',
   'settings.company.add': 'Add company',
   'settings.company.fallback': 'Company #%{id}',
+  'settings.company.draft': 'Company #%{id} (Draft)',
   'settings.company.registeredName.required': 'Enter the registered name',
   'settings.company.brandName.required': 'Enter the brand name',
   'settings.company.country.required': 'Choose a country',
@@ -1199,6 +1208,9 @@ export default {
   'newsletter.launch.client.form.409': 'You have already registered your interest!',
   'newsletter.launch.client.form.429': 'Too many attempts. Please try again later.',
 
+  'legal.cookies.title': 'Cookie Policy',
+  'legal.privacy.title': 'Privacy Policy',
+  'legal.terms.title': 'Terms & Conditions',
   'legal.cookies.p1':
     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
   'legal.cookies.p2':

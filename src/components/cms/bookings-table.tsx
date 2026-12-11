@@ -1,11 +1,10 @@
 import { useState } from 'react';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
@@ -35,7 +34,7 @@ const NausysStatus = ({ booking: { bookStatus, nausysReservation } }: { booking:
 };
 
 const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props) => {
-  const { t } = useI18n();
+  const { t, formatCurrency, formatDate } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
@@ -83,7 +82,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
       cell: ({ row: { original } }) => (
         <>
           <span className="block whitespace-nowrap">
-            {`${format(parseDateOnly(original.from), 'd MMM')} – ${format(parseDateOnly(original.to), 'd MMM yyyy')}`}
+            {`${formatDate(parseDateOnly(original.from), 'd MMM')} – ${formatDate(parseDateOnly(original.to), 'd MMM yyyy')}`}
           </span>
           <span className="block text-sm text-muted">{t('BusinessBookingTeaser.guests', { smart_count: original.guests ?? 0 })}</span>
         </>

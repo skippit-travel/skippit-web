@@ -3,7 +3,8 @@ import * as Popover from '@radix-ui/react-popover';
 import { DayPicker } from 'react-day-picker';
 import { addYears, startOfToday, subYears } from 'date-fns';
 import { CalendarDays } from 'lucide-react';
-import { format, formatDateOnly, parseDateOnly } from 'utils/date';
+import useI18n from 'i18n/use-i18n';
+import { formatDateOnly, parseDateOnly } from 'utils/date';
 import FieldFrame from 'components/general/inputs/field-frame';
 import { controlClass } from 'components/general/inputs/control-class';
 import { dayPickerClassNames } from 'components/general/inputs/date-range-picker';
@@ -29,6 +30,7 @@ const classNames = {
 };
 
 const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, required, onChange, className }: Props) => {
+  const { formatDate, dateLocale } = useI18n();
   const errorId = useId();
   const [open, setOpen] = useState(false);
   const endMonth = maxDate ?? addYears(startOfToday(), 5);
@@ -43,7 +45,7 @@ const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, requ
             aria-describedby={error ? errorId : undefined}
             className={`${controlClass(Boolean(error))} flex h-12 cursor-pointer items-center justify-between gap-3 text-left`}
           >
-            <span className={selected ? '' : 'text-muted'}>{selected ? format(selected, 'd MMM yyyy') : placeholder}</span>
+            <span className={selected ? '' : 'text-muted'}>{selected ? formatDate(selected, 'd MMM yyyy') : placeholder}</span>
             <CalendarDays className="size-4 shrink-0 text-muted" aria-hidden />
           </button>
         </Popover.Trigger>
@@ -57,6 +59,7 @@ const DatePickerInput = ({ name, label, placeholder, value, maxDate, error, requ
             <DayPicker
               mode="single"
               required
+              locale={dateLocale}
               captionLayout="dropdown"
               weekStartsOn={1}
               selected={selected}

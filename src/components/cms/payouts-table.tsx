@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import type * as Api from 'utils/shapes/api-types';
 import BookingStatus from 'utils/vars/bookings/booking-status';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
 import { primaryButtonClass, secondaryButtonClass, smallButtonClass } from 'components/general/button/button-class';
 
@@ -23,7 +22,7 @@ const FILTERS = {
 type Filter = keyof typeof FILTERS;
 
 const PayoutsTable = ({ payouts, onPay, onUndo }: Props) => {
-  const { t } = useI18n();
+  const { t, formatCurrency, formatDate } = useI18n();
   const [filter, setFilter] = useState<Filter>('due');
   const bank = (payout: Payout) => [payout.bankName, payout.swift].filter(Boolean).join(' · ');
 
@@ -47,7 +46,7 @@ const PayoutsTable = ({ payouts, onPay, onUndo }: Props) => {
         <>
           <span className="block">{original.productName}</span>
           <span className="block text-sm whitespace-nowrap text-muted">
-            {`${format(parseDateOnly(original.from), 'd MMM')} – ${format(parseDateOnly(original.to), 'd MMM yyyy')}`}
+            {`${formatDate(parseDateOnly(original.from), 'd MMM')} – ${formatDate(parseDateOnly(original.to), 'd MMM yyyy')}`}
           </span>
           {original.bookStatus === BookingStatus.CANCELED && (
             <span className="block text-sm text-muted">{t(original.bookStatus)}</span>
@@ -64,7 +63,7 @@ const PayoutsTable = ({ payouts, onPay, onUndo }: Props) => {
       header: t(filter === 'paid' ? 'admin.payouts.paidOn' : 'admin.payouts.dueOn'),
       cell: ({ row: { original } }) => (
         <span className="whitespace-nowrap">
-          {format(original.paidAt ? new Date(original.paidAt) : parseDateOnly(original.dueDate), 'd MMM yyyy')}
+          {formatDate(original.paidAt ? new Date(original.paidAt) : parseDateOnly(original.dueDate), 'd MMM yyyy')}
         </span>
       ),
     }),

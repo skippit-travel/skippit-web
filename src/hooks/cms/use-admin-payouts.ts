@@ -4,7 +4,6 @@ import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import type * as Api from 'utils/shapes/api-types';
 import { HttpResponseCode } from 'utils/vars/commons/http';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { trackLoading } from 'components/general/loading/loading-store';
 import { useNotification } from 'components/general/notification';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
@@ -12,7 +11,7 @@ import showConfirmationModal from 'components/layout/modal/show-confirmation-mod
 const NO_PAYOUTS: Api.AdminPayoutResponse[] = [];
 
 export default function useAdminPayouts() {
-  const { t } = useI18n();
+  const { t, formatCurrency } = useI18n();
   const { notifyError } = useNotification();
   const { data: payouts = NO_PAYOUTS, mutate } = useSWR<Api.AdminPayoutResponse[]>(paths.adminPayouts);
 

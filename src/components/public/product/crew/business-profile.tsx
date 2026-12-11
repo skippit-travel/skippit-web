@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import useI18n from 'i18n/use-i18n';
-import { format } from 'utils/date';
 import Product from 'utils/vars/product';
 import Link from 'next/link';
 import { Paperclip, Pencil } from 'lucide-react';
@@ -49,7 +48,7 @@ const DetailList = ({ title, items }: { title: string; items: { key: string | nu
 };
 
 const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
 
   if (!profile) return null;
@@ -58,7 +57,7 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
   const facts = [
     profile.types?.map(type => t(`BusinessProfile.type.${type}`)).join(', '),
     profile.completedTrips ? t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips }) : t('BusinessProfile.newMember'),
-    t('public.search.tile.member.since', { date: format(new Date(profile.insertedAt), 'MMM yyyy') }),
+    t('public.search.tile.member.since', { date: formatDate(new Date(profile.insertedAt), 'MMM yyyy') }),
   ].filter(Boolean);
 
   return (
@@ -103,7 +102,7 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
 
         <ProductSection>
           <div className="grid gap-8 sm:grid-cols-3">
-            <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id ?? '', label: language.description })) ?? []} />
+            <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id ?? '', label: t(language.code ?? '', { _: language.description ?? '' }) })) ?? []} />
             <DetailList title={t('BusinessProfile.licence-types')} items={profile.licenceTypes?.map(type => ({ key: type, label: t(type) })) ?? []} />
             <DetailList title={t('BusinessProfile.travels')} items={profile.areaGroups?.map(areaGroup => ({ key: areaGroup.id, label: t(areaGroup.code) })) ?? []} />
           </div>

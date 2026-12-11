@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Formik, Form, type FormikErrors } from 'formik';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import TextField from 'components/general/fields/text-field';
 import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
 
@@ -25,12 +25,12 @@ type Props = {
 };
 
 const ChangePassword = ({ lastChanged, refused, onSubmit, setRefused }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const [editing, setEditing] = useState(false);
   return (
     <SettingsRow
       label={t('settings.change.password')}
-      value={lastChanged ? t('settings.change.password.last', { date: format(parseDateOnly(lastChanged), 'd MMM yyyy') }) : '••••••••'}
+      value={lastChanged ? t('settings.change.password.last', { date: formatDate(parseDateOnly(lastChanged), 'd MMM yyyy') }) : '••••••••'}
       editing={editing}
       onEdit={() => setEditing(true)}
     >

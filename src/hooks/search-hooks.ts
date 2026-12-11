@@ -33,13 +33,13 @@ export function useSearchFilters() {
 }
 
 export function useSearchOptions(): SearchOptions {
-  const { t } = useI18n();
-  const { data: locations = [] } = useSWR<Api.LocationTeaserResponse[]>(paths.commonsLocations);
+  const { t, locale } = useI18n();
+  const { data: locations = [] } = useSWR<Api.LocationTeaserResponse[]>([paths.commonsLocations, { locale }]);
   const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
 
   return {
     locations: locations.map(location => ({ label: location.name, value: location.code ?? '' })),
-    languages: languages.map(language => ({ label: language.description ?? '', value: language.code })),
+    languages: languages.map(language => ({ label: t(language.code, { _: language.description ?? '' }), value: language.code })),
     sortBy: Object.values(SortBy).map(sortBy => ({
       label: t(sortBy),
       value: sortBy,

@@ -16,6 +16,7 @@ import {
   Interval,
   DateArg,
 } from 'date-fns';
+import type { FormatDate } from 'i18n/use-i18n';
 
 export {
   format,
@@ -100,13 +101,13 @@ export function getMaxAllowedBirth() {
 }
 
 // prettier-ignore
-export function formatBookDates(from: string, to: string) {
+export function formatBookDates(from: string, to: string, formatDate: FormatDate) {
   const dateFrom = parseDateOnly(from);
   const dateTo = parseDateOnly(to);
   const fromFormatted = isSameMonth(dateFrom, dateTo)
-    ? format(dateFrom, 'dd')
-    : format(dateFrom, 'dd MMM');
-  const toFormatted = format(dateTo, 'dd MMM, yyyy');
+    ? formatDate(dateFrom, 'dd')
+    : formatDate(dateFrom, 'dd MMM');
+  const toFormatted = formatDate(dateTo, 'dd MMM, yyyy');
   return `${fromFormatted} - ${toFormatted}`;
 }
 

@@ -20,13 +20,13 @@ import type * as Api from 'utils/shapes/api-types';
 type CommonLocation = Api.LocationTeaserResponse;
 
 const SkipperPage = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
   const { from, to, guests, departure } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-  const { data: commonLocations = [] } = useSWR<CommonLocation[]>(paths.commonsLocations);
+  const { data: commonLocations = [] } = useSWR<CommonLocation[]>([paths.commonsLocations, { locale }]);
   const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null, { keepPreviousData: true });
   const { data: reviews = [] } = useSWR<Api.ReviewResponse[]>(typeof id === 'string' ? [paths.reviews, { crew: id }] : null);
   const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));

@@ -17,6 +17,7 @@
 # expects: a malformed skipper or yacht id shows the Not Found image (http.ts: isMissing) -> Open malformed ids
 # expects: the browser takes over the server's HTML without rendering it again (server-render.ts: serverRender) -> Open in a browser
 # expects: the sitemap lists the public pages and every active skipper and yacht, and no draft (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
+# expects: the sitemap lists every page in English and in Greek, and ties the two together for search engines (sitemap.xml.tsx: localizedUrls) -> Read sitemap
 # expects: a skipper or yacht that stops being active leaves the sitemap (sitemap.xml.tsx: getServerSideProps) -> Read sitemap
 # expects: robots.txt allows every page and names the sitemap (robots.txt.tsx: getServerSideProps) -> Read sitemap
 # expects: with the backend down, home and search answer 200 with their own content, and product pages 503 (server-render.ts: serverRender) -> Backend down or slow
@@ -163,13 +164,17 @@ Allow: /
 Sitemap: $WEB/sitemap.xml"
 sitemap() { curl -fsS "$WEB/sitemap.xml" > "$EVIDENCE/$1.xml" && python3 -c 'import sys, xml.etree.ElementTree as x; [print(e.text) for e in x.parse(sys.argv[1]).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]' "$EVIDENCE/$1.xml" > "$EVIDENCE/$1.txt"; }
 sitemap sitemap
-for path in / /search /search/yachts /legal/terms /legal/privacy /legal/cookies "/profiles/$id" "/yachts/$yacht_id"; do
+for path in / /search /search/yachts /legal/terms /legal/privacy /legal/cookies "/profiles/$id" "/yachts/$yacht_id" /el /el/search /el/search/yachts /el/legal/terms /el/legal/privacy /el/legal/cookies "/el/profiles/$id" "/el/yachts/$yacht_id"; do
   grep -qxF "$WEB$path" "$EVIDENCE/sitemap.txt" || { echo "the sitemap leaves out $path" >&2; exit 1; }
 done
 test "$(grep -cxF "$WEB/profiles/$draft_id" "$EVIDENCE/sitemap.txt")" = 0
+alternates="<xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"$WEB/profiles/$id\"/><xhtml:link rel=\"alternate\" hreflang=\"el\" href=\"$WEB/el/profiles/$id\"/><xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"$WEB/profiles/$id\"/>"
+for path in "/profiles/$id" "/el/profiles/$id"; do
+  grep -qxF "<url><loc>$WEB$path</loc>$alternates</url>" "$EVIDENCE/sitemap.xml"
+done
 db.sh "update skp_product set status = 'HIDDEN' where id in ($id, $yacht_id)" > /dev/null
 sitemap sitemap-hidden
-for path in "/profiles/$id" "/yachts/$yacht_id"; do
+for path in "/profiles/$id" "/yachts/$yacht_id" "/el/profiles/$id" "/el/yachts/$yacht_id"; do
   test "$(grep -cxF "$WEB$path" "$EVIDENCE/sitemap-hidden.txt")" = 0
 done
 db.sh "update skp_product set status = 'ACTIVE' where id in ($id, $yacht_id)" > /dev/null

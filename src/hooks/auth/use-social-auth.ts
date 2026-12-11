@@ -1,5 +1,7 @@
 import { useRouter } from 'next/router';
 import Role from 'auth/role';
+import useI18n from 'i18n/use-i18n';
+import saveLanguage from 'actions/save-language';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
@@ -12,10 +14,12 @@ type Options = { context?: SocialContext; roles?: string[]; onCreated?: () => vo
 
 export default function useSocialAuth({ context = 'login', roles = [Role.USER], onCreated }: Options) {
   const router = useRouter();
+  const { locale } = useI18n();
 
   function facebookSuccess(token: string) {
     return facebookLogin({ roles, fbAccessToken: token }, context)
       .then(res => {
+        saveLanguage(locale);
         if (res.status !== HttpResponseCode.CREATED) {
           router.push(getRedirect(router.query, ROUTES.HOME));
         } else if (onCreated) {
@@ -30,7 +34,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER], 
     return api.post<{ token: string; tokenSecret: string; authUrl: string }>(paths.authTwitterUrl, null, { params: { context } })
       .then(res => {
         const { token, tokenSecret, authUrl } = res.data;
-        startAttempt('twitter', context, { roles, returnPath: router.query.redirect, token, tokenSecret });
+        startAttempt('twitter', context, { roles, locale, returnPath: router.query.redirect, token, tokenSecret });
         window.location.href = authUrl;
       });
   }
@@ -39,7 +43,7 @@ export default function useSocialAuth({ context = 'login', roles = [Role.USER], 
     const state = createState();
     return api.post<string>(paths.authGoogleUrl, null, { params: { context, state } })
       .then(res => {
-        startAttempt('google', context, { roles, returnPath: router.query.redirect, state });
+        startAttempt('google', context, { roles, locale, returnPath: router.query.redirect, state });
         window.location.href = res.data;
       });
   }

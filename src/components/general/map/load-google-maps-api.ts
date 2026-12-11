@@ -8,7 +8,7 @@ let googleTimer: ReturnType<typeof setTimeout> | undefined;
 let googlePromise: Promise<typeof google> | undefined;
 
 function load(apiKey: string) {
-  const params = new URLSearchParams({ key: apiKey, callback: 'googleMapAPICallback', loading: 'async' });
+  const params = new URLSearchParams({ key: apiKey, callback: 'googleMapAPICallback', loading: 'async', language: document.documentElement.lang });
   const script = document.createElement('script');
   script.type = 'text/javascript';
   script.src = `https://maps.googleapis.com/maps/api/js?${params}`;

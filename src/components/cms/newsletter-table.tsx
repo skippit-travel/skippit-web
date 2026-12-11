@@ -1,12 +1,10 @@
 import useI18n from 'i18n/use-i18n';
-import { format } from 'utils/date';
 import NewsletterDef from 'utils/shapes/general/newsletter-def';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
 
-const formatTime = (time: string) => format(new Date(time), 'dd MMM yyyy, HH:mm');
-
 const NewsletterTable = ({ data }: { data: NewsletterDef[] }) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
+  const formatTime = (time: string) => formatDate(new Date(time), 'dd MMM yyyy, HH:mm');
   const column = createColumns<NewsletterDef>();
   const columns = column.columns([
     column.accessor('id', { header: t('admin.field.id') }),

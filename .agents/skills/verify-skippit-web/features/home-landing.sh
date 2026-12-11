@@ -11,7 +11,7 @@
 mock_locations() {
   echo "async page => {
     const origin = await page.evaluate(() => location.origin);
-    await page.route('**/api/commons/locations', route => route.fulfill({
+    await page.route('**/api/commons/locations?*', route => route.fulfill({
       json: $1,
       headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
     }));

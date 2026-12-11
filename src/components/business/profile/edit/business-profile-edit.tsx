@@ -1,7 +1,7 @@
 import { FormEvent, ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import PhoneDef from 'utils/shapes/general/phone-def';
-import { format, getMaxAllowedBirth, parseDateOnly } from 'utils/date';
+import { getMaxAllowedBirth, parseDateOnly } from 'utils/date';
 import { UploadType } from 'utils/vars/commons/file-vars';
 import type useUpload from 'hooks/file/use-upload';
 import type { CrewListingView } from 'utils/transform/transform-crew-listing';
@@ -61,7 +61,7 @@ const BusinessProfileEdit = ({
   onPhoneSubmit,
   onBirthSubmit,
 }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
   const [languages, setLanguages] = useState<OptionValue[]>(profile.languages.map(language => language.value));
@@ -174,7 +174,7 @@ const BusinessProfileEdit = ({
       </SettingsRow>
       <SettingsRow
         label={t('business.listing.profile.edit.birth')}
-        value={birthdate ? format(parseDateOnly(birthdate), 'd MMM yyyy') : ''}
+        value={birthdate ? formatDate(parseDateOnly(birthdate), 'd MMM yyyy') : ''}
         editing={editing === 'birth'}
         onEdit={() => setEditing('birth')}
       >

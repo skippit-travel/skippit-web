@@ -1,6 +1,6 @@
 import useI18n from 'i18n/use-i18n';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { format, addMonths } from 'utils/date';
+import { addMonths } from 'utils/date';
 import Month from 'components/general/availability/calendar/month';
 import CostModal from 'components/general/availability/calendar/cost-modal';
 import useAvailabilityCalendar from 'hooks/availability/use-availability-calendar';
@@ -21,7 +21,7 @@ const navButtonClass =
   'flex size-10 cursor-pointer items-center justify-center rounded-full border border-line bg-white text-ink hover:bg-tint';
 
 const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   const {
     hoverRef,
     currentMonth,
@@ -53,7 +53,7 @@ const AvailabilityCalendar = ({ data, onSubmit, onClear }: Props) => {
           <button type="button" aria-label={t('AvailabilityCalendar.next')} onClick={() => setCurrentMonth(state => addMonths(state, 1))} className={navButtonClass}>
             <ChevronRight className="size-4" aria-hidden />
           </button>
-          <h2 className="m-0 ml-2 min-w-40 font-display text-xl font-semibold tracking-tight text-ink">{format(currentMonth, 'MMMM yyyy')}</h2>
+          <h2 className="m-0 ml-2 min-w-40 font-display text-xl font-semibold tracking-tight text-ink">{formatDate(currentMonth, 'LLLL yyyy')}</h2>
           <button
             type="button"
             onClick={() => setCurrentMonth(new Date())}

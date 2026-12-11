@@ -1,5 +1,5 @@
 # Review skipper listings as an admin: change a listing's status from the table, read its details, approve or reject it, and open its photos.
-# touches: src/components/cms/listings/admin-skipper-listing.tsx src/components/cms/listings/photo-strip.tsx src/components/cms/listings/qualification-item.tsx src/components/cms/listings/reject-listing-modal.tsx src/components/cms/listings/skippers-table.tsx src/components/general/fact-list.tsx src/pages/admin/listings/skippers/[id].tsx src/pages/admin/listings/skippers/index.tsx
+# touches: src/components/cms/listings/admin-skipper-listing.tsx src/components/cms/listings/photo-strip.tsx src/components/cms/listings/qualification-item.tsx src/components/cms/listings/reject-listing-modal.tsx src/components/cms/listings/skippers-table.tsx src/components/general/fact-list.tsx src/hooks/settings/use-countries.ts src/pages/admin/listings/skippers/[id].tsx src/pages/admin/listings/skippers/index.tsx
 # covers: /admin/listings/skippers, /admin/listings/skippers/[id]
 # expects: the table lists a listing with its id, name link, email, types and status (skippers/index.tsx: AdminListingsSkippersPage, skippers-table.tsx: SkippersTable) -> List skipper
 # expects: each row offers the buttons Set Active, Set Draft and Set Pending except its current status (skippers-table.tsx: SkippersTable) -> List skipper
@@ -10,6 +10,7 @@
 # expects: the review page shows the profile bio (admin-skipper-listing.tsx: AdminSkipperListing) -> Read details
 # expects: the review page shows the licence types and the qualifications (admin-skipper-listing.tsx: AdminSkipperListing, qualification-item.tsx: QualificationItem) -> Read details
 # expects: the review page shows the company details (admin-skipper-listing.tsx: AdminSkipperListing) -> Read details
+# expects: on the Greek site the review page names the company's country in Greek (admin-skipper-listing.tsx: countryName, use-countries.ts: countryName) -> Read details in Greek
 # expects: a detail the listing lacks is left out of the list (fact-list.tsx: FactList) -> Read details
 # expects: Approve asks for confirmation that says Approve this skipper? (admin-skipper-listing.tsx: approve) -> Cancel approve
 # expects: cancelling the approval keeps the status (admin-skipper-listing.tsx: approve) -> Cancel approve
@@ -128,6 +129,16 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/skipper-detail.png" > /dev/null
 jq -e '.company.state == null and .company.website == null and .company.address2 == null' "$EVIDENCE/listing-before.json" > /dev/null
+
+step "Read details in Greek" "Open the same review page on the Greek site; the company's country is Ελλάδα. Then go back to the English page."
+pw.sh run-code "async page => {
+  const url = page.url();
+  await page.goto('$WEB/el/admin/listings/skippers/$id');
+  await page.locator('dt', { hasText: /^Χώρα$/ }).locator('xpath=following-sibling::dd[1]').filter({ hasText: /^Ελλάδα$/ }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/skipper-detail-greek.png', fullPage: true });
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Approve' }).waitFor();
+}" > /dev/null
 
 step "Cancel approve" "Choose Approve; a confirmation says Approve this skipper?. Choose Cancel; the page still shows the status PENDING and the backend status is PENDING."
 pw.sh run-code "async page => {

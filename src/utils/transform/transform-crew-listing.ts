@@ -29,10 +29,10 @@ export function transformQualification(data: SkipperQualificationDef) {
   };
 }
 
-export function transformCrewListingCompanies(companies: Api.CompanyDetailsResponse[]) {
+export function transformCrewListingCompanies(companies: Api.CompanyDetailsResponse[], t: Translate) {
   return companies.map(company => ({
     ...company,
-    label: company.registeredName ?? `Company #${company.id} (Draft)`,
+    label: company.registeredName ?? t('settings.company.draft', { id: company.id }),
     value: company.id,
   }));
 }
@@ -86,7 +86,7 @@ export function transformCrewListingView(data: ApiCrewListing, t: Translate) {
     ...transformCrewListingCommon(data),
     qualifications: data.qualifications ?? [],
     tags: data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) })) ?? [],
-    languages: data.languages?.map(lang => ({ value: lang.id, label: t(lang.description ?? lang.code) })) ?? [],
+    languages: data.languages?.map(lang => ({ value: lang.id, label: t(lang.code, { _: lang.description ?? lang.code }) })) ?? [],
     regions: data.regions?.map(region => ({ value: region.id, label: region.name })) ?? [],
     areaGroups: data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [],
   };

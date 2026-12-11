@@ -18,7 +18,7 @@ type Props = {
 };
 
 const ConversationTeaser = ({ id, participant, lastMessage, booking, isUnread, isSelected = false, sentinel }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
   return (
     <li ref={sentinel}>
       <Link
@@ -40,7 +40,7 @@ const ConversationTeaser = ({ id, participant, lastMessage, booking, isUnread, i
               </span>
             )}
           </span>
-          <span className="mt-0.5 text-xs text-muted">{formatBookDates(booking.from, booking.to)}</span>
+          <span className="mt-0.5 text-xs text-muted">{formatBookDates(booking.from, booking.to, formatDate)}</span>
         </span>
       </Link>
     </li>

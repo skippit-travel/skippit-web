@@ -8,12 +8,11 @@ import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingStatus from 'utils/vars/bookings/booking-status';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import LayoutDefault from 'components/layout/layout-default';
 import NotFoundComponent from 'components/general/not-found-component';
 
 const PaymentSuccessPage = () => {
-  const { t } = useI18n();
+  const { t, formatCurrency } = useI18n();
   const { bookingId } = useRouter().query;
   const { data: booking, error, isLoading } = useSWR<BookingDef>(typeof bookingId === 'string' ? paths.booking(bookingId) : null);
 

@@ -36,14 +36,14 @@ type Listing = { values: ApiCrewListing; errors?: NestedRecord };
 type SetFieldValue = (field: string, value: unknown) => unknown;
 
 export default function useCrewListing(id: number | undefined) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const [submitErrors, setErrors] = useState<NestedRecord>();
-  const { data: commonsData } = useSWR<ApiCommons>(paths.commons);
+  const { data: commonsData } = useSWR<ApiCommons>([paths.commons, { locale }]);
   const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies, { revalidateOnFocus: true });
   const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
-  const companies = companiesData ? transformCrewListingCompanies(companiesData) : [];
+  const companies = companiesData ? transformCrewListingCompanies(companiesData, t) : [];
   const crew = listing?.values ? transformCrewListing(listing.values) : CrewInitialValues;
   const errors = submitErrors ?? (listing?.errors ? transformErrors(listing.errors, 'crew') : undefined);
   const { onUpload, onDelete } = useUpload();

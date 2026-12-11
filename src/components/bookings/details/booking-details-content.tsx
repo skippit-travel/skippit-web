@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
-import { format, parseDateOnly } from 'utils/date';
+import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
@@ -21,8 +21,8 @@ type Props = {
 };
 
 const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
-  const { t } = useI18n();
-  const formatDay = (date: Date) => format(date, 'EEE, d MMM yyyy');
+  const { t, formatDate } = useI18n();
+  const formatDay = (date: Date) => formatDate(date, 'EEE, d MMM yyyy');
   const messageHref = `${counterpart.isClient ? ROUTES.BUSINESS_MESSAGES : ROUTES.MESSAGES}/${booking.conversation?.id}`;
   return (
     <ProductMain>

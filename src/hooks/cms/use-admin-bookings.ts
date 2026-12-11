@@ -6,7 +6,6 @@ import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
-import { formatCurrency } from 'utils/helpers/locale-helpers';
 import { trackLoading } from 'components/general/loading/loading-store';
 import { useNotification } from 'components/general/notification';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
@@ -21,7 +20,7 @@ function paymentOf(booking: AdminBookingDef) {
 }
 
 export default function useAdminBookings() {
-  const { t } = useI18n();
+  const { t, formatCurrency } = useI18n();
   const { notifyError } = useNotification();
   const { data: bookings = NO_BOOKINGS, mutate } = useSWR<AdminBookingDef[]>(paths.adminBookings);
 

@@ -15,12 +15,12 @@ import useCheckAvailability from 'hooks/book/use-check-availability';
 import NotFoundComponent from 'components/general/not-found-component';
 
 const BoatPage = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const { from, to, guests } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-  const { data, error } = useSWR<YachtDef, AxiosError>(typeof id === 'string' ? paths.productYacht(id) : null, { keepPreviousData: true });
+  const { data, error } = useSWR<YachtDef, AxiosError>(typeof id === 'string' ? [paths.productYacht(id), { locale }] : null, { keepPreviousData: true });
 
   const onBook = () => {
     router.push({
@@ -37,7 +37,7 @@ const BoatPage = () => {
       ) : (
         data && (
           <Yacht
-            data={transformYacht(data)}
+            data={transformYacht(data, t)}
             from={from}
             to={to}
             guests={guests}
@@ -51,6 +51,6 @@ const BoatPage = () => {
   );
 };
 
-BoatPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productYacht(String(id)) }], { required: true });
+BoatPage.getInitialProps = serverRender(({ id }, locale) => [{ key: [paths.productYacht(String(id)), { locale }] }], { required: true });
 
 export default BoatPage;

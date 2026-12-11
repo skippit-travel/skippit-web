@@ -1,4 +1,6 @@
+import Router from 'next/router';
 import { createRoot } from 'react-dom/client';
+import { I18nProvider, getI18n } from 'i18n/use-i18n';
 import ConfirmModal from 'components/layout/modal/confirm-modal';
 
 const RESOLVE_RESPONSE = { ok: true, status: 'confirmed' } as const;
@@ -18,11 +20,13 @@ function showConfirmationModal({ message }: { message: string }) {
     };
 
     root.render(
-      <ConfirmModal
-        message={message}
-        onConfirm={() => handleClose(true)}
-        onCancel={() => handleClose(false)}
-      />
+      <I18nProvider value={getI18n(Router.locale)}>
+        <ConfirmModal
+          message={message}
+          onConfirm={() => handleClose(true)}
+          onCancel={() => handleClose(false)}
+        />
+      </I18nProvider>
     );
   });
 }

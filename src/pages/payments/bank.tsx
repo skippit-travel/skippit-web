@@ -27,7 +27,7 @@ const BankPage = () => {
 };
 
 const BankForm = () => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const router = useRouter();
   const { bookingId, skipperBookingId, yachtBookingId } = router.query;
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
@@ -71,7 +71,7 @@ const BankForm = () => {
       {tokenError && <Alert tone="error">{t('BankPage.unavailable')}</Alert>}
       {clientToken && (
         <>
-          <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } } }} onInstance={inst => setInstance(inst)} />
+          <DropIn options={{ authorization: clientToken, card: { cardholderName: { required: true } }, ...(locale === 'el' && { locale: 'el_GR' }) }} onInstance={inst => setInstance(inst)} />
           {failure && <Alert tone="error">{t(`BankPage.${failure}`)}</Alert>}
           <button
             type="button"

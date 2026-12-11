@@ -1,5 +1,5 @@
 # Choose or start a company on the company step of a skipper listing, for owners with no, one or several companies.
-# touches: src/components/business/profile/crew-listing-company-details.tsx src/components/business/profile/crew-listing-company-preview.tsx
+# touches: src/components/business/profile/crew-listing-company-details.tsx src/components/business/profile/crew-listing-company-preview.tsx src/hooks/settings/use-countries.ts
 # expects: the company step shows nothing until the listing has loaded (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Loading holds back the step
 # expects: the company select lists every company of the owner (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Draft company opens in the form
 # expects: a draft company on the listing opens in the form with no divider and no Add new company button (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Draft company opens in the form
@@ -10,6 +10,7 @@
 # expects: an owner with no company gets the form at once, with no select and no Add new company button (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> No company yet
 # expects: an owner with one draft company gets its form and no select (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Single draft company
 # expects: an owner with one approved company and none on the listing gets the select on its prompt above an empty form, with no divider and no Add new company button (crew-listing-company-details.tsx: CrewListingCompanyDetails) -> Single approved company
+# expects: on the Greek site the approved company's details name its country in Greek (crew-listing-company-preview.tsx: countryName, use-countries.ts: countryName) -> Company details in Greek
 
 stamp=${EPOCHSECONDS: -5}
 pa=verify-wizard-company-a-$stamp
@@ -151,3 +152,12 @@ pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Company details', level: 2, exact: true }).waitFor();
   await page.getByRole('textbox', { name: 'Registered name' }).waitFor({ state: 'detached' });
 }" > /dev/null
+
+step "Company details in Greek" "Open the same step on the Greek site and choose the approved company; its details show the country as Ελλάδα."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/el/listing/crew/$did/company');
+  const select = page.getByRole('combobox').filter({ has: page.locator('option', { hasText: '$pd Sailing Ltd' }) });
+  await select.selectOption({ label: '$pd Sailing Ltd' });
+  await page.locator('dt', { hasText: /^Χώρα$/ }).locator('xpath=following-sibling::dd[1]').filter({ hasText: /^Ελλάδα$/ }).waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/company-preview-greek.png" > /dev/null
