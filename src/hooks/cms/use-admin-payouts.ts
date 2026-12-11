@@ -21,8 +21,9 @@ export default function useAdminPayouts() {
     const confirmed = await showConfirmationModal({ message }).then(() => true, () => false);
     if (!confirmed) return;
     try {
-      const body: Api.PayoutDto = action === 'pay' ? { paid: true, amount, iban } : { paid: false };
-      await trackLoading(api.put(paths.adminPayout(bookingId), body));
+      const path = paths.adminPayout(bookingId);
+      const body: Api.PayoutDto = { amount, iban };
+      await trackLoading(action === 'pay' ? api.put(path, body) : api.del(path));
     } catch (error) {
       const isConflict = isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT;
       notifyError(`admin.payouts.${action}.${isConflict ? 'conflict' : 'failed'}`);

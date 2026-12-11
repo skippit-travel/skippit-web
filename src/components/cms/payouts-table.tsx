@@ -110,6 +110,7 @@ const PayoutsTable = ({ payouts, onPay, onUndo }: Props) => {
     <DataTable
       rows={payouts.filter(FILTERS[filter])}
       columns={columns}
+      sortBy="date"
       toolbar={(
         <>
           {filterButton('due')}

@@ -43,10 +43,11 @@ const pageButtonClass = `${iconButtonClass} text-ink hover:bg-tint disabled:curs
 type Props<R extends RowData> = {
   rows: R[];
   columns: Columns<R>;
+  sortBy?: string;
   toolbar?: ReactNode;
 };
 
-const DataTable = <R extends RowData>({ rows, columns, toolbar }: Props<R>) => {
+const DataTable = <R extends RowData>({ rows, columns, sortBy = 'id', toolbar }: Props<R>) => {
   const { t } = useI18n();
   const table = useTable({
     features,
@@ -54,7 +55,7 @@ const DataTable = <R extends RowData>({ rows, columns, toolbar }: Props<R>) => {
     data: rows,
     globalFilterFn: 'includesString',
     initialState: {
-      sorting: [{ id: 'id', desc: false }],
+      sorting: [{ id: sortBy, desc: false }],
       pagination: { pageIndex: 0, pageSize: PAGE_SIZE },
     },
   });

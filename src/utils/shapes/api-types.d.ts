@@ -1264,7 +1264,26 @@ export interface paths {
             };
         };
         post?: never;
-        delete?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    bookingId: number;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -6163,9 +6182,8 @@ export interface components {
         PaymentStatus: "PAYMENT_PENDING" | "PAYMENT_CONFIRMED";
         PayoutDto: {
             /** Format: int32 */
-            amount?: number;
+            amount: number;
             iban?: string;
-            paid: boolean;
         };
         PayoutOptionDto: {
             bankName: string;

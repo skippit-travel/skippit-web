@@ -1,7 +1,7 @@
 # See as an admin what each owner is owed and to which bank account, and mark a payout as paid after the bank transfer or undo that.
-# touches: src/pages/admin/payouts.tsx src/components/cms/payouts-table.tsx src/hooks/cms/use-admin-payouts.ts src/components/layout/cms/aside-cms.tsx
+# touches: src/pages/admin/payouts.tsx src/components/cms/payouts-table.tsx src/components/cms/table/data-table.tsx src/hooks/cms/use-admin-payouts.ts src/components/layout/cms/aside-cms.tsx
 # covers: /admin/payouts
-# expects: the admin menu's Payouts link opens the payouts that are due, each with its owner, trip, amount, due day and bank account, and the button Mark as paid, all in view on a 1280px wide screen (payouts.tsx: AdminPayoutsPage; payouts-table.tsx: PayoutsTable; aside-cms.tsx: AsideCms) -> Open payouts
+# expects: the admin menu's Payouts link opens the payouts that are due, the longest overdue first, each with its owner, trip, amount, due day and bank account, and the button Mark as paid, all in view on a 1280px wide screen (payouts.tsx: AdminPayoutsPage; payouts-table.tsx: PayoutsTable; data-table.tsx: DataTable; aside-cms.tsx: AsideCms) -> Open payouts
 # expects: a canceled trip that still owes its owner money says Cancelled (payouts-table.tsx: PayoutsTable) -> Open payouts
 # expects: Upcoming lists the payouts of trips that have not ended, without buttons (payouts-table.tsx: PayoutsTable) -> Upcoming
 # expects: an owner without a bank account shows as No bank account (payouts-table.tsx: PayoutsTable) -> No bank account
@@ -55,7 +55,7 @@ on_page() {
   }"
 }
 
-step "Open payouts" "From the admin menu open Payouts; it lists the two payouts that are due, with every detail in view and the button Mark as paid."
+step "Open payouts" "From the admin menu open Payouts; it lists the two payouts that are due, the longest overdue first although its booking is newer, with every detail in view and the button Mark as paid."
 today=$(TZ=Europe/Athens date +%F)
 account.sh create "$admin" admin Verify Admin > /dev/null
 api.sh --as "$admin" PUT /api/admin/settings "$(api.sh --as "$admin" GET /api/admin/settings | jq -c '. + {payoutDelayDays: 1}')" > /dev/null
@@ -74,12 +74,12 @@ on_page "
   await rowById(page, $half).waitFor();
   const table = await page.locator('table').evaluate(el => ({ needs: el.scrollWidth, has: el.parentElement.clientWidth }));
   if (table.needs > table.has) throw new Error('the table is cut off: it needs ' + table.needs + 'px and has ' + table.has);
-  return { due: await texts(rowById(page, $due)), half: await texts(rowById(page, $half)), count: await page.locator('tbody tr').count() };
+  return { due: await texts(rowById(page, $due)), half: await texts(rowById(page, $half)), ids: await page.locator('tbody tr td:first-child').allInnerTexts() };
 " > "$EVIDENCE/due.json"
 pw.sh screenshot --filename="$EVIDENCE/due.png" > /dev/null
-jq -e --arg id "$due" --arg owner "$prefix-owner@example.com" --arg to "$(shown_day "$(day -1)")" --arg date "$(shown_day "$today")" --arg iban "$iban" '
+jq -e --arg id "$due" --arg half "$half" --arg owner "$prefix-owner@example.com" --arg to "$(shown_day "$(day -1)")" --arg date "$(shown_day "$today")" --arg iban "$iban" '
   def lines: split("\n") | map(select(. != ""));
-  .count == 2 and .due[0] == $id and (.due[1] | lines)[1] == $owner and ((.due[2] | lines)[1] | endswith($to)) and (.due[2] | contains("Cancelled") | not)
+  .ids == [$half, $id] and .due[0] == $id and (.due[1] | lines)[1] == $owner and ((.due[2] | lines)[1] | endswith($to)) and (.due[2] | contains("Cancelled") | not)
   and .due[3] == "€150.00" and .due[4] == $date and (.due[5] | lines) == ["Verify Holder", $iban, "Verify Bank · VRFYGRAA"] and .due[6] == "Mark as paid"
   and .half[3] == "€75.00" and (.half[2] | lines)[2] == "Cancelled"' "$EVIDENCE/due.json" > /dev/null
 
@@ -140,7 +140,7 @@ on_page "$failing
   await page.unroute(pattern);
   await rowById(page, $due).getByRole('button', { name: 'Mark as paid' }).waitFor();
 " > /dev/null
-api.sh --as "$admin" PUT "/api/admin/payouts/$half" "{\"paid\":true,\"amount\":7500,\"iban\":\"$iban\"}" > /dev/null
+api.sh --as "$admin" PUT "/api/admin/payouts/$half" "{\"amount\":7500,\"iban\":\"$iban\"}" > /dev/null
 on_page "
   await page.reload();
   await search(page, '$prefix');
@@ -176,7 +176,7 @@ on_page "
   await press($due, 'Mark as paid');
   await page.getByRole('dialog').waitFor();
 " > /dev/null
-api.sh --as "$admin" PUT "/api/admin/payouts/$due" "{\"paid\":true,\"amount\":15000,\"iban\":\"$new_iban\"}" > /dev/null
+api.sh --as "$admin" PUT "/api/admin/payouts/$due" "{\"amount\":15000,\"iban\":\"$new_iban\"}" > /dev/null
 on_page "
   await confirmDialog(page, 'Confirm');
   await page.getByRole('alert').filter({ hasText: 'The payout was not marked as paid: it changed since you opened this page.' }).waitFor();
