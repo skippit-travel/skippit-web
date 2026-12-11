@@ -18,7 +18,7 @@ pw.sh run-code "async page => {
   for (const title of titles) await page.getByText(title, { exact: true }).waitFor();
   await page.getByText('please contact us at support@skippitravel.com.').waitFor();
   const title = await page.title();
-  if (title !== 'Privacy Policy') throw new Error('document title is ' + title);
+  if (title !== 'Privacy Policy | Skippit') throw new Error('document title is ' + title);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/privacy.png" > /dev/null
 
@@ -31,7 +31,7 @@ pw.sh run-code "async page => {
   for (const title of titles) await page.getByText(title, { exact: true }).waitFor();
   await page.getByText('These terms and conditions are governed by the laws of Greece.', { exact: true }).waitFor();
   const title = await page.title();
-  if (title !== 'Terms & Conditions') throw new Error('document title is ' + title);
+  if (title !== 'Terms & Conditions | Skippit') throw new Error('document title is ' + title);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/terms.png" > /dev/null
 
@@ -45,6 +45,6 @@ pw.sh run-code "async page => {
   if (!paragraphs[0].startsWith('Lorem Ipsum is simply dummy text')) throw new Error('first paragraph: ' + paragraphs[0].slice(0, 60));
   if (!paragraphs[1].startsWith('Contrary to popular belief')) throw new Error('second paragraph: ' + paragraphs[1].slice(0, 60));
   const title = await page.title();
-  if (title !== 'Cookie Policy') throw new Error('document title is ' + title);
+  if (title !== 'Cookie Policy | Skippit') throw new Error('document title is ' + title);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/cookies.png" > /dev/null

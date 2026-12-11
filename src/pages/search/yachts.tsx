@@ -8,7 +8,7 @@ import SearchLayout from 'components/public/search/search-layout';
 import ResultTile from 'components/public/search/result-tile';
 import { paths } from 'actions/paths';
 import { transformYachtTeaser } from 'utils/transform/transform-yacht';
-import useSearchResults from 'hooks/search/use-search-results';
+import useSearchResults, { serverRenderSearch } from 'hooks/search/use-search-results';
 
 const SearchYachtsPage = () => {
   const { t } = useI18n();
@@ -38,5 +38,7 @@ const SearchYachtsPage = () => {
     </SearchLayout>
   );
 };
+
+SearchYachtsPage.getInitialProps = serverRenderSearch(paths.searchYachts);
 
 export default SearchYachtsPage;

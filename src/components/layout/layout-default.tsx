@@ -6,6 +6,7 @@ import Footer from 'components/layout/footer/footer';
 
 type Props = {
   title?: string;
+  description?: string;
   isBusinessView?: boolean;
   hideFooter?: boolean;
   fullWidth?: boolean;
@@ -17,6 +18,7 @@ type Props = {
 
 const LayoutDefault = ({
   title = 'Skippit',
+  description,
   isBusinessView = false,
   hideFooter = false,
   fullWidth = false,
@@ -31,6 +33,7 @@ const LayoutDefault = ({
     <div className={`flex flex-col bg-white font-sans text-body ${fullHeight ? 'h-screen' : 'min-h-screen'} ${className}`}>
       <Head>
         <title>{title}</title>
+        {description && <meta name="description" content={description} />}
       </Head>
       <Header isAuthenticated={isAuthenticated} authorities={authorities} isBusinessView={isBusinessView} tinted={tintedHeader} />
       <main className={`flex w-full flex-1 flex-col ${fullHeight ? 'min-h-0 overflow-hidden' : ''} ${width}`}>{children}</main>

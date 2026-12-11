@@ -4,10 +4,12 @@ import { trackLoading } from 'components/general/loading/loading-store';
 
 const showLoadingUntilFirstData: Middleware = useSWRNext => (key, fetch, config) => {
   const { cache } = useSWRConfig();
+  const isServerRendered = Object.keys(config.fallback ?? {}).length > 0;
   const tracked: typeof fetch =
     fetch &&
     ((...args) => {
       const result = Promise.resolve(fetch(...args));
+      if (isServerRendered) return result;
       return cache.get(unstable_serialize(key))?.data === undefined ? trackLoading(result) : result;
     });
   return useSWRNext(key, tracked, config);

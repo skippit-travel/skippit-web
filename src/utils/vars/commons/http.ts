@@ -7,3 +7,5 @@ export enum HttpResponseCode {
   NOT_ACCEPTABLE = 406,
   CONFLICT = 409,
 }
+
+export const isMissing = (status?: number) => status === HttpResponseCode.NOT_FOUND || status === HttpResponseCode.BAD_REQUEST;

@@ -13,7 +13,7 @@ function transformQualificationAssoc(assoc: SkipperQualificationDef): SkipperQua
     id: assoc.id,
     other: assoc.other,
     photo: assoc.photo,
-    qualification: transformQualification(assoc.qualification),
+    qualification: assoc.qualification && transformQualification(assoc.qualification),
   };
 }
 

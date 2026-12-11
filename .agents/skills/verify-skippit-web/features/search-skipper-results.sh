@@ -19,6 +19,7 @@
 # expects: with no free skipper the page says so and shows no tile and no Show more (no-results.tsx: NoResults; index.tsx: SearchBusinessAccounts) -> Empty state
 # expects: a skipper without a photo shows the placeholder photo (index.tsx: SearchBusinessAccounts) -> Skipper without photo
 # expects: Show more loads the next page below the first one (pagination.tsx: Pagination; use-pages.ts: usePages; results-grid.tsx: ResultsGrid) -> Show more
+# expects: the loading overlay shows while the next page loads (use-pages.ts: usePages) -> Show more
 # expects: Show more disappears after the last page (use-pages.ts: isLastPage, usePages; results-grid.tsx: ResultsGrid) -> Show more
 
 a=verify-search-skipper-results-a
@@ -142,11 +143,16 @@ pw.sh run-code "async page => {
   if (srcA.includes('user-placeholder')) throw new Error('tile A lost its photo ' + srcA);
 }" > /dev/null
 
-step "Show more" "Search with a page size of one; the first skipper shows with Show more, choosing it adds the second below the first and Show more goes."
+step "Show more" "Search with a page size of one; the first skipper shows with Show more, choosing it shows the loading overlay, then adds the second below the first, and Show more goes."
 pw.sh run-code "async page => {
   const requests = [];
   page.on('request', r => { if (r.url().includes('/api/search/crew')) requests.push(r.url()); });
-  await page.route(/[/]api[/]search[/]crew/, route => route.continue({ url: route.request().url() + '&size=1' }));
+  const overlay = page.locator('div.fixed.inset-0:has(> svg.animate-spin)');
+  await page.route(/[/]api[/]search[/]crew/, async route => {
+    const url = route.request().url();
+    if (url.includes('page=1')) await overlay.waitFor();
+    await route.continue({ url: url + '&size=1' });
+  });
   await page.goto('$WEB/search?from=$from&to=$to');
   const linkA = page.getByRole('link', { name: /verify-search-skipper-results-a v[.]/ });
   const linkB = page.getByRole('link', { name: /verify-search-skipper-results-b v[.]/ });

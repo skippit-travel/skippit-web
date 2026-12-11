@@ -1,7 +1,7 @@
 import LegalPage from 'components/legal/legal-page';
 
 const TermsAndConditionsPage = () => (
-  <LegalPage title="Terms & Conditions">
+  <LegalPage title="Terms & Conditions" description="meta.terms.description">
     <p>Please read the following terms and conditions carefully before renting a skipper and boat from Skippit. By making a reservation and renting our skipper and boat services, you agree to abide by these terms and conditions.</p>
 
     <h2>1. Reservation and Payment:</h2>

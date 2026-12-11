@@ -1,7 +1,7 @@
 # Open a yacht's public page, browse its photos and details, and from it start a booking request.
 # touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx
 # covers: /yachts/[id]
-# expects: an unknown yacht id renders no page content (yachts/[id].tsx: BoatPage) -> Open unknown yacht
+# expects: an unknown yacht id shows the Not Found image and no yacht (yachts/[id].tsx: BoatPage) -> Open unknown yacht
 # expects: the page shows the yacht's name and its location (yacht.tsx: Yacht) -> Open yacht page
 # expects: the capacity line joins guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
 # expects: equipment is listed under its category (yacht.tsx: Yacht) -> Open yacht page
@@ -26,7 +26,7 @@ traveller=$base-user@example.com
 
 cleanup() { for suffix in full four one bare; do yacht.sh delete "$base-$suffix" || true; done; }
 
-step "Open unknown yacht" "Open /yachts/999999999; the API answers 404 and the page renders no heading and no header."
+step "Open unknown yacht" "Open /yachts/999999999; the Not Found image shows, with no yacht heading."
 cleanup
 trips-settings.sh seasons > /dev/null
 full_id=$(yacht.sh create "$base-full" --images 6 --location | jq -er .yachtId)
@@ -35,12 +35,9 @@ one_id=$(yacht.sh create "$base-one" --images 1 | jq -er .yachtId)
 bare_id=$(yacht.sh create "$base-bare" --bare | jq -er .yachtId)
 pw.sh open "$WEB/legal/cookies" > /dev/null
 pw.sh run-code "async page => {
-  const answered = page.waitForResponse(response => response.url().includes('/api/product/yachts/999999999'));
   await page.goto('$WEB/yachts/999999999');
-  const status = (await answered).status();
-  if (status !== 404) throw new Error('the yacht API answered ' + status);
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  if (await page.getByRole('heading').count() || await page.getByRole('banner').count()) throw new Error('a missing yacht renders page content');
+  await page.getByRole('img', { name: 'Not Found' }).waitFor();
+  if (await page.getByRole('heading', { level: 1 }).count()) throw new Error('a missing yacht shows a yacht heading');
 }" > /dev/null
 
 step "Open yacht page" "Open the yacht with six photos and a location; it shows the name, location, capacity, equipment by category, check-in and check-out facts, a Location section, the specifications and a five-tile gallery with Show all 6 photos."

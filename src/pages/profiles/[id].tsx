@@ -4,9 +4,12 @@ import type { AxiosError } from 'axios';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { paths } from 'actions/paths';
+import { serverRender } from 'actions/server-render';
+import useI18n from 'i18n/use-i18n';
+import { toMetaDescription } from 'utils/meta';
 import useBookParams from 'hooks/book/use-book-params';
 import useSkipperMeInfo from 'hooks/me/use-skipper-me-info';
-import { HttpResponseCode } from 'utils/vars/commons/http';
+import { isMissing } from 'utils/vars/commons/http';
 import LayoutDefault from 'components/layout/layout-default';
 import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
@@ -16,13 +19,14 @@ import BusinessProfile from 'components/public/product/crew/business-profile';
 type CommonLocation = { name: string; code: number };
 
 const SkipperPage = () => {
+  const { t } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
   const { from, to, guests, departure } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
   const { data: commonLocations = [] } = useSWR<CommonLocation[]>(paths.commonsLocations);
-  const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null);
+  const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null, { keepPreviousData: true });
   const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));
   const profile = profileData ? transformProfile(profileData) : undefined;
 
@@ -34,9 +38,13 @@ const SkipperPage = () => {
   };
 
   return (
-    <LayoutDefault>
-      {error?.response?.status === HttpResponseCode.NOT_FOUND && <NotFoundComponent />}
-      {!error && (
+    <LayoutDefault
+      title={profile && t('meta.profile.title', { name: profile.name })}
+      description={profile && (toMetaDescription(profile.bio) || t('meta.profile.description', { name: profile.name }))}
+    >
+      {isMissing(error?.response?.status) ? (
+        <NotFoundComponent />
+      ) : (
         <BusinessProfile
           profile={profile}
           meInfo={meInfo}
@@ -53,5 +61,7 @@ const SkipperPage = () => {
     </LayoutDefault>
   );
 };
+
+SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }], { required: true });
 
 export default SkipperPage;

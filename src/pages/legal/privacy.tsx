@@ -1,7 +1,7 @@
 import LegalPage from 'components/legal/legal-page';
 
 const PrivacyPolicyPage = () => (
-  <LegalPage title="Privacy Policy">
+  <LegalPage title="Privacy Policy" description="meta.privacy.description">
     <p>This Privacy Policy explains how Skippit collects, uses, and protects the personal data of our customers, website visitors, and individuals who interact with our services. We are committed to safeguarding your privacy and ensuring the security of your personal information.</p>
 
     <h2>1. Data Collection and Usage</h2>

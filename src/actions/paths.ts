@@ -77,9 +77,10 @@ export const paths = {
 
   searchCrew: '/api/search/crew',
   searchYachts: '/api/search/yachts',
-  productCrew: (id: Id) => `/api/product/crew/${id}`,
-  productCrewMeInfo: (id: Id) => `/api/product/crew/${id}/me-info`,
-  productYacht: (id: Id) => `/api/product/yachts/${id}`,
+  searchSitemap: '/api/search/sitemap',
+  productCrew: (id: Id) => `/api/product/crew/${encodeURIComponent(id)}`,
+  productCrewMeInfo: (id: Id) => `/api/product/crew/${encodeURIComponent(id)}/me-info`,
+  productYacht: (id: Id) => `/api/product/yachts/${encodeURIComponent(id)}`,
   availability: '/api/availability',
   availabilityCheck: (id: Id) => `/api/availability/check/${id}`,
 
