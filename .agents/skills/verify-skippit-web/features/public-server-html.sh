@@ -3,7 +3,7 @@
 # covers: /sitemap.xml, /robots.txt
 # expects: the home page's HTML holds the departure marinas, a title and a description (index.tsx: Home) -> Read home
 # expects: the skipper search's HTML holds the skippers free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
-# expects: the skipper search without dates, as the sitemap lists it, holds the skippers free today (use-search-results.ts: serverRenderSearch) -> Read searches
+# expects: the searches without dates, as the sitemap lists them, hold the skippers and yachts free today (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: the yacht search's HTML holds the yachts free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: a skipper's HTML holds the profile, titled with the skipper's name and described by the bio (profiles/[id].tsx: SkipperPage) -> Read product pages
 # expects: a yacht's HTML holds the yacht, titled with its name and location (yachts/[id].tsx: BoatPage) -> Read product pages
@@ -54,7 +54,7 @@ has home '>Skippers and yacht charters in Greece | Skippit</title>'
 has home '<meta name="description" content="Hire a licensed skipper'
 has home '>Lavrio</span>'
 
-step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title; the skipper search without dates holds the skipper free today."
+step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title; without dates they hold the skipper and the yacht free today."
 test "$(page search "/search?from=$from&to=$(date -d "$from +2 days" +%F)")" = 200
 has search '>Find a skipper in Greece | Skippit</title>'
 has search ">$name</h2>"
@@ -63,6 +63,9 @@ has search-no-dates ">$name</h2>"
 test "$(page search-yachts '/search/yachts?from=2027-06-10&to=2027-06-12')" = 200
 has search-yachts '>Charter a yacht in Greece | Skippit</title>'
 has search-yachts ">$yacht</h2>"
+db.sh "update skp_availability_date set date = current_date where date = '2027-06-05' and availability_fk = (select id from skp_availability where product_fk = $yacht_id)" > /dev/null
+test "$(page search-yachts-no-dates /search/yachts)" = 200
+has search-yachts-no-dates ">$yacht</h2>"
 
 step "Read product pages" "The skipper's and the yacht's HTML hold their name, title and description; a long bio is cut to 160 characters at a word."
 test "$(page profile "/profiles/$id")" = 200
