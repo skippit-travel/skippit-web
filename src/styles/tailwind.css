@@ -2,7 +2,7 @@
 @import 'tailwindcss/preflight.css' layer(base);
 /* Utilities are unlayered on purpose: the stylesheets of the phone input, the lightbox and the
    payment drop-in are unlayered too, and layered rules lose to them whatever their specificity. */
-@import 'tailwindcss/utilities.css';
+@import 'tailwindcss/utilities.css' source('..');
 
 @theme {
   --color-*: initial;
