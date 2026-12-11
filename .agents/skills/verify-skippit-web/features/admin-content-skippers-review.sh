@@ -13,7 +13,7 @@
 # expects: a detail the listing lacks is left out of the list (fact-list.tsx: FactList) -> Read details
 # expects: Approve asks for confirmation that says Approve this skipper? (admin-skipper-listing.tsx: approve) -> Cancel approve
 # expects: cancelling the approval keeps the status (admin-skipper-listing.tsx: approve) -> Cancel approve
-# expects: Reject opens a dialog that asks for the reason, and its Reject button stays off until a reason is written (admin-skipper-listing.tsx: AdminSkipperListing; reject-listing-modal.tsx: RejectListingModal) -> Cancel reject
+# expects: Reject (the AdminSkipperListing reject button of admin-skipper-listing.tsx) opens a dialog that asks for the reason, and its Reject button (the AdminSkipperListing reject reason button of reject-listing-modal.tsx) stays off until a reason is written (admin-skipper-listing.tsx: AdminSkipperListing; reject-listing-modal.tsx: RejectListingModal) -> Cancel reject
 # expects: cancelling the rejection keeps the status and forgets the reason (reject-listing-modal.tsx: RejectListingModal) -> Cancel reject
 # expects: a rejection the backend fails shows an error and keeps the dialog open with the reason (reject-listing-modal.tsx: save) -> Reject fails
 # expects: rejecting a listing that is no longer pending says so, closes the dialog and shows the new status (reject-listing-modal.tsx: save; skippers/[id].tsx: reject) -> Reject too late
