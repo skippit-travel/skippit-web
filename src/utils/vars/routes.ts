@@ -72,6 +72,7 @@ const ROUTES = {
   CMS_EMAIL_TEMPLATES_TEST: '/admin/email/templates/test',
   CMS_NEWSLETTER: '/admin/newsletter',
   CMS_SETTINGS: '/admin/settings',
+  ADMIN_BOOKINGS: '/admin/bookings',
   ADMIN_LISTINGS_SKIPPERS: '/admin/listings/skippers',
 };
 

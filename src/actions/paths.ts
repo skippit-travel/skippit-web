@@ -30,6 +30,7 @@ export const paths = {
   adminLanguages: `${admin}/languages`,
   adminTags: `${admin}/tags`,
   adminUsers: `${admin}/users`,
+  adminBookings: `${admin}/bookings`,
   adminEmailEvents: `${admin}/email/events`,
   adminEmailTemplates: `${admin}/email/templates`,
   adminEmailTemplate: (id: Id) => `${admin}/email/templates/${id}`,
