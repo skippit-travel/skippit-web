@@ -47,12 +47,6 @@ export function nowNoTime() {
   return dateNow;
 }
 
-export function getNoTime(date: DateDef) {
-  const dateLocal = new Date(date);
-  dateLocal.setHours(0, 0, 0, 0);
-  return dateLocal;
-}
-
 // prettier-ignore
 export function equalDateNoTime(date1?: Date | null, date2?: Date | null) {
   if (!date1 || !date2) return false;
@@ -106,9 +100,9 @@ export function getMaxAllowedBirth() {
 }
 
 // prettier-ignore
-export function formatBookDates(from: DateDef, to: DateDef) {
-  const dateFrom = new Date(from);
-  const dateTo = new Date(to);
+export function formatBookDates(from: string, to: string) {
+  const dateFrom = parseDateOnly(from);
+  const dateTo = parseDateOnly(to);
   const fromFormatted = isSameMonth(dateFrom, dateTo)
     ? format(dateFrom, 'dd')
     : format(dateFrom, 'dd MMM');

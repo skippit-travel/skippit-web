@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
-import { format } from 'utils/date';
+import { format, parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
@@ -18,7 +18,7 @@ type Props = {
 
 const BookingDetailsContent = ({ booking, counterpart }: Props) => {
   const { t } = useI18n();
-  const formatDay = (date?: string) => (date ? format(new Date(date), 'EEE, d MMM yyyy') : undefined);
+  const formatDay = (date: Date) => format(date, 'EEE, d MMM yyyy');
   const messageHref = `${counterpart.isClient ? ROUTES.BUSINESS_MESSAGES : ROUTES.MESSAGES}/${booking.conversation?.id}`;
   return (
     <ProductMain>
@@ -43,10 +43,10 @@ const BookingDetailsContent = ({ booking, counterpart }: Props) => {
       <ProductSection title={t('BookingDetailsContent.trip')}>
         <FactList
           facts={[
-            { label: t('BookRequest.details.checkIn'), value: formatDay(booking.from) },
-            { label: t('BookRequest.details.checkOut'), value: formatDay(booking.to) },
+            { label: t('BookRequest.details.checkIn'), value: formatDay(parseDateOnly(booking.from)) },
+            { label: t('BookRequest.details.checkOut'), value: formatDay(parseDateOnly(booking.to)) },
             { label: t('BookRequest.details.guests'), value: booking.guests },
-            { label: t('BookingDetailsContent.booking.date'), value: formatDay(booking.insertedAt) },
+            { label: t('BookingDetailsContent.booking.date'), value: booking.insertedAt && formatDay(new Date(booking.insertedAt)) },
           ]}
         />
       </ProductSection>

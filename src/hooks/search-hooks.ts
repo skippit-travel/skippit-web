@@ -1,5 +1,5 @@
 import useI18n from 'i18n/use-i18n';
-import { format } from 'utils/date';
+import { formatDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import { useRouter } from 'next/router';
 import { ParsedUrlQuery } from 'querystring';
@@ -59,8 +59,8 @@ export function useSearch(product: Product, { priceFromDefault, priceToDefault }
   return (searchFilters: SearchFormValues) => {
     const query: ParsedUrlQueryInput = {};
     if (searchFilters.sort) query.sort = searchFilters.sort;
-    if (searchFilters.from) query.from = format(searchFilters.from, 'yyyy-MM-dd');
-    if (searchFilters.to) query.to = format(searchFilters.to, 'yyyy-MM-dd');
+    if (searchFilters.from) query.from = formatDateOnly(searchFilters.from);
+    if (searchFilters.to) query.to = formatDateOnly(searchFilters.to);
     if (searchFilters.locations) query.locations = searchFilters.locations;
     if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
     if (searchFilters.languages) query.languages = searchFilters.languages;

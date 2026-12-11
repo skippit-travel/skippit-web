@@ -1,5 +1,5 @@
 import useI18n from 'i18n/use-i18n';
-import { getDateRangeExclusive } from 'utils/date';
+import { getDateRangeExclusive, parseDateOnly } from 'utils/date';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { formatCurrency } from 'utils/helpers/locale-helpers';
 
@@ -12,7 +12,7 @@ type Props = {
 const OfferBreakdown = ({ from, to, offer }: Props) => {
   const { t } = useI18n();
   const rows = [
-    { label: t('OverviewOffer.days', { smart_count: getDateRangeExclusive(new Date(from), new Date(to)).length }), amount: offer.amount },
+    { label: t('OverviewOffer.days', { smart_count: getDateRangeExclusive(parseDateOnly(from), parseDateOnly(to)).length }), amount: offer.amount },
     { label: t('OverviewOffer.skippit.fees'), amount: offer.commission },
     { label: t('OverviewOffer.vat'), amount: offer.vat },
   ];
