@@ -34,8 +34,7 @@
 # expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
 
 user=verify-auth-login-1@example.com
-origin=$WEB
-[[ ${VERIFY_APP:-dev} == build ]] && origin=$API
+origin=$PAGE_API
 login_js="await page.getByRole('textbox', { name: 'Email' }).fill('$user'); await page.getByRole('textbox', { name: 'Password' }).fill('$PASSWORD'); await page.getByRole('button', { name: 'Log in' }).click();"
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
 

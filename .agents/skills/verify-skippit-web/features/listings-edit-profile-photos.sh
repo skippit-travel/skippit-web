@@ -62,7 +62,7 @@ pw.sh run-code "async page => {
   page.on('request', r => { if (r.method() === 'POST' && r.url().includes('/api/media')) posts.push(r.url()); });
   await root.locator('input[type=file]').setInputFiles('$EVIDENCE/not-an-image.txt');
   await page.getByRole('alert').filter({ hasText: 'Choose a JPG or PNG image.' }).waitFor();
-  await page.evaluate(async api => { await fetch(api + '/api/commons/languages'); }, '$API');
+  await page.evaluate(async api => { await fetch(api + '/api/commons/languages'); }, '$PAGE_API');
   must(posts.length === 0, 'a text file was uploaded');
   must((await root.getByRole('img').count()) === 3, 'the gallery no longer has three photos');
 }" > /dev/null

@@ -190,8 +190,9 @@ No feature waits on a timer the run must shorten:
 - `/authentication` writes without `X-Skippit-Request: 1` and a localhost `Origin` answer 403
   with an empty body: use `api.sh`, never plain curl.
 - In the production build the browser calls the backend directly at `API` (another origin);
-  in `next dev` it calls `/api` on the frontend's origin. Read network results from the page,
-  not from a fixed origin.
+  in `next dev` it calls `/api` on the frontend's origin, and the content security policy blocks
+  any other. A recipe that fetches from the page or checks its requests uses `PAGE_API`, which is
+  the right origin in both; `API` is for curl.
 - A signed-out visit to a page wrapped in `withAuth` redirects to `/auth/login`; wait for the
   signed-in header before the first check.
 - Account emails are at most 50 characters: registration accepts a longer one, but
