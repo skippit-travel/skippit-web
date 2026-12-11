@@ -10,7 +10,7 @@ const CrewListingCompanyPreview = ({ company }: { company: CompanyDef }) => {
   const facts = [
     { label: t('CrewListingCompanyPreview.registeredName'), value: company.registeredName },
     { label: t('CrewListingCompanyPreview.brandName'), value: company.brandName },
-    { label: t('CrewListingCompanyPreview.country'), value: company.country.name },
+    { label: t('CrewListingCompanyPreview.country'), value: company.country.name && t(company.country.name) },
     { label: t('CrewListingCompanyPreview.city'), value: company.city },
     { label: t('CrewListingCompanyPreview.state'), value: company.state },
     { label: t('CrewListingCompanyPreview.zip'), value: company.zip },

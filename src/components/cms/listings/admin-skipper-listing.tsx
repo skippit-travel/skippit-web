@@ -96,7 +96,7 @@ const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
             facts={[
               { label: t('AdminSkipperListing.companyRegisteredName'), value: company?.registeredName },
               { label: t('AdminSkipperListing.companyBrandName'), value: company?.brandName },
-              { label: t('AdminSkipperListing.companyCountry'), value: company?.country?.name },
+              { label: t('AdminSkipperListing.companyCountry'), value: company?.country?.name && t(company.country.name) },
               { label: t('AdminSkipperListing.companyState'), value: company?.state },
               { label: t('AdminSkipperListing.companyCity'), value: company?.city },
               { label: t('AdminSkipperListing.companyZip'), value: company?.zip },
