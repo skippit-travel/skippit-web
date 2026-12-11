@@ -12,6 +12,7 @@
 # expects: Cancel in the confirmation closes it and leaves the booking pending (use-business-booking-actions.ts: act) -> Cancel approve
 # expects: Confirming Approve stores the booking as APPROVED and the panel shows it at once (messages-page.tsx: onApprove; use-business-booking-actions.ts: useBusinessBookingActions, act) -> Approve booking
 # expects: an approved booking offers only Cancel booking to its owner (business-booking-actions.tsx: BusinessBookingActions) -> Approve booking
+# expects: a paid trip that has ended offers no Cancel booking to its owner (business-booking-actions.tsx: BusinessBookingActions) -> Ended trip
 # expects: Cancel booking asks for confirmation with the cancel message, and Cancel in it leaves the booking approved (use-business-booking-actions.ts: act) -> Keep approved booking
 # expects: Confirming Cancel booking stores the booking as CANCELED and the panel shows it at once (messages-page.tsx: onCancel; use-business-booking-actions.ts: useBusinessBookingActions, act) -> Cancel approved booking
 # expects: a cancelled booking offers no action to its owner (business-booking-actions.tsx: BusinessBookingActions) -> Cancel approved booking
@@ -140,6 +141,23 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await panel.getByRole('button', { name: 'Cancel booking' }).waitFor();
 }" > /dev/null
 test "$(db.sh "select book_status from skp_booking where id = $id1")" = APPROVED
+
+step "Ended trip" "The customer paid and the trip ended yesterday; the owner reloads the conversation and sees no Cancel booking."
+dates() { db.sh "update skp_booking set payment_status = '$1', date_from = '$2', date_to = '$3' where id = $id1" > /dev/null; }
+dates PAYMENT_CONFIRMED "$(date -d '-3 days' +%F)" "$(date -d '-1 day' +%F)"
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  await page.reload();
+  const panel = page.locator('aside');
+  await panel.getByText('Payment confirmed', { exact: true }).waitFor();
+  await panel.getByRole('link', { name: 'View booking' }).waitFor();
+  if (await panel.getByRole('button', { name: 'Cancel booking' }).count()) throw new Error('an ended trip still offers Cancel booking');
+}" > /dev/null
+dates PAYMENT_PENDING "$(jq -r .from <<< "$first")" "$(jq -r .to <<< "$first")"
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  await page.reload();
+  await page.locator('aside').getByRole('button', { name: 'Cancel booking' }).waitFor();
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached' });
+}" > /dev/null
 
 step "Show failed cancel" "The owner confirms Cancel booking while the backend fails it; an error toast shows and the booking stays approved with Cancel booking."
 VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
