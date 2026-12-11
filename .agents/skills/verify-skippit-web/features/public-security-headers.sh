@@ -85,15 +85,22 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-step "Refuse frames" "Another site's page frames the home page; the browser refuses it and the frame stays empty."
+step "Refuse frames" "Another site's page frames the home page; the browser shows the page without its headers, and refuses it with them."
 pw.sh run-code "async page => {
+  let guarded = false;
   await page.route('http://attacker.localhost:9/', route => route.fulfill({ contentType: 'text/html', body: '<h1>Attacker</h1><iframe src=\"$WEB/\"></iframe>' }));
+  await page.route('$WEB/', async route => {
+    const response = await route.fetch();
+    const headers = response.headers();
+    if (!guarded) ['content-security-policy', 'x-frame-options'].forEach(name => delete headers[name]);
+    await route.fulfill({ response, headers });
+  });
   try {
-    const refusal = page.waitForEvent('console', message => /frame-ancestors|X-Frame-Options/i.test(message.text()));
     await page.goto('http://attacker.localhost:9/');
-    await refusal;
-    const shown = page.frames()[1].url();
-    if (shown.startsWith('$WEB')) throw new Error('the frame shows ' + shown);
+    await page.locator('iframe').contentFrame().getByRole('link', { name: 'Lavrio' }).waitFor();
+    guarded = true;
+    await page.goto('http://attacker.localhost:9/');
+    await page.frames()[1].waitForURL(address => address.protocol === 'chrome-error:');
   } finally {
     await page.unrouteAll({ behavior: 'ignoreErrors' });
   }
