@@ -2,7 +2,7 @@
 # touches: src/pages/admin/bookings.tsx src/components/cms/bookings-table.tsx src/hooks/cms/use-admin-bookings.ts src/utils/shapes/cms/admin-booking-def.ts src/components/layout/cms/aside-cms.tsx
 # covers: /admin/bookings
 # expects: the admin menu's Bookings link opens the bookings page (bookings.tsx: AdminBookingsPage; aside-cms.tsx: AsideCms) -> Open bookings
-# expects: the page opens on the bookings that await approval, each with its customer's name and email, yacht, dates, guests, total, status and payment, and the buttons Approve and Reject (bookings-table.tsx: BookingsTable) -> Open bookings
+# expects: the page opens on the bookings that await approval, each with its customer's name and email, yacht, dates, guests, total, status and payment, and the buttons Approve and Reject, all in view on a 1280px wide screen (bookings-table.tsx: BookingsTable) -> Open bookings
 # expects: a customer's card that approval would charge shows as Card authorised (bookings-table.tsx: BookingsTable) -> Open bookings
 # expects: Approve asks for confirmation and names the amount charged to an authorised card (use-admin-bookings.ts: useAdminBookings, paymentOf) -> Cancel approve
 # expects: Cancel in the confirmation leaves the booking pending (use-admin-bookings.ts: useAdminBookings) -> Cancel approve
@@ -66,13 +66,16 @@ on_page "
   await page.getByRole('button', { name: 'Pending approval', pressed: true }).waitFor();
   await search(page, '$prefix');
   await rowById(page, $rejected).waitFor();
-  return { row: await texts(rowById(page, $charged)), noCard: (await texts(rowById(page, $no_card)))[7], ids: await shown() };
+  const table = await page.locator('table').evaluate(el => ({ needs: el.scrollWidth, has: el.parentElement.clientWidth }));
+  if (table.needs > table.has) throw new Error('the table is cut off: it needs ' + table.needs + 'px and has ' + table.has);
+  return { row: await texts(rowById(page, $charged)), noCard: (await texts(rowById(page, $no_card)))[5], ids: await shown() };
 " > "$EVIDENCE/pending.json"
 pw.sh screenshot --filename="$EVIDENCE/pending.png" > /dev/null
 jq -e --arg id "$charged" --arg customer "$customer" --arg yacht "$prefix" --arg total "$(total "$charged")" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
-  (.row[1] | split("\n") | map(select(. != ""))) == ["Verify Sailor", $customer]
-  and .row[0] == $id and .row[2] == $yacht and .row[3:8] == ["5 Jun – 7 Jun 2027", "3", $total, "Pending approval", "Card authorised"]
-  and (.row[8] | test("Approve\\s+Reject")) and .noCard == "Pending payment" and .ids == $ids' "$EVIDENCE/pending.json" > /dev/null
+  def lines: split("\n") | map(select(. != ""));
+  .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == $yacht and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
+  and .row[4] == $total and (.row[5] | lines) == ["Pending approval", "Card authorised"] and (.row[6] | test("Approve\\s+Reject"))
+  and (.noCard | lines) == ["Pending approval", "Pending payment"] and .ids == $ids' "$EVIDENCE/pending.json" > /dev/null
 
 step "Cancel approve" "Choose Approve on the booking with a card; the confirmation names the amount charged. Cancel leaves the booking pending."
 on_page "
@@ -110,7 +113,7 @@ test "$(stored "$no_card")" = "APPROVED PAYMENT_PENDING"
 step "Card given later" "While the page still shows the booking without a card, the customer gives one; Approve then asks to charge it."
 pay "$later"
 on_page "
-  if ((await texts(rowById(page, $later)))[7] !== 'Pending payment') throw new Error('the page already knows about the card');
+  if (!(await texts(rowById(page, $later)))[5].includes('Pending payment')) throw new Error('the page already knows about the card');
   await press($later, 'Approve');
   await confirmation('Approve booking #$later and charge $(total "$later") to the customer’s card?');
   await confirmDialog(page, 'Cancel');
@@ -184,12 +187,12 @@ on_page "
   await page.getByRole('button', { name: 'All', exact: true, pressed: true }).waitFor();
   await rowById(page, $charged).waitFor();
   const rows = {};
-  for (const id of [$charged, $no_card, $rejected]) rows[id] = (await texts(rowById(page, id))).slice(6);
+  for (const id of [$charged, $no_card, $rejected]) rows[id] = (await texts(rowById(page, id))).slice(5).map(text => text.split(/\n+/).join(', '));
   return { rows, ids: await shown() };
 " > "$EVIDENCE/all.json"
 pw.sh screenshot --filename="$EVIDENCE/all.png" > /dev/null
 jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
-  .ids == $ids and .rows == {($a): ["Approved", "Payment confirmed", ""], ($b): ["Approved", "Pending payment", ""], ($c): ["Rejected", "Pending payment", ""]}' "$EVIDENCE/all.json" > /dev/null
+  .ids == $ids and .rows == {($a): ["Approved, Payment confirmed", ""], ($b): ["Approved, Pending payment", ""], ($c): ["Rejected, Pending payment", ""]}' "$EVIDENCE/all.json" > /dev/null
 
 step "Refuse a customer" "The customer opens /admin/bookings and lands on the home page."
 VERIFY_SESSION=$VERIFY_FEATURE-customer signin.sh "$customer" /settings

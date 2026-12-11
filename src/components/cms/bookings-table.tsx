@@ -18,6 +18,7 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
   const { t } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const isPending = (booking: AdminBookingDef) => booking.bookStatus === BookingStatus.APPROVAL_PENDING;
+  const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const rows = pendingOnly ? bookings.filter(isPending) : bookings;
 
   const column = createColumns<AdminBookingDef>();
@@ -37,24 +38,27 @@ const BookingsTable = ({ bookings, onApprove, onReject }: Props) => {
     column.accessor('from', {
       header: t('admin.bookings.dates'),
       cell: ({ row: { original } }) => (
-        <span className="whitespace-nowrap">
-          {`${format(parseDateOnly(original.from), 'd MMM')} – ${format(parseDateOnly(original.to), 'd MMM yyyy')}`}
-        </span>
+        <>
+          <span className="block whitespace-nowrap">
+            {`${format(parseDateOnly(original.from), 'd MMM')} – ${format(parseDateOnly(original.to), 'd MMM yyyy')}`}
+          </span>
+          <span className="block text-sm text-muted">{t('BusinessBookingTeaser.guests', { smart_count: original.guests ?? 0 })}</span>
+        </>
       ),
     }),
-    column.accessor('guests', { header: t('admin.bookings.guests') }),
     column.accessor('total', {
       header: t('admin.bookings.total'),
       cell: ({ row }) => formatCurrency((row.original.total ?? 0) / 100),
     }),
-    column.accessor(row => t(row.bookStatus), {
-      id: 'bookStatus',
+    column.accessor(row => `${t(row.bookStatus)} ${payment(row)}`, {
+      id: 'status',
       header: t('admin.field.status'),
-      cell: ({ row }) => <BookingBadges bookStatus={row.original.bookStatus} />,
-    }),
-    column.accessor(row => t(row.cardAuthorized ? 'admin.bookings.payment.authorized' : row.paymentStatus), {
-      id: 'payment',
-      header: t('admin.bookings.payment'),
+      cell: ({ row: { original } }) => (
+        <span className="flex flex-col items-start gap-1 whitespace-nowrap">
+          <BookingBadges bookStatus={original.bookStatus} />
+          <span className="text-sm text-muted">{payment(original)}</span>
+        </span>
+      ),
     }),
     column.display({
       id: 'actions',
