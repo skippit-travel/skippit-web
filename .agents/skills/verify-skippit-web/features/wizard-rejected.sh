@@ -61,6 +61,7 @@ step "Correct the company" "On the company step the owner follows Edit in Settin
 pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/company');
   const [settings] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Edit in Settings' }).click()]);
+  await settings.waitForFunction(() => document.querySelector('input[name=\"company.city\"]')?.value === 'Athens');
   await settings.locator('input[name=\"company.city\"]').fill('Piraeus');
   const saved = settings.waitForResponse(response => response.request().method() === 'PUT' && response.url().includes('/api/companies'));
   await settings.getByRole('button', { name: 'Save', exact: true }).click();
