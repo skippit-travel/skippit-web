@@ -2,6 +2,7 @@ import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import Status from 'utils/vars/commons/status';
+import { smallButtonClass } from 'components/general/button/button-class';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
 
 export type SkipperRow = { id: number; name: string; email: string; types?: string[]; status: Status };
@@ -39,7 +40,7 @@ const SkippersTable = ({ profiles, onStatus }: Props) => {
               key={status}
               type="button"
               onClick={() => onStatus(row.original.id, status)}
-              className="h-9 cursor-pointer rounded-control border border-line bg-white px-3 font-sans text-sm font-semibold whitespace-nowrap text-ink hover:bg-tint"
+              className={smallButtonClass}
             >
               {t('admin.skippers.markAs', { status })}
             </button>

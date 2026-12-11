@@ -14,6 +14,7 @@ const ITEMS = [
   { href: ROUTES.CMS_QUALIFICATIONS, label: 'admin.nav.qualifications' },
   { href: ROUTES.CMS_TAGS, label: 'admin.nav.tags' },
   { href: ROUTES.CMS_USERS, label: 'admin.nav.users' },
+  { href: ROUTES.ADMIN_BOOKINGS, label: 'admin.nav.bookings' },
   { href: ROUTES.ADMIN_LISTINGS_SKIPPERS, label: 'admin.nav.skippers' },
   { href: ROUTES.CMS_EMAIL_TEMPLATES, label: 'admin.nav.emailTemplates' },
   { href: ROUTES.CMS_NEWSLETTER, label: 'admin.nav.newsletter' },
