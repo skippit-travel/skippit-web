@@ -64,10 +64,12 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/request-failed.png" > /dev/null
 
-step "Too many attempts" "Choose Send reset link while the backend answers 429; a toast says Too many attempts and the form stays."
+step "Too many attempts" "Reload, enter an address and choose Send reset link while the backend answers 429; a toast says Too many attempts and the form stays."
 pw.sh run-code "async page => {
+  await page.reload();
   await page.route('**/authentication/forgot', route => route.fulfill({ status: 429, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }));
   try {
+    await page.locator('input[name=username]').fill('$unknown');
     await page.getByRole('button', { name: 'Send reset link' }).click();
     await page.getByRole('alert').filter({ hasText: 'Too many attempts. Please try again later.' }).waitFor();
     await page.getByRole('button', { name: 'Send reset link' }).waitFor();
