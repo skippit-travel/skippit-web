@@ -14,7 +14,7 @@
 # expects: a place saved with no parent is refused with the save error notification and the dialog stays open (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Place without parent
 # expects: disabling a place in use first warns with what it would hide, and declining stores nothing (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Warn before disabling
 # expects: closing a place nothing uses saves without a warning (places.tsx: AdminPlacesPage; use-impact-text.ts: isInUse) -> Close an unused place
-# expects: moving a place in use warns, and the server refuses the move with the save error notification (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Refuse a move
+# expects: moving a place in use is refused before saving, with an error that says what uses it (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Refuse a move
 # expects: deleting a place in use is refused with the delete error notification (crud-table.tsx: onDelete) -> Refuse a delete
 # expects: closing a country's market warns with what it would hide; once confirmed, its skippers no longer depart from there (countries.tsx: AdminCountriesPage) -> Close the market
 # expects: the Nausys location column shows a departure point's saved link even when the Nausys locations answer arrives after the admin searched the places list, and the search stays (places.tsx: AdminPlacesPage) -> Late Nausys answer
@@ -177,15 +177,18 @@ pw.sh run-code "async page => { $lib
 pw.sh screenshot --filename="$EVIDENCE/disable-warning.png" > /dev/null
 admin_api GET /api/admin/places | jq -e --arg n "${p}marina" 'map(select(.name == $n))[0].status == "ACTIVE"' > /dev/null
 
-step "Refuse a move" "Edit the region, move it under Greece and Save; a warning says what uses it; Confirm sends it and the server refuses: 'The row could not be saved.' shows and the region stays where it was."
+step "Refuse a move" "Edit the region, move it under Greece and Save; an error says what uses it, no save is sent, the form stays open, and the region stays where it was."
 pw.sh run-code "async page => { $lib
-  $answer
   const dialog = await editRecord(page, rowOf(page, '${p}region'));
   await pick(dialog, 'parent', 'Greece');
+  let sent = false;
+  page.on('request', request => { if (request.method() === 'PUT' && request.url().includes('/api/admin/places/')) sent = true; });
   await dialog.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByText('This place is used by 2 places · 1 crew member · 0 yachts · 0 upcoming bookings, so the server will refuse to move it or change its kind. Continue?', { exact: true }).waitFor();
-  await answer('Confirm');
-  await page.getByText('The row could not be saved.').waitFor();
+  await page.getByText('This place is used by 2 places · 1 crew member · 0 yachts · 0 upcoming bookings, so it cannot move or change its kind.', { exact: true }).waitFor();
+  if (sent) throw new Error('the move was sent to the server');
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/refuse-move.png" > /dev/null
+pw.sh run-code "async page => { $lib
   await cancelRecord(page.getByRole('dialog'));
 }" > /dev/null
 admin_api GET /api/admin/places | jq -e --arg r "$region" --arg c "country:$country" 'map(select(.ref == $r))[0].parent == $c' > /dev/null
