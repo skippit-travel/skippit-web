@@ -17,7 +17,6 @@ export type ListingSkipperDef = Omit<Api.SkipperProfileResponse, 'user' | 'langu
     birthday: string;
     phone: PhoneDef;
     languages: Api.LanguageResponse[];
-    regions: Api.RegionResponse[];
     qualifications: Api.SkipperQualificationResponse[];
     company: Api.CompanyDetailsResponse;
     userPhoto: Api.ImageResponse;

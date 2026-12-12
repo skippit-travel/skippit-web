@@ -76,8 +76,8 @@ export default function transformCrewListing(data: ApiCrewListing): CrewFormValu
     qualifications: data.qualifications?.map(transformQualification),
     tags: data.tags?.map(tag => tag.id) ?? [],
     languages: data.languages?.map(lang => lang.id) ?? [],
-    regions: data.regions?.map(region => region.id) ?? [],
-    areaGroups: data.areaGroups?.map(ag => ag.id) ?? [],
+    departureAreas: data.departureAreas ?? [],
+    cruisingAreas: data.cruisingAreas ?? [],
   };
 }
 
@@ -87,8 +87,8 @@ export function transformCrewListingView(data: ApiCrewListing, t: Translate) {
     qualifications: data.qualifications ?? [],
     tags: data.tags?.map(tag => ({ value: tag.id, label: t(tag.title) })) ?? [],
     languages: data.languages?.map(lang => ({ value: lang.id, label: t(lang.code, { _: lang.description ?? lang.code }) })) ?? [],
-    regions: data.regions?.map(region => ({ value: region.id, label: region.name })) ?? [],
-    areaGroups: data.areaGroups?.map(ag => ({ value: ag.id, label: t(ag.code) })) ?? [],
+    departureAreas: data.departureAreas ?? [],
+    cruisingAreas: data.cruisingAreas ?? [],
   };
 }
 

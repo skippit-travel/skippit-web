@@ -3,12 +3,17 @@ import { Field, Form, Formik } from 'formik';
 import { parseDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
 import { useState, ReactNode } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import LayoutDefault from 'components/layout/layout-default';
 import DateRangePicker from 'components/general/inputs/date-range-picker';
+import PlacePicker from 'components/general/places/place-picker';
+import { usePlace } from 'hooks/use-place-search';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
 import { PRICE_FROM_DEFAULT, PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
 import type { SearchFormValues } from 'utils/types/search';
+
+type FormValues = Omit<SearchFormValues, 'place'> & { place: PlaceDef | null };
 
 type Props = {
   product: Product;
@@ -25,13 +30,15 @@ const SearchLayout = ({ product, children }: Props) => {
   const onSearch = useSearch(product);
   const filters = useSearchFilters();
   const options = useSearchOptions();
+  const currentPlace = usePlace(filters.place);
   const [datesOpen, setDatesOpen] = useState(false);
+  const [placeOpen, setPlaceOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const searchesSkippers = product === Product.SKIPPER;
 
-  const onSubmit = (values: SearchFormValues) => {
+  const onSubmit = (values: FormValues) => {
     setFiltersOpen(false);
-    onSearch(values);
+    onSearch({ ...values, place: values.place?.ref });
   };
 
   return (
@@ -47,13 +54,13 @@ const SearchLayout = ({ product, children }: Props) => {
             <SlidersHorizontal size={18} aria-hidden="true" />
             {t('public.search.filters.toggle')}
           </button>
-          <Formik
+          <Formik<FormValues>
             initialValues={{
               sort: filters.sort ?? 'insertedAt:ASC',
               from: filters.from ? parseDateOnly(filters.from as string) : null,
               to: filters.to ? parseDateOnly(filters.to as string) : null,
               licenceTypes: (searchesSkippers && filters.licenceTypes) || [],
-              locations: filters.locations?.[0] ?? '',
+              place: currentPlace ?? null,
               languages: (searchesSkippers && filters.languages) || [],
               price: [filters.priceFrom ?? PRICE_FROM_DEFAULT, filters.priceTo ?? PRICE_TO_DEFAULT],
             }}
@@ -69,7 +76,7 @@ const SearchLayout = ({ product, children }: Props) => {
                   </Field>
                 </label>
                 <DateRangePicker
-                  value={[values.from, values.to]}
+                  value={[values.from ?? null, values.to ?? null]}
                   onChange={([from, to]) => {
                     setFieldValue('from', from);
                     setFieldValue('to', to);
@@ -89,15 +96,22 @@ const SearchLayout = ({ product, children }: Props) => {
                     </button>
                   )}
                 />
-                {options.locations.length > 0 && (
-                  <label>
-                    <span className={labelClass}>{t('public.search.filters.location')}</span>
-                    <Field as="select" name="locations" className={controlClass}>
-                      <option value="">{t('public.search.filters.location.any')}</option>
-                      {options.locations.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                    </Field>
-                  </label>
-                )}
+                <div>
+                  <span className={labelClass}>{t('public.search.filters.location')}</span>
+                  <PlacePicker
+                    value={values.place}
+                    onChange={place => setFieldValue('place', place)}
+                    product={product}
+                    anywhere
+                    open={placeOpen}
+                    onOpenChange={setPlaceOpen}
+                  >
+                    <button type="button" className={`${controlClass} relative flex cursor-pointer items-center pr-10 text-left`}>
+                      <span className="truncate">{values.place?.name ?? t('places.anywhere')}</span>
+                      <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
+                    </button>
+                  </PlacePicker>
+                </div>
                 {searchesSkippers && (
                   <fieldset className="m-0 border-0 p-0">
                     <legend className={legendClass}>{t('public.search.filters.licence-type')}</legend>

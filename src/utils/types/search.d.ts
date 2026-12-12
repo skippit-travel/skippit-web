@@ -5,7 +5,7 @@ export type SearchFilters = {
   from?: string | string[];
   to?: string | string[];
   types?: string[];
-  locations?: string | string[];
+  place?: string;
   licenceTypes?: string | string[];
   languages?: string | string[];
   priceFrom?: string | string[];
@@ -16,7 +16,7 @@ export type SearchFormValues = {
   sort?: string | string[];
   from?: Date | null;
   to?: Date | null;
-  locations?: string | string[] | null;
+  place?: string | null;
   licenceTypes?: string | string[] | null;
   languages?: string | string[];
   accountTypes?: string[];
@@ -24,7 +24,6 @@ export type SearchFormValues = {
 };
 
 export type SearchOptions = {
-  locations: Option[];
   languages: Option[];
   sortBy: Option[];
   accountTypes: Option[];

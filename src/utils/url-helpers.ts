@@ -19,7 +19,7 @@ export function toSearchParams(params: Record<string, unknown>) {
 type SkipperHrefParams = {
   from?: string;
   to?: string;
-  departure?: string;
+  place?: string;
   guests?: string;
 };
 
@@ -28,7 +28,7 @@ export function getSkipperHref(id: number, params?: SkipperHrefParams): string {
     const skipperParams = {
       from: params.from,
       to: params.to,
-      departure: params.departure,
+      place: params.place,
       guests: params.guests ?? 1,
     };
     return `${ROUTES.PROFILES}/${id}?${toSearchParams(skipperParams)}`;

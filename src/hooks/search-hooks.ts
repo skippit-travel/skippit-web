@@ -14,13 +14,13 @@ import type { ParsedUrlQueryInput } from 'querystring';
 import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import type * as Api from 'utils/shapes/api-types';
 
-export function parseSearchFilters({ sort, from, to, locations, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
+export function parseSearchFilters({ sort, from, to, place, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
   return {
     sort,
     from,
     to,
     types: [AccountType.SKIPPER],
-    locations: locations && (Array.isArray(locations) ? locations : [locations]),
+    place: typeof place === 'string' && place ? place : undefined,
     licenceTypes: licenceTypes && (Array.isArray(licenceTypes) ? licenceTypes : [licenceTypes]),
     languages: languages && (Array.isArray(languages) ? languages : [languages]),
     priceFrom,
@@ -33,12 +33,10 @@ export function useSearchFilters() {
 }
 
 export function useSearchOptions(): SearchOptions {
-  const { t, locale } = useI18n();
-  const { data: locations = [] } = useSWR<Api.LocationTeaserResponse[]>([paths.commonsLocations, { locale }]);
+  const { t } = useI18n();
   const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
 
   return {
-    locations: locations.map(location => ({ label: location.name, value: location.code ?? '' })),
     languages: languages.map(language => ({ label: t(language.code, { _: language.description ?? '' }), value: language.code })),
     sortBy: Object.values(SortBy).map(sortBy => ({
       label: t(sortBy),
@@ -62,7 +60,7 @@ export function useSearch(product: Product, { priceFromDefault, priceToDefault }
     if (searchFilters.sort) query.sort = searchFilters.sort;
     if (searchFilters.from) query.from = formatDateOnly(searchFilters.from);
     if (searchFilters.to) query.to = formatDateOnly(searchFilters.to);
-    if (searchFilters.locations) query.locations = searchFilters.locations;
+    if (searchFilters.place) query.place = searchFilters.place;
     if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
     if (searchFilters.languages) query.languages = searchFilters.languages;
     if (searchFilters.accountTypes) query.accountTypes = searchFilters.accountTypes;

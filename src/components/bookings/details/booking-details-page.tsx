@@ -25,10 +25,10 @@ const canPay = ({ bookStatus, paymentStatus, companion, from }: BookingDef) =>
   && parseDateOnly(from) > new Date();
 
 const BookingDetailsPage = ({ path }: Props) => {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const params = useParams();
   const { id: me } = useIdToken();
-  const { data, mutate } = useSWR<BookingDef>(typeof params?.id === 'string' ? path(params.id) : null);
+  const { data, mutate } = useSWR<BookingDef>(typeof params?.id === 'string' ? [path(params.id), { locale }] : null);
   const booking = data && transformBooking(data);
   const onCancel = useCancelBooking(mutate);
 

@@ -4,10 +4,13 @@ import { Command } from 'cmdk';
 import { Check } from 'lucide-react';
 import type Option from 'utils/types/option';
 
+export type ComboboxOption = Option & { hint?: string };
+
 type Props = {
-  options: Option[];
-  value: Option | null;
-  onChange: (value: Option) => void;
+  options: ComboboxOption[];
+  value: Pick<Option, 'value'> | null;
+  onChange: (value: ComboboxOption) => void;
+  search?: { value: string; onChange: (value: string) => void };
   open: boolean;
   onOpenChange: (open: boolean) => void;
   searchPlaceholder: string;
@@ -16,7 +19,7 @@ type Props = {
   children: ReactNode;
 };
 
-const Combobox = ({ options, value, onChange, open, onOpenChange, searchPlaceholder, emptyText, onCloseAutoFocus, children }: Props) => (
+const Combobox = ({ options, value, onChange, search, open, onOpenChange, searchPlaceholder, emptyText, onCloseAutoFocus, children }: Props) => (
   <Popover.Root open={open} onOpenChange={onOpenChange}>
     <Popover.Trigger asChild>{children}</Popover.Trigger>
     <Popover.Portal>
@@ -27,8 +30,10 @@ const Combobox = ({ options, value, onChange, open, onOpenChange, searchPlacehol
         onCloseAutoFocus={onCloseAutoFocus}
         className="z-[1300] w-[max(var(--radix-popover-trigger-width),18rem)] rounded-panel bg-white p-1.5 font-sans shadow-raised"
       >
-        <Command>
+        <Command shouldFilter={!search}>
           <Command.Input
+            value={search?.value}
+            onValueChange={search?.onChange}
             placeholder={searchPlaceholder}
             className="mb-1.5 w-full rounded-control border border-line px-3 py-2.5 font-sans text-[15px] text-body outline-none placeholder:text-muted focus:border-focus"
           />
@@ -37,14 +42,17 @@ const Combobox = ({ options, value, onChange, open, onOpenChange, searchPlacehol
             {options.map(option => (
               <Command.Item
                 key={option.value}
-                value={option.label}
+                value={search ? option.value : option.label}
                 onSelect={() => {
                   onChange(option);
                   onOpenChange(false);
                 }}
                 className="flex cursor-pointer items-center justify-between gap-3 rounded-control px-3 py-2.5 text-[15px] text-body data-[selected=true]:bg-tint"
               >
-                {option.label}
+                <span className="min-w-0">
+                  <span className="block truncate">{option.label}</span>
+                  {option.hint && <span className="block truncate text-sm text-muted">{option.hint}</span>}
+                </span>
                 {value?.value === option.value && <Check className="size-4 text-primary" aria-hidden />}
               </Command.Item>
             ))}

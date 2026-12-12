@@ -29,7 +29,7 @@ const BoatPage = () => {
     });
   };
 
-  const yacht = data && [data.name, data.location?.name].filter(Boolean).join(', ');
+  const yacht = data && [data.name, data.departure.name].filter(Boolean).join(', ');
   return (
     <LayoutDefault title={yacht && t('meta.yacht.title', { yacht })} description={yacht && t('meta.yacht.description', { yacht })}>
       {isMissing(error?.response?.status) ? (

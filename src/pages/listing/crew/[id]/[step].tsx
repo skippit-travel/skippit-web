@@ -70,8 +70,6 @@ const SkipperListingPage = () => {
             {currentStep === CrewStep.STEP_2 && (
               <CrewListingProfile
                 skipperId={skipperId}
-                regionsOptions={commons.regions}
-                areaGroupsOptions={commons.areaGroups}
                 onUploadUserPhoto={onUploadUserPhoto(setFieldValue)}
                 onDeleteUserPhoto={onDeleteUserPhoto(values.userPhoto?.id, setFieldValue)}
                 onUpload={onUpload}

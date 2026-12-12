@@ -8,6 +8,7 @@ import type CompanyDef from 'utils/shapes/general/company-def';
 import type PhoneDef from 'utils/shapes/general/phone-def';
 import type { ImageDef } from 'utils/shapes/general/image-shape';
 import type { ListingSteps, StepDef } from 'utils/helpers/listing/listing-types';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 
 type Errors = Record<string, string>;
 
@@ -24,8 +25,8 @@ export type CrewFormValues = {
   userPhoto?: ImageDef | null;
   bio: string;
   galleryPhotos?: ImageDef[];
-  regions: number[];
-  areaGroups?: number[];
+  departureAreas: PlaceDef[];
+  cruisingAreas: PlaceDef[];
   tags?: number[];
   licenceTypes?: string[];
   qualifications?: { id?: number; qualification?: number; other?: string; photo?: ImageDef }[];
@@ -96,8 +97,8 @@ export const CrewInitialValues = {
   userPhoto: null,
   bio: '',
   galleryPhotos: [],
-  regions: [],
-  areaGroups: [],
+  departureAreas: [],
+  cruisingAreas: [],
   tags: [],
 
   licenceTypes: [],
@@ -130,7 +131,7 @@ export function getValidate(step: CrewStep | undefined) {
       if (!values.userPhoto?.id) errors['userPhoto'] = 'listing.crew.STEP_2.userPhoto.null';
       if (!values.bio) errors['bio'] = 'listing.crew.STEP_2.bio.null';
       if (!values.galleryPhotos?.length) errors['galleryPhotos'] = 'listing.crew.STEP_2.galleryPhotos.null';
-      if (!values.regions.length) errors['regions'] = 'listing.crew.STEP_2.regions.null';
+      if (!values.departureAreas.length) errors['departureAreas'] = 'listing.crew.STEP_2.departureAreas.null';
       return errors;
     };
   }
@@ -175,8 +176,8 @@ export function transformValues(values: CrewFormValues) {
       qualification: assoc.qualification ? { id: assoc.qualification } : undefined,
     })),
     languages: values.languages?.map((id: number) => ({ id })),
-    regions: values.regions?.map((id: number) => ({ id })),
-    areaGroups: values.areaGroups?.map((id: number) => ({ id })),
+    departureAreas: values.departureAreas.map(place => place.ref),
+    cruisingAreas: values.cruisingAreas.map(place => place.ref),
     tags: values.tags?.map((id: number) => ({ id })),
     company: CrewStep.STEP_4 === values.step ? values.company : undefined,
   };

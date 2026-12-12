@@ -10,6 +10,9 @@ import PhoneInput from 'components/general/inputs/phone-input';
 import DatePickerInput from 'components/general/inputs/date-picker-input';
 import MultiSelectInput from 'components/general/inputs/multi-select-input';
 import UploadGallery from 'components/general/photo/upload-gallery';
+import PlacesInput from 'components/general/places/places-input';
+import { placeLabel } from 'utils/helpers/location-helpers';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import { controlClass } from 'components/general/inputs/control-class';
 import { primaryButtonClass } from 'components/general/button/button-class';
 import SettingsRow, { SettingsActions } from 'components/settings/personal/settings-row';
@@ -17,7 +20,7 @@ import SettingsRow, { SettingsActions } from 'components/settings/personal/setti
 type Upload = ReturnType<typeof useUpload>;
 
 type Props = {
-  commons: { languages: SelectOption[]; regions: SelectOption[] };
+  commons: { languages: SelectOption[] };
   profile: CrewListingView;
   editing?: string;
   setEditing: (value?: string) => void;
@@ -25,7 +28,8 @@ type Props = {
   onDeleteImage: Upload['onDelete'];
   onBioSubmit: (value: string) => void;
   onLanguagesSubmit: (value: OptionValue[]) => void;
-  onRegionSubmit: (value: OptionValue[]) => void;
+  onDepartureAreasSubmit: (value: PlaceDef[]) => void;
+  onCruisingAreasSubmit: (value: PlaceDef[]) => void;
   onPhoneSubmit: (value: PhoneDef) => void;
   onBirthSubmit: (value: string | null) => void;
 };
@@ -57,7 +61,8 @@ const BusinessProfileEdit = ({
   onDeleteImage,
   onBioSubmit,
   onLanguagesSubmit,
-  onRegionSubmit,
+  onDepartureAreasSubmit,
+  onCruisingAreasSubmit,
   onPhoneSubmit,
   onBirthSubmit,
 }: Props) => {
@@ -65,7 +70,8 @@ const BusinessProfileEdit = ({
   const [galleryPhotos, setGalleryPhotos] = useState(profile.galleryPhotos);
   const [bio, setBio] = useState(profile.bio);
   const [languages, setLanguages] = useState<OptionValue[]>(profile.languages.map(language => language.value));
-  const [regions, setRegions] = useState<OptionValue[]>(profile.regions.map(region => region.value));
+  const [departureAreas, setDepartureAreas] = useState(profile.departureAreas);
+  const [cruisingAreas, setCruisingAreas] = useState(profile.cruisingAreas);
   const [phone, setPhone] = useState<PhoneDef>(profile.phone);
   const [birthdate, setBirthdate] = useState(profile.birthday);
 
@@ -142,20 +148,31 @@ const BusinessProfileEdit = ({
         </EditForm>
       </SettingsRow>
       <SettingsRow
-        label={t('business.listing.profile.edit.workingAreas')}
-        value={labelsOf(commons.regions, regions)}
-        editing={editing === 'workingAreas'}
-        onEdit={() => setEditing('workingAreas')}
+        label={t('business.listing.profile.edit.departureAreas')}
+        value={departureAreas.map(placeLabel).join(' · ')}
+        editing={editing === 'departureAreas'}
+        onEdit={() => setEditing('departureAreas')}
       >
-        <EditForm onSubmit={() => onRegionSubmit(regions)} onCancel={cancel(() => setRegions(profile.regions.map(region => region.value)))}>
-          <MultiSelectInput
-            name="regions"
-            placeholder={t('listing.crew.profile.working-area.select')}
-            options={commons.regions}
-            value={regions}
-            onChange={setRegions}
-            allOption
+        <EditForm
+          onSubmit={() => departureAreas.length > 0 && onDepartureAreasSubmit(departureAreas)}
+          onCancel={cancel(() => setDepartureAreas(profile.departureAreas))}
+        >
+          <PlacesInput
+            value={departureAreas}
+            onChange={setDepartureAreas}
+            addLabel={t('listing.crew.profile.departure-areas.add')}
+            error={departureAreas.length ? undefined : t('listing.crew.STEP_2.departureAreas.null')}
           />
+        </EditForm>
+      </SettingsRow>
+      <SettingsRow
+        label={t('business.listing.profile.edit.cruisingAreas')}
+        value={cruisingAreas.map(placeLabel).join(' · ')}
+        editing={editing === 'cruisingAreas'}
+        onEdit={() => setEditing('cruisingAreas')}
+      >
+        <EditForm onSubmit={() => onCruisingAreasSubmit(cruisingAreas)} onCancel={cancel(() => setCruisingAreas(profile.cruisingAreas))}>
+          <PlacesInput value={cruisingAreas} onChange={setCruisingAreas} addLabel={t('listing.crew.profile.cruising-areas.add')} />
         </EditForm>
       </SettingsRow>
       <SettingsRow
