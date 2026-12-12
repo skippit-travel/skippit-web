@@ -7,7 +7,7 @@
 # expects: a Greek page has Greek text, a Greek title, Greek letters in the Greek fonts, and lang="el" (use-i18n.ts: getI18n; _app.tsx: App) -> Switch language
 # expects: the chosen language is remembered for the next visit to the home page (language-switcher.tsx: onSwitch) -> Remember language
 # expects: a first visit with a Greek browser opens the Greek home page, any other browser the English one, and other pages never redirect (next.config.js: nextConfig) -> First visit
-# expects: the server sends Greek pages in Greek: title, description, dates and departure marinas (use-i18n.ts: getI18n; server-render.ts: serverRender) -> Greek HTML
+# expects: the server sends Greek pages in Greek: title, description, dates and featured places (use-i18n.ts: getI18n; server-render.ts: serverRender) -> Greek HTML
 # expects: the terms and the privacy policy are in Greek (terms.tsx: TermsAndConditionsPage; privacy.tsx: PrivacyPolicyPage) -> Greek HTML
 # expects: a text that has no Greek shows in English (use-i18n.ts: createI18n) -> Greek HTML
 # expects: prices and the date picker follow the language (use-i18n.ts: createI18n) -> Dates and prices
@@ -86,7 +86,7 @@ has home '<html lang="el"'
 has home ">$title</title>"
 has home '<meta name="description" content="Βρείτε διπλωματούχο σκίπερ'
 has home ">$hero</h1>"
-marina=$(api.sh GET '/api/commons/locations?locale=el' | jq -er '.[0].name')
+marina=$(api.sh GET '/api/places?product=SKIPPER&locale=el' | jq -er 'map(select(.kind != "COUNTRY"))[0].name')
 has home ">$marina</span>"
 test "$(page profile "/el/profiles/$id")" = 200
 has profile ">$name, σκίπερ | Skippit</title>"

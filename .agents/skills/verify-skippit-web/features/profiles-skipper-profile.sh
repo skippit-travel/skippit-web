@@ -10,8 +10,8 @@
 # expects: Licences lists the skipper's licence types (business-profile.tsx: BusinessProfile, DetailList) -> Open profile
 # expects: Qualifications lists each qualification by its title (business-profile.tsx: BusinessProfile) -> Open profile
 # expects: a custom qualification without a catalogue title shows its own text (business-profile.tsx: BusinessProfile) -> Show custom qualification
-# expects: a detail list with no items is not shown, such as Travels to for a skipper without areas (business-profile.tsx: DetailList) -> Open profile, Open draft as owner
-# expects: Travels to lists the skipper's area groups (business-profile.tsx: BusinessProfile, DetailList) -> Show trips and CV
+# expects: a detail list with no items is not shown, such as Departs from and Cruises around for a draft without areas (business-profile.tsx: DetailList) -> Open draft as owner
+# expects: Departs from lists the skipper's departure areas and Cruises around its cruising areas, each with the place above it, named in the page's language ([id].tsx: SkipperPage; business-profile.tsx: BusinessProfile, DetailList; location-helpers.ts: placeLabel) -> Open profile
 # expects: no Download CV link shows without a CV (business-profile.tsx: BusinessProfile) -> Open profile
 # expects: a skipper with a CV shows a Download CV link that opens the file in a new tab (business-profile.tsx: BusinessProfile) -> Show trips and CV
 # expects: a skipper with completed trips shows how many instead of New member (business-profile.tsx: BusinessProfile) -> Show trips and CV
@@ -31,6 +31,7 @@
 # expects: the booking page summarises a new skipper with a link back to the profile (product-summary.tsx: ProductSummary) -> Traveller starts a booking
 # shares: platform-settings: the platform high season dates, set when missing
 
+marina=$(place.sh ref 'Olympic Marina')
 skp=verify-profiles-skipper-profile
 draft=verify-profiles-skipper-draft
 traveller=$skp-user@example.com
@@ -55,7 +56,7 @@ pw.sh run-code "async page => {
   if (await page.getByRole('button', { name: 'Request to book' }).count()) throw new Error('a missing skipper shows the booking widget');
 }" > /dev/null
 
-step "Open profile" "A signed-out visitor opens the profile; it shows the name, facts, bio, photo, languages, licences and qualification, with no CV, no Travels to, no Edit profile and no me-info request."
+step "Open profile" "A signed-out visitor opens the profile; it shows the name, facts, bio, photo, languages, licences, departure and cruising areas and qualification, with no CV, no Edit profile and no me-info request; in Greek the areas are named in Greek."
 pw.sh run-code "async page => {
   await page.goto('$WEB/profiles/$id');
   await page.getByRole('heading', { level: 1, name: '$name' }).waitFor();
@@ -69,7 +70,8 @@ pw.sh run-code "async page => {
   const items = async title => (await page.getByRole('heading', { level: 3, name: title }).locator('xpath=..').getByRole('listitem').allTextContents()).sort().join();
   if (await items('Speaks') !== 'English,Greek') throw new Error('Speaks is ' + await items('Speaks'));
   if (await items('Licences') !== 'Motorboat,Sailboat') throw new Error('Licences is ' + await items('Licences'));
-  if (await page.getByRole('heading', { name: 'Travels to' }).count()) throw new Error('a skipper without areas shows Travels to');
+  if (await items('Departs from') !== 'Olympic Marina, Lavrio') throw new Error('Departs from is ' + await items('Departs from'));
+  if (await items('Cruises around') !== 'Cyclades, Greece') throw new Error('Cruises around is ' + await items('Cruises around'));
   await page.getByRole('heading', { level: 2, name: 'Qualifications' }).waitFor();
   await page.getByRole('listitem').filter({ hasText: 'International Certificate of Competence' }).waitFor();
   if (await page.getByRole('link', { name: 'Download CV' }).count()) throw new Error('a skipper without a CV shows Download CV');
@@ -81,6 +83,15 @@ pw.sh run-code "async page => {
   if (meInfo) throw new Error('a signed-out visit asked for me-info ' + meInfo + ' times');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/profile.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.goto('$WEB/el/profiles/$id');
+  const items = async title => (await page.getByRole('heading', { level: 3, name: title }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
+  await page.getByRole('heading', { level: 3, name: 'Αναχωρεί από' }).waitFor();
+  if (await items('Αναχωρεί από') !== 'Ολυμπιακή Μαρίνα, Λαύριο') throw new Error('Greek Departs from is ' + await items('Αναχωρεί από'));
+  if (await items('Ταξιδεύει σε') !== 'Κυκλάδες, Ελλάδα') throw new Error('Greek Cruises around is ' + await items('Ταξιδεύει σε'));
+  await page.goto('$WEB/profiles/$id');
+  await page.getByRole('heading', { level: 3, name: 'Departs from' }).waitFor();
+}" > /dev/null
 
 step "Check layout" "On the open profile, five sections sit in the main column with a heading on three of them, and the booking widget's side column is right of them."
 pw.sh run-code "async page => {
@@ -119,7 +130,7 @@ pw.sh run-code "async page => {
 
 step "Traveller starts a booking" "A signed-in traveller opens the profile with dates, guests and departure, sees no Edit profile, and Request to book opens /book/skippers/<id> with the same dates, guests and departure and a summary of the new skipper."
 account.sh create "$traveller" user Verify Traveller > /dev/null
-signin.sh "$traveller" "/profiles/$id?from=$d1&to=$d2&guests=2&departure=LAV"
+signin.sh "$traveller" "/profiles/$id?from=$d1&to=$d2&guests=2&departure=$marina"
 pw.sh run-code "async page => {
   await page.getByRole('heading', { level: 1, name: '$name' }).waitFor();
   await page.waitForFunction(() => performance.getEntriesByType('resource').some(entry => entry.name.includes('/me-info')));
@@ -127,7 +138,7 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/skippers\/$id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ departure: 'LAV', from: '$d1', guests: '2', to: '$d2' });
+  const expected = JSON.stringify({ departure: '$marina', from: '$d1', guests: '2', to: '$d2' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
   await page.getByRole('heading', { level: 1, name: 'Request to book' }).waitFor();
   const link = page.getByRole('link', { name: '$name Skipper · New member' });
@@ -137,16 +148,15 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/booking-page.png" > /dev/null
 
-step "Show trips and CV" "After one completed trip, a CV and an area group are added, the profile shows 1 completed trip, a Download CV link and Travels to Main Land."
+step "Show trips and CV" "After one completed trip and a CV are added, the profile shows 1 completed trip and a Download CV link."
 booking=$(booking.sh create "$skp" --offset 3)
 db.sh "update skp_booking set book_status = 'APPROVED', payment_status = 'PAYMENT_CONFIRMED', date_from = current_date - 3, date_to = current_date - 2 where id = $(jq -r .bookingId <<< "$booking")" > /dev/null
-db.sh "insert into skp_crew_area_group_assoc (crew_fk, area_group_fk) values ($id, 1) on conflict do nothing" > /dev/null
 cv=$(mktemp "$EVIDENCE/cv.XXXXXX.pdf")
 printf '%%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%%%EOF\n' > "$cv"
 owner_token=$(account.sh token "$owner")
 curl -fsS --max-time 30 -H "Authorization: Bearer $owner_token" -H 'Accept: application/json' --form-string 'meta={}' -F uploadType=CV -F "owner=$id" -F "file=@$cv;type=application/pdf" "$API/api/media" > /dev/null
 profile=$(api.sh GET "/api/product/crew/$id" | tee "$EVIDENCE/profile.json")
-jq -e '.completedTrips == 1 and (.cv.url | length > 0) and (.areaGroups | length == 1)' <<< "$profile" > /dev/null
+jq -e '.completedTrips == 1 and (.cv.url | length > 0)' <<< "$profile" > /dev/null
 cv_url=$(jq -r .cv.url <<< "$profile")
 pw.sh run-code "async page => {
   await page.goto('$WEB/profiles/$id');
@@ -157,8 +167,6 @@ pw.sh run-code "async page => {
   await cvLink.waitFor();
   if (await cvLink.getAttribute('href') !== '$cv_url') throw new Error('CV link is ' + await cvLink.getAttribute('href'));
   if (await cvLink.getAttribute('target') !== '_blank') throw new Error('the CV link does not open a new tab');
-  const travels = (await page.getByRole('heading', { level: 3, name: 'Travels to' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
-  if (travels !== 'Main Land') throw new Error('Travels to is ' + travels);
   const qualifications = (await page.getByRole('heading', { level: 2, name: 'Qualifications' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
   if (!qualifications.startsWith('International Certificate') || qualifications.includes(',')) throw new Error('qualifications are ' + qualifications);
 }" > /dev/null
@@ -184,7 +192,7 @@ VERIFY_SESSION=$draft_owner_session pw.sh run-code "async page => {
   await page.getByRole('heading', { level: 1, name: '$draft_name' }).waitFor();
   const facts = (await page.locator('h1 + p').textContent() ?? '').trim();
   if (facts !== 'New member · Member since $since') throw new Error('facts line is: ' + facts);
-  for (const title of ['About me', 'Photos', 'Speaks', 'Licences', 'Travels to', 'Qualifications']) {
+  for (const title of ['About me', 'Photos', 'Speaks', 'Licences', 'Departs from', 'Cruises around', 'Qualifications']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('an empty profile shows ' + title);
   }
   if (await page.getByRole('link', { name: 'Download CV' }).count()) throw new Error('an empty profile shows Download CV');

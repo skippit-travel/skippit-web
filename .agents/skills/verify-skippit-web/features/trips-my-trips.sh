@@ -142,7 +142,7 @@ pw.sh screenshot --filename="$EVIDENCE/yacht-trip.png" > /dev/null
 step "Open another traveller's trip" "A different traveller opens the first traveller's /trips/<id>; the backend answers 404 and no booking details show."
 VERIFY_SESSION=$VERIFY_FEATURE-other signin.sh "$other" /trips
 VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
-  const answered = page.waitForResponse(r => r.url().endsWith('/api/bookings/$trip'));
+  const answered = page.waitForResponse(r => r.url().split('?')[0].endsWith('/api/bookings/$trip'));
   await page.goto('$WEB/trips/$trip');
   const response = await answered;
   if (response.status() !== 404) throw new Error('booking of another account answered ' + response.status());

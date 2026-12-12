@@ -1,7 +1,7 @@
 # Read the public pages as a search engine does: their content, titles and descriptions in the HTML, the sitemap and robots.txt.
 # touches: src/actions/server-render.ts src/utils/server-config.ts src/components/layout/layout-default.tsx src/pages/sitemap.xml.tsx src/pages/robots.txt.tsx src/pages/index.tsx src/pages/search/index.tsx src/pages/search/yachts.tsx src/pages/profiles/[id].tsx src/pages/yachts/[id].tsx src/hooks/search/use-search-results.ts src/utils/meta.ts src/actions/swr-config.ts
 # covers: /sitemap.xml, /robots.txt
-# expects: the home page's HTML holds the departure marinas, a title and a description (index.tsx: Home) -> Read home
+# expects: the home page's HTML holds the featured places where skippers depart, a title and a description (index.tsx: Home) -> Read home
 # expects: the skipper search's HTML holds the skippers free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: the searches without dates, as the sitemap lists them, hold the skippers and yachts free today (use-search-results.ts: serverRenderSearch) -> Read searches
 # expects: the yacht search's HTML holds the yachts free on the dates of its address (use-search-results.ts: serverRenderSearch) -> Read searches
@@ -43,7 +43,7 @@ has() {
   visible "$1" | grep -qF -- "$2" || { echo "$1.html does not hold: $2" >&2; return 1; }
 }
 
-step "Read home" "The home page's HTML holds the hero, the Lavrio marina, its title and its description."
+step "Read home" "The home page's HTML holds the hero, the Attica tile of the skipper's departure area, its title and its description."
 cleanup
 trips-settings.sh seasons > /dev/null
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)")
@@ -54,7 +54,7 @@ name=$(api.sh GET "/api/product/crew/$id" | jq -er .name)
 test "$(page home /)" = 200
 has home '>Skippers and yacht charters in Greece | Skippit</title>'
 has home '<meta name="description" content="Hire a licensed skipper'
-has home '>Lavrio</span>'
+has home '>Attica</span>'
 
 step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title; without dates they hold the skipper and the yacht free today."
 test "$(page search "/search?from=$from&to=$(date -d "$from +2 days" +%F)")" = 200
@@ -75,8 +75,8 @@ has profile ">$name, skipper | Skippit</title>"
 has profile "<meta name=\"description\" content=\"$skp skipper bio"
 has profile ">$name</h1>"
 test "$(page yacht "/yachts/$yacht_id")" = 200
-has yacht ">$yacht, Lavrio | Yacht charter on Skippit</title>"
-has yacht "<meta name=\"description\" content=\"Charter $yacht, Lavrio:"
+has yacht ">$yacht, Olympic Marina | Yacht charter on Skippit</title>"
+has yacht "<meta name=\"description\" content=\"Charter $yacht, Olympic Marina:"
 has yacht ">$yacht</h1>"
 bio=$(db.sh "select bio from skp_crew where id = $id")
 db.sh "update skp_crew set bio = repeat('Sailing the Cyclades. ', 20) where id = $id" > /dev/null
@@ -120,15 +120,15 @@ pw.sh run-code "async page => {
   page.on('pageerror', error => errors.push(String(error).slice(0, 300)));
   const held = [];
   let holding = true;
-  await page.route('$API/api/**', route => holding ? held.push(route) : route.continue());
+  await page.route('$PAGE_API/api/**', route => holding ? held.push(route) : route.continue());
   try {
     for (const [path, heading] of [['/profiles/$id', '$name'], ['/yachts/$yacht_id', '$yacht'], ['/search?from=$from&to=$(date -d "$from +2 days" +%F)', '$name'], ['/', 'Find a skipper for your week at sea']]) {
       holding = true;
-      const asked = page.waitForRequest('$API/api/**');
+      const asked = page.waitForRequest('$PAGE_API/api/**');
       await page.goto('$WEB' + path);
       await asked;
       await page.getByRole('heading', { name: heading }).first().waitFor();
-      if (path === '/') await page.getByRole('link', { name: 'Lavrio' }).waitFor();
+      if (path === '/') await page.getByRole('link', { name: /^Attica/ }).waitFor();
       await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached', timeout: 15000 });
       if (path.startsWith('/profiles')) await page.screenshot({ path: '$EVIDENCE/profile-first-view.png' });
       holding = false;
