@@ -48,6 +48,7 @@ const AdminPlacesPage = () => {
       .map(place => ({ value: place.ref, label: [place.name, ...place.ancestors].join(' · ') })),
   ];
   const nausysOptions = nausysLocations.map(location => ({ value: location.nausysId, label: location.name }));
+  const nausysName = (place: AdminPlaceDef) => nausysOptions.find(option => option.value === place.nausysLocationId)?.label ?? '';
   const column = createColumns<AdminPlaceDef>();
   const columns = column.columns([
     column.accessor('id', { header: t('admin.field.id') }),
@@ -56,7 +57,7 @@ const AdminPlacesPage = () => {
     column.accessor('name', { header: t('admin.field.name') }),
     column.accessor(row => row.ancestors.join(' · '), { id: 'ancestors', header: t('admin.field.parent') }),
     column.accessor(row => t(row.open ? 'admin.field.open.yes' : 'admin.field.open.no'), { id: 'open', header: t('admin.field.open') }),
-    column.accessor(row => nausysOptions.find(option => option.value === row.nausysLocationId)?.label ?? '', { id: 'nausys', header: t('admin.field.nausys') }),
+    column.accessor(nausysName, { id: 'nausys', header: t('admin.field.nausys'), cell: ({ row }) => nausysName(row.original) }),
     column.accessor(row => impactText(row.impact), { id: 'impact', header: t('admin.field.impact') }),
   ]);
   return (

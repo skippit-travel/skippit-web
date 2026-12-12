@@ -16,19 +16,13 @@
 # expects: moving a place in use warns, and the server refuses the move with the save error notification (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Refuse a move
 # expects: deleting a place in use is refused with the delete error notification (crud-table.tsx: onDelete) -> Refuse a delete
 # expects: closing a country's market warns with what it would hide; once confirmed, its skippers no longer depart from there (countries.tsx: AdminCountriesPage) -> Close the market
-# expects: the Nausys location column shows a departure point's saved link even when the Nausys locations answer arrives after the places list (places.tsx: AdminPlacesPage) -> Late Nausys answer
+# expects: the Nausys location column shows a departure point's saved link even when the Nausys locations answer arrives after the admin searched the places list, and the search stays (places.tsx: AdminPlacesPage) -> Late Nausys answer
 
 admin=verify-admin-catalog-places-1@example.com
 p=verify-admin-catalog-places-
 crew=verify-acp-crew
 admin_api() { api.sh --as "$admin" "$@"; }
 lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")
-reload_holding="const reloadHolding = async (page, held, until) => {
-  const heldDone = page.waitForResponse(response => response.url().endsWith(held));
-  const untilDone = page.waitForResponse(response => response.url().endsWith(until));
-  await page.route('**' + held, async route => { await untilDone; await route.continue(); });
-  try { await page.reload(); await heldDone; } finally { await page.unroute('**' + held); }
-};"
 answer="const answer = async button => { const warning = page.getByRole('dialog').filter({ hasText: 'Continue?' }); await warning.getByRole('button', { name: button, exact: true }).click(); await warning.waitFor({ state: 'detached' }); };"
 ours="select id from skp_place where name->>'textEN' like '$p%'"
 
@@ -206,15 +200,24 @@ pw.sh run-code "async page => { $lib
 pw.sh screenshot --filename="$EVIDENCE/market-closed.png" > /dev/null
 api.sh GET "/api/product/crew/$sid/departures" | tee "$EVIDENCE/departures-after-close.json" | jq -e 'length == 0' > /dev/null
 
-step "Late Nausys answer" "Reload /admin/places while the Nausys locations answer arrives after the places list; Alimos Marina's Nausys location cell shows Stub Marina, and its dialog holds the link."
+step "Late Nausys answer" "Reload /admin/places holding the Nausys locations answer, search for Alimos Marina, then let the answer through; the search stays, Alimos Marina's Nausys location cell shows Stub Marina, and its dialog holds the link."
 admin_api POST /api/admin/nausys/sync/commons > /dev/null
 pw.sh run-code "async page => { $lib
-  $reload_holding
   await page.goto('$WEB/admin/places');
-  await reloadHolding(page, '/api/admin/nausys/locations', '/api/admin/places');
-  await search(page, 'Alimos Marina');
+  let release;
+  const held = new Promise(resolve => { release = resolve; });
+  await page.route('**/api/admin/nausys/locations', async route => { await held; await route.continue(); });
+  try {
+    await page.reload();
+    await search(page, 'Alimos Marina');
+    await rowOf(page, 'Alimos Marina').waitFor();
+    const answered = page.waitForResponse(response => response.url().endsWith('/api/admin/nausys/locations'));
+    release();
+    await answered;
+  } finally { await page.unroute('**/api/admin/nausys/locations'); }
   const alimos = rowOf(page, 'Alimos Marina');
   await alimos.getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor();
+  if (await page.getByRole('searchbox', { name: 'Search' }).inputValue() !== 'Alimos Marina') throw new Error('the search was lost');
   const dialog = await editRecord(page, alimos);
   if (await field(dialog, 'nausysLocationId').inputValue() !== '2001') throw new Error('the dialog does not hold the Nausys link');
   await cancelRecord(dialog);
