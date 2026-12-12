@@ -73,7 +73,7 @@ on_page "
 pw.sh screenshot --filename="$EVIDENCE/pending.png" > /dev/null
 jq -e --arg id "$charged" --arg customer "$customer" --arg yacht "$prefix" --arg total "$(total "$charged")" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
   def lines: split("\n") | map(select(. != ""));
-  .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == $yacht and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
+  .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == ($yacht + ", Olympic Marina") and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
   and .row[4] == $total and (.row[5] | lines) == ["Pending approval", "Card authorised"] and (.row[6] | test("Approve\\s+Reject"))
   and (.noCard | lines) == ["Pending approval", "Pending payment"] and .ids == $ids' "$EVIDENCE/pending.json" > /dev/null
 
