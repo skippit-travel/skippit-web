@@ -21,6 +21,7 @@ const AdminCountriesPage = () => {
   const columns = column.columns([
     column.accessor('id', { header: t('admin.field.id') }),
     column.accessor('status', { header: t('admin.field.status') }),
+    column.accessor('code', { header: t('admin.field.code') }),
     column.accessor(row => row.iso ?? '', { id: 'iso', header: t('admin.field.iso') }),
     column.accessor(row => row.nameTranslations?.textEN ?? '', { id: 'name', header: t('admin.field.name') }),
     column.accessor(row => t(row.marketEnabled ? 'admin.field.market.open' : 'admin.field.market.closed'), { id: 'market', header: t('admin.field.market') }),
