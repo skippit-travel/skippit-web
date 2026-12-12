@@ -312,7 +312,7 @@ export default {
   'admin.impact.yachts': '%{smart_count} yacht |||| %{smart_count} yachts',
   'admin.impact.bookings': '%{smart_count} upcoming booking |||| %{smart_count} upcoming bookings',
   'admin.geo.close.warning': 'This hides %{impact} from new searches and bookings. Existing bookings stay readable. Continue?',
-  'admin.geo.move.warning': 'This place is used by %{impact}, so the server will refuse to move it or change its kind. Continue?',
+  'admin.geo.move.refused': 'This place is used by %{impact}, so it cannot move or change its kind.',
   'admin.field.nausys.select': 'Select a location',
   'admin.field.firstName': 'First name',
   'admin.field.lastName': 'Last name',

@@ -19,6 +19,7 @@ type Props<R extends { id: number }> = {
   fields: ReactNode;
   toBody?: (row: Draft<R>) => unknown;
   saveWarning?: (next: Draft<R>, previous: Draft<R>) => string | undefined;
+  saveRefusal?: (next: Draft<R>, previous: Draft<R>) => string | undefined;
 };
 
 const NO_ROWS: never[] = [];
@@ -28,7 +29,7 @@ const confirm = (message: string) => showConfirmationModal({ message }).then(
   () => false
 );
 
-const CrudTable = <R extends { id: number }>({ path, columns, emptyRow, fields, toBody = row => row, saveWarning }: Props<R>) => {
+const CrudTable = <R extends { id: number }>({ path, columns, emptyRow, fields, toBody = row => row, saveWarning, saveRefusal }: Props<R>) => {
   const { t } = useI18n();
   const { enqueueNotification } = useNotification();
   const { data = NO_ROWS, mutate } = useSWR<R[]>(path);
@@ -47,6 +48,11 @@ const CrudTable = <R extends { id: number }>({ path, columns, emptyRow, fields, 
   };
 
   const onSubmit = async (values: Draft<R>) => {
+    const refusal = editing?.id ? saveRefusal?.(values, editing.values) : undefined;
+    if (refusal) {
+      enqueueNotification(refusal, { variant: 'error' });
+      return;
+    }
     const warning = editing?.id ? saveWarning?.(values, editing.values) : undefined;
     if (warning && !(await confirm(warning))) return;
     try {

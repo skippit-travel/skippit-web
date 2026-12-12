@@ -76,11 +76,13 @@ const AdminPlacesPage = () => {
           longitude: toNumber(row.longitude),
           nausysLocationId: row.kind === 'DEPARTURE_POINT' ? toNumber(row.nausysLocationId) : undefined,
         })}
+        saveRefusal={(next, previous) => {
+          const moves = next.parent !== previous.parent || next.kind !== previous.kind;
+          return moves && isInUse(previous.impact) ? t('admin.geo.move.refused', { impact: impactText(previous.impact) }) : undefined;
+        }}
         saveWarning={(next, previous) => {
           const closes = previous.status === Status.ACTIVE && next.status !== Status.ACTIVE;
-          const moves = next.parent !== previous.parent || next.kind !== previous.kind;
-          if (!(closes || moves) || !isInUse(previous.impact)) return undefined;
-          return t(closes ? 'admin.geo.close.warning' : 'admin.geo.move.warning', { impact: impactText(previous.impact) });
+          return closes && isInUse(previous.impact) ? t('admin.geo.close.warning', { impact: impactText(previous.impact) }) : undefined;
         }}
         fields={(
           <>

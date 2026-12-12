@@ -311,7 +311,7 @@ const greek: Record<string, string> = {
   'admin.impact.yachts': '%{smart_count} σκάφος |||| %{smart_count} σκάφη',
   'admin.impact.bookings': '%{smart_count} επερχόμενη κράτηση |||| %{smart_count} επερχόμενες κρατήσεις',
   'admin.geo.close.warning': 'Έτσι κρύβονται %{impact} από νέες αναζητήσεις και κρατήσεις. Οι υπάρχουσες κρατήσεις παραμένουν ορατές. Συνέχεια;',
-  'admin.geo.move.warning': 'Αυτό το μέρος χρησιμοποιείται από %{impact}, οπότε ο διακομιστής θα αρνηθεί να το μετακινήσει ή να αλλάξει το είδος του. Συνέχεια;',
+  'admin.geo.move.refused': 'Αυτό το μέρος χρησιμοποιείται από %{impact}, οπότε δεν μπορεί να μετακινηθεί ή να αλλάξει είδος.',
   'admin.field.nausys.select': 'Επιλέξτε τοποθεσία',
   'admin.field.firstName': 'Όνομα',
   'admin.field.lastName': 'Επώνυμο',
