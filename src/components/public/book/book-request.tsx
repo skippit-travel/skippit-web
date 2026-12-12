@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { ChevronLeft, CalendarClock } from 'lucide-react';
-import api from 'actions/api';
+import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
 import { parseDateOnly } from 'utils/date';
@@ -10,6 +10,7 @@ import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import { HttpResponseCode } from 'utils/vars/commons/http';
 import { placeLabel } from 'utils/helpers/location-helpers';
 import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
@@ -35,10 +36,12 @@ type Props = {
     offer: OfferDef | null;
     cancellation: Api.CancellationResponse | null;
     requireApproval?: boolean;
+    quote?: Api.QuoteResponse;
   };
+  onQuoteChanged?: () => void;
 };
 
-const BookRequest = ({ productType, overview }: Props) => {
+const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const { t, formatCurrency, formatDate } = useI18n();
   const router = useRouter();
   const { id, ...backQuery } = router.query;
@@ -58,8 +61,17 @@ const BookRequest = ({ productType, overview }: Props) => {
     return productType === Product.SKIPPER ? 'BookRequest.message.title.skipper' : 'BookRequest.message.title.yacht';
   };
 
+  const onFailed = (failure: string) => (error: unknown) => {
+    if (onQuoteChanged && isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT) {
+      onQuoteChanged();
+      notifyError('BookRequest.quoteChanged');
+      return;
+    }
+    notifyError(failure);
+  };
+
   const onBookTrip = (skipperId: number) => {
-    const trip = { yacht: id, skipper: skipperId, from, to, guests, message };
+    const trip = { yacht: id, skipper: skipperId, from, to, guests, quote: overview?.quote?.id, message };
     trackLoading(api.post<Api.CreatedTripResponse>(paths.trips, trip)).then(
       ({ data: { skipPayment, yachtBookingId, skipperBookingId } }) => {
         router.push(
@@ -68,7 +80,7 @@ const BookRequest = ({ productType, overview }: Props) => {
             : { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: yachtBookingId, skipperBookingId } }
         );
       },
-      () => notifyError('BookRequest.failed')
+      onFailed('BookRequest.failed')
     );
   };
 
@@ -76,14 +88,14 @@ const BookRequest = ({ productType, overview }: Props) => {
     if (!id || !from || !to || !guests) return;
     if (skipper) return onBookTrip(skipper.id);
     const departure = overview?.requestParams.departure?.ref;
-    trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
+    trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, quote: overview?.quote?.id, message })).then(
       res => {
         router.push({
           pathname: res.data.skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK,
           query: { bookingId: res.data.bookingId },
         });
       },
-      () => notifyError(`${texts}.failed`)
+      onFailed(`${texts}.failed`)
     );
   };
 
