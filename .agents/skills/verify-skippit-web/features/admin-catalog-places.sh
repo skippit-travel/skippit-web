@@ -13,6 +13,7 @@
 # expects: Save stores a departure point's other names one per line and its coordinates, and the public place search finds it by another name (places.tsx: AdminPlacesPage; lines-field.tsx: LinesField) -> Build places
 # expects: a place saved with no parent is refused with the save error notification and the dialog stays open (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Place without parent
 # expects: disabling a place in use first warns with what it would hide, and declining stores nothing (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Warn before disabling
+# expects: closing a place nothing uses saves without a warning (places.tsx: AdminPlacesPage; use-impact-text.ts: isInUse) -> Close an unused place
 # expects: moving a place in use warns, and the server refuses the move with the save error notification (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Refuse a move
 # expects: deleting a place in use is refused with the delete error notification (crud-table.tsx: onDelete) -> Refuse a delete
 # expects: closing a country's market warns with what it would hide; once confirmed, its skippers no longer depart from there (countries.tsx: AdminCountriesPage) -> Close the market
@@ -143,6 +144,21 @@ pw.sh run-code "async page => { $lib
 }" > /dev/null
 admin_api GET /api/admin/places | jq -e --arg n "${p}orphan" 'all(.name != $n)' > /dev/null
 
+step "Close an unused place" "Before anyone departs from it, edit the new marina, set it DISABLED and Save; no warning shows and it is stored DISABLED. Set it ACTIVE again."
+pw.sh run-code "async page => { $lib
+  await page.reload();
+  await search(page, '${p}');
+  for (const status of ['DISABLED', 'ACTIVE']) {
+    const dialog = await editRecord(page, rowOf(page, '${p}marina'));
+    await pick(dialog, 'status', status);
+    await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+    await dialog.waitFor({ state: 'detached' });
+    if (await page.getByText('Continue?').count()) throw new Error('a warning showed for an unused place');
+    await rowOf(page, '${p}marina').getByRole('cell', { name: status, exact: true }).waitFor();
+  }
+}" > /dev/null
+admin_api GET /api/admin/places | jq -e --arg n "${p}marina" 'map(select(.name == $n))[0].status == "ACTIVE"' > /dev/null
+
 step "Warn before disabling" "A skipper departs from the new marina. Edit the marina, set it DISABLED and Save; a warning names the crew member it would hide; Cancel keeps the marina ACTIVE."
 sid=$(skipper.sh create "$crew" --area "${p}marina" | jq -er .skipperId)
 pw.sh run-code "async page => { $lib
@@ -167,7 +183,7 @@ pw.sh run-code "async page => { $lib
   const dialog = await editRecord(page, rowOf(page, '${p}region'));
   await pick(dialog, 'parent', 'Greece');
   await dialog.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByText('This place is used by 2 places · 1 crew member · 0 yachts · 0 upcoming bookings. A place in use cannot change its kind or move. Continue?', { exact: true }).waitFor();
+  await page.getByText('This place is used by 2 places · 1 crew member · 0 yachts · 0 upcoming bookings, so the server will refuse to move it or change its kind. Continue?', { exact: true }).waitFor();
   await answer('Confirm');
   await page.getByText('The row could not be saved.').waitFor();
   await cancelRecord(page.getByRole('dialog'));
