@@ -40,9 +40,9 @@ pw.sh run-code "async page => { $lib
   const greece = rowOf(page, 'Greece');
   await greece.waitFor();
   const shown = await texts(greece);
-  if (shown.slice(1, 5).join() !== 'ACTIVE,GR,Greece,Open') throw new Error('Greece shows ' + shown.join('|'));
-  if (!/^\d+ places? · \d+ crew members? · \d+ yachts? · \d+ upcoming bookings?$/.test(shown[5])) throw new Error('Greece is used by ' + shown[5]);
-  for (const header of ['ID', 'Status', 'ISO', 'Name', 'Market', 'In use', 'Company addresses']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
+  if (shown[1] !== 'ACTIVE' || shown.slice(3, 6).join() !== 'GR,Greece,Open') throw new Error('Greece shows ' + shown.join('|'));
+  if (!/^\d+ places? · \d+ crew members? · \d+ yachts? · \d+ upcoming bookings?$/.test(shown[6])) throw new Error('Greece is used by ' + shown[6]);
+  for (const header of ['ID', 'Status', 'Code', 'ISO', 'Name', 'Market', 'In use', 'Company addresses']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
 }" > /dev/null
 
 step "Add and cancel country" "Add a record; the dialog has 13 name fields; type a value and choose Cancel; the dialog closes and nothing is listed or stored."
@@ -58,7 +58,7 @@ pw.sh run-code "async page => { $lib
 }" > /dev/null
 admin_api GET /api/admin/countries | jq -e --arg c "${p}cancelled" 'all(.code != $c)' > /dev/null
 
-step "Add country" "Add a record with ISO VC, a code, status DISABLED, the market left closed and all 13 names, and Save; the row shows them and the backend stores every value."
+step "Add country" "Add a record with ISO VC, a code, status DISABLED, the market left closed and all 13 names, and Save; the row shows them with the code and the backend stores every value."
 pw.sh run-code "async page => { $lib
   const dialog = await addRecord(page);
   await fillField(dialog, 'iso', 'VC');
@@ -72,7 +72,7 @@ pw.sh run-code "async page => { $lib
   const saved = rowOf(page, '${p}country-EN');
   await saved.waitFor();
   const shown = await texts(saved);
-  if (shown.slice(1, 5).join() !== 'DISABLED,VC,${p}country-EN,Closed') throw new Error('the country shows ' + shown.join('|'));
+  if (shown.slice(1, 6).join() !== 'DISABLED,${p}country,VC,${p}country-EN,Closed') throw new Error('the country shows ' + shown.join('|'));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/country-added.png" > /dev/null
 country=$(admin_api GET /api/admin/countries | jq -er --arg c "${p}country" 'map(select(.code == $c)) | .[0].id')
