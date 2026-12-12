@@ -13,7 +13,7 @@ import NumberField from 'components/general/fields/number-field';
 import LinesField from 'components/general/fields/lines-field';
 import TranslationFields from 'components/cms/table/translation-fields';
 import { createColumns } from 'components/cms/table/data-table';
-import useImpactText from 'hooks/cms/use-impact-text';
+import useImpactText, { isInUse } from 'hooks/cms/use-impact-text';
 import { TRANSLATION_EMPTY } from 'utils/shapes/general/translation-def';
 import { PLACE_STATUSES } from 'utils/helpers/location-helpers';
 import type { AdminPlaceDef, CountryDef, NssLocationDef } from 'utils/shapes/commons/location-shapes';
@@ -79,7 +79,7 @@ const AdminPlacesPage = () => {
         saveWarning={(next, previous) => {
           const closes = previous.status === Status.ACTIVE && next.status !== Status.ACTIVE;
           const moves = next.parent !== previous.parent || next.kind !== previous.kind;
-          if (!(closes || moves) || !previous.impact) return undefined;
+          if (!(closes || moves) || !isInUse(previous.impact)) return undefined;
           return t(closes ? 'admin.geo.close.warning' : 'admin.geo.move.warning', { impact: impactText(previous.impact) });
         }}
         fields={(

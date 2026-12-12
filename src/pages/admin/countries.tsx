@@ -12,7 +12,7 @@ import TranslationFields from 'components/cms/table/translation-fields';
 import { createColumns } from 'components/cms/table/data-table';
 import { CountryDef } from 'utils/shapes/commons/location-shapes';
 import { EMPTY_LOCATION, LOCATION_STATUSES } from 'utils/helpers/location-helpers';
-import useImpactText from 'hooks/cms/use-impact-text';
+import useImpactText, { isInUse } from 'hooks/cms/use-impact-text';
 
 const AdminCountriesPage = () => {
   const { t } = useI18n();
@@ -36,7 +36,7 @@ const AdminCountriesPage = () => {
         toBody={({ status, iso, code, marketEnabled, nameTranslations }) => ({ status, iso, code, marketEnabled, nameTranslations })}
         saveWarning={(next, previous) => {
           const closes = (previous.marketEnabled && !next.marketEnabled) || (previous.status === Status.ACTIVE && next.status !== Status.ACTIVE);
-          return closes && previous.impact ? t('admin.geo.close.warning', { impact: impactText(previous.impact) }) : undefined;
+          return closes && isInUse(previous.impact) ? t('admin.geo.close.warning', { impact: impactText(previous.impact) }) : undefined;
         }}
         fields={(
           <>
