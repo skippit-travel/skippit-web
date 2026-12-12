@@ -7,10 +7,11 @@
 # expects: a tile links to the profile with the from, to and guests of the URL (index.tsx: SearchBusinessAccounts) -> Open results
 # expects: a page that holds every result shows no Show more button (results-grid.tsx: ResultsGrid) -> Open results
 # expects: filters that are not in the URL are not sent to the crew search (search-hooks.ts: parseSearchFilters) -> Open results
-# expects: the departure and guests of the URL go into the profile link (index.tsx: SearchBusinessAccounts) -> Link keeps URL params
+# expects: a region in the URL finds the skippers who depart from a marina inside it, and the place and guests of the URL go into the profile link (index.tsx: SearchBusinessAccounts) -> Link keeps URL params
+# expects: a region the skipper does not depart from leaves the skipper out (search-hooks.ts: parseSearchFilters) -> Link keeps URL params
 # expects: the dates and sort of the URL are sent to the crew search (search-hooks.ts: parseSearchFilters) -> Filters reach the API
 # expects: the crew search is always limited to the skipper account type (search-hooks.ts: parseSearchFilters) -> Filters reach the API
-# expects: a single locations value is sent as a one-item list (search-hooks.ts: parseSearchFilters) -> Filters reach the API
+# expects: the place ref of the URL is sent to the crew search (search-hooks.ts: parseSearchFilters) -> Filters reach the API
 # expects: repeated licenceTypes values are all sent (search-hooks.ts: parseSearchFilters) -> Filters reach the API
 # expects: a single languages value is sent as a one-item list (search-hooks.ts: parseSearchFilters) -> Filters reach the API
 # expects: the price filter in euros is sent in cents (use-search-results.ts: useSearchResults) -> Filters reach the API
@@ -30,6 +31,8 @@ last=$(date -d '+310 days' +%F)
 empty_from=$(date -d '+500 days' +%F)
 empty_to=$(date -d '+505 days' +%F)
 since=$(LC_ALL=C date +'%b %Y')
+attica=$(place.sh ref Attica)
+dodecanese=$(place.sh ref Dodecanese)
 none="No one is free for these dates. Try other dates or fewer filters."
 
 cleanup() {
@@ -76,31 +79,36 @@ pw.sh run-code "async page => {
   return JSON.stringify(requests);
 }" > "$EVIDENCE/open-requests.txt"
 grep -q 'api/search/crew' "$EVIDENCE/open-requests.txt"
-test "$(grep -c -E 'locations=|licenceTypes=|languages=|priceFrom=|priceTo=' "$EVIDENCE/open-requests.txt" || true)" = 0
+test "$(grep -c -E 'place=|licenceTypes=|languages=|priceFrom=|priceTo=' "$EVIDENCE/open-requests.txt" || true)" = 0
 pw.sh screenshot --filename="$EVIDENCE/skipper-results.png" > /dev/null
 
-step "Link keeps URL params" "Open the results with a departure and guests in the URL; the tile links carry that departure and guests next to the dates."
+step "Link keeps URL params" "Open the results for the Attica region with guests; skipper A, who departs from Olympic Marina, shows and its tile link carries the place and guests next to the dates. The Dodecanese leaves skipper A out."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/search?from=$from&to=$to&locations=LAV&guests=3');
+  await page.goto('$WEB/search?from=$from&to=$to&place=$attica&guests=3');
   const linkA = page.getByRole('link', { name: /verify-search-skipper-results-a v[.]/ });
   await linkA.waitFor();
   const href = await linkA.getAttribute('href');
-  if (href !== '/profiles/$id_a?from=$from&to=$to&departure=LAV&guests=3') throw new Error('tile A href ' + href);
+  if (href !== '/profiles/$id_a?from=$from&to=$to&place=${attica/:/%3A}&guests=3') throw new Error('tile A href ' + href);
+  await page.goto('$WEB/search?from=$from&to=$to&place=$dodecanese&guests=3');
+  await page.getByText('$none').or(page.getByRole('heading', { level: 2 })).first().waitFor();
+  await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));
+  if (await linkA.count()) throw new Error('skipper A shows in the Dodecanese');
 }" > /dev/null
 
-step "Filters reach the API" "Open the results with every filter in the URL; the crew search request carries the dates, sort, skipper type, location, licence types, language, prices in cents and page 0."
+step "Filters reach the API" "Open the results with every filter in the URL; the crew search request carries the dates, sort, skipper type, place, licence types, language, prices in cents and page 0."
 pw.sh run-code "async page => {
   const requests = [];
   page.on('request', r => { if (r.url().includes('/api/search/crew')) requests.push(r.url()); });
-  await page.goto('$WEB/search?sort=price:ASC&from=$from&to=$to&locations=LAV&licenceTypes=SAILBOAT&licenceTypes=POWERBOAT&languages=en&priceFrom=100&priceTo=300');
-  await page.getByText('$none').or(page.getByRole('heading', { level: 2 })).first().waitFor();
+  const searched = page.waitForResponse(r => r.url().includes('/api/search/crew'));
+  await page.goto('$WEB/search?sort=price:ASC&from=$from&to=$to&place=$attica&licenceTypes=SAILBOAT&licenceTypes=POWERBOAT&languages=en&priceFrom=100&priceTo=300');
+  await searched;
   return JSON.stringify(requests);
 }" > "$EVIDENCE/filter-requests.txt"
 grep -q -E 'sort=price(:|%3A)ASC' "$EVIDENCE/filter-requests.txt"
 grep -q "from=$from" "$EVIDENCE/filter-requests.txt"
 grep -q "to=$to" "$EVIDENCE/filter-requests.txt"
 grep -q 'types=SKIPPER' "$EVIDENCE/filter-requests.txt"
-grep -q 'locations=LAV' "$EVIDENCE/filter-requests.txt"
+grep -q -E "place=${attica/:/(:|%3A)}" "$EVIDENCE/filter-requests.txt"
 grep -q 'licenceTypes=SAILBOAT' "$EVIDENCE/filter-requests.txt"
 grep -q 'licenceTypes=POWERBOAT' "$EVIDENCE/filter-requests.txt"
 grep -q 'languages=en' "$EVIDENCE/filter-requests.txt"

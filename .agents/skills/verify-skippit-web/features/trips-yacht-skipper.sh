@@ -5,7 +5,7 @@
 # expects: the yacht request page offers the skippers of the yacht's marina who are free on the dates, five at a time with their price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
 # expects: with a skipper picked the page says that both have to accept, retitles the message, and prices the whole trip; going back to no skipper undoes that (book-request.tsx: BookRequest) -> Pick a skipper
 # expects: with no skipper picked, Request to book still asks for the yacht alone (book-request.tsx: onBook) -> Yacht alone
-# expects: a yacht without a marina offers no skipper, and a marina without a free one says so (skipper-picker.tsx: SkipperPicker) -> No skipper
+# expects: a marina without a free skipper says so, and skippers who depart from another marina are not offered (skipper-picker.tsx: SkipperPicker) -> No skipper
 # expects: a trip the server refuses shows an error, the page stays and nothing is booked (book-request.tsx: onBookTrip) -> Refused
 # expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
@@ -48,7 +48,7 @@ pick="const option = page.getByRole('radio', { name: /$skipper v\\./ });
   }
   await option.check();"
 
-step "Pick a skipper" "The traveller opens the request page of a yacht in Lavrio for 8-11 June. Five free skippers show with their prices, and Show more skippers brings the rest. Picking one prices the trip and says that both have to accept; No skipper undoes it."
+step "Pick a skipper" "The traveller opens the request page of a yacht at Olympic Marina for 8-11 June. Five free skippers show with their prices, and Show more skippers brings the rest. Picking one prices the trip and says that both have to accept; No skipper undoes it."
 trips-settings.sh seasons
 trips-settings.sh skip-payment false
 account.sh create "$client" user Verify Traveller > /dev/null
@@ -57,12 +57,12 @@ yacht=$(yacht.sh create "$yacht_name" | jq -er .yachtId)
 for n in 6 5 4 3 2 1; do listing=$(skipper.sh create "$prefix-$n" --from 2027-06-05 --to 2027-06-20 --amount "15$n"); done
 sid=$(jq -er .skipperId <<< "$listing")
 owner=$(jq -er .ownerEmail <<< "$listing")
-price=$(api.sh --as "$client" GET "/api/bookings/overview?product=$sid&from=2027-06-08&to=2027-06-11&guests=4&departure=1" | jq -e .offer.total)
+price=$(api.sh --as "$client" GET "/api/bookings/overview?product=$sid&from=2027-06-08&to=2027-06-11&guests=4&departure=$(place.sh ref 'Olympic Marina')" | jq -e .offer.total)
 yacht_price=$(api.sh --as "$client" GET "/api/bookings/overview?product=$yacht&from=2027-06-08&to=2027-06-11&guests=4" | jq -e .offer.total)
 signin.sh "$client" "/book/yachts/$yacht?from=2027-06-08&to=2027-06-11&guests=4"
 pw.sh run-code "async page => {
   await page.getByRole('heading', { name: 'Add a skipper' }).waitFor();
-  await page.getByText('These skippers sail from Lavrio and are free on your dates.', { exact: true }).waitFor();
+  await page.getByText('These skippers sail from Olympic Marina and are free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count() !== 6) throw new Error('not No skipper and five skippers: ' + await page.getByRole('radio').count());
   if (!await page.getByRole('radio', { name: 'No skipper' }).isChecked()) throw new Error('a skipper is picked already');
   $pick
@@ -89,18 +89,17 @@ pw.sh run-code "async page => {
 test "$(db.sh "select count(*) || '|' || count(companion_fk) $mine")" = "1|0"
 db.sh "delete $mine" > /dev/null
 
-step "No skipper" "When the search finds no free skipper the page says so, and a yacht without a marina offers none."
-adrift_id=$(yacht.sh create "$adrift" | jq -er .yachtId)
+step "No skipper" "When the search finds no free skipper the page says so, and a yacht at Kos Marina offers none of the Olympic Marina skippers."
+adrift_id=$(yacht.sh create "$adrift" --departure 'Kos Marina' | jq -er .yachtId)
 pw.sh run-code "async page => {
   await page.route('**/api/search/crew*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
-  await page.getByText('No skipper from Lavrio is free on your dates.', { exact: true }).waitFor();
+  await page.getByText('No skipper from Olympic Marina is free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count()) throw new Error('a skipper is offered');
   await page.unroute('**/api/search/crew*');
   await page.goto('$WEB/book/yachts/$adrift_id?from=2027-06-08&to=2027-06-11&guests=4');
-  await page.getByRole('button', { name: 'Request to book' }).waitFor();
-  $loaded
-  if (await page.getByRole('heading', { name: 'Add a skipper' }).count()) throw new Error('a yacht without a marina offers skippers');
+  await page.getByText('No skipper from Kos Marina is free on your dates.', { exact: true }).waitFor();
+  if (await page.getByRole('radio').count()) throw new Error('a yacht at Kos Marina offers Olympic Marina skippers');
 }" > /dev/null
 
 step "Refused" "While the page is open the skipper's days are taken. Requesting the trip shows an error, the page stays and nothing is booked."
