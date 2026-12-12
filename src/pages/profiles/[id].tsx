@@ -28,7 +28,7 @@ const SkipperPage = () => {
   const meInfo = useSkipperMeInfo(id);
   const { from, to, guests, departure: wanted, place } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-  const { data: departures = NO_PLACES } = useSWR<PlaceDef[]>(typeof id === 'string' ? [paths.productCrewDepartures(id), { within: place, locale }] : null);
+  const { data: departures = NO_PLACES } = useSWR<PlaceDef[]>(typeof id === 'string' ? [paths.productCrewDepartures(id), { within: place, locale }] : null, { keepPreviousData: true });
   const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? [paths.productCrew(id), { locale }] : null, { keepPreviousData: true });
   const { data: reviews = [] } = useSWR<Api.ReviewResponse[]>(typeof id === 'string' ? [paths.reviews, { crew: id }] : null);
   const departure = departures.some(point => point.ref === wanted) ? wanted : departures.length === 1 ? departures[0].ref : undefined;
