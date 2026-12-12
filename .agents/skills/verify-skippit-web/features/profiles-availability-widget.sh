@@ -5,7 +5,7 @@
 # expects: only days the listing is available on can be picked (product-availability-form.tsx: ProductAvailabilityForm; use-check-availability.ts: useCheckAvailability) -> Pick dates
 # expects: choosing a range puts from and to in the address and keeps the other parameters (product-availability-form.tsx: onRangeChange) -> Pick dates
 # expects: the chosen dates show in the fields and the offer lists the days, Skippit fees, VAT and total (product-availability-form.tsx: ProductAvailabilityForm) -> Pick dates
-# expects: choosing a departure puts it in the address (product-availability-form.tsx: onLocationChange) -> Choose departure and guests
+# expects: choosing a departure puts it in the address (product-availability-form.tsx: onDepartureChange) -> Choose departure and guests
 # expects: typing guests puts the number in the address (product-availability-form.tsx: onGuestsChange) -> Choose departure and guests
 # expects: the Departure field lists every marina the skipper departs from with its region (profiles/[id].tsx: SkipperPage; product-availability-form.tsx: ProductAvailabilityForm) -> Choose departure and guests
 # expects: a skipper that departs from a single marina has it chosen already (profiles/[id].tsx: SkipperPage) -> Open single departure
