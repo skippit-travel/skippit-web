@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # wizard-draft.sh create <prefix>: give the business account <prefix>-owner@example.com a DRAFT skipper listing filled through
 #   the REST API as far as the wizard goes, except the identity card: owner names, birthday, phone, languages, profile photo,
-#   gallery photo, bio, region, both licence types, one qualification and every company field, saved with step STEP_4. An owner
+#   gallery photo, bio, departure from Olympic Marina, cruising around the Cyclades, both licence types, one qualification and every company field, saved with step STEP_4. An owner
 #   that already has a listing keeps it. Prints {"listingId":..,"ownerEmail":..,"firstName":..,"lastName":..,"company":..}.
 # wizard-draft.sh delete <prefix>: mark that owner's listings DELETED through the admin status endpoint.
 # Example: wizard-draft.sh create verify-wizard-submit
@@ -44,9 +44,10 @@ case $command in
       multipart /api/media -F uploadType=GALLERY -F "owner=$id" -F "file=@$("$bin/png.sh" wizard-gallery 3a9d8c);type=image/png" --form-string 'meta={}' > /dev/null
       phone='{"dialCode": "+30", "rawValue": "6912345678", "value": "306912345678"}'
       country=$("$bin/api.sh" GET /api/commons/countries | jq -er '.[0].id')
-      body=$(jq -nc --arg f "$first" --arg l "$last" --arg p "$prefix" --argjson phone "$phone" --argjson country "$country" '{
+      departure=$("$bin/place.sh" ref 'Olympic Marina') cruising=$("$bin/place.sh" ref Cyclades)
+      body=$(jq -nc --arg f "$first" --arg l "$last" --arg p "$prefix" --argjson phone "$phone" --argjson country "$country" --arg departure "$departure" --arg cruising "$cruising" '{
         step: "STEP_4", types: ["SKIPPER"], firstName: $f, lastName: $l, birthday: "1985-05-20", phone: $phone,
-        languages: [{id: 1}, {id: 2}], bio: ($p + " skipper bio: ten years sailing the Cyclades."), regions: [{id: 1}],
+        languages: [{id: 1}, {id: 2}], bio: ($p + " skipper bio: ten years sailing the Cyclades."), departureAreas: [$departure], cruisingAreas: [$cruising],
         licenceTypes: ["SAILBOAT", "POWERBOAT"],
         company: {registeredName: ($p + " Sailing Ltd"), brandName: ($p + " Sailing"), country: {id: $country}, city: "Athens",
           zip: "10431", address: "1 Harbour Street", phone: $phone, email: ($p + "-company@example.com"), vatCode: "EL",
