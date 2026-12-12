@@ -17,7 +17,7 @@
 # expects: confirming Delete availabilities removes the availability dates of Nausys yachts (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
 
 admin=verify-admin-content-nausys-sync-admin@example.com
-nausys_dates="select count(*) from skp_availability_date d join skp_availability a on a.id = d.availability_fk join skp_product p on p.id = a.product_fk where p.external_source_id = '4001'"
+nausys_dates="select count(*) from skp_availability_date d join skp_availability a on a.id = d.availability_fk where a.product_fk = (select y.id from skp_external_ref r join skp_yacht y on y.vessel_fk = r.vessel_fk and y.is_current where r.kind = 'VESSEL' and r.external_key = '4001' order by r.id limit 1)"
 sync_rows() { db.sh "select count(*) from skp_nausys_sync where type = '$1'"; }
 more_rows() { test "$(sync_rows "$1")" -gt "$2"; }
 has_dates() { test "$(db.sh "$nausys_dates")" -gt 0; }

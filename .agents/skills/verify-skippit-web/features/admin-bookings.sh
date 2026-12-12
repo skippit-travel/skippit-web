@@ -23,10 +23,10 @@ customer=$prefix@example.com
 lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")
 
 cleanup() {
-  db.sh "delete from skp_booking where product_fk in (select id from skp_yacht where name = '$prefix')" > /dev/null || true
+  db.sh "delete from skp_booking where product_fk = (select y.id from skp_yacht y join skp_vessel v on v.id = y.vessel_fk where v.name = '$prefix' and y.is_current)" > /dev/null || true
   yacht.sh delete "$prefix" || true
 }
-book() { api.sh --as "$customer" POST /api/bookings "$(jq -nc --argjson p "$yacht" --arg f "$1" --arg t "$2" '{product: $p, from: $f, to: $t, guests: 3}')" | jq -er .bookingId; }
+book() { api.sh --as "$customer" POST /api/bookings "$(jq -nc --argjson p "$yacht" --arg f "$1" --arg t "$2" --arg q "$(yacht.sh quote "$customer" "$yacht" "$1" "$2" 3)" '{product: $p, from: $f, to: $t, guests: 3, quote: $q}')" | jq -er .bookingId; }
 pay() { api.sh --as "$customer" POST "/api/payments/braintree/checkout?bookingId=$1&nonce=verify-fake-nonce" > /dev/null; }
 stored() { db.sh "select book_status, payment_status from skp_booking where id = $1" | tr '\t' ' '; }
 total() { db.sh "select total from skp_booking where id = $1" | LC_ALL=C awk '{ printf "€%.2f", $1 / 100 }'; }
