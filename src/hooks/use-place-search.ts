@@ -10,10 +10,10 @@ type Filters = { product?: Product; setup?: boolean; enabled?: boolean };
 
 export default function usePlaceSearch(query: string, { product, setup, enabled = true }: Filters) {
   const { locale } = useI18n();
-  const { data = NO_PLACES } = useSWR<PlaceDef[]>(enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null, {
+  const { data = NO_PLACES, isLoading } = useSWR<PlaceDef[]>(enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null, {
     keepPreviousData: true,
   });
-  return data;
+  return { places: data, isLoading };
 }
 
 export const featuredPlacesKey = (locale: Language) => [paths.places, { product: Product.SKIPPER, locale }] as const;
