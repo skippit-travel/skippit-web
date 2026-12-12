@@ -24,7 +24,7 @@ const PlacePicker = ({ value, onChange, product, setup, anywhere, open, onOpenCh
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const places = usePlaceSearch(query, { product, setup, enabled: open });
-  const options = [...(anywhere ? [{ value: ANYWHERE, label: t('places.anywhere') }] : []), ...places.map(placeOption)];
+  const options = [...(anywhere && !query.trim() ? [{ value: ANYWHERE, label: t('places.anywhere') }] : []), ...places.map(placeOption)];
   const selected = value === null ? { value: ANYWHERE } : value ? { value: value.ref } : null;
 
   const onSelect = (option: ComboboxOption) => {
