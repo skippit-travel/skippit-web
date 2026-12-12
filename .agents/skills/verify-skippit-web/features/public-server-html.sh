@@ -49,7 +49,7 @@ trips-settings.sh seasons > /dev/null
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)")
 id=$(jq -r .skipperId <<< "$info")
 from=$(jq -r .from <<< "$info")
-yacht_id=$(yacht.sh create "$yacht" --images 1 --location | jq -er .yachtId)
+yacht_id=$(yacht.sh create "$yacht" --images 1 | jq -er .yachtId)
 name=$(api.sh GET "/api/product/crew/$id" | jq -er .name)
 test "$(page home /)" = 200
 has home '>Skippers and yacht charters in Greece | Skippit</title>'

@@ -79,7 +79,7 @@ has search 'Find a skipper in Greece | Skippit</title>'
 step "Greek HTML" "The HTML of the Greek home page, both searches, a skipper, a yacht, the terms and the privacy policy is Greek; the cookie policy, whose text has no Greek, shows the English text."
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)" --amount 1250)
 id=$(jq -r .skipperId <<< "$info")
-boat_id=$(yacht.sh create "$boat" --images 5 --location | jq -er .yachtId)
+boat_id=$(yacht.sh create "$boat" --images 5 | jq -er .yachtId)
 name=$(api.sh GET "/api/product/crew/$id" | jq -er .name)
 test "$(page home /el)" = 200
 has home '<html lang="el"'

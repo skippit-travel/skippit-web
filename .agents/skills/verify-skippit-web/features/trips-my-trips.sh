@@ -17,6 +17,7 @@
 # expects: the trip details show the requested check-in and check-out and the number of days priced (booking-details-content.tsx: BookingDetailsContent, formatDay; booking-details-page.tsx: BookingDetailsPage; offer-breakdown.tsx: OfferBreakdown) -> Check trip dates
 # shares: platform-settings: the high season dates that decide a booking's season
 
+marina=$(place.sh ref 'Olympic Marina')
 prefix=verify-trips-my-trips-$((EPOCHSECONDS % 100000))
 client=$prefix-client@example.com
 other=$prefix-other@example.com
@@ -42,11 +43,11 @@ from=$(jq -r .from <<< "$skipper")
 for offset in 0 1 2 3 4 5 6 7 8 9; do
   first=$(date -d "$from + $offset days" +%F)
   last=$(date -d "$first + 1 day" +%F)
-  post_booking "$(jq -nc --argjson p "$sid" --arg f "$first" --arg t "$last" --arg m "$prefix night $offset" '{product: $p, from: $f, to: $t, guests: 2, departure: 1, message: $m}')" > /dev/null
+  post_booking "$(jq -nc --argjson p "$sid" --arg f "$first" --arg t "$last" --arg m "$prefix night $offset" --arg d "$marina" '{product: $p, from: $f, to: $t, guests: 2, departure: $d, message: $m}')" > /dev/null
 done
 trip_from=$(date -d "$from + 12 days" +%F)
 trip_to=$(date -d "$from + 15 days" +%F)
-trip=$(post_booking "$(jq -nc --argjson p "$sid" --arg f "$trip_from" --arg t "$trip_to" --arg m "$prefix three nights" '{product: $p, from: $f, to: $t, guests: 3, departure: 1, message: $m}')")
+trip=$(post_booking "$(jq -nc --argjson p "$sid" --arg f "$trip_from" --arg t "$trip_to" --arg m "$prefix three nights" --arg d "$marina" '{product: $p, from: $f, to: $t, guests: 3, departure: $d, message: $m}')")
 yid=$(yacht.sh create "$yacht_name" | jq -er .yachtId)
 yacht_booking=$(post_booking "$(jq -nc --argjson p "$yid" '{product: $p, from: "2027-06-08", to: "2027-06-11", guests: 4}')")
 api.sh --as "$client" GET '/api/user/bookings?size=50' | jq -e '.page.totalElements == 12' > /dev/null

@@ -53,7 +53,7 @@ trips-settings.sh seasons
 trips-settings.sh skip-payment false
 account.sh create "$client" user Verify Traveller > /dev/null
 account.sh create "$admin" admin Verify Admin > /dev/null
-yacht=$(yacht.sh create "$yacht_name" --location | jq -er .yachtId)
+yacht=$(yacht.sh create "$yacht_name" | jq -er .yachtId)
 for n in 6 5 4 3 2 1; do listing=$(skipper.sh create "$prefix-$n" --from 2027-06-05 --to 2027-06-20 --amount "15$n"); done
 sid=$(jq -er .skipperId <<< "$listing")
 owner=$(jq -er .ownerEmail <<< "$listing")
