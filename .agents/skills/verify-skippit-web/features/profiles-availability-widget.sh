@@ -7,6 +7,8 @@
 # expects: the chosen dates show in the fields and the offer lists the days, Skippit fees, VAT and total (product-availability-form.tsx: ProductAvailabilityForm) -> Pick dates
 # expects: choosing a departure puts it in the address (product-availability-form.tsx: onLocationChange) -> Choose departure and guests
 # expects: typing guests puts the number in the address (product-availability-form.tsx: onGuestsChange) -> Choose departure and guests
+# expects: the Departure field lists every marina the skipper departs from with its region (profiles/[id].tsx: SkipperPage; product-availability-form.tsx: ProductAvailabilityForm) -> Choose departure and guests
+# expects: a skipper that departs from a single marina has it chosen already (profiles/[id].tsx: SkipperPage) -> Open single departure
 # expects: Request to book without a departure focuses the Departure field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without departure
 # expects: Request to book without guests focuses the Guests field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without guests
 # expects: Request to book with departure, guests and dates opens the booking page of the skipper (product-availability-form.tsx: onBookLocal) -> Request with everything
@@ -22,12 +24,13 @@ traveller=$skp-user@example.com
 owner=$skp-owner@example.com
 ownerphone=$VERIFY_FEATURE-owner
 
-cleanup() { skipper.sh delete "$skp" || true; yacht.sh delete "$yacht" || true; }
+cleanup() { skipper.sh delete "$skp" || true; skipper.sh delete "$skp-one" || true; yacht.sh delete "$yacht" || true; }
 
 step "Open without dates" "A traveller opens a skipper profile with no dates; the widget asks to add dates, shows empty check-in, check-out, Departure and Guests fields, and Request to book is disabled."
 cleanup
 trips-settings.sh seasons > /dev/null
-info=$(skipper.sh create "$skp")
+marina=$(place.sh ref 'Olympic Marina')
+info=$(skipper.sh create "$skp" --area Attica)
 id=$(jq -r .skipperId <<< "$info")
 from=$(jq -r .from <<< "$info")
 to=$(jq -r .to <<< "$info")
@@ -47,7 +50,7 @@ pw.sh run-code "async page => {
   await widget.getByRole('button', { name: 'Check-out Add date' }).waitFor();
   const departure = widget.getByRole('combobox', { name: 'Departure' });
   await departure.waitFor();
-  await departure.locator('option', { hasText: 'Lavrio' }).waitFor({ state: 'attached' });
+  await departure.locator('option', { hasText: 'Olympic Marina' }).waitFor({ state: 'attached' });
   if (await departure.inputValue() !== '') throw new Error('Departure starts as ' + await departure.inputValue());
   const placeholder = departure.locator('option').first();
   const placeholderText = await placeholder.textContent();
@@ -82,17 +85,19 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/widget-offer.png" > /dev/null
 
-step "Choose departure and guests" "Choose Lavrio as the departure and type 3 guests; the address gains departure=LAV and guests=3, and the fields show them."
+step "Choose departure and guests" "Choose Olympic Marina among the skipper's two Attica marinas and type 3 guests; the address gains its place ref as departure and guests=3, and the fields show them."
 pw.sh run-code "async page => {
   const widget = page.getByRole('complementary');
-  await widget.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Lavrio' });
-  await page.waitForFunction(() => location.search.includes('departure=LAV'));
+  const options = await widget.getByRole('combobox', { name: 'Departure' }).locator('option:not([disabled])').allTextContents();
+  if (JSON.stringify(options) !== JSON.stringify(['Alimos Marina · Athens, Attica, Greece', 'Olympic Marina · Lavrio, Attica, Greece'])) throw new Error('the Departure options are ' + JSON.stringify(options));
+  await widget.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Olympic Marina · Lavrio, Attica, Greece' });
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('departure') === '$marina');
   await widget.getByRole('spinbutton', { name: 'Guests' }).fill('3');
   await page.waitForFunction(() => location.search.includes('guests=3'));
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ departure: 'LAV', from: '$d1', guests: '3', to: '$d2' });
+  const expected = JSON.stringify({ departure: '$marina', from: '$d1', guests: '3', to: '$d2' });
   if (query !== expected) throw new Error('address query is ' + query + ', expected ' + expected);
-  if (await widget.getByRole('combobox', { name: 'Departure' }).inputValue() !== 'LAV') throw new Error('the Departure field does not show Lavrio');
+  if (await widget.getByRole('combobox', { name: 'Departure' }).inputValue() !== '$marina') throw new Error('the Departure field does not show Olympic Marina');
   if (await widget.getByRole('spinbutton', { name: 'Guests' }).inputValue() !== '3') throw new Error('the Guests field does not show 3');
 }" > /dev/null
 
@@ -110,7 +115,7 @@ pw.sh run-code "async page => {
 
 step "Request without guests" "With dates and a departure but no guests, choose Request to book; nothing opens and the Guests field has focus."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&departure=LAV');
+  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&departure=$marina');
   const widget = page.getByRole('complementary');
   await widget.getByText('Price for your dates').waitFor();
   await widget.getByRole('button', { name: 'Request to book' }).click();
@@ -122,17 +127,17 @@ pw.sh run-code "async page => {
 
 step "Request with everything" "With dates, a departure and guests, choose Request to book; /book/skippers/<id> opens with all four values."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&guests=2&departure=LAV');
+  await page.goto('$WEB/profiles/$id?from=$d1&to=$d2&guests=2&departure=$marina');
   await page.getByRole('complementary').getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/skippers\/$id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ departure: 'LAV', from: '$d1', guests: '2', to: '$d2' });
+  const expected = JSON.stringify({ departure: '$marina', from: '$d1', guests: '2', to: '$d2' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
 }" > /dev/null
 
 step "Open unavailable dates" "Open a profile with dates the skipper is not available on; the widget says Not available, shows no price and Request to book is disabled."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$id?from=$gone1&to=$gone2&guests=2&departure=LAV');
+  await page.goto('$WEB/profiles/$id?from=$gone1&to=$gone2&guests=2&departure=$marina');
   const widget = page.getByRole('complementary');
   await widget.locator('p', { hasText: 'Not available' }).waitFor();
   if (await widget.getByText('Total').count()) throw new Error('an offer shows for unavailable dates');
@@ -141,7 +146,7 @@ pw.sh run-code "async page => {
 
 step "Open as owner" "The skipper opens their own profile with dates; the price shows but Request to book is disabled, also on a phone-width bar."
 account.sh create "$owner" business Verify Owner > /dev/null
-VERIFY_SESSION=$ownerphone signin.sh "$owner" "/profiles/$id?from=$d1&to=$d2&guests=2&departure=LAV"
+VERIFY_SESSION=$ownerphone signin.sh "$owner" "/profiles/$id?from=$d1&to=$d2&guests=2&departure=$marina"
 VERIFY_SESSION=$ownerphone pw.sh run-code "async page => {
   const widget = page.getByRole('complementary');
   await widget.getByText('Price for your dates').waitFor();
@@ -167,4 +172,13 @@ pw.sh run-code "async page => {
   const state = await page.evaluate(() => ({ path: location.pathname, focused: document.activeElement?.tagName + ':' + document.activeElement?.getAttribute('name') }));
   if (state.path !== '/yachts/$yacht_id') throw new Error('the page moved to ' + state.path);
   if (state.focused !== 'INPUT:guests') throw new Error('focus is on ' + state.focused);
+}" > /dev/null
+
+step "Open single departure" "Open the profile of a skipper who departs only from Olympic Marina; its Departure field has that marina chosen already."
+one_id=$(skipper.sh create "$skp-one" | jq -r .skipperId)
+pw.sh run-code "async page => {
+  await page.goto('$WEB/profiles/$one_id');
+  const departure = page.getByRole('complementary').getByRole('combobox', { name: 'Departure' });
+  await departure.locator('option', { hasText: 'Olympic Marina' }).waitFor({ state: 'attached' });
+  if (await departure.inputValue() !== '$marina') throw new Error('Departure starts as ' + await departure.inputValue());
 }" > /dev/null
