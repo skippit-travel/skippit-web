@@ -240,13 +240,14 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/listing/crew/$id/personal');
   await page.waitForFunction(() => document.querySelector('input[name=firstName]')?.value === '$first');
   await page.getByRole('textbox', { name: 'First name' }).fill('$exitname');
-  await page.route('**/api/business/listings/skippers/$id', route => route.request().method() === 'PUT' ? (route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }))(route) : route.continue());
+  const listing = url => url.pathname.endsWith('/api/business/listings/skippers/$id');
+  await page.route(listing, route => route.request().method() === 'PUT' ? (route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }))(route) : route.continue());
   try {
     await page.getByRole('button', { name: 'Save & Exit' }).click();
     await page.getByRole('alert').filter({ hasText: 'Your listing could not be saved. Please try again.' }).waitFor();
     if (!page.url().endsWith('/listing/crew/$id/personal')) throw new Error('a failed save left the step: ' + page.url());
   } finally {
-    await page.unroute('**/api/business/listings/skippers/$id');
+    await page.unroute(listing);
   }
   await page.getByRole('button', { name: 'Save & Exit' }).click();
   await page.waitForURL('**/business/listings');
@@ -257,7 +258,7 @@ step "Unknown step" "Open an address that is no step; the title is just Listing 
 pw.sh run-code "async page => {
   $navstep
   const [loaded] = await Promise.all([
-    page.waitForResponse(r => r.request().method() === 'GET' && r.url().endsWith('/api/business/listings/skippers/$id')),
+    page.waitForResponse(r => r.request().method() === 'GET' && r.url().split('?')[0].endsWith('/api/business/listings/skippers/$id')),
     page.goto('$WEB/listing/crew/$id/other'),
   ]);
   await navStep(1).waitFor();
@@ -266,7 +267,7 @@ pw.sh run-code "async page => {
   if (await page.locator('main h1').count()) throw new Error('an unknown step shows a heading');
   if (await page.locator('nav[aria-label=\"Listing steps\"] [aria-current=step]').count()) throw new Error('an unknown step is marked current');
   const [saved] = await Promise.all([
-    page.waitForResponse(r => r.request().method() === 'PUT' && r.url().endsWith('/api/business/listings/skippers/$id')),
+    page.waitForResponse(r => r.request().method() === 'PUT' && r.url().split('?')[0].endsWith('/api/business/listings/skippers/$id')),
     page.getByRole('button', { name: 'Next', exact: true }).click(),
   ]);
   if (saved.status() !== 200) throw new Error('the save answered ' + saved.status());

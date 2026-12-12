@@ -48,7 +48,8 @@ pw.sh run-code "async page => {
   const gate = new Promise(r => { release = r; });
   let seen;
   const arrived = new Promise(r => { seen = r; });
-  await page.route('**/api/business/listings/skippers/$aid', async route => { seen(); await gate; await route.continue(); });
+  const listing = url => url.pathname.endsWith('/api/business/listings/skippers/$aid');
+  await page.route(listing, async route => { seen(); await gate; await route.continue(); });
   await page.goto('$(company_url "$aid")', { waitUntil: 'commit' });
   await arrived;
   await page.getByRole('heading', { name: 'Company Details', level: 1 }).waitFor();
@@ -56,7 +57,7 @@ pw.sh run-code "async page => {
   if (await page.getByRole('combobox', { name: 'Company', exact: true }).count() || await page.getByRole('textbox', { name: 'Registered name' }).count()) throw new Error('company fields show before the listing has loaded');
   release();
   await page.getByRole('combobox', { name: 'Company', exact: true }).waitFor();
-  await page.unroute('**/api/business/listings/skippers/$aid');
+  await page.unroute(listing);
 }" > /dev/null
 
 step "Draft company opens in the form" "The select lists the approved and the draft company with the draft one chosen; its values fill the form and there is no divider and no Add new company button."

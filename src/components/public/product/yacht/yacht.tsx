@@ -57,12 +57,10 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
         <ProductMain>
           <ProductSection>
             <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{data.name}</h1>
-            {data.location && (
-              <p className="m-0 mt-3 flex items-center gap-1.5 text-[15px] text-muted">
-                <MapPin size={16} aria-hidden="true" />
-                {data.location.name}
-              </p>
-            )}
+            <p className="m-0 mt-3 flex items-center gap-1.5 text-[15px] text-muted">
+              <MapPin size={16} aria-hidden="true" />
+              {[data.departure.name, ...data.departure.ancestors].join(', ')}
+            </p>
             {capacity.length > 0 && <p className="m-0 mt-2 text-base text-body">{capacity.join(' · ')}</p>}
           </ProductSection>
 
@@ -104,13 +102,13 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             />
           </ProductSection>
 
-          {data.location && (
+          {data.departure.latitude !== undefined && data.departure.longitude !== undefined && (
             <ProductSection title={t('yacht.location')}>
               <div className="overflow-hidden rounded-panel">
                 <GoogleMap
-                  lat={data.location.latitude}
-                  lng={data.location.longitude}
-                  markerTitle={data.location.name}
+                  lat={data.departure.latitude}
+                  lng={data.departure.longitude}
+                  markerTitle={data.departure.name}
                   style={{ width: '100%', height: '420px' }}
                 />
               </div>

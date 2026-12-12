@@ -16,7 +16,7 @@ type Props = {
   departure?: string;
   guests: number | '';
   availableDates: Date[];
-  locations?: { label: string; value?: string }[];
+  departures?: { label: string; value: string; hint?: string }[];
   offer?: OfferDef | null;
   meInfo?: MeInfoDef;
   instant?: boolean;
@@ -26,17 +26,17 @@ type Props = {
 const fieldClass = 'flex h-14 w-full flex-col justify-center border-0 bg-transparent px-3.5 text-left font-sans outline-none focus-visible:bg-tint';
 const fieldLabelClass = 'text-xs font-semibold text-ink';
 
-const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableDates, locations, offer, meInfo, instant, onBook }: Props) => {
+const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableDates, departures, offer, meInfo, instant, onBook }: Props) => {
   const { t } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const guestsRef = useRef<HTMLInputElement>(null);
-  const locationRef = useRef<HTMLSelectElement>(null);
+  const departureRef = useRef<HTMLSelectElement>(null);
   const [datesOpen, setDatesOpen] = useState(false);
 
   function onBookLocal() {
     if (Product.SKIPPER === type && !departure) {
-      locationRef.current?.focus();
+      departureRef.current?.focus();
       return;
     }
     if (!guests) {
@@ -60,7 +60,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
     });
   }
 
-  function onLocationChange(e: ChangeEvent<HTMLSelectElement>) {
+  function onDepartureChange(e: ChangeEvent<HTMLSelectElement>) {
     router.push({ query: { ...router.query, departure: e.target.value } });
   }
 
@@ -91,17 +91,19 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
             </button>
           )}
         />
-        {Product.SKIPPER === type && locations && (
+        {Product.SKIPPER === type && departures && (
           <label className={`${fieldClass} border-t border-line focus-within:bg-tint`}>
             <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.departure')}</span>
             <select
-              ref={locationRef}
+              ref={departureRef}
               value={departure ?? ''}
-              onChange={onLocationChange}
+              onChange={onDepartureChange}
               className="m-0 -ml-1 w-full cursor-pointer border-0 bg-transparent p-0 font-sans text-[15px] text-body outline-none"
             >
-              <option value="" disabled>{t('home.search.where.placeholder')}</option>
-              {locations.map(location => <option key={location.value} value={location.value}>{location.label}</option>)}
+              <option value="" disabled>{t('BusinessProfileCheckAvailability.departure.placeholder')}</option>
+              {departures.map(option => (
+                <option key={option.value} value={option.value}>{option.hint ? `${option.label} · ${option.hint}` : option.label}</option>
+              ))}
             </select>
           </label>
         )}

@@ -1,3 +1,4 @@
+import { placeLabel } from 'utils/helpers/location-helpers';
 import { ReactNode, useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import useCountries from 'hooks/settings/use-countries';
@@ -69,7 +70,12 @@ const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
           />
         </Section>
         <Section title={t('AdminSkipperListing.step2')}>
-          <FactList facts={[{ label: t('AdminSkipperListing.areaGroups'), value: skipper.areaGroups?.map(group => t(group.code)).join(', ') }]} />
+          <FactList
+            facts={[
+              { label: t('AdminSkipperListing.departureAreas'), value: skipper.departureAreas?.map(placeLabel).join(' · ') },
+              { label: t('AdminSkipperListing.cruisingAreas'), value: skipper.cruisingAreas?.map(placeLabel).join(' · ') },
+            ]}
+          />
           {skipper.bio && (
             <div>
               <h3 className="m-0 text-sm font-normal text-muted">{t('AdminSkipperListing.bio')}</h3>

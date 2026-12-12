@@ -22,12 +22,12 @@ const rowClass =
 const SkipperPicker = ({ yachtId, from, to, selected, onSelect }: Props) => {
   const { t, locale, formatCurrency } = useI18n();
   const { data: yacht } = useSWR<YachtDef>([paths.productYacht(yachtId), { locale }]);
-  const marina = yacht?.location;
+  const marina = yacht?.departure;
   const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(
-    marina?.code ? paths.searchCrew : null,
-    { locations: marina?.code, types: 'SKIPPER', from, to, size: 5 }
+    marina ? paths.searchCrew : null,
+    { place: marina?.ref, types: 'SKIPPER', from, to, size: 5 }
   );
-  if (!marina?.code || !items) return null;
+  if (!marina || !items) return null;
 
   return (
     <ProductSection title={t('SkipperPicker.title')}>

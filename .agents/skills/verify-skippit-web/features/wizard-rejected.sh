@@ -106,7 +106,7 @@ pw.sh run-code "async page => {
   if (await page.evaluate(() => window.sawRejection)) throw new Error('Back shows the old rejection');
   release();
   await page.unroute(listing, { behavior: 'wait' });
-  const loaded = page.waitForResponse(response => response.url().endsWith('/api/business/listings/skippers/$id'));
+  const loaded = page.waitForResponse(response => response.url().split('?')[0].endsWith('/api/business/listings/skippers/$id'));
   await page.goto('$WEB/listing/crew/$id/company');
   await loaded;
   await page.getByRole('button', { name: 'Submit for Review' }).waitFor();

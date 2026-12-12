@@ -15,6 +15,7 @@ import ProductContainer from 'components/public/product/product-container';
 import SkipperReviews from 'components/public/product/crew/skipper-reviews';
 import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
+import { placeLabel } from 'utils/helpers/location-helpers';
 import type * as Api from 'utils/shapes/api-types';
 
 const Gallery = dynamic(import('components/general/photo/gallery'));
@@ -25,10 +26,10 @@ type Props = {
   meInfo?: MeInfoDef;
   from?: string;
   to?: string;
-  departure: string;
+  departure?: string;
   guests: number | '';
   availableDates: Array<Date>;
-  locations: { label: string; value?: string }[];
+  departures: { label: string; value: string; hint?: string }[];
   offer?: OfferDef | null;
   onBook: (offer?: OfferDef) => void;
 };
@@ -47,7 +48,7 @@ const DetailList = ({ title, items }: { title: string; items: { key: string | nu
   );
 };
 
-const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests, availableDates, locations, offer, onBook }: Props) => {
+const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests, availableDates, departures, offer, onBook }: Props) => {
   const { t, formatDate } = useI18n();
   const images = profile?.galleryPhotos?.filter(image => image.uploadType === UploadType.GALLERY) ?? [];
 
@@ -101,10 +102,11 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
         )}
 
         <ProductSection>
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id ?? '', label: t(language.code ?? '', { _: language.description ?? '' }) })) ?? []} />
             <DetailList title={t('BusinessProfile.licence-types')} items={profile.licenceTypes?.map(type => ({ key: type, label: t(type) })) ?? []} />
-            <DetailList title={t('BusinessProfile.travels')} items={profile.areaGroups?.map(areaGroup => ({ key: areaGroup.id, label: t(areaGroup.code) })) ?? []} />
+            <DetailList title={t('BusinessProfile.departs')} items={profile.departureAreas?.map(place => ({ key: place.ref, label: placeLabel(place) })) ?? []} />
+            <DetailList title={t('BusinessProfile.cruises')} items={profile.cruisingAreas?.map(place => ({ key: place.ref, label: placeLabel(place) })) ?? []} />
           </div>
         </ProductSection>
 
@@ -143,7 +145,7 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
           departure={departure}
           guests={guests}
           availableDates={availableDates}
-          locations={locations}
+          departures={departures}
           offer={offer}
           meInfo={meInfo}
           instant={profile.requireApproval === false}

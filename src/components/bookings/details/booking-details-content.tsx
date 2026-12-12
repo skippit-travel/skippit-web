@@ -8,6 +8,7 @@ import type { ImageUrls } from 'utils/shapes/general/image-shape';
 import Avatar from 'components/general/avatar';
 import Review from 'components/general/review';
 import FactList from 'components/general/fact-list';
+import { placeLabel } from 'utils/helpers/location-helpers';
 import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
 import CompanionBooking from 'components/bookings/details/companion-booking';
@@ -64,6 +65,7 @@ const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
           facts={[
             { label: t('BookRequest.details.checkIn'), value: formatDay(parseDateOnly(booking.from)) },
             { label: t('BookRequest.details.checkOut'), value: formatDay(parseDateOnly(booking.to)) },
+            { label: t('BookRequest.details.departure'), value: booking.departure && placeLabel(booking.departure) },
             { label: t('BookRequest.details.guests'), value: booking.guests },
             { label: t('BookingDetailsContent.booking.date'), value: booking.insertedAt && formatDay(new Date(booking.insertedAt)) },
           ]}

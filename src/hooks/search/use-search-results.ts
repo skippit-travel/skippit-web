@@ -17,6 +17,6 @@ export default function useSearchResults<Teaser, T>(path: string, transform: (te
 export const serverRenderSearch = (path: string) =>
   serverRender((query, locale) => [
     { key: getPageKey(path, toApiQuery(query), 0), paged: true },
-    { key: [paths.commonsLocations, { locale }] },
+    ...(typeof query.place === 'string' && query.place ? [{ key: [paths.place(query.place), { locale }] as const, optional: true }] : []),
     { key: paths.commonsLanguages },
   ]);

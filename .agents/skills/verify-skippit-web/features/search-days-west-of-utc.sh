@@ -8,6 +8,7 @@
 # expects: west of UTC the request page shows the requested days and the refund dates (book-request.tsx: formatDay; cancellation-policy.tsx: CancellationPolicy) -> Open request
 # shares: platform-settings: the high season dates, set when missing
 
+marina=$(place.sh ref 'Olympic Marina')
 prefix=verify-search-west-$((EPOCHSECONDS % 100000))
 
 cleanup() { skipper.sh delete "$prefix" || true; }
@@ -71,11 +72,11 @@ pw.sh run-code "async page => {
 }" > /dev/null
 
 step "Open request" "Open the booking request page; it shows the requested days and the refund dates."
-overview=$(api.sh --as "$client" GET "/api/bookings/overview?product=$skipper&from=$a&to=$b&guests=2&departure=LAV")
+overview=$(api.sh --as "$client" GET "/api/bookings/overview?product=$skipper&from=$a&to=$b&guests=2&departure=$marina")
 full=$(refund_day "$(jq -r .cancellation.fullRefundDate <<< "$overview")")
 partial=$(refund_day "$(jq -r .cancellation.partialRefundDate <<< "$overview")")
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$skipper?from=$a&to=$b&guests=2&departure=LAV');
+  await page.goto('$WEB/book/skippers/$skipper?from=$a&to=$b&guests=2&departure=$marina');
   await page.getByText('$(text_day "$a")', { exact: true }).waitFor({ timeout: 5000 });
   await page.getByText('$(text_day "$b")', { exact: true }).waitFor({ timeout: 5000 });
   await page.getByText('Full refund until $full', { exact: true }).waitFor({ timeout: 5000 });

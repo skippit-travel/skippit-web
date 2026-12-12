@@ -6,17 +6,14 @@ import UploadGallery from 'components/general/photo/upload-gallery';
 import UploadPhoto from 'components/settings/personal/upload-photo';
 import ListingSection from 'components/business/listing/listing-section';
 import TextField from 'components/general/fields/text-field';
-import SelectField from 'components/general/fields/select-field';
+import PlacesField from 'components/general/fields/places-field';
 import useUpload from 'hooks/file/use-upload';
 import type { CrewFormValues } from 'utils/helpers/listing/crew-helpers';
-import type { SelectOption } from 'components/general/inputs/select-input';
 
 type Upload = ReturnType<typeof useUpload>;
 
 type Props = {
   skipperId: number;
-  regionsOptions: SelectOption[];
-  areaGroupsOptions: SelectOption[];
   onUploadUserPhoto: (acceptedFiles: File[]) => void;
   onDeleteUserPhoto: () => void;
   onUpload: Upload['onUpload'];
@@ -25,8 +22,6 @@ type Props = {
 
 const CrewListingProfile = ({
   skipperId,
-  regionsOptions,
-  areaGroupsOptions,
   onUploadUserPhoto,
   onDeleteUserPhoto,
   onUpload,
@@ -80,11 +75,11 @@ const CrewListingProfile = ({
         <UploadGallery values={galleryPhotos} onUpload={onDropImage} onDelete={onDeleteImage} />
         {error('galleryPhotos')}
       </ListingSection>
-      <ListingSection title={t('listing.crew.profile.regions.title')} description={t('listing.crew.profile.regions.description')}>
-        <SelectField name="regions" placeholder={t('listing.crew.profile.regions.select')} options={regionsOptions} allOption />
+      <ListingSection title={t('listing.crew.profile.departure-areas.title')} description={t('listing.crew.profile.departure-areas.description')}>
+        <PlacesField name="departureAreas" addLabel={t('listing.crew.profile.departure-areas.add')} />
       </ListingSection>
-      <ListingSection title={t('listing.crew.profile.working-area.title')} description={t('listing.crew.profile.working-area.description')}>
-        <SelectField name="areaGroups" placeholder={t('listing.crew.profile.working-area.select')} options={areaGroupsOptions} allOption />
+      <ListingSection title={t('listing.crew.profile.cruising-areas.title')} description={t('listing.crew.profile.cruising-areas.description')}>
+        <PlacesField name="cruisingAreas" addLabel={t('listing.crew.profile.cruising-areas.add')} />
       </ListingSection>
     </>
   );

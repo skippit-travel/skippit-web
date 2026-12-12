@@ -9,6 +9,7 @@
 # expects: after the payment the customer reads Booking confirmed, and the customer and the owner see it approved and paid (success.tsx: PaymentSuccessPage) -> See it confirmed
 # shares: platform-settings: the platform high season dates and skipPayment
 
+marina=$(place.sh ref 'Olympic Marina')
 prefix=verify-book-inst-$((EPOCHSECONDS % 100000))
 client=$prefix-client@example.com
 admin=verify-book-inst-admin@example.com
@@ -69,7 +70,7 @@ test "$(options)" = '[2,9,false]'
 step "Open profile" "The customer opens the skipper's profile with dates; the button says Book now, on a wide screen and on a phone, and leads to the booking page."
 signin.sh "$client" /settings
 pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$sid?from=$from&to=$to&guests=2&departure=LAV');
+  await page.goto('$WEB/profiles/$sid?from=$from&to=$to&guests=2&departure=$marina');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole('button', { name: 'Book now' }).filter({ visible: true }).waitFor();
   await page.setViewportSize({ width: 1440, height: 900 });
