@@ -41,7 +41,7 @@ export default function useCrewListing(id: number | undefined) {
   const [submitErrors, setErrors] = useState<NestedRecord>();
   const { data: commonsData } = useSWR<ApiCommons>([paths.commons, { locale }]);
   const { data: companiesData } = useSWR<Api.CompanyDetailsResponse[]>(paths.companies, { revalidateOnFocus: true });
-  const { data: listing, mutate } = useSWR<Listing>(id ? paths.businessSkipper(id) : null);
+  const { data: listing, mutate } = useSWR<Listing>(id ? [paths.businessSkipper(id), { locale }] : null);
   const commons = commonsData ? transformCommons(commonsData, t) : InitialCommonsValues;
   const companies = companiesData ? transformCrewListingCompanies(companiesData, t) : [];
   const crew = listing?.values ? transformCrewListing(listing.values) : CrewInitialValues;
@@ -84,7 +84,7 @@ export default function useCrewListing(id: number | undefined) {
 
   const draftSave = (values: CrewFormValues) => {
     if (!id) return;
-    return api.put<Listing>(paths.businessSkipper(id), transformValues(values)).then(res => {
+    return api.put<Listing>(paths.businessSkipper(id), transformValues(values), { params: { locale } }).then(res => {
       mutate({ values: { ...listing?.values, ...res.data.values }, errors: res.data.errors }, { revalidate: false });
       setErrors(transformErrors(res.data.errors ?? {}, 'crew'));
     });
@@ -92,7 +92,7 @@ export default function useCrewListing(id: number | undefined) {
 
   const submit = async (values: CrewFormValues) => {
     if (!id) return;
-    const res = await api.put<Listing>(paths.businessSkipper(id), transformValues(values));
+    const res = await api.put<Listing>(paths.businessSkipper(id), transformValues(values), { params: { locale } });
     if (!Object.keys(res.data.errors ?? {}).length) setIsIdentityCardModalOpen(true);
     else setErrors(transformErrors(res.data.errors ?? {}, 'crew'));
   };

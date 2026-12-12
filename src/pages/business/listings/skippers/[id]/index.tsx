@@ -23,6 +23,7 @@ import BusinessProfileEdit from 'components/business/profile/edit/business-profi
 import { transformCrewListingView } from 'utils/transform/transform-crew-listing';
 import type PhoneDef from 'utils/shapes/general/phone-def';
 import type { OptionValue } from 'components/general/inputs/select-input';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 
 const BusinessListingsSkippersPage = () => {
   const { t } = useI18n();
@@ -47,8 +48,12 @@ const BusinessListingsSkippersPage = () => {
     save(paths.businessSkipperLanguages(id), { languages: value.map(val => ({ id: val })) });
   }
 
-  function onRegionSubmit(value: OptionValue[]) {
-    save(paths.businessSkipperRegions(id), { regions: value.map(val => ({ id: val })) });
+  function onDepartureAreasSubmit(value: PlaceDef[]) {
+    save(paths.businessSkipperDepartureAreas(id), { areas: value.map(place => place.ref) });
+  }
+
+  function onCruisingAreasSubmit(value: PlaceDef[]) {
+    save(paths.businessSkipperCruisingAreas(id), { areas: value.map(place => place.ref) });
   }
 
   function onPhoneSubmit(value: PhoneDef) {
@@ -90,7 +95,8 @@ const BusinessListingsSkippersPage = () => {
           onDeleteImage={onDelete}
           onBioSubmit={onBioSubmit}
           onLanguagesSubmit={onLanguagesSubmit}
-          onRegionSubmit={onRegionSubmit}
+          onDepartureAreasSubmit={onDepartureAreasSubmit}
+          onCruisingAreasSubmit={onCruisingAreasSubmit}
           onPhoneSubmit={onPhoneSubmit}
           onBirthSubmit={onBirthSubmit}
         />

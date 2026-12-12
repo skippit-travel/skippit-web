@@ -16,14 +16,17 @@
 # expects: a request emails the traveller and the skipper (book-request.tsx: onBook) -> Request skipper
 # expects: after the request the traveller goes to the payment page with the booking id (book-request.tsx: onBook) -> Request skipper
 # expects: when the platform skips payment the traveller goes to the request sent page instead (book-request.tsx: onBook) -> Request without payment
-# expects: the yacht request page shows the yacht's trip details without a departure, titles the message Message the charter company and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
+# expects: the yacht request page shows the yacht's trip details with the yacht's home marina as departure, titles the message Message the charter company and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
 # expects: Request to book stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
 # expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates and guests (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a profile link without guests leaves the guests field empty (use-book-params.ts: useBookParams) -> Continue from profile
-# expects: a skipper request with the departure code of the app's own link is stored with that departure (book-request.tsx: onBook) -> Request with a location code
-# expects: a request the server refuses shows an error and the page stays (book-request.tsx: onBook) -> Request refused
+# expects: a skipper request with the departure place of the app's own link is stored with that departure point (book-request.tsx: onBook) -> Request with a departure place
+# expects: a request for a departure point the skipper does not cover is refused by the server, an error shows and the page stays (book-request.tsx: onBook) -> Request refused
 # shares: platform-settings: the platform's skipPayment flag
 
+marina=$(place.sh ref 'Olympic Marina')
+kos=$(place.sh ref 'Kos Marina')
+marina_q=${marina/:/%3A}
 prefix=verify-trips-req-$((EPOCHSECONDS % 100000))
 client=$prefix-client@example.com
 yacht_name=$prefix-yacht
@@ -51,19 +54,19 @@ owner=$(jq -r .ownerEmail <<< "$skipper")
 from=$(jq -r .from <<< "$skipper")
 a=$(date -d "$from + 10 days" +%F)
 b=$(date -d "$from + 13 days" +%F)
-overview=$(api.sh --as "$client" GET "/api/bookings/overview?product=$sid&from=$a&to=$b&guests=2&departure=LAV")
+overview=$(api.sh --as "$client" GET "/api/bookings/overview?product=$sid&from=$a&to=$b&guests=2&departure=$marina")
 full=$(refund "$(jq -r .cancellation.fullRefundDate <<< "$overview")")
 partial=$(refund "$(jq -r .cancellation.partialRefundDate <<< "$overview")")
-signin.sh "$client" "/book/skippers/$sid?from=$a&to=$b&guests=2&departure=LAV"
+signin.sh "$client" "/book/skippers/$sid?from=$a&to=$b&guests=2&departure=$marina"
 pw.sh run-code "async page => {
   $fact
   await page.getByRole('heading', { name: 'Your trip' }).waitFor();
   await page.getByRole('heading', { name: 'Request to book', level: 1 }).waitFor();
   const back = await page.getByRole('link', { name: 'Back', exact: true }).getAttribute('href');
-  if (back !== '/profiles/$sid?from=$a&to=$b&guests=2&departure=LAV') throw new Error('Back links ' + back);
+  if (back !== '/profiles/$sid?from=$a&to=$b&guests=2&departure=$marina_q') throw new Error('Back links ' + back);
   if (await fact('Check-in') !== '$(day "$a")') throw new Error('check-in ' + await fact('Check-in'));
   if (await fact('Check-out') !== '$(day "$b")') throw new Error('check-out ' + await fact('Check-out'));
-  if (await fact('Departure') !== 'Lavrio') throw new Error('departure ' + await fact('Departure'));
+  if (await fact('Departure') !== 'Olympic Marina, Lavrio') throw new Error('departure ' + await fact('Departure'));
   if (await fact('Guests') !== '2') throw new Error('guests ' + await fact('Guests'));
   await page.getByRole('heading', { name: 'Message your skipper' }).waitFor();
   if (await page.getByRole('textbox').inputValue() !== '') throw new Error('the message starts filled');
@@ -113,7 +116,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
 
 step "Request without guests" "Open the request page without guests and choose Request to book; nothing is sent, the page stays and no booking exists."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&departure=LAV');
+  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&departure=$marina');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   let posts = 0;
@@ -130,7 +133,7 @@ message="$prefix hello skipper"
 client_mail=$(count_mail "$client")
 owner_mail=$(count_mail "$owner")
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&guests=2&departure=LAV');
+  await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&guests=2&departure=$marina');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   await page.getByRole('textbox').fill('$message');
@@ -154,7 +157,7 @@ trips-settings.sh skip-payment true
 c=$(date -d "$from + 20 days" +%F)
 d=$(date -d "$from + 22 days" +%F)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$c&to=$d&guests=2&departure=LAV');
+  await page.goto('$WEB/book/skippers/$sid?from=$c&to=$d&guests=2&departure=$marina');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
@@ -164,7 +167,7 @@ pw.sh run-code "async page => {
 trips-settings.sh skip-payment false
 pw.sh screenshot --filename="$EVIDENCE/request-without-payment.png" > /dev/null
 
-step "Open yacht request" "Open a yacht's request page; it shows the trip without a departure, the yacht owner message title and the priced offer."
+step "Open yacht request" "Open a yacht's request page; it shows the trip with the yacht's home marina as departure, the yacht owner message title and the priced offer."
 yid=$(yacht.sh create "$yacht_name" | jq -er .yachtId)
 yacht_overview=$(api.sh --as "$client" GET "/api/bookings/overview?product=$yid&from=2027-06-08&to=2027-06-11&guests=3")
 pw.sh run-code "async page => {
@@ -175,7 +178,7 @@ pw.sh run-code "async page => {
   if (await fact('Check-in') !== '$(day 2027-06-08)') throw new Error('check-in ' + await fact('Check-in'));
   if (await fact('Check-out') !== '$(day 2027-06-11)') throw new Error('check-out ' + await fact('Check-out'));
   if (await fact('Guests') !== '3') throw new Error('guests ' + await fact('Guests'));
-  if (await page.locator('dt', { hasText: 'Departure' }).count()) throw new Error('a yacht request shows a departure');
+  if (await fact('Departure') !== 'Olympic Marina, Lavrio') throw new Error('yacht departure ' + await fact('Departure'));
   const back = await page.getByRole('link', { name: 'Back', exact: true }).getAttribute('href');
   if (back !== '/yachts/$yid?from=2027-06-08&to=2027-06-11&guests=3') throw new Error('Back links ' + back);
   for (const [label, amount] of [['3 days trip', '$(eur "$(jq .offer.amount <<< "$yacht_overview")")'], ['Total', '$(eur "$(jq .offer.total <<< "$yacht_overview")")']]) {
@@ -198,11 +201,11 @@ step "Continue from profile" "Open a skipper profile and a yacht page with searc
 e=$(date -d "$from + 30 days" +%F)
 f=$(date -d "$from + 32 days" +%F)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$sid?from=$e&to=$f&guests=2&departure=LAV');
+  await page.goto('$WEB/profiles/$sid?from=$e&to=$f&guests=2&departure=$marina');
   await page.getByRole('spinbutton', { name: 'Guests' }).waitFor();
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.waitForURL('**/book/skippers/$sid?from=$e&to=$f&guests=2&departure=LAV');
+  await page.waitForURL('**/book/skippers/$sid?from=$e&to=$f&guests=2&departure=$marina_q');
   await page.goto('$WEB/yachts/$yid?from=2027-06-14&to=2027-06-16&guests=3');
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
@@ -212,28 +215,29 @@ pw.sh run-code "async page => {
   if (await page.getByRole('spinbutton', { name: 'Guests' }).inputValue() !== '') throw new Error('guests are filled without a guests parameter');
 }" > /dev/null
 
-step "Request with a location code" "Request the skipper with the departure code the app's own link carries; a booking is stored and the payment page opens."
+step "Request with a departure place" "Request the skipper with the departure place the app's own link carries; a booking is stored and the payment page opens."
 g=$(date -d "$from + 40 days" +%F)
 h=$(date -d "$from + 42 days" +%F)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$g&to=$h&guests=2&departure=LAV');
+  await page.goto('$WEB/book/skippers/$sid?from=$g&to=$h&guests=2&departure=$marina');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL('**/payments/bank?bookingId=*', { timeout: 8000 });
   return page.url();
-}" | tee "$EVIDENCE/location-code-request.txt" > /dev/null
-code_booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/location-code-request.txt")
+}" | tee "$EVIDENCE/departure-place-request.txt" > /dev/null
+code_booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/departure-place-request.txt")
 departure_id=$(jq -r .requestParams.departure.id <<< "$overview")
-db.sh "select departure_fk from skp_booking where id = $code_booking" | tee "$EVIDENCE/location-code-departure.txt" | grep -qx "$departure_id"
+db.sh "select departure_fk from skp_booking where id = $code_booking" | tee "$EVIDENCE/departure-place-departure.txt" | grep -qx "$departure_id"
 
-step "Request refused" "Request the skipper from a link whose departure code matches no location; the server refuses the request, an error shows and the page stays."
+step "Request refused" "Send the skipper request for a marina the skipper does not cover; the server refuses the request, an error shows and the page stays."
 i=$(date -d "$from + 50 days" +%F)
 j=$(date -d "$from + 52 days" +%F)
 pw.sh run-code "async page => {
-  await page.goto('$WEB/book/skippers/$sid?from=$i&to=$j&guests=2&departure=NOWHERE');
+  await page.goto('$WEB/book/skippers/$sid?from=$i&to=$j&guests=2&departure=$marina');
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
+  await page.route('**/api/bookings', route => route.continue({ postData: JSON.stringify({ ...route.request().postDataJSON(), departure: '$kos' }) }));
   const answered = page.waitForResponse(r => r.request().method() === 'POST' && r.url().includes('/api/bookings'));
   await page.getByRole('button', { name: 'Request to book' }).click();
   const status = (await answered).status();

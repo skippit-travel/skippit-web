@@ -2,11 +2,11 @@
 # touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx
 # covers: /yachts/[id]
 # expects: an unknown yacht id shows the Not Found image and no yacht (yachts/[id].tsx: BoatPage) -> Open unknown yacht
-# expects: the page shows the yacht's name and its location (yacht.tsx: Yacht) -> Open yacht page
+# expects: the page shows the yacht's name and its departure point with the places above it (yacht.tsx: Yacht) -> Open yacht page
 # expects: the capacity line joins guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
 # expects: equipment is listed under its category (yacht.tsx: Yacht) -> Open yacht page
 # expects: check-in and check-out times show in 12-hour form with their days (yacht.tsx: Yacht) -> Open yacht page
-# expects: a yacht with a location shows a Location section with a map area (yacht.tsx: Yacht) -> Open yacht page
+# expects: a yacht whose departure point has coordinates shows a Location section with a map area (yacht.tsx: Yacht) -> Open yacht page
 # expects: Specifications lists length, beam, draught, main sail type, engine, fuel tank and water tank (yacht.tsx: Yacht) -> Open yacht page
 # expects: the extra services and extra options sections are hidden when the yacht has none (yacht.tsx: Yacht) -> Open yacht page
 # expects: more than four photos show as a mosaic of five tiles with a Show all button counting every photo (gallery.tsx: Gallery) -> Open yacht page
@@ -15,7 +15,7 @@
 # expects: Show all opens the lightbox on the first photo, a tile opens it on that photo, next and previous wrap around the full list, and closing hides it (gallery.tsx: Gallery) -> Browse photos
 # expects: on a phone only the first tile shows next to the Show all button (gallery.tsx: Gallery) -> Open yacht on a phone
 # expects: a yacht without photos has no gallery (yacht.tsx: Yacht) -> Open bare yacht
-# expects: a yacht without location, capacity or equipment hides those parts (yacht.tsx: Yacht) -> Open bare yacht
+# expects: a yacht without capacity or equipment hides those parts, and one whose departure point has no coordinates shows no Location section (yacht.tsx: Yacht) -> Open bare yacht
 # expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
 # expects: Request to book opens the yacht booking page with the dates and guests of the address and no departure (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
 # expects: the booking page summarises the yacht with a link back to it (product-summary.tsx: ProductSummary) -> Request to book a yacht
@@ -24,12 +24,18 @@
 base=verify-profiles-yacht-page
 traveller=$base-user@example.com
 
-cleanup() { for suffix in full four one bare; do yacht.sh delete "$base-$suffix" || true; done; }
+admin=verify-fixture-admin@example.com
+cleanup() {
+  for suffix in full four one bare; do yacht.sh delete "$base-$suffix" || true; done
+  for id in $(api.sh --as "$admin" GET /api/admin/places | jq -r --arg n "$base-marina" '.[] | select(.name == $n) | .id'); do api.sh --as "$admin" DELETE "/api/admin/places/$id" > /dev/null || true; done
+}
 
 step "Open unknown yacht" "Open /yachts/999999999; the Not Found image shows, with no yacht heading."
 cleanup
 trips-settings.sh seasons > /dev/null
-full_id=$(yacht.sh create "$base-full" --images 6 --location | jq -er .yachtId)
+account.sh create "$admin" admin > /dev/null
+api.sh --as "$admin" POST /api/admin/places "$(jq -nc --arg n "$base-marina" --arg parent "$(place.sh ref Lavrio)" '{status: "ACTIVE", kind: "DEPARTURE_POINT", parent: $parent, nameTranslations: {textEN: $n}, latitude: 37.71, longitude: 24.06}')" > /dev/null
+full_id=$(yacht.sh create "$base-full" --images 6 --departure "$base-marina" | jq -er .yachtId)
 four_id=$(yacht.sh create "$base-four" --images 4 | jq -er .yachtId)
 one_id=$(yacht.sh create "$base-one" --images 1 | jq -er .yachtId)
 bare_id=$(yacht.sh create "$base-bare" --bare | jq -er .yachtId)
@@ -40,11 +46,11 @@ pw.sh run-code "async page => {
   if (await page.getByRole('heading', { level: 1 }).count()) throw new Error('a missing yacht shows a yacht heading');
 }" > /dev/null
 
-step "Open yacht page" "Open the yacht with six photos and a location; it shows the name, location, capacity, equipment by category, check-in and check-out facts, a Location section, the specifications and a five-tile gallery with Show all 6 photos."
+step "Open yacht page" "Open the yacht with six photos at a marina with coordinates; it shows the name, the marina with the places above it, capacity, equipment by category, check-in and check-out facts, a Location section, the specifications and a five-tile gallery with Show all 6 photos."
 pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$full_id');
   await page.getByRole('heading', { level: 1, name: '$base-full' }).waitFor();
-  await page.getByText('Lavrio', { exact: true }).waitFor();
+  await page.getByText('$base-marina, Lavrio, Attica, Greece', { exact: true }).waitFor();
   await page.getByText('8 guests · 3 cabins · 8 berths · 2 bathrooms', { exact: true }).waitFor();
   await page.getByRole('heading', { level: 2, name: 'Equipment on board' }).waitFor();
   const equipment = (await page.getByRole('heading', { level: 3, name: 'Navigation' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
@@ -118,10 +124,11 @@ VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
 }" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh screenshot --filename="$EVIDENCE/yacht-phone.png" > /dev/null
 
-step "Open bare yacht" "Open the yacht with no photos, location, capacity, equipment or times; it shows only its name, the check-in heading without facts and three specifications."
+step "Open bare yacht" "Open the yacht with no photos, capacity, equipment or times at a marina without coordinates; it shows only its name, its marina, the check-in heading without facts and three specifications."
 pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$bare_id');
   await page.getByRole('heading', { level: 1, name: '$base-bare' }).waitFor();
+  await page.getByText('Olympic Marina, Lavrio, Attica, Greece', { exact: true }).waitFor();
   if (await page.getByRole('button', { name: /Open photo|Show all/ }).count()) throw new Error('a yacht without photos shows a gallery');
   for (const title of ['Equipment on board', 'Location', 'Extra services', 'Extra options']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);

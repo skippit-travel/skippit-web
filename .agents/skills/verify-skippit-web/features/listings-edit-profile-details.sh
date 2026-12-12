@@ -1,14 +1,16 @@
-# Edit a skipper listing's description, languages, working areas, phone and birth date in place on its profile page.
-# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx src/components/general/inputs/date-picker-input.tsx
+# Edit a skipper listing's description, languages, departure and cruising areas, phone and birth date in place on its profile page.
+# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx src/components/general/inputs/date-picker-input.tsx src/components/general/places/places-input.tsx
 # covers: /business/listings/skippers/[id]
 # expects: the page shows the listing's name, breadcrumbs and a View profile link to its public profile (index.tsx: BusinessListingsSkippersPage) -> Open profile
-# expects: each row shows its current value: description, languages, working areas, phone, birth date, licence types and qualifications (business-profile-edit.tsx: BusinessProfileEdit, labelsOf) -> Open profile
+# expects: each row shows its current value: description, languages, departure and cruising areas with their parent place, phone, birth date, licence types and qualifications (business-profile-edit.tsx: BusinessProfileEdit, labelsOf) -> Open profile
 # expects: licence types and qualifications cannot be edited and point to support (business-profile-edit.tsx: BusinessProfileEdit, tip) -> Open profile
 # expects: the description accepts at most 1500 characters (business-profile-edit.tsx: BusinessProfileEdit) -> Limit description length
-# expects: Cancel closes an editor and restores the stored value (business-profile-edit.tsx: BusinessProfileEdit, cancel, EditForm) -> Cancel description edit, Save languages, Save working areas, Save phone, Save birth date
+# expects: Cancel closes an editor and restores the stored value (business-profile-edit.tsx: BusinessProfileEdit, cancel, EditForm) -> Cancel description edit, Save languages, Save areas, Save phone, Save birth date
 # expects: Save stores the description and shows it with its line breaks (index.tsx: onBioSubmit, save; business-profile-edit.tsx: EditForm) -> Save description
 # expects: Save stores the chosen languages and shows their names (index.tsx: onLanguagesSubmit, save) -> Save languages
-# expects: Save stores the chosen working areas and shows their names (index.tsx: onRegionSubmit, save) -> Save working areas
+# expects: Save stores the chosen departure and cruising areas and shows them with their parent place (index.tsx: onDepartureAreasSubmit, onCruisingAreasSubmit, save; places-input.tsx: PlacesInput) -> Save areas
+# expects: departure areas cannot be left empty: an error shows and Save stores nothing (business-profile-edit.tsx: BusinessProfileEdit) -> Save areas
+# expects: a region added to the departure areas makes every marina in it a departure of the skipper (index.tsx: onDepartureAreasSubmit) -> Save areas
 # expects: Save stores the phone number with its dial code and shows it as +<dial code> <number> (index.tsx: onPhoneSubmit, save) -> Save phone
 # expects: Save stores the birth date as picked and shows it as d MMM yyyy, and no date later than 18 years ago can be chosen (index.tsx: onBirthSubmit, save; business-profile-edit.tsx: BusinessProfileEdit; date-picker-input.tsx: DatePickerInput; date.ts: formatDateOnly, parseDateOnly) -> Save birth date
 # expects: every saved value is still there after a reload (index.tsx: BusinessListingsSkippersPage) -> Reload profile, Save birth date
@@ -25,6 +27,9 @@ title="$first v."
 bio=$(printf 'Verify bio %s first line\nsecond line' "$EPOCHSECONDS")
 bio_js=$(jq -Rn --arg v "$bio" '$v')
 listing=/api/business/listings/skippers/$id
+marina=$(place.sh ref 'Olympic Marina')
+dodecanese=$(place.sh ref Dodecanese)
+ionian=$(place.sh ref 'Ionian Islands')
 
 step "Open profile" "The owner opens the listing's profile page; it shows the name, breadcrumbs, a View profile link, every row with its stored value, and the support notes on licence types and qualifications."
 signin.sh "$owner" "/business/listings/skippers/$id"
@@ -37,7 +42,8 @@ pw.sh run-code "async page => {
   };
   await expectText('Description', '$first skipper bio');
   await expectText('Speaks', 'English, Greek');
-  await expectText('Travels to', 'Cyclades');
+  await expectText('Departs from', 'Olympic Marina, Lavrio');
+  await expectText('Cruises around', 'Cyclades, Greece');
   await expectText('Phone', '6912345678');
   await expectText('Date of Birth', '20 May 1985');
   const licences = await row('Licence Types').innerText();
@@ -87,7 +93,7 @@ pw.sh run-code "async page => {
   const lines = await row.locator('span.whitespace-pre-line').evaluate(element => element.innerText);
   if (lines !== $bio_js) throw new Error('the description shows ' + JSON.stringify(lines));
 }" > /dev/null
-api.sh --as "$owner" GET "$listing" | jq -e --arg b "$bio" '.values.bio == $b' > /dev/null
+api.sh --as "$owner" GET "$listing" | jq -e --arg b "$bio" --arg i "$ionian" '.values.bio == $b' > /dev/null
 
 step "Save languages" "Edit Speaks, choose Spanish and clear Greek, cancel once, then choose them again and Save; the row lists English, Spanish and the backend stores those two languages."
 pw.sh run-code "async page => {
@@ -110,27 +116,36 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET "$listing" | jq -e '[.values.languages[].id] | sort == [1, 53]' > /dev/null
 
-step "Save working areas" "Edit Travels to, clear the only region and cancel, then clear it, select Cyclades again and Save; the row shows Cyclades and the backend stores that region."
+step "Save areas" "Edit Departs from, remove its only place: an error asks for one and Save keeps the editor open; cancel. Then add the Dodecanese and Save; the row shows both and the skipper now departs from the Kos and Rhodes marinas too. Edit Cruises around, swap Cyclades for the Ionian Islands and Save."
 pw.sh run-code "async page => {
-  const row = page.getByRole('heading', { name: 'Travels to', exact: true }).locator('xpath=../..');
-  await row.getByRole('button', { name: 'Edit' }).click();
-  await page.locator('button[name=regions]').getByText('All', { exact: true }).waitFor();
-  await page.locator('button[name=regions]').click();
-  await page.getByRole('option', { name: 'All' }).click();
-  await page.keyboard.press('Escape');
+  const row = title => page.getByRole('heading', { name: title, exact: true }).locator('xpath=../..');
+  const add = async (button, query, name) => {
+    await page.getByRole('button', { name: button }).click();
+    await page.getByPlaceholder('Search islands, regions and marinas').fill(query);
+    await page.getByRole('listbox').getByRole('option', { name: new RegExp('^' + name) }).click();
+  };
+  await row('Departs from').getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Remove Olympic Marina' }).click();
+  await page.getByRole('alert').filter({ hasText: 'Choose at least one place you depart from' }).waitFor();
+  await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('button', { name: 'Cancel' }).click();
   await page.getByRole('button', { name: 'Save' }).waitFor({ state: 'detached' });
-  await row.getByText('Cyclades', { exact: true }).waitFor();
-  await row.getByRole('button', { name: 'Edit' }).click();
-  await page.locator('button[name=regions]').click();
-  await page.getByRole('option', { name: 'All' }).click();
-  await page.getByRole('option', { name: 'Cyclades' }).click();
-  await page.keyboard.press('Escape');
+  await row('Departs from').getByText('Olympic Marina, Lavrio', { exact: true }).waitFor();
+  await row('Departs from').getByRole('button', { name: 'Edit' }).click();
+  await add('Add a departure area', 'dodec', 'Dodecanese');
   await page.getByRole('button', { name: 'Save' }).click();
   await page.getByRole('button', { name: 'Save' }).waitFor({ state: 'detached' });
-  await row.getByText('Cyclades', { exact: true }).waitFor();
+  await row('Departs from').getByText('Olympic Marina, Lavrio · Dodecanese, Greece', { exact: true }).waitFor();
+  await row('Cruises around').getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Remove Cyclades' }).click();
+  await add('Add a cruising area', 'ionian', 'Ionian Islands');
+  await page.getByRole('button', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save' }).waitFor({ state: 'detached' });
+  await row('Cruises around').getByText('Ionian Islands, Greece', { exact: true }).waitFor();
 }" > /dev/null
-api.sh --as "$owner" GET "$listing" | jq -e '[.values.regions[].id] == [1]' > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/areas-saved.png" > /dev/null
+api.sh --as "$owner" GET "$listing" | jq -e --arg m "$marina" --arg d "$dodecanese" --arg i "$ionian" '[.values.departureAreas[].ref] == [$m, $d] and [.values.cruisingAreas[].ref] == [$i]' > /dev/null
+api.sh GET "/api/product/crew/$id/departures" | tee "$EVIDENCE/departures.json" | jq -e '[.[].name] == ["Kos Marina", "Olympic Marina", "Rhodes Marina"]' > /dev/null
 
 step "Save phone" "Edit Phone, type a number and cancel once, then type +49 15123456789 and Save; the row shows +49 15123456789 and the backend stores the dial code and number."
 pw.sh run-code "async page => {
@@ -155,7 +170,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 api.sh --as "$owner" GET "$listing" | jq -e '.values.phone.dialCode == "49" and .values.phone.rawValue == "15123456789" and .values.phone.value == "4915123456789"' > /dev/null
 
-step "Reload profile" "Reload the page; the description, languages, working areas and phone show the saved values."
+step "Reload profile" "Reload the page; the description, languages, departure and cruising areas and phone show the saved values."
 pw.sh run-code "async page => {
   await page.reload();
   await page.getByRole('heading', { name: '$title', level: 1 }).waitFor();
@@ -165,11 +180,12 @@ pw.sh run-code "async page => {
   };
   await row('Description').getByText('second line').waitFor();
   await expectText('Speaks', 'English, Spanish');
-  await expectText('Travels to', 'Cyclades');
+  await expectText('Departs from', 'Olympic Marina, Lavrio · Dodecanese, Greece');
+  await expectText('Cruises around', 'Ionian Islands, Greece');
   await expectText('Phone', '+49 15123456789');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/profile-after.png" > /dev/null
-api.sh --as "$owner" GET "$listing" | tee "$EVIDENCE/listing.json" | jq -e --arg b "$bio" '.values.bio == $b and ([.values.languages[].id] | sort == [1, 53]) and ([.values.regions[].id] == [1]) and .values.phone.value == "4915123456789"' > /dev/null
+api.sh --as "$owner" GET "$listing" | tee "$EVIDENCE/listing.json" | jq -e --arg b "$bio" --arg i "$ionian" '.values.bio == $b and ([.values.languages[].id] | sort == [1, 53]) and ([.values.cruisingAreas[].ref] == [$i]) and .values.phone.value == "4915123456789"' > /dev/null
 
 step "Save birth date" "Edit Date of Birth, pick another date and cancel once, then pick 15 March 1990 and Save; the row shows 15 Mar 1990, the year list stops 18 years ago, and the backend stores 1990-03-15."
 pw.sh run-code "async page => {

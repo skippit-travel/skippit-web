@@ -69,15 +69,16 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
   `$PASSWORD`. Checked: `account.sh create verify-x@example.com admin` then
   `api.sh --as verify-x@example.com GET /api/settings/personal` returns the account.
 - Baseline rows that `bin/seed.sh` adds on every `up` (read them, never change them):
-  admin `verify-fixture-admin@example.com`, country Greece (GR), region Cyclades (CYC),
-  location Lavrio (LAV). Checked: `api.sh GET /api/commons/countries` returns
-  `[{"id":1,"iso":"GR","code":"GR","name":"Greece"}]`. A fresh backend has no countries,
-  regions or locations; the company form and the listing wizard need them.
+  admin `verify-fixture-admin@example.com` and the link of the seeded Alimos Marina to the
+  Nausys stub location 2001. Greece (GR, market open) and its places come from the backend's
+  migration: regions such as Attica, Cyclades and the Dodecanese, destinations such as Lavrio
+  and Kos, and the departure points Alimos, Gouvia, Kos, Lefkas, Olympic and Rhodes Marina,
+  none with coordinates. Checked: `place.sh ref 'Olympic Marina'` prints `place:4751`.
   The baseline also sets high-season dates (2027-06-01 to 2027-09-30) in the admin settings:
   without them `POST /api/bookings` and `/api/bookings/overview` answer 500 (NPE in
   `BookingService.isHighSeason`).
 - Reference data from the backend's migrations: 3 roles, 9 languages, 22 qualifications,
-  4 tags, 104 areas in 9 area groups, 10 email templates.
+  4 tags, 10 email templates.
 - Ids are database sequences shared by every feature: never expect a fixed id.
 - Duplicates: a second company with the same names is created (a new id); a second account
   with the same email is refused (409 `REGISTRATION_EMAIL_CONFLICT`). `account.sh create`
@@ -111,7 +112,8 @@ No feature waits on a timer the run must shorten:
 - Nausys stub: one company, one yacht priced 5 to 25 June 2027, one item of each catalogue
   type. `POST /api/admin/nausys/sync/commons` and `/sync/yachts` (admin) answer at once and fill
   the `nss_*` tables. After both syncs `GET /api/search/yachts` still lists no yacht: the
-  Nausys location must first be mapped to a Skippit location in `/admin/locations`.
+  Nausys location must first be linked to a departure point in `/admin/places` (the baseline
+  links Alimos Marina).
 - Google stub: its authorize page redirects straight back with a code; every code logs in the
   same verified user. X stub: request token, authorize and profile always succeed for one
   user. Facebook stub: every token is the same user; the SDK popup is not faked and the app id
@@ -133,18 +135,22 @@ No feature waits on a timer the run must shorten:
   link; `mail.sh text <email>` prints the newest email's subject and text.
 - `db.sh "select status from skp_user where email = 'x@example.com'"` prints rows as TSV.
 - `seed.sh` adds the baseline rows (launch runs it).
+- `place.sh ref <English name>` prints the ref of an open place, such as `place:4751` or
+  `country:1`, for search and booking links.
 - `skipper.sh create verify-<feature>` prints
   `{"skipperId":..,"ownerEmail":"verify-<feature>-owner@example.com","ownerId":..,"firstName":"verify-<feature>","lastName":"verify-<feature>-Skipper","from":"<today+30>","to":"<today+89>"}`:
   a business owner with a published (ACTIVE) skipper listing, every wizard field filled,
   admin-approved, bookable every day of the window at 150 EUR (`--from --to --amount` change
-  it). About 1.5 s fresh, 0.2 s when it exists. `skipper.sh delete verify-<feature>` marks the
+  it). It departs from Olympic Marina and cruises around the Cyclades; `--area <place>` sets
+  the departure area by English name, such as `--area Attica` for every Attica marina. About 1.5 s fresh, 0.2 s when it exists. `skipper.sh delete verify-<feature>` marks the
   listing DELETED (cleanup).
 - `booking.sh create verify-<feature> [--offset N] [--message text] [--client email]` adds a
   one-night booking request to that prefix's skipper listing (made if missing) with its first
   chat message, and prints the booking and conversation ids, both emails and the dates.
 - `chat-history.sh <conversation id> <count> <prefix>` inserts valid older messages.
-- `yacht.sh create verify-<feature> [--images N] [--location]` prints a bookable yacht of the
-  run's own (200 EUR a day, 2027-06-05 to 2027-06-25); `yacht.sh delete` removes it unless a
+- `yacht.sh create verify-<feature> [--images N] [--departure <marina>]` prints a bookable
+  yacht of the run's own (200 EUR a day, 2027-06-05 to 2027-06-25) based at Olympic Marina or
+  the named departure point; `yacht.sh delete` removes it unless a
   booking references it.
 - `wizard-draft.sh create verify-<feature>` prints a DRAFT skipper listing filled up to the
   identity card; `delete` marks it DELETED.

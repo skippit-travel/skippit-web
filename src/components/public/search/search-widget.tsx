@@ -4,11 +4,11 @@ import { Anchor, Check, ChevronDown, Sailboat, Search, Ship } from 'lucide-react
 import useI18n from 'i18n/use-i18n';
 import Product from 'utils/vars/product';
 import LicenceType from 'utils/vars/commons/licence-type';
-import type Option from 'utils/types/option';
 import type { SearchOptions } from 'utils/types/search';
 import { parseDateOnly } from 'utils/date';
 import { useSearch, useSearchFilters } from 'hooks/search-hooks';
-import Combobox from 'components/general/inputs/combobox';
+import PlacePicker from 'components/general/places/place-picker';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
 
 type Props = {
@@ -28,7 +28,7 @@ const SearchWidget = ({ options }: Props) => {
     filters.from ? parseDateOnly(filters.from as string) : null,
     filters.to ? parseDateOnly(filters.to as string) : null,
   ]);
-  const [location, setLocation] = useState<Option | null>(null);
+  const [place, setPlace] = useState<PlaceDef | null>();
   const [licenceType, setLicenceType] = useState('');
   const [openPanel, setOpenPanel] = useState<'dates' | 'where' | null>(null);
   const licenceRef = useRef<HTMLButtonElement>(null);
@@ -38,11 +38,11 @@ const SearchWidget = ({ options }: Props) => {
 
   const onDatesChange = (next: DateRange) => {
     setDates(next);
-    if (next[0] && next[1] && !location) setOpenPanel('where');
+    if (next[0] && next[1] && place === undefined) setOpenPanel('where');
   };
 
-  const onLocationChange = (next: Option) => {
-    setLocation(next);
+  const onPlaceChange = (next: PlaceDef | null) => {
+    setPlace(next);
     focusLicenceOnClose.current = searchesSkippers && !!dates[0] && !!dates[1] && !licenceType;
   };
 
@@ -54,14 +54,13 @@ const SearchWidget = ({ options }: Props) => {
   };
 
   const onDatesClosed = (event: Event) => {
-    if (dates[0] && dates[1] && !location) event.preventDefault();
+    if (dates[0] && dates[1] && place === undefined) event.preventDefault();
   };
 
   const submit = () => {
     const [from, to] = dates;
     if (!from || !to) return setOpenPanel('dates');
-    if (!location) return setOpenPanel('where');
-    onSearch({ from, to, locations: location.value, licenceTypes: (searchesSkippers && licenceType) || undefined });
+    onSearch({ from, to, place: place?.ref, licenceTypes: (searchesSkippers && licenceType) || undefined });
   };
 
   const products = [
@@ -90,21 +89,22 @@ const SearchWidget = ({ options }: Props) => {
       <div
         className={`grid grid-cols-2 overflow-hidden rounded-control border border-line ${searchesSkippers ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[1.4fr_1fr_1fr_auto]'}`}
       >
-        <Combobox
-          options={options.locations}
-          value={location}
-          onChange={onLocationChange}
+        <PlacePicker
+          value={place}
+          onChange={onPlaceChange}
+          product={product}
+          anywhere
           open={openPanel === 'where'}
           onOpenChange={open => setOpenPanel(open ? 'where' : null)}
-          searchPlaceholder={t('home.search.where.search')}
-          emptyText={t('home.search.where.empty')}
           onCloseAutoFocus={onWhereClosed}
         >
           <button type="button" className={`${cellClass} col-span-2 border-b border-line lg:col-span-1 lg:border-r lg:border-b-0`}>
             <span className={labelClass}>{t('public.search.filters.location')}</span>
-            <span className={valueClass(!!location)}>{location?.label ?? t('home.search.where.placeholder')}</span>
+            <span className={valueClass(place !== undefined)}>
+              {place === undefined ? t('home.search.where.placeholder') : (place?.name ?? t('places.anywhere'))}
+            </span>
           </button>
-        </Combobox>
+        </PlacePicker>
         <DateRangePicker
           value={dates}
           onChange={onDatesChange}

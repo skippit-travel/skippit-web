@@ -21,7 +21,8 @@ cleanup() { skipper.sh delete "$skp" || true; yacht.sh delete "$yacht" || true; 
 step "Open phone bar" "On a 390 px wide screen the skipper profile shows the bottom bar with Add dates and a disabled Request to book, and the wide widget's fields are hidden."
 cleanup
 trips-settings.sh seasons > /dev/null
-info=$(skipper.sh create "$skp")
+marina=$(place.sh ref 'Olympic Marina')
+info=$(skipper.sh create "$skp" --area Attica)
 id=$(jq -r .skipperId <<< "$info")
 from=$(jq -r .from <<< "$info")
 to=$(jq -r .to <<< "$info")
@@ -55,7 +56,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (query.from !== '$d1' || query.to !== '$d2') throw new Error('address query is ' + JSON.stringify(query));
 }" > /dev/null
 
-step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; its Request to book focuses and tints Departure; choosing Lavrio, typing 2 guests and Request to book opens /book/skippers/<id> with all four values, whose Request to book sends the request."
+step "Request on phone" "With dates but no departure or guests, choose Request to book on the phone bar; a dialog shows the dates, Departure and Guests; its Request to book focuses and tints Departure; choosing Olympic Marina, typing 2 guests and Request to book opens /book/skippers/<id> with all four values, whose Request to book sends the request."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   const dialog = page.getByRole('dialog', { name: 'Request to book' });
@@ -67,7 +68,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   const tint = await departureField.evaluate(label => getComputedStyle(label).backgroundColor);
   if (tint === 'rgba(0, 0, 0, 0)') throw new Error('the focused Departure field is not tinted');
   if (!(await page.evaluate(() => location.pathname)).startsWith('/profiles/')) throw new Error('the page moved without a departure');
-  await dialog.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Lavrio' });
+  await dialog.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Olympic Marina · Lavrio, Attica, Greece' });
   await dialog.getByRole('spinbutton', { name: 'Guests' }).fill('2');
   await page.waitForFunction(() => new URL(location.href).searchParams.get('guests') === '2');
 }" > /dev/null
@@ -92,12 +93,12 @@ VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-skipper-reque
 
 step "Request on phone with everything" "On the phone-width screen open a profile with dates, a departure and guests in the address; Request to book on the bar opens /book/skippers/<id> with them and no dialog."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
-  await page.goto('$WEB/profiles/$id?from=$d3&to=$d4&guests=4&departure=LAV');
+  await page.goto('$WEB/profiles/$id?from=$d3&to=$d4&guests=4&departure=$marina');
   await page.getByRole('button', { name: '$(money total) $(LC_ALL=C date -d "$d3" +'%-d %b') – $(LC_ALL=C date -d "$d4" +'%-d %b')' }).waitFor();
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/skippers\/$id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ departure: 'LAV', from: '$d3', guests: '4', to: '$d4' });
+  const expected = JSON.stringify({ departure: '$marina', from: '$d3', guests: '4', to: '$d4' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
 }" > /dev/null
 

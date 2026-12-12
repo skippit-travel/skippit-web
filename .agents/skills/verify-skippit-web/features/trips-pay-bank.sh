@@ -16,6 +16,7 @@
 # expects: View your trip opens the booking's details (success.tsx: PaymentSuccessPage) -> View your trip
 # expects: the request sent page without a booking id, or for a booking that is not the traveller's, shows Not Found (success.tsx: PaymentSuccessPage) -> Request sent without a booking
 
+marina=$(place.sh ref 'Olympic Marina')
 prefix=verify-trips-pay-bank-$((EPOCHSECONDS % 100000))
 client=$prefix-client@example.com
 other=$prefix-other@example.com
@@ -31,7 +32,7 @@ valid_card='({ nonce: "verify-fake-nonce" })'
 declined_card='({ nonce: "stub-declined-nonce" })'
 invalid_card='Promise.reject(new Error("invalid card"))'
 book() {
-  api.sh --as "$client" POST /api/bookings "$(jq -nc --argjson p "$sid" --arg f "$(date -d "$from + $1 days" +%F)" --arg t "$(date -d "$from + $(($1 + 1)) days" +%F)" '{product: $p, from: $f, to: $t, guests: 2, departure: 1}')" | jq -er .bookingId
+  api.sh --as "$client" POST /api/bookings "$(jq -nc --argjson p "$sid" --arg f "$(date -d "$from + $1 days" +%F)" --arg t "$(date -d "$from + $(($1 + 1)) days" +%F)" --arg d "$marina" '{product: $p, from: $f, to: $t, guests: 2, departure: $d}')" | jq -er .bookingId
 }
 
 step "Open payment page" "The traveller opens /payments/bank for a booking; the Payment title and secure note show and Pay now is disabled because the card form never becomes ready."

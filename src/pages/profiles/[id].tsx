@@ -15,21 +15,23 @@ import useCheckAvailability from 'hooks/book/use-check-availability';
 import { transformProfile } from 'utils/transform/transform-profile';
 import NotFoundComponent from 'components/general/not-found-component';
 import BusinessProfile from 'components/public/product/crew/business-profile';
+import { placeOption } from 'utils/helpers/location-helpers';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type * as Api from 'utils/shapes/api-types';
 
-type CommonLocation = Api.LocationTeaserResponse;
+const NO_PLACES: PlaceDef[] = [];
 
 const SkipperPage = () => {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { id } = router.query;
   const meInfo = useSkipperMeInfo(id);
-  const { from, to, guests, departure } = useBookParams();
+  const { from, to, guests, departure: wanted, place } = useBookParams();
   const { availableDates, offer } = useCheckAvailability(Number(id), from, to);
-  const { data: commonLocations = [] } = useSWR<CommonLocation[]>([paths.commonsLocations, { locale }]);
-  const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? paths.productCrew(id) : null, { keepPreviousData: true });
+  const { data: departures = NO_PLACES } = useSWR<PlaceDef[]>(typeof id === 'string' ? [paths.productCrewDepartures(id), { within: place, locale }] : null, { keepPreviousData: true });
+  const { data: profileData, error } = useSWR<SkipperDef, AxiosError>(typeof id === 'string' ? [paths.productCrew(id), { locale }] : null, { keepPreviousData: true });
   const { data: reviews = [] } = useSWR<Api.ReviewResponse[]>(typeof id === 'string' ? [paths.reviews, { crew: id }] : null);
-  const locations = commonLocations.map(location => ({ label: location.name, value: location.code }));
+  const departure = departures.some(point => point.ref === wanted) ? wanted : departures.length === 1 ? departures[0].ref : undefined;
   const profile = profileData ? transformProfile(profileData) : undefined;
 
   const onBook = () => {
@@ -56,7 +58,7 @@ const SkipperPage = () => {
           departure={departure}
           guests={guests}
           availableDates={availableDates}
-          locations={locations}
+          departures={departures.map(placeOption)}
           offer={offer}
           onBook={onBook}
         />
@@ -65,6 +67,6 @@ const SkipperPage = () => {
   );
 };
 
-SkipperPage.getInitialProps = serverRender(({ id }) => [{ key: paths.productCrew(String(id)) }, { key: [paths.reviews, { crew: String(id) }], optional: true }], { required: true });
+SkipperPage.getInitialProps = serverRender(({ id }, locale) => [{ key: [paths.productCrew(String(id)), { locale }] }, { key: [paths.reviews, { crew: String(id) }], optional: true }], { required: true });
 
 export default SkipperPage;

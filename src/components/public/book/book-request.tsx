@@ -10,6 +10,7 @@ import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
 import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import { placeLabel } from 'utils/helpers/location-helpers';
 import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
@@ -23,12 +24,13 @@ import ProductSection from 'components/public/product/product-section';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 import OverviewOffer from 'components/public/book/overview/overview-offer';
 import SkipperPicker from 'components/public/book/skipper-picker';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
   productType: Product;
   overview?: {
-    requestParams: { from?: string; to?: string; guests?: number; departure?: { id: number; name: string } };
+    requestParams: { from?: string; to?: string; guests?: number; departure?: PlaceDef };
     product: SkipperTeaserDef | YachtTeaserDef;
     offer: OfferDef | null;
     cancellation: Api.CancellationResponse | null;
@@ -73,7 +75,7 @@ const BookRequest = ({ productType, overview }: Props) => {
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
     if (skipper) return onBookTrip(skipper.id);
-    const departure = overview?.requestParams.departure?.id;
+    const departure = overview?.requestParams.departure?.ref;
     trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, message })).then(
       res => {
         router.push({
@@ -100,7 +102,7 @@ const BookRequest = ({ productType, overview }: Props) => {
                 facts={[
                   { label: t('BookRequest.details.checkIn'), value: formatDay(overview.requestParams.from) },
                   { label: t('BookRequest.details.checkOut'), value: formatDay(overview.requestParams.to) },
-                  { label: t('BookRequest.details.departure'), value: overview.requestParams.departure?.name },
+                  { label: t('BookRequest.details.departure'), value: overview.requestParams.departure && placeLabel(overview.requestParams.departure) },
                   { label: t('BookRequest.details.guests'), value: overview.requestParams.guests },
                 ]}
               />
