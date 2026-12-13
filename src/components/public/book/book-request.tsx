@@ -53,7 +53,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const { from, to, guests } = router.query;
   const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
-  const [chosenSkipper, setSkipper] = useState<SkipperTeaserDef>();
+  const [skipper, setSkipper] = useState<SkipperTeaserDef>();
   const offersSkippers = productType === Product.YACHT && !!overview?.offer;
   const skippers = useEligibleSkippers(
     offersSkippers && id ? String(id) : undefined,
@@ -64,12 +64,18 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   );
   const departure = overview?.requestParams.departure?.ref;
   const tripOverview = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
-    chosenSkipper && id && from && to && departure
-      ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: chosenSkipper.id, locale } satisfies Query]
+    skipper && id && from && to && departure
+      ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: skipper.id, locale } satisfies Query]
       : null,
-    { shouldRetryOnError: error => !isRefused(error), onError: error => isRefused(error) && skippers.mutate() }
+    {
+      shouldRetryOnError: error => !isRefused(error),
+      onError: error => {
+        if (!isRefused(error)) return;
+        setSkipper(undefined);
+        skippers.mutate();
+      },
+    }
   );
-  const skipper = isRefused(tripOverview.error) ? undefined : chosenSkipper;
   const quoted = skipper ? tripOverview.data && transformBookYachtOverview(tripOverview.data) : overview;
   const quotedTotal = quoted?.offer ? quoted.offer.total + (quoted.skipperOffer?.total ?? 0) : undefined;
   const quoteKey = [trip, skipper?.id].join('|');
