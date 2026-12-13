@@ -2,10 +2,10 @@
 # touches: src/pages/index.tsx src/components/public/home/marina-tiles.tsx src/components/public/home/booking-steps.tsx src/hooks/use-place-search.ts
 # covers: /
 # expects: the home page shows the hero title and subtitle (index.tsx: Home) -> Open home
-# expects: the marina section shows its title and text, and one tile per place with skippers or yachts, skipper places first, with its parent places (marina-tiles.tsx: MarinaTiles; use-place-search.ts: useFeaturedPlaces) -> Marina tiles
+# expects: the marina section shows its title and text, and one tile per place with skippers or yachts, alternating the skipper and yacht places so both have tiles, with its parent places (marina-tiles.tsx: MarinaTiles; use-place-search.ts: useFeaturedPlaces) -> Marina tiles
 # expects: a tile links to the skipper search and the yacht search for that place, each only when that place has such supply, named for its place (marina-tiles.tsx: MarinaTiles; use-place-search.ts: useFeaturedPlaces) -> Marina tiles
 # expects: a tile's Skippers link opens the skipper search and its Yachts link the yacht search, with its place chosen (marina-tiles.tsx: MarinaTiles) -> Open marina search
-# expects: the marina section shows at most six tiles, in the order the backend lists the places, and leaves countries out (marina-tiles.tsx: MarinaTiles; use-place-search.ts: useFeaturedPlaces) -> Six tiles at most
+# expects: the marina section shows at most six tiles, in the order the backend lists each product's places, and leaves countries out (marina-tiles.tsx: MarinaTiles; use-place-search.ts: useFeaturedPlaces) -> Six tiles at most
 # expects: the marina section is left out when no place has skippers (marina-tiles.tsx: MarinaTiles) -> No marinas
 # expects: the booking steps section shows its title, its note and three numbered steps with a title and a text each (booking-steps.tsx: BookingSteps) -> Booking steps
 
@@ -14,7 +14,7 @@ cleanup() { skipper.sh delete "$prefix" > /dev/null || true; yacht.sh delete "$p
 featured() {
   jq -nc --argjson skippers "$(api.sh GET '/api/places?product=SKIPPER&locale=en')" --argjson yachts "$(api.sh GET '/api/places?product=YACHT&locale=en')" '
     def has($list; $ref): any($list[]; .ref == $ref);
-    [($skippers + $yachts) | reduce .[] as $place ([]; if any(.[]; .ref == $place.ref) then . else . + [$place] end) | .[] | select(.kind != "COUNTRY")] | .[0:6]
+    [([range(0; [($skippers | length), ($yachts | length)] | max) as $i | $skippers[$i], $yachts[$i]] | map(select(. != null))) | reduce .[] as $place ([]; if any(.[]; .ref == $place.ref) then . else . + [$place] end) | .[] | select(.kind != "COUNTRY")] | .[0:6]
     | map(. + {products: ([if has($skippers; .ref) then "SKIPPER" else empty end, if has($yachts; .ref) then "YACHT" else empty end])})'
 }
 mock_places() {
@@ -25,7 +25,7 @@ mock_places() {
       headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials': 'true' },
     }));
     try {
-      const answered = page.waitForResponse(response => response.url().includes('/api/places?'));
+      const answered = Promise.all(['SKIPPER', 'YACHT'].map(product => page.waitForResponse(response => response.url().includes('/api/places?') && response.url().includes('product=' + product))));
       await page.reload();
       await answered;
       await page.getByRole('heading', { name: 'How booking works', level: 2 }).waitFor();

@@ -24,6 +24,7 @@
 # expects: the Languages group is left out when the backend has no languages (search-layout.tsx: SearchLayout) -> Hide empty options
 # expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, filtersOpen) -> Phone filters toggle
 # expects: Show results on a phone closes the filter form (search-layout.tsx: onSubmit) -> Phone filters toggle
+# expects: Clear filters on a phone closes the filter form too (search-layout.tsx: SearchLayout) -> Phone filters toggle
 
 export LC_ALL=C
 prefix=verify-sfs-$((EPOCHSECONDS % 100000))
@@ -218,7 +219,7 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-step "Phone filters toggle" "On a 390 px wide screen the form is hidden; Filters opens it and Show results closes it again."
+step "Phone filters toggle" "On a 390 px wide screen the form is hidden; Filters opens it, and Show results and Clear filters each close it again."
 pw.sh run-code "async page => {
   await page.setViewportSize({ width: 390, height: 800 });
   try {
@@ -236,6 +237,11 @@ pw.sh run-code "async page => {
     $(at_url "/search?sort=insertedAt:ASC&place=$lavrio")
     await page.getByRole('button', { name: 'Show results' }).waitFor({ state: 'hidden' });
     if ((await toggle.getAttribute('aria-expanded')) !== 'false') throw new Error('the toggle stays expanded after Show results');
+    await toggle.click();
+    await page.getByRole('button', { name: 'Clear filters' }).click();
+    $(at_url "/search")
+    await page.getByRole('button', { name: 'Show results' }).waitFor({ state: 'hidden' });
+    if ((await toggle.getAttribute('aria-expanded')) !== 'false') throw new Error('the toggle stays expanded after Clear filters');
   } finally {
     await page.setViewportSize({ width: 1280, height: 800 });
   }

@@ -183,7 +183,10 @@ const SearchLayout = ({ product, children }: Props) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onSearch({})}
+                  onClick={() => {
+                    setFiltersOpen(false);
+                    onSearch({});
+                  }}
                   className="cursor-pointer self-center border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline"
                 >
                   {t('public.search.filters.reset')}

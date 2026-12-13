@@ -22,8 +22,8 @@ const SearchYachtsPage = () => {
             <ResultTile
               key={item.id}
               href={getYachtHref(item.id, {
-                from: params.get('from') ?? undefined,
-                to: params.get('to') ?? undefined,
+                from: (params.get('to') && params.get('from')) || undefined,
+                to: (params.get('from') && params.get('to')) || undefined,
                 guests: params.get('guests') ?? undefined,
                 departure: item.departures?.length === 1 ? item.departures[0].ref : undefined,
               })}

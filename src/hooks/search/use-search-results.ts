@@ -27,5 +27,5 @@ export const serverRenderSearch = (product: Product) =>
     { key: getPageKey(searchPath(product), toApiQuery(query, product, locale), 0), paged: true },
     ...(typeof query.place === 'string' && query.place ? [{ key: [paths.place(query.place), { locale }] as const, optional: true }] : []),
     { key: paths.commonsLanguages },
-    { key: [paths.yachtCategories, { locale }] as const },
+    { key: [paths.yachtCategories, { locale }] as const, optional: true },
   ]);

@@ -13,8 +13,8 @@ const SearchBusinessAccounts = () => {
   const { t, formatDate } = useI18n();
   const params = useSearchParams();
   const skipperParams = {
-    from: params.get('from') ?? undefined,
-    to: params.get('to') ?? undefined,
+    from: (params.get('to') && params.get('from')) || undefined,
+    to: (params.get('from') && params.get('to')) || undefined,
     place: params.get('place') ?? undefined,
     guests: params.get('guests') ?? undefined,
   };

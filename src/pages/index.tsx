@@ -41,5 +41,5 @@ Home.getInitialProps = serverRender((query, locale) => [
   { key: featuredPlacesKey(locale) },
   { key: featuredPlacesKey(locale, Product.YACHT) },
   { key: paths.commonsLanguages },
-  { key: [paths.yachtCategories, { locale }] as const },
+  { key: [paths.yachtCategories, { locale }] as const, optional: true },
 ]);

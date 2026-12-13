@@ -41,7 +41,8 @@ const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']
 const Yacht = ({ data, point, points, from, to, guests, availableDates, offer, onBook }: Props) => {
   const { t, formatDate } = useI18n();
   const now = formatDateOnly(new Date());
-  const schedule = data.departures.find(item => item.departure.ref === point.ref);
+  const schedules = data.departures.filter(item => item.departure.ref === point.ref);
+  const schedule = schedules.find(item => !!from && (!item.validFrom || item.validFrom <= from) && (!item.validTo || from < item.validTo)) ?? schedules[0];
   const checkIn = schedule?.checkInTime ? formatDate(new Date(`${now} ${schedule.checkInTime}`), 'h:mm aaa') : undefined;
   const checkOut = schedule?.checkOutTime ? formatDate(new Date(`${now} ${schedule.checkOutTime}`), 'h:mm aaa') : undefined;
   const capacity = [

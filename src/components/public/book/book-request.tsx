@@ -48,6 +48,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
+  const [failedTrips, setFailedTrips] = useState(0);
   const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
@@ -90,7 +91,11 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
             : { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: yachtBookingId, skipperBookingId } }
         );
       },
-      onFailed('BookRequest.failed')
+      error => {
+        setSkipper(undefined);
+        setFailedTrips(count => count + 1);
+        onFailed('BookRequest.failed')(error);
+      }
     );
   };
 
@@ -132,6 +137,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
           )}
           {productType === Product.YACHT && overview?.offer && overview.requestParams.departure && id && from && to && guests && (
             <SkipperPicker
+              key={failedTrips}
               yachtId={String(id)}
               departure={overview.requestParams.departure}
               from={String(from)}

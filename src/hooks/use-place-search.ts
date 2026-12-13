@@ -11,9 +11,12 @@ type Filters = { product?: Product; setup?: boolean; enabled?: boolean };
 
 export default function usePlaceSearch(query: string, { product, setup, enabled = true }: Filters) {
   const { locale } = useI18n();
-  const { data = NO_PLACES, isLoading } = useSWR<PlaceDef[]>(enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null, {
-    keepPreviousData: true,
-  });
+  const { data = NO_PLACES, isLoading } = useSWR<PlaceDef[]>(
+    enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null,
+    {
+      keepPreviousData: true,
+    }
+  );
   return { places: data, isLoading };
 }
 
@@ -26,8 +29,14 @@ export function useFeaturedPlaces() {
   const { data: skipperPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale));
   const { data: yachtPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale, Product.YACHT));
   const products = (place: PlaceDef) =>
-    [Product.SKIPPER, Product.YACHT].filter(product => (product === Product.SKIPPER ? skipperPlaces : yachtPlaces).some(item => item.ref === place.ref));
-  return uniqBy([...skipperPlaces, ...yachtPlaces], 'ref')
+    [Product.SKIPPER, Product.YACHT].filter(product =>
+      (product === Product.SKIPPER ? skipperPlaces : yachtPlaces).some(item => item.ref === place.ref)
+    );
+  const alternating = Array.from({ length: Math.max(skipperPlaces.length, yachtPlaces.length) }, (_, index) => [
+    skipperPlaces[index],
+    yachtPlaces[index],
+  ]);
+  return uniqBy(alternating.flat().filter(Boolean), 'ref')
     .filter(place => place.kind !== 'COUNTRY')
     .slice(0, FEATURED_PLACES)
     .map(place => ({ place, products: products(place) }));
