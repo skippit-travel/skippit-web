@@ -29,12 +29,15 @@ const SearchLayout = ({ product, children }: Props) => {
   const { t } = useI18n();
   const onSearch = useSearch(product);
   const filters = useSearchFilters(product);
-  const options = useSearchOptions();
+  const options = useSearchOptions(product);
   const currentPlace = usePlace(filters.place);
   const [datesOpen, setDatesOpen] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const searchesSkippers = product === Product.SKIPPER;
+
+  const searchedFrom = filters.from ? parseDateOnly(filters.from as string) : null;
+  const searchedTo = filters.to ? parseDateOnly(filters.to as string) : null;
 
   const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
 
@@ -59,8 +62,8 @@ const SearchLayout = ({ product, children }: Props) => {
           <Formik<FormValues>
             initialValues={{
               sort: filters.sort ?? 'insertedAt:ASC',
-              from: filters.from ? parseDateOnly(filters.from as string) : null,
-              to: filters.to ? parseDateOnly(filters.to as string) : null,
+              from: searchedFrom,
+              to: searchedTo,
               licenceTypes: filters.licenceTypes ?? [],
               place: currentPlace ?? null,
               languages: filters.languages ?? [],
@@ -185,7 +188,7 @@ const SearchLayout = ({ product, children }: Props) => {
                   type="button"
                   onClick={() => {
                     setFiltersOpen(false);
-                    onSearch({});
+                    onSearch({ place: filters.place, from: searchedFrom, to: searchedTo });
                   }}
                   className="cursor-pointer self-center border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline"
                 >

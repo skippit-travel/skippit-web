@@ -35,10 +35,10 @@ export function useSearchFilters(product: Product) {
   return parseSearchFilters(useRouter().query, product);
 }
 
-export function useSearchOptions(): SearchOptions {
+export function useSearchOptions(product?: Product): SearchOptions {
   const { t, locale } = useI18n();
   const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
-  const { data: categories = [] } = useSWR<Api.YachtCategoryResponse[]>([paths.yachtCategories, { locale }]);
+  const { data: categories = [] } = useSWR<Api.YachtCategoryResponse[]>(product === Product.SKIPPER ? null : [paths.yachtCategories, { locale }]);
 
   return {
     languages: languages.map(language => ({ label: t(language.code, { _: language.description ?? '' }), value: language.code })),

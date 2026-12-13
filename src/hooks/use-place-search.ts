@@ -11,12 +11,9 @@ type Filters = { product?: Product; setup?: boolean; enabled?: boolean };
 
 export default function usePlaceSearch(query: string, { product, setup, enabled = true }: Filters) {
   const { locale } = useI18n();
-  const { data = NO_PLACES, isLoading } = useSWR<PlaceDef[]>(
-    enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null,
-    {
-      keepPreviousData: true,
-    }
-  );
+  const { data = NO_PLACES, isLoading } = useSWR<PlaceDef[]>(enabled ? [paths.places, { q: query.trim() || undefined, product, setup: setup || undefined, locale }] : null, {
+    keepPreviousData: true,
+  });
   return { places: data, isLoading };
 }
 

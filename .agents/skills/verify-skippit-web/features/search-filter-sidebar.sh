@@ -14,7 +14,7 @@
 # expects: a minimum alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
 # expects: a maximum alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
 # expects: with both dates the price range is headed Trip total, and choosing dates on an undated search empties the price range so the old limits are not sent (search-layout.tsx: SearchLayout) -> Price basis
-# expects: Clear filters opens the results with no filter in the address (search-layout.tsx: SearchLayout) -> Clear filters
+# expects: Clear filters keeps the place and the dates and drops the sort, the price and the other filters (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the yacht results offer no Type of boat or Languages filter, which only skippers have (search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the yacht results offer Guests and a Boat type list of the backend's yacht categories, and Show results pushes the guests and ticked boat types (search-layout.tsx: SearchLayout, search-hooks.ts: useSearchOptions, search-hooks.ts: useSearch) -> Yacht results
@@ -187,14 +187,17 @@ pw.sh run-code "async page => {
   $(at_url "/search?sort=insertedAt:ASC&from=$from&to=$to")
 }" > /dev/null
 
-step "Clear filters" "Open the skipper results with a sort, a place and a minimum, and choose Clear filters; the results open with no filter in the address and the form is empty."
+step "Clear filters" "Open the skipper results with a sort, dates, a place, a minimum and a language, and choose Clear filters; the results keep the place and the dates, and the sort, the minimum and the language are gone."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/search?sort=price:DESC&place=$lavrio&priceFrom=20&languages=lang.greek');
+  await page.goto('$WEB/search?sort=price:DESC&from=$from&to=$to&place=$lavrio&priceFrom=20&languages=lang.greek');
   $ready
   await $where.filter({ hasText: 'Lavrio' }).waitFor();
   await page.getByRole('button', { name: 'Clear filters' }).click();
-  $(at_url "/search")
-  await $where.filter({ hasText: 'Anywhere' }).waitFor();
+  $(at_url "/search?from=$from&to=$to&place=$lavrio")
+  $ready
+  await $where.filter({ hasText: 'Lavrio' }).waitFor();
+  await page.getByRole('button', { name: /^Check-in/ }).filter({ hasText: '$from_text' }).waitFor();
+  if ((await page.getByRole('combobox', { name: 'Sort by' }).inputValue()) !== 'insertedAt:ASC') throw new Error('sort stays after Clear filters');
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum stays after Clear filters');
   if (await page.getByRole('checkbox', { name: 'Greek' }).isChecked()) throw new Error('Greek stays ticked after Clear filters');
 }" > /dev/null
@@ -239,7 +242,7 @@ pw.sh run-code "async page => {
     if ((await toggle.getAttribute('aria-expanded')) !== 'false') throw new Error('the toggle stays expanded after Show results');
     await toggle.click();
     await page.getByRole('button', { name: 'Clear filters' }).click();
-    $(at_url "/search")
+    $(at_url "/search?place=$lavrio")
     await page.getByRole('button', { name: 'Show results' }).waitFor({ state: 'hidden' });
     if ((await toggle.getAttribute('aria-expanded')) !== 'false') throw new Error('the toggle stays expanded after Clear filters');
   } finally {

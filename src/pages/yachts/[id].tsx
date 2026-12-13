@@ -34,11 +34,10 @@ const BoatPage = () => {
   );
   const points = uniqBy(data?.departures.map(item => item.departure) ?? [], 'ref');
   const point = points.find(item => item.ref === departure) ?? data?.trips?.[0]?.departure ?? points[0];
-  const { data: calendar } = useSWR<Api.YachtCalendarResponse>(
-    typeof id === 'string' && point ? [paths.productYachtCalendar(id), { departure: point.ref, ...(from ? { from } : {}) }] : null,
-    { keepPreviousData: true }
-  );
   const choosingReturn = !!from && !to;
+  const { data: calendar } = useSWR<Api.YachtCalendarResponse>(
+    typeof id === 'string' && point ? [paths.productYachtCalendar(id), { departure: point.ref, ...(choosingReturn ? { from } : {}) }] : null
+  );
   const availableDates = (choosingReturn ? [from, ...(calendar?.returns ?? [])] : (calendar?.arrivals ?? [])).map(parseDateOnly);
   const trip = data?.trips?.find(item => item.departure.ref === point?.ref);
   const offer = from && to && data && !isLoading && !error ? transformOffer(trip?.offer) : undefined;
