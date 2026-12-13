@@ -79,9 +79,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const quoted = skipper ? tripOverview.data && transformBookYachtOverview(tripOverview.data) : overview;
   const quotedTotal = quoted?.offer ? quoted.offer.total + (quoted.skipperOffer?.total ?? 0) : undefined;
   const quoteKey = [trip, skipper?.id].join('|');
-  const [consented, setConsented] = useState<{ key: string; total?: number; quote?: string; terms: boolean }>();
-  if (quoted?.quote && consented?.key !== quoteKey) {
-    setConsented({ key: quoteKey, total: quotedTotal, quote: quoted.quote.id, terms: false });
+  const [consents, setConsents] = useState<Record<string, { total?: number; quote?: string; terms: boolean }>>({});
+  const consented = consents[quoteKey];
+  if (quoted?.quote && !consented) {
+    setConsents({ ...consents, [quoteKey]: { total: quotedTotal, quote: quoted.quote.id, terms: false } });
   }
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
@@ -91,7 +92,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
   const formatDay = (date?: string, time?: string) => (date ? formatStayDay(formatDate, date, time) : undefined);
   const changeNoticeText = () => {
-    if (consented?.key !== quoteKey || quotedTotal === undefined || quoted?.quote?.id === consented.quote) return undefined;
+    if (!consented || quotedTotal === undefined || quoted?.quote?.id === consented.quote) return undefined;
     if (consented.total !== undefined && consented.total !== quotedTotal) {
       return t('BookRequest.priceChanged', { before: formatCurrency(consented.total), after: formatCurrency(quotedTotal) });
     }
@@ -107,7 +108,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const onFailed = (failure: string) => (error: unknown) => {
     if (onQuoteChanged && isAxiosError<{ message?: string }>(error) && error.response?.status === HttpResponseCode.CONFLICT) {
       const terms = error.response.data?.message === 'quote.changed';
-      setConsented(agreed => agreed && { ...agreed, terms });
+      setConsents(all => (all[quoteKey] ? { ...all, [quoteKey]: { ...all[quoteKey], terms } } : all));
       if (skipper) {
         tripOverview.mutate();
         skippers.mutate();
@@ -140,7 +141,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
 
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
-    setConsented({ key: quoteKey, total: quotedTotal, quote: quoted?.quote?.id, terms: false });
+    setConsents({ ...consents, [quoteKey]: { total: quotedTotal, quote: quoted?.quote?.id, terms: false } });
     if (skipper) return onBookTrip(skipper.id);
     trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, quote: overview?.quote?.id, message })).then(
       res => {
