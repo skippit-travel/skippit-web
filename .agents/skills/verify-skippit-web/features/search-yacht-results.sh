@@ -13,6 +13,7 @@
 # expects: a yacht with two departures lists both on its tile and its link names no departure (yachts.tsx: SearchYachtsPage) -> No dates
 # expects: guests and boat types of the URL are sent to the yacht search, and only yachts that take that many guests show (search-hooks.ts: parseSearchFilters; use-search-results.ts: useSearchResults) -> Guests and boat type
 # expects: guests that are not a positive whole number, prices that are not numbers and boat types that are not ids are left out of the yacht search and the yacht links (search-hooks.ts: parseSearchFilters; search-helpers.ts: toCents; yachts.tsx: SearchYachtsPage) -> Guests and boat type
+# expects: back from a yacht page and a reload keep the dates, guests and boat type in the address, the filters and the search request (search-hooks.ts: parseSearchFilters, useSearchFilters; use-search-results.ts: useSearchResults) -> Back and reload
 # expects: with no free yacht the page shows the no-result message and no tile (yachts.tsx: SearchYachtsPage) -> Empty state
 
 a=verify-search-yacht-results-a
@@ -122,6 +123,26 @@ pw.sh run-code "async page => {
   const href = await page.getByRole('link', { name: '$a', exact: false }).first().getAttribute('href');
   if (href.includes('guests=-3')) throw new Error('bad guests reach the yacht link: ' + href);
 }" > /dev/null
+
+step "Back and reload" "From the dated search with 8 guests and the Sailing yacht type, open yacht A and go back; the address, the Guests field and the ticked type are kept. Reload, and the search request still carries the dates, guests and type."
+pw.sh run-code "async page => {
+  const search = '$WEB/search/yachts?from=$from&to=$to&guests=8&categories=$category';
+  await page.goto(search);
+  const link = page.getByRole('link', { name: '$a', exact: false }).first();
+  await link.click();
+  await page.waitForURL(url => url.pathname.startsWith('/yachts/') && url.search.includes('guests=8') && url.search.includes('from=$from'));
+  await page.goBack();
+  await page.waitForURL(search);
+  if ((await page.getByRole('spinbutton', { name: 'Guests' }).inputValue()) !== '8') throw new Error('guests lost after back');
+  if (!(await page.getByRole('checkbox', { name: 'Sailing yacht' }).isChecked())) throw new Error('boat type lost after back');
+  await page.getByRole('link', { name: '$a', exact: false }).first().waitFor();
+  const reloaded = page.waitForRequest(r => r.url().includes('/api/search/yachts'));
+  await page.reload();
+  const url = (await reloaded).url();
+  for (const part of ['from=$from', 'to=$to', 'guests=8', 'categories=$category']) if (!url.includes(part)) throw new Error('reloaded search lacks ' + part + ': ' + url);
+  if ((await page.getByRole('spinbutton', { name: 'Guests' }).inputValue()) !== '8') throw new Error('guests lost after reload');
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-back-reload.png" > /dev/null
 
 step "Empty state" "Search yachts for dates outside every price window; the page shows the no-result message and no tile."
 pw.sh run-code "async page => {
