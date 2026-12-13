@@ -15,6 +15,10 @@ export function formatSearchFilters(searchFilters: SearchFilters) {
 
 export const isDatedSearch = (from?: unknown, to?: unknown) => !!from && !!to;
 
-export const isDay = (value?: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value));
+export const isDay = (value?: unknown): value is string =>
+  typeof value === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  !Number.isNaN(Date.parse(value)) &&
+  new Date(value).toISOString().slice(0, 10) === value;
 
 export const isDayRange = (from?: unknown, to?: unknown) => isDay(from) && isDay(to) && from <= to;

@@ -39,7 +39,7 @@ export default function Home() {
 
 Home.getInitialProps = serverRender((query, locale) => [
   { key: featuredPlacesKey(locale) },
-  { key: featuredPlacesKey(locale, Product.YACHT) },
+  { key: featuredPlacesKey(locale, Product.YACHT), optional: true },
   { key: paths.commonsLanguages },
   { key: [paths.yachtCategories, { locale }] as const, optional: true },
 ]);

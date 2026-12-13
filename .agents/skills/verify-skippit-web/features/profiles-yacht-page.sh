@@ -102,13 +102,13 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Open photo 3' }).waitFor();
 }" > /dev/null
 
-step "Open four-photo yacht" "Open the yacht with four photos and, in the address, dates that are not days, then a return before the arrival and guests of abc; the page still shows, with three tiles and Show all 4 photos."
+step "Open four-photo yacht" "Open the yacht with four photos and, in the address, dates that are not days, then a return before the arrival and guests of abc, then a day that does not exist and guests of -2; the page still shows, with three tiles and Show all 4 photos."
 pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$four_id?from=abc&to=abd');
   await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
   await page.goto('$WEB/yachts/$four_id?from=2027-06-13&to=2027-06-10&guests=abc');
   await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
-  for (const query of ['from=abc&to=abd', 'from=2027-06-13&to=2027-06-10&guests=abc']) {
+  for (const query of ['from=abc&to=abd', 'from=2027-06-13&to=2027-06-10&guests=abc', 'from=2027-02-31&to=2027-03-02&guests=-2']) {
     const response = await page.request.get('$WEB/yachts/$four_id?' + query);
     if (response.status() !== 200) throw new Error('the server render of ' + query + ' answers ' + response.status());
   }
