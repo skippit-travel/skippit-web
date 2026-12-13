@@ -19,7 +19,7 @@
 # expects: the yacht request page shows the yacht's trip details with the yacht's home marina as departure, titles the message Message the charter company and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
 # expects: Request to book sends the overview's price quote, stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
 # expects: when the server answers that the quote expired or changed, the page says so, stays, and fetches a fresh quote that the next Request to book uses (book-request.tsx: onFailed; yachts/[id].tsx: BookYachtPage) -> Request yacht
-# expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates and guests (use-book-params.ts: useBookParams) -> Continue from profile
+# expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates, guests and its departure (use-book-params.ts: useBookParams; yachts/[id].tsx: onBook) -> Continue from profile
 # expects: a profile link without guests leaves the guests field empty (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a skipper request with the departure place of the app's own link is stored with that departure point (book-request.tsx: onBook) -> Request with a departure place
 # expects: a request for a departure point the skipper does not cover is refused by the server, an error shows and the page stays (book-request.tsx: onBook) -> Request refused
@@ -222,7 +222,7 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$yid?from=2027-06-14&to=2027-06-16&guests=3');
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.waitForURL('**/book/yachts/$yid?from=2027-06-14&to=2027-06-16&guests=3');
+  await page.waitForURL('**/book/yachts/$yid?from=2027-06-14&to=2027-06-16&guests=3&departure=$marina_q');
   await page.goto('$WEB/profiles/$sid?from=$e&to=$f');
   await page.getByRole('spinbutton', { name: 'Guests' }).waitFor();
   if (await page.getByRole('spinbutton', { name: 'Guests' }).inputValue() !== '') throw new Error('guests are filled without a guests parameter');

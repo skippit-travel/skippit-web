@@ -40,8 +40,7 @@ const SearchLayout = ({ product, children }: Props) => {
 
   const onSubmit = (values: FormValues) => {
     setFiltersOpen(false);
-    const sameBasis = isDatedSearch(values.from, values.to) === isDatedSearch(filters.from, filters.to);
-    onSearch({ ...values, place: values.place?.ref, price: sameBasis ? values.price : undefined });
+    onSearch({ ...values, place: values.place?.ref });
   };
 
   return (
@@ -83,6 +82,7 @@ const SearchLayout = ({ product, children }: Props) => {
                 <DateRangePicker
                   value={[values.from ?? null, values.to ?? null]}
                   onChange={([from, to]) => {
+                    if (isDatedSearch(from, to) !== isDatedSearch(values.from, values.to)) setFieldValue('price', ['', '']);
                     setFieldValue('from', from);
                     setFieldValue('to', to);
                   }}

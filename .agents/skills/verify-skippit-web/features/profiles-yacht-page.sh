@@ -1,9 +1,9 @@
 # Open a yacht's public page, browse its photos and details, and from it start a booking request.
-# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx
+# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx src/components/public/product/product-availability-form.tsx
 # covers: /yachts/[id]
 # expects: an unknown yacht id shows the Not Found image and no yacht (yachts/[id].tsx: BoatPage) -> Open unknown yacht
 # expects: the page shows the yacht's name and its departure point with the places above it (yacht.tsx: Yacht) -> Open yacht page
-# expects: the capacity line joins guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
+# expects: the capacity line joins boat type, charter type, guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
 # expects: equipment is listed under its category (yacht.tsx: Yacht) -> Open yacht page
 # expects: check-in and check-out times show in 12-hour form with their days (yacht.tsx: Yacht) -> Open yacht page
 # expects: a yacht whose departure point has coordinates shows a Location section with a map area (yacht.tsx: Yacht) -> Open yacht page
@@ -17,7 +17,12 @@
 # expects: a yacht without photos has no gallery (yacht.tsx: Yacht) -> Open bare yacht
 # expects: a yacht without capacity or equipment hides those parts, and one whose departure point has no coordinates shows no Location section (yacht.tsx: Yacht) -> Open bare yacht
 # expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
-# expects: Request to book opens the yacht booking page with the dates and guests of the address and no departure (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
+# expects: Request to book opens the yacht booking page with the dates and guests of the address and the departure shown on the page (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
+# expects: a yacht with two departures offers a Departure choice and shows the departure of its first season without dates (yachts/[id].tsx: BoatPage; product-availability-form.tsx: ProductAvailabilityForm) -> Two departures
+# expects: choosing a departure on a yacht shows that marina, puts it in the address and clears the dates (product-availability-form.tsx: onDepartureChange; yachts/[id].tsx: BoatPage) -> Two departures
+# expects: the date picker offers only the arrival days of the chosen departure (yachts/[id].tsx: BoatPage) -> Two departures
+# expects: dates with a trip from another departure show Not available, and dates in the chosen departure's season show its price (yachts/[id].tsx: BoatPage) -> Two departures
+# expects: dates without a departure in the address show the departure of the matching trip (yachts/[id].tsx: BoatPage) -> Two departures
 # expects: the booking page summarises the yacht with a link back to it (product-summary.tsx: ProductSummary) -> Request to book a yacht
 # shares: platform-settings: the platform high season dates, set when missing
 
@@ -51,7 +56,7 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$full_id');
   await page.getByRole('heading', { level: 1, name: '$base-full' }).waitFor();
   await page.getByText('$base-marina, Lavrio, Attica, Greece', { exact: true }).waitFor();
-  await page.getByText('8 guests · 3 cabins · 8 berths · 2 bathrooms', { exact: true }).waitFor();
+  await page.getByText('Sailing yacht · Bareboat · 8 guests · 3 cabins · 8 berths · 2 bathrooms', { exact: true }).waitFor();
   await page.getByRole('heading', { level: 2, name: 'Equipment on board' }).waitFor();
   const equipment = (await page.getByRole('heading', { level: 3, name: 'Navigation' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
   if (equipment !== 'GPS') throw new Error('Navigation lists ' + equipment);
@@ -139,7 +144,8 @@ pw.sh run-code "async page => {
   if (labels !== 'Beam,Length,Main sail type') throw new Error('facts shown: ' + labels);
 }" > /dev/null
 
-step "Request to book a yacht" "A signed-in traveller opens the six-photo yacht with dates and guests in the address and chooses Request to book; /book/yachts/<id> opens with the same dates and guests, no departure, and a summary of the yacht."
+step "Request to book a yacht" "A signed-in traveller opens the six-photo yacht with dates and guests in the address and chooses Request to book; /book/yachts/<id> opens with the same dates and guests, the yacht's marina as departure, and a summary of the yacht."
+marina_ref=$(place.sh ref "$base-marina")
 account.sh create "$traveller" user Verify Traveller > /dev/null
 signin.sh "$traveller" "/yachts/$full_id?from=2027-06-10&to=2027-06-13&guests=3"
 pw.sh run-code "async page => {
@@ -147,7 +153,7 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/yachts\/$full_id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ from: '2027-06-10', guests: '3', to: '2027-06-13' });
+  const expected = JSON.stringify({ departure: '$marina_ref', from: '2027-06-10', guests: '3', to: '2027-06-13' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
   await page.getByRole('heading', { level: 1, name: 'Request to book' }).waitFor();
   const link = page.getByRole('link', { name: '$base-full Yacht' });
@@ -157,3 +163,33 @@ pw.sh run-code "async page => {
   if (await link.getAttribute('target') !== '_blank') throw new Error('summary link does not open a new tab');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-booking-page.png" > /dev/null
+
+step "Two departures" "Open the stub yacht that sails from Alimos Marina until July 2027 and from Kos Marina after; it shows Alimos and a Departure choice of both. Choosing Kos shows Kos and clears the dates, the picker offers 1 July and not 30 June, Kos dates in July show a price and June dates at Kos show Not available. July dates with no departure show Kos."
+drift=$(yacht.sh id 'Stub Drift')
+alimos=$(place.sh ref 'Alimos Marina')
+kos=$(place.sh ref 'Kos Marina')
+kos_total=$(api.sh GET "/api/product/yachts/$drift?from=2027-07-05&to=2027-07-08&guests=2" | jq -er --arg kos "$kos" '.trips[] | select(.departure.ref == $kos) | .offer.total')
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$drift?from=2027-06-10&to=2027-06-13&guests=2');
+  await page.getByText(/^Alimos Marina, /).waitFor();
+  const choice = page.getByRole('combobox', { name: 'Departure' });
+  const options = (await choice.locator('option:not([disabled])').allTextContents()).map(text => text.split(' · ')[0]);
+  if (options.join('|') !== 'Alimos Marina|Kos Marina') throw new Error('departures offered: ' + options.join('|'));
+  await choice.selectOption('$kos');
+  await page.waitForFunction(() => { const query = new URL(location.href).searchParams; return query.get('departure') === '$kos' && !query.has('from') && !query.has('to'); });
+  await page.getByText(/^Kos Marina, /).waitFor();
+}" > /dev/null
+pick-dates.sh check '^Check-in' 2027-06-30 2027-07-01
+pw.sh run-code "async page => {
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  await page.goto('$WEB/yachts/$drift?departure=$kos&from=2027-07-05&to=2027-07-08&guests=2');
+  await page.getByText(await money($kos_total), { exact: true }).first().waitFor();
+  await page.goto('$WEB/yachts/$drift?departure=$kos&from=2027-06-10&to=2027-06-13&guests=2');
+  await page.getByText('Not available', { exact: true }).first().waitFor();
+  await page.goto('$WEB/yachts/$drift?from=2027-07-05&to=2027-07-08&guests=2');
+  await page.getByText(/^Kos Marina, /).waitFor();
+  if ((await page.getByRole('combobox', { name: 'Departure' }).inputValue()) !== '$kos') throw new Error('the Departure choice does not show Kos');
+}" > /dev/null
+pw.sh run-code "async page => { await page.goto('$WEB/yachts/$drift?departure=$alimos'); await page.getByText(/^Alimos Marina, /).waitFor(); }" > /dev/null
+pick-dates.sh check '^Check-in' 2027-07-01 2027-06-30
+pw.sh screenshot --filename="$EVIDENCE/yacht-two-departures.png" > /dev/null

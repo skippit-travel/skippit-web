@@ -1,15 +1,17 @@
-# Search yachts for a date range: result tiles with name, photo, total price and a yacht link, and the empty state.
+# Search yachts by dates, guests and boat type: result tiles with name, photo, boat facts, trip total or a from price and a yacht link, and the empty state.
 # touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx
 # covers: /search/yachts
 # shares: platform-settings: the commission and VAT behind the total price on each tile
-# expects: a free yacht is a tile with its name and the total price for the dates and no member line (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results
+# expects: a free yacht is a tile with its name, a line with its boat type, guests and matched departure, and the trip total for the dates (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results
 # expects: the tile photo is the yacht's main image (yachts.tsx: SearchYachtsPage) -> Open results
 # expects: a yacht without images shows the placeholder photo (yachts.tsx: SearchYachtsPage) -> Open results
-# expects: a tile links to the yacht with the from, to and guests of the URL (yachts.tsx: SearchYachtsPage) -> Open results
+# expects: a tile links to the yacht with the from, to and guests of the URL and its one matched departure (yachts.tsx: SearchYachtsPage) -> Open results
 # expects: the yacht search is called with the dates of the URL and page 0 (use-search-results.ts: useSearchResults) -> Open results
 # expects: a page that holds every result shows no Show more button (results-grid.tsx: ResultsGrid) -> Open results
 # expects: the guests of the URL go into the yacht link (yachts.tsx: SearchYachtsPage) -> Link keeps URL params
-# expects: without dates a yacht priced ahead is a tile without a price (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> No dates
+# expects: without dates a yacht priced ahead is a tile with a from price and the basis the search names (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> No dates
+# expects: a yacht with two departures lists both on its tile and its link names no departure (yachts.tsx: SearchYachtsPage) -> No dates
+# expects: guests and boat types of the URL are sent to the yacht search, and only yachts that take that many guests show (search-hooks.ts: parseSearchFilters; use-search-results.ts: useSearchResults) -> Guests and boat type
 # expects: with no free yacht the page shows the no-result message and no tile (yachts.tsx: SearchYachtsPage) -> Empty state
 
 a=verify-search-yacht-results-a
@@ -17,6 +19,7 @@ b=verify-search-yacht-results-b
 from=2027-06-07
 to=2027-06-10
 none="No one is free for these dates. Try other dates or fewer filters."
+olympic_q=$(place.sh ref 'Olympic Marina' | sed 's/:/%3A/')
 
 cleanup() {
   yacht.sh delete "$a" > /dev/null || true
@@ -47,13 +50,13 @@ pw.sh run-code "async page => {
   const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
   const textA = await linkA.innerText();
   const textB = await linkB.innerText();
-  for (const part of ['$a', await money($total_a), 'total']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
-  for (const part of ['$b', await money($total_b), 'total']) if (!textB.includes(part)) throw new Error('tile B lacks ' + part + ': ' + textB);
-  if ((await linkA.locator('p').count()) !== 1 || textA.includes('·')) throw new Error('tile A has a details line: ' + textA);
+  for (const part of ['$a', 'Sailing yacht · 8 guests · Olympic Marina', await money($total_a), 'trip total']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
+  for (const part of ['$b', await money($total_b), 'trip total']) if (!textB.includes(part)) throw new Error('tile B lacks ' + part + ': ' + textB);
+  if (textA.includes('from')) throw new Error('tile A shows a from price for dates: ' + textA);
   const hrefA = await linkA.getAttribute('href');
   const hrefB = await linkB.getAttribute('href');
-  if (hrefA !== '/yachts/$id_a?from=$from&to=$to&guests=1') throw new Error('tile A href ' + hrefA);
-  if (hrefB !== '/yachts/$id_b?from=$from&to=$to&guests=1') throw new Error('tile B href ' + hrefB);
+  if (hrefA !== '/yachts/$id_a?from=$from&to=$to&guests=1&departure=$olympic_q') throw new Error('tile A href ' + hrefA);
+  if (hrefB !== '/yachts/$id_b?from=$from&to=$to&guests=1&departure=$olympic_q') throw new Error('tile B href ' + hrefB);
   const srcA = await linkA.locator('img').getAttribute('src');
   const srcB = await linkB.locator('img').getAttribute('src');
   if (!srcA.includes('$photo')) throw new Error('tile A photo ' + srcA);
@@ -72,20 +75,46 @@ pw.sh run-code "async page => {
   const linkA = page.getByRole('link', { name: '$a', exact: false });
   await linkA.waitFor();
   const href = await linkA.getAttribute('href');
-  if (href !== '/yachts/$id_a?from=$from&to=$to&guests=4') throw new Error('tile A href ' + href);
+  if (href !== '/yachts/$id_a?from=$from&to=$to&guests=4&departure=$olympic_q') throw new Error('tile A href ' + href);
 }" > /dev/null
 
-step "No dates" "Search yachts without dates; both yachts show as tiles without a price."
+step "No dates" "Search yachts without dates; both yachts show a from price with its basis, and the two-season stub yacht lists both its marinas and links without a departure."
+undated=$(api.sh GET "/api/search/yachts?size=100&locale=en")
+echo "$undated" > "$EVIDENCE/yacht-search-undated.json"
+basis_a=$(jq -er --argjson id "$id_a" '.content[] | select(.id == $id) | .priceBasis' <<< "$undated")
+from_a=$(jq -er --argjson id "$id_a" '.content[] | select(.id == $id) | .offer.total' <<< "$undated")
+drift=$(yacht.sh id 'Stub Drift')
+case $basis_a in FROM_PER_WEEK) basis_text='per week' ;; FROM_PER_DAY) basis_text='per day' ;; *) echo "undated basis is $basis_a" >&2; exit 1 ;; esac
 pw.sh run-code "async page => {
   await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
   await page.goto('$WEB/search/yachts');
-  for (const name of ['$a', '$b']) {
-    const link = page.getByRole('link', { name });
-    await link.waitFor();
-    if ((await link.innerText()).includes('€')) throw new Error(name + ' shows a price');
-  }
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  const linkA = page.getByRole('link', { name: '$a', exact: false });
+  await linkA.waitFor();
+  const textA = await linkA.innerText();
+  for (const part of ['from', await money($from_a), '$basis_text']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
+  await page.getByRole('link', { name: '$b', exact: false }).waitFor();
+  const drift = page.locator('a[href^=\"/yachts/$drift?\"]');
+  await drift.waitFor();
+  if (!(await drift.innerText()).includes('Alimos Marina, Kos Marina')) throw new Error('Stub Drift tile: ' + await drift.innerText());
+  if ((await drift.getAttribute('href')).includes('departure=')) throw new Error('Stub Drift links a departure: ' + await drift.getAttribute('href'));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-no-dates.png" > /dev/null
+
+step "Guests and boat type" "Search the dates with 8 guests and the Sailing yacht type; the request carries both and yacht A shows. With 9 guests yacht A is gone."
+category=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -er '.[] | select(.name == "Sailing yacht") | .id')
+pw.sh run-code "async page => {
+  await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
+  const searched = page.waitForRequest(r => r.url().includes('/api/search/yachts'));
+  await page.goto('$WEB/search/yachts?from=$from&to=$to&guests=8&categories=$category');
+  const url = (await searched).url();
+  if (!url.includes('guests=8') || !url.includes('categories=$category')) throw new Error('search request ' + url);
+  await page.getByRole('link', { name: '$a', exact: false }).waitFor();
+  await page.goto('$WEB/search/yachts?from=$from&to=$to&guests=9&categories=$category');
+  await page.getByText('$none').or(page.getByRole('heading', { level: 2 })).first().waitFor();
+  await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));
+  if (await page.getByRole('link', { name: '$a', exact: false }).count()) throw new Error('an 8-guest yacht shows for 9 guests');
+}" > /dev/null
 
 step "Empty state" "Search yachts for dates outside every price window; the page shows the no-result message and no tile."
 pw.sh run-code "async page => {

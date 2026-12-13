@@ -2,7 +2,7 @@
 # touches: src/components/public/book/skipper-picker.tsx src/components/public/book/book-request.tsx src/pages/payments/bank.tsx src/pages/book/success.tsx src/components/bookings/details/companion-booking.tsx src/components/bookings/details/booking-details-page.tsx src/components/bookings/details/booking-details-content.tsx src/hooks/booking/use-cancel-booking.ts src/hooks/cms/use-admin-bookings.ts src/components/cms/bookings-table.tsx
 # covers: /book/yachts/[id], /payments/bank, /book/success, /trips/[id], /business/bookings/[id], /admin/bookings
 # shares: platform-settings: the platform's skipPayment flag
-# expects: the yacht request page offers the skippers of the yacht's marina who are free on the dates, five at a time with their price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
+# expects: the yacht request page offers the skippers the server finds eligible for the yacht's marina, dates and guests, five at a time with their trip price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
 # expects: with a skipper picked the page says that both have to accept, retitles the message, and prices the whole trip; going back to no skipper undoes that (book-request.tsx: BookRequest) -> Pick a skipper
 # expects: with no skipper picked, Request to book still asks for the yacht alone (book-request.tsx: onBook) -> Yacht alone
 # expects: a marina without a free skipper says so, and skippers who depart from another marina are not offered (skipper-picker.tsx: SkipperPicker) -> No skipper
@@ -12,7 +12,7 @@
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
 # expects: the admin's list names the other booking of a trip with its status, Reject that the other booking is canceled too, and Approve whether the customer is charged now or once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
 # expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
-# expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage, canPay) -> Cancel the trip, Pay later
+# expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip, Pay later
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
 
 prefix=verify-ys-$((EPOCHSECONDS % 100000))
@@ -92,11 +92,11 @@ db.sh "delete $mine" > /dev/null
 step "No skipper" "When the search finds no free skipper the page says so, and a yacht at Kos Marina offers none of the Olympic Marina skippers."
 adrift_id=$(yacht.sh create "$adrift" --departure 'Kos Marina' | jq -er .yachtId)
 pw.sh run-code "async page => {
-  await page.route('**/api/search/crew*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
+  await page.route('**/api/product/yachts/*/skippers*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
   await page.getByText('No skipper from Olympic Marina is free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count()) throw new Error('a skipper is offered');
-  await page.unroute('**/api/search/crew*');
+  await page.unroute('**/api/product/yachts/*/skippers*');
   await page.goto('$WEB/book/yachts/$adrift_id?from=2027-06-08&to=2027-06-11&guests=4');
   await page.getByText('No skipper from Kos Marina is free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count()) throw new Error('a yacht at Kos Marina offers Olympic Marina skippers');

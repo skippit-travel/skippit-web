@@ -20,8 +20,8 @@
 # expects: choosing Anywhere shows Anywhere in the filled style (search-widget.tsx: SearchWidget; place-picker.tsx: PlacePicker) -> Search anywhere
 # expects: choosing a boat type closes the menu, shows it on the boat type button and marks it checked when the menu opens again (search-widget.tsx: SearchWidget) -> Boat type before place
 # expects: choosing a place after a boat type was chosen leaves focus on the Where button (search-widget.tsx: onPlaceChange, search-widget.tsx: onWhereClosed) -> Boat type before place
-# expects: the Yachts button switches the product and hides the boat type menu, which only skippers have (search-widget.tsx: SearchWidget) -> Search yachts
-# expects: Search on Yachts opens the yacht results with the dates and the place, and leaves out a boat type chosen for skippers (search-widget.tsx: submit, search-hooks.ts: useSearch) -> Search yachts
+# expects: the Yachts button switches the product, hides the licence type menu, which only skippers have, and shows Guests and a Boat type menu of the backend's yacht categories starting on Any type (search-widget.tsx: SearchWidget, search-widget.tsx: ChoiceCell) -> Search yachts
+# expects: Search on Yachts opens the yacht results with the dates, the place, the guests and the chosen boat type, and leaves out a licence type chosen for skippers (search-widget.tsx: submit, search-hooks.ts: useSearch) -> Search yachts
 # expects: choosing a place after both dates on Yachts leaves focus on the Where button (search-widget.tsx: onPlaceChange, search-widget.tsx: onWhereClosed) -> Yacht place focus
 # expects: choosing a place before any date leaves focus off the boat type button (search-widget.tsx: onPlaceChange, search-widget.tsx: onWhereClosed) -> Place before dates
 # expects: picking both dates after a place does not open the place panel and returns focus to a date button (search-widget.tsx: onDatesChange, search-widget.tsx: onDatesClosed) -> Place before dates
@@ -179,17 +179,28 @@ pw.sh run-code "async page => {
   await page.waitForFunction(() => document.activeElement.tagName === 'BUTTON' && document.activeElement.textContent.startsWith('Where'));
 }" > /dev/null
 
-step "Search yachts" "Choose Yachts; the boat type menu is gone. Search opens the yacht results with the dates and the place, without the Sailboat type chosen for skippers."
+step "Search yachts" "Choose Yachts; the licence type menu is gone and Guests and a Boat type menu on Any type show. Typing 4 guests and choosing Sailing yacht, Search opens the yacht results with the dates, the place, the guests and the boat type, without the Sailboat licence chosen for skippers."
+categories=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -c '["Any type"] + map(.name)')
+category=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -er '.[] | select(.name == "Sailing yacht") | .id')
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Yachts' }).click();
   await page.getByRole('button', { name: 'Yachts', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'Skippers', pressed: false }).waitFor();
   await page.getByRole('button', { name: /^Type of boat/ }).waitFor({ state: 'detached' });
+  const type = page.getByRole('button', { name: /^Boat type/ });
+  if ((await type.innerText()) !== 'Boat type\nAny type') throw new Error('boat type button shows ' + (await type.innerText()));
+  await type.click();
+  await page.getByRole('menuitemradio').first().waitFor();
+  const options = await page.getByRole('menuitemradio').allInnerTexts();
+  if (JSON.stringify(options) !== JSON.stringify($categories)) throw new Error('boat types are ' + JSON.stringify(options));
+  await page.getByRole('menuitemradio', { name: 'Sailing yacht' }).click();
+  await page.getByRole('menu').waitFor({ state: 'detached' });
+  await page.getByRole('spinbutton', { name: 'Guests' }).fill('4');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/widget-yachts.png" > /dev/null
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
-  $(at_url "/search/yachts?from=$from&to=$to&place=$lavrio")
+  $(at_url "/search/yachts?from=$from&to=$to&place=$lavrio&guests=4&categories=$category")
 }" > /dev/null
 
 step "Yacht place focus" "On a fresh home page choose Yachts and both dates, then Lavrio; the panel closes and focus returns to the Where button."

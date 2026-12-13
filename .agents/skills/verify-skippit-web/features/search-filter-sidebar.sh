@@ -1,21 +1,25 @@
-# Narrow the skipper and yacht results with the filter sidebar: sort, dates, place, boat type, languages and price.
+# Narrow the skipper and yacht results with the filter sidebar: sort, dates, place, licence or boat type, guests, languages and price, and clear them.
 # touches: src/components/public/search/search-layout.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx src/hooks/use-place-search.ts
 # covers: /search, /search/yachts
-# expects: the filter form opens with Default sort, no dates, Where on Anywhere, no boat type or language ticked and a price of 0 to 1000 (search-layout.tsx: SearchLayout) -> Open filters
+# expects: the filter form opens with Default sort, no dates, Where on Anywhere, no boat type or language ticked and an empty price range headed Price per day (search-layout.tsx: SearchLayout) -> Open filters
 # expects: the sort offers Default, Price cheap first and Price expensive first (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Type of boat lists Sailboat and Motorboat (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Where opens a place search that offers Anywhere first and the places with supply, each with its parent places (place-picker.tsx: PlacePicker; use-place-search.ts: usePlaceSearch) -> Open filters
 # expects: Languages lists the backend's languages (search-hooks.ts: useSearchOptions, search-layout.tsx: SearchLayout) -> Open filters
 # expects: Show results with untouched filters pushes only the default sort (search-layout.tsx: onSubmit, search-hooks.ts: useSearch) -> Submit defaults
-# expects: prices at their defaults, no dates, Anywhere and empty lists are left out of the address (search-hooks.ts: useSearch) -> Submit defaults
+# expects: empty prices, no dates, Anywhere and empty lists are left out of the address (search-hooks.ts: useSearch) -> Submit defaults
 # expects: Show results pushes the chosen sort, dates as yyyy-MM-dd, the place ref, every ticked boat type and language, and a minimum and maximum price into the address (search-layout.tsx: onSubmit, search-hooks.ts: useSearch) -> Submit every filter
 # expects: after the address changes the form shows the same filters, with the place's name read from its ref (search-layout.tsx: SearchLayout, search-hooks.ts: useSearchFilters, search-hooks.ts: parseSearchFilters; use-place-search.ts: usePlace) -> Filters from the address
-# expects: a single boat type, language and place in the address are read as one-item lists and a lone minimum price leaves the maximum at its default (search-hooks.ts: parseSearchFilters, search-hooks.ts: useSearchFilters) -> Single values
-# expects: a minimum above 0 alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
-# expects: a maximum below 1000 alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
+# expects: a single boat type, language and place in the address are read as one-item lists and a lone minimum price leaves the maximum empty (search-hooks.ts: parseSearchFilters, search-hooks.ts: asList, search-hooks.ts: useSearchFilters) -> Single values
+# expects: a minimum alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
+# expects: a maximum alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
+# expects: with both dates the price range is headed Trip total, and choosing dates on an undated search empties the price range so the old limits are not sent (search-layout.tsx: SearchLayout) -> Price basis
+# expects: Clear filters opens the results with no filter in the address (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the yacht results offer no Type of boat or Languages filter, which only skippers have (search-layout.tsx: SearchLayout) -> Yacht results
-# expects: boat types and languages in a yacht results address are dropped by Show results (search-layout.tsx: SearchLayout) -> Yacht results
+# expects: the yacht results offer Guests and a Boat type list of the backend's yacht categories, and Show results pushes the guests and ticked boat types (search-layout.tsx: SearchLayout, search-hooks.ts: useSearchOptions, search-hooks.ts: useSearch) -> Yacht results
+# expects: the price range of an undated yacht search is headed Price per week (search-layout.tsx: SearchLayout) -> Yacht results
+# expects: licence types and languages in a yacht results address are dropped by Show results (search-hooks.ts: parseSearchFilters, search-hooks.ts: useSearch) -> Yacht results
 # expects: a place search with no match says No place matches and drops Anywhere (place-picker.tsx: PlacePicker) -> Hide empty options
 # expects: the Languages group is left out when the backend has no languages (search-layout.tsx: SearchLayout) -> Hide empty options
 # expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, filtersOpen) -> Phone filters toggle
@@ -43,7 +47,7 @@ choose_lavrio="await $where.click(); await page.getByPlaceholder('Search islands
 ready="await $where.waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
-step "Open filters" "Open /search; the form shows Default sort, empty dates, Where on Anywhere, nothing ticked and a price of 0 to 1000; Where offers Anywhere first and Lavrio with its region."
+step "Open filters" "Open /search; the form shows Default sort, empty dates, Where on Anywhere, nothing ticked and an empty price range headed Price per day; Where offers Anywhere first and Lavrio with its region."
 cleanup
 skipper.sh create "$prefix" > /dev/null
 yacht.sh create "$prefix-yacht" > /dev/null
@@ -67,8 +71,11 @@ pw.sh run-code "async page => {
   if ((await languages.count()) < 2) throw new Error('languages are missing');
   if (!(await page.getByRole('group', { name: 'Languages' }).getByRole('checkbox', { name: 'English' }).count())) throw new Error('English is missing');
   for (const box of [...(await boats.all()), ...(await languages.all())]) if (await box.isChecked()) throw new Error('a box is ticked at the start');
-  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '0') throw new Error('minimum is not 0');
-  if ((await page.getByRole('spinbutton', { name: 'Max (€)' }).inputValue()) !== '1000') throw new Error('maximum is not 1000');
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum is not empty');
+  if ((await page.getByRole('spinbutton', { name: 'Max (€)' }).inputValue()) !== '') throw new Error('maximum is not empty');
+  await page.getByRole('group', { name: 'Price per day' }).waitFor();
+  if (await page.getByRole('group', { name: 'Boat type' }).count()) throw new Error('the skipper results offer yacht boat types');
+  if (await page.getByRole('spinbutton', { name: 'Guests' }).count()) throw new Error('the skipper results offer Guests');
   if (await page.getByRole('button', { name: 'Filters', exact: true }).isVisible()) throw new Error('the phone toggle shows on a wide screen');
 }" > /dev/null
 
@@ -85,6 +92,7 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: '$from_label', exact: true }).click();
   await page.getByRole('button', { name: '$to_label', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.getByRole('group', { name: 'Trip total' }).waitFor();
   $choose_lavrio
   await page.getByRole('checkbox', { name: 'Sailboat' }).check();
   await page.getByRole('checkbox', { name: 'Motorboat' }).check();
@@ -115,7 +123,7 @@ pw.sh run-code "async page => {
   await shows();
 }" > /dev/null
 
-step "Single values" "Open /search with one place, boat type and language and a minimum of 20; the form shows them, the maximum stays 1000, and Show results adds priceFrom only."
+step "Single values" "Open /search with one place, boat type and language and a minimum of 20; the form shows them, the maximum stays empty, and Show results adds priceFrom only."
 pw.sh run-code "async page => {
   await page.goto('$WEB/search?place=$lavrio&licenceTypes=POWERBOAT&languages=lang.german&priceFrom=20');
   $ready
@@ -124,34 +132,71 @@ pw.sh run-code "async page => {
   if (await page.getByRole('checkbox', { name: 'Sailboat' }).isChecked()) throw new Error('Sailboat is ticked');
   if (!(await page.getByRole('checkbox', { name: 'German' }).isChecked())) throw new Error('German is not ticked');
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '20') throw new Error('minimum is not 20');
-  if ((await page.getByRole('spinbutton', { name: 'Max (€)' }).inputValue()) !== '1000') throw new Error('maximum is not 1000');
+  if ((await page.getByRole('spinbutton', { name: 'Max (€)' }).inputValue()) !== '') throw new Error('maximum is not empty');
   await page.getByRole('button', { name: 'Show results' }).click();
   $(at_url "/search?sort=insertedAt:ASC&place=$lavrio&licenceTypes=POWERBOAT&languages=lang.german&priceFrom=20")
 }" > /dev/null
 
-step "Maximum price only" "Open /search with a maximum of 300; the minimum stays 0 and Show results adds priceTo only."
+step "Maximum price only" "Open /search with a maximum of 300; the minimum stays empty and Show results adds priceTo only."
 pw.sh run-code "async page => {
   await page.goto('$WEB/search?priceTo=300');
   $ready
-  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '0') throw new Error('minimum is not 0');
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum is not empty');
   if ((await page.getByRole('spinbutton', { name: 'Max (€)' }).inputValue()) !== '300') throw new Error('maximum is not 300');
   await page.getByRole('button', { name: 'Show results' }).click();
   $(at_url "/search?sort=insertedAt:ASC&priceTo=300")
 }" > /dev/null
 
-step "Yacht results" "Open /search/yachts with a boat type and a language in the address; it has no Type of boat or Languages filter. Pick Price cheap first and Lavrio, and Show results; the page stays on /search/yachts with only those filters."
+step "Yacht results" "Open /search/yachts with a licence type and a language in the address; it has no Type of boat or Languages filter, but Guests, Boat type with the backend's categories and a price range headed Price per week. Pick Price cheap first, Lavrio, 4 guests and Sailing yacht, and Show results; the page stays on /search/yachts with only those filters."
+categories=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -c 'map(.name)')
+category=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -er '.[] | select(.name == "Sailing yacht") | .id')
 pw.sh run-code "async page => {
   await page.goto('$WEB/search/yachts?licenceTypes=SAILBOAT&languages=lang.greek');
   $ready
   await page.getByRole('spinbutton', { name: 'Min (€)' }).waitFor();
   if (await page.getByRole('group', { name: 'Type of boat' }).count()) throw new Error('Type of boat shows on the yacht results');
   if (await page.getByRole('group', { name: 'Languages' }).count()) throw new Error('Languages show on the yacht results');
+  await page.getByRole('group', { name: 'Price per week' }).waitFor();
+  const types = await page.getByRole('group', { name: 'Boat type' }).getByRole('checkbox').evaluateAll(boxes => boxes.map(box => box.parentElement.textContent.trim()));
+  if (JSON.stringify(types) !== JSON.stringify($categories)) throw new Error('boat types are ' + JSON.stringify(types));
   await page.getByRole('combobox', { name: 'Sort by' }).selectOption('price:ASC');
   $choose_lavrio
+  await page.getByRole('spinbutton', { name: 'Guests' }).fill('4');
+  await page.getByRole('checkbox', { name: 'Sailing yacht' }).check();
   await page.getByRole('button', { name: 'Show results' }).click();
-  $(at_url "/search/yachts?sort=price:ASC&place=$lavrio")
+  $(at_url "/search/yachts?sort=price:ASC&place=$lavrio&guests=4&categories=$category")
+  $ready
+  if ((await page.getByRole('spinbutton', { name: 'Guests' }).inputValue()) !== '4') throw new Error('guests are not read back');
+  if (!(await page.getByRole('checkbox', { name: 'Sailing yacht' }).isChecked())) throw new Error('Sailing yacht is not read back');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-filters.png" > /dev/null
+
+step "Price basis" "Open the undated skipper results with a daily minimum of 20; choosing both dates empties the price range and heads it Trip total, and Show results sends no price."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/search?priceFrom=20');
+  $ready
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '20') throw new Error('minimum is not 20');
+  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: '$from_label', exact: true }).click();
+  await page.getByRole('button', { name: '$to_label', exact: true }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.getByRole('group', { name: 'Trip total' }).waitFor();
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('the daily minimum stays for a trip total');
+  await page.getByRole('button', { name: 'Show results' }).click();
+  $(at_url "/search?sort=insertedAt:ASC&from=$from&to=$to")
+}" > /dev/null
+
+step "Clear filters" "Open the skipper results with a sort, a place and a minimum, and choose Clear filters; the results open with no filter in the address and the form is empty."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/search?sort=price:DESC&place=$lavrio&priceFrom=20&languages=lang.greek');
+  $ready
+  await $where.filter({ hasText: 'Lavrio' }).waitFor();
+  await page.getByRole('button', { name: 'Clear filters' }).click();
+  $(at_url "/search")
+  await $where.filter({ hasText: 'Anywhere' }).waitFor();
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum stays after Clear filters');
+  if (await page.getByRole('checkbox', { name: 'Greek' }).isChecked()) throw new Error('Greek stays ticked after Clear filters');
+}" > /dev/null
 
 step "Hide empty options" "Search Where for a name no place has; it says No place matches. With the backend answering no languages, /search has no Languages group, but still has Type of boat."
 pw.sh run-code "async page => {

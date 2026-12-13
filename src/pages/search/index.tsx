@@ -16,6 +16,7 @@ const SearchBusinessAccounts = () => {
     from: params.get('from') ?? undefined,
     to: params.get('to') ?? undefined,
     place: params.get('place') ?? undefined,
+    guests: params.get('guests') ?? undefined,
   };
   const { results, pagination, loadMore } = useSearchResults(Product.SKIPPER, transformProfileTeaser);
   return (
