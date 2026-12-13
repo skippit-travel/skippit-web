@@ -14,7 +14,7 @@
 # expects: Accept loss on a failed download asks first, then marks its loss as accepted (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Accept loss
 # expects: Retry downloads the scope again and clears its failure once the supplier answers (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Retry scope
 # expects: an action the backend fails shows The action failed. Please try again. (use-connection-health.ts: run) -> Failed action
-# expects: an outcome button lists the supplier records of that outcome with their detail and Supplier data, and pressing it again hides them (connection-health.tsx: Records, ConnectionHealth) -> Outcome records
+# expects: an outcome button lists the supplier records of that outcome with their detail and Supplier data, an action reloads the open list, and pressing it again hides them (connection-health.tsx: Records, ConnectionHealth; use-connection-health.ts: run) -> Outcome records
 # expects: Import once shows for a connection that can import (connection-health.tsx: ConnectionHealth) -> Open dashboard
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
 # expects: Delete availabilities shows once on the dashboard, outside the connection cards, while a Nausys connection exists (index.tsx: CmsDashboard) -> Open dashboard
@@ -213,7 +213,7 @@ pw.sh run-code "async page => {
   await card.getByRole('button', { name: 'Sync now', exact: true }).waitFor();
 }" > /dev/null
 
-step "Outcome records" "Choose the PARTIAL outcome button; the supplier record of Stub Patchwork lists with its detail, and Supplier data opens its stored copy. Choosing the button again hides the list."
+step "Outcome records" "Choose the PARTIAL outcome button; the supplier record of Stub Patchwork lists with its detail, and Supplier data opens its stored copy. Reprocess stored copy reloads the open list. Choosing the button again hides the list."
 pw.sh run-code "async page => {
   const card = $card;
   const button = card.getByRole('button', { name: /^PARTIAL: \d+\$/ });
@@ -225,6 +225,11 @@ pw.sh run-code "async page => {
   await record.getByText('Supplier data', { exact: true }).click();
   await record.locator('pre').filter({ hasText: 'Stub Patchwork' }).waitFor();
   await page.screenshot({ path: '$EVIDENCE/records.png' });
+  const reloaded = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/reprocess'))
+    .then(() => page.waitForResponse(r => r.request().method() === 'GET' && r.url().includes('/api/admin/yacht-connections/$connection/records')));
+  await card.getByRole('button', { name: 'Reprocess stored copy', exact: true }).click();
+  await reloaded;
+  await record.waitFor();
   await button.click();
   await record.waitFor({ state: 'detached' });
 }" > /dev/null

@@ -6,7 +6,7 @@
 # expects: the checkout shows the check-in and check-out day with the time of the yacht's base (book-request.tsx: BookRequest, formatDay) -> Open charter checkout
 # expects: the Paid at the marina block lists the extras paid at the base and the refundable security deposit (offer-breakdown.tsx: OfferBreakdown) -> Open charter checkout
 # expects: a supplier discount shows as its own negative row after the list price (offer-breakdown.tsx: OfferBreakdown) -> Discounted price
-# expects: when the server answers 409 and the total is the same, the page says the terms of the trip were updated (book-request.tsx: onFailed) -> Updated terms
+# expects: when the server answers 409 quote.changed and the total is the same, the page says the terms of the trip were updated; a 409 quote.expired shows only the toast (book-request.tsx: onFailed, BookRequest) -> Updated terms
 # expects: when the server answers 409 because the price changed, the page shows the old and the new total, fetches a fresh quote and stores no booking, and other dates show no change (book-request.tsx: onFailed, BookRequest) -> Changed price
 # expects: booking again on the new price stores a pending booking with the new boat price and opens the payment page (book-request.tsx: onBook) -> Book again
 # expects: the success page of an approved charter the company is still confirming says the payment is received and the company is confirming, and one the company could not confirm says it is not confirmed (success.tsx: PaymentSuccessPage) -> Success states
@@ -67,16 +67,26 @@ pw.sh run-code "async page => {
 }" > /dev/null
 nausys-stub.sh post discount/0 > /dev/null
 
-step "Updated terms" "The server answers 409 to the booking while the total stays the same; the page says the terms of this trip were updated and stores no booking."
+step "Updated terms" "The server answers 409 quote.expired to the booking: only the toast says the price or availability changed. It then answers 409 quote.changed while the total stays the same: the page says the terms of this trip were updated. No booking is stored."
 pw.sh run-code "async page => {
   await page.reload();
   await page.getByRole('heading', { name: 'Price details' }).waitFor();
   $loaded
+  const reasons = ['quote.expired', 'quote.changed'];
   await page.route('**/api/bookings', route => route.request().method() === 'POST'
-    ? route.fulfill({ status: 409, contentType: 'application/json', headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '{\"message\":\"quote.changed\"}' })
+    ? route.fulfill({ status: 409, contentType: 'application/json', headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ message: reasons.shift() }) })
     : route.continue());
   try {
+    const refreshed = () => page.waitForResponse(r => r.request().method() === 'GET' && r.url().includes('/api/bookings/overview'));
+    let overview = refreshed();
     await page.getByRole('button', { name: 'Request to book' }).click();
+    await page.getByRole('alert').filter({ hasText: 'The price or availability of this trip changed.' }).first().waitFor();
+    await overview;
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    if (await page.getByRole('status').filter({ hasText: 'The terms of this trip were updated.' }).count()) throw new Error('an expired quote says the terms were updated');
+    overview = refreshed();
+    await page.getByRole('button', { name: 'Request to book' }).click();
+    await overview;
     await page.getByRole('status').filter({ hasText: 'The terms of this trip were updated.' }).waitFor();
   } finally {
     await page.unroute('**/api/bookings');

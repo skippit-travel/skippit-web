@@ -20,10 +20,11 @@ type Props = { bookStatus: string; paymentStatus?: string; requireApproval?: boo
 
 const BookingBadges = ({ bookStatus, paymentStatus, requireApproval, confirmation }: Props) => {
   const { t } = useI18n();
+  const waitsOnClosedBooking = confirmation === 'PENDING' && (bookStatus === 'CANCELED' || bookStatus === 'REJECTED');
   const badges = [
     !isUnpaidInstant({ bookStatus, requireApproval }) && { status: bookStatus, tone: getClassForBookingStatus(bookStatus) },
     paymentStatus && { status: paymentStatus, tone: getClassForPaymentStatus(paymentStatus) },
-    confirmation && { status: `BookingConfirmation.${confirmation}`, tone: confirmationTones[confirmation] },
+    confirmation && !waitsOnClosedBooking && { status: `BookingConfirmation.${confirmation}`, tone: confirmationTones[confirmation] },
   ].filter(badge => !!badge);
   return (
     <span className="flex flex-wrap gap-2">

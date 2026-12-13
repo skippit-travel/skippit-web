@@ -1,4 +1,4 @@
-import useSWR from 'swr';
+import useSWR, { useSWRConfig } from 'swr';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { trackLoading } from 'components/general/loading/loading-store';
@@ -11,7 +11,8 @@ export default function useConnectionHealth(connection: Api.AdminConnectionRespo
   const { t } = useI18n();
   const { notifyError } = useNotification();
   const { id } = connection;
-  const { data: health, mutate } = useSWR<Api.ConnectionHealthResponse>(paths.adminConnectionHealth(id));
+  const { mutate } = useSWRConfig();
+  const { data: health } = useSWR<Api.ConnectionHealthResponse>(paths.adminConnectionHealth(id));
 
   const run = (send: () => Promise<unknown>) => async () => {
     try {
@@ -19,7 +20,7 @@ export default function useConnectionHealth(connection: Api.AdminConnectionRespo
     } catch {
       notifyError('admin.connections.failed');
     }
-    await mutate();
+    await mutate(key => String(Array.isArray(key) ? key[0] : key).startsWith(`${paths.adminConnections}/${id}/`));
   };
 
   const importAs = (mode: Api.ImportMode) => run(() => api.post(paths.adminConnectionImports(id), {

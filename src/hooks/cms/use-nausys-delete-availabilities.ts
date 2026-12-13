@@ -13,6 +13,6 @@ export default function useNausysDeleteAvailabilities() {
     } catch {
       notifyError('admin.connections.failed');
     }
-    await mutate(key => typeof key === 'string' && key.startsWith(paths.adminConnections));
+    await mutate(key => String(Array.isArray(key) ? key[0] : key).startsWith(`${paths.adminConnections}/`));
   };
 }

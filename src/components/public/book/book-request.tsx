@@ -48,7 +48,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
-  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string }>();
+  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
@@ -63,8 +63,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   };
 
   const onFailed = (failure: string) => (error: unknown) => {
-    if (onQuoteChanged && isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT) {
-      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id, trip });
+    if (onQuoteChanged && isAxiosError<{ message?: string }>(error) && error.response?.status === HttpResponseCode.CONFLICT) {
+      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id, trip, terms: error.response.data?.message === 'quote.changed' });
       onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
@@ -152,11 +152,15 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
               </p>
             </div>
             {changedFrom?.trip === trip && overview?.offer && overview.quote?.id !== changedFrom.quote && (
-              <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
-                {changedFrom.total === undefined || changedFrom.total === overview.offer.total
-                  ? t('BookRequest.termsChanged')
-                  : t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) })}
-              </p>
+              changedFrom.total !== undefined && changedFrom.total !== overview.offer.total ? (
+                <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
+                  {t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) })}
+                </p>
+              ) : changedFrom.terms && (
+                <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
+                  {t('BookRequest.termsChanged')}
+                </p>
+              )
             )}
             <button
               type="button"
