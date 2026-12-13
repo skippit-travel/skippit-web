@@ -1,0 +1,37 @@
+import useSWR from 'swr';
+import api from 'actions/api';
+import { paths } from 'actions/paths';
+import { trackLoading } from 'components/general/loading/loading-store';
+import { useNotification } from 'components/general/notification';
+import type * as Api from 'utils/shapes/api-types';
+
+export default function useConnectionHealth(connection: Api.AdminConnectionResponse) {
+  const { notifyError } = useNotification();
+  const { id } = connection;
+  const { data: health, mutate } = useSWR<Api.ConnectionHealthResponse>(paths.adminConnectionHealth(id));
+
+  const run = (send: () => Promise<unknown>) => async () => {
+    try {
+      await trackLoading(send());
+    } catch {
+      notifyError('admin.connections.failed');
+    }
+    await mutate();
+  };
+
+  const importAs = (mode: Api.ImportMode) => run(() => api.post(paths.adminConnectionImports(id), {
+    mode,
+    manager: connection.owner ? 'OWNER' : 'SKIPPIT',
+    owner: connection.owner,
+  }));
+
+  return {
+    health,
+    importOnce: importAs('ONCE'),
+    sync: importAs('SYNC'),
+    readOccupancy: run(() => api.post(paths.adminConnectionOccupancy(id))),
+    reprocess: run(() => api.post(paths.adminConnectionReprocess(id))),
+    retryScope: (scopeId: number) => run(() => api.post(paths.adminConnectionScopeRetry(id, scopeId)))(),
+    acceptLoss: (scopeId: number) => run(() => api.post(paths.adminConnectionScopeAcceptLoss(id, scopeId)))(),
+  };
+}

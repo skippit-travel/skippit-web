@@ -1,5 +1,7 @@
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
+import { parseDateOnly } from 'utils/date';
+import type { FormatDate } from 'i18n/use-i18n';
 
 type BookingApproval = { bookStatus: string; requireApproval?: boolean };
 
@@ -29,4 +31,12 @@ export function getBookEnabled(hasOffer: boolean, isOwner?: boolean) {
     return false;
   }
   return hasOffer;
+}
+
+export function formatStayDay(formatDate: FormatDate, date: string, time?: string) {
+  const day = parseDateOnly(date);
+  if (!time) return formatDate(day, 'EEE, d MMM yyyy');
+  const [hours, minutes] = time.split(':').map(Number);
+  day.setHours(hours, minutes);
+  return formatDate(day, 'EEE, d MMM yyyy, HH:mm');
 }

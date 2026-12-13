@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import { parseDateOnly } from 'utils/date';
+import { formatStayDay } from 'utils/helpers/booking-helpers';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingBadges from 'components/bookings/booking-badges';
@@ -20,15 +20,15 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
   const { t, formatDate } = useI18n();
   const productHref = `${'user' in booking.product ? ROUTES.PROFILES : ROUTES.YACHTS}/${booking.product.id}`;
   const facts = [
-    { label: t('BookRequest.details.checkIn'), value: formatDate(parseDateOnly(booking.from), 'EEE, d MMM yyyy') },
-    { label: t('BookRequest.details.checkOut'), value: formatDate(parseDateOnly(booking.to), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.checkIn'), value: formatStayDay(formatDate, booking.from, booking.checkInTime) },
+    { label: t('BookRequest.details.checkOut'), value: formatStayDay(formatDate, booking.to, booking.checkOutTime) },
     { label: t('BookRequest.details.guests'), value: booking.guests },
   ];
   return (
     <div className="flex flex-col gap-6 font-sans text-body">
       <div className="flex flex-col gap-2">
         <h2 className="m-0 font-display text-xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h2>
-        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} confirmation={booking.confirmation} />
       </div>
       <ProductSummary product={booking.product} href={productHref} />
       <dl className="m-0 flex flex-col gap-2 border-t border-line pt-5 text-[15px]">
@@ -41,7 +41,7 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
       </dl>
       <div className="border-t border-line pt-5">
         <h3 className="m-0 mb-3 font-display text-lg font-semibold tracking-tight text-ink">{t('OverviewOffer.offer')}</h3>
-        <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} />
+        <OfferBreakdown from={booking.from} to={booking.to} offer={booking.offer} breakdown={booking.breakdown} />
       </div>
       {isBusiness && <BusinessBookingActions booking={booking} onApprove={onApprove} onReject={onReject} onCancel={onCancel} />}
       <Link

@@ -26,7 +26,11 @@ const PaymentSuccessPage = () => {
   }
   const { companion } = booking;
   const isUndecidedTrip = companion?.endsWithThisBooking;
-  const texts = booking.bookStatus === BookingStatus.APPROVED && !isUndecidedTrip ? 'BookSuccess.confirmed' : 'BookSuccess';
+  const successTexts = () => {
+    if (booking.bookStatus !== BookingStatus.APPROVED || isUndecidedTrip) return 'BookSuccess';
+    return booking.confirmation === 'PENDING' ? 'BookSuccess.pending' : 'BookSuccess.confirmed';
+  };
+  const texts = successTexts();
   const description = isUndecidedTrip ? 'BookSuccess.trip.description' : `${texts}.description`;
   return (
     <LayoutDefault>

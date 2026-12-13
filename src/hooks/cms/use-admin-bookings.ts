@@ -10,7 +10,7 @@ import { trackLoading } from 'components/general/loading/loading-store';
 import { useNotification } from 'components/general/notification';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 
-type Action = 'approve' | 'reject' | 'supplier';
+type Action = 'approve' | 'reject' | 'check' | 'acknowledge';
 
 const NO_BOOKINGS: AdminBookingDef[] = [];
 
@@ -26,8 +26,8 @@ export default function useAdminBookings() {
 
   const confirmation = (action: Action, booking: AdminBookingDef, companion?: AdminBookingDef) => {
     const texts = { id: booking.id, companionId: companion?.id, total: formatCurrency((booking.total ?? 0) / 100) };
+    if (action === 'check' || action === 'acknowledge') return t(`admin.bookings.supplier.${action}.confirm`, texts);
     const question = t(`admin.bookings.${action}.confirm.${paymentOf(booking)}`, texts);
-    if (action === 'supplier') return question;
     if (action === 'reject') return companion ? `${question} ${t('admin.bookings.reject.trip', texts)}` : question;
 
     if (companion?.bookStatus === BookingStatus.APPROVAL_PENDING) {
@@ -50,15 +50,15 @@ export default function useAdminBookings() {
       await trackLoading(send(id));
     } catch (error) {
       const status = isAxiosError(error) ? error.response?.status : undefined;
-      if (status === HttpResponseCode.FAILED_DEPENDENCY) notifyError('admin.bookings.supplier.refused');
-      else notifyError(`admin.bookings.${action}.${status === HttpResponseCode.CONFLICT ? 'conflict' : 'failed'}`);
+      notifyError(`admin.bookings.${action}.${status === HttpResponseCode.CONFLICT ? 'conflict' : 'failed'}`);
     }
     await mutate();
   };
 
   const onApprove = act('approve', id => api.put(paths.bookingApprove(id)));
   const onReject = act('reject', id => api.put(paths.bookingReject(id)));
-  const onBookWithSupplier = act('supplier', id => api.post(paths.adminBookingSupplier(id)));
+  const onCheckSupplier = act('check', id => api.post(paths.adminBookingSupplierCheck(id)));
+  const onAcknowledgeCancellation = act('acknowledge', id => api.post(paths.adminBookingSupplierCancellation(id)));
 
-  return { bookings, onApprove, onReject, onBookWithSupplier };
+  return { bookings, onApprove, onReject, onCheckSupplier, onAcknowledgeCancellation };
 }

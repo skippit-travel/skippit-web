@@ -1,4 +1,5 @@
 import useI18n from 'i18n/use-i18n';
+import type * as Api from 'utils/shapes/api-types';
 import { getClassForBookingStatus, getClassForPaymentStatus, isUnpaidInstant } from 'utils/helpers/booking-helpers';
 
 const toneClasses: Record<string, string> = {
@@ -8,13 +9,21 @@ const toneClasses: Record<string, string> = {
   primary: 'bg-tint text-ink',
 };
 
-type Props = { bookStatus: string; paymentStatus?: string; requireApproval?: boolean };
+const confirmationTones: Record<Api.BookingConfirmation, string> = {
+  PENDING: 'warning',
+  CONFIRMED: 'success',
+  FAILED: 'error',
+  CANCELED: 'error',
+};
 
-const BookingBadges = ({ bookStatus, paymentStatus, requireApproval }: Props) => {
+type Props = { bookStatus: string; paymentStatus?: string; requireApproval?: boolean; confirmation?: Api.BookingConfirmation };
+
+const BookingBadges = ({ bookStatus, paymentStatus, requireApproval, confirmation }: Props) => {
   const { t } = useI18n();
   const badges = [
     !isUnpaidInstant({ bookStatus, requireApproval }) && { status: bookStatus, tone: getClassForBookingStatus(bookStatus) },
     paymentStatus && { status: paymentStatus, tone: getClassForPaymentStatus(paymentStatus) },
+    confirmation && { status: `BookingConfirmation.${confirmation}`, tone: confirmationTones[confirmation] },
   ].filter(badge => !!badge);
   return (
     <span className="flex flex-wrap gap-2">

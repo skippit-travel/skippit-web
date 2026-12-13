@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
-import { parseDateOnly } from 'utils/date';
+import { formatStayDay } from 'utils/helpers/booking-helpers';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
@@ -63,8 +63,8 @@ const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
       <ProductSection title={t('BookingDetailsContent.trip')}>
         <FactList
           facts={[
-            { label: t('BookRequest.details.checkIn'), value: formatDay(parseDateOnly(booking.from)) },
-            { label: t('BookRequest.details.checkOut'), value: formatDay(parseDateOnly(booking.to)) },
+            { label: t('BookRequest.details.checkIn'), value: formatStayDay(formatDate, booking.from, booking.checkInTime) },
+            { label: t('BookRequest.details.checkOut'), value: formatStayDay(formatDate, booking.to, booking.checkOutTime) },
             { label: t('BookRequest.details.departure'), value: booking.departure && placeLabel(booking.departure) },
             { label: t('BookRequest.details.guests'), value: booking.guests },
             { label: t('BookingDetailsContent.booking.date'), value: booking.insertedAt && formatDay(new Date(booking.insertedAt)) },
