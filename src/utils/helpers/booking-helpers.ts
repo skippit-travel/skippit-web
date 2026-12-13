@@ -1,3 +1,4 @@
+import type * as Api from 'utils/shapes/api-types';
 import BookingStatus from 'utils/vars/bookings/booking-status';
 import PaymentStatus from 'utils/vars/bookings/payment-status';
 import { parseDateOnly } from 'utils/date';
@@ -40,3 +41,5 @@ export function formatStayDay(formatDate: FormatDate, date: string, time?: strin
   day.setHours(hours, minutes);
   return formatDate(day, 'EEE, d MMM yyyy, HH:mm');
 }
+
+export const allows = (booking: { actions?: Api.BookingAction[] }, action: Api.BookingAction) => !!booking.actions?.includes(action);

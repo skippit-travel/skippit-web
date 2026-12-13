@@ -17,9 +17,10 @@
 # expects: a customer cannot open the page (bookings.tsx: AdminBookingsPage) -> Refuse a customer
 # expects: a supplier-booked booking shows its progress, the supplier's reference, the staff task, the deadline and when it was last checked, and no button books it with the supplier (bookings-table.tsx: SupplierProgress, BookingsTable) -> Supplier progress
 # expects: the pending list also lists bookings whose supplier progress needs staff (bookings-table.tsx: BookingsTable) -> Supplier progress
-# expects: Check with supplier asks for confirmation, cancelling sends nothing, and confirming checks the booking with the supplier and shows the new progress (bookings-table.tsx: canCheckSupplier; use-admin-bookings.ts: onCheckSupplier) -> Check with supplier
-# expects: a booking the supplier shows as booked or released offers no check (bookings-table.tsx: canCheckSupplier) -> Check with supplier, Operator canceled
-# expects: a canceled booking the operator must cancel at the supplier offers Operator canceled, which asks for confirmation and records the acknowledgement, after which the status is no longer marked for staff (bookings-table.tsx: awaitsAcknowledgement, waitsForStaff; use-admin-bookings.ts: onAcknowledgeCancellation) -> Operator canceled
+# expects: Check with supplier asks for confirmation, cancelling sends nothing, and confirming checks the booking with the supplier and shows the new progress (bookings-table.tsx: allows; use-admin-bookings.ts: onCheckSupplier) -> Check with supplier
+# expects: a booking the supplier shows as booked or released offers no check (bookings-table.tsx: allows) -> Check with supplier, Operator canceled
+# expects: a canceled booking the operator must cancel at the supplier offers Operator canceled, which asks for confirmation and records the acknowledgement, after which the status is no longer marked for staff (bookings-table.tsx: allows, waitsForStaff; use-admin-bookings.ts: onAcknowledgeCancellation) -> Operator canceled
+# expects: each row offers only the buttons of the actions the server lists for it, whatever its status (bookings-table.tsx: allows, BookingsTable) -> Server actions
 # shares: nausys: the Nausys stub's reservations and the days of Stub Gale; the platform high season dates, set when missing
 
 prefix=verify-adm-book-$((EPOCHSECONDS % 100000))
@@ -168,6 +169,26 @@ on_page "
   await rowById(page, $paid).getByRole('button', { name: 'Approve' }).waitFor();
 " > /dev/null
 test "$(stored "$paid")" = "APPROVAL_PENDING PAYMENT_CONFIRMED"
+
+step "Server actions" "The server lists Approve and Reject for the pending paid booking. With the list answered as if the server allowed only Reject on it, the All view shows its row with only Reject though it is still pending; with the real answer both are back."
+api.sh --as "$admin" GET /api/admin/bookings | jq -e --argjson id "$paid" '.[] | select(.id == $id) | .bookStatus == "APPROVAL_PENDING" and .actions == ["APPROVE", "REJECT"]' > /dev/null
+on_page "
+  const narrowed = async route => {
+    const response = await route.fetch();
+    const rows = await response.json();
+    await route.fulfill({ response, json: rows.map(row => row.id === $paid ? { ...row, actions: ['REJECT'] } : row) });
+  };
+  await page.route(/[/]api[/]admin[/]bookings(\\?.*)?\$/, narrowed);
+  await page.reload();
+  await search(page, '$prefix');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await rowById(page, $paid).getByRole('button', { name: 'Reject', exact: true }).waitFor();
+  if (await rowById(page, $paid).getByRole('button', { name: 'Approve', exact: true }).count()) throw new Error('Approve shows though the server does not list it');
+  await page.unroute(/[/]api[/]admin[/]bookings(\\?.*)?\$/);
+  await page.reload();
+  await search(page, '$prefix');
+  await rowById(page, $paid).getByRole('button', { name: 'Approve', exact: true }).waitFor();
+" > /dev/null
 
 step "Handled meanwhile" "Open a confirmation, have another admin handle that booking, then Confirm; the page says the booking was already handled, for Approve and for Reject."
 for action in Approve Reject; do

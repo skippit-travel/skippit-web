@@ -21,7 +21,7 @@ const UserBookingTeaser = ({ booking }: { booking: BookingDef }) => {
       <span className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="truncate font-display text-lg font-semibold tracking-tight text-ink">{booking.product.name}</span>
         <span className="text-sm text-muted">
-          {[dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 })].join(' · ')}
+          {[dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 }), booking.departure?.name].filter(Boolean).join(' · ')}
         </span>
         <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} confirmation={booking.confirmation} />
       </span>

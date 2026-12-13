@@ -1,18 +1,24 @@
 # A traveller asks for a yacht and a skipper as one trip, gives a card for each, and everyone sees that the two belong together.
-# touches: src/components/public/book/skipper-picker.tsx src/components/public/book/book-request.tsx src/pages/payments/bank.tsx src/pages/book/success.tsx src/components/bookings/details/companion-booking.tsx src/components/bookings/details/booking-details-page.tsx src/components/bookings/details/booking-details-content.tsx src/hooks/booking/use-cancel-booking.ts src/hooks/cms/use-admin-bookings.ts src/components/cms/bookings-table.tsx
+# touches: src/components/public/book/skipper-picker.tsx src/components/public/book/book-request.tsx src/pages/payments/bank.tsx src/pages/book/success.tsx src/components/bookings/details/companion-booking.tsx src/components/bookings/details/booking-details-page.tsx src/components/bookings/details/booking-details-content.tsx src/hooks/booking/use-cancel-booking.ts src/hooks/cms/use-admin-bookings.ts src/components/cms/bookings-table.tsx src/utils/transform/booking/transform-booking.ts src/components/public/book/skipper-picker.tsx
 # covers: /book/yachts/[id], /payments/bank, /book/success, /trips/[id], /business/bookings/[id], /admin/bookings
 # shares: platform-settings: the platform's skipPayment flag
-# expects: the yacht request page offers the skippers of the yacht's marina who are free on the dates, five at a time with their price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
+# expects: the yacht request page offers the skippers the server finds eligible for the yacht's marina, dates and guests, five at a time with their trip price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
 # expects: with a skipper picked the page says that both have to accept, retitles the message, and prices the whole trip; going back to no skipper undoes that (book-request.tsx: BookRequest) -> Pick a skipper
 # expects: with no skipper picked, Request to book still asks for the yacht alone (book-request.tsx: onBook) -> Yacht alone
 # expects: a marina without a free skipper says so, and skippers who depart from another marina are not offered (skipper-picker.tsx: SkipperPicker) -> No skipper
-# expects: a trip the server refuses shows an error, the page stays and nothing is booked (book-request.tsx: onBookTrip) -> Refused
+# expects: a trip the server refuses shows an error, the page stays, nothing is booked, and once the server no longer quotes the skipper the choice goes back to No skipper with the list fetched again without the refused skipper (book-request.tsx: onBookTrip, BookRequest) -> Refused
+# expects: a chosen skipper stays chosen while the server still quotes them, also when a refreshed list no longer holds them on the loaded pages (book-request.tsx: BookRequest; skipper-picker.tsx: SkipperPicker) -> Price changes
+# expects: a trip request with no answer keeps the chosen skipper, so trying again cannot book the yacht alone (book-request.tsx: onBookTrip) -> Refused
+# expects: a skipper quote with no answer keeps the skipper chosen with Request to book disabled, and the quote is fetched again (book-request.tsx: BookRequest, isRefused) -> Refused
+# expects: a refusal while the chosen skipper is still free keeps that skipper chosen (book-request.tsx: BookRequest) -> Refused
 # expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
 # expects: the admin's list names the other booking of a trip with its status, Reject that the other booking is canceled too, and Approve whether the customer is charged now or once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
 # expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
-# expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage, canPay) -> Cancel the trip, Pay later
+# expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip, Pay later
+# expects: with a skipper picked the page prices the yacht and the skipper from one server quote for both, and the trip total adds those two (book-request.tsx: BookRequest; transform-booking.ts: transformBookYachtOverview) -> Pick a skipper, Price changes
+# expects: when the skipper's price changes after the page quoted it, Request to book is refused, nothing is booked, and the page shows the old and new trip totals and the skipper's new price in their row; a quote refreshed in the background with a new yacht price shows them before any request; booking again books at the new price (book-request.tsx: BookRequest, onFailed; skipper-picker.tsx: SkipperPicker) -> Price changes
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
 
 prefix=verify-ys-$((EPOCHSECONDS % 100000))
@@ -32,6 +38,7 @@ cleanup() {
   yacht.sh delete "$adrift" > /dev/null || true
 }
 eur() { awk -v c="$1" 'BEGIN { printf "€%.2f", c / 100 }'; }
+shown() { awk -v c="$1" 'BEGIN { s = sprintf("%.2f", c / 100); n = index(s, "."); i = substr(s, 1, n - 1); g = ""; while (length(i) > 3) { g = "," substr(i, length(i) - 2) g; i = substr(i, 1, length(i) - 3) } printf "€%s%s%s", i, g, substr(s, n) }'; }
 request_page() { echo "$WEB/book/yachts/$yacht?from=$1&to=$2&guests=4"; }
 loaded='await page.locator("div.fixed.inset-0:has(> svg.animate-spin)").waitFor({ state: "detached" });'
 pay="await page.getByRole('button', { name: 'Pay now' }).waitFor();
@@ -92,27 +99,55 @@ db.sh "delete $mine" > /dev/null
 step "No skipper" "When the search finds no free skipper the page says so, and a yacht at Kos Marina offers none of the Olympic Marina skippers."
 adrift_id=$(yacht.sh create "$adrift" --departure 'Kos Marina' | jq -er .yachtId)
 pw.sh run-code "async page => {
-  await page.route('**/api/search/crew*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
+  await page.route('**/api/product/yachts/*/skippers*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
   await page.getByText('No skipper from Olympic Marina is free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count()) throw new Error('a skipper is offered');
-  await page.unroute('**/api/search/crew*');
+  await page.unroute('**/api/product/yachts/*/skippers*');
   await page.goto('$WEB/book/yachts/$adrift_id?from=2027-06-08&to=2027-06-11&guests=4');
   await page.getByText('No skipper from Kos Marina is free on your dates.', { exact: true }).waitFor();
   if (await page.getByRole('radio').count()) throw new Error('a yacht at Kos Marina offers Olympic Marina skippers');
 }" > /dev/null
 
-step "Refused" "While the page is open the skipper's days are taken. Requesting the trip shows an error, the page stays and nothing is booked."
+step "Refused" "When the skipper's quote first gets no answer (a 503) the skipper stays chosen, Request to book waits, and the quote is fetched again and priced. A trip request with no answer (a 502), or a refusal while the skipper is still free (a 400), shows the error and keeps the chosen skipper. Then, while the page is open, the skipper's days are taken. Requesting the trip shows an error, the page stays, nothing is booked, and the choice is back on No skipper with a list that no longer offers that skipper."
 pw.sh run-code "async page => {
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
+  const skipperQuote = url => /[/]api[/]bookings[/]overview[?].*skipper=/.test(String(url));
+  await page.route(skipperQuote, route => route.fulfill({ status: 503, body: '' }), { times: 1 });
+  const unanswered = page.waitForResponse(response => skipperQuote(response.url()) && response.status() === 503);
+  const answered = page.waitForResponse(response => skipperQuote(response.url()) && response.status() === 200, { timeout: 30000 });
   $pick
+  await unanswered;
+  if (!(await option.isChecked())) throw new Error('the skipper is dropped when the quote gets no answer');
+  if (await page.getByRole('button', { name: 'Request to book' }).isEnabled()) throw new Error('Request to book is enabled without the skipper quote');
+  await answered;
+  await page.getByText('Trip total').waitFor();
+  if (!(await option.isChecked())) throw new Error('the skipper is dropped after the quote was fetched again');
+  $loaded
+  await page.route('**/api/bookings/trips', route => route.fulfill({ status: 502, body: '' }), { times: 1 });
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.getByText('We could not send your booking request. Please try again.').waitFor();
+  if (!(await page.getByRole('radio', { name: /$skipper v\\./ }).isChecked())) throw new Error('the skipper is dropped after a request with no answer');
+  await page.route('**/api/bookings/trips', route => route.fulfill({ status: 400, body: '' }), { times: 1 });
+  const reloaded = page.waitForResponse(response => response.url().includes('/skippers?') && response.url().includes('page=0'));
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await reloaded;
+  await page.getByRole('radio', { name: /$skipper v\\./, checked: true }).waitFor({ timeout: 5000 });
 }" > /dev/null
 db.sh "delete from skp_availability_date where availability_fk = (select id from skp_availability where product_fk = $sid)" > /dev/null
 pw.sh run-code "async page => {
   $loaded
+  const reloaded = page.waitForResponse(response => response.url().includes('/skippers?') && response.url().includes('page=0'));
+  const refused = page.waitForResponse(response => response.url().endsWith('/api/bookings/trips'));
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.getByText('We could not send your booking request. Please try again.').waitFor();
+  if ((await refused).status() >= 500) throw new Error('the trip request was not refused');
+  await page.getByText('We could not send your booking request. Please try again.').last().waitFor();
   if (!page.url().includes('/book/yachts/$yacht')) throw new Error('page moved to ' + page.url());
+  await page.getByRole('radio', { name: 'No skipper', checked: true }).waitFor({ timeout: 5000 });
+  await reloaded;
+  await page.getByRole('radio').nth(5).waitFor();
+  if (await page.getByRole('button', { name: 'Show more skippers' }).count()) throw new Error('more skippers than the five still free');
+  if (await page.getByRole('radio', { name: /$skipper v\\./ }).count()) throw new Error('the refused skipper is still offered');
 }" > /dev/null
 test "$(db.sh "select count(*) $mine")" = 0
 skipper.sh create "$skipper" --from 2027-06-05 --to 2027-06-20 --amount 151 > /dev/null
@@ -209,7 +244,7 @@ pw.sh run-code "async page => {
 test "$(db.sh "select string_agg(book_status, ' ') from skp_booking where id in ($y, $s)")" = "CANCELED CANCELED"
 
 step "Pay later" "Both sides accept a trip without a card. The skipper's trip page offers Pay now until it is paid, and the yacht's still does."
-trip=$(api.sh --as "$client" POST /api/bookings/trips "{\"yacht\": $yacht, \"skipper\": $sid, \"from\": \"2027-06-12\", \"to\": \"2027-06-14\", \"guests\": 4, \"quote\": \"$(yacht.sh quote "$client" "$yacht" 2027-06-12 2027-06-14 4)\"}")
+trip=$(api.sh --as "$client" POST /api/bookings/trips "{\"yacht\": $yacht, \"skipper\": $sid, \"from\": \"2027-06-12\", \"to\": \"2027-06-14\", \"guests\": 4, \"quote\": \"$(yacht.sh quote "$client" "$yacht" 2027-06-12 2027-06-14 4 "$sid")\"}")
 y=$(jq -er .yachtBookingId <<< "$trip")
 s=$(jq -er .skipperBookingId <<< "$trip")
 api.sh --as "$admin" PUT "/api/bookings/$y/approve" > /dev/null
@@ -227,10 +262,68 @@ pw.sh run-code "async page => {
   await page.getByRole('link', { name: 'Pay now' }).waitFor();
 }" > /dev/null
 
+step "Price changes" "The traveller picks the skipper for 15-17 June. The skipper raises those days by 20 €: Request to book is refused, nothing is booked, and the page shows the trip total going up by the new price, with the skipper's new price in their row. Requesting again books the trip at it. On 18-20 June the yacht's owner raises its nights while the page is open; when the browser comes back online the page refreshes the quote and shows the new total before they request, and the request books it."
+days_of() { db.sh "update skp_availability_date set amount = amount + 2000 where date between '$2' and '$3' and availability_fk = (select id from skp_availability where product_fk = $1)" > /dev/null; }
+trip_total() { echo $(( $(api.sh --as "$client" GET "/api/bookings/overview?product=$yacht&from=$1&to=$2&guests=4&skipper=$sid" | jq -e '.offer.total + .skipperOffer.total') )); }
+before=$(trip_total 2027-06-15 2027-06-17)
+pw.sh run-code "async page => {
+  await page.goto('$(request_page 2027-06-15 2027-06-17)');
+  $pick
+  $loaded
+  const total = (await page.locator('p', { hasText: 'Trip total' }).innerText()).replace(/,/g, '');
+  if (!total.includes('$(eur "$before")')) throw new Error('the trip total says ' + total);
+}" > /dev/null
+days_of "$sid" 2027-06-15 2027-06-16
+after=$(trip_total 2027-06-15 2027-06-17)
+test "$after" -gt "$before"
+skipper_now=$(api.sh --as "$client" GET "/api/bookings/overview?product=$yacht&from=2027-06-15&to=2027-06-17&guests=4&skipper=$sid" | jq -e '.skipperOffer.total')
+pw.sh run-code "async page => {
+  const refused = page.waitForResponse(response => response.url().endsWith('/api/bookings/trips'));
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  if ((await refused).status() !== 409) throw new Error('the changed trip was not refused with 409');
+  await page.getByRole('status').filter({ hasText: 'The price changed from $(shown "$before") to $(shown "$after").' }).waitFor();
+  const total = (await page.locator('p', { hasText: 'Trip total' }).innerText()).replace(/,/g, '');
+  if (!total.includes('$(eur "$after")')) throw new Error('the trip total says ' + total);
+  await page.locator('label', { has: page.getByRole('radio', { name: /$skipper v\\./ }) }).filter({ hasText: '$(shown "$skipper_now")' }).waitFor();
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/price-changed.png" > /dev/null
+test "$(db.sh "select count(*) $mine and date_from = '2027-06-15'")" = 0
+pw.sh run-code "async page => {
+  $loaded
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
+}" > /dev/null
+test "$(db.sh "select sum(total) $mine and date_from = '2027-06-15'")" = "$after"
+before=$(trip_total 2027-06-18 2027-06-20)
+pw.sh run-code "async page => {
+  await page.goto('$(request_page 2027-06-18 2027-06-20)');
+  $pick
+  $loaded
+  await page.locator('p', { hasText: 'Trip total' }).filter({ hasText: '$(eur "$before")' }).waitFor();
+}" > /dev/null
+days_of "$yacht" 2027-06-18 2027-06-19
+after=$(trip_total 2027-06-18 2027-06-20)
+pw.sh run-code "async page => {
+  const notice = page.getByRole('status').filter({ hasText: 'The price changed from $(shown "$before") to $(shown "$after").' });
+  for (let tries = 0; !(await notice.count()) && tries < 10; tries++) {
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await notice.waitFor({ timeout: 1000 }).catch(() => {});
+  }
+  await notice.waitFor();
+  $loaded
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/price-notice.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/price-refreshed.png" > /dev/null
+test "$(db.sh "select sum(total) $mine and date_from = '2027-06-18'")" = "$after"
+
 step "Skip payment" "With the platform skipping payment, requesting a trip opens the request sent page at once."
 trips-settings.sh skip-payment true
 pw.sh run-code "async page => {
-  await page.goto('$(request_page 2027-06-15 2027-06-17)');
+  await page.goto('$(request_page 2027-06-05 2027-06-07)');
   $pick
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();

@@ -16,7 +16,7 @@
 # expects: a single languages value is sent as a one-item list (search-hooks.ts: parseSearchFilters) -> Filters reach the API
 # expects: the price filter in euros is sent in cents (use-search-results.ts: useSearchResults) -> Filters reach the API
 # expects: the first request asks for page 0 (use-pages.ts: usePages) -> Filters reach the API
-# expects: the price filter keeps only the skippers whose daily price is inside the range (use-search-results.ts: useSearchResults) -> Price filter
+# expects: with dates the price filter keeps only the skippers whose trip total for those dates is inside the range (use-search-results.ts: useSearchResults) -> Price filter
 # expects: with no free skipper the page says so and shows no tile and no Show more (no-results.tsx: NoResults; index.tsx: SearchBusinessAccounts) -> Empty state
 # expects: a skipper without a photo shows the placeholder photo (index.tsx: SearchBusinessAccounts) -> Skipper without photo
 # expects: Show more loads the next page below the first one (pagination.tsx: Pagination; use-pages.ts: usePages; results-grid.tsx: ResultsGrid) -> Show more
@@ -55,7 +55,9 @@ pw.sh open "$WEB/legal/cookies" > /dev/null
 pw.sh run-code "async page => {
   const requests = [];
   page.on('request', r => { if (r.url().includes('/api/search/crew')) requests.push(r.url()); });
+  const searched = page.waitForResponse(r => r.url().includes('/api/search/crew'));
   await page.goto('$WEB/search?from=$from&to=$to');
+  await searched;
   const linkA = page.getByRole('link', { name: /verify-search-skipper-results-a v[.]/ });
   const linkB = page.getByRole('link', { name: /verify-search-skipper-results-b v[.]/ });
   await linkA.waitFor();
@@ -116,16 +118,18 @@ grep -q 'priceFrom=10000' "$EVIDENCE/filter-requests.txt"
 grep -q 'priceTo=30000' "$EVIDENCE/filter-requests.txt"
 grep -q 'page=0' "$EVIDENCE/filter-requests.txt"
 
-step "Price filter" "Open the results with a price range in the URL; only the skipper whose daily price is inside the range stays."
+step "Price filter" "Open the results with a trip total range in the URL between the two skippers' totals; only the skipper whose total is inside the range stays."
+middle=$(( (total_a + total_b) / 200 ))
+ceiling=$(( total_b / 100 + 1 ))
 pw.sh run-code "async page => {
   const linkA = page.getByRole('link', { name: /verify-search-skipper-results-a v[.]/ });
   const linkB = page.getByRole('link', { name: /verify-search-skipper-results-b v[.]/ });
-  await page.goto('$WEB/search?from=$from&to=$to&priceFrom=150&priceTo=250');
+  await page.goto('$WEB/search?from=$from&to=$to&priceFrom=$middle&priceTo=$ceiling');
   await linkB.waitFor();
-  if (await linkA.count()) throw new Error('the 120 euro skipper is listed for 150 to 250');
-  await page.goto('$WEB/search?from=$from&to=$to&priceTo=150');
+  if (await linkA.count()) throw new Error('the cheaper skipper is listed from $middle');
+  await page.goto('$WEB/search?from=$from&to=$to&priceTo=$middle');
   await linkA.waitFor();
-  if (await linkB.count()) throw new Error('the 200 euro skipper is listed up to 150');
+  if (await linkB.count()) throw new Error('the dearer skipper is listed up to $middle');
 }" > /dev/null
 
 step "Empty state" "Search a window nobody is free in; the page shows the no-result message, no tile and no Show more button."

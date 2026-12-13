@@ -11,30 +11,38 @@ import AccountType from 'utils/vars/commons/account-type';
 import LicenceType from 'utils/vars/commons/licence-type';
 import { SearchFilters, SearchFormValues, SearchOptions } from 'utils/types/search';
 import type { ParsedUrlQueryInput } from 'querystring';
-import { DEFAULT_SEARCH_OPTIONS } from 'utils/helpers/search-helpers';
 import type * as Api from 'utils/shapes/api-types';
+import { isDayRange } from 'utils/helpers/search-helpers';
 
-export function parseSearchFilters({ sort, from, to, place, licenceTypes, languages, priceFrom, priceTo }: ParsedUrlQuery): SearchFilters {
-  return {
-    sort,
-    from,
-    to,
-    types: [AccountType.SKIPPER],
-    place: typeof place === 'string' && place ? place : undefined,
-    licenceTypes: licenceTypes && (Array.isArray(licenceTypes) ? licenceTypes : [licenceTypes]),
-    languages: languages && (Array.isArray(languages) ? languages : [languages]),
-    priceFrom,
-    priceTo,
+const asList = (value?: string | string[]) => (value === undefined ? undefined : Array.isArray(value) ? value : [value]);
+const asText = (value?: string | string[]) => (typeof value === 'string' && value ? value : undefined);
+export const asCount = (value?: string | string[]) => (typeof value === 'string' && /^[1-9]\d*$/.test(value) ? value : undefined);
+
+export function parseSearchFilters(query: ParsedUrlQuery, product: Product): SearchFilters {
+  const dated = isDayRange(query.from, query.to);
+  const shared = {
+    sort: query.sort,
+    from: dated ? asText(query.from) : undefined,
+    to: dated ? asText(query.to) : undefined,
+    place: asText(query.place),
+    priceFrom: query.priceFrom,
+    priceTo: query.priceTo,
   };
+  if (product === Product.YACHT)
+    return { ...shared, guests: asCount(query.guests), categories: asList(query.categories)?.filter(category => /^\d+$/.test(category)) };
+  return { ...shared, types: [AccountType.SKIPPER], licenceTypes: asList(query.licenceTypes), languages: asList(query.languages) };
 }
 
-export function useSearchFilters() {
-  return parseSearchFilters(useRouter().query);
+export function useSearchFilters(product: Product) {
+  return parseSearchFilters(useRouter().query, product);
 }
 
-export function useSearchOptions(): SearchOptions {
-  const { t } = useI18n();
+export function useSearchOptions(product?: Product): SearchOptions {
+  const { t, locale } = useI18n();
   const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
+  const { data: categories = [] } = useSWR<Api.YachtCategoryResponse[]>(
+    product === Product.SKIPPER ? null : [paths.yachtCategories, { locale }]
+  );
 
   return {
     languages: languages.map(language => ({ label: t(language.code, { _: language.description ?? '' }), value: language.code })),
@@ -42,31 +50,34 @@ export function useSearchOptions(): SearchOptions {
       label: t(sortBy),
       value: sortBy,
     })),
-    accountTypes: Object.values(AccountType).map(type => ({
-      label: t(type),
-      value: type,
-    })),
     licenceTypes: Object.values(LicenceType).map(type => ({
       label: t(type),
       value: type,
     })),
+    categories: categories.map(category => ({ label: category.name, value: String(category.id) })),
   };
 }
 
-export function useSearch(product: Product, { priceFromDefault, priceToDefault } = DEFAULT_SEARCH_OPTIONS) {
+export function useSearch(product: Product) {
   const router = useRouter();
   return (searchFilters: SearchFormValues) => {
     const query: ParsedUrlQueryInput = {};
     if (searchFilters.sort) query.sort = searchFilters.sort;
-    if (searchFilters.from) query.from = formatDateOnly(searchFilters.from);
-    if (searchFilters.to) query.to = formatDateOnly(searchFilters.to);
+    if (searchFilters.from && searchFilters.to) {
+      query.from = formatDateOnly(searchFilters.from);
+      query.to = formatDateOnly(searchFilters.to);
+    }
     if (searchFilters.place) query.place = searchFilters.place;
-    if (searchFilters.licenceTypes) query.licenceTypes = searchFilters.licenceTypes;
-    if (searchFilters.languages) query.languages = searchFilters.languages;
-    if (searchFilters.accountTypes) query.accountTypes = searchFilters.accountTypes;
-    const [priceFrom, priceTo] = (searchFilters.price ?? []).map(Number);
-    if (priceFrom > priceFromDefault) query.priceFrom = priceFrom;
-    if (priceTo < priceToDefault) query.priceTo = priceTo;
+    if (product === Product.YACHT) {
+      if (searchFilters.guests) query.guests = searchFilters.guests;
+      if (searchFilters.categories?.length) query.categories = searchFilters.categories;
+    } else {
+      if (searchFilters.licenceTypes?.length) query.licenceTypes = searchFilters.licenceTypes;
+      if (searchFilters.languages?.length) query.languages = searchFilters.languages;
+    }
+    const [priceFrom, priceTo] = searchFilters.price ?? [];
+    if (priceFrom !== undefined && priceFrom !== '') query.priceFrom = priceFrom;
+    if (priceTo !== undefined && priceTo !== '') query.priceTo = priceTo;
     router.push({ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query });
   };
 }

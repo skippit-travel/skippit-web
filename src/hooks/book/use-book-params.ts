@@ -1,4 +1,5 @@
 import { useRouter } from 'next/router';
+import { asCount } from 'hooks/search-hooks';
 
 type UseBookParamsReturn = {
   from?: string;
@@ -15,6 +16,6 @@ export default function useBookParams(): UseBookParamsReturn {
     to: to as string,
     departure: typeof departure === 'string' ? departure : undefined,
     place: typeof place === 'string' ? place : undefined,
-    guests: guests ? Number(guests) : '',
+    guests: asCount(guests) ? Number(guests) : '',
   };
 }

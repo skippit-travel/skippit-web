@@ -128,7 +128,7 @@ pw.sh run-code "async page => {
       await page.goto('$WEB' + path);
       await asked;
       await page.getByRole('heading', { name: heading }).first().waitFor();
-      if (path === '/') await page.getByRole('link', { name: /^Attica/ }).waitFor();
+      if (path === '/') await page.getByRole('link', { name: /^Skippers at Attica$/ }).waitFor();
       await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached', timeout: 15000 });
       if (path.startsWith('/profiles')) await page.screenshot({ path: '$EVIDENCE/profile-first-view.png' });
       holding = false;

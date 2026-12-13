@@ -5,21 +5,17 @@ import { getSkipperHref } from 'utils/url-helpers';
 import NoResults from 'components/general/search/no-results';
 import ResultsGrid from 'components/general/search/results-grid';
 import SearchLayout from 'components/public/search/search-layout';
-import { paths } from 'actions/paths';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults, { serverRenderSearch } from 'hooks/search/use-search-results';
 import ResultTile from 'components/public/search/result-tile';
+import { asCount, useSearchFilters } from 'hooks/search-hooks';
 
 const SearchBusinessAccounts = () => {
   const { t, formatDate } = useI18n();
   const params = useSearchParams();
-  const skipperParams = {
-    from: params.get('from') ?? undefined,
-    to: params.get('to') ?? undefined,
-    place: params.get('place') ?? undefined,
-    guests: params.get('guests') ?? undefined,
-  };
-  const { results, pagination, loadMore } = useSearchResults(paths.searchCrew, transformProfileTeaser);
+  const filters = useSearchFilters(Product.SKIPPER);
+  const skipperParams = { from: filters.from, to: filters.to, place: filters.place, guests: asCount(params.get('guests') ?? undefined) };
+  const { results, pagination, loadMore } = useSearchResults(Product.SKIPPER, transformProfileTeaser);
   return (
     <SearchLayout product={Product.SKIPPER}>
       {results?.length === 0 && <NoResults label={t('public.search.no.result')} />}
@@ -36,6 +32,7 @@ const SearchBusinessAccounts = () => {
                 t('public.search.tile.member.since', { date: formatDate(new Date(item.insertedAt), 'MMM yyyy') }),
               ].join(' · ')}
               offer={item.offer}
+              priceBasis={item.priceBasis}
             />
           ))}
         </ResultsGrid>
@@ -44,6 +41,6 @@ const SearchBusinessAccounts = () => {
   );
 };
 
-SearchBusinessAccounts.getInitialProps = serverRenderSearch(paths.searchCrew);
+SearchBusinessAccounts.getInitialProps = serverRenderSearch(Product.SKIPPER);
 
 export default SearchBusinessAccounts;

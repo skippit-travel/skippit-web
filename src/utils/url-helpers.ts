@@ -40,6 +40,7 @@ type YachtHrefParams = {
   from?: string;
   to?: string;
   guests?: string;
+  departure?: string;
 };
 
 export function getYachtHref(id: number, params?: YachtHrefParams): string {
@@ -48,6 +49,7 @@ export function getYachtHref(id: number, params?: YachtHrefParams): string {
       from: params.from,
       to: params.to,
       guests: params.guests ?? 1,
+      departure: params.departure,
     };
     return `${ROUTES.YACHTS}/${id}?${toSearchParams(yachtParams)}`;
   }

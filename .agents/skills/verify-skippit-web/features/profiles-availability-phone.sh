@@ -7,7 +7,7 @@
 # expects: Request to book in the phone dialog without a departure keeps the dialog open, focuses Departure and tints its field (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog with dates, a departure and guests opens the booking page with all four (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book on the phone bar with dates, a departure and guests in the address opens the booking page directly (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone with everything
-# expects: on a yacht the phone dialog asks for guests without a Departure field and opens the yacht booking page (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
+# expects: on a yacht with one departure the phone dialog asks for guests without a Departure field and opens the yacht booking page with that departure (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
 # expects: unavailable dates show Not available on the phone bar with a disabled Request to book (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open unavailable on phone
 # shares: platform-settings: the platform high season dates, set when missing
 
@@ -102,7 +102,8 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
 }" > /dev/null
 
-step "Request yacht on phone" "On the phone-width screen open the yacht page with dates; Request to book on the bar opens a dialog with Guests and no Departure; typing 3 guests and Request to book opens /book/yachts/<id> with the dates and guests, whose Request to book sends the request."
+step "Request yacht on phone" "On the phone-width screen open the yacht page with dates; Request to book on the bar opens a dialog with Guests and no Departure; typing 3 guests and Request to book opens /book/yachts/<id> with the dates, guests and the yacht's marina, whose Request to book sends the request."
+olympic=$(place.sh ref 'Olympic Marina')
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$yacht_id?from=2027-06-10&to=2027-06-13');
   await page.getByRole('button', { name: /^€/ }).waitFor();
@@ -114,7 +115,7 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await dialog.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/yachts\/$yacht_id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));
-  const expected = JSON.stringify({ from: '2027-06-10', guests: '3', to: '2027-06-13' });
+  const expected = JSON.stringify({ departure: '$olympic', from: '2027-06-10', guests: '3', to: '2027-06-13' });
   if (query !== expected) throw new Error('booking address query is ' + query + ', expected ' + expected);
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/(payments\/bank|book\/success)\?bookingId=\d+/);

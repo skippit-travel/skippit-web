@@ -19,6 +19,8 @@ type OptionItemDef = {
 
 export type YachtTeaserDef = Omit<Api.YachtTeaserResponse, 'type'> & Partial<Pick<Api.YachtTeaserResponse, 'type'>> & { offer?: Api.OfferResponse | null };
 
+export type YachtResultDef = Api.YachtSearchResultResponse;
+
 export type YachtDef = Api.YachtDetailsResponse & {
   extraServices?: OptionItemDef[];
   extraEquipment?: OptionItemDef[];

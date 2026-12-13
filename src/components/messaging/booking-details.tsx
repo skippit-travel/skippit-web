@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import useI18n from 'i18n/use-i18n';
-import { parseDateOnly } from 'utils/date';
+import { formatStayDay } from 'utils/helpers/booking-helpers';
+import { placeLabel } from 'utils/helpers/location-helpers';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingBadges from 'components/bookings/booking-badges';
@@ -20,8 +21,9 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
   const { t, formatDate } = useI18n();
   const productHref = `${'user' in booking.product ? ROUTES.PROFILES : ROUTES.YACHTS}/${booking.product.id}`;
   const facts = [
-    { label: t('BookRequest.details.checkIn'), value: formatDate(parseDateOnly(booking.from), 'EEE, d MMM yyyy') },
-    { label: t('BookRequest.details.checkOut'), value: formatDate(parseDateOnly(booking.to), 'EEE, d MMM yyyy') },
+    { label: t('BookRequest.details.checkIn'), value: formatStayDay(formatDate, booking.from, booking.checkInTime) },
+    { label: t('BookRequest.details.checkOut'), value: formatStayDay(formatDate, booking.to, booking.checkOutTime) },
+    { label: t('BookRequest.details.departure'), value: booking.departure && placeLabel(booking.departure) },
     { label: t('BookRequest.details.guests'), value: booking.guests },
   ];
   return (
@@ -32,7 +34,7 @@ const BookingDetails = ({ booking, isBusiness, onApprove, onReject, onCancel }: 
       </div>
       <ProductSummary product={booking.product} href={productHref} />
       <dl className="m-0 flex flex-col gap-2 border-t border-line pt-5 text-[15px]">
-        {facts.map(fact => (
+        {facts.filter(fact => fact.value != null).map(fact => (
           <div key={fact.label} className="flex justify-between gap-4">
             <dt className="text-muted">{fact.label}</dt>
             <dd className="m-0 font-medium text-ink">{fact.value}</dd>

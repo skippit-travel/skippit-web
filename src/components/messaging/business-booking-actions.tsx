@@ -1,9 +1,6 @@
 import useI18n from 'i18n/use-i18n';
-import { isBeforeNoTime, parseDateOnly } from 'utils/date';
 import type BookingDef from 'utils/shapes/booking-def';
-import { awaitsApproval } from 'utils/helpers/booking-helpers';
-import BookingStatus from 'utils/vars/bookings/booking-status';
-import PaymentStatus from 'utils/vars/bookings/payment-status';
+import { allows } from 'utils/helpers/booking-helpers';
 
 type Props = {
   booking: BookingDef;
@@ -17,25 +14,20 @@ const dangerClass = `${buttonClass} border border-danger/40 bg-white text-danger
 
 const BusinessBookingActions = ({ booking, onApprove, onReject, onCancel }: Props) => {
   const { t } = useI18n();
-  if (awaitsApproval(booking)) {
-    return (
-      <div className="flex gap-3">
+  if (!allows(booking, 'APPROVE') && !allows(booking, 'REJECT') && !allows(booking, 'CANCEL')) return null;
+  return (
+    <div className="flex gap-3">
+      {allows(booking, 'APPROVE') && (
         <button type="button" onClick={onApprove} className={`${buttonClass} border-0 bg-primary text-white hover:bg-primary-hover`}>
           {t('BusinessBookingActions.approve')}
         </button>
-        <button type="button" onClick={onReject} className={dangerClass}>{t('BusinessBookingActions.reject')}</button>
-      </div>
-    );
-  }
-  const paidAndEnded = booking.paymentStatus === PaymentStatus.PAYMENT_CONFIRMED && isBeforeNoTime(parseDateOnly(booking.to), new Date());
-  if (booking.bookStatus === BookingStatus.APPROVED && !paidAndEnded) {
-    return (
-      <div className="flex">
+      )}
+      {allows(booking, 'REJECT') && <button type="button" onClick={onReject} className={dangerClass}>{t('BusinessBookingActions.reject')}</button>}
+      {allows(booking, 'CANCEL') && !allows(booking, 'REJECT') && (
         <button type="button" onClick={onCancel} className={dangerClass}>{t('BusinessBookingActions.cancel')}</button>
-      </div>
-    );
-  }
-  return null;
+      )}
+    </div>
+  );
 };
 
 export default BusinessBookingActions;

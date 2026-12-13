@@ -2,7 +2,7 @@ import { useState } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
-import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
+import { isUnpaidInstant } from 'utils/helpers/booking-helpers';
 import type * as Api from 'utils/shapes/api-types';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
@@ -18,14 +18,12 @@ type Props = {
 };
 
 const NEEDS_STAFF: Api.SupplierProgress[] = ['AWAITING_APPROVAL', 'AWAITING_OPERATOR', 'UNCERTAIN', 'CANCELLATION_REQUESTED', 'FAILED'];
-const SETTLED: Api.SupplierProgress[] = ['CONFIRMED', 'RELEASED'];
 
-const awaitsAcknowledgement = (booking: AdminBookingDef) =>
-  booking.supplierProgress === 'CANCELLATION_REQUESTED' && !booking.supplierCancellationAcknowledgedAt;
+const allows = (booking: AdminBookingDef, action: Api.BookingAction) => booking.actions.includes(action);
 
 const waitsForStaff = (booking: AdminBookingDef) => {
   if (!booking.supplierProgress) return false;
-  if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return awaitsAcknowledgement(booking);
+  if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return allows(booking, 'ACKNOWLEDGE_CANCELLATION');
   return NEEDS_STAFF.includes(booking.supplierProgress);
 };
 
@@ -53,9 +51,8 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
-  const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (awaitsAcknowledgement(booking) || !isOver(booking));
-  const canCheckSupplier = (booking: AdminBookingDef) => !!booking.supplierProgress && !SETTLED.includes(booking.supplierProgress);
-  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsStaff(booking)) : bookings;
+  const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (allows(booking, 'ACKNOWLEDGE_CANCELLATION') || !isOver(booking));
+  const rows = pendingOnly ? bookings.filter(booking => allows(booking, 'APPROVE') || needsStaff(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
@@ -122,16 +119,16 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
       header: () => <span className="sr-only">{t('admin.bookings.actions')}</span>,
       cell: ({ row: { original } }) => (
         <div className="flex justify-end gap-2">
-          {awaitsApproval(original) && (
-            <>
-              <button type="button" onClick={() => onApprove(original.id)} className={smallButtonClass}>{t('admin.bookings.approve')}</button>
-              <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
-            </>
+          {allows(original, 'APPROVE') && (
+            <button type="button" onClick={() => onApprove(original.id)} className={smallButtonClass}>{t('admin.bookings.approve')}</button>
           )}
-          {canCheckSupplier(original) && (
+          {allows(original, 'REJECT') && (
+            <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
+          )}
+          {allows(original, 'SUPPLIER_CHECK') && (
             <button type="button" onClick={() => onCheckSupplier(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.check')}</button>
           )}
-          {awaitsAcknowledgement(original) && (
+          {allows(original, 'ACKNOWLEDGE_CANCELLATION') && (
             <button type="button" onClick={() => onAcknowledgeCancellation(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.acknowledge')}</button>
           )}
         </div>
