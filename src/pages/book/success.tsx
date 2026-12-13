@@ -37,7 +37,7 @@ const PaymentSuccessPage = () => {
   return (
     <LayoutDefault>
       <div className="mx-auto flex w-full max-w-md flex-col items-center py-10 text-center">
-        <Icon className="size-16 text-primary" strokeWidth={1.5} aria-hidden />
+        <Icon className={`size-16 ${texts === 'BookSuccess.failed' ? 'text-danger' : 'text-primary'}`} strokeWidth={1.5} aria-hidden />
         <h1 className="m-0 mt-6 font-display text-4xl font-semibold tracking-tight text-ink">{t(`${texts}.title`)}</h1>
         <p className="m-0 mt-3 text-[15px] text-muted">{t(description)}</p>
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">

@@ -7,7 +7,7 @@
 # expects: the Paid at the marina block lists the extras paid at the base and the refundable security deposit (offer-breakdown.tsx: OfferBreakdown) -> Open charter checkout
 # expects: a supplier discount shows as its own negative row after the list price (offer-breakdown.tsx: OfferBreakdown) -> Discounted price
 # expects: when the server answers 409 and the total is the same, the page says the terms of the trip were updated (book-request.tsx: onFailed) -> Updated terms
-# expects: when the server answers 409 because the price changed, the page shows the old and the new total, fetches a fresh quote and stores no booking (book-request.tsx: onFailed) -> Changed price
+# expects: when the server answers 409 because the price changed, the page shows the old and the new total, fetches a fresh quote and stores no booking, and other dates show no change (book-request.tsx: onFailed, BookRequest) -> Changed price
 # expects: booking again on the new price stores a pending booking with the new boat price and opens the payment page (book-request.tsx: onBook) -> Book again
 # expects: the success page of an approved charter the company is still confirming says the payment is received and the company is confirming, and one the company could not confirm says it is not confirmed (success.tsx: PaymentSuccessPage) -> Success states
 
@@ -84,7 +84,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 test "$(db.sh "select count(*) from skp_booking where id in ($mine)")" = 0
 
-step "Changed price" "Nausys asks 1,500 EUR for the week; choose Request to book on the page loaded with the old quote. The server answers 409, the page shows The price changed from the old total to the new one, shows the new total, and stores no booking."
+step "Changed price" "Nausys asks 1,500 EUR for the week; choose Request to book on the page loaded with the old quote. The server answers 409, the page shows The price changed from the old total to the new one, shows the new total, and stores no booking. Moving to other dates in the page shows no price change, and the page goes back to the first dates."
 before=$(jq .offer.total "$EVIDENCE/overview.json")
 nausys-stub.sh post price/1500 > /dev/null
 overview > "$EVIDENCE/repriced.json"
@@ -97,6 +97,17 @@ pw.sh run-code "async page => {
   if (await fact('Total') !== '$(money "$after")') throw new Error('Total shows ' + await fact('Total'));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/price-changed.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.evaluate(() => window.next.router.push('/book/yachts/$breeze?from=2027-06-19&to=2027-06-26&guests=4'));
+  await page.waitForURL(url => url.search.includes('from=2027-06-19'));
+  await page.getByRole('heading', { name: 'Price details' }).waitFor();
+  $loaded
+  if (await page.getByRole('status').filter({ hasText: 'The price changed' }).count()) throw new Error('the change of another trip is shown');
+  await page.evaluate(() => window.next.router.push('/book/yachts/$breeze?from=2027-06-05&to=2027-06-12&guests=4'));
+  await page.waitForURL(url => url.search.includes('from=2027-06-05'));
+  await page.getByRole('heading', { name: 'Price details' }).waitFor();
+  $loaded
+}" > /dev/null
 test "$(db.sh "select count(*) from skp_booking where id in ($mine)")" = 0
 
 step "Book again" "Choose Request to book again; a pending booking is stored with the 1,500 EUR boat price and the next page opens (the payment page, or the success page while another feature has the platform skip payment)."

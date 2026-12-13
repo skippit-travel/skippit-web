@@ -41,7 +41,8 @@ const Records = ({ connectionId, outcome }: { connectionId: number; outcome: str
 const ConnectionHealth = ({ connection, extraActions }: Props) => {
   const { t, formatDate } = useI18n();
   const { health, importOnce, sync, readOccupancy, reprocess, retryScope, acceptLoss } = useConnectionHealth(connection);
-  const [outcome, setOutcome] = useState<string>();
+  const [chosenOutcome, setOutcome] = useState<string>();
+  const outcome = chosenOutcome && health?.outcomes[chosenOutcome] !== undefined ? chosenOutcome : undefined;
   const when = (date?: string) => (date ? formatDate(new Date(date), 'd MMM yyyy HH:mm') : t('admin.connections.never'));
   const supplied = connection.provider !== 'LOCAL';
 
@@ -53,8 +54,8 @@ const ConnectionHealth = ({ connection, extraActions }: Props) => {
       </div>
       {health && health.warnings.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 rounded-control bg-danger-tint p-4">
-          {health.warnings.map(warning => (
-            <li key={warning} className="flex gap-2 text-[15px] text-danger">
+          {health.warnings.map((warning, index) => (
+            <li key={`${index}-${warning}`} className="flex gap-2 text-[15px] text-danger">
               <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
               {warning}
             </li>

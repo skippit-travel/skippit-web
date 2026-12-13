@@ -45,9 +45,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;
+  const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
-  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string }>();
+  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
@@ -63,7 +64,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
 
   const onFailed = (failure: string) => (error: unknown) => {
     if (onQuoteChanged && isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT) {
-      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id });
+      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id, trip });
       onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
@@ -150,7 +151,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
                 <span className="block text-muted">{t(`${explanation}.explanation.charge`)}</span>
               </p>
             </div>
-            {changedFrom && overview?.offer && overview.quote?.id !== changedFrom.quote && (
+            {changedFrom?.trip === trip && overview?.offer && overview.quote?.id !== changedFrom.quote && (
               <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
                 {changedFrom.total === undefined || changedFrom.total === overview.offer.total
                   ? t('BookRequest.termsChanged')

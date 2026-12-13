@@ -53,7 +53,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
-  const needsStaff = (booking: AdminBookingDef) => !isOver(booking) && waitsForStaff(booking);
+  const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (awaitsAcknowledgement(booking) || !isOver(booking));
   const canCheckSupplier = (booking: AdminBookingDef) => !!booking.supplierProgress && !SETTLED.includes(booking.supplierProgress);
   const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsStaff(booking)) : bookings;
 
