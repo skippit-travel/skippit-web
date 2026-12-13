@@ -16,6 +16,7 @@ import { isDatedSearch } from 'utils/helpers/search-helpers';
 
 const asList = (value?: string | string[]) => (value === undefined ? undefined : Array.isArray(value) ? value : [value]);
 const asText = (value?: string | string[]) => (typeof value === 'string' && value ? value : undefined);
+const asCount = (value?: string | string[]) => (typeof value === 'string' && /^[1-9]\d*$/.test(value) ? value : undefined);
 
 export function parseSearchFilters(query: ParsedUrlQuery, product: Product): SearchFilters {
   const dated = isDatedSearch(asText(query.from), asText(query.to));
@@ -27,7 +28,7 @@ export function parseSearchFilters(query: ParsedUrlQuery, product: Product): Sea
     priceFrom: query.priceFrom,
     priceTo: query.priceTo,
   };
-  if (product === Product.YACHT) return { ...shared, guests: asText(query.guests), categories: asList(query.categories) };
+  if (product === Product.YACHT) return { ...shared, guests: asCount(query.guests), categories: asList(query.categories) };
   return { ...shared, types: [AccountType.SKIPPER], licenceTypes: asList(query.licenceTypes), languages: asList(query.languages) };
 }
 
@@ -38,7 +39,9 @@ export function useSearchFilters(product: Product) {
 export function useSearchOptions(product?: Product): SearchOptions {
   const { t, locale } = useI18n();
   const { data: languages = [] } = useSWR<Api.LanguageResponse[]>(paths.commonsLanguages);
-  const { data: categories = [] } = useSWR<Api.YachtCategoryResponse[]>(product === Product.SKIPPER ? null : [paths.yachtCategories, { locale }]);
+  const { data: categories = [] } = useSWR<Api.YachtCategoryResponse[]>(
+    product === Product.SKIPPER ? null : [paths.yachtCategories, { locale }]
+  );
 
   return {
     languages: languages.map(language => ({ label: t(language.code, { _: language.description ?? '' }), value: language.code })),

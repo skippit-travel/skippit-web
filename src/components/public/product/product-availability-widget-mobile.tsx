@@ -47,13 +47,13 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
         singleTrigger
         renderTrigger={() => (
           <button type="button" className="min-w-0 cursor-pointer border-0 bg-transparent p-0 text-left font-sans">
-            {offer === undefined && <span className="text-[15px] font-semibold text-primary underline">{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</span>}
+            {offer === undefined && !(from && to) && (
+              <span className="text-[15px] font-semibold text-primary underline">{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</span>
+            )}
             {offer === null && <span className="text-[15px] font-semibold text-danger">{t('BusinessProfileCheckAvailabilityMobile.not-available')}</span>}
-            {offer && (
-              <>
-                <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>
-                {from && to && <span className="block text-sm text-muted underline">{`${formatDate(parseDateOnly(from), 'd MMM')} – ${formatDate(parseDateOnly(to), 'd MMM')}`}</span>}
-              </>
+            {offer && <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>}
+            {offer !== null && from && to && (
+              <span className="block text-sm text-muted underline">{`${formatDate(parseDateOnly(from), 'd MMM')} – ${formatDate(parseDateOnly(to), 'd MMM')}`}</span>
             )}
           </button>
         )}

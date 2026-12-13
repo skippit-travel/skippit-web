@@ -99,8 +99,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
         );
       },
       error => {
-        setSkipper(undefined);
-        skippers.mutate();
+        if (isAxiosError(error) && error.response && error.response.status < 500) {
+          setSkipper(undefined);
+          skippers.mutate();
+        }
         onFailed('BookRequest.failed')(error);
       }
     );

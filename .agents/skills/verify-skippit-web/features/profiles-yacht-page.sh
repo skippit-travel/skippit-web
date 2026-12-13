@@ -14,6 +14,7 @@
 # expects: a yacht with one photo shows one tile and no Show all button (gallery.tsx: Gallery) -> Open one-photo yacht
 # expects: Show all opens the lightbox on the first photo, a tile opens it on that photo, next and previous wrap around the full list, and closing hides it (gallery.tsx: Gallery) -> Browse photos
 # expects: on a phone only the first tile shows next to the Show all button (gallery.tsx: Gallery) -> Open yacht on a phone
+# expects: while the price of the chosen dates loads, the phone booking bar shows the dates, not Add dates (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open yacht on a phone
 # expects: a yacht without photos has no gallery (yacht.tsx: Yacht) -> Open bare yacht
 # expects: a yacht without capacity or equipment hides those parts, and one whose departure point has no coordinates shows no Location section (yacht.tsx: Yacht) -> Open bare yacht
 # expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
@@ -117,7 +118,7 @@ pw.sh run-code "async page => {
   if (await page.getByRole('button', { name: /Show all/ }).count()) throw new Error('one photo offers Show all');
 }" > /dev/null
 
-step "Open yacht on a phone" "On a 390 px wide screen the six-photo yacht shows its first tile and Show all 6 photos, and the other tiles are hidden."
+step "Open yacht on a phone" "On a 390 px wide screen the six-photo yacht shows its first tile and Show all 6 photos, and the other tiles are hidden. While the price of newly chosen dates loads, the booking bar shows the dates, not Add dates."
 VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh open "$WEB/legal/cookies" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
   await page.setViewportSize({ width: 390, height: 800 });
@@ -126,6 +127,11 @@ VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Show all 6 photos' }).waitFor();
   const tiles = await page.getByRole('button', { name: /^Open photo/ }).count();
   if (tiles !== 1) throw new Error('expected one visible photo tile on a phone, found ' + tiles);
+  await page.getByRole('button', { name: 'Add dates' }).waitFor();
+  await page.route(/[/]api[/]product[/]yachts[/]$full_id[?].*from=/, () => {});
+  await page.evaluate(() => window.next.router.push('/yachts/$full_id?from=2027-06-10&to=2027-06-13&guests=3'));
+  await page.getByRole('button', { name: '10 Jun – 13 Jun' }).waitFor();
+  if (await page.getByRole('button', { name: 'Add dates' }).count()) throw new Error('the phone bar asks for dates while the price loads');
 }" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh screenshot --filename="$EVIDENCE/yacht-phone.png" > /dev/null
 
