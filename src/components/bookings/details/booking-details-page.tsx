@@ -44,13 +44,13 @@ const BookingDetailsPage = ({ path }: Props) => {
     <>
       <div className="mb-8 flex flex-col gap-3">
         <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink">{t('BookingDetailsSide.booking', { bookingId: booking.id })}</h1>
-        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
+        <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} confirmation={booking.confirmation} />
         <RefundStatus refundAmount={booking.refundAmount} refundedAt={booking.refundedAt} />
       </div>
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-12">
         <BookingDetailsContent booking={booking} counterpart={counterpart} onChanged={mutate} />
         <aside className="max-lg:order-first lg:sticky lg:top-6">
-          <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} />
+          <OverviewOffer from={booking.from} to={booking.to} product={booking.product} productHref={productHref} offer={booking.offer} breakdown={booking.breakdown} />
           {me === booking.user.id && canPay(booking) && (
             <Link
               href={{ pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: booking.id } }}

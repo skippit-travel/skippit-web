@@ -5,5 +5,3 @@ export type CountryDef = Api.AdminCountryResponse;
 export type AdminPlaceDef = Api.AdminPlaceResponse;
 
 export type PlaceDef = Api.PlaceResponse;
-
-export type NssLocationDef = Api.AdminNausysLocationDto;

@@ -5,11 +5,10 @@ import { ChevronLeft, CalendarClock } from 'lucide-react';
 import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
-import { parseDateOnly } from 'utils/date';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
 import { toSearchParams } from 'utils/url-helpers';
-import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import { formatStayDay, getBookEnabled } from 'utils/helpers/booking-helpers';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { placeLabel } from 'utils/helpers/location-helpers';
 import type { OfferDef } from 'utils/shapes/offer-shape';
@@ -46,15 +45,25 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;
+  const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
+  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
   const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
-  const formatDay = (date?: string) => (date ? formatDate(parseDateOnly(date), 'EEE, d MMM yyyy') : undefined);
+  const formatDay = (date?: string, time?: string) => (date ? formatStayDay(formatDate, date, time) : undefined);
+  const changeNoticeText = () => {
+    if (changedFrom?.trip !== trip || !overview?.offer || overview.quote?.id === changedFrom.quote) return undefined;
+    if (changedFrom.total !== undefined && changedFrom.total !== overview.offer.total) {
+      return t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) });
+    }
+    return changedFrom.terms ? t('BookRequest.termsChanged') : undefined;
+  };
+  const changeNotice = changeNoticeText();
 
   const messageTitle = () => {
     if (skipper) return 'BookRequest.message.title.trip';
@@ -62,7 +71,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   };
 
   const onFailed = (failure: string) => (error: unknown) => {
-    if (onQuoteChanged && isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT) {
+    if (onQuoteChanged && isAxiosError<{ message?: string }>(error) && error.response?.status === HttpResponseCode.CONFLICT) {
+      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id, trip, terms: error.response.data?.message === 'quote.changed' });
       onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
@@ -112,8 +122,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
             <ProductSection title={t('BookRequest.details.title')}>
               <FactList
                 facts={[
-                  { label: t('BookRequest.details.checkIn'), value: formatDay(overview.requestParams.from) },
-                  { label: t('BookRequest.details.checkOut'), value: formatDay(overview.requestParams.to) },
+                  { label: t('BookRequest.details.checkIn'), value: formatDay(overview.requestParams.from, overview.quote?.checkInTime) },
+                  { label: t('BookRequest.details.checkOut'), value: formatDay(overview.requestParams.to, overview.quote?.checkOutTime) },
                   { label: t('BookRequest.details.departure'), value: overview.requestParams.departure && placeLabel(overview.requestParams.departure) },
                   { label: t('BookRequest.details.guests'), value: overview.requestParams.guests },
                 ]}
@@ -149,6 +159,9 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
                 <span className="block text-muted">{t(`${explanation}.explanation.charge`)}</span>
               </p>
             </div>
+            {changeNotice && (
+              <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">{changeNotice}</p>
+            )}
             <button
               type="button"
               onClick={onBook}
@@ -167,6 +180,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
               product={overview.product}
               productHref={`${productPath}/${overview.product.id}?${toSearchParams({ from, to })}`}
               offer={overview.offer}
+              breakdown={overview.quote?.breakdown}
             />
           )}
           {skipper?.offer && overview?.offer && from && to && (

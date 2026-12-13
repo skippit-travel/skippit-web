@@ -7,10 +7,10 @@ import BookingsTable from 'components/cms/bookings-table';
 
 const AdminBookingsPage = () => {
   const { t } = useI18n();
-  const { bookings, onApprove, onReject, onBookWithSupplier } = useAdminBookings();
+  const bookings = useAdminBookings();
   return (
     <LayoutCms title={t('admin.nav.bookings')}>
-      <BookingsTable bookings={bookings} onApprove={onApprove} onReject={onReject} onBookWithSupplier={onBookWithSupplier} />
+      <BookingsTable {...bookings} />
     </LayoutCms>
   );
 };

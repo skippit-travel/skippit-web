@@ -1,7 +1,6 @@
 # Curate the market's countries and its places in the admin: open a country for business, build a region, destination and departure point, and see what a change would hide before it is made.
 # touches: src/components/cms/table/translation-fields.tsx src/components/cms/table/crud-table.tsx src/pages/admin/countries.tsx src/pages/admin/places.tsx src/hooks/cms/use-impact-text.ts src/components/general/fields/lines-field.tsx
 # covers: /admin/countries, /admin/places
-# shares: nausys: reads the seeded link of Alimos Marina to the Nausys stub location
 # expects: the countries table lists each country with its ID, status, ISO, English name, market, what uses it and its company addresses (countries.tsx: AdminCountriesPage) -> Open countries
 # expects: the record dialog has a name field for each of the 13 languages, English first (translation-fields.tsx: TranslationFields) -> Add and cancel country
 # expects: Cancel in the dialog closes it and stores nothing (countries.tsx: AdminCountriesPage) -> Add and cancel country
@@ -9,7 +8,6 @@
 # expects: Edit opens the country's stored values, and Save stores an opened market, a new status and a changed name translation without a warning (countries.tsx: AdminCountriesPage) -> Open the market
 # expects: the places table lists each place with its ID, status, kind, name, the places above it, whether it is open and what uses it (places.tsx: AdminPlacesPage; use-impact-text.ts: useImpactText) -> Open places
 # expects: a region goes under a country, a destination under a region and a departure point under a destination, chosen from the Parent select (places.tsx: AdminPlacesPage) -> Build places
-# expects: the Nausys location field shows only for a departure point (places.tsx: NausysField) -> Build places
 # expects: Save stores a departure point's other names one per line and its coordinates, and the public place search finds it by another name (places.tsx: AdminPlacesPage; lines-field.tsx: LinesField) -> Build places
 # expects: a place saved with no parent is refused with the save error notification and the dialog stays open (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Place without parent
 # expects: disabling a place in use first warns with what it would hide, and declining stores nothing (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Warn before disabling
@@ -17,7 +15,6 @@
 # expects: moving a place in use is refused before saving, with an error that says what uses it (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Refuse a move
 # expects: deleting a place in use is refused with the delete error notification (crud-table.tsx: onDelete) -> Refuse a delete
 # expects: closing a country's market warns with what it would hide; once confirmed, its skippers no longer depart from there (countries.tsx: AdminCountriesPage) -> Close the market
-# expects: the Nausys location column shows a departure point's saved link even when the Nausys locations answer arrives after the admin searched the places list, and the search stays (places.tsx: AdminPlacesPage) -> Late Nausys answer
 
 admin=verify-admin-catalog-places-1@example.com
 p=verify-admin-catalog-places-
@@ -29,7 +26,7 @@ ours="select id from skp_place where name->>'textEN' like '$p%'"
 
 cleanup() {
   skipper.sh delete "$crew" > /dev/null || true
-  db.sh "delete from skp_crew_area where place_fk in ($ours); delete from skp_place_mapping where place_fk in ($ours); delete from skp_place where kind = 'DEPARTURE_POINT' and id in ($ours); delete from skp_place where kind = 'DESTINATION' and id in ($ours); delete from skp_place where id in ($ours); delete from skp_country where code like '$p%'" > /dev/null
+  db.sh "delete from skp_crew_area where place_fk in ($ours); delete from skp_external_ref where place_fk in ($ours); delete from skp_place where kind = 'DEPARTURE_POINT' and id in ($ours); delete from skp_place where kind = 'DESTINATION' and id in ($ours); delete from skp_place where id in ($ours); delete from skp_country where code like '$p%'" > /dev/null
 }
 
 step "Open countries" "Sign in as an admin and open /admin/countries; Greece is listed as ACTIVE with ISO GR and an open market."
@@ -98,15 +95,14 @@ pw.sh run-code "async page => { $lib
   await marina.waitFor();
   const shown = await texts(marina);
   if (shown.slice(1, 6).join('|') !== 'ACTIVE|Departure point|Olympic Marina|Lavrio · Attica · Greece|Yes') throw new Error('Olympic Marina shows ' + shown.join('|'));
-  for (const header of ['ID', 'Status', 'Kind', 'Name', 'Parent', 'Open', 'Nausys location', 'In use']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
+  for (const header of ['ID', 'Status', 'Kind', 'Name', 'Parent', 'Open', 'In use']) await page.getByRole('columnheader', { name: header, exact: true }).waitFor();
 }" > /dev/null
 
-step "Build places" "Add a region under the new country, a destination under the region and a departure point under the destination with two other names and coordinates; the Nausys field shows only for the point; each row shows the places above it, and the public place search finds the point by another name."
+step "Build places" "Add a region under the new country, a destination under the region and a departure point under the destination with two other names and coordinates;  each row shows the places above it, and the public place search finds the point by another name."
 pw.sh run-code "async page => { $lib
   const add = async (kind, name, parent, more = async () => {}) => {
     const dialog = await addRecord(page);
     await pick(dialog, 'kind', kind);
-    if ((await field(dialog, 'nausysLocationId').count() > 0) !== (kind === 'Departure point')) throw new Error('the Nausys field shows wrongly for a ' + kind);
     await pick(dialog, 'parent', parent);
     await fillField(dialog, 'nameTranslations.textEN', name);
     await more(dialog);
@@ -218,27 +214,3 @@ pw.sh run-code "async page => { $lib
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/market-closed.png" > /dev/null
 api.sh GET "/api/product/crew/$sid/departures" | tee "$EVIDENCE/departures-after-close.json" | jq -e 'length == 0' > /dev/null
-
-step "Late Nausys answer" "Reload /admin/places holding the Nausys locations answer, search for Alimos Marina, then let the answer through; the search stays, Alimos Marina's Nausys location cell shows Stub Marina, and its dialog holds the link."
-admin_api POST /api/admin/nausys/sync/commons > /dev/null
-pw.sh run-code "async page => { $lib
-  await page.goto('$WEB/admin/places');
-  let release;
-  const held = new Promise(resolve => { release = resolve; });
-  await page.route('**/api/admin/nausys/locations', async route => { await held; await route.continue(); });
-  try {
-    await page.reload();
-    await search(page, 'Alimos Marina');
-    await rowOf(page, 'Alimos Marina').waitFor();
-    const answered = page.waitForResponse(response => response.url().endsWith('/api/admin/nausys/locations'));
-    release();
-    await answered;
-  } finally { await page.unroute('**/api/admin/nausys/locations'); }
-  const alimos = rowOf(page, 'Alimos Marina');
-  await alimos.getByRole('cell', { name: 'Stub Marina', exact: true }).waitFor();
-  if (await page.getByRole('searchbox', { name: 'Search' }).inputValue() !== 'Alimos Marina') throw new Error('the search was lost');
-  const dialog = await editRecord(page, alimos);
-  if (await field(dialog, 'nausysLocationId').inputValue() !== '2001') throw new Error('the dialog does not hold the Nausys link');
-  await cancelRecord(dialog);
-}" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/late-nausys-answer.png" > /dev/null

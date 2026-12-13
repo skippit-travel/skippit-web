@@ -23,7 +23,7 @@ const BusinessBookingTeaser = ({ booking, onApprove, onReject }: Props) => {
           <span className="text-sm text-muted">
             {[booking.product.name, dates, t('BusinessBookingTeaser.guests', { smart_count: booking.guests ?? 0 })].join(' · ')}
           </span>
-          <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} />
+          <BookingBadges bookStatus={booking.bookStatus} paymentStatus={booking.paymentStatus} requireApproval={booking.requireApproval} confirmation={booking.confirmation} />
         </div>
         <div className="shrink-0 text-right">
           <span className="block font-semibold text-ink">{formatCurrency((booking.offer.total ?? 0) / 100)}</span>

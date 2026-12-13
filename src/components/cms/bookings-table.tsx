@@ -3,8 +3,7 @@ import useI18n from 'i18n/use-i18n';
 import { parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { awaitsApproval, isUnpaidInstant } from 'utils/helpers/booking-helpers';
-import BookingStatus from 'utils/vars/bookings/booking-status';
-import PaymentStatus from 'utils/vars/bookings/payment-status';
+import type * as Api from 'utils/shapes/api-types';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
 import DataTable, { createColumns } from 'components/cms/table/data-table';
@@ -14,33 +13,49 @@ type Props = {
   bookings: AdminBookingDef[];
   onApprove: (id: number) => void;
   onReject: (id: number) => void;
-  onBookWithSupplier: (id: number) => void;
+  onCheckSupplier: (id: number) => void;
+  onAcknowledgeCancellation: (id: number) => void;
 };
 
-const isStranded = ({ bookStatus, supplier }: Pick<AdminBookingDef, 'bookStatus' | 'supplier'>) =>
-  supplier?.status === 'CONFIRMED' && bookStatus !== BookingStatus.APPROVED;
+const NEEDS_STAFF: Api.SupplierProgress[] = ['AWAITING_APPROVAL', 'AWAITING_OPERATOR', 'UNCERTAIN', 'CANCELLATION_REQUESTED', 'FAILED'];
+const SETTLED: Api.SupplierProgress[] = ['CONFIRMED', 'RELEASED'];
 
-const SupplierStatus = ({ booking: { bookStatus, supplier } }: { booking: AdminBookingDef }) => {
-  const { t } = useI18n();
-  const id = supplier?.reference;
-  if (isStranded({ bookStatus, supplier })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.supplier.stranded', { id })}</span>;
-  if (supplier?.status === 'CONFIRMED') return <span className="text-sm text-muted">{t('admin.bookings.supplier.confirmed', { id })}</span>;
-  if (supplier?.status === 'HELD') return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.supplier.held', { id, until: supplier.heldUntil })}</span>;
-  if (supplier?.status === 'NEEDS_APPROVAL') return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.supplier.needsApproval', { id })}</span>;
-  if (bookStatus === BookingStatus.APPROVED) return <span className="text-sm text-danger">{t('admin.bookings.supplier.none')}</span>;
-  return null;
+const awaitsAcknowledgement = (booking: AdminBookingDef) =>
+  booking.supplierProgress === 'CANCELLATION_REQUESTED' && !booking.supplierCancellationAcknowledgedAt;
+
+const waitsForStaff = (booking: AdminBookingDef) => {
+  if (!booking.supplierProgress) return false;
+  if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return awaitsAcknowledgement(booking);
+  return NEEDS_STAFF.includes(booking.supplierProgress);
 };
 
-const BookingsTable = ({ bookings, onApprove, onReject, onBookWithSupplier }: Props) => {
+const SupplierProgress = ({ booking }: { booking: AdminBookingDef }) => {
+  const { t, formatDate } = useI18n();
+  const { supplierProgress, supplier, supplierTask, supplierDeadline, supplierCheckedAt } = booking;
+  if (!supplierProgress) return null;
+  const tone = waitsForStaff(booking) ? 'text-danger' : 'text-muted';
+  const when = (date: string) => formatDate(new Date(date), 'd MMM yyyy HH:mm');
+  return (
+    <span className="flex max-w-64 flex-col gap-0.5 text-sm whitespace-normal">
+      <span className={`font-semibold ${tone}`}>
+        {t(`admin.bookings.supplierProgress.${supplierProgress}`)}
+        {supplier?.reference && ` #${supplier.reference}`}
+      </span>
+      {supplierTask && <span className="text-body">{supplierTask}</span>}
+      {supplierDeadline && <span className="text-muted">{t('admin.bookings.supplier.deadline', { date: when(supplierDeadline) })}</span>}
+      {supplierCheckedAt && <span className="text-muted">{t('admin.bookings.supplier.checkedAt', { date: when(supplierCheckedAt) })}</span>}
+    </span>
+  );
+};
+
+const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAcknowledgeCancellation }: Props) => {
   const { t, formatCurrency, formatDate } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
-  const isPaid = ({ bookStatus, paymentStatus }: AdminBookingDef) => bookStatus === BookingStatus.APPROVED && paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
-  const canBookWithSupplier = (booking: AdminBookingDef) =>
-    isPaid(booking) && !isOver(booking) && booking.booksWithSupplier && !!booking.supplier && booking.supplier.status !== 'CONFIRMED';
-  const needsYachtFixed = (booking: AdminBookingDef) => canBookWithSupplier(booking) || (!isOver(booking) && isStranded(booking));
-  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsYachtFixed(booking)) : bookings;
+  const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (awaitsAcknowledgement(booking) || !isOver(booking));
+  const canCheckSupplier = (booking: AdminBookingDef) => !!booking.supplierProgress && !SETTLED.includes(booking.supplierProgress);
+  const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsStaff(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
@@ -98,7 +113,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookWithSupplier }: Pr
           <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
           <span className="text-sm text-muted">{payment(original)}</span>
           <RefundStatus refundAmount={original.refundAmount} refundedAt={original.refundedAt} />
-          {original.supplier && <SupplierStatus booking={original} />}
+          <SupplierProgress booking={original} />
         </span>
       ),
     }),
@@ -113,8 +128,11 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookWithSupplier }: Pr
               <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
             </>
           )}
-          {canBookWithSupplier(original) && (
-            <button type="button" onClick={() => onBookWithSupplier(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.book')}</button>
+          {canCheckSupplier(original) && (
+            <button type="button" onClick={() => onCheckSupplier(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.check')}</button>
+          )}
+          {awaitsAcknowledgement(original) && (
+            <button type="button" onClick={() => onAcknowledgeCancellation(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.acknowledge')}</button>
           )}
         </div>
       ),

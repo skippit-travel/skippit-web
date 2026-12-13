@@ -1,7 +1,7 @@
 import useSWR from 'swr';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { CircleCheck } from 'lucide-react';
+import { CircleAlert, CircleCheck } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
@@ -26,12 +26,19 @@ const PaymentSuccessPage = () => {
   }
   const { companion } = booking;
   const isUndecidedTrip = companion?.endsWithThisBooking;
-  const texts = booking.bookStatus === BookingStatus.APPROVED && !isUndecidedTrip ? 'BookSuccess.confirmed' : 'BookSuccess';
-  const description = isUndecidedTrip ? 'BookSuccess.trip.description' : `${texts}.description`;
+  const failed = booking.confirmation === 'FAILED' || booking.confirmation === 'CANCELED';
+  const successTexts = () => {
+    if (failed) return 'BookSuccess.failed';
+    if (booking.bookStatus !== BookingStatus.APPROVED || isUndecidedTrip) return 'BookSuccess';
+    return booking.confirmation === 'PENDING' ? 'BookSuccess.pending' : 'BookSuccess.confirmed';
+  };
+  const texts = successTexts();
+  const Icon = failed ? CircleAlert : CircleCheck;
+  const description = isUndecidedTrip && texts === 'BookSuccess' ? 'BookSuccess.trip.description' : `${texts}.description`;
   return (
     <LayoutDefault>
       <div className="mx-auto flex w-full max-w-md flex-col items-center py-10 text-center">
-        <CircleCheck className="size-16 text-primary" strokeWidth={1.5} aria-hidden />
+        <Icon className={`size-16 ${failed ? 'text-danger' : 'text-primary'}`} strokeWidth={1.5} aria-hidden />
         <h1 className="m-0 mt-6 font-display text-4xl font-semibold tracking-tight text-ink">{t(`${texts}.title`)}</h1>
         <p className="m-0 mt-3 text-[15px] text-muted">{t(description)}</p>
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">

@@ -8,6 +8,7 @@ const ITEMS = [
   { href: ROUTES.CMS_LANGUAGES, label: 'admin.nav.languages' },
   { href: ROUTES.CMS_COUNTRIES, label: 'admin.nav.countries' },
   { href: ROUTES.CMS_PLACES, label: 'admin.nav.places' },
+  { href: ROUTES.ADMIN_PLACE_REVIEWS, label: 'admin.nav.placeReviews' },
   { href: ROUTES.CMS_QUALIFICATIONS, label: 'admin.nav.qualifications' },
   { href: ROUTES.CMS_TAGS, label: 'admin.nav.tags' },
   { href: ROUTES.CMS_USERS, label: 'admin.nav.users' },
