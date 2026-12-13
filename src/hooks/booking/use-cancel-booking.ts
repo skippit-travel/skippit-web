@@ -1,8 +1,8 @@
-import { allows } from 'utils/helpers/booking-helpers';
 import useI18n, { type FormatCurrency, type Translate } from 'i18n/use-i18n';
 import api from 'actions/api';
 import { paths } from 'actions/paths';
 import type BookingDef from 'utils/shapes/booking-def';
+import { allows } from 'utils/helpers/booking-helpers';
 import { trackLoading } from 'components/general/loading/loading-store';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 import { useNotification } from 'components/general/notification';

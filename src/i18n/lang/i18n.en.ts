@@ -1054,7 +1054,6 @@ export default {
   'SearchLayout.priceFrom': 'Min (€)',
   'SearchLayout.priceTo': 'Max (€)',
   'public.search.no.result': 'No one is free for these dates. Try other dates or fewer filters.',
-  'public.search.tile.total': 'total',
   'public.search.tile.from': 'from',
   'public.search.tile.basis.TRIP': 'trip total',
   'public.search.tile.basis.FROM_PER_DAY': 'per day',

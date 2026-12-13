@@ -28,7 +28,7 @@ const BoatPage = () => {
   const router = useRouter();
   const { id } = router.query;
   const { from, to, guests, departure } = useBookParams();
-  const { data, error } = useSWR<YachtDef, AxiosError>(
+  const { data, error, isLoading } = useSWR<YachtDef, AxiosError>(
     typeof id === 'string' ? [paths.productYacht(id), detailsQuery(locale, from, to, guests ? String(guests) : undefined)] : null,
     { keepPreviousData: true }
   );
@@ -41,7 +41,7 @@ const BoatPage = () => {
   const choosingReturn = !!from && !to;
   const availableDates = (choosingReturn ? [from, ...(calendar?.returns ?? [])] : (calendar?.arrivals ?? [])).map(parseDateOnly);
   const trip = data?.trips?.find(item => item.departure.ref === point?.ref);
-  const offer = from && to && data ? transformOffer(trip?.offer) : undefined;
+  const offer = from && to && data && !isLoading ? transformOffer(trip?.offer) : undefined;
 
   const onBook = () => {
     router.push({

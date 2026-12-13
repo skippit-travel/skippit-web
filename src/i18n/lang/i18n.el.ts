@@ -1053,7 +1053,6 @@ const greek: Record<string, string> = {
   'SearchLayout.priceFrom': 'Από (€)',
   'SearchLayout.priceTo': 'Έως (€)',
   'public.search.no.result': 'Κανείς δεν είναι διαθέσιμος αυτές τις ημερομηνίες. Δοκιμάστε άλλες ημερομηνίες ή λιγότερα φίλτρα.',
-  'public.search.tile.total': 'σύνολο',
   'public.search.tile.from': 'από',
   'public.search.tile.basis.TRIP': 'σύνολο ταξιδιού',
   'public.search.tile.basis.FROM_PER_DAY': 'ανά ημέρα',

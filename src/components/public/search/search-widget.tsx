@@ -32,49 +32,49 @@ type ChoiceCellProps = {
 };
 
 const ChoiceCell = ({ label, value, onChange, options, anyLabel, icon, triggerRef }: ChoiceCellProps) => (
-    <DropdownMenu.Root modal={false}>
-      <DropdownMenu.Trigger asChild>
-        <button ref={triggerRef} type="button" className={`${cellClass} group relative col-span-2 pr-10 data-[state=open]:bg-tint/60 lg:col-span-1`}>
-          <span className={labelClass}>{label}</span>
-          <span className={valueClass(!!value)}>
-            {options.find(option => option.value === value)?.label ?? anyLabel}
-          </span>
-          <ChevronDown
-            className="pointer-events-none absolute right-4 bottom-3.5 size-4 text-muted transition-transform group-data-[state=open]:rotate-180"
-            aria-hidden
-          />
-        </button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          align="start"
-          sideOffset={8}
-          collisionPadding={16}
-          className="z-[1300] w-[max(var(--radix-dropdown-menu-trigger-width),16rem)] rounded-panel bg-white p-1.5 font-sans shadow-raised"
-        >
-          <DropdownMenu.RadioGroup value={value} onValueChange={onChange}>
-            {[{ value: '', label: anyLabel }, ...options].map(option => {
-              const Icon = icon(option.value);
-              return (
-                <DropdownMenu.RadioItem
-                  key={option.value}
-                  value={option.value}
-                  className="group flex cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-[15px] text-body outline-none data-[highlighted]:bg-tint data-[state=checked]:font-semibold data-[state=checked]:text-ink"
-                >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-muted group-data-[highlighted]:bg-white group-data-[state=checked]:bg-primary group-data-[state=checked]:text-white">
-                    <Icon className="size-[18px]" aria-hidden />
-                  </span>
-                  <span className="flex-1">{option.label}</span>
-                  <DropdownMenu.ItemIndicator>
-                    <Check className="size-4 text-primary" aria-hidden />
-                  </DropdownMenu.ItemIndicator>
-                </DropdownMenu.RadioItem>
-              );
-            })}
-          </DropdownMenu.RadioGroup>
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
+  <DropdownMenu.Root modal={false}>
+    <DropdownMenu.Trigger asChild>
+      <button ref={triggerRef} type="button" className={`${cellClass} group relative col-span-2 pr-10 data-[state=open]:bg-tint/60 lg:col-span-1`}>
+        <span className={labelClass}>{label}</span>
+        <span className={valueClass(!!value)}>
+          {options.find(option => option.value === value)?.label ?? anyLabel}
+        </span>
+        <ChevronDown
+          className="pointer-events-none absolute right-4 bottom-3.5 size-4 text-muted transition-transform group-data-[state=open]:rotate-180"
+          aria-hidden
+        />
+      </button>
+    </DropdownMenu.Trigger>
+    <DropdownMenu.Portal>
+      <DropdownMenu.Content
+        align="start"
+        sideOffset={8}
+        collisionPadding={16}
+        className="z-[1300] w-[max(var(--radix-dropdown-menu-trigger-width),16rem)] rounded-panel bg-white p-1.5 font-sans shadow-raised"
+      >
+        <DropdownMenu.RadioGroup value={value} onValueChange={onChange}>
+          {[{ value: '', label: anyLabel }, ...options].map(option => {
+            const Icon = icon(option.value);
+            return (
+              <DropdownMenu.RadioItem
+                key={option.value}
+                value={option.value}
+                className="group flex cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-[15px] text-body outline-none data-[highlighted]:bg-tint data-[state=checked]:font-semibold data-[state=checked]:text-ink"
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-muted group-data-[highlighted]:bg-white group-data-[state=checked]:bg-primary group-data-[state=checked]:text-white">
+                  <Icon className="size-[18px]" aria-hidden />
+                </span>
+                <span className="flex-1">{option.label}</span>
+                <DropdownMenu.ItemIndicator>
+                  <Check className="size-4 text-primary" aria-hidden />
+                </DropdownMenu.ItemIndicator>
+              </DropdownMenu.RadioItem>
+            );
+          })}
+        </DropdownMenu.RadioGroup>
+      </DropdownMenu.Content>
+    </DropdownMenu.Portal>
+  </DropdownMenu.Root>
 );
 
 const SearchWidget = ({ options }: Props) => {

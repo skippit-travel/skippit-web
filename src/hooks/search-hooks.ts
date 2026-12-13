@@ -12,15 +12,17 @@ import LicenceType from 'utils/vars/commons/licence-type';
 import { SearchFilters, SearchFormValues, SearchOptions } from 'utils/types/search';
 import type { ParsedUrlQueryInput } from 'querystring';
 import type * as Api from 'utils/shapes/api-types';
+import { isDatedSearch } from 'utils/helpers/search-helpers';
 
 const asList = (value?: string | string[]) => (value === undefined ? undefined : Array.isArray(value) ? value : [value]);
 const asText = (value?: string | string[]) => (typeof value === 'string' && value ? value : undefined);
 
 export function parseSearchFilters(query: ParsedUrlQuery, product: Product): SearchFilters {
+  const dated = isDatedSearch(asText(query.from), asText(query.to));
   const shared = {
     sort: query.sort,
-    from: query.from,
-    to: query.to,
+    from: dated ? query.from : undefined,
+    to: dated ? query.to : undefined,
     place: asText(query.place),
     priceFrom: query.priceFrom,
     priceTo: query.priceTo,

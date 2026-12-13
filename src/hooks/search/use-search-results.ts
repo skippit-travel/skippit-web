@@ -8,7 +8,10 @@ import usePages, { getPageKey } from 'hooks/use-pages';
 import { parseSearchFilters } from 'hooks/search-hooks';
 import { formatSearchFilters } from 'utils/helpers/search-helpers';
 
-const toApiQuery = (query: ParsedUrlQuery, product: Product, locale: string) => ({ ...formatSearchFilters(parseSearchFilters(query, product)), locale });
+const toApiQuery = (query: ParsedUrlQuery, product: Product, locale: string) => ({
+  ...formatSearchFilters(parseSearchFilters(query, product)),
+  locale,
+});
 
 export default function useSearchResults<Teaser, T>(product: Product, transform: (teaser: Teaser) => T) {
   const { query } = useRouter();

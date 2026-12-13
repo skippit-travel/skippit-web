@@ -1,4 +1,3 @@
-import { allows } from 'utils/helpers/booking-helpers';
 import useSWR from 'swr';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -8,6 +7,7 @@ import useCancelBooking from 'hooks/booking/use-cancel-booking';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import { transformBooking } from 'utils/transform/booking/transform-booking';
+import { allows } from 'utils/helpers/booking-helpers';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
 import OverviewOffer from 'components/public/book/overview/overview-offer';

@@ -19,7 +19,10 @@ const BookYachtPage = () => {
     <LayoutDefault>
       <BookRequest
         key={[from, to, guests, departure].join('|')}
-        productType={Product.YACHT} overview={data && transformBookYachtOverview(data)} onQuoteChanged={() => mutate()} />
+        productType={Product.YACHT}
+        overview={data && transformBookYachtOverview(data)}
+        onQuoteChanged={() => mutate()}
+      />
     </LayoutDefault>
   );
 };
