@@ -1,4 +1,5 @@
 import useI18n from 'i18n/use-i18n';
+import BookingStatus from 'utils/vars/bookings/booking-status';
 import type * as Api from 'utils/shapes/api-types';
 import { getClassForBookingStatus, getClassForPaymentStatus, isUnpaidInstant } from 'utils/helpers/booking-helpers';
 
@@ -20,7 +21,7 @@ type Props = { bookStatus: string; paymentStatus?: string; requireApproval?: boo
 
 const BookingBadges = ({ bookStatus, paymentStatus, requireApproval, confirmation }: Props) => {
   const { t } = useI18n();
-  const waitsOnClosedBooking = confirmation === 'PENDING' && (bookStatus === 'CANCELED' || bookStatus === 'REJECTED');
+  const waitsOnClosedBooking = confirmation === 'PENDING' && (bookStatus === BookingStatus.CANCELED || bookStatus === BookingStatus.REJECTED);
   const badges = [
     !isUnpaidInstant({ bookStatus, requireApproval }) && { status: bookStatus, tone: getClassForBookingStatus(bookStatus) },
     paymentStatus && { status: paymentStatus, tone: getClassForPaymentStatus(paymentStatus) },
