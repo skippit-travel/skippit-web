@@ -9,6 +9,7 @@
 # expects: a trip the server refuses shows an error, the page stays, nothing is booked, and once the server no longer quotes the skipper the choice goes back to No skipper with the list fetched again without the refused skipper (book-request.tsx: onBookTrip, BookRequest) -> Refused
 # expects: a chosen skipper stays chosen while the server still quotes them, also when a refreshed list no longer holds them on the loaded pages (book-request.tsx: BookRequest; skipper-picker.tsx: SkipperPicker) -> Price changes
 # expects: a trip request with no answer keeps the chosen skipper, so trying again cannot book the yacht alone (book-request.tsx: onBookTrip) -> Refused
+# expects: a skipper quote with no answer keeps the skipper chosen with Request to book disabled, and the quote is fetched again (book-request.tsx: BookRequest, isRefused) -> Refused
 # expects: a refusal while the chosen skipper is still free keeps that skipper chosen (book-request.tsx: BookRequest) -> Refused
 # expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
@@ -108,10 +109,20 @@ pw.sh run-code "async page => {
   if (await page.getByRole('radio').count()) throw new Error('a yacht at Kos Marina offers Olympic Marina skippers');
 }" > /dev/null
 
-step "Refused" "A trip request with no answer (a 502), or a refusal while the skipper is still free (a 400), shows the error and keeps the chosen skipper. Then, while the page is open, the skipper's days are taken. Requesting the trip shows an error, the page stays, nothing is booked, and the choice is back on No skipper with a list that no longer offers that skipper."
+step "Refused" "When the skipper's quote first gets no answer (a 503) the skipper stays chosen, Request to book waits, and the quote is fetched again and priced. A trip request with no answer (a 502), or a refusal while the skipper is still free (a 400), shows the error and keeps the chosen skipper. Then, while the page is open, the skipper's days are taken. Requesting the trip shows an error, the page stays, nothing is booked, and the choice is back on No skipper with a list that no longer offers that skipper."
 pw.sh run-code "async page => {
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
+  const skipperQuote = url => /[/]api[/]bookings[/]overview[?].*skipper=/.test(String(url));
+  await page.route(skipperQuote, route => route.fulfill({ status: 503, body: '' }), { times: 1 });
+  const unanswered = page.waitForResponse(response => skipperQuote(response.url()) && response.status() === 503);
+  const answered = page.waitForResponse(response => skipperQuote(response.url()) && response.status() === 200, { timeout: 30000 });
   $pick
+  await unanswered;
+  if (!(await option.isChecked())) throw new Error('the skipper is dropped when the quote gets no answer');
+  if (await page.getByRole('button', { name: 'Request to book' }).isEnabled()) throw new Error('Request to book is enabled without the skipper quote');
+  await answered;
+  await page.getByText('Trip total').waitFor();
+  if (!(await option.isChecked())) throw new Error('the skipper is dropped after the quote was fetched again');
   $loaded
   await page.route('**/api/bookings/trips', route => route.fulfill({ status: 502, body: '' }), { times: 1 });
   await page.getByRole('button', { name: 'Request to book' }).click();

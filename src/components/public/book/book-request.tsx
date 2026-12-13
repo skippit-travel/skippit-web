@@ -30,6 +30,8 @@ import SkipperPicker, { useEligibleSkippers } from 'components/public/book/skipp
 import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type * as Api from 'utils/shapes/api-types';
 
+const isRefused = (error: unknown) => isAxiosError(error) && !!error.response && error.response.status < 500;
+
 type Props = {
   productType: Product;
   overview?: {
@@ -65,9 +67,9 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
     chosenSkipper && id && from && to && departure
       ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: chosenSkipper.id, locale } satisfies Query]
       : null,
-    { onError: () => skippers.mutate() }
+    { shouldRetryOnError: error => !isRefused(error), onError: error => isRefused(error) && skippers.mutate() }
   );
-  const skipper = tripOverview.error ? undefined : chosenSkipper;
+  const skipper = isRefused(tripOverview.error) ? undefined : chosenSkipper;
   const quoted = skipper ? tripOverview.data && transformBookYachtOverview(tripOverview.data) : overview;
   const quotedTotal = quoted?.offer ? quoted.offer.total + (quoted.skipperOffer?.total ?? 0) : undefined;
   const quoteKey = [trip, skipper?.id].join('|');
