@@ -1,9 +1,11 @@
 import Link from 'next/link';
 import { useState } from 'react';
+import useSWR from 'swr';
 import { useRouter } from 'next/router';
 import { ChevronLeft, CalendarClock } from 'lucide-react';
 import api, { isAxiosError } from 'actions/api';
 import { paths } from 'actions/paths';
+import type { Query } from 'actions/api';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import Product from 'utils/vars/product';
@@ -11,6 +13,7 @@ import { toSearchParams } from 'utils/url-helpers';
 import { formatStayDay, getBookEnabled } from 'utils/helpers/booking-helpers';
 import { HttpResponseCode } from 'utils/vars/commons/http';
 import { placeLabel } from 'utils/helpers/location-helpers';
+import { transformBookYachtOverview } from 'utils/transform/booking/transform-booking';
 import type { OfferDef } from 'utils/shapes/offer-shape';
 import type { YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
@@ -36,12 +39,13 @@ type Props = {
     cancellation: Api.CancellationResponse | null;
     requireApproval?: boolean;
     quote?: Api.QuoteResponse;
+    skipperOffer?: OfferDef | null;
   };
   onQuoteChanged?: () => void;
 };
 
 const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
-  const { t, formatCurrency, formatDate } = useI18n();
+  const { t, locale, formatCurrency, formatDate } = useI18n();
   const router = useRouter();
   const { id, ...backQuery } = router.query;
   const { from, to, guests } = router.query;
@@ -57,20 +61,33 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
     guests ? String(guests) : undefined
   );
   const skipper = chosenSkipper && skippers.items?.some(item => item.id === chosenSkipper.id) ? chosenSkipper : undefined;
-  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
+  const departure = overview?.requestParams.departure?.ref;
+  const tripOverview = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
+    skipper && id && from && to && departure
+      ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: skipper.id, locale } satisfies Query]
+      : null,
+    { onError: () => skippers.mutate() }
+  );
+  const quoted = skipper ? tripOverview.data && transformBookYachtOverview(tripOverview.data) : overview;
+  const quotedTotal = quoted?.offer ? quoted.offer.total + (quoted.skipperOffer?.total ?? 0) : undefined;
+  const quoteKey = [trip, skipper?.id].join('|');
+  const [consented, setConsented] = useState<{ key: string; total?: number; quote?: string; terms: boolean }>();
+  if (quoted?.quote && consented?.key !== quoteKey) {
+    setConsented({ key: quoteKey, total: quotedTotal, quote: quoted.quote.id, terms: false });
+  }
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
-  const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner) && !(chosenSkipper && !skippers.items);
+  const isBookEnabled = getBookEnabled(!!quoted?.offer, meInfo?.isOwner) && !(chosenSkipper && !skippers.items) && !(skipper && !quoted?.skipperOffer);
   const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
   const formatDay = (date?: string, time?: string) => (date ? formatStayDay(formatDate, date, time) : undefined);
   const changeNoticeText = () => {
-    if (changedFrom?.trip !== trip || !overview?.offer || overview.quote?.id === changedFrom.quote) return undefined;
-    if (changedFrom.total !== undefined && changedFrom.total !== overview.offer.total) {
-      return t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) });
+    if (consented?.key !== quoteKey || quotedTotal === undefined || quoted?.quote?.id === consented.quote) return undefined;
+    if (consented.total !== undefined && consented.total !== quotedTotal) {
+      return t('BookRequest.priceChanged', { before: formatCurrency(consented.total), after: formatCurrency(quotedTotal) });
     }
-    return changedFrom.terms ? t('BookRequest.termsChanged') : undefined;
+    return consented.terms ? t('BookRequest.termsChanged') : undefined;
   };
   const changeNotice = changeNoticeText();
 
@@ -81,8 +98,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
 
   const onFailed = (failure: string) => (error: unknown) => {
     if (onQuoteChanged && isAxiosError<{ message?: string }>(error) && error.response?.status === HttpResponseCode.CONFLICT) {
-      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id, trip, terms: error.response.data?.message === 'quote.changed' });
-      onQuoteChanged();
+      const terms = error.response.data?.message === 'quote.changed';
+      setConsented(agreed => agreed && { ...agreed, terms });
+      if (skipper) tripOverview.mutate();
+      else onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
     }
@@ -90,7 +109,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   };
 
   const onBookTrip = (skipperId: number) => {
-    const trip = { yacht: id, skipper: skipperId, from, to, guests, departure: overview?.requestParams.departure?.ref, quote: overview?.quote?.id, message };
+    const trip = { yacht: id, skipper: skipperId, from, to, guests, departure, quote: quoted?.quote?.id, message };
     trackLoading(api.post<Api.CreatedTripResponse>(paths.trips, trip)).then(
       ({ data: { skipPayment, yachtBookingId, skipperBookingId } }) => {
         router.push(
@@ -108,8 +127,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
 
   const onBook = () => {
     if (!id || !from || !to || !guests) return;
+    setConsented({ key: quoteKey, total: quotedTotal, quote: quoted?.quote?.id, terms: false });
     if (skipper) return onBookTrip(skipper.id);
-    const departure = overview?.requestParams.departure?.ref;
     trackLoading(api.post<Api.CreatedBookingResponse>(paths.bookings, { product: id, from, to, guests, departure, quote: overview?.quote?.id, message })).then(
       res => {
         router.push({
@@ -190,28 +209,28 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
           </section>
         </ProductMain>
         <aside className="max-lg:order-first lg:sticky lg:top-6">
-          {overview?.offer && from && to && (
+          {quoted?.offer && from && to && (
             <OverviewOffer
               from={String(from)}
               to={String(to)}
-              product={overview.product}
-              productHref={`${productPath}/${overview.product.id}?${toSearchParams({ from, to })}`}
-              offer={overview.offer}
-              breakdown={overview.quote?.breakdown}
+              product={quoted.product}
+              productHref={`${productPath}/${quoted.product.id}?${toSearchParams({ from, to })}`}
+              offer={quoted.offer}
+              breakdown={quoted.quote?.breakdown}
             />
           )}
-          {skipper?.offer && overview?.offer && from && to && (
+          {skipper && quoted?.skipperOffer && quotedTotal !== undefined && from && to && (
             <div className="mt-6 flex flex-col gap-6">
               <OverviewOffer
                 from={String(from)}
                 to={String(to)}
                 product={skipper}
                 productHref={`${ROUTES.PROFILES}/${skipper.id}?${toSearchParams({ from, to })}`}
-                offer={skipper.offer}
+                offer={quoted.skipperOffer}
               />
               <p className="m-0 flex justify-between gap-4 rounded-panel bg-tint p-6 font-semibold text-ink">
                 <span>{t('BookTrip.total')}</span>
-                <span>{formatCurrency(overview.offer.total + skipper.offer.total)}</span>
+                <span>{formatCurrency(quotedTotal)}</span>
               </p>
             </div>
           )}

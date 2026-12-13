@@ -15,7 +15,7 @@ export function transformYachtTeaser(teaser: YachtTeaserDef): YachtTeaserDef {
 }
 
 export function transformYachtResult(result: YachtResultDef): YachtResultDef {
-  return { ...result, offer: transformOffer(result.offer) };
+  return { ...result, offer: transformOffer(result.offer), stay: result.stay && { ...result.stay, offer: transformOffer(result.stay.offer) } };
 }
 
 export function transformYacht(yacht: YachtDef, t: Translate): YachtDef {

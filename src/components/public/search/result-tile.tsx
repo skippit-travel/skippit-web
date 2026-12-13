@@ -12,9 +12,10 @@ type Props = {
   details?: ReactNode;
   offer?: OfferDef | null;
   priceBasis?: Api.PriceBasis;
+  stay?: { nights: number; offer: OfferDef };
 };
 
-const ResultTile = ({ href, photo, name, details, offer, priceBasis = 'TRIP' }: Props) => {
+const ResultTile = ({ href, photo, name, details, offer, priceBasis = 'TRIP', stay }: Props) => {
   const { t, formatCurrency } = useI18n();
   return (
     <Link href={href} className="group flex flex-col text-body no-underline">
@@ -31,6 +32,7 @@ const ResultTile = ({ href, photo, name, details, offer, priceBasis = 'TRIP' }: 
             {priceBasis !== 'TRIP' && <span className="block text-xs text-muted">{t('public.search.tile.from')}</span>}
             <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>
             <span className="block text-xs text-muted">{t(`public.search.tile.basis.${priceBasis}`)}</span>
+            {stay && <span className="block text-xs text-muted">{t('public.search.tile.stay', { smart_count: stay.nights, total: formatCurrency(stay.offer.total) })}</span>}
           </p>
         )}
       </div>

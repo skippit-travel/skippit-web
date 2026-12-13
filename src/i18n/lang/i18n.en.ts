@@ -1058,6 +1058,8 @@ export default {
   'public.search.tile.basis.TRIP': 'trip total',
   'public.search.tile.basis.FROM_PER_DAY': 'per day',
   'public.search.tile.basis.FROM_PER_WEEK': 'per week',
+  'public.search.tile.basis.FROM_PER_WEEK_EQUIVALENT': 'per week, as a weekly equivalent',
+  'public.search.tile.stay': 'Shortest stay: %{smart_count} night for %{total} |||| Shortest stay: %{smart_count} nights for %{total}',
   'public.search.tile.member.since': 'Member since %{date}',
   'BusinessProfileTeaser.completedTrips': '%{smart_count} completed trip |||| %{smart_count} completed trips',
   'BusinessProfileTeaser.newMember': 'New member',

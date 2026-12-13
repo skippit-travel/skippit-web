@@ -38,6 +38,7 @@ const SearchYachtsPage = () => {
                 .join(' · ')}
               offer={item.offer}
               priceBasis={item.priceBasis}
+              stay={item.stay}
             />
           ))}
         </ResultsGrid>

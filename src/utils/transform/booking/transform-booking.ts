@@ -46,5 +46,6 @@ export function transformBookYachtOverview(overview: ApiBookOverview<YachtTeaser
     isHighSeason: overview.isHighSeason,
     requireApproval: overview.requireApproval,
     quote: overview.quote,
+    skipperOffer: transformOffer(overview.skipperOffer),
   };
 }

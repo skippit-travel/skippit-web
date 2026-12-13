@@ -1057,6 +1057,8 @@ const greek: Record<string, string> = {
   'public.search.tile.basis.TRIP': 'σύνολο ταξιδιού',
   'public.search.tile.basis.FROM_PER_DAY': 'ανά ημέρα',
   'public.search.tile.basis.FROM_PER_WEEK': 'ανά εβδομάδα',
+  'public.search.tile.basis.FROM_PER_WEEK_EQUIVALENT': 'ανά εβδομάδα, ως εβδομαδιαίο ισοδύναμο',
+  'public.search.tile.stay': 'Συντομότερη διαμονή: %{smart_count} νύχτα για %{total} |||| Συντομότερη διαμονή: %{smart_count} νύχτες για %{total}',
   'public.search.tile.member.since': 'Μέλος από %{date}',
   'BusinessProfileTeaser.completedTrips': '%{smart_count} ολοκληρωμένο ταξίδι |||| %{smart_count} ολοκληρωμένα ταξίδια',
   'BusinessProfileTeaser.newMember': 'Νέο μέλος',
