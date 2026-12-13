@@ -1,5 +1,6 @@
 import useI18n from 'i18n/use-i18n';
 import { useRouter } from 'next/router';
+import type { ParsedUrlQuery } from 'querystring';
 import Product from 'utils/vars/product';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { MeInfoDef } from 'utils/shapes/me-info-shape';
@@ -61,7 +62,12 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
   }
 
   function onDepartureChange(e: ChangeEvent<HTMLSelectElement>) {
-    router.push({ query: { ...router.query, departure: e.target.value } });
+    const query: ParsedUrlQuery = { ...router.query, departure: e.target.value };
+    if (type === Product.YACHT) {
+      delete query.from;
+      delete query.to;
+    }
+    router.push({ query });
   }
 
   function onGuestsChange(e: ChangeEvent<HTMLInputElement>) {
@@ -91,7 +97,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
             </button>
           )}
         />
-        {Product.SKIPPER === type && departures && (
+        {departures && (Product.SKIPPER === type || departures.length > 1) && (
           <label className={`${fieldClass} border-t border-line focus-within:bg-tint`}>
             <span className={fieldLabelClass}>{t('BusinessProfileCheckAvailability.departure')}</span>
             <select

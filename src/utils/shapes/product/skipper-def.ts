@@ -2,10 +2,11 @@ import type * as Api from 'utils/shapes/api-types';
 import type UserDef from 'utils/shapes/commons/user-def';
 import type PhoneDef from 'utils/shapes/general/phone-def';
 
-export type SkipperTeaserDef = Omit<Api.SkipperSearchResultResponse, 'user' | 'completedTrips' | 'offer'> & {
+export type SkipperTeaserDef = Omit<Api.SkipperSearchResultResponse, 'user' | 'completedTrips' | 'offer' | 'priceBasis'> & {
   user: Partial<UserDef>;
   completedTrips?: number;
   offer?: Api.OfferResponse | null;
+  priceBasis?: Api.PriceBasis;
 };
 
 type SkipperDef = Omit<Api.SkipperProfileResponse, 'user'> & { user: Partial<UserDef> };

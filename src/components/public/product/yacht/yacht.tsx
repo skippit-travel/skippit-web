@@ -12,9 +12,13 @@ import ProductAside from 'components/public/product/product-aside';
 import ProductSection from 'components/public/product/product-section';
 import ProductContainer from 'components/public/product/product-container';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
+import { placeHint } from 'utils/helpers/location-helpers';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 
 type Props = {
   data: YachtDef;
+  point: PlaceDef;
+  points: PlaceDef[];
   from?: string;
   to?: string;
   guests: number | '';
@@ -34,12 +38,15 @@ const PricedOptions = ({ items }: { items: NonNullable<YachtDef['extraServices']
   </ul>
 );
 
-const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props) => {
+const Yacht = ({ data, point, points, from, to, guests, availableDates, offer, onBook }: Props) => {
   const { t, formatDate } = useI18n();
   const now = formatDateOnly(new Date());
-  const checkIn = data.checkInTime ? formatDate(new Date(`${now} ${data.checkInTime}`), 'h:mm aaa') : undefined;
-  const checkOut = data.checkOutTime ? formatDate(new Date(`${now} ${data.checkOutTime}`), 'h:mm aaa') : undefined;
+  const schedule = data.departures.find(item => item.departure.ref === point.ref);
+  const checkIn = schedule?.checkInTime ? formatDate(new Date(`${now} ${schedule.checkInTime}`), 'h:mm aaa') : undefined;
+  const checkOut = schedule?.checkOutTime ? formatDate(new Date(`${now} ${schedule.checkOutTime}`), 'h:mm aaa') : undefined;
   const capacity = [
+    data.category?.name,
+    data.charterType && t(`yacht.charter.${data.charterType}`),
     data.maxPersons && t('yacht.capacity.guests', { smart_count: data.maxPersons }),
     data.cabins && t('yacht.capacity.cabins', { smart_count: data.cabins }),
     data.berths && t('yacht.capacity.berths', { smart_count: data.berths }),
@@ -59,7 +66,7 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{data.name}</h1>
             <p className="m-0 mt-3 flex items-center gap-1.5 text-[15px] text-muted">
               <MapPin size={16} aria-hidden="true" />
-              {[data.departure.name, ...data.departure.ancestors].join(', ')}
+              {[point.name, ...point.ancestors].join(', ')}
             </p>
             {capacity.length > 0 && <p className="m-0 mt-2 text-base text-body">{capacity.join(' · ')}</p>}
           </ProductSection>
@@ -96,19 +103,22 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
               facts={[
                 { label: t('yacht.check.in.time'), value: checkIn },
                 { label: t('yacht.check.out.time'), value: checkOut },
-                { label: t('yacht.check.in.days'), value: data.checkInDays?.map(day => t(day)).join(', ') },
-                { label: t('yacht.check.out.days'), value: data.checkOutDays?.map(day => t(day)).join(', ') },
+                { label: t('yacht.check.in.days'), value: schedule?.checkInDays?.map(day => t(day)).join(', ') },
+                { label: t('yacht.check.out.days'), value: schedule?.checkOutDays?.map(day => t(day)).join(', ') },
+                { label: t('yacht.check.return'), value: schedule?.returnPoint && schedule.returnPoint.ref !== point.ref ? schedule.returnPoint.name : undefined },
+                { label: t('yacht.check.min-nights'), value: schedule?.minNights },
+                { label: t('yacht.check.weekly'), value: schedule?.weeklyRates ? t('yacht.check.weekly.yes') : undefined },
               ]}
             />
           </ProductSection>
 
-          {data.departure.latitude !== undefined && data.departure.longitude !== undefined && (
+          {point.latitude !== undefined && point.longitude !== undefined && (
             <ProductSection title={t('yacht.location')}>
               <div className="overflow-hidden rounded-panel">
                 <GoogleMap
-                  lat={data.departure.latitude}
-                  lng={data.departure.longitude}
-                  markerTitle={data.departure.name}
+                  lat={point.latitude}
+                  lng={point.longitude}
+                  markerTitle={point.name}
                   style={{ width: '100%', height: '420px' }}
                 />
               </div>
@@ -135,6 +145,8 @@ const Yacht = ({ data, from, to, guests, availableDates, offer, onBook }: Props)
             from={from}
             to={to}
             guests={guests}
+            departure={point.ref}
+            departures={points.map(item => ({ label: item.name, value: item.ref, hint: placeHint(item) }))}
             availableDates={availableDates}
             offer={offer}
             onBook={onBook}

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { MessageCircle } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
-import { formatStayDay } from 'utils/helpers/booking-helpers';
+import { allows, formatStayDay } from 'utils/helpers/booking-helpers';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import type { ImageUrls } from 'utils/shapes/general/image-shape';
@@ -45,7 +45,7 @@ const BookingDetailsContent = ({ booking, counterpart, onChanged }: Props) => {
           )}
         </div>
       </ProductSection>
-      {!counterpart.isClient && booking.customerCanReview && (
+      {!counterpart.isClient && allows(booking, 'REVIEW') && (
         <ProductSection title={t('BookingDetailsContent.review.write')}>
           <ReviewForm booking={booking} onChanged={onChanged} />
         </ProductSection>

@@ -81,7 +81,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   };
 
   const onBookTrip = (skipperId: number) => {
-    const trip = { yacht: id, skipper: skipperId, from, to, guests, quote: overview?.quote?.id, message };
+    const trip = { yacht: id, skipper: skipperId, from, to, guests, departure: overview?.requestParams.departure?.ref, quote: overview?.quote?.id, message };
     trackLoading(api.post<Api.CreatedTripResponse>(paths.trips, trip)).then(
       ({ data: { skipPayment, yachtBookingId, skipperBookingId } }) => {
         router.push(
@@ -130,8 +130,16 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
               />
             </ProductSection>
           )}
-          {productType === Product.YACHT && overview?.offer && id && from && to && (
-            <SkipperPicker yachtId={String(id)} from={String(from)} to={String(to)} selected={skipper} onSelect={setSkipper} />
+          {productType === Product.YACHT && overview?.offer && overview.requestParams.departure && id && from && to && guests && (
+            <SkipperPicker
+              yachtId={String(id)}
+              departure={overview.requestParams.departure}
+              from={String(from)}
+              to={String(to)}
+              guests={String(guests)}
+              selected={skipper}
+              onSelect={setSkipper}
+            />
           )}
           <ProductSection title={t(messageTitle())}>
             <label className="flex flex-col gap-3">

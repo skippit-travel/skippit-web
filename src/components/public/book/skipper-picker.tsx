@@ -1,8 +1,7 @@
-import useSWR from 'swr';
 import useI18n from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
 import usePages from 'hooks/use-pages';
-import type { YachtDef } from 'utils/shapes/product/yacht-shape';
+import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type { SkipperTeaserDef } from 'utils/shapes/product/skipper-def';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import Avatar from 'components/general/avatar';
@@ -10,8 +9,10 @@ import ProductSection from 'components/public/product/product-section';
 
 type Props = {
   yachtId: string;
+  departure: PlaceDef;
   from: string;
   to: string;
+  guests: string;
   selected?: SkipperTeaserDef;
   onSelect: (skipper?: SkipperTeaserDef) => void;
 };
@@ -19,20 +20,21 @@ type Props = {
 const rowClass =
   'flex cursor-pointer items-center gap-4 rounded-control border border-line p-4 text-[15px] has-checked:border-ink has-focus-visible:ring-3 has-focus-visible:ring-focus/20';
 
-const SkipperPicker = ({ yachtId, from, to, selected, onSelect }: Props) => {
-  const { t, locale, formatCurrency } = useI18n();
-  const { data: yacht } = useSWR<YachtDef>([paths.productYacht(yachtId), { locale }]);
-  const marina = yacht?.departure;
-  const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(
-    marina ? paths.searchCrew : null,
-    { place: marina?.ref, types: 'SKIPPER', from, to, size: 5 }
-  );
-  if (!marina || !items) return null;
+const SkipperPicker = ({ yachtId, departure, from, to, guests, selected, onSelect }: Props) => {
+  const { t, formatCurrency } = useI18n();
+  const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(paths.productYachtSkippers(yachtId), {
+    departure: departure.ref,
+    from,
+    to,
+    guests,
+    size: 5,
+  });
+  if (!items) return null;
 
   return (
     <ProductSection title={t('SkipperPicker.title')}>
       <p className="m-0 mb-4 text-[15px] text-muted">
-        {t(items.length ? 'SkipperPicker.description' : 'SkipperPicker.none', { marina: marina.name })}
+        {t(items.length ? 'SkipperPicker.description' : 'SkipperPicker.none', { marina: departure.name })}
       </p>
       {items.length > 0 && (
         <div className="flex flex-col gap-3">

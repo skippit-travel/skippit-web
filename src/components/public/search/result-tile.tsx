@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ReactNode } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { OfferDef } from 'utils/shapes/offer-shape';
+import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
   href: string;
@@ -10,9 +11,10 @@ type Props = {
   name: string;
   details?: ReactNode;
   offer?: OfferDef | null;
+  priceBasis?: Api.PriceBasis;
 };
 
-const ResultTile = ({ href, photo, name, details, offer }: Props) => {
+const ResultTile = ({ href, photo, name, details, offer, priceBasis = 'TRIP' }: Props) => {
   const { t, formatCurrency } = useI18n();
   return (
     <Link href={href} className="group flex flex-col text-body no-underline">
@@ -26,8 +28,9 @@ const ResultTile = ({ href, photo, name, details, offer }: Props) => {
         </div>
         {offer && (
           <p className="m-0 shrink-0 text-right">
+            {priceBasis !== 'TRIP' && <span className="block text-xs text-muted">{t('public.search.tile.from')}</span>}
             <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>
-            <span className="block text-xs text-muted">{t('public.search.tile.total')}</span>
+            <span className="block text-xs text-muted">{t(`public.search.tile.basis.${priceBasis}`)}</span>
           </p>
         )}
       </div>

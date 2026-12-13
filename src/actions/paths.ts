@@ -54,6 +54,7 @@ export const paths = {
   commonsLocales: '/api/commons/locales',
   commonsCountries: '/api/commons/countries',
   commonsLanguages: '/api/commons/languages',
+  yachtCategories: '/api/commons/yacht-categories',
   media: '/api/media',
   newsletter: '/api/newsletter',
 
@@ -94,6 +95,8 @@ export const paths = {
   places: '/api/places',
   place: (ref: string) => `/api/places/${encodeURIComponent(ref)}`,
   productYacht: (id: Id) => `/api/product/yachts/${encodeURIComponent(id)}`,
+  productYachtCalendar: (id: Id) => `/api/product/yachts/${encodeURIComponent(id)}/calendar`,
+  productYachtSkippers: (id: Id) => `/api/product/yachts/${encodeURIComponent(id)}/skippers`,
   reviews: '/api/reviews',
   availability: '/api/availability',
   availabilityCheck: (id: Id) => `/api/availability/check/${id}`,

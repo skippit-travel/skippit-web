@@ -1,6 +1,6 @@
 import type { Translate } from 'i18n/use-i18n';
 import { groupBy, mapValues, omit } from 'lodash';
-import { YachtDef, YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
+import { YachtDef, YachtResultDef, YachtTeaserDef } from 'utils/shapes/product/yacht-shape';
 import transformOffer from 'utils/transform/booking/transform-offer';
 
 export function transformYachtTeaser(teaser: YachtTeaserDef): YachtTeaserDef {
@@ -12,6 +12,10 @@ export function transformYachtTeaser(teaser: YachtTeaserDef): YachtTeaserDef {
     insertedAt: teaser.insertedAt,
     offer: transformOffer(teaser.offer),
   };
+}
+
+export function transformYachtResult(result: YachtResultDef): YachtResultDef {
+  return { ...result, offer: transformOffer(result.offer) };
 }
 
 export function transformYacht(yacht: YachtDef, t: Translate): YachtDef {

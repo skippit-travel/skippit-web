@@ -10,7 +10,7 @@ import PlacePicker from 'components/general/places/place-picker';
 import { usePlace } from 'hooks/use-place-search';
 import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
-import { PRICE_FROM_DEFAULT, PRICE_TO_DEFAULT } from 'utils/helpers/search-helpers';
+import { isDatedSearch } from 'utils/helpers/search-helpers';
 import type { SearchFormValues } from 'utils/types/search';
 
 type FormValues = Omit<SearchFormValues, 'place'> & { place: PlaceDef | null };
@@ -28,7 +28,7 @@ const checkboxClass = 'm-0 size-[18px] shrink-0 cursor-pointer accent-primary';
 const SearchLayout = ({ product, children }: Props) => {
   const { t } = useI18n();
   const onSearch = useSearch(product);
-  const filters = useSearchFilters();
+  const filters = useSearchFilters(product);
   const options = useSearchOptions();
   const currentPlace = usePlace(filters.place);
   const [datesOpen, setDatesOpen] = useState(false);
@@ -36,9 +36,12 @@ const SearchLayout = ({ product, children }: Props) => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const searchesSkippers = product === Product.SKIPPER;
 
+  const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
+
   const onSubmit = (values: FormValues) => {
     setFiltersOpen(false);
-    onSearch({ ...values, place: values.place?.ref });
+    const sameBasis = isDatedSearch(values.from, values.to) === isDatedSearch(filters.from, filters.to);
+    onSearch({ ...values, place: values.place?.ref, price: sameBasis ? values.price : undefined });
   };
 
   return (
@@ -59,10 +62,12 @@ const SearchLayout = ({ product, children }: Props) => {
               sort: filters.sort ?? 'insertedAt:ASC',
               from: filters.from ? parseDateOnly(filters.from as string) : null,
               to: filters.to ? parseDateOnly(filters.to as string) : null,
-              licenceTypes: (searchesSkippers && filters.licenceTypes) || [],
+              licenceTypes: filters.licenceTypes ?? [],
               place: currentPlace ?? null,
-              languages: (searchesSkippers && filters.languages) || [],
-              price: [filters.priceFrom ?? PRICE_FROM_DEFAULT, filters.priceTo ?? PRICE_TO_DEFAULT],
+              languages: filters.languages ?? [],
+              guests: filters.guests ?? '',
+              categories: filters.categories ?? [],
+              price: [filters.priceFrom ?? '', filters.priceTo ?? ''],
             }}
             onSubmit={onSubmit}
             enableReinitialize
@@ -112,6 +117,25 @@ const SearchLayout = ({ product, children }: Props) => {
                     </button>
                   </PlacePicker>
                 </div>
+                {!searchesSkippers && (
+                  <label>
+                    <span className={labelClass}>{t('public.search.filters.guests')}</span>
+                    <Field type="number" name="guests" min={1} step={1} placeholder={t('public.search.filters.guests.any')} className={controlClass} />
+                  </label>
+                )}
+                {!searchesSkippers && options.categories.length > 0 && (
+                  <fieldset className="m-0 border-0 p-0">
+                    <legend className={legendClass}>{t('public.search.filters.boat-type')}</legend>
+                    <div className="flex flex-col gap-2">
+                      {options.categories.map(option => (
+                        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
+                          <Field type="checkbox" name="categories" value={option.value} className={checkboxClass} />
+                          {option.label}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
                 {searchesSkippers && (
                   <fieldset className="m-0 border-0 p-0">
                     <legend className={legendClass}>{t('public.search.filters.licence-type')}</legend>
@@ -139,15 +163,15 @@ const SearchLayout = ({ product, children }: Props) => {
                   </fieldset>
                 )}
                 <fieldset className="m-0 border-0 p-0">
-                  <legend className={legendClass}>{t('public.search.filters.price')}</legend>
+                  <legend className={legendClass}>{t(`public.search.filters.price.${priceBasis(isDatedSearch(values.from, values.to))}`)}</legend>
                   <div className="grid grid-cols-2 gap-3">
                     <label>
                       <span className="mb-1 block text-xs text-muted">{t('SearchLayout.priceFrom')}</span>
-                      <Field type="number" name="price.0" min={0} step={5} className={controlClass} />
+                      <Field type="number" name="price.0" min={0} step={5} placeholder={t('public.search.filters.price.any')} className={controlClass} />
                     </label>
                     <label>
                       <span className="mb-1 block text-xs text-muted">{t('SearchLayout.priceTo')}</span>
-                      <Field type="number" name="price.1" min={0} step={5} className={controlClass} />
+                      <Field type="number" name="price.1" min={0} step={5} placeholder={t('public.search.filters.price.any')} className={controlClass} />
                     </label>
                   </div>
                 </fieldset>
@@ -156,6 +180,13 @@ const SearchLayout = ({ product, children }: Props) => {
                   className="h-11 cursor-pointer rounded-control border-0 bg-primary font-sans text-[15px] font-semibold text-white hover:bg-primary-hover"
                 >
                   {t('search.filters.submit')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSearch({})}
+                  className="cursor-pointer self-center border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline"
+                >
+                  {t('public.search.filters.reset')}
                 </button>
               </Form>
             )}

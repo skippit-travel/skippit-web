@@ -12,6 +12,7 @@ export function transformProfileTeaser(teaser: SkipperTeaserDef): SkipperTeaserD
     insertedAt: teaser.insertedAt,
     completedTrips: teaser.completedTrips,
     offer: transformOffer(teaser.offer),
+    priceBasis: teaser.priceBasis,
     user: transformUser(teaser.user),
   };
 }

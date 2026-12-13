@@ -2,6 +2,7 @@ import useI18n from 'i18n/use-i18n';
 import { getPublicConfig } from 'utils/public-config';
 import { useSearchOptions } from 'hooks/search-hooks';
 import { paths } from 'actions/paths';
+import Product from 'utils/vars/product';
 import { featuredPlacesKey } from 'hooks/use-place-search';
 import { serverRender } from 'actions/server-render';
 import LayoutDefault from 'components/layout/layout-default';
@@ -36,4 +37,9 @@ export default function Home() {
   );
 }
 
-Home.getInitialProps = serverRender((query, locale) => [{ key: featuredPlacesKey(locale) }, { key: paths.commonsLanguages }]);
+Home.getInitialProps = serverRender((query, locale) => [
+  { key: featuredPlacesKey(locale) },
+  { key: featuredPlacesKey(locale, Product.YACHT) },
+  { key: paths.commonsLanguages },
+  { key: [paths.yachtCategories, { locale }] as const },
+]);

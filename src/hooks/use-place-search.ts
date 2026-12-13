@@ -1,3 +1,4 @@
+import { uniqBy } from 'lodash';
 import useSWR from 'swr';
 import useI18n, { type Language } from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
@@ -16,14 +17,20 @@ export default function usePlaceSearch(query: string, { product, setup, enabled 
   return { places: data, isLoading };
 }
 
-export const featuredPlacesKey = (locale: Language) => [paths.places, { product: Product.SKIPPER, locale }] as const;
+export const featuredPlacesKey = (locale: Language, product: Product = Product.SKIPPER) => [paths.places, { product, locale }] as const;
 
 const FEATURED_PLACES = 6;
 
 export function useFeaturedPlaces() {
   const { locale } = useI18n();
-  const { data = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale));
-  return data.filter(place => place.kind !== 'COUNTRY').slice(0, FEATURED_PLACES);
+  const { data: skipperPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale));
+  const { data: yachtPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale, Product.YACHT));
+  const products = (place: PlaceDef) =>
+    [Product.SKIPPER, Product.YACHT].filter(product => (product === Product.SKIPPER ? skipperPlaces : yachtPlaces).some(item => item.ref === place.ref));
+  return uniqBy([...skipperPlaces, ...yachtPlaces], 'ref')
+    .filter(place => place.kind !== 'COUNTRY')
+    .slice(0, FEATURED_PLACES)
+    .map(place => ({ place, products: products(place) }));
 }
 
 export function usePlace(ref?: string | null) {
