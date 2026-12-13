@@ -98,10 +98,10 @@ pw.sh run-code "async page => {
 pw.sh screenshot --filename="$EVIDENCE/price-changed.png" > /dev/null
 test "$(db.sh "select count(*) from skp_booking where id in ($mine)")" = 0
 
-step "Book again" "Choose Request to book again; a pending booking is stored with the 1,500 EUR boat price and the payment page opens."
+step "Book again" "Choose Request to book again; a pending booking is stored with the 1,500 EUR boat price and the next page opens (the payment page, or the success page while another feature has the platform skip payment)."
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.waitForURL('**/payments/bank?bookingId=*');
+  await page.waitForURL(url => /\\/(payments\\/bank|book\\/success)\\?bookingId=/.test(url.pathname + url.search));
   return page.url();
 }" | tee "$EVIDENCE/booking-url.txt" > /dev/null
 booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/booking-url.txt")
