@@ -64,6 +64,7 @@ pw.sh run-code "async page => {
   await $where.click();
   if ((await page.getByRole('listbox').getByRole('option').first().innerText()) !== 'Anywhere') throw new Error('Anywhere is not the first place');
   if ((await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText()) !== 'Lavrio\nAttica, Greece') throw new Error('Lavrio shows as ' + await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText());
+  await page.screenshot({ path: '$EVIDENCE/place-picker.png' });
   await page.keyboard.press('Escape');
   const boats = page.getByRole('group', { name: 'Type of boat' }).getByRole('checkbox');
   const boatNames = await boats.evaluateAll(boxes => boxes.map(box => box.parentElement.textContent.trim()));
