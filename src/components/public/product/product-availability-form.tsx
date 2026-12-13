@@ -55,6 +55,7 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
     router.push({
       query: {
         ...router.query,
+        ...(departure ? { departure } : {}),
         from: rangeFrom && formatDateOnly(rangeFrom),
         to: rangeTo && formatDateOnly(rangeTo),
       },

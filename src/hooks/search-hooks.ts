@@ -12,14 +12,14 @@ import LicenceType from 'utils/vars/commons/licence-type';
 import { SearchFilters, SearchFormValues, SearchOptions } from 'utils/types/search';
 import type { ParsedUrlQueryInput } from 'querystring';
 import type * as Api from 'utils/shapes/api-types';
-import { isDatedSearch } from 'utils/helpers/search-helpers';
+import { isDayRange } from 'utils/helpers/search-helpers';
 
 const asList = (value?: string | string[]) => (value === undefined ? undefined : Array.isArray(value) ? value : [value]);
 const asText = (value?: string | string[]) => (typeof value === 'string' && value ? value : undefined);
 export const asCount = (value?: string | string[]) => (typeof value === 'string' && /^[1-9]\d*$/.test(value) ? value : undefined);
 
 export function parseSearchFilters(query: ParsedUrlQuery, product: Product): SearchFilters {
-  const dated = isDatedSearch(asText(query.from), asText(query.to));
+  const dated = isDayRange(query.from, query.to);
   const shared = {
     sort: query.sort,
     from: dated ? asText(query.from) : undefined,

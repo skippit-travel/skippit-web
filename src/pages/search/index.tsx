@@ -8,13 +8,13 @@ import SearchLayout from 'components/public/search/search-layout';
 import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import useSearchResults, { serverRenderSearch } from 'hooks/search/use-search-results';
 import ResultTile from 'components/public/search/result-tile';
-import { useSearchFilters } from 'hooks/search-hooks';
+import { asCount, useSearchFilters } from 'hooks/search-hooks';
 
 const SearchBusinessAccounts = () => {
   const { t, formatDate } = useI18n();
   const params = useSearchParams();
   const filters = useSearchFilters(Product.SKIPPER);
-  const skipperParams = { from: filters.from, to: filters.to, place: filters.place, guests: params.get('guests') ?? undefined };
+  const skipperParams = { from: filters.from, to: filters.to, place: filters.place, guests: asCount(params.get('guests') ?? undefined) };
   const { results, pagination, loadMore } = useSearchResults(Product.SKIPPER, transformProfileTeaser);
   return (
     <SearchLayout product={Product.SKIPPER}>

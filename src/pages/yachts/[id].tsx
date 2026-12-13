@@ -8,6 +8,7 @@ import { paths } from 'actions/paths';
 import { serverRender } from 'actions/server-render';
 import useBookParams from 'hooks/book/use-book-params';
 import { asCount } from 'hooks/search-hooks';
+import { isDay, isDayRange } from 'utils/helpers/search-helpers';
 import { YachtDef } from 'utils/shapes/product/yacht-shape';
 import Yacht from 'components/public/product/yacht/yacht';
 import { isMissing } from 'utils/vars/commons/http';
@@ -18,9 +19,9 @@ import transformOffer from 'utils/transform/booking/transform-offer';
 import NotFoundComponent from 'components/general/not-found-component';
 import type * as Api from 'utils/shapes/api-types';
 
-const detailsQuery = (locale: string, from?: unknown, to?: unknown, guests?: string | string[]) => ({
+const detailsQuery = (locale: string, from?: string | string[], to?: string | string[], guests?: string | string[]) => ({
   locale,
-  ...(typeof from === 'string' && typeof to === 'string' && from && from < to ? { from, to } : {}),
+  ...(isDayRange(from, to) ? { from, to } : {}),
   ...(asCount(guests) ? { guests } : {}),
 });
 
@@ -28,9 +29,11 @@ const BoatPage = () => {
   const { t, locale } = useI18n();
   const router = useRouter();
   const { id } = router.query;
-  const { from, to, guests, departure } = useBookParams();
+  const { from: askedFrom, to: askedTo, guests, departure } = useBookParams();
+  const from = isDay(askedFrom) ? askedFrom : undefined;
+  const to = from && isDay(askedTo) && from <= askedTo ? askedTo : undefined;
   const { data, error, isLoading } = useSWR<YachtDef, AxiosError>(
-    typeof id === 'string' ? [paths.productYacht(id), detailsQuery(locale, from, to, guests ? String(guests) : undefined)] : null,
+    typeof id === 'string' ? [paths.productYacht(id), detailsQuery(locale, router.query.from, router.query.to, router.query.guests)] : null,
     { keepPreviousData: true }
   );
   const points = uniqBy(data?.departures.map(item => item.departure) ?? [], 'ref');

@@ -21,6 +21,7 @@
 # expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
 # expects: Request to book opens the yacht booking page with the dates and guests of the address and the departure shown on the page (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
 # expects: a yacht with two departures offers a Departure choice and shows the departure of its first season without dates (yachts/[id].tsx: BoatPage; product-availability-form.tsx: ProductAvailabilityForm) -> Two departures
+# expects: picking new dates keeps the departure shown, so a yacht opened on its dated trip's marina stays there ([id].tsx: BoatPage; product-availability-form.tsx: onRangeChange) -> Two departures
 # expects: choosing a departure on a yacht shows that marina, puts it in the address and clears the dates (product-availability-form.tsx: onDepartureChange; yachts/[id].tsx: BoatPage) -> Two departures
 # expects: the date picker offers only the arrival days of the chosen departure (yachts/[id].tsx: BoatPage) -> Two departures
 # expects: dates with a trip from another departure show Not available, and dates in the chosen departure's season show its price (yachts/[id].tsx: BoatPage) -> Two departures
@@ -101,13 +102,16 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Open photo 3' }).waitFor();
 }" > /dev/null
 
-step "Open four-photo yacht" "Open the yacht with four photos and, in the address, a return before the arrival and guests of abc; the page still shows, with three tiles and Show all 4 photos."
+step "Open four-photo yacht" "Open the yacht with four photos and, in the address, dates that are not days, then a return before the arrival and guests of abc; the page still shows, with three tiles and Show all 4 photos."
 pw.sh run-code "async page => {
-  const details = page.waitForRequest(r => r.url().includes('/api/product/yachts/$four_id?'));
+  await page.goto('$WEB/yachts/$four_id?from=abc&to=abd');
+  await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
   await page.goto('$WEB/yachts/$four_id?from=2027-06-13&to=2027-06-10&guests=abc');
   await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
-  const asked = (await details).url();
-  if (asked.includes('from=') || asked.includes('guests=')) throw new Error('bad dates or guests reach the details: ' + asked);
+  for (const query of ['from=abc&to=abd', 'from=2027-06-13&to=2027-06-10&guests=abc']) {
+    const response = await page.request.get('$WEB/yachts/$four_id?' + query);
+    if (response.status() !== 200) throw new Error('the server render of ' + query + ' answers ' + response.status());
+  }
   await page.getByRole('button', { name: 'Show all 4 photos' }).waitFor();
   const tiles = await page.getByRole('button', { name: /^Open photo/ }).count();
   if (tiles !== 3) throw new Error('expected three photo tiles, found ' + tiles);
@@ -174,7 +178,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-booking-page.png" > /dev/null
 
-step "Two departures" "Open the stub yacht that sails from Alimos Marina until July 2027 and from Kos Marina after; it shows Alimos and a Departure choice of both. Choosing Kos shows Kos and clears the dates, the picker offers 1 July and not 30 June, Kos dates in July show a price and June dates at Kos show Not available. July dates with no departure show Kos."
+step "Two departures" "Open the stub yacht that sails from Alimos Marina until July 2027 and from Kos Marina after; it shows Alimos and a Departure choice of both. Choosing Kos shows Kos and clears the dates, the picker offers 1 July and not 30 June, Kos dates in July show a price and June dates at Kos show Not available. July dates with no departure show Kos, and picking a new date there writes Kos into the address."
 drift=$(yacht.sh id 'Stub Drift')
 alimos=$(place.sh ref 'Alimos Marina')
 kos=$(place.sh ref 'Kos Marina')
@@ -199,6 +203,10 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$drift?from=2027-07-05&to=2027-07-08&guests=2');
   await page.getByText(/^Kos Marina, /).waitFor();
   if ((await page.getByRole('combobox', { name: 'Departure' }).inputValue()) !== '$kos') throw new Error('the Departure choice does not show Kos');
+  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: /July 10th, 2027/ }).click();
+  await page.waitForFunction(() => new URL(location.href).searchParams.get('departure') === '$kos');
+  await page.getByText(/^Kos Marina, /).waitFor();
 }" > /dev/null
 pw.sh run-code "async page => { await page.goto('$WEB/yachts/$drift?departure=$alimos'); await page.getByText(/^Alimos Marina, /).waitFor(); }" > /dev/null
 pick-dates.sh check '^Check-in' 2027-07-01 2027-06-30

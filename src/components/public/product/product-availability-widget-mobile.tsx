@@ -29,6 +29,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
     router.push({
       query: {
         ...router.query,
+        ...(departure ? { departure } : {}),
         from: rangeFrom && formatDateOnly(rangeFrom),
         to: rangeTo && formatDateOnly(rangeTo),
       },
