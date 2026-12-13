@@ -13,7 +13,7 @@ import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hook
 import { isDatedSearch } from 'utils/helpers/search-helpers';
 import type { SearchFormValues } from 'utils/types/search';
 
-type FormValues = Omit<SearchFormValues, 'place'> & { place: PlaceDef | null };
+type FormValues = Omit<SearchFormValues, 'place'> & { place: PlaceDef | null; priceDated: boolean };
 
 type Props = {
   product: Product;
@@ -41,9 +41,9 @@ const SearchLayout = ({ product, children }: Props) => {
 
   const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
 
-  const onSubmit = (values: FormValues) => {
+  const onSubmit = ({ priceDated, ...values }: FormValues) => {
     setFiltersOpen(false);
-    onSearch({ ...values, place: values.place?.ref });
+    onSearch({ ...values, place: values.place?.ref, price: isDatedSearch(values.from, values.to) === priceDated ? values.price : ['', ''] });
   };
 
   return (
@@ -70,6 +70,7 @@ const SearchLayout = ({ product, children }: Props) => {
               guests: filters.guests ?? '',
               categories: filters.categories ?? [],
               price: [filters.priceFrom ?? '', filters.priceTo ?? ''],
+              priceDated: isDatedSearch(searchedFrom, searchedTo),
             }}
             onSubmit={onSubmit}
             enableReinitialize
@@ -85,7 +86,10 @@ const SearchLayout = ({ product, children }: Props) => {
                 <DateRangePicker
                   value={[values.from ?? null, values.to ?? null]}
                   onChange={([from, to]) => {
-                    if (isDatedSearch(from, to) !== isDatedSearch(values.from, values.to)) setFieldValue('price', ['', '']);
+                    if (!from === !to && isDatedSearch(from, to) !== values.priceDated) {
+                      setFieldValue('price', ['', '']);
+                      setFieldValue('priceDated', isDatedSearch(from, to));
+                    }
                     setFieldValue('from', from);
                     setFieldValue('to', to);
                   }}
@@ -166,7 +170,7 @@ const SearchLayout = ({ product, children }: Props) => {
                   </fieldset>
                 )}
                 <fieldset className="m-0 border-0 p-0">
-                  <legend className={legendClass}>{t(`public.search.filters.price.${priceBasis(isDatedSearch(values.from, values.to))}`)}</legend>
+                  <legend className={legendClass}>{t(`public.search.filters.price.${priceBasis(values.priceDated)}`)}</legend>
                   <div className="grid grid-cols-2 gap-3">
                     <label>
                       <span className="mb-1 block text-xs text-muted">{t('SearchLayout.priceFrom')}</span>

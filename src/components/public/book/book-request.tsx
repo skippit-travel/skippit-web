@@ -60,7 +60,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
-  const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
+  const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner) && !(chosenSkipper && !skippers.items);
   const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;

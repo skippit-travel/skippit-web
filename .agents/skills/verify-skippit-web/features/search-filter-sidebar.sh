@@ -13,7 +13,7 @@
 # expects: a single boat type, language and place in the address are read as one-item lists and a lone minimum price leaves the maximum empty (search-hooks.ts: parseSearchFilters, search-hooks.ts: asList, search-hooks.ts: useSearchFilters) -> Single values
 # expects: a minimum alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
 # expects: a maximum alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
-# expects: with both dates the price range is headed Trip total, and choosing dates on an undated search empties the price range so the old limits are not sent (search-layout.tsx: SearchLayout) -> Price basis
+# expects: with both dates the price range is headed Trip total, choosing dates on an undated search empties the price range so the old limits are not sent, and new dates on a dated search keep the trip total limits (search-layout.tsx: SearchLayout) -> Price basis
 # expects: Clear filters keeps the place and the dates and drops the sort, the price and the other filters (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the yacht results offer no Type of boat or Languages filter, which only skippers have (search-layout.tsx: SearchLayout) -> Yacht results
@@ -172,7 +172,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-filters.png" > /dev/null
 
-step "Price basis" "Open the undated skipper results with a daily minimum of 20; choosing both dates empties the price range and heads it Trip total, and Show results sends no price."
+step "Price basis" "Open the undated skipper results with a daily minimum of 20; choosing both dates empties the price range and heads it Trip total, and Show results sends no price. Then a trip minimum of 300 stays when other dates are chosen, and Show results sends it with the new dates."
 pw.sh run-code "async page => {
   await page.goto('$WEB/search?priceFrom=20');
   $ready
@@ -185,6 +185,16 @@ pw.sh run-code "async page => {
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('the daily minimum stays for a trip total');
   await page.getByRole('button', { name: 'Show results' }).click();
   $(at_url "/search?sort=insertedAt:ASC&from=$from&to=$to")
+  $ready
+  await page.getByRole('spinbutton', { name: 'Min (€)' }).fill('300');
+  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: '$(lab 16)', exact: true }).click();
+  await page.getByRole('button', { name: '$(lab 18)', exact: true }).click();
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await page.getByRole('group', { name: 'Trip total' }).waitFor();
+  if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '300') throw new Error('new dates drop the trip minimum');
+  await page.getByRole('button', { name: 'Show results' }).click();
+  $(at_url "/search?sort=insertedAt:ASC&from=$(date -d '+16 days' +%F)&to=$(date -d '+18 days' +%F)&priceFrom=300")
 }" > /dev/null
 
 step "Clear filters" "Open the skipper results with a sort, dates, a place, a minimum and a language, and choose Clear filters; the results keep the place and the dates, and the sort, the minimum and the language are gone."
