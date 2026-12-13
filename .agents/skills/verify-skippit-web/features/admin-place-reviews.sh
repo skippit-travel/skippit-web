@@ -3,7 +3,7 @@
 # covers: /admin/place-reviews
 # shares: nausys: the Nausys catalogue copy, its place review of the supplier location Kos and the yacht Stub Bay
 # expects: the page lists each open review with the supplier's name and kind, its source, the reason and detail, the affected yachts, its candidate matches with Link, the Create form and Exclude from sale (place-reviews.tsx: AdminPlaceReviewsPage, Review) -> Open reviews
-# expects: the dashboard's open place reviews fact and the aside link open the page (connection-health.tsx: ConnectionHealth; aside-cms.tsx: AsideCms) -> Open reviews
+# expects: the dashboard's open place reviews fact and the aside link open the page, titled Place reviews (the admin nav placeReviews button) (connection-health.tsx: ConnectionHealth; aside-cms.tsx: AsideCms; place-reviews.tsx: AdminPlaceReviewsPage) -> Open reviews
 # expects: Create stays disabled until a parent is chosen and while the name is blank, and the name starts as the supplier's name (place-reviews.tsx: Review) -> Open reviews, Create the place
 # expects: Exclude from sale closes the review and keeps its yachts off sale (place-reviews.tsx: Review; use-place-reviews.ts: decide) -> Exclude from sale
 # expects: a decision the backend refuses shows the server's message as an error toast and keeps the review open (use-place-reviews.ts: decide) -> Refused decision

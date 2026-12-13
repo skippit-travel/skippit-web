@@ -11,8 +11,8 @@
 # expects: Read availability posts an occupancy read and the card shows the run (use-connection-health.ts: useConnectionHealth) -> Read availability
 # expects: Reprocess stored copy posts a reprocess and the new runs are marked REPROCESS (use-connection-health.ts: useConnectionHealth) -> Reprocess
 # expects: a failed download shows its failure in the Downloads table with Retry and Accept loss, and the warning above (connection-health.tsx: ConnectionHealth) -> Failed scope
-# expects: Accept loss on a failed download asks first, then marks its loss as accepted (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Accept loss
-# expects: Retry downloads the scope again and clears its failure once the supplier answers (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Retry scope
+# expects: Accept loss (the admin connections acceptLoss button) on a failed download asks first, then marks its loss as accepted (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Accept loss
+# expects: Retry (the admin connections retry button) downloads the scope again and clears its failure once the supplier answers (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Retry scope
 # expects: an action the backend fails shows The action failed. Please try again. (use-connection-health.ts: run) -> Failed action
 # expects: an outcome button lists the supplier records of that outcome with their detail and Supplier data, an action reloads the open list, and pressing it again hides them (connection-health.tsx: Records, ConnectionHealth; use-connection-health.ts: run) -> Outcome records
 # expects: Import once shows for a connection that can import (connection-health.tsx: ConnectionHealth) -> Open dashboard
