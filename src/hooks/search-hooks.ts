@@ -22,8 +22,8 @@ export function parseSearchFilters(query: ParsedUrlQuery, product: Product): Sea
   const dated = isDatedSearch(asText(query.from), asText(query.to));
   const shared = {
     sort: query.sort,
-    from: dated ? query.from : undefined,
-    to: dated ? query.to : undefined,
+    from: dated ? asText(query.from) : undefined,
+    to: dated ? asText(query.to) : undefined,
     place: asText(query.place),
     priceFrom: query.priceFrom,
     priceTo: query.priceTo,

@@ -82,8 +82,8 @@ const SearchWidget = ({ options }: Props) => {
   const filters = useSearchFilters(Product.SKIPPER);
   const [product, setProduct] = useState<Product>(Product.SKIPPER);
   const [dates, setDates] = useState<DateRange>([
-    filters.from ? parseDateOnly(filters.from as string) : null,
-    filters.to ? parseDateOnly(filters.to as string) : null,
+    filters.from ? parseDateOnly(filters.from) : null,
+    filters.to ? parseDateOnly(filters.to) : null,
   ]);
   const [place, setPlace] = useState<PlaceDef | null>();
   const [licenceType, setLicenceType] = useState('');

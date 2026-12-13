@@ -36,8 +36,8 @@ const SearchLayout = ({ product, children }: Props) => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const searchesSkippers = product === Product.SKIPPER;
 
-  const searchedFrom = filters.from ? parseDateOnly(filters.from as string) : null;
-  const searchedTo = filters.to ? parseDateOnly(filters.to as string) : null;
+  const searchedFrom = filters.from ? parseDateOnly(filters.from) : null;
+  const searchedTo = filters.to ? parseDateOnly(filters.to) : null;
 
   const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
 

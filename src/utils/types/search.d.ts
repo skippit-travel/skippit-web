@@ -2,8 +2,8 @@ import Option from 'utils/types/option';
 
 export type SearchFilters = {
   sort?: string | string[];
-  from?: string | string[];
-  to?: string | string[];
+  from?: string;
+  to?: string;
   types?: string[];
   place?: string;
   guests?: string;
