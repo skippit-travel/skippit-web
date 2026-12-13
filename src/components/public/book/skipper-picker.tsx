@@ -30,6 +30,8 @@ const SkipperPicker = ({ departure, skippers, selected, onSelect }: Props) => {
   const { t, formatCurrency } = useI18n();
   const { items, hasMore, loadMore } = skippers;
   if (!items) return null;
+  const listed = items.map(transformProfileTeaser);
+  const rows = selected && !listed.some(skipper => skipper.id === selected.id) ? [selected, ...listed] : listed;
 
   return (
     <ProductSection title={t('SkipperPicker.title')}>
@@ -42,7 +44,7 @@ const SkipperPicker = ({ departure, skippers, selected, onSelect }: Props) => {
             <input type="radio" name="skipper" checked={!selected} onChange={() => onSelect(undefined)} className="size-5 shrink-0 accent-ink" />
             <span className="font-semibold text-ink">{t('SkipperPicker.without')}</span>
           </label>
-          {items.map(transformProfileTeaser).map(skipper => (
+          {rows.map(skipper => (
             <label key={skipper.id} className={rowClass}>
               <input type="radio" name="skipper" checked={selected?.id === skipper.id} onChange={() => onSelect(skipper)} className="size-5 shrink-0 accent-ink" />
               <Avatar name={skipper.name} photo={skipper.user.photo} className="size-12 text-lg" />

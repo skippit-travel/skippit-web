@@ -10,7 +10,7 @@
 #   round-trip schedule from the departure point, an availability with the stub yacht's rules, and the dates above.
 # yacht.sh delete <prefix>: remove that yacht's rows (listing, schedule, quotes, availability and its dates, boat).
 # yacht.sh id <name>: print the current listing of the boat with that name, such as Stub Breeze.
-# yacht.sh quote <account email> <yacht id> <from> <to> <guests>: print the id of the quote that account's booking overview gives,
+# yacht.sh quote <account email> <yacht id> <from> <to> <guests> [skipper id]: print the id of the quote that account's booking overview gives, with that skipper when given,
 #   which a yacht booking or trip must send.
 # Example: yacht.sh create verify-profiles-yacht-page --images 5
 #   {"yachtId":12,"name":"verify-profiles-yacht-page","from":"2027-06-05","to":"2027-06-25","images":5,"ownerEmail":"verify-profiles-yacht-page-owner@example.com"}
@@ -18,7 +18,7 @@ set -euo pipefail
 : "${VERIFY_SKILL:=$(cd "$(dirname "$0")/.." && pwd)}"
 source "$VERIFY_SKILL/bin/env.sh"
 bin=$VERIFY_SKILL/bin
-usage='usage: yacht.sh create <prefix> [--images N] [--departure <marina>] [--bare] | yacht.sh delete <prefix> | yacht.sh id <name> | yacht.sh quote <account> <yacht id> <from> <to> <guests>'
+usage='usage: yacht.sh create <prefix> [--images N] [--departure <marina>] [--bare] | yacht.sh delete <prefix> | yacht.sh id <name> | yacht.sh quote <account> <yacht id> <from> <to> <guests> [skipper id]'
 command=${1:?$usage} prefix=${2:?$usage}
 shift 2
 admin=verify-fixture-admin@example.com
@@ -28,7 +28,7 @@ mkdir -p "$fixtures"
 sql() { "$bin/db.sh" "$1"; }
 listing() { sql "select y.id from skp_yacht y join skp_vessel v on v.id = y.vessel_fk where v.name = '${1//\'/\'\'}' and y.is_current order by y.id limit 1"; }
 [[ $command == id ]] && { listing "$prefix"; exit 0; }
-[[ $command == quote ]] && { "$bin/api.sh" --as "$prefix" GET "/api/bookings/overview?product=${1:?yacht id}&from=${2:?from}&to=${3:?to}&guests=${4:?guests}" | jq -er .quote.id; exit 0; }
+[[ $command == quote ]] && { "$bin/api.sh" --as "$prefix" GET "/api/bookings/overview?product=${1:?yacht id}&from=${2:?from}&to=${3:?to}&guests=${4:?guests}${5:+&skipper=$5}" | jq -er .quote.id; exit 0; }
 [[ $prefix =~ ^[a-z0-9-]+$ ]] || { echo "yacht.sh: prefix must be lowercase letters, digits and dashes" >&2; exit 2; }
 
 case $command in

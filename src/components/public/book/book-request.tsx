@@ -60,14 +60,14 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
     to ? String(to) : undefined,
     guests ? String(guests) : undefined
   );
-  const skipper = chosenSkipper && skippers.items?.some(item => item.id === chosenSkipper.id) ? chosenSkipper : undefined;
   const departure = overview?.requestParams.departure?.ref;
   const tripOverview = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
-    skipper && id && from && to && departure
-      ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: skipper.id, locale } satisfies Query]
+    chosenSkipper && id && from && to && departure
+      ? [paths.bookingsOverview, { product: id, from, to, guests, departure, skipper: chosenSkipper.id, locale } satisfies Query]
       : null,
     { onError: () => skippers.mutate() }
   );
+  const skipper = tripOverview.error ? undefined : chosenSkipper;
   const quoted = skipper ? tripOverview.data && transformBookYachtOverview(tripOverview.data) : overview;
   const quotedTotal = quoted?.offer ? quoted.offer.total + (quoted.skipperOffer?.total ?? 0) : undefined;
   const quoteKey = [trip, skipper?.id].join('|');
@@ -77,7 +77,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   }
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
-  const isBookEnabled = getBookEnabled(!!quoted?.offer, meInfo?.isOwner) && !(chosenSkipper && !skippers.items) && !(skipper && !quoted?.skipperOffer);
+  const isBookEnabled = getBookEnabled(!!quoted?.offer, meInfo?.isOwner) && !(skipper && !quoted?.skipperOffer);
   const texts = overview?.requireApproval === false && !skipper ? 'BookInstant' : 'BookRequest';
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
@@ -100,8 +100,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
     if (onQuoteChanged && isAxiosError<{ message?: string }>(error) && error.response?.status === HttpResponseCode.CONFLICT) {
       const terms = error.response.data?.message === 'quote.changed';
       setConsented(agreed => agreed && { ...agreed, terms });
-      if (skipper) tripOverview.mutate();
-      else onQuoteChanged();
+      if (skipper) {
+        tripOverview.mutate();
+        skippers.mutate();
+      } else onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
     }
@@ -119,7 +121,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
         );
       },
       error => {
-        if (isAxiosError(error) && error.response && error.response.status < 500 && error.response.status !== HttpResponseCode.CONFLICT) skippers.mutate();
+        if (isAxiosError(error) && error.response && error.response.status < 500 && error.response.status !== HttpResponseCode.CONFLICT) {
+          skippers.mutate();
+          tripOverview.mutate();
+        }
         onFailed('BookRequest.failed')(error);
       }
     );

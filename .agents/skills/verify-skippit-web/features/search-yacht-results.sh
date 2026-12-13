@@ -1,5 +1,5 @@
 # Search yachts by dates, guests and boat type: result tiles with name, photo, boat facts, trip total or a from price and a yacht link, and the empty state.
-# touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx
+# touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx src/utils/transform/transform-yacht.ts
 # covers: /search/yachts
 # shares: platform-settings: the commission and VAT behind the total price on each tile
 # expects: a free yacht is a tile with its name, a line with its boat type, guests and matched departure, and the trip total for the dates (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results
@@ -10,6 +10,7 @@
 # expects: a page that holds every result shows no Show more button (results-grid.tsx: ResultsGrid) -> Open results
 # expects: the guests of the URL go into the yacht link (yachts.tsx: SearchYachtsPage) -> Link keeps URL params
 # expects: without dates a yacht priced ahead is a tile with a from price and the basis the search names (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> No dates
+# expects: without dates a yacht that only takes shorter stays shows a from price labelled as a weekly equivalent and names its shortest stay's nights and total (result-tile.tsx: ResultTile; yachts.tsx: SearchYachtsPage; transform-yacht.ts: transformYachtResult) -> No dates
 # expects: a yacht with two departures lists both on its tile and its link names no departure (yachts.tsx: SearchYachtsPage) -> No dates
 # expects: guests and boat types of the URL are sent to the yacht search, and only yachts that take that many guests show (search-hooks.ts: parseSearchFilters; use-search-results.ts: useSearchResults) -> Guests and boat type
 # expects: guests that are not a positive whole number, prices that are not numbers and boat types that are not ids are left out of the yacht search and the yacht links (search-hooks.ts: parseSearchFilters; search-helpers.ts: toCents; yachts.tsx: SearchYachtsPage) -> Guests and boat type
@@ -18,6 +19,7 @@
 
 a=verify-search-yacht-results-a
 b=verify-search-yacht-results-b
+c=verify-search-yacht-results-c
 from=2027-06-07
 to=2027-06-10
 none="No one is free for these dates. Try other dates or fewer filters."
@@ -26,6 +28,7 @@ olympic_q=$(place.sh ref 'Olympic Marina' | sed 's/:/%3A/')
 cleanup() {
   yacht.sh delete "$a" > /dev/null || true
   yacht.sh delete "$b" > /dev/null || true
+  yacht.sh delete "$c" > /dev/null || true
 }
 
 step "Open results" "Search yachts for three nights in June 2027; the yacht with images and the one without both show as tiles with name, total price and yacht link, the first with its own photo and the second with the placeholder."
@@ -80,12 +83,17 @@ pw.sh run-code "async page => {
   if (href !== '/yachts/$id_a?from=$from&to=$to&guests=4&departure=$olympic_q') throw new Error('tile A href ' + href);
 }" > /dev/null
 
-step "No dates" "Search yachts without dates; both yachts show a from price with its basis, and the two-season stub yacht lists both its marinas and links without a departure."
+step "No dates" "Search yachts without dates; both yachts show a from price with its basis, a third yacht that takes only 3-night stays shows its weekly equivalent and its 3-night stay with that stay's total, and the two-season stub yacht lists both its marinas and links without a departure."
+id_c=$(yacht.sh create "$c" | jq -er .yachtId)
+db.sh "update skp_availability set min_days = 3, max_days = 3 where product_fk = $id_c" > /dev/null
 undated=$(api.sh GET "/api/search/yachts?size=100&locale=en")
 echo "$undated" > "$EVIDENCE/yacht-search-undated.json"
 basis_a=$(jq -er --argjson id "$id_a" '.content[] | select(.id == $id) | .priceBasis' <<< "$undated")
 from_a=$(jq -er --argjson id "$id_a" '.content[] | select(.id == $id) | .offer.total' <<< "$undated")
 drift=$(yacht.sh id 'Stub Drift')
+jq -e --argjson id "$id_c" '.content[] | select(.id == $id) | .priceBasis == "FROM_PER_WEEK_EQUIVALENT" and .stay.nights == 3' <<< "$undated" > /dev/null
+week_c=$(jq -er --argjson id "$id_c" '.content[] | select(.id == $id) | .offer.total' <<< "$undated")
+stay_c=$(jq -er --argjson id "$id_c" '.content[] | select(.id == $id) | .stay.offer.total' <<< "$undated")
 case $basis_a in FROM_PER_WEEK) basis_text='per week' ;; FROM_PER_DAY) basis_text='per day' ;; *) echo "undated basis is $basis_a" >&2; exit 1 ;; esac
 pw.sh run-code "async page => {
   await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
@@ -96,6 +104,11 @@ pw.sh run-code "async page => {
   const textA = await linkA.innerText();
   for (const part of ['from', await money($from_a), '$basis_text']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
   await page.getByRole('link', { name: '$b', exact: false }).waitFor();
+  const linkC = page.getByRole('link', { name: '$c', exact: false });
+  await linkC.waitFor();
+  const textC = await linkC.innerText();
+  for (const part of ['from', await money($week_c), 'per week, as a weekly equivalent', 'Shortest stay: 3 nights for ' + await money($stay_c)]) if (!textC.includes(part)) throw new Error('tile C lacks ' + part + ': ' + textC);
+  await linkC.screenshot({ path: '$EVIDENCE/yacht-weekly-equivalent-tile.png' });
   const drift = page.locator('a[href^=\"/yachts/$drift?\"]');
   await drift.waitFor();
   if (!(await drift.innerText()).includes('Alimos Marina, Kos Marina')) throw new Error('Stub Drift tile: ' + await drift.innerText());
