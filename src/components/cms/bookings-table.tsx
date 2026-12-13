@@ -23,11 +23,17 @@ const SETTLED: Api.SupplierProgress[] = ['CONFIRMED', 'RELEASED'];
 const awaitsAcknowledgement = (booking: AdminBookingDef) =>
   booking.supplierProgress === 'CANCELLATION_REQUESTED' && !booking.supplierCancellationAcknowledgedAt;
 
+const waitsForStaff = (booking: AdminBookingDef) => {
+  if (!booking.supplierProgress) return false;
+  if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return awaitsAcknowledgement(booking);
+  return NEEDS_STAFF.includes(booking.supplierProgress);
+};
+
 const SupplierProgress = ({ booking }: { booking: AdminBookingDef }) => {
   const { t, formatDate } = useI18n();
   const { supplierProgress, supplier, supplierTask, supplierDeadline, supplierCheckedAt } = booking;
   if (!supplierProgress) return null;
-  const tone = NEEDS_STAFF.includes(supplierProgress) ? 'text-danger' : 'text-muted';
+  const tone = waitsForStaff(booking) ? 'text-danger' : 'text-muted';
   const when = (date: string) => formatDate(new Date(date), 'd MMM yyyy HH:mm');
   return (
     <span className="flex max-w-64 flex-col gap-0.5 text-sm whitespace-normal">
@@ -47,11 +53,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
-  const needsStaff = (booking: AdminBookingDef) => {
-    if (isOver(booking) || !booking.supplierProgress) return false;
-    if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return awaitsAcknowledgement(booking);
-    return NEEDS_STAFF.includes(booking.supplierProgress);
-  };
+  const needsStaff = (booking: AdminBookingDef) => !isOver(booking) && waitsForStaff(booking);
   const canCheckSupplier = (booking: AdminBookingDef) => !!booking.supplierProgress && !SETTLED.includes(booking.supplierProgress);
   const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsStaff(booking)) : bookings;
 

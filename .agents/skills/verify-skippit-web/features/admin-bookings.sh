@@ -19,7 +19,7 @@
 # expects: the pending list also lists bookings whose supplier progress needs staff (bookings-table.tsx: BookingsTable) -> Supplier progress
 # expects: Check with supplier asks for confirmation, cancelling sends nothing, and confirming checks the booking with the supplier and shows the new progress (bookings-table.tsx: canCheckSupplier; use-admin-bookings.ts: onCheckSupplier) -> Check with supplier
 # expects: a booking the supplier shows as booked or released offers no check (bookings-table.tsx: canCheckSupplier) -> Check with supplier, Operator canceled
-# expects: a canceled booking the operator must cancel at the supplier offers Operator canceled, which asks for confirmation and records the acknowledgement (bookings-table.tsx: awaitsAcknowledgement; use-admin-bookings.ts: onAcknowledgeCancellation) -> Operator canceled
+# expects: a canceled booking the operator must cancel at the supplier offers Operator canceled, which asks for confirmation and records the acknowledgement, after which the status is no longer marked for staff (bookings-table.tsx: awaitsAcknowledgement, waitsForStaff; use-admin-bookings.ts: onAcknowledgeCancellation) -> Operator canceled
 # shares: nausys: the Nausys stub's reservations and the days of Stub Gale; the platform high season dates, set when missing
 
 prefix=verify-adm-book-$((EPOCHSECONDS % 100000))
@@ -252,7 +252,7 @@ on_page "
 " > /dev/null
 test "$(db.sh "select supplier_status from skp_booking where id = $supplied")" = CONFIRMED
 
-step "Operator canceled" "The customer cancels the confirmed booking; the row shows Operator must cancel at the supplier with Operator canceled. Choose it and Confirm; the button goes. Once the supplier shows the reservation released, Check with supplier shows Released at the supplier."
+step "Operator canceled" "The customer cancels the confirmed booking; the row shows Operator must cancel at the supplier with Operator canceled. The status shows as waiting for staff. Choose it and Confirm; the button goes and the status no longer shows as waiting. Once the supplier shows the reservation released, Check with supplier shows Released at the supplier."
 api.sh --as "$customer" PUT "/api/bookings/$supplied/cancel" > /dev/null
 requested() { test "$(db.sh "select supplier_status from skp_booking where id = $supplied")" = CANCELLATION_REQUESTED; }
 wait_for 20 requested
@@ -260,12 +260,15 @@ on_page "
   await page.reload();
   await search(page, '$prefix');
   const row = rowById(page, $supplied);
-  await row.getByText(/^Operator must cancel at the supplier/).waitFor();
+  const label = row.getByText(/^Operator must cancel at the supplier/);
+  await label.waitFor();
+  if (!/text-danger/.test(await label.getAttribute('class'))) throw new Error('an unacknowledged cancellation is not marked for staff');
   await page.getByRole('button', { name: 'All', exact: true }).click();
   await press($supplied, 'Operator canceled');
   await confirmation('Has the operator canceled the supplier booking of #$supplied? Its dates stay blocked until the supplier shows it released.');
   await confirmDialog(page, 'Confirm');
   await row.getByRole('button', { name: 'Operator canceled', exact: true }).waitFor({ state: 'detached' });
+  if (/text-danger/.test(await label.getAttribute('class'))) throw new Error('an acknowledged cancellation is still marked for staff');
 " > /dev/null
 api.sh --as "$admin" GET /api/admin/bookings | jq -e --argjson id "$supplied" '.[] | select(.id == $id) | (.supplierCancellationAcknowledgedAt | type) == "string"' > /dev/null
 nausys-stub.sh post "lapse/$(jq -r .supplier.reference "$EVIDENCE/supplier-row.json")" > /dev/null

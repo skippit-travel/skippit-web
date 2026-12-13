@@ -76,8 +76,8 @@ const Review = ({ review, parents, onDecide }: ReviewProps) => {
               <input aria-label={t('admin.field.name')} value={name} onChange={event => setName(event.target.value)} className={controlClass} />
               <button
                 type="button"
-                disabled={!parent}
-                onClick={() => onDecide(review.id, { action: 'CREATE', parent, name })}
+                disabled={!parent || !name.trim()}
+                onClick={() => onDecide(review.id, { action: 'CREATE', parent, name: name.trim() })}
                 className={primaryButtonClass}
               >
                 {t('admin.placeReviews.createSubmit')}

@@ -3,9 +3,12 @@ import api from 'actions/api';
 import { paths } from 'actions/paths';
 import { trackLoading } from 'components/general/loading/loading-store';
 import { useNotification } from 'components/general/notification';
+import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
+import useI18n from 'i18n/use-i18n';
 import type * as Api from 'utils/shapes/api-types';
 
 export default function useConnectionHealth(connection: Api.AdminConnectionResponse) {
+  const { t } = useI18n();
   const { notifyError } = useNotification();
   const { id } = connection;
   const { data: health, mutate } = useSWR<Api.ConnectionHealthResponse>(paths.adminConnectionHealth(id));
@@ -32,6 +35,9 @@ export default function useConnectionHealth(connection: Api.AdminConnectionRespo
     readOccupancy: run(() => api.post(paths.adminConnectionOccupancy(id))),
     reprocess: run(() => api.post(paths.adminConnectionReprocess(id))),
     retryScope: (scopeId: number) => run(() => api.post(paths.adminConnectionScopeRetry(id, scopeId)))(),
-    acceptLoss: (scopeId: number) => run(() => api.post(paths.adminConnectionScopeAcceptLoss(id, scopeId)))(),
+    acceptLoss: (scopeId: number) => showConfirmationModal({ message: t('admin.connections.acceptLoss.confirm') }).then(
+      run(() => api.post(paths.adminConnectionScopeAcceptLoss(id, scopeId))),
+      () => undefined
+    ),
   };
 }

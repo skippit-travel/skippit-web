@@ -1,6 +1,6 @@
 # A traveller books an imported Nausys charter yacht: the checkout shows the price breakdown and the times, a changed price or terms is shown before the traveller books again, and the booking waits for payment.
-# touches: src/components/public/book/book-request.tsx src/components/public/book/offer-breakdown.tsx src/pages/book/yachts/[id].tsx src/hooks/book/use-book-params.ts
-# covers: /book/yachts/[id]
+# touches: src/components/public/book/book-request.tsx src/components/public/book/offer-breakdown.tsx src/pages/book/success.tsx src/pages/book/yachts/[id].tsx src/hooks/book/use-book-params.ts
+# covers: /book/yachts/[id], /book/success
 # shares: nausys: the Nausys stub's price and discount, and the days of Stub Breeze
 # expects: the checkout of a supplier yacht lists the trip price, the pay-now extras, the Skippit fees, the VAT and the total, then what is included (offer-breakdown.tsx: OfferBreakdown) -> Open charter checkout
 # expects: the checkout shows the check-in and check-out day with the time of the yacht's base (book-request.tsx: BookRequest, formatDay) -> Open charter checkout
@@ -9,6 +9,7 @@
 # expects: when the server answers 409 and the total is the same, the page says the terms of the trip were updated (book-request.tsx: onFailed) -> Updated terms
 # expects: when the server answers 409 because the price changed, the page shows the old and the new total, fetches a fresh quote and stores no booking (book-request.tsx: onFailed) -> Changed price
 # expects: booking again on the new price stores a pending booking with the new boat price and opens the payment page (book-request.tsx: onBook) -> Book again
+# expects: the success page of an approved charter the company is still confirming says the payment is received and the company is confirming, and one the company could not confirm says it is not confirmed (success.tsx: PaymentSuccessPage) -> Success states
 
 prefix=verify-tcc-$((EPOCHSECONDS % 100000))
 client=$prefix@example.com
@@ -106,3 +107,18 @@ pw.sh run-code "async page => {
 }" | tee "$EVIDENCE/booking-url.txt" > /dev/null
 booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/booking-url.txt")
 api.sh --as "$client" GET "/api/bookings/$booking" | tee "$EVIDENCE/booking.json" | jq -e --argjson y "$breeze" '.productType == "YACHT" and .product.id == $y and .from == "2027-06-05" and .guests == 4 and .bookStatus == "APPROVAL_PENDING" and .breakdown.boatPrice == 150000' > /dev/null
+
+step "Success states" "With the booking approved and the charter company still confirming it (set in the database), its success page says Payment received and that the company is confirming the yacht. Once the company could not confirm it and the booking is canceled, the page says Booking not confirmed."
+db.sh "update skp_booking set book_status = 'APPROVED', supplier_status = 'HOLDING' where id = $booking" > /dev/null
+pw.sh run-code "async page => {
+  await page.goto('$WEB/book/success?bookingId=$booking');
+  await page.getByRole('heading', { level: 1, name: 'Payment received', exact: true }).waitFor();
+  await page.getByText('The charter company is confirming the yacht.', { exact: false }).waitFor();
+}" > /dev/null
+db.sh "update skp_booking set book_status = 'CANCELED', supplier_status = 'FAILED' where id = $booking" > /dev/null
+pw.sh run-code "async page => {
+  await page.reload();
+  await page.getByRole('heading', { level: 1, name: 'Booking not confirmed', exact: true }).waitFor();
+  await page.getByText('The charter company could not confirm this yacht', { exact: false }).waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/not-confirmed.png" > /dev/null

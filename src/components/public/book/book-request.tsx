@@ -47,7 +47,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const { from, to, guests } = router.query;
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
-  const [changedFrom, setChangedFrom] = useState<number>();
+  const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
   const isBookEnabled = getBookEnabled(!!overview?.offer, meInfo?.isOwner);
@@ -63,7 +63,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
 
   const onFailed = (failure: string) => (error: unknown) => {
     if (onQuoteChanged && isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT) {
-      setChangedFrom(overview?.offer?.total);
+      setChangedFrom({ total: overview?.offer?.total, quote: overview?.quote?.id });
       onQuoteChanged();
       notifyError('BookRequest.quoteChanged');
       return;
@@ -150,11 +150,11 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
                 <span className="block text-muted">{t(`${explanation}.explanation.charge`)}</span>
               </p>
             </div>
-            {changedFrom !== undefined && overview?.offer && (
+            {changedFrom && overview?.offer && overview.quote?.id !== changedFrom.quote && (
               <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
-                {changedFrom === overview.offer.total
+                {changedFrom.total === undefined || changedFrom.total === overview.offer.total
                   ? t('BookRequest.termsChanged')
-                  : t('BookRequest.priceChanged', { before: formatCurrency(changedFrom), after: formatCurrency(overview.offer.total) })}
+                  : t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) })}
               </p>
             )}
             <button

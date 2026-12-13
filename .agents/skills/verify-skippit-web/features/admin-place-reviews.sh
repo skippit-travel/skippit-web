@@ -4,7 +4,7 @@
 # shares: nausys: the Nausys catalogue copy, its place review of the supplier location Kos and the yacht Stub Bay
 # expects: the page lists each open review with the supplier's name and kind, its source, the reason and detail, the affected yachts, its candidate matches with Link, the Create form and Exclude from sale (place-reviews.tsx: AdminPlaceReviewsPage, Review) -> Open reviews
 # expects: the dashboard's open place reviews fact and the aside link open the page (connection-health.tsx: ConnectionHealth; aside-cms.tsx: AsideCms) -> Open reviews
-# expects: Create stays disabled until a parent is chosen, and the name starts as the supplier's name (place-reviews.tsx: Review) -> Open reviews
+# expects: Create stays disabled until a parent is chosen and while the name is blank, and the name starts as the supplier's name (place-reviews.tsx: Review) -> Open reviews, Create the place
 # expects: Exclude from sale closes the review and keeps its yachts off sale (place-reviews.tsx: Review; use-place-reviews.ts: decide) -> Exclude from sale
 # expects: a decision the backend refuses shows the server's message as an error toast and keeps the review open (use-place-reviews.ts: decide) -> Refused decision
 # expects: creating a place applies the stored copy without a new download, closes the review and puts the affected yacht on sale (place-reviews.tsx: Review; use-place-reviews.ts: decide) -> Create the place
@@ -122,11 +122,13 @@ pw.sh run-code "async page => {
 pw.sh screenshot --filename="$EVIDENCE/refused-decision.png" > /dev/null
 open_count 1
 
-step "Create the place" "Create the departure point under Kos with a name of the recipe's own; the review leaves the Open filter without a new catalogue download, shows under All as resolved with no buttons, and Stub Bay is searchable at Kos and at the new marina."
+step "Create the place" "Create the departure point under Kos with a name of the recipe's own (Create stays disabled while the name is blank); the review leaves the Open filter without a new catalogue download, shows under All as resolved with no buttons, and Stub Bay is searchable at Kos and at the new marina."
 calls=$(catalogue_calls)
 pw.sh run-code "async page => {
   const review = page.locator('section').filter({ has: page.getByRole('heading', { name: 'Kos (location)', exact: true }) });
   await review.getByRole('combobox', { name: 'Parent' }).selectOption('$kos');
+  await review.getByRole('textbox', { name: 'Name' }).fill('   ');
+  if (!await review.getByRole('button', { name: 'Create', exact: true }).isDisabled()) throw new Error('Create is enabled without a name');
   await review.getByRole('textbox', { name: 'Name' }).fill('$name');
   const answered = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().includes('/api/admin/place-reviews/'));
   await review.getByRole('button', { name: 'Create', exact: true }).click();

@@ -14,7 +14,7 @@ port=$(sed -n 's/^NAUSYS_STUB_PORT=//p' "$file")
 [[ -n $port ]] || { echo "nausys-stub.sh: $file has no NAUSYS_STUB_PORT" >&2; exit 1; }
 case $command in
   port) echo "$port" ;;
-  post) curl -fsS --max-time 20 -X POST "http://localhost:$port/stub/${2:?$usage}" --data "${3:-}" ;;
-  get) curl -fsS --max-time 20 "http://localhost:$port/${2:?$usage}" ;;
+  post) curl -fsS --max-time 20 -X POST "http://127.0.0.1:$port/stub/${2:?$usage}" --data "${3:-}" ;;
+  get) curl -fsS --max-time 20 "http://127.0.0.1:$port/${2:?$usage}" ;;
   *) echo "$usage" >&2; exit 2 ;;
 esac

@@ -14,8 +14,8 @@ type Row = { label: string; amount?: number };
 
 const Rows = ({ rows }: { rows: Row[] }) => {
   const { formatCurrency } = useI18n();
-  return rows.map(row => (
-    <div key={row.label} className="flex justify-between gap-4 py-1">
+  return rows.map((row, index) => (
+    <div key={`${index}-${row.label}`} className="flex justify-between gap-4 py-1">
       <dt>{row.label}</dt>
       <dd className="m-0">{row.amount === undefined ? '' : formatCurrency(row.amount)}</dd>
     </div>

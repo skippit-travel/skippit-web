@@ -11,7 +11,7 @@
 # expects: Read availability posts an occupancy read and the card shows the run (use-connection-health.ts: useConnectionHealth) -> Read availability
 # expects: Reprocess stored copy posts a reprocess and the new runs are marked REPROCESS (use-connection-health.ts: useConnectionHealth) -> Reprocess
 # expects: a failed download shows its failure in the Downloads table with Retry and Accept loss, and the warning above (connection-health.tsx: ConnectionHealth) -> Failed scope
-# expects: Accept loss on a failed download marks its loss as accepted (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Accept loss
+# expects: Accept loss on a failed download asks first, then marks its loss as accepted (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Accept loss
 # expects: Retry downloads the scope again and clears its failure once the supplier answers (connection-health.tsx: ConnectionHealth; use-connection-health.ts: useConnectionHealth) -> Retry scope
 # expects: an action the backend fails shows The action failed. Please try again. (use-connection-health.ts: run) -> Failed action
 # expects: an outcome button lists the supplier records of that outcome with their detail and Supplier data, and pressing it again hides them (connection-health.tsx: Records, ConnectionHealth) -> Outcome records
@@ -167,12 +167,15 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/failed-scope.png" > /dev/null
 
-step "Accept loss" "Choose Accept loss on the failed scope; the backend marks its loss accepted and the row says so, without the button."
+step "Accept loss" "Choose Accept loss on the failed scope and confirm the question; the backend marks its loss accepted and the row says so, without the button."
 pw.sh run-code "async page => {
   const card = $card;
   const row = card.getByRole('row').filter({ has: page.getByRole('cell', { name: 'FLEET 1001', exact: true }) });
   const answered = page.waitForResponse(r => r.request().method() === 'POST' && r.url().includes('/accept-loss'));
   await row.getByRole('button', { name: 'Accept loss', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText('Let the next download of this part replace the stored copy', { exact: false }).waitFor();
+  await dialog.getByRole('button', { name: 'Confirm', exact: true }).click();
   const response = await answered;
   if (!response.ok()) throw new Error('accept loss answered ' + response.status());
   await row.getByText('Loss accepted for the next download', { exact: true }).waitFor();
