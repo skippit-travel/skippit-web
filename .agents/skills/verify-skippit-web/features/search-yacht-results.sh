@@ -12,7 +12,7 @@
 # expects: without dates a yacht priced ahead is a tile with a from price and the basis the search names (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> No dates
 # expects: a yacht with two departures lists both on its tile and its link names no departure (yachts.tsx: SearchYachtsPage) -> No dates
 # expects: guests and boat types of the URL are sent to the yacht search, and only yachts that take that many guests show (search-hooks.ts: parseSearchFilters; use-search-results.ts: useSearchResults) -> Guests and boat type
-# expects: guests that are not a positive whole number and prices that are not numbers are left out of the yacht search (search-hooks.ts: parseSearchFilters; search-helpers.ts: toCents) -> Guests and boat type
+# expects: guests that are not a positive whole number, prices that are not numbers and boat types that are not ids are left out of the yacht search and the yacht links (search-hooks.ts: parseSearchFilters; search-helpers.ts: toCents; yachts.tsx: SearchYachtsPage) -> Guests and boat type
 # expects: with no free yacht the page shows the no-result message and no tile (yachts.tsx: SearchYachtsPage) -> Empty state
 
 a=verify-search-yacht-results-a
@@ -102,7 +102,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-no-dates.png" > /dev/null
 
-step "Guests and boat type" "Search the dates with 8 guests and the Sailing yacht type; the request carries both and yacht A shows. With 9 guests yacht A is gone. With -3 guests and a price of abc, neither is sent and yacht A shows."
+step "Guests and boat type" "Search the dates with 8 guests and the Sailing yacht type; the request carries both and yacht A shows. With 9 guests yacht A is gone. With -3 guests, a price of abc and a boat type of abc, none is sent, yacht A shows, and its link does not carry the -3 guests."
 category=$(api.sh GET '/api/commons/yacht-categories?locale=en' | jq -er '.[] | select(.name == "Sailing yacht") | .id')
 pw.sh run-code "async page => {
   await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
@@ -116,10 +116,11 @@ pw.sh run-code "async page => {
   await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));
   if (await page.getByRole('link', { name: '$a', exact: false }).count()) throw new Error('an 8-guest yacht shows for 9 guests');
   const sanitized = page.waitForRequest(r => r.url().includes('/api/search/yachts'));
-  await page.goto('$WEB/search/yachts?from=$from&to=$to&guests=-3&priceFrom=abc');
+  await page.goto('$WEB/search/yachts?from=$from&to=$to&guests=-3&priceFrom=abc&categories=abc');
   const bad = (await sanitized).url();
-  if (bad.includes('guests=') || bad.includes('priceFrom=')) throw new Error('bad guests or price reach the search: ' + bad);
-  await page.getByRole('link', { name: '$a', exact: false }).waitFor();
+  if (bad.includes('guests=') || bad.includes('priceFrom=') || bad.includes('categories=')) throw new Error('bad guests, price or boat type reach the search: ' + bad);
+  const href = await page.getByRole('link', { name: '$a', exact: false }).first().getAttribute('href');
+  if (href.includes('guests=-3')) throw new Error('bad guests reach the yacht link: ' + href);
 }" > /dev/null
 
 step "Empty state" "Search yachts for dates outside every price window; the page shows the no-result message and no tile."

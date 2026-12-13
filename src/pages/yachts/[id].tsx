@@ -7,6 +7,7 @@ import { useRouter } from 'next/router';
 import { paths } from 'actions/paths';
 import { serverRender } from 'actions/server-render';
 import useBookParams from 'hooks/book/use-book-params';
+import { asCount } from 'hooks/search-hooks';
 import { YachtDef } from 'utils/shapes/product/yacht-shape';
 import Yacht from 'components/public/product/yacht/yacht';
 import { isMissing } from 'utils/vars/commons/http';
@@ -17,10 +18,10 @@ import transformOffer from 'utils/transform/booking/transform-offer';
 import NotFoundComponent from 'components/general/not-found-component';
 import type * as Api from 'utils/shapes/api-types';
 
-const detailsQuery = (locale: string, from?: unknown, to?: unknown, guests?: unknown) => ({
+const detailsQuery = (locale: string, from?: unknown, to?: unknown, guests?: string | string[]) => ({
   locale,
-  ...(typeof from === 'string' && typeof to === 'string' && from && to ? { from, to } : {}),
-  ...(typeof guests === 'string' && guests ? { guests } : {}),
+  ...(typeof from === 'string' && typeof to === 'string' && from && from < to ? { from, to } : {}),
+  ...(asCount(guests) ? { guests } : {}),
 });
 
 const BoatPage = () => {

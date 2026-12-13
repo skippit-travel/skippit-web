@@ -11,6 +11,7 @@
 # expects: the extra services and extra options sections are hidden when the yacht has none (yacht.tsx: Yacht) -> Open yacht page
 # expects: more than four photos show as a mosaic of five tiles with a Show all button counting every photo (gallery.tsx: Gallery) -> Open yacht page
 # expects: a yacht with four photos shows three tiles and a Show all button counting four (gallery.tsx: Gallery) -> Open four-photo yacht
+# expects: a return before the arrival or guests that are not a positive whole number are left out of the details request, so the page still shows ([id].tsx: detailsQuery) -> Open four-photo yacht
 # expects: a yacht with one photo shows one tile and no Show all button (gallery.tsx: Gallery) -> Open one-photo yacht
 # expects: Show all opens the lightbox on the first photo, a tile opens it on that photo, next and previous wrap around the full list, and closing hides it (gallery.tsx: Gallery) -> Browse photos
 # expects: on a phone only the first tile shows next to the Show all button (gallery.tsx: Gallery) -> Open yacht on a phone
@@ -100,10 +101,13 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Open photo 3' }).waitFor();
 }" > /dev/null
 
-step "Open four-photo yacht" "Open the yacht with four photos; three tiles show, with Show all 4 photos."
+step "Open four-photo yacht" "Open the yacht with four photos and, in the address, a return before the arrival and guests of abc; the page still shows, with three tiles and Show all 4 photos."
 pw.sh run-code "async page => {
-  await page.goto('$WEB/yachts/$four_id');
+  const details = page.waitForRequest(r => r.url().includes('/api/product/yachts/$four_id?'));
+  await page.goto('$WEB/yachts/$four_id?from=2027-06-13&to=2027-06-10&guests=abc');
   await page.getByRole('heading', { level: 1, name: '$base-four' }).waitFor();
+  const asked = (await details).url();
+  if (asked.includes('from=') || asked.includes('guests=')) throw new Error('bad dates or guests reach the details: ' + asked);
   await page.getByRole('button', { name: 'Show all 4 photos' }).waitFor();
   const tiles = await page.getByRole('button', { name: /^Open photo/ }).count();
   if (tiles !== 3) throw new Error('expected three photo tiles, found ' + tiles);
