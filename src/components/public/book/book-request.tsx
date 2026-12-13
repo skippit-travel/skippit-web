@@ -47,7 +47,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const { from, to, guests } = router.query;
   const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
-  const [skipper, setSkipper] = useState<SkipperTeaserDef>();
+  const [chosenSkipper, setSkipper] = useState<SkipperTeaserDef>();
   const offersSkippers = productType === Product.YACHT && !!overview?.offer;
   const skippers = useEligibleSkippers(
     offersSkippers && id ? String(id) : undefined,
@@ -56,6 +56,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
     to ? String(to) : undefined,
     guests ? String(guests) : undefined
   );
+  const skipper = chosenSkipper && skippers.items?.some(item => item.id === chosenSkipper.id) ? chosenSkipper : undefined;
   const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
@@ -99,10 +100,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
         );
       },
       error => {
-        if (isAxiosError(error) && error.response && error.response.status < 500 && error.response.status !== HttpResponseCode.CONFLICT) {
-          setSkipper(undefined);
-          skippers.mutate();
-        }
+        if (isAxiosError(error) && error.response && error.response.status < 500 && error.response.status !== HttpResponseCode.CONFLICT) skippers.mutate();
         onFailed('BookRequest.failed')(error);
       }
     );

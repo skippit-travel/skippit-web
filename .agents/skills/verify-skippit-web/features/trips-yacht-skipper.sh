@@ -8,6 +8,7 @@
 # expects: a marina without a free skipper says so, and skippers who depart from another marina are not offered (skipper-picker.tsx: SkipperPicker) -> No skipper
 # expects: a trip the server refuses shows an error, the page stays, nothing is booked, and the skipper choice goes back to No skipper with the list fetched again without the refused skipper (book-request.tsx: onBookTrip) -> Refused
 # expects: a trip request with no answer keeps the chosen skipper, so trying again cannot book the yacht alone (book-request.tsx: onBookTrip) -> Refused
+# expects: a refusal while the chosen skipper is still free keeps that skipper chosen (book-request.tsx: BookRequest) -> Refused
 # expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
@@ -103,7 +104,7 @@ pw.sh run-code "async page => {
   if (await page.getByRole('radio').count()) throw new Error('a yacht at Kos Marina offers Olympic Marina skippers');
 }" > /dev/null
 
-step "Refused" "A trip request with no answer (a 502) shows the error and keeps the chosen skipper. Then, while the page is open, the skipper's days are taken. Requesting the trip shows an error, the page stays, nothing is booked, and the choice is back on No skipper with a list that no longer offers that skipper."
+step "Refused" "A trip request with no answer (a 502), or a refusal while the skipper is still free (a 400), shows the error and keeps the chosen skipper. Then, while the page is open, the skipper's days are taken. Requesting the trip shows an error, the page stays, nothing is booked, and the choice is back on No skipper with a list that no longer offers that skipper."
 pw.sh run-code "async page => {
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
   $pick
@@ -112,6 +113,11 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.getByText('We could not send your booking request. Please try again.').waitFor();
   if (!(await page.getByRole('radio', { name: /$skipper v\\./ }).isChecked())) throw new Error('the skipper is dropped after a request with no answer');
+  await page.route('**/api/bookings/trips', route => route.fulfill({ status: 400, body: '' }), { times: 1 });
+  const reloaded = page.waitForResponse(response => response.url().includes('/skippers?') && response.url().includes('page=0'));
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await reloaded;
+  await page.getByRole('radio', { name: /$skipper v\\./, checked: true }).waitFor({ timeout: 5000 });
 }" > /dev/null
 db.sh "delete from skp_availability_date where availability_fk = (select id from skp_availability where product_fk = $sid)" > /dev/null
 pw.sh run-code "async page => {
