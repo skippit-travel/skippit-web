@@ -56,6 +56,14 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const explanation = skipper ? 'BookTrip' : texts;
   const productPath = productType === Product.SKIPPER ? ROUTES.PROFILES : ROUTES.YACHTS;
   const formatDay = (date?: string, time?: string) => (date ? formatStayDay(formatDate, date, time) : undefined);
+  const changeNoticeText = () => {
+    if (changedFrom?.trip !== trip || !overview?.offer || overview.quote?.id === changedFrom.quote) return undefined;
+    if (changedFrom.total !== undefined && changedFrom.total !== overview.offer.total) {
+      return t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) });
+    }
+    return changedFrom.terms ? t('BookRequest.termsChanged') : undefined;
+  };
+  const changeNotice = changeNoticeText();
 
   const messageTitle = () => {
     if (skipper) return 'BookRequest.message.title.trip';
@@ -151,16 +159,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
                 <span className="block text-muted">{t(`${explanation}.explanation.charge`)}</span>
               </p>
             </div>
-            {changedFrom?.trip === trip && overview?.offer && overview.quote?.id !== changedFrom.quote && (
-              changedFrom.total !== undefined && changedFrom.total !== overview.offer.total ? (
-                <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
-                  {t('BookRequest.priceChanged', { before: formatCurrency(changedFrom.total), after: formatCurrency(overview.offer.total) })}
-                </p>
-              ) : changedFrom.terms && (
-                <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">
-                  {t('BookRequest.termsChanged')}
-                </p>
-              )
+            {changeNotice && (
+              <p role="status" className="m-0 rounded-panel border border-danger/40 bg-danger-tint p-5 text-[15px] text-danger">{changeNotice}</p>
             )}
             <button
               type="button"
