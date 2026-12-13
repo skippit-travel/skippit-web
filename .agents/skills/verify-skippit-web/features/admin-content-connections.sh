@@ -17,7 +17,8 @@
 # expects: an outcome button lists the supplier records of that outcome with their detail and Supplier data, and pressing it again hides them (connection-health.tsx: Records, ConnectionHealth) -> Outcome records
 # expects: Import once shows for a connection that can import (connection-health.tsx: ConnectionHealth) -> Open dashboard
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
-# expects: confirming Delete availabilities removes the availability dates of Nausys yachts (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
+# expects: Delete availabilities shows once on the dashboard, outside the connection cards, while a Nausys connection exists (index.tsx: CmsDashboard) -> Open dashboard
+# expects: confirming Delete availabilities removes the availability dates of Nausys yachts and reloads the connection health (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
 
 admin=verify-admin-content-connections-admin@example.com
@@ -44,7 +45,7 @@ connection=$(api.sh --as "$admin" GET /api/admin/yacht-connections | jq -er 'fir
 nausys-stub.sh post reset > /dev/null
 sync_all
 
-step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 14 admin pages show, and the Nausys card shows its provider, the health facts and warnings of the backend, the open reviews linking to the place reviews, and the buttons Sync now, Import once, Read availability, Reprocess stored copy and Delete availabilities."
+step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 14 admin pages show, and the Nausys card shows its provider, the health facts and warnings of the backend, the open reviews linking to the place reviews, and the buttons Sync now, Import once, Read availability, Reprocess stored copy; Delete availabilities shows once, above the cards."
 signin.sh "$admin" /admin
 health > "$EVIDENCE/health.json"
 pw.sh run-code "async page => {
@@ -53,7 +54,9 @@ pw.sh run-code "async page => {
   await card.waitFor();
   await main.getByRole('heading', { level: 1, name: 'Dashboard', exact: true }).waitFor();
   await card.getByText('NAUSYS · Active', { exact: true }).waitFor();
-  for (const name of ['Sync now', 'Import once', 'Read availability', 'Reprocess stored copy', 'Delete availabilities']) await card.getByRole('button', { name, exact: true }).waitFor();
+  for (const name of ['Sync now', 'Import once', 'Read availability', 'Reprocess stored copy']) await card.getByRole('button', { name, exact: true }).waitFor();
+  if (await main.getByRole('button', { name: 'Delete availabilities', exact: true }).count() !== 1) throw new Error('Delete availabilities is not shown once');
+  if (await card.getByRole('button', { name: 'Delete availabilities', exact: true }).count() !== 0) throw new Error('Delete availabilities sits inside the card');
   const health = $(cat "$EVIDENCE/health.json");
   const fact = async label => (await card.locator('dt', { hasText: label }).first().locator('xpath=following-sibling::dd').first().textContent()).trim();
   const expected = [['Supplier yachts', health.supplierYachts], ['Listings', health.listings], ['Searchable', health.searchable], ['Waiting for availability', health.staleListings], ['Open place reviews', health.openReviews]];
@@ -246,14 +249,16 @@ pw.sh run-code "async page => {
 }" > /dev/null
 has_dates
 
-step "Delete availabilities" "Choose Delete availabilities and Confirm; the Nausys yacht keeps no availability dates; a Sync now brings them back."
+step "Delete availabilities" "Choose Delete availabilities and Confirm; the Nausys yacht keeps no availability dates and the connection health loads again; a Sync now brings them back."
 pw.sh run-code "async page => {
   const answered = page.waitForResponse(r => r.request().method() === 'DELETE' && r.url().endsWith('/api/admin/nausys/availabilities'));
+  const reloaded = answered.then(() => page.waitForResponse(r => r.request().method() === 'GET' && r.url().endsWith('/api/admin/yacht-connections/$connection/health')));
   await page.getByRole('button', { name: 'Delete availabilities' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click();
   const response = await answered;
   if (!response.ok()) throw new Error('DELETE answered ' + response.status());
   await page.getByRole('dialog').waitFor({ state: 'detached' });
+  await reloaded;
 }" > /dev/null
 wait_for 15 no_dates
 pw.sh run-code "async page => {

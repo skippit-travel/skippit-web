@@ -23,18 +23,15 @@ const CmsDashboard = () => {
   return (
     <LayoutCms title={t('admin.nav.dashboard')}>
       <div className="flex flex-col gap-4">
-        {connections.map(connection => (
-          <ConnectionHealth
-            key={connection.id}
-            connection={connection}
-            extraActions={connection.provider === 'NAUSYS' && (
-              <button type="button" onClick={onDeleteAvailabilities} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
-                <Trash2 className="size-4" aria-hidden />
-                {t('admin.dashboard.deleteAvailabilities')}
-              </button>
-            )}
-          />
-        ))}
+        {connections.some(connection => connection.provider === 'NAUSYS') && (
+          <div>
+            <button type="button" onClick={onDeleteAvailabilities} className={`${secondaryButtonClass} text-danger hover:bg-danger-tint`}>
+              <Trash2 className="size-4" aria-hidden />
+              {t('admin.dashboard.deleteAvailabilities')}
+            </button>
+          </div>
+        )}
+        {connections.map(connection => <ConnectionHealth key={connection.id} connection={connection} />)}
       </div>
     </LayoutCms>
   );

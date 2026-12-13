@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import useSWR from 'swr';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
@@ -13,7 +13,6 @@ import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
   connection: Api.AdminConnectionResponse;
-  extraActions?: ReactNode;
 };
 
 const NO_RECORDS: Api.SupplierRecordResponse[] = [];
@@ -38,7 +37,7 @@ const Records = ({ connectionId, outcome }: { connectionId: number; outcome: str
   );
 };
 
-const ConnectionHealth = ({ connection, extraActions }: Props) => {
+const ConnectionHealth = ({ connection }: Props) => {
   const { t, formatDate } = useI18n();
   const { health, importOnce, sync, readOccupancy, reprocess, retryScope, acceptLoss } = useConnectionHealth(connection);
   const [chosenOutcome, setOutcome] = useState<string>();
@@ -90,7 +89,6 @@ const ConnectionHealth = ({ connection, extraActions }: Props) => {
         )}
         {supplied && <button type="button" onClick={readOccupancy} className={secondaryButtonClass}>{t('admin.connections.occupancy')}</button>}
         {supplied && <button type="button" onClick={reprocess} className={secondaryButtonClass}>{t('admin.connections.reprocess')}</button>}
-        {extraActions}
       </div>
       {health && Object.keys(health.outcomes).length > 0 && (
         <div>
