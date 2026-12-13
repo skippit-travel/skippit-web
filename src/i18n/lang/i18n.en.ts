@@ -391,6 +391,8 @@ export default {
   'admin.bookings.supplierProgress.RELEASED': 'Released at the supplier',
   'admin.bookings.supplierProgress.FAILED': 'Supplier booking failed',
   'admin.connections.provider': '%{provider} · %{status}',
+  'admin.connections.status.ACTIVE': 'Active',
+  'admin.connections.status.DISABLED': 'Disabled',
   'admin.connections.never': 'never',
   'admin.connections.lastAttempt': 'Last download',
   'admin.connections.lastComplete': 'Last complete download',

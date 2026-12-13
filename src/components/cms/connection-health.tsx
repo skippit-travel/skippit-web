@@ -49,7 +49,7 @@ const ConnectionHealth = ({ connection, extraActions }: Props) => {
     <section className="flex flex-col gap-5 rounded-panel border border-line p-6">
       <div>
         <h2 className="m-0 text-lg font-semibold text-ink">{connection.name}</h2>
-        <p className="m-0 mt-1 text-[15px] text-muted">{t('admin.connections.provider', { provider: connection.provider, status: t(connection.status) })}</p>
+        <p className="m-0 mt-1 text-[15px] text-muted">{t('admin.connections.provider', { provider: connection.provider, status: t(`admin.connections.status.${connection.status}`) })}</p>
       </div>
       {health && health.warnings.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-2 rounded-control bg-danger-tint p-4">

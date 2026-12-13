@@ -22,7 +22,6 @@ const NO_COUNTRIES: CountryDef[] = [];
 const NO_PLACES: AdminPlaceDef[] = [];
 const KINDS: Api.PlaceKind[] = ['REGION', 'DESTINATION', 'DEPARTURE_POINT'];
 
-
 const toNumber = (value: unknown) => (value === '' || value === null || value === undefined ? undefined : Number(value));
 
 const AdminPlacesPage = () => {

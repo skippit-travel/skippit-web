@@ -390,6 +390,8 @@ const greek: Record<string, string> = {
   'admin.bookings.supplierProgress.RELEASED': 'Αποδεσμευμένο στον προμηθευτή',
   'admin.bookings.supplierProgress.FAILED': 'Η κράτηση στον προμηθευτή απέτυχε',
   'admin.connections.provider': '%{provider} · %{status}',
+  'admin.connections.status.ACTIVE': 'Ενεργή',
+  'admin.connections.status.DISABLED': 'Απενεργοποιημένη',
   'admin.connections.never': 'ποτέ',
   'admin.connections.lastAttempt': 'Τελευταία λήψη',
   'admin.connections.lastComplete': 'Τελευταία πλήρης λήψη',
