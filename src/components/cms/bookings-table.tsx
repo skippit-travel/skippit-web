@@ -14,34 +14,32 @@ type Props = {
   bookings: AdminBookingDef[];
   onApprove: (id: number) => void;
   onReject: (id: number) => void;
-  onBookAtNausys: (id: number) => void;
+  onBookWithSupplier: (id: number) => void;
 };
 
-const OPTION = 'OPTION';
-const RESERVATION = 'RESERVATION';
+const isStranded = ({ bookStatus, supplier }: Pick<AdminBookingDef, 'bookStatus' | 'supplier'>) =>
+  supplier?.status === 'CONFIRMED' && bookStatus !== BookingStatus.APPROVED;
 
-const isStranded = ({ bookStatus, nausysReservation }: Pick<AdminBookingDef, 'bookStatus' | 'nausysReservation'>) =>
-  nausysReservation?.status === RESERVATION && bookStatus !== BookingStatus.APPROVED;
-
-const NausysStatus = ({ booking: { bookStatus, nausysReservation } }: { booking: AdminBookingDef }) => {
+const SupplierStatus = ({ booking: { bookStatus, supplier } }: { booking: AdminBookingDef }) => {
   const { t } = useI18n();
-  const { id, status, optionTill } = nausysReservation ?? {};
-  if (isStranded({ bookStatus, nausysReservation })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.nausys.stranded', { id })}</span>;
-  if (status === RESERVATION) return <span className="text-sm text-muted">{t('admin.bookings.nausys.reservation', { id })}</span>;
-  if (status === OPTION) return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.nausys.option', { id, until: optionTill })}</span>;
-  if (bookStatus === BookingStatus.APPROVED) return <span className="text-sm text-danger">{t('admin.bookings.nausys.none')}</span>;
+  const id = supplier?.reference;
+  if (isStranded({ bookStatus, supplier })) return <span className="max-w-40 text-sm whitespace-normal text-danger">{t('admin.bookings.supplier.stranded', { id })}</span>;
+  if (supplier?.status === 'CONFIRMED') return <span className="text-sm text-muted">{t('admin.bookings.supplier.confirmed', { id })}</span>;
+  if (supplier?.status === 'HELD') return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.supplier.held', { id, until: supplier.heldUntil })}</span>;
+  if (supplier?.status === 'NEEDS_APPROVAL') return <span className="max-w-40 text-sm whitespace-normal text-muted">{t('admin.bookings.supplier.needsApproval', { id })}</span>;
+  if (bookStatus === BookingStatus.APPROVED) return <span className="text-sm text-danger">{t('admin.bookings.supplier.none')}</span>;
   return null;
 };
 
-const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props) => {
+const BookingsTable = ({ bookings, onApprove, onReject, onBookWithSupplier }: Props) => {
   const { t, formatCurrency, formatDate } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
   const isPaid = ({ bookStatus, paymentStatus }: AdminBookingDef) => bookStatus === BookingStatus.APPROVED && paymentStatus === PaymentStatus.PAYMENT_CONFIRMED;
-  const canBookAtNausys = (booking: AdminBookingDef) =>
-    isPaid(booking) && !isOver(booking) && booking.booksAtNausys && !!booking.nausysReservation && booking.nausysReservation.status !== RESERVATION;
-  const needsYachtFixed = (booking: AdminBookingDef) => canBookAtNausys(booking) || (!isOver(booking) && isStranded(booking));
+  const canBookWithSupplier = (booking: AdminBookingDef) =>
+    isPaid(booking) && !isOver(booking) && booking.booksWithSupplier && !!booking.supplier && booking.supplier.status !== 'CONFIRMED';
+  const needsYachtFixed = (booking: AdminBookingDef) => canBookWithSupplier(booking) || (!isOver(booking) && isStranded(booking));
   const rows = pendingOnly ? bookings.filter(booking => awaitsApproval(booking) || needsYachtFixed(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
@@ -58,20 +56,20 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
         </>
       ),
     }),
-    column.accessor(row => [row.productName, row.marina, row.charterCompany?.name].filter(Boolean).join(' '), {
+    column.accessor(row => [row.productName, row.marina, row.operator?.name].filter(Boolean).join(' '), {
       id: 'product',
       header: t('admin.bookings.product'),
-      cell: ({ row: { original: { productName, marina, charterCompany, companionId, companionStatus } } }) => (
+      cell: ({ row: { original: { productName, marina, operator, companionId, companionStatus } } }) => (
         <>
           <span className="block">{[productName, marina].filter(Boolean).join(', ')}</span>
           {companionId && companionStatus && (
             <span className="block text-sm whitespace-normal text-muted">{t('admin.bookings.companion', { id: companionId, status: t(companionStatus) })}</span>
           )}
-          {charterCompany && (
+          {operator && (
             <span className="block text-sm text-muted">
-              <span className="block">{charterCompany.name}</span>
-              {charterCompany.phone && <a href={`tel:${charterCompany.phone}`} className="block">{charterCompany.phone}</a>}
-              {charterCompany.email && <a href={`mailto:${charterCompany.email}`} className="block wrap-anywhere">{charterCompany.email}</a>}
+              <span className="block">{operator.name}</span>
+              {operator.phone && <a href={`tel:${operator.phone}`} className="block">{operator.phone}</a>}
+              {operator.email && <a href={`mailto:${operator.email}`} className="block wrap-anywhere">{operator.email}</a>}
             </span>
           )}
         </>
@@ -100,7 +98,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
           <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
           <span className="text-sm text-muted">{payment(original)}</span>
           <RefundStatus refundAmount={original.refundAmount} refundedAt={original.refundedAt} />
-          {original.nausysReservation && <NausysStatus booking={original} />}
+          {original.supplier && <SupplierStatus booking={original} />}
         </span>
       ),
     }),
@@ -115,8 +113,8 @@ const BookingsTable = ({ bookings, onApprove, onReject, onBookAtNausys }: Props)
               <button type="button" onClick={() => onReject(original.id)} className={smallButtonClass}>{t('admin.bookings.reject')}</button>
             </>
           )}
-          {canBookAtNausys(original) && (
-            <button type="button" onClick={() => onBookAtNausys(original.id)} className={smallButtonClass}>{t('admin.bookings.nausys.book')}</button>
+          {canBookWithSupplier(original) && (
+            <button type="button" onClick={() => onBookWithSupplier(original.id)} className={smallButtonClass}>{t('admin.bookings.supplier.book')}</button>
           )}
         </div>
       ),

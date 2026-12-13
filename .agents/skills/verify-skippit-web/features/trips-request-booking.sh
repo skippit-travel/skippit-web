@@ -17,7 +17,8 @@
 # expects: after the request the traveller goes to the payment page with the booking id (book-request.tsx: onBook) -> Request skipper
 # expects: when the platform skips payment the traveller goes to the request sent page instead (book-request.tsx: onBook) -> Request without payment
 # expects: the yacht request page shows the yacht's trip details with the yacht's home marina as departure, titles the message Message the charter company and prices the offer (yachts/[id].tsx: BookYachtPage; book-request.tsx: BookRequest; offer-breakdown.tsx: OfferBreakdown) -> Open yacht request
-# expects: Request to book stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
+# expects: Request to book sends the overview's price quote, stores a pending yacht booking and goes to the payment page (book-request.tsx: onBook) -> Request yacht
+# expects: when the server answers that the quote expired or changed, the page says so, stays, and fetches a fresh quote that the next Request to book uses (book-request.tsx: onFailed; yachts/[id].tsx: BookYachtPage) -> Request yacht
 # expects: the skipper profile passes the dates, guests and departure on to the request page, and the yacht page passes the dates and guests (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a profile link without guests leaves the guests field empty (use-book-params.ts: useBookParams) -> Continue from profile
 # expects: a skipper request with the departure place of the app's own link is stored with that departure point (book-request.tsx: onBook) -> Request with a departure place
@@ -187,7 +188,18 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-request.png" > /dev/null
 
-step "Request yacht" "Choose Request to book on the yacht page; a pending yacht booking is stored and the payment page opens."
+step "Request yacht" "The page's price quote expires before the traveller chooses Request to book: the page says the price or availability changed, stays, and fetches a new quote. Choosing Request to book again stores a pending yacht booking with the new quote and opens the payment page."
+db.sh "update skp_quote set expires_at = now() - interval '1 minute' where product_fk = $yid" > /dev/null
+pw.sh run-code "async page => {
+  $loaded
+  const refreshed = page.waitForResponse(r => r.url().includes('/api/bookings/overview') && r.ok());
+  await page.getByRole('button', { name: 'Request to book' }).click();
+  await page.getByRole('alert').filter({ hasText: 'The price or availability of this trip changed. Check the updated details and try again.' }).waitFor();
+  await refreshed;
+  if (!page.url().includes('/book/yachts/$yid')) throw new Error('the page left after a stale quote: ' + page.url());
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-quote-changed.png" > /dev/null
+test "$(db.sh "select count(*) from skp_booking where product_fk = $yid")" = 0
 pw.sh run-code "async page => {
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
@@ -196,6 +208,7 @@ pw.sh run-code "async page => {
 }" | tee "$EVIDENCE/yacht-request.txt" > /dev/null
 yacht_booking=$(sed 's/.*bookingId=//; s/".*//' "$EVIDENCE/yacht-request.txt")
 api.sh --as "$client" GET "/api/bookings/$yacht_booking" | jq -e --argjson y "$yid" '.productType == "YACHT" and .product.id == $y and .from == "2027-06-08" and .guests == 3 and .bookStatus == "APPROVAL_PENDING"' > /dev/null
+test "$(db.sh "select q.expires_at > now() from skp_booking b join skp_quote q on q.id = b.quote_fk where b.id = $yacht_booking")" = t
 
 step "Continue from profile" "Open a skipper profile and a yacht page with search dates and choose Request to book; the request page opens with the same dates, guests and departure, and a profile link without guests leaves the guests field empty."
 e=$(date -d "$from + 30 days" +%F)

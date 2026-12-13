@@ -49,7 +49,7 @@ trip_from=$(date -d "$from + 12 days" +%F)
 trip_to=$(date -d "$from + 15 days" +%F)
 trip=$(post_booking "$(jq -nc --argjson p "$sid" --arg f "$trip_from" --arg t "$trip_to" --arg m "$prefix three nights" --arg d "$marina" '{product: $p, from: $f, to: $t, guests: 3, departure: $d, message: $m}')")
 yid=$(yacht.sh create "$yacht_name" | jq -er .yachtId)
-yacht_booking=$(post_booking "$(jq -nc --argjson p "$yid" '{product: $p, from: "2027-06-08", to: "2027-06-11", guests: 4}')")
+yacht_booking=$(post_booking "$(jq -nc --argjson p "$yid" --arg q "$(yacht.sh quote "$client" "$yid" 2027-06-08 2027-06-11 4)" '{product: $p, from: "2027-06-08", to: "2027-06-11", guests: 4, quote: $q}')")
 api.sh --as "$client" GET '/api/user/bookings?size=50' | jq -e '.page.totalElements == 12' > /dev/null
 trip_json=$(api.sh --as "$client" GET "/api/bookings/$trip")
 yacht_json=$(api.sh --as "$client" GET "/api/bookings/$yacht_booking")

@@ -209,7 +209,7 @@ pw.sh run-code "async page => {
 test "$(db.sh "select string_agg(book_status, ' ') from skp_booking where id in ($y, $s)")" = "CANCELED CANCELED"
 
 step "Pay later" "Both sides accept a trip without a card. The skipper's trip page offers Pay now until it is paid, and the yacht's still does."
-trip=$(api.sh --as "$client" POST /api/bookings/trips "{\"yacht\": $yacht, \"skipper\": $sid, \"from\": \"2027-06-12\", \"to\": \"2027-06-14\", \"guests\": 4}")
+trip=$(api.sh --as "$client" POST /api/bookings/trips "{\"yacht\": $yacht, \"skipper\": $sid, \"from\": \"2027-06-12\", \"to\": \"2027-06-14\", \"guests\": 4, \"quote\": \"$(yacht.sh quote "$client" "$yacht" 2027-06-12 2027-06-14 4)\"}")
 y=$(jq -er .yachtBookingId <<< "$trip")
 s=$(jq -er .skipperBookingId <<< "$trip")
 api.sh --as "$admin" PUT "/api/bookings/$y/approve" > /dev/null

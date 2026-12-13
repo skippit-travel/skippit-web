@@ -23,10 +23,10 @@ customer=$prefix@example.com
 lib=$(cat "$VERIFY_SKILL/bin/admin-grid.js")
 
 cleanup() {
-  db.sh "delete from skp_booking where product_fk in (select id from skp_yacht where name = '$prefix')" > /dev/null || true
+  db.sh "delete from skp_booking where product_fk = (select y.id from skp_yacht y join skp_vessel v on v.id = y.vessel_fk where v.name = '$prefix' and y.is_current)" > /dev/null || true
   yacht.sh delete "$prefix" || true
 }
-book() { api.sh --as "$customer" POST /api/bookings "$(jq -nc --argjson p "$yacht" --arg f "$1" --arg t "$2" '{product: $p, from: $f, to: $t, guests: 3}')" | jq -er .bookingId; }
+book() { api.sh --as "$customer" POST /api/bookings "$(jq -nc --argjson p "$yacht" --arg f "$1" --arg t "$2" --arg q "$(yacht.sh quote "$customer" "$yacht" "$1" "$2" 3)" '{product: $p, from: $f, to: $t, guests: 3, quote: $q}')" | jq -er .bookingId; }
 pay() { api.sh --as "$customer" POST "/api/payments/braintree/checkout?bookingId=$1&nonce=verify-fake-nonce" > /dev/null; }
 stored() { db.sh "select book_status, payment_status from skp_booking where id = $1" | tr '\t' ' '; }
 total() { db.sh "select total from skp_booking where id = $1" | LC_ALL=C awk '{ printf "€%.2f", $1 / 100 }'; }
@@ -73,7 +73,7 @@ on_page "
 pw.sh screenshot --filename="$EVIDENCE/pending.png" > /dev/null
 jq -e --arg id "$charged" --arg customer "$customer" --arg yacht "$prefix" --arg total "$(total "$charged")" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
   def lines: split("\n") | map(select(. != ""));
-  .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == $yacht and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
+  .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == ($yacht + ", Olympic Marina") and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
   and .row[4] == $total and (.row[5] | lines) == ["Pending approval", "Card authorised"] and (.row[6] | test("Approve\\s+Reject"))
   and (.noCard | lines) == ["Pending approval", "Pending payment"] and .ids == $ids' "$EVIDENCE/pending.json" > /dev/null
 
