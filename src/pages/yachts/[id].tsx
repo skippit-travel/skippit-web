@@ -41,7 +41,7 @@ const BoatPage = () => {
   const choosingReturn = !!from && !to;
   const availableDates = (choosingReturn ? [from, ...(calendar?.returns ?? [])] : (calendar?.arrivals ?? [])).map(parseDateOnly);
   const trip = data?.trips?.find(item => item.departure.ref === point?.ref);
-  const offer = from && to && data && !isLoading ? transformOffer(trip?.offer) : undefined;
+  const offer = from && to && data && !isLoading && !error ? transformOffer(trip?.offer) : undefined;
 
   const onBook = () => {
     router.push({
