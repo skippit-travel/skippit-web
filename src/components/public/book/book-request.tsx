@@ -30,7 +30,7 @@ import SkipperPicker, { useEligibleSkippers } from 'components/public/book/skipp
 import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type * as Api from 'utils/shapes/api-types';
 
-const isRefused = (error: unknown) => isAxiosError(error) && !!error.response && error.response.status < 500;
+const isRefused = (error: unknown) => isAxiosError(error) && [400, 404, 409].includes(error.response?.status ?? 0);
 
 type Props = {
   productType: Product;
