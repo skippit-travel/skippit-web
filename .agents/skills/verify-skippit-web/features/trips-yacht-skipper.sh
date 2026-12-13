@@ -18,7 +18,7 @@
 # expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
 # expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip, Pay later
 # expects: with a skipper picked the page prices the yacht and the skipper from one server quote for both, and the trip total adds those two (book-request.tsx: BookRequest; transform-booking.ts: transformBookYachtOverview) -> Pick a skipper, Price changes
-# expects: when the skipper's price changes after the page quoted it, Request to book is refused, nothing is booked, and the page shows the old and new trip totals; a quote refreshed in the background with a new yacht price shows them before any request; booking again books at the new price (book-request.tsx: BookRequest, onFailed) -> Price changes
+# expects: when the skipper's price changes after the page quoted it, Request to book is refused, nothing is booked, and the page shows the old and new trip totals and the skipper's new price in their row; a quote refreshed in the background with a new yacht price shows them before any request; booking again books at the new price (book-request.tsx: BookRequest, onFailed; skipper-picker.tsx: SkipperPicker) -> Price changes
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
 
 prefix=verify-ys-$((EPOCHSECONDS % 100000))
@@ -262,7 +262,7 @@ pw.sh run-code "async page => {
   await page.getByRole('link', { name: 'Pay now' }).waitFor();
 }" > /dev/null
 
-step "Price changes" "The traveller picks the skipper for 15-17 June. The skipper raises those days by 20 €: Request to book is refused, nothing is booked, and the page shows the trip total going up by the new price. Requesting again books the trip at it. On 18-20 June the yacht's owner raises its nights while the page is open; when the browser comes back online the page refreshes the quote and shows the new total before they request, and the request books it."
+step "Price changes" "The traveller picks the skipper for 15-17 June. The skipper raises those days by 20 €: Request to book is refused, nothing is booked, and the page shows the trip total going up by the new price, with the skipper's new price in their row. Requesting again books the trip at it. On 18-20 June the yacht's owner raises its nights while the page is open; when the browser comes back online the page refreshes the quote and shows the new total before they request, and the request books it."
 days_of() { db.sh "update skp_availability_date set amount = amount + 2000 where date between '$2' and '$3' and availability_fk = (select id from skp_availability where product_fk = $1)" > /dev/null; }
 trip_total() { echo $(( $(api.sh --as "$client" GET "/api/bookings/overview?product=$yacht&from=$1&to=$2&guests=4&skipper=$sid" | jq -e '.offer.total + .skipperOffer.total') )); }
 before=$(trip_total 2027-06-15 2027-06-17)
@@ -276,6 +276,7 @@ pw.sh run-code "async page => {
 days_of "$sid" 2027-06-15 2027-06-16
 after=$(trip_total 2027-06-15 2027-06-17)
 test "$after" -gt "$before"
+skipper_now=$(api.sh --as "$client" GET "/api/bookings/overview?product=$yacht&from=2027-06-15&to=2027-06-17&guests=4&skipper=$sid" | jq -e '.skipperOffer.total')
 pw.sh run-code "async page => {
   const refused = page.waitForResponse(response => response.url().endsWith('/api/bookings/trips'));
   await page.getByRole('button', { name: 'Request to book' }).click();
@@ -283,6 +284,7 @@ pw.sh run-code "async page => {
   await page.getByRole('status').filter({ hasText: 'The price changed from $(shown "$before") to $(shown "$after").' }).waitFor();
   const total = (await page.locator('p', { hasText: 'Trip total' }).innerText()).replace(/,/g, '');
   if (!total.includes('$(eur "$after")')) throw new Error('the trip total says ' + total);
+  await page.locator('label', { has: page.getByRole('radio', { name: /$skipper v\\./ }) }).filter({ hasText: '$(shown "$skipper_now")' }).waitFor();
 }" > /dev/null
 pw.sh screenshot --full-page --filename="$EVIDENCE/price-changed.png" > /dev/null
 test "$(db.sh "select count(*) $mine and date_from = '2027-06-15'")" = 0
@@ -309,6 +311,9 @@ pw.sh run-code "async page => {
   }
   await notice.waitFor();
   $loaded
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/price-notice.png" > /dev/null
+pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
 }" > /dev/null

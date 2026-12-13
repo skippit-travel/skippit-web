@@ -44,19 +44,22 @@ const SkipperPicker = ({ departure, skippers, selected, onSelect }: Props) => {
             <input type="radio" name="skipper" checked={!selected} onChange={() => onSelect(undefined)} className="size-5 shrink-0 accent-ink" />
             <span className="font-semibold text-ink">{t('SkipperPicker.without')}</span>
           </label>
-          {rows.map(skipper => (
-            <label key={skipper.id} className={rowClass}>
-              <input type="radio" name="skipper" checked={selected?.id === skipper.id} onChange={() => onSelect(skipper)} className="size-5 shrink-0 accent-ink" />
-              <Avatar name={skipper.name} photo={skipper.user.photo} className="size-12 text-lg" />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold text-ink">{skipper.name}</span>
-                <span className="block text-sm text-muted">
-                  {skipper.completedTrips ? t('BusinessProfileTeaser.completedTrips', { smart_count: skipper.completedTrips }) : t('BusinessProfileTeaser.newMember')}
+          {rows.map(skipper => {
+            const { offer } = selected?.id === skipper.id ? selected : skipper;
+            return (
+              <label key={skipper.id} className={rowClass}>
+                <input type="radio" name="skipper" checked={selected?.id === skipper.id} onChange={() => onSelect(skipper)} className="size-5 shrink-0 accent-ink" />
+                <Avatar name={skipper.name} photo={skipper.user.photo} className="size-12 text-lg" />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold text-ink">{skipper.name}</span>
+                  <span className="block text-sm text-muted">
+                    {skipper.completedTrips ? t('BusinessProfileTeaser.completedTrips', { smart_count: skipper.completedTrips }) : t('BusinessProfileTeaser.newMember')}
+                  </span>
                 </span>
-              </span>
-              {skipper.offer && <span className="font-semibold text-ink">{formatCurrency(skipper.offer.total)}</span>}
-            </label>
-          ))}
+                {offer && <span className="font-semibold text-ink">{formatCurrency(offer.total)}</span>}
+              </label>
+            );
+          })}
           {hasMore && (
             <button type="button" onClick={loadMore} className="cursor-pointer self-start border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline">
               {t('SkipperPicker.more')}

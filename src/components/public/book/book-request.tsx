@@ -179,7 +179,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
             <SkipperPicker
               departure={overview.requestParams.departure}
               skippers={skippers}
-              selected={skipper}
+              selected={skipper && quoted?.skipperOffer ? { ...skipper, offer: quoted.skipperOffer } : skipper}
               onSelect={setSkipper}
             />
           )}
