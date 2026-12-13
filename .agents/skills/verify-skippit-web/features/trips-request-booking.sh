@@ -176,8 +176,8 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/book/yachts/$yid?from=2027-06-08&to=2027-06-11&guests=3');
   await page.getByRole('heading', { name: 'Your trip' }).waitFor();
   await page.getByRole('heading', { name: 'Message the charter company' }).waitFor();
-  if (await fact('Check-in') !== '$(day 2027-06-08)') throw new Error('check-in ' + await fact('Check-in'));
-  if (await fact('Check-out') !== '$(day 2027-06-11)') throw new Error('check-out ' + await fact('Check-out'));
+  if (await fact('Check-in') !== '$(day 2027-06-08), 17:00') throw new Error('check-in ' + await fact('Check-in'));
+  if (await fact('Check-out') !== '$(day 2027-06-11), 09:00') throw new Error('check-out ' + await fact('Check-out'));
   if (await fact('Guests') !== '3') throw new Error('guests ' + await fact('Guests'));
   if (await fact('Departure') !== 'Olympic Marina, Lavrio') throw new Error('yacht departure ' + await fact('Departure'));
   const back = await page.getByRole('link', { name: 'Back', exact: true }).getAttribute('href');

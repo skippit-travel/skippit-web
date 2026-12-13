@@ -69,8 +69,7 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
   `$PASSWORD`. Checked: `account.sh create verify-x@example.com admin` then
   `api.sh --as verify-x@example.com GET /api/settings/personal` returns the account.
 - Baseline rows that `bin/seed.sh` adds on every `up` (read them, never change them):
-  admin `verify-fixture-admin@example.com` and the link of the seeded Alimos Marina to the
-  Nausys stub location 2001. Greece (GR, market open) and its places come from the backend's
+  admin `verify-fixture-admin@example.com`. Greece (GR, market open) and its places come from the backend's
   migration: regions such as Attica, Cyclades and the Dodecanese, destinations such as Lavrio
   and Kos, and the departure points Alimos, Gouvia, Kos, Lefkas, Olympic and Rhodes Marina,
   none with coordinates. Checked: `place.sh ref 'Olympic Marina'` prints `place:4751`.
@@ -96,7 +95,12 @@ No feature waits on a timer the run must shorten:
 - Access token, 600 s: the frontend refreshes it when expired. Drive that with the page's
   fake clock (`page.clock`), never by waiting.
 - Refresh token, 7 days: drive an expired one by backdating its row with `db.sh`.
-- Nausys sync scheduler: off in the run; an admin starts the sync from `/admin`.
+- Nausys catalogue import (nightly) and occupancy read (hourly): off in the run; an admin
+  starts them from `/admin` (Sync now, Read availability), `bin/yacht.sh` through
+  `POST /api/admin/yacht-connections/<id>/imports`.
+- Supplier recovery, every 2 minutes (`skippit.booking.supplier-recovery.check-interval`):
+  rechecks supplier holds and confirmations that are due. Recipes act on a booking right away or
+  press Check with supplier in `/admin/bookings`, never wait for it.
 - Storage deletion drain, every 10 minutes (compiled in): removes deleted media objects from
   MinIO. No screen shows it; recipes check the deletion where the API shows it.
 - Chat reconnect, 5 s (`reconnectDelay` in `src/hooks/messaging/use-chat.ts`): short enough to
@@ -109,11 +113,12 @@ No feature waits on a timer the run must shorten:
   sale and settlement succeed, and a nonce containing `stub-declined-nonce` makes the backend
   answer 402. The browser drop-in cannot use that token, so the card payment UI never completes
   and recipes hand the page a fake Drop-in instance with the nonce they choose.
-- Nausys stub: one company, one yacht priced 5 to 25 June 2027, one item of each catalogue
-  type. `POST /api/admin/nausys/sync/commons` and `/sync/yachts` (admin) answer at once and fill
-  the `nss_*` tables. After both syncs `GET /api/search/yachts` still lists no yacht: the
-  Nausys location must first be linked to a departure point in `/admin/places` (the baseline
-  links Alimos Marina).
+- Nausys stub: the backend's fake of the Agency API (its `local-stack/stubs/nausys/server.py`):
+  Greece and Croatia, three charter companies, Alimos Marina shared by two of them, Kos Marina
+  and an ambiguous location "Kos", and seven yachts such as `Stub Breeze` and `Stub Gale`
+  priced through 2027. A Nausys import (`/admin` Sync now) resolves the stub's Alimos Marina to
+  the seeded one by name, so the Greek yachts become searchable without any mapping; "Kos"
+  opens a place review in `/admin/place-reviews`, and Croatia stays closed.
 - Google stub: its authorize page redirects straight back with a code; every code logs in the
   same verified user. X stub: request token, authorize and profile always succeed for one
   user. Facebook stub: every token is the same user; the SDK popup is not faked and the app id
