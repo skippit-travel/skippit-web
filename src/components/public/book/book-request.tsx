@@ -23,7 +23,7 @@ import ProductMain from 'components/public/product/product-main';
 import ProductSection from 'components/public/product/product-section';
 import CancellationPolicy from 'components/bookings/cancellation-policy';
 import OverviewOffer from 'components/public/book/overview/overview-offer';
-import SkipperPicker from 'components/public/book/skipper-picker';
+import SkipperPicker, { useEligibleSkippers } from 'components/public/book/skipper-picker';
 import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import type * as Api from 'utils/shapes/api-types';
 
@@ -48,7 +48,14 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
   const trip = [from, to, guests].join('|');
   const [message, setMessage] = useState('');
   const [skipper, setSkipper] = useState<SkipperTeaserDef>();
-  const [failedTrips, setFailedTrips] = useState(0);
+  const offersSkippers = productType === Product.YACHT && !!overview?.offer;
+  const skippers = useEligibleSkippers(
+    offersSkippers && id ? String(id) : undefined,
+    overview?.requestParams.departure,
+    from ? String(from) : undefined,
+    to ? String(to) : undefined,
+    guests ? String(guests) : undefined
+  );
   const [changedFrom, setChangedFrom] = useState<{ total?: number; quote?: string; trip: string; terms: boolean }>();
   const { notifyError } = useNotification();
   const meInfo = useSkipperMeInfo(id);
@@ -93,7 +100,7 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
       },
       error => {
         setSkipper(undefined);
-        setFailedTrips(count => count + 1);
+        skippers.mutate();
         onFailed('BookRequest.failed')(error);
       }
     );
@@ -135,14 +142,10 @@ const BookRequest = ({ productType, overview, onQuoteChanged }: Props) => {
               />
             </ProductSection>
           )}
-          {productType === Product.YACHT && overview?.offer && overview.requestParams.departure && id && from && to && guests && (
+          {offersSkippers && overview.requestParams.departure && (
             <SkipperPicker
-              key={failedTrips}
-              yachtId={String(id)}
               departure={overview.requestParams.departure}
-              from={String(from)}
-              to={String(to)}
-              guests={String(guests)}
+              skippers={skippers}
               selected={skipper}
               onSelect={setSkipper}
             />

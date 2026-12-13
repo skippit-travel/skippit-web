@@ -7,12 +7,18 @@ import { transformProfileTeaser } from 'utils/transform/transform-profile';
 import Avatar from 'components/general/avatar';
 import ProductSection from 'components/public/product/product-section';
 
+export const useEligibleSkippers = (yachtId?: string, departure?: PlaceDef, from?: string, to?: string, guests?: string) =>
+  usePages<SkipperTeaserDef>(yachtId && departure && from && to && guests ? paths.productYachtSkippers(yachtId) : null, {
+    departure: departure?.ref,
+    from,
+    to,
+    guests,
+    size: 5,
+  });
+
 type Props = {
-  yachtId: string;
   departure: PlaceDef;
-  from: string;
-  to: string;
-  guests: string;
+  skippers: ReturnType<typeof useEligibleSkippers>;
   selected?: SkipperTeaserDef;
   onSelect: (skipper?: SkipperTeaserDef) => void;
 };
@@ -20,15 +26,9 @@ type Props = {
 const rowClass =
   'flex cursor-pointer items-center gap-4 rounded-control border border-line p-4 text-[15px] has-checked:border-ink has-focus-visible:ring-3 has-focus-visible:ring-focus/20';
 
-const SkipperPicker = ({ yachtId, departure, from, to, guests, selected, onSelect }: Props) => {
+const SkipperPicker = ({ departure, skippers, selected, onSelect }: Props) => {
   const { t, formatCurrency } = useI18n();
-  const { items, hasMore, loadMore } = usePages<SkipperTeaserDef>(paths.productYachtSkippers(yachtId), {
-    departure: departure.ref,
-    from,
-    to,
-    guests,
-    size: 5,
-  });
+  const { items, hasMore, loadMore } = skippers;
   if (!items) return null;
 
   return (
