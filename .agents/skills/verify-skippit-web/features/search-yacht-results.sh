@@ -1,6 +1,8 @@
 # Search yachts by dates, guests and boat type: result tiles with name, photo, boat facts, trip total or a from price and a yacht link, and the empty state.
-# touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx src/utils/transform/transform-yacht.ts
+# touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx src/utils/transform/transform-yacht.ts src/components/public/search/search-layout.tsx src/actions/paths.ts
 # covers: /search/yachts
+# expects: Clear dates switches a dated result back to weekly prices (search-layout.tsx: public search clear dates button) -> Nearby dates
+# expects: nearby dates lead to matching results with the same filters and users can also browse without dates or a trip budget (yachts.tsx: NoYachts; search-layout.tsx: SearchLayout) -> Nearby dates
 # shares: platform-settings: the commission and VAT behind the total price on each tile
 # expects: a free yacht is a tile with its name, a line with its boat type, guests and matched departure, and the trip total for the dates (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results
 # expects: the tile photo is the yacht's main image (yachts.tsx: SearchYachtsPage) -> Open results
@@ -22,7 +24,7 @@ b=verify-search-yacht-results-b
 c=verify-search-yacht-results-c
 from=2027-06-07
 to=2027-06-10
-none="No one is free for these dates. Try other dates or fewer filters."
+none="No yachts match your dates and filters."
 olympic_q=$(place.sh ref 'Olympic Marina' | sed 's/:/%3A/')
 
 cleanup() {
@@ -164,3 +166,29 @@ pw.sh run-code "async page => {
   if (await page.getByRole('heading', { level: 2 }).count()) throw new Error('a tile is shown in the empty state');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-empty.png" > /dev/null
+
+step "Nearby dates" "Just before the season, follow a suggested trip and keep marina, price, capacity and yacht type. Clearing the dates switches to weekly prices and clears the trip budget."
+pw.sh run-code "async page => {
+  const criteria = 'place=$olympic_q&guests=8&categories=$category&priceTo=5000';
+  await page.goto('$WEB/search/yachts?from=2027-05-25&to=2027-05-28&' + criteria);
+  await page.getByText('Available on nearby dates').waitFor();
+  await page.getByRole('link', {name:'Browse without dates or trip budget'}).waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/nearby.png" > /dev/null
+pw.sh run-code "async page => {
+  const suggested = page.getByRole('link', {name: /Jun 2027 –/}).first();
+  const url = await suggested.evaluate(link => link.href);
+  await suggested.click();
+  await page.waitForURL(url);
+  for (const part of ['guests=8','place=$olympic_q','categories=$category','priceTo=5000']) if (!page.url().includes(part)) throw new Error('dropped ' + part);
+  await page.getByRole('link', {name:'$a',exact:false}).first().waitFor();
+  await page.getByRole('button', {name:'Clear dates'}).click();
+  await page.getByRole('button', {name:'Show results'}).click();
+  await page.waitForURL(u => !u.searchParams.has('from') && !u.searchParams.has('to') && !u.searchParams.has('priceTo') && u.searchParams.get('guests') === '8');
+  await page.getByRole('link', {name:'$a',exact:false}).first().waitFor();
+  await page.goBack();
+  await page.goBack();
+  await page.getByRole('link', {name:'Browse without dates or trip budget'}).click();
+  await page.waitForURL(u => !u.searchParams.has('from') && !u.searchParams.has('to') && !u.searchParams.has('priceTo') && u.searchParams.get('guests') === '8');
+  await page.getByRole('link', {name:'$a',exact:false}).first().waitFor();
+}" > /dev/null

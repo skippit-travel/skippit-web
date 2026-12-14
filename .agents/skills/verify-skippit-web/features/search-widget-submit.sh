@@ -1,6 +1,8 @@
 # Use the home page search widget to choose skippers or yachts, dates, a place and a boat type, and open the matching result page.
 # touches: src/components/public/search/search-widget.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx
 # covers: /
+# expects: Clear dates removes the partial date before searching yachts (search-widget.tsx: public search clear dates button) -> Browse yachts
+# expects: yacht dates are optional, but a single date still needs a return or clearing before browsing (search-widget.tsx: submit, SearchWidget) -> Browse yachts
 # expects: the widget opens with Skippers selected and Yachts not (search-widget.tsx: SearchWidget) -> Open home
 # expects: a hint about searching a week (the home search hint button) sits beside the product switch (search-widget.tsx: SearchWidget, home.search.hint) -> Open home
 # expects: empty fields show their placeholders in the muted style (search-widget.tsx: valueClass) -> Open home
@@ -231,4 +233,26 @@ pw.sh run-code "async page => {
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   await page.waitForFunction(() => document.activeElement.tagName === 'BUTTON' && document.activeElement.textContent.startsWith('Check-'));
   if (await page.getByRole('listbox', { name: 'Suggestions' }).count()) throw new Error('place panel opened although a place is chosen');
+}" > /dev/null
+
+step "Browse yachts" "Choose Yachts with only one date and search. Finish or clear the dates. With no dates the search keeps the guest count and shows weekly prices."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/');
+  $ready
+  await page.getByRole('button', { name: 'Yachts' }).click();
+  await page.getByRole('spinbutton', { name: 'Guests' }).fill('4');
+  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: '$from_label', exact: true }).click();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('dialog').waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Clear dates' }).click();
+  await page.getByRole('button', { name: 'Check-in Any date' }).waitFor();
+}" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/optional-dates.png" > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Search', exact: true }).click();
+  $(at_url "/search/yachts?guests=4")
+  await page.getByText('Price per week', {exact: false}).first().waitFor();
 }" > /dev/null
