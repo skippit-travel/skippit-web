@@ -33,7 +33,7 @@ yid=$(api.sh --as "$owner" POST /api/business/listings/yachts | jq -er .id)
 api.sh --as "$owner" PUT "/api/business/listings/yachts/$yid" "$(jq -nc --arg n "$name" --argjson c "$category" '{name: $n, category: $c, builder: "Verify Yards", model: "Verify 40", cabins: 3, maxPersons: 6, charterType: "BAREBOAT", descriptionEn: "A boat staff review.", equipment: []}')" > /dev/null
 upload "/api/business/listings/yachts/$yid/photos" "$photo"
 api.sh --as "$owner" PUT "/api/business/listings/yachts/$yid/schedules" "[{\"departure\":\"$(place.sh ref 'Olympic Marina')\",\"checkInDays\":[\"SATURDAY\"],\"checkOutDays\":[\"SATURDAY\"],\"checkInTime\":\"17:00\",\"checkOutTime\":\"09:00\",\"minNights\":7}]" > /dev/null
-api.sh --as "$owner" PUT "/api/business/listings/yachts/$yid/rates" '{"from":"2027-06-05","to":"2027-06-26","amount":250}' > /dev/null
+api.sh --as "$owner" PUT "/api/business/listings/yachts/$yid/rates" '{"from":"2027-06-05","to":"2027-06-26","amount":25000}' > /dev/null
 review=$(listing | jq -er .review.id)
 upload "/api/business/yacht-reviews/$review/proofs" "$fixtures/yacht-deed.pdf"
 api.sh --as "$owner" POST "/api/business/yacht-reviews/$review/submit" '{"note":"Deed attached"}' > /dev/null
