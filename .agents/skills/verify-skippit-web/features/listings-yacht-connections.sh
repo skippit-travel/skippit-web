@@ -1,6 +1,6 @@
 # Bring yachts in from a provider as an owner: ask for access, let staff grant chosen boats, accept it, preview the boats, import one to keep in sync and one once, claim a boat Skippit already sells with a proof that staff approve, and lose the right to sell when staff revoke the access.
 # touches: src/pages/business/yacht-connections.tsx src/components/business/yachts/import-preview.tsx src/components/business/yachts/owner-review-panel.tsx src/pages/admin/yacht-grants.tsx src/components/cms/yachts/grant-modal.tsx src/components/cms/yachts/reason-modal.tsx
-# touches: src/components/business/yachts/yacht-overview.tsx src/components/business/yachts/yacht-details-form.tsx src/components/business/yachts/yacht-photos.tsx src/components/cms/yachts/admin-yacht-review.tsx src/pages/business/listings/index.tsx
+# touches: src/components/business/yachts/yacht-overview.tsx src/components/business/yachts/yacht-details-form.tsx src/components/business/yachts/yacht-photos.tsx src/components/cms/yachts/admin-yacht-review.tsx src/pages/business/listings/index.tsx src/components/layout/modal/show-confirmation-modal.tsx
 # covers: /business/yacht-connections, /admin/yacht-grants
 # expects: an owner asks for access to a provider with the account that manages their boats and a note, and sees the request (yacht-connections.tsx: YachtConnectionsPage) -> Ask for access
 # expects: staff open Owner access, choose Grant (the yachts grants grant button of yacht-grants.tsx), the Skippit connection and the provider's boats, Add boat (the yachts grants addBoat button of grant-modal.tsx) for boats the catalogue copy lacks, choose the allowed actions and grant them (yacht-grants.tsx: AdminYachtGrantsPage, act; grant-modal.tsx: GrantModal, toggle, save) -> Grant access
@@ -56,15 +56,26 @@ pw.sh run-code "async page => {
 }" > /dev/null
 grant=$(api.sh --as "$owner" GET /api/business/yacht-connections | jq -er '.[] | select(.state == "REQUESTED" and .note == "Stub Harbour, Stub Lagoon and Stub Cove are mine") | .id')
 
-step "Grant access" "Open Owner access from the admin menu and choose Grant on the owner's request; pick Stub Harbour from the Nausys connection's boats, add boats 4009 and 4010 of company 1002, which Skippit has not downloaded yet, allow every action and grant: the row shows Granted and the backend holds the three boats. Once Nausys offers those two, Skippit's own sync leaves them to the owner."
+step "Grant access" "Open Owner access from the admin menu and choose Grant on the owner's request; while the provider's boats cannot be read, a boat added by hand still shows and can be unchecked; then pick Stub Harbour from the Nausys connection's boats, add boats 4009 and 4010 of company 1002, which Skippit has not downloaded yet, allow every action and grant: the row shows Granted and the backend holds the three boats. Once Nausys offers those two, Skippit's own sync leaves them to the owner."
 VERIFY_SESSION=$VERIFY_FEATURE-admin signin.sh "$admin" /admin
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'Owner access' }).click();
   await page.waitForURL(/\/admin\/yacht-grants$/);
   await page.getByRole('searchbox').fill('$owner');
   const row = page.getByRole('row').filter({ hasText: '$owner' });
+  await page.route('**/yacht-grants/catalogue/**', route => route.abort());
   await row.getByRole('button', { name: 'Grant' }).click();
   const dialog = page.getByRole('dialog', { name: 'Grant access to Verify Owner' });
+  await dialog.getByRole('textbox', { name: 'Company at the provider' }).fill('1002');
+  await dialog.getByRole('textbox', { name: 'Boat at the provider' }).fill('4011');
+  await dialog.getByRole('button', { name: 'Add boat' }).click();
+  const handAdded = dialog.getByRole('checkbox', { name: 'Boat 4011, not in the downloaded catalogue' });
+  await handAdded.click();
+  await handAdded.waitFor({ state: 'detached' });
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await dialog.waitFor({ state: 'detached' });
+  await page.unroute('**/yacht-grants/catalogue/**');
+  await row.getByRole('button', { name: 'Grant' }).click();
   await dialog.getByRole('checkbox', { name: /^Stub Harbour / }).check();
   for (const key of ['4009', '4010']) {
     await dialog.getByRole('textbox', { name: 'Company at the provider' }).fill('1002');

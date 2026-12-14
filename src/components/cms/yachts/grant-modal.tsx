@@ -31,10 +31,10 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
   const [rights, setRights] = useState<Record<Right, boolean>>(() => Object.fromEntries(RIGHTS.map(right => [right, grant[right]])) as Record<Right, boolean>);
   const [isSaving, setIsSaving] = useState(false);
   const [extra, setExtra] = useState({ scope: '', key: '' });
-  const { data: catalogue } = useSWR<Api.CatalogueBoatResponse[]>(connection ? paths.adminYachtGrantCatalogue(connection) : null);
+  const { data: catalogue, isLoading } = useSWR<Api.CatalogueBoatResponse[]>(connection ? paths.adminYachtGrantCatalogue(connection) : null);
   const boats = catalogue ?? NO_BOATS;
   const granted = [...vessels.values()];
-  const others = catalogue ? granted.filter(vessel => !catalogue.some(boat => keyOf(boat) === keyOf(vessel))) : [];
+  const others = isLoading ? [] : granted.filter(vessel => !boats.some(boat => keyOf(boat) === keyOf(vessel)));
 
   const toggle = (vessel: Api.GrantVesselDto, checked: boolean) => {
     const next = new Map(vessels);
@@ -110,7 +110,7 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
       </fieldset>
       <ModalActions>
         <button type="button" onClick={onClose} disabled={isSaving} className={secondaryButtonClass}>{t('ConfirmModal.cancel')}</button>
-        <button type="button" onClick={save} disabled={isSaving || !connection || granted.length === 0} className={primaryButtonClass}>{t('yachts.grants.grant')}</button>
+        <button type="button" onClick={save} disabled={isSaving || isLoading || !connection || granted.length === 0} className={primaryButtonClass}>{t('yachts.grants.grant')}</button>
       </ModalActions>
     </Modal>
   );
