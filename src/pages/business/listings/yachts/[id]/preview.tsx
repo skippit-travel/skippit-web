@@ -1,4 +1,5 @@
 import useSWR from 'swr';
+import type { AxiosError } from 'axios';
 import { uniqBy } from 'lodash';
 import { useParams } from 'next/navigation';
 import useI18n from 'i18n/use-i18n';
@@ -7,10 +8,12 @@ import withAuth from 'auth/with-auth';
 import { paths } from 'actions/paths';
 import useBookParams from 'hooks/book/use-book-params';
 import Alert from 'components/general/alert';
+import NotFoundComponent from 'components/general/not-found-component';
 import LayoutDefault from 'components/layout/layout-default';
 import Yacht from 'components/public/product/yacht/yacht';
 import { transformYacht } from 'utils/transform/transform-yacht';
 import { YachtDef } from 'utils/shapes/product/yacht-shape';
+import { isMissing } from 'utils/vars/commons/http';
 
 const NO_DATES: Date[] = [];
 
@@ -19,7 +22,13 @@ const YachtPreviewPage = () => {
   const params = useParams();
   const id = typeof params?.id === 'string' ? params.id : undefined;
   const { departure } = useBookParams();
-  const { data } = useSWR<YachtDef>(id ? [paths.ownerYachtPreview(id), { locale }] : null);
+  const { data, error } = useSWR<YachtDef, AxiosError>(id ? [paths.ownerYachtPreview(id), { locale }] : null, { keepPreviousData: true });
+  if (isMissing(error?.response?.status))
+    return (
+      <LayoutDefault>
+        <NotFoundComponent />
+      </LayoutDefault>
+    );
   if (!data) return null;
 
   const points = uniqBy(data.departures.map(item => item.departure), 'ref');
