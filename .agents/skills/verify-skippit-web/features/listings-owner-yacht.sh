@@ -112,7 +112,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 yacht | jq -e '.schedules | length == 1 and .[0].departure.name == "Olympic Marina" and .[0].checkInDays == ["SATURDAY"] and .[0].checkOutDays == ["SATURDAY"] and .[0].minNights == 7' > /dev/null
 
-step "Set rates and block dates" "Price 5 to 26 June 2027 at 300 EUR a night, limit trips to 7-14 days; blocking 19 to 19 June is refused and keeps the chosen dates, then block 12 to 19 June 2027, unblock it and block it again; each is listed and stored, and nothing is missing any more."
+step "Set rates and block dates" "Price 5 to 26 June 2027 at 300 EUR a night, limit trips to 7-14 days; blocking 19 back to 12 June is refused and keeps the chosen dates, then block 12 to 19 June 2027, unblock it and block it again; each is listed and stored, and nothing is missing any more."
 pw.sh run-code "async page => {
   let form = page.getByRole('form', { name: 'Set rate' });
   $(pick_day from '5th')
@@ -127,11 +127,12 @@ pw.sh run-code "async page => {
   await page.getByText('Saved', { exact: true }).first().waitFor();
   form = page.getByRole('form', { name: 'Block dates' });
   $(pick_day from '19th')
-  $(pick_day to '19th')
+  $(pick_day to '12th')
   await form.getByRole('button', { name: 'Block dates' }).click();
   await page.getByText('The period must end after it starts').first().waitFor();
-  await form.locator('button[name=to]', { hasText: '19 Jun 2027' }).waitFor();
+  await form.locator('button[name=to]', { hasText: '12 Jun 2027' }).waitFor();
   $(pick_day from '12th')
+  $(pick_day to '19th')
   await form.getByRole('button', { name: 'Block dates' }).click();
   await page.getByRole('button', { name: /^Unblock from 12 Jun 2027/ }).click();
   await page.getByText('No blocked dates.').waitFor();

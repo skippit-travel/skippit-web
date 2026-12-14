@@ -39,12 +39,15 @@ const DepartureField = ({ name, label }: { name: string; label: string }) => {
   );
 };
 
+const CHECK_IN_TIME = '17:00';
+const CHECK_OUT_TIME = '09:00';
+
 const toDto = (schedule: Api.OwnerYachtSchedule): Api.OwnerScheduleDto => ({
   departure: schedule.departure.ref,
   checkInDays: schedule.checkInDays,
   checkOutDays: schedule.checkOutDays,
-  checkInTime: schedule.checkInTime ?? '17:00',
-  checkOutTime: schedule.checkOutTime ?? '09:00',
+  checkInTime: schedule.checkInTime ?? CHECK_IN_TIME,
+  checkOutTime: schedule.checkOutTime ?? CHECK_OUT_TIME,
   minNights: schedule.minNights,
   validFrom: schedule.validFrom,
   validTo: schedule.validTo,
@@ -59,8 +62,8 @@ const YachtDepartures = ({ schedules, editable, onSave }: Props) => {
     departure: null as PlaceDef | null,
     checkInDays: [] as Api.DayOfWeek[],
     checkOutDays: [] as Api.DayOfWeek[],
-    checkInTime: '17:00',
-    checkOutTime: '09:00',
+    checkInTime: CHECK_IN_TIME,
+    checkOutTime: CHECK_OUT_TIME,
     minNights: '' as number | '',
     validFrom: null as string | null,
     validTo: null as string | null,
