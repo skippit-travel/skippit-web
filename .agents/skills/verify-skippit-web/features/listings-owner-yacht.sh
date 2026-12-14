@@ -2,7 +2,7 @@
 # touches: src/pages/business/listings/index.tsx src/pages/business/listings/yachts/[id].tsx src/components/business/yachts/yacht-listing-teaser.tsx src/components/business/yachts/yacht-overview.tsx src/components/business/yachts/yacht-details-form.tsx src/components/business/yachts/yacht-photos.tsx src/components/business/yachts/yacht-departures.tsx src/components/business/yachts/yacht-calendar.tsx
 # touches: src/components/business/yachts/owner-review-panel.tsx src/components/business/yachts/file-button.tsx src/hooks/listings/use-api-action.ts src/utils/helpers/download-file.ts src/actions/paths.ts src/utils/vars/routes.ts src/i18n/lang/i18n.en.ts src/components/layout/header/header.tsx src/hooks/listings/use-create-draft-yacht.ts
 # covers: /business/listings, /business/listings/yachts/[id]
-# expects: a signed-in user without a business listing chooses List your yacht in the header, which gives them the business role and opens the editor of a new draft showing the status Draft and what the listing still misses (header.tsx: Header; use-create-draft-yacht.ts: useCreateDraftYacht; [id].tsx: BusinessYachtPage; yacht-overview.tsx: YachtOverview) -> Add a yacht
+# expects: a signed-in user without a business listing finds List your yacht in the footer (footer.tsx: Footer) and chooses it in the header, which gives them the business role and opens the editor of a new draft showing the status Draft and what the listing still misses (header.tsx: Header; use-create-draft-yacht.ts: useCreateDraftYacht; [id].tsx: BusinessYachtPage; yacht-overview.tsx: YachtOverview) -> Add a yacht
 # expects: Add a yacht on Listings creates another draft and opens its editor (index.tsx: useCreateDraftYacht) -> Delete a draft
 # expects: the owner's yachts are listed on Listings with their status and an Edit link (index.tsx: ListingsPage; yacht-listing-teaser.tsx: YachtListingTeaser) -> Add a yacht
 # expects: Save stores the name, category, guests, cabins and descriptions and confirms with Saved (yacht-details-form.tsx: YachtDetailsForm, submit; use-api-action.ts: useApiAction) -> Save details
@@ -34,10 +34,11 @@ cleanup() {
 
 account.sh create "$owner" user Verify Owner > /dev/null
 
-step "Add a yacht" "Signed in as a user with no business listing, choose List your yacht in the header; the editor of a new draft opens with the status Draft and a list of what is missing, and Listings shows the draft with an Edit link."
+step "Add a yacht" "Signed in as a user with no business listing, see List your yacht in the footer and choose it in the header; the editor of a new draft opens with the status Draft and a list of what is missing, and Listings shows the draft with an Edit link."
 signin.sh "$owner" /
 pw.sh run-code "async page => {
-  await page.getByRole('button', { name: 'List your yacht' }).click();
+  await page.locator('footer').getByRole('button', { name: 'List your yacht' }).waitFor();
+  await page.locator('header').getByRole('button', { name: 'List your yacht' }).click();
   await page.waitForURL(/\/business\/listings\/yachts\/[0-9]+$/);
   await page.getByText('Draft', { exact: true }).first().waitFor();
   await page.getByText(/^Still missing: name, category, guests, description, photos, departures, rates$/).waitFor();

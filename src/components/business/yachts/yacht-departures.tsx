@@ -20,7 +20,7 @@ const DAYS: Api.DayOfWeek[] = ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FR
 type Props = {
   schedules: Api.OwnerYachtSchedule[];
   editable: boolean;
-  onSave: (schedules: Api.OwnerScheduleDto[]) => Promise<unknown>;
+  onSave: (schedules: Api.OwnerScheduleDto[]) => Promise<boolean>;
 };
 
 const DepartureField = ({ name, label }: { name: string; label: string }) => {
@@ -93,9 +93,8 @@ const YachtDepartures = ({ schedules, editable, onSave }: Props) => {
       </ul>
       {editable && (
         <Formik
-          key={schedules.length}
           initialValues={initialValues}
-          onSubmit={values => {
+          onSubmit={(values, { resetForm }) => {
             if (!values.departure) return;
             return onSave([
               ...schedules.map(toDto),
@@ -110,7 +109,7 @@ const YachtDepartures = ({ schedules, editable, onSave }: Props) => {
                 validTo: values.validTo ?? undefined,
                 weeklyRates: values.weeklyRates,
               },
-            ]);
+            ]).then(saved => saved && resetForm());
           }}
         >
           {({ isSubmitting, values }) => (

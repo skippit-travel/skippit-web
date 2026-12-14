@@ -14,11 +14,14 @@ export default function useCreateDraftYacht() {
   return async () => {
     if (creating) return;
     setCreating(true);
-    const result = await run(api.post<Api.ListingRefResponse>(paths.ownerYachts));
-    if (result.ok) {
-      await refreshToken();
-      await router.push(ROUTES.BUSINESS_LISTINGS_YACHT(result.data.id));
+    try {
+      const result = await run(api.post<Api.ListingRefResponse>(paths.ownerYachts));
+      if (result.ok) {
+        await refreshToken();
+        await router.push(ROUTES.BUSINESS_LISTINGS_YACHT(result.data.id));
+      }
+    } finally {
+      setCreating(false);
     }
-    setCreating(false);
   };
 }

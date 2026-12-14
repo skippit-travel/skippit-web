@@ -3,7 +3,12 @@ import api, { isAxiosError } from 'actions/api';
 export default async function downloadFile(path: string, name: string) {
   const response = await api.get<Blob>(path, undefined, { responseType: 'blob' }).catch(async (error: unknown) => {
     if (isAxiosError(error) && error.response?.data instanceof Blob) {
-      error.response.data = JSON.parse((await error.response.data.text()) || '{}');
+      const text = await error.response.data.text();
+      try {
+        error.response.data = JSON.parse(text);
+      } catch {
+        error.response.data = {};
+      }
     }
     throw error;
   });

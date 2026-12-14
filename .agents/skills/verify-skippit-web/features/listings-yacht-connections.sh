@@ -9,7 +9,7 @@
 # expects: a synced listing names its provider for every group and offers no edits, while a one-time import is managed here and paused until staff check its calendar (yacht-overview.tsx: YachtOverview; yacht-details-form.tsx: YachtDetailsForm; yacht-photos.tsx: YachtPhotos) -> Read the imported listings
 # expects: a claim waits on the connections page until the owner adds a proof and submits it, and staff see the provider's boat next to the listing and approve it, which gives the owner the same listing (yacht-connections.tsx: YachtConnectionsPage; owner-review-panel.tsx: OwnerReviewPanel; admin-yacht-review.tsx: AdminYachtReview) -> Claim with proof, Approve the claim
 # expects: staff Revoke (the yachts grants revoke button of yacht-grants.tsx) the access in a dialog (the yachts grants revokeTitle button of yacht-grants.tsx) with a reason the owner reads, and the synced listing's sales stop (yacht-grants.tsx: AdminYachtGrantsPage; reason-modal.tsx: ReasonModal; yacht-overview.tsx: YachtOverview) -> Revoke access
-# expects: staff Reject (the yachts admin reject button of yacht-grants.tsx) a request in a dialog (the yachts grants rejectTitle button of yacht-grants.tsx) with a reason the owner reads, and the owner withdraws a request with Disconnect (the yachts grant disconnect button of yacht-connections.tsx) (yacht-grants.tsx: AdminYachtGrantsPage, act; yacht-connections.tsx: YachtConnectionsPage, act) -> Reject and disconnect
+# expects: staff Reject (the yachts admin reject button of yacht-grants.tsx) a request in a dialog (the yachts grants rejectTitle button of yacht-grants.tsx) with a reason the owner reads, and the owner withdraws a request with Disconnect (the yachts grant disconnect button of yacht-connections.tsx) after confirming (yacht-grants.tsx: AdminYachtGrantsPage, act; yacht-connections.tsx: YachtConnectionsPage, act, disconnect) -> Reject and disconnect
 # shares: nausys: the Nausys stub's owner fleet (Stub Harbour, Stub Lagoon and Stub Cove), its catalogue copy and the default connection's listings of those boats
 
 stamp=$EPOCHSECONDS
@@ -186,7 +186,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 test "$(state "$lagoon")" = "DRAFT OWNER $owner ACCESS_LOST"
 
-step "Reject and disconnect" "The owner asks for access again and staff reject the request with a reason, which the owner reads; the owner asks once more and disconnects the request themselves."
+step "Reject and disconnect" "The owner asks for access again and staff reject the request with a reason, which the owner reads; the owner asks once more and disconnects the request themselves after confirming."
 pw.sh run-code "async page => {
   await page.goto('$WEB/business/yacht-connections');
   const form = page.getByRole('form', { name: 'Ask for access' });
@@ -214,6 +214,8 @@ pw.sh run-code "async page => {
   await form.getByRole('button', { name: 'Send request' }).click();
   const card = page.locator('article').filter({ has: page.getByRole('heading', { name: 'NAUSYS · Stub Fleet, third mandate' }) });
   await card.getByRole('button', { name: 'Disconnect' }).click();
+  await page.getByText('Disconnect this access? Listings that sell through it stop selling until staff grant it again.').waitFor();
+  await page.getByRole('button', { name: 'Confirm' }).click();
   await card.getByText('Disconnected by the owner').waitFor();
 }" > /dev/null
 api.sh --as "$owner" GET /api/business/yacht-connections | jq -e '.[] | select(.account == "Stub Fleet, third mandate") | .state == "REJECTED" and .reason == "Disconnected by the owner"' > /dev/null

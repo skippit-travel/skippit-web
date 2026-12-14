@@ -25,14 +25,16 @@ const keyOf = (vessel: { scope: string; key: string }) => `${vessel.scope}:${ves
 const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
   const { t } = useI18n();
   const usable = connections.filter(connection => connection.provider === grant.provider && connection.status === 'ACTIVE' && connection.owner == null);
-  const [connection, setConnection] = useState(grant.connection ?? usable[0]?.id);
+  const [picked, setPicked] = useState<number>();
+  const connection = picked ?? grant.connection ?? usable[0]?.id;
   const [vessels, setVessels] = useState(() => new Map(grant.vessels.map(vessel => [keyOf(vessel), vessel])));
   const [rights, setRights] = useState<Record<Right, boolean>>(() => Object.fromEntries(RIGHTS.map(right => [right, grant[right]])) as Record<Right, boolean>);
   const [isSaving, setIsSaving] = useState(false);
   const [extra, setExtra] = useState({ scope: '', key: '' });
-  const { data: boats = NO_BOATS } = useSWR<Api.CatalogueBoatResponse[]>(connection ? paths.adminYachtGrantCatalogue(connection) : null);
+  const { data: catalogue } = useSWR<Api.CatalogueBoatResponse[]>(connection ? paths.adminYachtGrantCatalogue(connection) : null);
+  const boats = catalogue ?? NO_BOATS;
   const granted = [...vessels.values()];
-  const others = granted.filter(vessel => !boats.some(boat => keyOf(boat) === keyOf(vessel)));
+  const others = catalogue ? granted.filter(vessel => !catalogue.some(boat => keyOf(boat) === keyOf(vessel))) : [];
 
   const toggle = (vessel: Api.GrantVesselDto, checked: boolean) => {
     const next = new Map(vessels);
@@ -56,7 +58,7 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
         value={connection}
         options={usable.map(item => ({ value: item.id, label: `${item.name} · ${item.account}` }))}
         onChange={value => {
-          setConnection(Number(value));
+          setPicked(Number(value));
           setVessels(new Map());
         }}
       />

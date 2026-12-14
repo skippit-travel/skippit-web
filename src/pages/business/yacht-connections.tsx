@@ -16,6 +16,7 @@ import SelectField from 'components/general/fields/select-field';
 import ImportPreview from 'components/business/yachts/import-preview';
 import OwnerReviewPanel from 'components/business/yachts/owner-review-panel';
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
+import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 import type * as Api from 'utils/shapes/api-types';
 
 const NO_GRANTS: Api.OwnerGrantResponse[] = [];
@@ -37,6 +38,11 @@ const YachtConnectionsPage = () => {
     const result = await run(request, success);
     if (result.ok) await Promise.all([mutateGrants(), mutateReviews(), mutateYachts()]);
     return result.ok;
+  };
+
+  const disconnect = async (grantId: number) => {
+    const confirmed = await showConfirmationModal({ message: t('yachts.grant.disconnectConfirm') }).then(() => true, () => false);
+    if (confirmed) await act(api.post(paths.ownerConnectionDisconnect(grantId)));
   };
 
   return (
@@ -86,7 +92,7 @@ const YachtConnectionsPage = () => {
                   <button type="button" onClick={() => setPreviewing(previewing === grant.id ? undefined : grant.id)} className={secondaryButtonClass}>{t('yachts.grant.preview')}</button>
                 )}
                 {(grant.state === 'REQUESTED' || grant.state === 'GRANTED') && (
-                  <button type="button" onClick={() => act(api.post(paths.ownerConnectionDisconnect(grant.id)))} className={secondaryButtonClass}>{t('yachts.grant.disconnect')}</button>
+                  <button type="button" onClick={() => disconnect(grant.id)} className={secondaryButtonClass}>{t('yachts.grant.disconnect')}</button>
                 )}
               </div>
               {previewing === grant.id && grant.usable && (

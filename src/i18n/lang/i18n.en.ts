@@ -1391,6 +1391,7 @@ export default {
   'yachts.grant.consented': 'Access accepted',
   'yachts.grant.preview': 'Choose boats',
   'yachts.grant.disconnect': 'Disconnect',
+  'yachts.grant.disconnectConfirm': 'Disconnect this access? Listings that sell through it stop selling until staff grant it again.',
   'yachts.import.mode': 'Import',
   'yachts.import.mode.SYNC': 'Keep in sync',
   'yachts.import.mode.ONCE': 'Copy once',
