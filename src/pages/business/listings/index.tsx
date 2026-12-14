@@ -1,12 +1,10 @@
 import useSWR from 'swr';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import { Plus, PlugZap } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import Permission from 'auth/permission';
 import withAuth from 'auth/with-auth';
-import api from 'actions/api';
 import { paths } from 'actions/paths';
 import Status from 'utils/vars/commons/status';
 import LayoutDefault from 'components/layout/layout-default';
@@ -17,22 +15,17 @@ import YachtListingTeaser from 'components/business/yachts/yacht-listing-teaser'
 import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
 import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 import useCrewListings from 'hooks/listings/use-crew-listings';
-import useApiAction from 'hooks/listings/use-api-action';
+import useCreateDraftYacht from 'hooks/listings/use-create-draft-yacht';
 import type * as Api from 'utils/shapes/api-types';
 
 const NO_YACHTS: Api.OwnerYachtTeaserResponse[] = [];
 
 const ListingsPage = () => {
   const { t } = useI18n();
-  const router = useRouter();
-  const run = useApiAction();
   const { crews, isLoading, onChangeStatus, onDelete } = useCrewListings();
   const { data: yachts = NO_YACHTS, isLoading: yachtsLoading } = useSWR<Api.OwnerYachtTeaserResponse[]>(paths.ownerYachts);
 
-  const createYacht = async () => {
-    const result = await run(api.post<Api.ListingRefResponse>(paths.ownerYachts));
-    if (result.ok) await router.push(ROUTES.BUSINESS_LISTINGS_YACHT(result.data.id));
-  };
+  const createYacht = useCreateDraftYacht();
 
   return (
     <LayoutDefault isBusinessView>

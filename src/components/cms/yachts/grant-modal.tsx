@@ -55,7 +55,10 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
         label={t('yachts.grants.connection')}
         value={connection}
         options={usable.map(item => ({ value: item.id, label: `${item.name} · ${item.account}` }))}
-        onChange={value => setConnection(Number(value))}
+        onChange={value => {
+          setConnection(Number(value));
+          setVessels(new Map());
+        }}
       />
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-2 text-sm font-medium text-ink">{t('yachts.grants.boats')}</legend>

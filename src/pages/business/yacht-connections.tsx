@@ -35,7 +35,7 @@ const YachtConnectionsPage = () => {
 
   const act = async (request: Promise<{ data: unknown }>, success?: string) => {
     const result = await run(request, success);
-    if (result.ok) await mutateGrants();
+    if (result.ok) await Promise.all([mutateGrants(), mutateReviews(), mutateYachts()]);
     return result.ok;
   };
 

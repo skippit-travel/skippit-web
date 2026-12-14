@@ -3,10 +3,10 @@
 # touches: src/components/business/yachts/owner-review-panel.tsx src/components/business/yachts/file-button.tsx src/hooks/listings/use-api-action.ts src/utils/helpers/download-file.ts src/actions/paths.ts src/utils/vars/routes.ts src/i18n/lang/i18n.en.ts src/components/layout/header/header.tsx src/hooks/listings/use-create-draft-yacht.ts
 # covers: /business/listings, /business/listings/yachts/[id]
 # expects: a signed-in user without a business listing chooses List your yacht in the header, which gives them the business role and opens the editor of a new draft showing the status Draft and what the listing still misses (header.tsx: Header; use-create-draft-yacht.ts: useCreateDraftYacht; [id].tsx: BusinessYachtPage; yacht-overview.tsx: YachtOverview) -> Add a yacht
-# expects: Add a yacht on Listings creates another draft and opens its editor (index.tsx: createYacht) -> Delete a draft
+# expects: Add a yacht on Listings creates another draft and opens its editor (index.tsx: useCreateDraftYacht) -> Delete a draft
 # expects: the owner's yachts are listed on Listings with their status and an Edit link (index.tsx: ListingsPage; yacht-listing-teaser.tsx: YachtListingTeaser) -> Add a yacht
 # expects: Save stores the name, category, guests, cabins and descriptions and confirms with Saved (yacht-details-form.tsx: YachtDetailsForm, submit; use-api-action.ts: useApiAction) -> Save details
-# expects: photos upload one at a time, Move earlier (the yachts photos earlier button of yacht-photos.tsx) and Move later (the yachts photos later button of yacht-photos.tsx) reorder them, a photo can be deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
+# expects: photos upload one at a time without wiping unsaved details, Move earlier (the yachts photos earlier button of yacht-photos.tsx) and Move later (the yachts photos later button of yacht-photos.tsx) reorder them, a photo can be deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
 # expects: a departure from a chosen marina with check-in days and minimum nights is added to the list and stored (yacht-departures.tsx: YachtDepartures, DepartureField, toDto) -> Add a departure
 # expects: a rate for a date range, the trip length and a blocked week are stored and listed, a refused block keeps the chosen dates, and a blocked week can be unblocked (yacht-calendar.tsx: YachtCalendar) -> Set rates and block dates
 # expects: submitting without a proof shows the backend's reason, and with a proof and note the listing waits for review with its fields read-only (owner-review-panel.tsx: OwnerReviewPanel, upload, refresh; [id].tsx: BusinessYachtPage) -> Submit with proof
@@ -69,10 +69,14 @@ pw.sh run-code "async page => {
 }" > /dev/null
 yacht | jq -e '.name == "Verify Meltemi" and .maxPersons == 6 and .cabins == 3 and .draught == 1.85 and .descriptionEn == "A calm family boat." and .descriptionEl == "Ήρεμο οικογενειακό σκάφος." and .category != null and .builder == "Verify Yards" and .model == "Verify 38"' > /dev/null
 
-step "Add photos" "Upload two photos, move the second one earlier, then the new first one later and the second one earlier again, then delete the photo now second; the backend keeps one photo, the one uploaded second."
+step "Add photos" "Type more of the English description without saving, then upload two photos: the unsaved text stays in the field. Move the second one earlier, then the new first one later and the second one earlier again, then delete the photo now second; the backend keeps one photo, the one uploaded second."
 pw.sh run-code "async page => {
+  const description = page.getByRole('form', { name: 'Details' }).getByRole('textbox', { name: 'Description in English' });
+  await description.fill('A calm family boat. Not saved yet.');
   await page.locator('input[name=photo]').setInputFiles('$first_photo');
   await page.getByRole('img', { name: 'Photo 1' }).waitFor();
+  if (await description.inputValue() !== 'A calm family boat. Not saved yet.') throw new Error('a photo upload wiped the unsaved description');
+  await description.fill('A calm family boat.');
   await page.locator('input[name=photo]').setInputFiles('$second_photo');
   await page.getByRole('img', { name: 'Photo 2' }).waitFor();
 }" > /dev/null

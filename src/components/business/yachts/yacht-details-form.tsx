@@ -61,7 +61,7 @@ const YachtDetailsForm = ({ yacht, options, specsEditable, presentationEditable,
     });
 
   return (
-    <Formik key={yacht.revision} initialValues={initialValues} onSubmit={submit}>
+    <Formik key={JSON.stringify(initialValues)} initialValues={initialValues} onSubmit={submit}>
       {({ isSubmitting }) => (
         <Form className="flex flex-col gap-5" aria-label={t('yachts.details')}>
           {identityEditable ? (
@@ -84,7 +84,7 @@ const YachtDetailsForm = ({ yacht, options, specsEditable, presentationEditable,
           {specsEditable ? (
             <>
               <div className="grid gap-4 sm:grid-cols-4">
-                {NUMBERS.map(key => <NumberField key={key} name={key} label={t(`yachts.field.${key}`)} min={POSITIVE.includes(key) ? 0.1 : 0} step="any" />)}
+                {NUMBERS.map(key => <NumberField key={key} name={key} label={t(`yachts.field.${key}`)} min={POSITIVE.includes(key) ? 0.1 : 0} step={POSITIVE.includes(key) ? 'any' : 1} />)}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField name="sailType" label={t('yachts.field.sailType')} options={optionsOf(options.sailTypes)} />
