@@ -30,6 +30,8 @@ const ROUTES = {
   BUSINESS_LISTINGS: '/business/listings',
   BUSINESS_BOOKINGS: '/business/bookings',
   BUSINESS_LISTINGS_SKIPPERS: (id: Id) => `/business/listings/skippers/${id}`,
+  BUSINESS_LISTINGS_YACHT: (id: Id) => `/business/listings/yachts/${id}`,
+  BUSINESS_YACHT_CONNECTIONS: '/business/yacht-connections',
   LISTING_CREW_FIRST_STEP: (id: Id): string => ROUTES.LISTING_CREW_PERSONAL(id),
   LISTING_CREW_PERSONAL: (id: Id) => `/listing/crew/${id}/personal`,
   LISTING_CREW_PROFILE: (id: Id) => `/listing/crew/${id}/profile`,
@@ -73,6 +75,9 @@ const ROUTES = {
   ADMIN_PAYOUTS: '/admin/payouts',
   ADMIN_PLACE_REVIEWS: '/admin/place-reviews',
   ADMIN_LISTINGS_SKIPPERS: '/admin/listings/skippers',
+  ADMIN_YACHT_REVIEWS: '/admin/yacht-reviews',
+  ADMIN_YACHT_REVIEW: (id: Id) => `/admin/yacht-reviews/${id}`,
+  ADMIN_YACHT_GRANTS: '/admin/yacht-grants',
 };
 
 export default ROUTES;

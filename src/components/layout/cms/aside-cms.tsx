@@ -15,6 +15,8 @@ const ITEMS = [
   { href: ROUTES.ADMIN_BOOKINGS, label: 'admin.nav.bookings' },
   { href: ROUTES.ADMIN_PAYOUTS, label: 'admin.nav.payouts' },
   { href: ROUTES.ADMIN_LISTINGS_SKIPPERS, label: 'admin.nav.skippers' },
+  { href: ROUTES.ADMIN_YACHT_REVIEWS, label: 'admin.nav.yachtReviews' },
+  { href: ROUTES.ADMIN_YACHT_GRANTS, label: 'admin.nav.yachtGrants' },
   { href: ROUTES.CMS_EMAIL_TEMPLATES, label: 'admin.nav.emailTemplates' },
   { href: ROUTES.CMS_NEWSLETTER, label: 'admin.nav.newsletter' },
   { href: ROUTES.CMS_SETTINGS, label: 'admin.nav.settings' },
