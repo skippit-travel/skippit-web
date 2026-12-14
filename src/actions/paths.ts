@@ -2,6 +2,9 @@ type Id = string | number;
 
 const admin = '/api/admin';
 const skipper = (id: Id) => `/api/business/listings/skippers/${id}`;
+const ownerYacht = (id: Id) => `/api/business/listings/yachts/${id}`;
+const ownerReview = (id: Id) => `/api/business/yacht-reviews/${id}`;
+const ownerConnection = (id: Id) => `/api/business/yacht-connections/${id}`;
 
 export const paths = {
   authToken: '/authentication/token',
@@ -48,6 +51,16 @@ export const paths = {
   adminListingsSkipper: (id: Id) => `${admin}/listings/skippers/${id}`,
   adminListingsSkipperStatus: (id: Id) => `${admin}/listings/skippers/${id}/status`,
   adminListingsSkipperReject: (id: Id) => `${admin}/listings/skippers/${id}/reject`,
+  adminYachtReviews: `${admin}/yacht-reviews`,
+  adminYachtReview: (id: Id) => `${admin}/yacht-reviews/${id}`,
+  adminYachtReviewProof: (id: Id, fileId: Id) => `${admin}/yacht-reviews/${id}/proofs/${fileId}`,
+  adminYachtReviewApprove: (id: Id) => `${admin}/yacht-reviews/${id}/approve`,
+  adminYachtReviewReject: (id: Id) => `${admin}/yacht-reviews/${id}/reject`,
+  adminYachtGrants: `${admin}/yacht-grants`,
+  adminYachtGrant: (id: Id) => `${admin}/yacht-grants/${id}`,
+  adminYachtGrantReject: (id: Id) => `${admin}/yacht-grants/${id}/reject`,
+  adminYachtGrantRevoke: (id: Id) => `${admin}/yacht-grants/${id}/revoke`,
+  adminYachtGrantCatalogue: (connectionId: Id) => `${admin}/yacht-grants/catalogue/${connectionId}`,
 
   users: '/api/users',
   commons: '/api/commons',
@@ -85,6 +98,33 @@ export const paths = {
   businessSkipperQualification: (id: Id, qualificationId: Id) => `${skipper(id)}/qualifications/${qualificationId}`,
   businessSkipperAvailability: (id: Id) => `${skipper(id)}/availability`,
   businessSkipperAvailabilityDates: (id: Id) => `${skipper(id)}/availability/dates`,
+
+  ownerYachts: '/api/business/listings/yachts',
+  ownerYachtOptions: '/api/business/listings/yachts/options',
+  ownerYacht,
+  ownerYachtSchedules: (id: Id) => `${ownerYacht(id)}/schedules`,
+  ownerYachtRates: (id: Id) => `${ownerYacht(id)}/rates`,
+  ownerYachtLimits: (id: Id) => `${ownerYacht(id)}/limits`,
+  ownerYachtBlocks: (id: Id) => `${ownerYacht(id)}/blocks`,
+  ownerYachtBlock: (id: Id, blockId: Id) => `${ownerYacht(id)}/blocks/${blockId}`,
+  ownerYachtPhotos: (id: Id) => `${ownerYacht(id)}/photos`,
+  ownerYachtPhoto: (id: Id, photoId: Id) => `${ownerYacht(id)}/photos/${photoId}`,
+  ownerYachtRemotePhotos: (id: Id) => `${ownerYacht(id)}/remote-photos`,
+  ownerYachtStatus: (id: Id) => `${ownerYacht(id)}/status`,
+  ownerYachtPreview: (id: Id) => `${ownerYacht(id)}/preview`,
+  ownerYachtIdentity: (id: Id) => `${ownerYacht(id)}/identity`,
+  ownerReviews: '/api/business/yacht-reviews',
+  ownerReview,
+  ownerReviewProofs: (id: Id) => `${ownerReview(id)}/proofs`,
+  ownerReviewProof: (id: Id, fileId: Id) => `${ownerReview(id)}/proofs/${fileId}`,
+  ownerReviewSubmit: (id: Id) => `${ownerReview(id)}/submit`,
+  ownerReviewWithdraw: (id: Id) => `${ownerReview(id)}/withdraw`,
+  ownerConnections: '/api/business/yacht-connections',
+  ownerConnectionProviders: '/api/business/yacht-connections/providers',
+  ownerConnectionConsent: (id: Id) => `${ownerConnection(id)}/consent`,
+  ownerConnectionDisconnect: (id: Id) => `${ownerConnection(id)}/disconnect`,
+  ownerConnectionPreview: (id: Id) => `${ownerConnection(id)}/preview`,
+  ownerConnectionImports: (id: Id) => `${ownerConnection(id)}/imports`,
 
   searchCrew: '/api/search/crew',
   searchYachts: '/api/search/yachts',

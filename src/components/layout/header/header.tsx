@@ -8,6 +8,7 @@ import useI18n from 'i18n/use-i18n';
 import useLogout from 'hooks/auth/use-logout';
 import useUnreadCount from 'hooks/messaging/use-unread-count';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
+import useCreateDraftYacht from 'hooks/listings/use-create-draft-yacht';
 import ROUTES from 'utils/vars/routes';
 import UnreadBadge from 'components/general/unread-badge';
 import SignUpModal from 'components/auth/register/sign-up-modal';
@@ -28,6 +29,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   const logout = useLogout();
   const pathname = usePathname() ?? '';
   const createDraftSkipper = useCreateDraftSkipper();
+  const createDraftYacht = useCreateDraftYacht();
   const unreadCount = useUnreadCount(isAuthenticated);
   const [signUpOpen, setSignUpOpen] = useState(false);
   const isBusiness = authorities.includes(Permission.BUSINESS);
@@ -70,9 +72,14 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
           <LanguageSwitcher className={`${navLinkClass} hidden lg:flex`} />
           {!isBusiness && (
             isAuthenticated ? (
-              <button type="button" onClick={createDraftSkipper} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>
-                {t('header.become.skipper')}
-              </button>
+              <>
+                <button type="button" onClick={createDraftYacht} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>
+                  {t('header.list.yacht')}
+                </button>
+                <button type="button" onClick={createDraftSkipper} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>
+                  {t('header.become.skipper')}
+                </button>
+              </>
             ) : (
               <Link href={ROUTES.REGISTER_SKIPPER} className={`${navLinkClass} hidden lg:flex`}>
                 {t('header.become.skipper')}

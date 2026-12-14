@@ -4,6 +4,7 @@ import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import LanguageSwitcher from 'components/layout/language-switcher';
 import useCreateDraftSkipper from 'hooks/listings/use-create-draft-skipper';
+import useCreateDraftYacht from 'hooks/listings/use-create-draft-yacht';
 
 type Props = {
   isAuthenticated: boolean;
@@ -15,6 +16,7 @@ const linkClass = 'cursor-pointer text-sm text-muted no-underline hover:text-ink
 const Footer = ({ isAuthenticated = false, authorities = [] }: Props) => {
   const { t } = useI18n();
   const createDraftSkipper = useCreateDraftSkipper();
+  const createDraftYacht = useCreateDraftYacht();
   return (
     <footer className="border-t border-line bg-white font-sans">
       <div className="mx-auto flex max-w-page flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-12">
@@ -32,6 +34,13 @@ const Footer = ({ isAuthenticated = false, authorities = [] }: Props) => {
               ) : (
                 <Link href={ROUTES.REGISTER_SKIPPER} className={linkClass}>{t('header.become.skipper')}</Link>
               )}
+            </li>
+          )}
+          {isAuthenticated && !authorities.includes(Permission.BUSINESS) && (
+            <li>
+              <button type="button" onClick={createDraftYacht} className={`${linkClass} font-sans`}>
+                {t('header.list.yacht')}
+              </button>
             </li>
           )}
           <li><LanguageSwitcher className={linkClass} /></li>

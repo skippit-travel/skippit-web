@@ -10,6 +10,7 @@ type Props = {
   required?: boolean;
   min?: number;
   max?: number;
+  step?: number | 'any';
   className?: string;
 };
 
