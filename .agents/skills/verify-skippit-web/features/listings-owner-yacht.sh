@@ -8,10 +8,10 @@
 # expects: Save stores the name, category, guests, cabins and descriptions and confirms with Saved (yacht-details-form.tsx: YachtDetailsForm, submit; use-api-action.ts: useApiAction) -> Save details
 # expects: photos upload one at a time, Move earlier (the yachts photos earlier button of yacht-photos.tsx) and Move later (the yachts photos later button of yacht-photos.tsx) reorder them, a photo can be deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
 # expects: a departure from a chosen marina with check-in days and minimum nights is added to the list and stored (yacht-departures.tsx: YachtDepartures, DepartureField, toDto) -> Add a departure
-# expects: a rate for a date range, the trip length and a blocked week are stored and listed, and a blocked week can be unblocked (yacht-calendar.tsx: YachtCalendar) -> Set rates and block dates
+# expects: a rate for a date range, the trip length and a blocked week are stored and listed, a refused block keeps the chosen dates, and a blocked week can be unblocked (yacht-calendar.tsx: YachtCalendar) -> Set rates and block dates
 # expects: submitting without a proof shows the backend's reason, and with a proof and note the listing waits for review with its fields read-only (owner-review-panel.tsx: OwnerReviewPanel, upload, refresh; [id].tsx: BusinessYachtPage) -> Submit with proof
 # expects: the owner downloads their own proof (owner-review-panel.tsx: OwnerReviewPanel; download-file.ts: downloadFile) -> Submit with proof
-# expects: Withdraw takes the listing back to a draft the owner can edit (owner-review-panel.tsx: OwnerReviewPanel) -> Withdraw
+# expects: Withdraw takes the listing back to a draft the owner can edit, and a submitted note does not linger in the field (owner-review-panel.tsx: OwnerReviewPanel) -> Withdraw
 # expects: a draft can be deleted after a confirmation, which returns to Listings (yacht-overview.tsx: YachtOverview; [id].tsx: remove) -> Delete a draft
 
 owner=verify-listings-owner-yacht-$EPOCHSECONDS@example.com
@@ -51,7 +51,7 @@ pw.sh run-code "async page => {
   await page.waitForURL(/\/business\/listings\/yachts\/$yid$/);
 }" > /dev/null
 
-step "Save details" "Fill the name, category Sailing yacht, builder, model, 6 guests, 3 cabins and the English and Greek descriptions and choose Save; Saved is shown and the backend stores every value."
+step "Save details" "Fill the name, category Sailing yacht, builder, model, 6 guests, 3 cabins, a draught of 1.85 m and the English and Greek descriptions and choose Save; Saved is shown and the backend stores every value."
 pw.sh run-code "async page => {
   const form = page.getByRole('form', { name: 'Details' });
   await form.getByRole('textbox', { name: 'Name' }).fill('Verify Meltemi');
@@ -60,13 +60,14 @@ pw.sh run-code "async page => {
   await form.getByRole('textbox', { name: 'Model' }).fill('Verify 38');
   await form.getByRole('spinbutton', { name: 'Guests' }).fill('6');
   await form.getByRole('spinbutton', { name: 'Cabins' }).fill('3');
+  await form.getByRole('spinbutton', { name: 'Draught (m)' }).fill('1.85');
   await form.getByRole('textbox', { name: 'Description in English' }).fill('A calm family boat.');
   await form.getByRole('textbox', { name: 'Description in Greek' }).fill('Ήρεμο οικογενειακό σκάφος.');
   await form.getByRole('button', { name: 'Save' }).click();
   await page.getByText('Saved', { exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Verify Meltemi' }).waitFor();
 }" > /dev/null
-yacht | jq -e '.name == "Verify Meltemi" and .maxPersons == 6 and .cabins == 3 and .descriptionEn == "A calm family boat." and .descriptionEl == "Ήρεμο οικογενειακό σκάφος." and .category != null and .builder == "Verify Yards" and .model == "Verify 38"' > /dev/null
+yacht | jq -e '.name == "Verify Meltemi" and .maxPersons == 6 and .cabins == 3 and .draught == 1.85 and .descriptionEn == "A calm family boat." and .descriptionEl == "Ήρεμο οικογενειακό σκάφος." and .category != null and .builder == "Verify Yards" and .model == "Verify 38"' > /dev/null
 
 step "Add photos" "Upload two photos, move the second one earlier, then the new first one later and the second one earlier again, then delete the photo now second; the backend keeps one photo, the one uploaded second."
 pw.sh run-code "async page => {
@@ -106,7 +107,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 yacht | jq -e '.schedules | length == 1 and .[0].departure.name == "Olympic Marina" and .[0].checkInDays == ["SATURDAY"] and .[0].checkOutDays == ["SATURDAY"] and .[0].minNights == 7' > /dev/null
 
-step "Set rates and block dates" "Price 5 to 26 June 2027 at 300 EUR a night, limit trips to 7-14 days and block 12 to 19 June 2027, then unblock it and block it again; each is listed and stored, and nothing is missing any more."
+step "Set rates and block dates" "Price 5 to 26 June 2027 at 300 EUR a night, limit trips to 7-14 days; blocking 19 to 19 June is refused and keeps the chosen dates, then block 12 to 19 June 2027, unblock it and block it again; each is listed and stored, and nothing is missing any more."
 pw.sh run-code "async page => {
   let form = page.getByRole('form', { name: 'Set rate' });
   $(pick_day from '5th')
@@ -120,8 +121,12 @@ pw.sh run-code "async page => {
   await form.getByRole('button', { name: 'Save' }).click();
   await page.getByText('Saved', { exact: true }).first().waitFor();
   form = page.getByRole('form', { name: 'Block dates' });
-  $(pick_day from '12th')
+  $(pick_day from '19th')
   $(pick_day to '19th')
+  await form.getByRole('button', { name: 'Block dates' }).click();
+  await page.getByText('The period must end after it starts').first().waitFor();
+  await form.locator('button[name=to]', { hasText: '19 Jun 2027' }).waitFor();
+  $(pick_day from '12th')
   await form.getByRole('button', { name: 'Block dates' }).click();
   await page.getByRole('button', { name: /^Unblock from 12 Jun 2027/ }).click();
   await page.getByText('No blocked dates.').waitFor();
@@ -153,11 +158,12 @@ pw.sh run-code "async page => {
 cmp "$EVIDENCE/downloaded.pdf" "$fixtures/yacht-registration.pdf"
 yacht | jq -e '.status == "PENDING" and .review.state == "PENDING" and .review.proofs == 1' > /dev/null
 
-step "Withdraw" "Choose Withdraw; the listing is a draft again and its details can be saved."
+step "Withdraw" "Choose Withdraw; the listing is a draft again, its details can be saved and the note field is empty for the next submission."
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Withdraw' }).click();
   await page.getByText('Not submitted', { exact: true }).waitFor();
   await page.getByRole('form', { name: 'Details' }).getByRole('button', { name: 'Save' }).waitFor();
+  if (await page.getByRole('textbox', { name: 'Note for staff' }).inputValue()) throw new Error('the submitted note is still in the field');
 }" > /dev/null
 yacht | jq -e '.status == "DRAFT" and .review.state == "DRAFT"' > /dev/null
 
