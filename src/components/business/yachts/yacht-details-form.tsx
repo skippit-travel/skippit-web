@@ -67,8 +67,8 @@ const YachtDetailsForm = ({ yacht, options, specsEditable, presentationEditable,
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField name="name" label={t('yachts.field.name')} required maxLength={120} />
               <SelectField name="category" label={t('yachts.field.category')} options={optionsOf(options.categories)} required />
-              <TextField name="builder" label={t('yachts.field.builder')} maxLength={120} />
-              <TextField name="model" label={t('yachts.field.model')} maxLength={120} />
+              <TextField name="builder" label={t('yachts.field.builder')} required maxLength={120} />
+              <TextField name="model" label={t('yachts.field.model')} required maxLength={120} />
             </div>
           ) : (
             <FactList
