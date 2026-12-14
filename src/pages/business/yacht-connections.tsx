@@ -19,7 +19,6 @@ import { primaryButtonClass, secondaryButtonClass } from 'components/general/but
 import type * as Api from 'utils/shapes/api-types';
 
 const NO_GRANTS: Api.OwnerGrantResponse[] = [];
-const NO_PROVIDERS: Api.OwnerProviderResponse[] = [];
 const NO_REVIEWS: Api.OwnerReviewResponse[] = [];
 const NO_YACHTS: Api.OwnerYachtTeaserResponse[] = [];
 const RIGHTS = ['canImport', 'canSync', 'canBook', 'presentation', 'calendar'] as const;
@@ -29,7 +28,7 @@ const YachtConnectionsPage = () => {
   const run = useApiAction();
   const [previewing, setPreviewing] = useState<number>();
   const { data: grants = NO_GRANTS, mutate: mutateGrants } = useSWR<Api.OwnerGrantResponse[]>(paths.ownerConnections);
-  const { data: providers = NO_PROVIDERS } = useSWR<Api.OwnerProviderResponse[]>(paths.ownerConnectionProviders);
+  const { data: providers } = useSWR<Api.OwnerProviderResponse[]>(paths.ownerConnectionProviders);
   const { data: reviews = NO_REVIEWS, mutate: mutateReviews } = useSWR<Api.OwnerReviewResponse[]>(paths.ownerReviews);
   const { data: yachts = NO_YACHTS, mutate: mutateYachts } = useSWR<Api.OwnerYachtTeaserResponse[]>(paths.ownerYachts);
   const claims = reviews.filter(review => review.kind === 'CLAIM' && review.state !== 'WITHDRAWN');
@@ -45,9 +44,8 @@ const YachtConnectionsPage = () => {
       <div className="mx-auto w-full max-w-4xl">
         <LayoutTitle title={t('yachts.connections.title')} />
         <ListingSection title={t('yachts.connections.request')} description={t('yachts.connections.requestHelp')}>
-          <Formik
+          {providers && <Formik
             initialValues={{ provider: providers[0]?.provider ?? '', account: '', note: '' }}
-            enableReinitialize
             onSubmit={async (values, { resetForm }) => {
               const ok = await act(api.post(paths.ownerConnections, { provider: values.provider, account: values.account.trim(), note: values.note.trim() || undefined }), 'yachts.connections.requested');
               if (ok) resetForm();
@@ -63,7 +61,7 @@ const YachtConnectionsPage = () => {
                 </div>
               </Form>
             )}
-          </Formik>
+          </Formik>}
         </ListingSection>
         <ListingSection title={t('yachts.connections.list')}>
           {grants.length === 0 && <p className="m-0 text-[15px] text-muted">{t('yachts.connections.empty')}</p>}
