@@ -111,6 +111,7 @@ export const paths = {
   ownerYachtPhoto: (id: Id, photoId: Id) => `${ownerYacht(id)}/photos/${photoId}`,
   ownerYachtRemotePhotos: (id: Id) => `${ownerYacht(id)}/remote-photos`,
   ownerYachtStatus: (id: Id) => `${ownerYacht(id)}/status`,
+  ownerYachtPreview: (id: Id) => `${ownerYacht(id)}/preview`,
   ownerYachtIdentity: (id: Id) => `${ownerYacht(id)}/identity`,
   ownerReviews: '/api/business/yacht-reviews',
   ownerReview,

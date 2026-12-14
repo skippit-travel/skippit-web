@@ -31,6 +31,7 @@ const ROUTES = {
   BUSINESS_BOOKINGS: '/business/bookings',
   BUSINESS_LISTINGS_SKIPPERS: (id: Id) => `/business/listings/skippers/${id}`,
   BUSINESS_LISTINGS_YACHT: (id: Id) => `/business/listings/yachts/${id}`,
+  BUSINESS_LISTINGS_YACHT_PREVIEW: (id: Id) => `/business/listings/yachts/${id}/preview`,
   BUSINESS_YACHT_CONNECTIONS: '/business/yacht-connections',
   LISTING_CREW_FIRST_STEP: (id: Id): string => ROUTES.LISTING_CREW_PERSONAL(id),
   LISTING_CREW_PERSONAL: (id: Id) => `/listing/crew/${id}/personal`,

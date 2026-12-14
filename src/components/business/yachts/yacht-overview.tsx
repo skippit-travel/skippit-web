@@ -1,4 +1,6 @@
-import { Trash2 } from 'lucide-react';
+import Link from 'next/link';
+import { Eye, Trash2 } from 'lucide-react';
+import ROUTES from 'utils/vars/routes';
 import useI18n from 'i18n/use-i18n';
 import Alert from 'components/general/alert';
 import Switch from 'components/general/switch';
@@ -21,6 +23,10 @@ const YachtOverview = ({ yacht, onStatus, onDelete, onReviewChanged }: Props) =>
       <div className="flex flex-wrap items-center gap-3">
         <span className="rounded-full bg-tint-strong px-3 py-1 text-sm font-semibold text-ink" data-status={yacht.status}>{t(`yachts.status.${yacht.status}`)}</span>
         {shown && <Switch checked={yacht.status === 'ACTIVE'} label={t('yachts.visible')} onChange={checked => onStatus(checked ? 'ACTIVE' : 'HIDDEN')} />}
+        <Link href={ROUTES.BUSINESS_LISTINGS_YACHT_PREVIEW(yacht.id)} target="_blank" className="inline-flex h-10 items-center gap-2 rounded-control px-3 text-[15px] font-semibold text-ink no-underline hover:bg-tint">
+          <Eye className="size-4" aria-hidden />
+          {t('yachts.preview')}
+        </Link>
         {deletable && (
           <button type="button" onClick={onDelete} className="ml-auto inline-flex h-10 cursor-pointer items-center gap-2 rounded-control border-0 bg-transparent px-3 font-sans text-[15px] font-semibold text-danger hover:bg-danger-tint">
             <Trash2 className="size-4" aria-hidden />
