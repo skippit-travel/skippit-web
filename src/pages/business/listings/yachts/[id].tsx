@@ -39,6 +39,7 @@ const BusinessYachtPage = () => {
   const save = async (request: Promise<{ data: Api.OwnerYachtResponse }>) => {
     const result = await run(request, 'yachts.saved');
     if (result.ok) await mutate(result.data, { revalidate: false });
+    return result.ok;
   };
   const query = { locale };
 

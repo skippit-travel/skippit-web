@@ -3,6 +3,7 @@ import { Download } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
 import downloadFile from 'utils/helpers/download-file';
+import useApiAction from 'hooks/listings/use-api-action';
 import Alert from 'components/general/alert';
 import FactList from 'components/general/fact-list';
 import PhotoStrip from 'components/cms/listings/photo-strip';
@@ -20,6 +21,7 @@ const Heading = ({ children }: { children: string }) => <h2 className="m-0 font-
 
 const AdminYachtReview = ({ detail, onApprove, onReject }: Props) => {
   const { t, formatDate } = useI18n();
+  const run = useApiAction();
   const [rejecting, setRejecting] = useState(false);
   const { review, listing, claim } = detail;
   const when = (value?: string) => (value ? formatDate(new Date(value), 'd MMM yyyy HH:mm') : undefined);
@@ -69,7 +71,7 @@ const AdminYachtReview = ({ detail, onApprove, onReject }: Props) => {
           {review.proofs.map(proof => (
             <li key={proof.id} className="flex items-center gap-2 text-[15px]">
               <span className="flex-1">{proof.name}</span>
-              <button type="button" aria-label={t('yachts.review.download', { name: proof.name })} onClick={() => downloadFile(paths.adminYachtReviewProof(review.id, proof.id), proof.name)} className={`${iconButtonClass} text-ink hover:bg-tint`}>
+              <button type="button" aria-label={t('yachts.review.download', { name: proof.name })} onClick={() => run(downloadFile(paths.adminYachtReviewProof(review.id, proof.id), proof.name))} className={`${iconButtonClass} text-ink hover:bg-tint`}>
                 <Download className="size-4" aria-hidden />
               </button>
             </li>

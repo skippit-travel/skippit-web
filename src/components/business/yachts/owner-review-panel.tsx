@@ -55,7 +55,7 @@ const OwnerReviewPanel = ({ reviewId, onChanged }: Props) => {
           {review.proofs.map(proof => (
             <li key={proof.id} className="flex items-center gap-2 text-[15px]">
               <span className="min-w-0 flex-1 truncate">{proof.name}</span>
-              <button type="button" aria-label={t('yachts.review.download', { name: proof.name })} onClick={() => downloadFile(paths.ownerReviewProof(reviewId, proof.id), proof.name)} className={`${iconButtonClass} text-ink hover:bg-tint`}>
+              <button type="button" aria-label={t('yachts.review.download', { name: proof.name })} onClick={() => run(downloadFile(paths.ownerReviewProof(reviewId, proof.id), proof.name))} className={`${iconButtonClass} text-ink hover:bg-tint`}>
                 <Download className="size-4" aria-hidden />
               </button>
               {editable && (
@@ -75,7 +75,11 @@ const OwnerReviewPanel = ({ reviewId, onChanged }: Props) => {
       )}
       <div className="flex flex-wrap gap-3">
         {editable && (
-          <button type="button" onClick={async () => refresh(await run(api.post(paths.ownerReviewSubmit(reviewId), { note: note.trim() || undefined }), 'yachts.review.submitted'))} className={primaryButtonClass}>
+          <button type="button" onClick={async () => {
+            const result = await run(api.post(paths.ownerReviewSubmit(reviewId), { note: note.trim() || undefined }), 'yachts.review.submitted');
+            if (result.ok) setNote('');
+            await refresh(result);
+          }} className={primaryButtonClass}>
             {t('yachts.review.submit')}
           </button>
         )}

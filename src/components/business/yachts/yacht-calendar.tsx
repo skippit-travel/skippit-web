@@ -10,10 +10,10 @@ import type * as Api from 'utils/shapes/api-types';
 type Props = {
   yacht: Api.OwnerYachtResponse;
   editable: boolean;
-  onRates: (rates: Api.OwnerRatesDto) => Promise<unknown>;
+  onRates: (rates: Api.OwnerRatesDto) => Promise<boolean>;
   onClearRates: (from: string, to: string) => Promise<unknown>;
   onLimits: (limits: Api.OwnerLimitsDto) => Promise<unknown>;
-  onBlock: (block: Api.OwnerBlockDto) => Promise<unknown>;
+  onBlock: (block: Api.OwnerBlockDto) => Promise<boolean>;
   onUnblock: (blockId: number) => Promise<unknown>;
 };
 
@@ -46,7 +46,7 @@ const YachtCalendar = ({ yacht, editable, onRates, onClearRates, onLimits, onBlo
             initialValues={{ ...range, amount: '' as number | '' }}
             onSubmit={(values, { resetForm }) => {
               if (!values.from || !values.to || values.amount === '') return;
-              return onRates({ from: values.from, to: values.to, amount: Number(values.amount) }).then(() => resetForm());
+              return onRates({ from: values.from, to: values.to, amount: Number(values.amount) }).then(saved => saved && resetForm());
             }}
           >
             {({ isSubmitting, values }) => (
@@ -102,7 +102,7 @@ const YachtCalendar = ({ yacht, editable, onRates, onClearRates, onLimits, onBlo
             initialValues={range}
             onSubmit={(values, { resetForm }) => {
               if (!values.from || !values.to) return;
-              return onBlock({ from: values.from, to: values.to }).then(() => resetForm());
+              return onBlock({ from: values.from, to: values.to }).then(saved => saved && resetForm());
             }}
           >
             {({ isSubmitting, values }) => (

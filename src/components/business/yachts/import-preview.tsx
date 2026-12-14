@@ -24,6 +24,7 @@ const ImportPreview = ({ grantId, ownYachts, onImported }: Props) => {
   const [presentation, setPresentation] = useState(true);
   const [calendar, setCalendar] = useState(true);
   const [results, setResults] = useState<Api.ImportResult[]>([]);
+  const [committing, setCommitting] = useState(false);
   if (!preview) return null;
 
   const modes: Api.ImportMode[] = [...(preview.sync ? ['SYNC' as const] : []), ...(preview.once ? ['ONCE' as const] : [])];
@@ -45,14 +46,16 @@ const ImportPreview = ({ grantId, ownYachts, onImported }: Props) => {
   };
 
   const commit = async () => {
-    if (!activeMode) return;
+    if (!activeMode || committing) return;
     const boats = preview.boats
       .filter(boat => chosen[keyOf(boat)])
       .map(boat => {
         const target = chosen[keyOf(boat)];
         return { scope: boat.scope, key: boat.key, expected: boat.outcome, listing: target === NEW_LISTING ? undefined : Number(target) };
       });
+    setCommitting(true);
     const result = await run(api.post<Api.OwnerImportResponse>(paths.ownerConnectionImports(grantId), { mode: activeMode, presentation: preview.presentation && presentation, calendar: preview.calendar && calendar, boats }));
+    setCommitting(false);
     if (!result.ok) return;
     setResults(result.data.results);
     setChosen({});
@@ -89,8 +92,8 @@ const ImportPreview = ({ grantId, ownYachts, onImported }: Props) => {
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {preview.boats.map(boat => {
           const key = keyOf(boat);
-          const pickable = PICKABLE.includes(boat.outcome);
           const options = targets(boat);
+          const pickable = PICKABLE.includes(boat.outcome) && options.length > 0;
           return (
             <li key={key} className="flex flex-col gap-2 rounded-control border border-line px-4 py-3 sm:flex-row sm:items-center" data-boat={boat.name ?? boat.key} data-outcome={boat.outcome}>
               <label className="flex min-w-0 flex-1 items-start gap-3">
@@ -114,7 +117,7 @@ const ImportPreview = ({ grantId, ownYachts, onImported }: Props) => {
         })}
       </ul>
       <div>
-        <button type="button" onClick={commit} disabled={!activeMode || Object.keys(chosen).length === 0} className={primaryButtonClass}>{t('yachts.import.commit')}</button>
+        <button type="button" onClick={commit} disabled={committing || !activeMode || Object.keys(chosen).length === 0} className={primaryButtonClass}>{t('yachts.import.commit')}</button>
       </div>
       {results.length > 0 && (
         <ul className="m-0 flex list-none flex-col gap-1 p-0 text-[15px]" aria-label={t('yachts.import.results')}>

@@ -119,8 +119,8 @@ const YachtDepartures = ({ schedules, editable, onSave }: Props) => {
               <NumberField name="minNights" label={t('yachts.departures.minNights')} min={1} />
               <SelectField name="checkInDays" multiple label={t('yachts.departures.checkInDays')} options={dayOptions} required />
               <SelectField name="checkOutDays" multiple label={t('yachts.departures.checkOutDays')} options={dayOptions} />
-              <TextField name="checkInTime" label={t('yachts.departures.checkInTime')} required />
-              <TextField name="checkOutTime" label={t('yachts.departures.checkOutTime')} required />
+              <TextField name="checkInTime" type="time" label={t('yachts.departures.checkInTime')} required />
+              <TextField name="checkOutTime" type="time" label={t('yachts.departures.checkOutTime')} required />
               <DatePickerField name="validFrom" label={t('yachts.departures.validFrom')} />
               <DatePickerField name="validTo" label={t('yachts.departures.validTo')} />
               <CheckboxField name="weeklyRates" label={t('yachts.departures.weeklyRates')} className="sm:col-span-2" />

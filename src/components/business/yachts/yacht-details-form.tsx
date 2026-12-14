@@ -19,6 +19,7 @@ type Props = {
 
 const NUMBERS = ['cabins', 'berths', 'wc', 'draught', 'enginePower', 'fuelTank', 'waterTank', 'maxPersons'] as const;
 const CHARTER_TYPES: Api.CharterType[] = ['SKIPPERED', 'BAREBOAT'];
+const POSITIVE: (typeof NUMBERS)[number][] = ['draught', 'enginePower'];
 
 const toNumber = (value: string | number | null | undefined) => (value === '' || value == null ? undefined : Number(value));
 
@@ -83,7 +84,7 @@ const YachtDetailsForm = ({ yacht, options, specsEditable, presentationEditable,
           {specsEditable ? (
             <>
               <div className="grid gap-4 sm:grid-cols-4">
-                {NUMBERS.map(key => <NumberField key={key} name={key} label={t(`yachts.field.${key}`)} min={0} />)}
+                {NUMBERS.map(key => <NumberField key={key} name={key} label={t(`yachts.field.${key}`)} min={POSITIVE.includes(key) ? 0.1 : 0} step="any" />)}
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <SelectField name="sailType" label={t('yachts.field.sailType')} options={optionsOf(options.sailTypes)} />

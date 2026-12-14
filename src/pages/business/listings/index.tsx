@@ -30,7 +30,7 @@ const ListingsPage = () => {
   const { data: yachts = NO_YACHTS, isLoading: yachtsLoading } = useSWR<Api.OwnerYachtTeaserResponse[]>(paths.ownerYachts);
 
   const createYacht = async () => {
-    const result = await run(api.post<Api.OwnerYachtResponse>(paths.ownerYachts));
+    const result = await run(api.post<Api.ListingRefResponse>(paths.ownerYachts));
     if (result.ok) await router.push(ROUTES.BUSINESS_LISTINGS_YACHT(result.data.id));
   };
 
