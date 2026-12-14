@@ -3,7 +3,7 @@
 # covers: /admin
 # shares: nausys: the Nausys catalogue copy, its download log and the availability dates of the Nausys yachts
 # expects: the dashboard shows a card per yacht connection with its name, provider, health facts, warnings and its buttons (index.tsx: CmsDashboard; connection-health.tsx: ConnectionHealth) -> Open dashboard
-# expects: the facts show the last download, the last complete download, supplier yachts, listings, searchable, waiting for availability and the open place reviews with a link to the reviews (connection-health.tsx: ConnectionHealth) -> Open dashboard
+# expects: the facts show the last download, the last complete download, supplier yachts, listings, searchable without dates, missing availability among searchable listings, excluded by closed markets and the open place reviews with a link to the reviews (connection-health.tsx: ConnectionHealth) -> Open dashboard
 # expects: the admin layout shows the header, the title, the footer and the Admin navigation with a link to every admin page, Place reviews after Places (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Open dashboard
 # expects: on a wide screen the admin layout takes the whole width, with the Admin navigation at the left edge of the page and the content filling the rest (layout-cms.tsx: LayoutCms; aside-cms.tsx: AsideCms) -> Full width layout
 # expects: a connection that never downloaded shows its download times as never (connection-health.tsx: ConnectionHealth) -> Never downloaded
@@ -45,7 +45,7 @@ connection=$(api.sh --as "$admin" GET /api/admin/yacht-connections | jq -er 'fir
 nausys-stub.sh post reset > /dev/null
 sync_all
 
-step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 14 admin pages show, and the Nausys card shows its provider, the health facts and warnings of the backend, the open reviews linking to the place reviews, and the buttons Sync now, Import once, Read availability, Reprocess stored copy; Delete availabilities shows once, above the cards."
+step "Open dashboard" "Open /admin; the header, the Dashboard title, the footer and the Admin navigation with links to all 16 admin pages show, and the Nausys card shows its provider, the health facts and warnings of the backend, the open reviews linking to the place reviews, and the buttons Sync now, Import once, Read availability, Reprocess stored copy; Delete availabilities shows once, above the cards."
 signin.sh "$admin" /admin
 health > "$EVIDENCE/health.json"
 pw.sh run-code "async page => {
@@ -59,7 +59,7 @@ pw.sh run-code "async page => {
   if (await card.getByRole('button', { name: 'Delete availabilities', exact: true }).count() !== 0) throw new Error('Delete availabilities sits inside the card');
   const health = $(cat "$EVIDENCE/health.json");
   const fact = async label => (await card.locator('dt', { hasText: label }).first().locator('xpath=following-sibling::dd').first().textContent()).trim();
-  const expected = [['Supplier yachts', health.supplierYachts], ['Listings', health.listings], ['Searchable', health.searchable], ['Waiting for availability', health.staleListings], ['Open place reviews', health.openReviews]];
+  const expected = [['Supplier yachts', health.supplierYachts], ['Listings', health.listings], ['Searchable without dates', health.searchable], ['Searchable listings missing availability', (health.staleListings ?? 0) + ' / ' + (health.searchable ?? 0)], ['Excluded by closed markets', health.outcomes.CLOSED_MARKET], ['Open place reviews', health.openReviews]];
   for (const [label, value] of expected) if (await fact(label) !== String(value ?? 0)) throw new Error(label + ' shows ' + await fact(label) + ', not ' + value);
   await card.locator('dt', { hasText: 'Last download' }).first().waitFor();
   await card.locator('dt', { hasText: 'Last complete download' }).waitFor();
@@ -70,7 +70,7 @@ pw.sh run-code "async page => {
   await page.getByRole('banner').getByRole('button', { name: 'Open account menu' }).waitFor();
   await page.getByRole('contentinfo').getByText('Skippit Ltd.').waitFor();
   const links = await page.getByRole('navigation', { name: 'Admin', exact: true }).getByRole('link').evaluateAll(a => a.map(l => l.textContent + ' ' + l.getAttribute('href')));
-  const names = ['Dashboard /admin', 'Languages /admin/languages', 'Countries /admin/countries', 'Places /admin/places', 'Place reviews /admin/place-reviews', 'Qualifications /admin/qualifications', 'Tags /admin/tags', 'Users /admin/users', 'Bookings /admin/bookings', 'Payouts /admin/payouts', 'Skippers /admin/listings/skippers', 'Email templates /admin/email/templates', 'Newsletter /admin/newsletter', 'Settings /admin/settings'];
+  const names = ['Dashboard /admin', 'Languages /admin/languages', 'Countries /admin/countries', 'Places /admin/places', 'Place reviews /admin/place-reviews', 'Qualifications /admin/qualifications', 'Tags /admin/tags', 'Users /admin/users', 'Bookings /admin/bookings', 'Payouts /admin/payouts', 'Skippers /admin/listings/skippers', 'Yacht reviews /admin/yacht-reviews', 'Owner access /admin/yacht-grants', 'Email templates /admin/email/templates', 'Newsletter /admin/newsletter', 'Settings /admin/settings'];
   if (JSON.stringify(links) !== JSON.stringify(names)) throw new Error('aside links: ' + JSON.stringify(links));
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/dashboard.png" > /dev/null

@@ -69,7 +69,8 @@ const ConnectionHealth = ({ connection }: Props) => {
             { label: t('admin.connections.supplierYachts'), value: String(health.supplierYachts ?? 0) },
             { label: t('admin.connections.listings'), value: String(health.listings ?? 0) },
             { label: t('admin.connections.searchable'), value: String(health.searchable ?? 0) },
-            { label: t('admin.connections.staleListings'), value: String(health.staleListings ?? 0) },
+            { label: t('admin.connections.staleListings'), value: `${health.staleListings ?? 0} / ${health.searchable ?? 0}` },
+            { label: t('admin.connections.closedMarket'), value: String(health.outcomes.CLOSED_MARKET ?? 0) },
             {
               label: t('admin.connections.openReviews'),
               value: <Link href={ROUTES.ADMIN_PLACE_REVIEWS}>{String(health.openReviews ?? 0)}</Link>,
