@@ -3,12 +3,13 @@
 # touches: src/components/business/yachts/yacht-overview.tsx src/components/business/yachts/yacht-details-form.tsx src/components/business/yachts/yacht-photos.tsx src/components/cms/yachts/admin-yacht-review.tsx src/pages/business/listings/index.tsx
 # covers: /business/yacht-connections, /admin/yacht-grants
 # expects: an owner asks for access to a provider with the account that manages their boats and a note, and sees the request (yacht-connections.tsx: YachtConnectionsPage) -> Ask for access
-# expects: staff open Owner access, choose the Skippit connection, the provider's boats, add boats the catalogue copy lacks by their reference, choose the allowed actions and grant them (yacht-grants.tsx: AdminYachtGrantsPage, act; grant-modal.tsx: GrantModal, toggle, save) -> Grant access
-# expects: the owner accepts granted access and previews each granted boat as new or listed by Skippit (yacht-connections.tsx: YachtConnectionsPage, act; import-preview.tsx: ImportPreview) -> Accept and preview
+# expects: staff open Owner access, choose Grant (the yachts grants grant button of yacht-grants.tsx), the Skippit connection and the provider's boats, Add boat (the yachts grants addBoat button of grant-modal.tsx) for boats the catalogue copy lacks, choose the allowed actions and grant them (yacht-grants.tsx: AdminYachtGrantsPage, act; grant-modal.tsx: GrantModal, toggle, save) -> Grant access
+# expects: the owner accepts granted access (the yachts grant consent button of yacht-connections.tsx) and with Choose boats (the yachts grant preview button of yacht-connections.tsx) previews each granted boat as new or listed by Skippit (yacht-connections.tsx: YachtConnectionsPage, act; import-preview.tsx: ImportPreview) -> Accept and preview
 # expects: chosen boats import to keep in sync or once, a boat Skippit sells becomes a claim of its listing, and the results say so (import-preview.tsx: ImportPreview, targets, toggle, commit) -> Import
 # expects: a synced listing names its provider for every group and offers no edits, while a one-time import is managed here and paused until staff check its calendar (yacht-overview.tsx: YachtOverview; yacht-details-form.tsx: YachtDetailsForm; yacht-photos.tsx: YachtPhotos) -> Read the imported listings
 # expects: a claim waits on the connections page until the owner adds a proof and submits it, and staff see the provider's boat next to the listing and approve it, which gives the owner the same listing (yacht-connections.tsx: YachtConnectionsPage; owner-review-panel.tsx: OwnerReviewPanel; admin-yacht-review.tsx: AdminYachtReview) -> Claim with proof, Approve the claim
-# expects: staff revoke the access with a reason the owner reads, and the synced listing's sales stop (yacht-grants.tsx: AdminYachtGrantsPage; reason-modal.tsx: ReasonModal; yacht-overview.tsx: YachtOverview) -> Revoke access
+# expects: staff Revoke (the yachts grants revoke button of yacht-grants.tsx) the access in a dialog (the yachts grants revokeTitle button of yacht-grants.tsx) with a reason the owner reads, and the synced listing's sales stop (yacht-grants.tsx: AdminYachtGrantsPage; reason-modal.tsx: ReasonModal; yacht-overview.tsx: YachtOverview) -> Revoke access
+# expects: staff Reject (the yachts admin reject button of yacht-grants.tsx) a request in a dialog (the yachts grants rejectTitle button of yacht-grants.tsx) with a reason the owner reads, and the owner withdraws a request with Disconnect (the yachts grant disconnect button of yacht-connections.tsx) (yacht-grants.tsx: AdminYachtGrantsPage, act; yacht-connections.tsx: YachtConnectionsPage, act) -> Reject and disconnect
 # shares: nausys: the Nausys stub's owner fleet (Stub Harbour, Stub Lagoon and Stub Cove), its catalogue copy and the default connection's listings of those boats
 
 stamp=$EPOCHSECONDS
@@ -184,3 +185,35 @@ pw.sh run-code "async page => {
   await page.screenshot({ path: '$EVIDENCE/access-lost.png', fullPage: true });
 }" > /dev/null
 test "$(state "$lagoon")" = "DRAFT OWNER $owner ACCESS_LOST"
+
+step "Reject and disconnect" "The owner asks for access again and staff reject the request with a reason, which the owner reads; the owner asks once more and disconnects the request themselves."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/business/yacht-connections');
+  const form = page.getByRole('form', { name: 'Ask for access' });
+  await form.getByRole('textbox', { name: 'Account or company at the provider' }).fill('Stub Fleet, second mandate');
+  await form.getByRole('button', { name: 'Send request' }).click();
+  await page.getByRole('heading', { name: 'NAUSYS · Stub Fleet, second mandate' }).waitFor();
+}" > /dev/null
+second=$(api.sh --as "$owner" GET /api/business/yacht-connections | jq -er '.[] | select(.account == "Stub Fleet, second mandate") | .id')
+VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
+  await page.goto('$WEB/admin/yacht-grants');
+  await page.getByRole('searchbox').fill('second mandate');
+  const row = page.getByRole('row').filter({ hasText: 'second mandate' });
+  await row.getByRole('button', { name: 'Reject' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Reject this request?' });
+  await dialog.getByRole('textbox', { name: 'Reason' }).fill('No contract with Stub Fleet');
+  await dialog.getByRole('button', { name: 'Reject' }).click();
+  await dialog.waitFor({ state: 'detached' });
+  await row.getByRole('cell', { name: 'Rejected', exact: true }).waitFor();
+}" > /dev/null
+pw.sh run-code "async page => {
+  await page.reload();
+  await page.locator('[data-grant=\"$second\"][data-state=REJECTED]').getByText('No contract with Stub Fleet').waitFor();
+  const form = page.getByRole('form', { name: 'Ask for access' });
+  await form.getByRole('textbox', { name: 'Account or company at the provider' }).fill('Stub Fleet, third mandate');
+  await form.getByRole('button', { name: 'Send request' }).click();
+  const card = page.locator('article').filter({ has: page.getByRole('heading', { name: 'NAUSYS · Stub Fleet, third mandate' }) });
+  await card.getByRole('button', { name: 'Disconnect' }).click();
+  await card.getByText('Disconnected by the owner').waitFor();
+}" > /dev/null
+api.sh --as "$owner" GET /api/business/yacht-connections | jq -e '.[] | select(.account == "Stub Fleet, third mandate") | .state == "REJECTED" and .reason == "Disconnected by the owner"' > /dev/null

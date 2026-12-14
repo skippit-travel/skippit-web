@@ -3,8 +3,8 @@
 # touches: src/components/business/yachts/yacht-identity-form.tsx src/components/business/yachts/yacht-overview.tsx src/components/business/yachts/owner-review-panel.tsx src/pages/business/listings/yachts/[id].tsx
 # covers: /admin/yacht-reviews, /admin/yacht-reviews/[id]
 # expects: the admin menu links Yacht reviews, whose queue lists a submitted listing with its kind, owner and status and can show decided reviews too (aside-cms.tsx: AsideCms; index.tsx: AdminYachtReviewsPage) -> Open the queue, Approve
-# expects: a review shows the owner, the note, the proof and the listing, and the admin downloads the proof (admin-yacht-review.tsx: AdminYachtReview; download-file.ts: downloadFile) -> Read the review
-# expects: Reject asks for a reason, stays off until one is written, and the owner reads it in the editor (admin-yacht-review.tsx: AdminYachtReview; reason-modal.tsx: ReasonModal, save; [id].tsx: decide) -> Reject
+# expects: a review shows the owner, the note, the proof and the Listing section (the yachts admin listingDetails button of admin-yacht-review.tsx), and the admin downloads the proof (admin-yacht-review.tsx: AdminYachtReview; download-file.ts: downloadFile) -> Read the review
+# expects: Reject (the yachts admin reject button of admin-yacht-review.tsx) asks for a Reason (the yachts admin reason button of reason-modal.tsx), stays off until one is written, and the owner reads it in the editor (admin-yacht-review.tsx: AdminYachtReview; reason-modal.tsx: ReasonModal, save; [id].tsx: decide) -> Reject
 # expects: Approve publishes the resubmitted listing and the review shows who approved it (admin-yacht-review.tsx: AdminYachtReview; [id].tsx: decide) -> Approve
 # expects: the owner hides the published yacht and shows it again with the visibility switch (yacht-overview.tsx: YachtOverview; [id].tsx: BusinessYachtPage) -> Hide and show
 # expects: a published yacht is renamed through a proposal with a proof that staff approve, and keeps its name until then (yacht-identity-form.tsx: YachtIdentityForm; [id].tsx: propose; admin-yacht-review.tsx: AdminYachtReview) -> Rename

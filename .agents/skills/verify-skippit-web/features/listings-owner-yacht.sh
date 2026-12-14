@@ -5,7 +5,7 @@
 # expects: Add a yacht creates a draft and opens its editor, which shows the status Draft and what the listing still misses (index.tsx: createYacht; [id].tsx: BusinessYachtPage; yacht-overview.tsx: YachtOverview) -> Add a yacht
 # expects: the owner's yachts are listed on Listings with their status and an Edit link (index.tsx: ListingsPage; yacht-listing-teaser.tsx: YachtListingTeaser) -> Add a yacht
 # expects: Save stores the name, category, guests, cabins and descriptions and confirms with Saved (yacht-details-form.tsx: YachtDetailsForm, submit; use-api-action.ts: useApiAction) -> Save details
-# expects: photos upload one at a time, can be moved earlier and deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
+# expects: photos upload one at a time, Move earlier (the yachts photos earlier button of yacht-photos.tsx) and Move later (the yachts photos later button of yacht-photos.tsx) reorder them, a photo can be deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
 # expects: a departure from a chosen marina with check-in days and minimum nights is added to the list and stored (yacht-departures.tsx: YachtDepartures, DepartureField, toDto) -> Add a departure
 # expects: a rate for a date range, the trip length and a blocked week are stored and listed, and a blocked week can be unblocked (yacht-calendar.tsx: YachtCalendar) -> Set rates and block dates
 # expects: submitting without a proof shows the backend's reason, and with a proof and note the listing waits for review with its fields read-only (owner-review-panel.tsx: OwnerReviewPanel, upload, refresh; [id].tsx: BusinessYachtPage) -> Submit with proof
@@ -67,7 +67,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 yacht | jq -e '.name == "Verify Meltemi" and .maxPersons == 6 and .cabins == 3 and .descriptionEn == "A calm family boat." and .descriptionEl == "Ήρεμο οικογενειακό σκάφος." and .category != null and .builder == "Verify Yards" and .model == "Verify 38"' > /dev/null
 
-step "Add photos" "Upload two photos, move the second one earlier, then delete the photo now second; the backend keeps one photo, the one uploaded second."
+step "Add photos" "Upload two photos, move the second one earlier, then the new first one later and the second one earlier again, then delete the photo now second; the backend keeps one photo, the one uploaded second."
 pw.sh run-code "async page => {
   await page.locator('input[name=photo]').setInputFiles('$first_photo');
   await page.getByRole('img', { name: 'Photo 1' }).waitFor();
@@ -79,6 +79,10 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Move earlier' }).nth(1).click();
 }" > /dev/null
 order_is() { yacht | jq -e --argjson a "$1" --argjson b "$2" '[.photos[].id] == [$a, $b]' > /dev/null; }
+wait_for 10 order_is "$second" "$first" > /dev/null
+pw.sh run-code "async page => { await page.getByRole('button', { name: 'Move later' }).first().click(); }" > /dev/null
+wait_for 10 order_is "$first" "$second" > /dev/null
+pw.sh run-code "async page => { await page.getByRole('button', { name: 'Move earlier' }).nth(1).click(); }" > /dev/null
 wait_for 10 order_is "$second" "$first" > /dev/null
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Delete photo 2' }).click();
