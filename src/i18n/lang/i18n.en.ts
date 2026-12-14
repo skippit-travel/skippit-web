@@ -64,6 +64,7 @@ export default {
   'general.navigate.back': 'Back',
   'general.navigate.next': 'Next',
 
+  'header.list.yacht': 'List your yacht',
   'header.become.skipper': 'Become a skipper',
   'header.login': 'Log in',
   'header.register': 'Sign up',

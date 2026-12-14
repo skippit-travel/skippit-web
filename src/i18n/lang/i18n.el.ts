@@ -63,6 +63,7 @@ const greek: Record<string, string> = {
   'general.navigate.back': 'Πίσω',
   'general.navigate.next': 'Επόμενο',
 
+  'header.list.yacht': 'Καταχωρήστε το σκάφος σας',
   'header.become.skipper': 'Γίνετε σκίπερ',
   'header.login': 'Σύνδεση',
   'header.register': 'Εγγραφή',
