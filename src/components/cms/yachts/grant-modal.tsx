@@ -4,7 +4,9 @@ import useI18n from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
 import Modal, { ModalActions } from 'components/layout/modal/modal';
 import SelectInput from 'components/general/inputs/select-input';
-import { primaryButtonClass, secondaryButtonClass } from 'components/general/button/button-class';
+import FieldFrame from 'components/general/inputs/field-frame';
+import { controlClass } from 'components/general/inputs/control-class';
+import { primaryButtonClass, secondaryButtonClass, smallButtonClass } from 'components/general/button/button-class';
 import type * as Api from 'utils/shapes/api-types';
 
 type Props = {
@@ -27,6 +29,7 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
   const [vessels, setVessels] = useState(() => new Map(grant.vessels.map(vessel => [keyOf(vessel), vessel])));
   const [rights, setRights] = useState<Record<Right, boolean>>(() => Object.fromEntries(RIGHTS.map(right => [right, grant[right]])) as Record<Right, boolean>);
   const [isSaving, setIsSaving] = useState(false);
+  const [extra, setExtra] = useState({ scope: '', key: '' });
   const { data: boats = NO_BOATS } = useSWR<Api.CatalogueBoatResponse[]>(connection ? paths.adminYachtGrantCatalogue(connection) : null);
   const granted = [...vessels.values()];
   const others = granted.filter(vessel => !boats.some(boat => keyOf(boat) === keyOf(vessel)));
@@ -71,6 +74,25 @@ const GrantModal = ({ grant, connections, onSave, onClose }: Props) => {
             {t('yachts.grants.notOffered', { key: vessel.key })}
           </label>
         ))}
+        <div className="flex items-end gap-2">
+          <FieldFrame label={t('yachts.grants.scope')} className="flex-1">
+            <input name="scope" value={extra.scope} onChange={event => setExtra({ ...extra, scope: event.target.value })} className={`${controlClass()} h-10`} />
+          </FieldFrame>
+          <FieldFrame label={t('yachts.grants.key')} className="flex-1">
+            <input name="key" value={extra.key} onChange={event => setExtra({ ...extra, key: event.target.value })} className={`${controlClass()} h-10`} />
+          </FieldFrame>
+          <button
+            type="button"
+            disabled={!extra.scope.trim() || !extra.key.trim()}
+            onClick={() => {
+              toggle({ scope: extra.scope.trim(), key: extra.key.trim() }, true);
+              setExtra({ scope: '', key: '' });
+            }}
+            className={smallButtonClass}
+          >
+            {t('yachts.grants.addBoat')}
+          </button>
+        </div>
       </fieldset>
       <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
         <legend className="mb-2 text-sm font-medium text-ink">{t('yachts.grants.rights')}</legend>

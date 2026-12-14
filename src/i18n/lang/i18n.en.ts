@@ -1459,9 +1459,12 @@ export default {
   'yachts.grants.grantHelp': 'Check the owner’s contract for %{account}, then choose the boats and what they may do.',
   'yachts.grants.connection': 'Skippit connection',
   'yachts.grants.rights': 'Allowed',
-  'yachts.grants.notOffered': 'Boat %{key} (not offered now)',
+  'yachts.grants.notOffered': 'Boat %{key}, not in the downloaded catalogue',
   'yachts.grants.rejectTitle': 'Reject this request?',
   'yachts.grants.reasonHelp': 'The owner reads your reason.',
   'yachts.grants.revokeTitle': 'Revoke this access?',
   'yachts.grants.revokeHelp': 'Sales through the provider stop at once and the owner reads your reason.',
+  'yachts.grants.scope': 'Company at the provider',
+  'yachts.grants.key': 'Boat at the provider',
+  'yachts.grants.addBoat': 'Add boat',
 };

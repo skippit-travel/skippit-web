@@ -1408,6 +1408,9 @@ const greek: Record<string, string> = {
   'yachts.manager.SKIPPIT': 'Skippit',
   'yachts.yes': 'Ναι',
   'yachts.no': 'Όχι',
+  'yachts.grants.scope': 'Εταιρεία στον πάροχο',
+  'yachts.grants.key': 'Σκάφος στον πάροχο',
+  'yachts.grants.addBoat': 'Προσθήκη σκάφους',
 };
 
 export default greek;
