@@ -141,7 +141,7 @@ pw.sh run-code "async page => {
   await form.getByRole('button', { name: 'Block dates' }).click();
   await page.getByRole('button', { name: /^Unblock from 12 Jun 2027/ }).waitFor();
 }" > /dev/null
-yacht | tee "$EVIDENCE/listing.json" | jq -e '(.rates | length > 0) and all(.rates[]; .amount == 300) and .rates[0].from == "2027-06-05"
+yacht | tee "$EVIDENCE/listing.json" | jq -e '(.rates | length > 0) and all(.rates[]; .amount == 30000) and .rates[0].from == "2027-06-05"
   and .minDays == 7 and .maxDays == 14 and [.blocks[] | {from, to}] == [{"from":"2027-06-12","to":"2027-06-19"}] and .missing == []' > /dev/null
 
 step "Submit with proof" "Submit for review without a proof: the backend's reason is shown. Add the registration PDF, download it again, write a note and submit: the listing waits for review, the details are read-only and no Save is offered."

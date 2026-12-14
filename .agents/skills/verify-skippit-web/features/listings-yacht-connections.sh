@@ -127,13 +127,14 @@ test "$(state "$cove")" = "DRAFT OWNER $owner SOURCE_SWITCH"
 test "$(state "$harbour")" = "ACTIVE SKIPPIT - -"
 api.sh --as "$owner" GET /api/business/yacht-reviews | jq -e --argjson h "$harbour" 'any(.[]; .kind == "CLAIM" and .listing == $h and .state == "DRAFT")' > /dev/null
 
-step "Read the imported listings" "Stub Lagoon's editor names Nausys as the source of its specs, description and calendar and offers no Save; Stub Cove's editor is managed here, offers Save and its provider photos can be deleted, and says sales wait for a calendar check."
+step "Read the imported listings" "Stub Lagoon's editor names Nausys as the source of its specs, description and calendar, shows its Nausys rate of 205 EUR a night and offers no Save; Stub Cove's editor is managed here, offers Save and its provider photos can be deleted, and says sales wait for a calendar check."
 pw.sh run-code "async page => {
   await page.goto('$WEB/business/listings/yachts/$lagoon');
   await page.getByRole('heading', { name: 'Stub Lagoon', level: 1 }).waitFor();
   for (const group of ['SPECS', 'PRESENTATION', 'BOOKING']) await page.locator('[data-source=' + group + ']').getByText(/^Synced from NAUSYS/).waitFor();
   if (await page.getByRole('button', { name: 'Save' }).count()) throw new Error('a synced listing offers Save');
   if (await page.getByRole('button', { name: /^Delete photo/ }).count()) throw new Error('a synced listing offers photo deletes');
+  await page.getByText(/: €205\.00$/).waitFor();
   await page.screenshot({ path: '$EVIDENCE/synced-editor.png', fullPage: true });
   await page.goto('$WEB/business/listings/yachts/$cove');
   await page.getByRole('heading', { name: 'Stub Cove', level: 1 }).waitFor();

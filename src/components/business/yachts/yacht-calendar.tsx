@@ -32,7 +32,7 @@ const YachtCalendar = ({ yacht, editable, onRates, onClearRates, onLimits, onBlo
         <ul className="m-0 flex list-none flex-col gap-2 p-0">
           {yacht.rates.map(rate => (
             <li key={rate.from} className="flex items-center gap-3 rounded-control bg-tint px-4 py-2 text-[15px]" data-rate={rate.amount}>
-              <span className="flex-1">{t('yachts.rates.row', { from: day(rate.from), to: day(rate.to), amount: formatCurrency(rate.amount) })}</span>
+              <span className="flex-1">{t('yachts.rates.row', { from: day(rate.from), to: day(rate.to), amount: formatCurrency(rate.amount / 100) })}</span>
               {editable && (
                 <button type="button" aria-label={t('yachts.rates.clear', { from: day(rate.from), to: day(rate.to) })} onClick={() => onClearRates(rate.from, rate.to)} className={`${iconButtonClass} text-danger hover:bg-danger-tint`}>
                   <Trash2 className="size-4" aria-hidden />
@@ -46,7 +46,7 @@ const YachtCalendar = ({ yacht, editable, onRates, onClearRates, onLimits, onBlo
             initialValues={{ ...range, amount: '' as number | '' }}
             onSubmit={(values, { resetForm }) => {
               if (!values.from || !values.to || values.amount === '') return;
-              return onRates({ from: values.from, to: values.to, amount: Number(values.amount) }).then(saved => saved && resetForm());
+              return onRates({ from: values.from, to: values.to, amount: Math.round(Number(values.amount) * 100) }).then(saved => saved && resetForm());
             }}
           >
             {({ isSubmitting, values }) => (
