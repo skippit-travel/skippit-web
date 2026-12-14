@@ -118,7 +118,7 @@ const SearchWidget = ({ options }: Props) => {
 
   const submit = () => {
     const [from, to] = dates;
-    if (!from || !to) return setOpenPanel('dates');
+    if (searchesSkippers ? !from || !to : !!from !== !!to) return setOpenPanel('dates');
     onSearch({
       from,
       to,
@@ -150,7 +150,13 @@ const SearchWidget = ({ options }: Props) => {
             </button>
           ))}
         </div>
-        <p className="hidden text-sm text-muted md:block">{t('home.search.hint')}</p>
+        {!searchesSkippers && dates[0] ? (
+          <button type="button" className="cursor-pointer text-sm font-semibold text-primary underline" onClick={() => setDates([null, null])}>
+            {t('public.search.clear.dates')}
+          </button>
+        ) : (
+          <p className="hidden text-sm text-muted md:block">{t(searchesSkippers ? 'home.search.hint' : 'home.search.yacht.hint')}</p>
+        )}
       </div>
       <div
         className={`grid grid-cols-2 overflow-hidden rounded-control border border-line ${searchesSkippers ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_1.2fr_auto]'}`}
@@ -184,7 +190,7 @@ const SearchWidget = ({ options }: Props) => {
               <span className={labelClass}>
                 {t(position === 'start' ? 'public.search.filters.check-in' : 'public.search.filters.check-out')}
               </span>
-              <span className={valueClass(!!text)}>{text ?? t('home.search.date.placeholder')}</span>
+              <span className={valueClass(!!text)}>{text ?? t(searchesSkippers || dates[0] ? 'home.search.date.placeholder' : 'public.search.any.date')}</span>
             </button>
           )}
         />

@@ -42,6 +42,7 @@ const SearchLayout = ({ product, children }: Props) => {
   const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
 
   const onSubmit = ({ priceDated, ...values }: FormValues) => {
+    if (!searchesSkippers && !!values.from !== !!values.to) return setDatesOpen(true);
     setFiltersOpen(false);
     onSearch({ ...values, place: values.place?.ref, price: isDatedSearch(values.from, values.to) === priceDated ? values.price : ['', ''] });
   };
@@ -75,7 +76,7 @@ const SearchLayout = ({ product, children }: Props) => {
             onSubmit={onSubmit}
             enableReinitialize
           >
-            {({ values, setFieldValue }) => (
+            {({ values, setFieldValue, setValues }) => (
               <Form className={`mt-4 flex-col gap-5 rounded-panel border border-line p-5 lg:mt-0 lg:flex ${filtersOpen ? 'flex' : 'hidden'}`}>
                 <label>
                   <span className={labelClass}>{t('public.search.sort.title')}</span>
@@ -108,6 +109,15 @@ const SearchLayout = ({ product, children }: Props) => {
                     </button>
                   )}
                 />
+                {!searchesSkippers && values.from && (
+                  <button
+                    type="button"
+                    className="-mt-2 cursor-pointer self-start text-sm font-semibold text-primary underline"
+                    onClick={() => setValues({ ...values, from: null, to: null, price: values.priceDated ? ['', ''] : values.price, priceDated: false })}
+                  >
+                    {t('public.search.clear.dates')}
+                  </button>
+                )}
                 <div>
                   <span className={labelClass}>{t('public.search.filters.location')}</span>
                   <PlacePicker
