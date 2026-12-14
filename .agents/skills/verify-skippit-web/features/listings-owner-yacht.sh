@@ -9,7 +9,7 @@
 # expects: photos upload one at a time without wiping unsaved details, Move earlier (the yachts photos earlier button of yacht-photos.tsx) and Move later (the yachts photos later button of yacht-photos.tsx) reorder them, a photo can be deleted, and the backend keeps that order (yacht-photos.tsx: YachtPhotos, move; [id].tsx: uploadPhoto, deletePhoto) -> Add photos
 # expects: a departure from a chosen marina with check-in days and minimum nights is added to the list and stored (yacht-departures.tsx: YachtDepartures, DepartureField, toDto) -> Add a departure
 # expects: a rate for a date range, the trip length and a blocked week are stored and listed, a refused block keeps the chosen dates, and a blocked week can be unblocked (yacht-calendar.tsx: YachtCalendar) -> Set rates and block dates
-# expects: Preview listing opens the unpublished listing as guests will see it, with a note that guests see it once staff approve it (yacht-overview.tsx: YachtOverview; preview.tsx: YachtPreviewPage) -> Preview
+# expects: Preview listing opens the unpublished listing as guests will see it, with a preview note (yacht-overview.tsx: YachtOverview; preview.tsx: YachtPreviewPage) -> Preview
 # expects: submitting without a proof shows the backend's reason, and with a proof and note the listing waits for review with its fields read-only (owner-review-panel.tsx: OwnerReviewPanel, upload, refresh; [id].tsx: BusinessYachtPage) -> Submit with proof
 # expects: the owner downloads their own proof (owner-review-panel.tsx: OwnerReviewPanel; download-file.ts: downloadFile) -> Submit with proof
 # expects: Withdraw takes the listing back to a draft the owner can edit, and a submitted note does not linger in the field (owner-review-panel.tsx: OwnerReviewPanel) -> Withdraw
@@ -145,10 +145,10 @@ pw.sh run-code "async page => {
 yacht | tee "$EVIDENCE/listing.json" | jq -e '(.rates | length > 0) and all(.rates[]; .amount == 30000) and .rates[0].from == "2027-06-05"
   and .minDays == 7 and .maxDays == 14 and [.blocks[] | {from, to}] == [{"from":"2027-06-12","to":"2027-06-19"}] and .missing == []' > /dev/null
 
-step "Preview" "Choose Preview listing: a new tab shows the yacht as guests will see it, with the note that guests see it once staff approve it, its name and departure from Olympic Marina, while the public yacht page is not found."
+step "Preview" "Choose Preview listing: a new tab shows the yacht as guests will see it, with a preview note, its name and departure from Olympic Marina, while the public yacht page is not found."
 pw.sh run-code "async page => {
   const [preview] = await Promise.all([page.context().waitForEvent('page'), page.getByRole('link', { name: 'Preview listing' }).click()]);
-  await preview.getByText('Preview: guests see this page once staff approve the listing.').waitFor();
+  await preview.getByText('Preview: this is how guests see your listing.').waitFor();
   await preview.getByRole('heading', { name: 'Verify Meltemi' }).first().waitFor();
   await preview.getByText(/Olympic Marina/).first().waitFor();
   await preview.screenshot({ path: '$EVIDENCE/preview.png', fullPage: true });

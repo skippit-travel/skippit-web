@@ -1232,7 +1232,7 @@ export default {
   'yachts.edit': 'Edit',
   'yachts.delete': 'Delete draft',
   'yachts.preview': 'Preview listing',
-  'yachts.previewNote': 'Preview: guests see this page once staff approve the listing.',
+  'yachts.previewNote': 'Preview: this is how guests see your listing.',
   'yachts.previewNoDeparture': 'Add a departure to preview the listing.',
   'yachts.deleteConfirm': 'Delete this draft yacht?',
   'yachts.unnamed': 'Unnamed yacht',
