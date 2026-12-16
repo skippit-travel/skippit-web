@@ -71,7 +71,7 @@ pw.sh run-code "async page => {
   }
   const map = page.getByRole('link', { name: 'View map' });
   await map.waitFor();
-  if (new URL(await map.getAttribute('href')).searchParams.get('query') !== '37.71,24.06') throw new Error('map does not point to the departure');
+  if (await map.evaluate(link => new URL(link.href).searchParams.get('query')) !== '37.71,24.06') throw new Error('map does not point to the departure');
   for (const title of ['Extra services', 'Extra options']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);
   }

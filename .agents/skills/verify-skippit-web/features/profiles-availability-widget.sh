@@ -85,11 +85,11 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/widget-offer.png" > /dev/null
 
-step "Choose departure and guests" "Choose Olympic Marina among the skipper's two Attica marinas and type 3 guests; the address gains its place ref as departure and guests=3, and the fields show them."
+step "Choose departure and guests" "Choose Olympic Marina among the skipper's Attica departures and type 3 guests; the address gains its place ref as departure and guests=3, and the fields show them."
 pw.sh run-code "async page => {
   const widget = page.getByRole('complementary');
   const options = await widget.getByRole('combobox', { name: 'Departure' }).locator('option:not([disabled])').allTextContents();
-  if (JSON.stringify(options) !== JSON.stringify(['Alimos Marina · Athens, Attica, Greece', 'Olympic Marina · Lavrio, Attica, Greece'])) throw new Error('the Departure options are ' + JSON.stringify(options));
+  if (JSON.stringify(options) !== JSON.stringify(['Alimos Marina · Athens, Attica, Greece', 'Lavrion, main port · Lavrio, Attica, Greece', 'Olympic Marina · Lavrio, Attica, Greece'])) throw new Error('the Departure options are ' + JSON.stringify(options));
   await widget.getByRole('combobox', { name: 'Departure' }).selectOption({ label: 'Olympic Marina · Lavrio, Attica, Greece' });
   await page.waitForFunction(() => new URL(location.href).searchParams.get('departure') === '$marina');
   await widget.getByRole('spinbutton', { name: 'Guests' }).fill('3');

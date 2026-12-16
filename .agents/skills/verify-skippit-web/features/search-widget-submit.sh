@@ -45,7 +45,7 @@ today_label="Today, $(lab 0)"
 prefix=verify-sws-$((EPOCHSECONDS % 100000))
 lavrio=$(place.sh ref Lavrio)
 cleanup() { skipper.sh delete "$prefix" > /dev/null || true; yacht.sh delete "$prefix-yacht" > /dev/null 2>&1 || true; }
-lavrio_option="page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ })"
+lavrio_option="page.getByRole('listbox').getByRole('option', { name: 'Lavrio Attica, Greece', exact: true })"
 ready="await page.getByRole('heading', { name: 'Where to set sail', level: 2 }).locator('xpath=..').getByRole('listitem').getByRole('link').first().waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 

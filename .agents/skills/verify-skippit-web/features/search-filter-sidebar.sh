@@ -45,7 +45,7 @@ from_text=$(date -d "+10 days" "+%-d %b")
 to_text=$(date -d "+14 days" "+%-d %b")
 
 where="page.getByRole('button', { name: /^Where/ })"
-choose_lavrio="await $where.click(); await page.getByPlaceholder('Search islands, regions and marinas').fill('Lavr'); await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).click();"
+choose_lavrio="await $where.click(); await page.getByPlaceholder('Search islands, regions and marinas').fill('Lavr'); await page.getByRole('listbox').getByRole('option', { name: 'Lavrio Attica, Greece', exact: true }).click();"
 ready="await $where.waitFor(); await page.getByRole('button', { name: 'Filters', exact: true }).click(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
@@ -63,7 +63,7 @@ pw.sh run-code "async page => {
   await $where.filter({ hasText: 'Anywhere' }).waitFor();
   await $where.click();
   if ((await page.getByRole('listbox').getByRole('option').first().innerText()) !== 'Anywhere') throw new Error('Anywhere is not the first place');
-  if ((await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText()) !== 'Lavrio\nAttica, Greece') throw new Error('Lavrio shows as ' + await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText());
+  if ((await page.getByRole('listbox').getByRole('option', { name: 'Lavrio Attica, Greece', exact: true }).innerText()) !== 'Lavrio\nAttica, Greece') throw new Error('Lavrio shows as ' + await page.getByRole('listbox').getByRole('option', { name: 'Lavrio Attica, Greece', exact: true }).innerText());
   await page.screenshot({ path: '$EVIDENCE/place-picker.png' });
   await page.keyboard.press('Escape');
   const boats = page.getByRole('group', { name: 'Type of boat' }).getByRole('checkbox');
