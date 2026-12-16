@@ -294,8 +294,8 @@ No feature waits on a timer the run must shorten:
     it with `page.clock.runFor`.
   - Under a paused fake clock `waitForFunction` hangs, because it polls on animation frames:
     pass `{ polling: 100 }`.
-  - `verify lint` refuses `waitForTimeout`. To prove that an action changed nothing, wait for
-    two animation frames or one round trip to the server, then check.
+  - `verify lint` refuses `waitForTimeout`. For a refused save, wait for the rejection and
+    the form error, then read the record back with `api.sh` to check it stayed unchanged.
   - Text that a list repeats matches twice, and `getByText` then fails: scope the locator to
     its container, or pass `exact: true`.
   - `pw.sh snapshot --filename` needs an absolute path.
