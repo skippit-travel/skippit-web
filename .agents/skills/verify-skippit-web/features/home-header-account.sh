@@ -1,5 +1,6 @@
 # Use the site header: sign up or log in as a visitor, open the account menu and log out as a member, and move around the business pages.
 # touches: src/components/layout/header/header.tsx src/components/layout/header/user-menu-dropdown.tsx src/hooks/auth/use-logout.ts
+# expects: switching language while signed in hides guest controls until the session resolves (header.tsx: Header) -> Switch language
 # expects: a visitor's header shows the Skippit logo image, the whale mark beside the wordmark (logo.svg, loaded), as its home link, a Become a skipper link to skipper registration, a Log in link and a Sign up button, and no account menu (header.tsx: Header) -> Guest header
 # expects: the Become a skipper link is hidden on narrow screens (header.tsx: Header) -> Guest header
 # expects: the Log in link opens the login page, and the Skippit logo returns to the home page (header.tsx: Header) -> Open login
@@ -46,6 +47,7 @@ pw.sh open "$WEB/" > /dev/null
 pw.sh run-code "async page => {
   $ready
   const banner = page.getByRole('banner');
+  await banner.getByRole('button', { name: 'Sign up' }).waitFor();
   const links = JSON.stringify(await banner.getByRole('link').evaluateAll(els => els.map(e => (e.textContent.trim() || e.querySelector('img')?.alt) + ' ' + e.getAttribute('href'))));
   if (links !== JSON.stringify(['Skippit /', 'Ελληνικά /el', 'Become a skipper /auth/register/skipper', 'Log in /auth/login'])) throw new Error('visitor header links: ' + links);
   const logo = banner.getByRole('img', { name: 'Skippit' });
@@ -94,6 +96,27 @@ step "Guest become skipper" "Choose Become a skipper as a visitor; skipper regis
 pw.sh run-code "async page => {
   await page.getByRole('banner').getByRole('link', { name: 'Become a skipper' }).click();
   await page.waitForURL('**/auth/register/skipper');
+}" > /dev/null
+
+step "Switch language" "After a language change the header keeps guest links hidden while the session refreshes."
+signin.sh "$user" /
+pw.sh run-code "async page => {
+  const banner = page.getByRole('banner');
+  let resume;
+  const hold = new Promise(resolve => { resume = resolve; });
+  await page.route('**/authentication/refresh', async route => { await hold; await route.continue(); });
+  try {
+    const refresh = page.waitForRequest('**/authentication/refresh');
+    await banner.getByRole('link', { name: 'Ελληνικά' }).click();
+    await refresh;
+    await banner.getByRole('img', { name: 'Skippit' }).waitFor();
+    await page.screenshot({path: '$EVIDENCE/session-pending.png'});
+    if (await banner.locator('a[href$=\"/auth/login\"]').isVisible()) throw new Error('guest login flashed during refresh');
+  } finally { resume(); }
+  await page.getByRole('button', { name: 'Άνοιγμα μενού λογαριασμού' }).waitFor();
+  await page.unrouteAll();
+  await banner.getByRole('link', { name: 'English' }).click();
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
 }" > /dev/null
 
 step "User menu" "A traveller signs in; the header shows the account menu and a Become a skipper button, no Log in, Sign up or business navigation, and the menu lists Messages, Trips, Settings and Log out."
