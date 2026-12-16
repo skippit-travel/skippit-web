@@ -43,7 +43,7 @@ has() {
   visible "$1" | grep -qF -- "$2" || { echo "$1.html does not hold: $2" >&2; return 1; }
 }
 
-step "Read home" "The home page's HTML holds the hero, the Attica tile of the skipper's departure area, its title and its description."
+step "Read home" "The home page's HTML holds the hero, a featured skipper destination, its title and its description."
 cleanup
 trips-settings.sh seasons > /dev/null
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)")
@@ -54,7 +54,8 @@ name=$(api.sh GET "/api/product/crew/$id" | jq -er .name)
 test "$(page home /)" = 200
 has home '>Skippers and yacht charters in Greece | Skippit</title>'
 has home '<meta name="description" content="Hire a licensed skipper'
-has home '>Attica</span>'
+has home 'aria-label="Skippers at '
+has home 'href="/search?place='
 
 step "Read searches" "The skipper and yacht searches with dates hold the skipper and the yacht in their HTML, each with its own title; without dates they hold the skipper and the yacht free today."
 test "$(page search "/search?from=$from&to=$(date -d "$from +2 days" +%F)")" = 200
@@ -128,7 +129,7 @@ pw.sh run-code "async page => {
       await page.goto('$WEB' + path);
       await asked;
       await page.getByRole('heading', { name: heading }).first().waitFor();
-      if (path === '/') await page.getByRole('link', { name: /^Skippers at Attica$/ }).waitFor();
+      if (path === '/') await page.getByRole('link', { name: /^Skippers at / }).first().waitFor();
       await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached', timeout: 15000 });
       if (path.startsWith('/profiles')) await page.screenshot({ path: '$EVIDENCE/profile-first-view.png' });
       holding = false;

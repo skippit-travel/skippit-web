@@ -1,4 +1,3 @@
-import { uniqBy } from 'lodash';
 import useSWR from 'swr';
 import useI18n, { type Language } from 'i18n/use-i18n';
 import { paths } from 'actions/paths';
@@ -19,21 +18,10 @@ export default function usePlaceSearch(query: string, { product, setup, enabled 
 
 export const featuredPlacesKey = (locale: Language, product: Product = Product.SKIPPER) => [paths.places, { product, locale }] as const;
 
-export function useFeaturedPlaces() {
+export function useFeaturedPlaces(product: Product) {
   const { locale } = useI18n();
-  const { data: skipperPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale));
-  const { data: yachtPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale, Product.YACHT));
-  const products = (place: PlaceDef) =>
-    [Product.SKIPPER, Product.YACHT].filter(product =>
-      (product === Product.SKIPPER ? skipperPlaces : yachtPlaces).some(item => item.ref === place.ref)
-    );
-  const alternating = Array.from({ length: Math.max(skipperPlaces.length, yachtPlaces.length) }, (_, index) => [
-    skipperPlaces[index],
-    yachtPlaces[index],
-  ]);
-  return uniqBy(alternating.flat().filter(Boolean), 'ref')
-    .filter(place => place.kind !== 'COUNTRY')
-    .map(place => ({ place, products: products(place) }));
+  const { data = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale, product));
+  return data.filter(place => place.kind !== 'COUNTRY');
 }
 
 export function usePlace(ref?: string | null) {

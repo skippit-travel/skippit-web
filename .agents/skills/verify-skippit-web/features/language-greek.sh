@@ -86,8 +86,8 @@ has home '<html lang="el"'
 has home ">$title</title>"
 has home '<meta name="description" content="Βρείτε διπλωματούχο σκίπερ'
 has home ">$hero</h1>"
-marina=$(api.sh GET '/api/places?product=SKIPPER&locale=el' | jq -er 'map(select(.kind != "COUNTRY"))[0].name')
-has home ">$marina</span>"
+has home 'aria-label="Κυβερνήτες σε '
+has home '>Όλοι οι προορισμοί'
 test "$(page profile "/el/profiles/$id")" = 200
 has profile ">$name, σκίπερ | Skippit</title>"
 has profile "Μέλος από "
