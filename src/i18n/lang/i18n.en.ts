@@ -554,6 +554,17 @@ export default {
   'AdminSkipperListing.reject.failed': 'The listing could not be rejected. Please try again.',
   'AdminSkipperListing.rejectionReason': 'Rejection reason',
 
+  'BookingsList.failed': 'We couldn’t load your bookings.',
+  'BookingsList.loading': 'Loading bookings…',
+  'UserBookingsList.filters.all': 'All',
+  'UserBookingsList.filters.upcoming': 'Current & upcoming',
+  'UserBookingsList.filters.past': 'Past',
+  'UserBookingsList.filters.closed': 'Cancelled & declined',
+  'UserBookingsList.noMatch': 'No trips in this group.',
+  'UserBookingsList.partial': 'This filter applies to the trips shown so far. Load more to check older bookings.',
+  'BusinessDashboard.eyebrow': 'Business dashboard',
+  'BusinessBookingsList.requests': 'Waiting for your reply',
+  'BusinessBookingsList.departures': 'Upcoming departures',
   'UserBookingsPage.title': 'Trips',
   'UserBookingsList.empty': 'No trips yet. Your booking requests will show up here.',
 

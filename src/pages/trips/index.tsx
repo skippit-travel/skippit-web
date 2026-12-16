@@ -7,12 +7,12 @@ import UserBookingsList from 'components/bookings/list/user-bookings-list';
 
 const UserBookingsPage = () => {
   const { t } = useI18n();
-  const { bookings, pagination, loadMore } = useUserBookings();
+  const { bookings, pagination, loadMore, failed, retry } = useUserBookings();
   return (
     <LayoutDefault>
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto w-full max-w-5xl">
         <LayoutTitle title={t('UserBookingsPage.title')} />
-        <UserBookingsList data={bookings} pagination={pagination} loadMore={loadMore} />
+        <UserBookingsList data={bookings} pagination={pagination} loadMore={loadMore} failed={failed} retry={() => retry()} />
       </div>
     </LayoutDefault>
   );

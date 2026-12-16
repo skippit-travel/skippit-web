@@ -4,11 +4,16 @@ import NoResults from 'components/general/search/no-results';
 import Pagination from 'components/general/search/pagination';
 import showConfirmationModal from 'components/layout/modal/show-confirmation-modal';
 import BusinessBookingTeaser from 'components/bookings/list/business-booking-teaser';
+import BookingFilters from 'components/bookings/list/booking-filters';
+import BookingsStatus from 'components/bookings/list/bookings-status';
 
 const FILTERS = ['pending', 'current', 'upcoming', 'all'];
 
 type Props = {
-  data: BookingDef[];
+  data?: BookingDef[];
+  departures: BookingDef[];
+  failed: boolean;
+  retry: () => void;
   pagination: { hasMore: boolean };
   filter: string;
   onFilterChange: (filter: string) => void;
@@ -17,42 +22,51 @@ type Props = {
   onReject: (id: number) => unknown;
 };
 
-const BusinessBookingsList = ({ data, pagination, filter, onFilterChange, loadMore, onApprove, onReject }: Props) => {
+const BusinessBookingsList = ({
+  data,
+  departures,
+  failed,
+  retry,
+  pagination,
+  filter,
+  onFilterChange,
+  loadMore,
+  onApprove,
+  onReject,
+}: Props) => {
   const { t } = useI18n();
-
+  const options = FILTERS.map(value => ({ value, label: t(`BusinessBookingsList.filters.${value}`) }));
   const confirm = (message: string, action: () => unknown) => {
     showConfirmationModal({ message }).then(action, () => {});
   };
-
+  const bookingRow = (item: BookingDef) => (
+    <BusinessBookingTeaser
+      key={item.id}
+      booking={item}
+      onApprove={() => confirm(t('BusinessBookingsList.approve.confirm'), () => onApprove(item.id))}
+      onReject={() => confirm(t('BusinessBookingsList.approve.reject'), () => onReject(item.id))}
+    />
+  );
   return (
-    <div className="flex flex-col gap-6 font-sans">
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-        {FILTERS.map(item => (
-          <button
-            key={item}
-            type="button"
-            aria-pressed={filter === item}
-            onClick={() => onFilterChange(item)}
-            className={`h-10 shrink-0 cursor-pointer rounded-full border px-4 font-sans text-[15px] font-semibold ${filter === item ? 'border-ink bg-ink text-white' : 'border-line bg-white text-ink hover:border-ink'}`}
-          >
-            {t(`BusinessBookingsList.filters.${item}`)}
-          </button>
-        ))}
-      </div>
-      {data.length === 0 && <NoResults label={t('BusinessBookingsList.empty')} />}
-      {data.length > 0 && (
-        <div className="flex flex-col gap-3">
-          {data.map(item => (
-            <BusinessBookingTeaser
-              key={item.id}
-              booking={item}
-              onApprove={() => confirm(t('BusinessBookingsList.approve.confirm'), () => onApprove(item.id))}
-              onReject={() => confirm(t('BusinessBookingsList.approve.reject'), () => onReject(item.id))}
-            />
-          ))}
-        </div>
+    <div className="flex flex-col gap-7">
+      <BookingFilters options={options} selected={filter} onSelect={onFilterChange} />
+      <BookingsStatus failed={failed} loading={!data} retry={retry} />
+      {data && (
+        <section>
+          {filter === 'pending' && data.length > 0 && (
+            <h2 className="font-display text-xl font-bold tracking-tight text-ink">{t('BusinessBookingsList.requests')}</h2>
+          )}
+          {!data.length && !failed && <NoResults label={t('BusinessBookingsList.empty')} />}
+          {data.map(bookingRow)}
+          {pagination.hasMore && !failed && <Pagination loadMore={loadMore} />}
+        </section>
       )}
-      {pagination.hasMore && <Pagination loadMore={loadMore} />}
+      {filter === 'pending' && departures.length > 0 && (
+        <section>
+          <h2 className="font-display text-xl font-bold tracking-tight text-ink">{t('BusinessBookingsList.departures')}</h2>
+          {departures.map(bookingRow)}
+        </section>
+      )}
     </div>
   );
 };

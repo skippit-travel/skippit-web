@@ -553,6 +553,17 @@ const greek: Record<string, string> = {
   'AdminSkipperListing.reject.failed': 'Η καταχώριση δεν απορρίφθηκε. Δοκιμάστε ξανά.',
   'AdminSkipperListing.rejectionReason': 'Αιτιολογία απόρριψης',
 
+  'BookingsList.failed': 'Δεν ήταν δυνατή η φόρτωση των κρατήσεών σας.',
+  'BookingsList.loading': 'Φόρτωση κρατήσεων…',
+  'UserBookingsList.filters.all': 'Όλα',
+  'UserBookingsList.filters.upcoming': 'Σε εξέλιξη και προσεχή',
+  'UserBookingsList.filters.past': 'Προηγούμενα',
+  'UserBookingsList.filters.closed': 'Ακυρώσεις και απορρίψεις',
+  'UserBookingsList.noMatch': 'Δεν υπάρχουν ταξίδια σε αυτή την κατηγορία.',
+  'UserBookingsList.partial': 'Το φίλτρο ισχύει για τα ταξίδια που έχουν φορτωθεί. Εμφανίστε περισσότερα για να δείτε παλαιότερες κρατήσεις.',
+  'BusinessDashboard.eyebrow': 'Πίνακας επαγγελματία',
+  'BusinessBookingsList.requests': 'Περιμένουν την απάντησή σας',
+  'BusinessBookingsList.departures': 'Προσεχείς αναχωρήσεις',
   'UserBookingsPage.title': 'Ταξίδια',
   'UserBookingsList.empty': 'Δεν έχετε ταξίδια ακόμα. Τα αιτήματα κράτησής σας θα εμφανίζονται εδώ.',
 

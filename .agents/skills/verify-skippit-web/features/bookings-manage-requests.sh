@@ -1,5 +1,5 @@
 # A skipper's owner reviews booking requests on /business/bookings: filter them, load more, approve or reject with a confirmation.
-# touches: src/components/bookings/list/business-booking-teaser.tsx src/components/bookings/list/business-bookings-list.tsx src/hooks/booking/use-business-bookings.ts src/pages/business/bookings/index.tsx
+# touches: src/components/bookings/list/booking-day.tsx src/components/bookings/list/booking-filters.tsx src/components/bookings/list/bookings-status.tsx src/components/bookings/list/business-booking-teaser.tsx src/components/bookings/list/business-bookings-list.tsx src/hooks/booking/use-business-bookings.ts src/pages/business/bookings/index.tsx
 # covers: /business/bookings
 # expects: the page opens on the Pending approval filter with that button pressed and lists the pending requests, ten to a page (use-business-bookings.ts: useBusinessBookings; business-bookings-list.tsx: BusinessBookingsList; bookings/index.tsx: BusinessBookingsPage) -> Open pending list
 # expects: Show more appears while another page exists, loads it and then disappears (business-bookings-list.tsx: BusinessBookingsList; use-business-bookings.ts: useBusinessBookings) -> Open pending list, Show more
@@ -9,6 +9,7 @@
 # expects: Cancel in the confirmation closes it and leaves the request pending (business-bookings-list.tsx: confirm) -> Cancel approve
 # expects: an approve the backend fails shows "The booking could not be approved. Please try again." and leaves the request pending (use-business-bookings.ts: onApprove; business-bookings-list.tsx: confirm) -> Show failed approve and reject
 # expects: a reject the backend fails shows "The booking could not be rejected. Please try again." and leaves the request pending (use-business-bookings.ts: onReject; business-bookings-list.tsx: confirm) -> Show failed approve and reject
+# expects: approved requests appear in the upcoming departures preview below the pending list (business-bookings-list.tsx: BusinessBookingsList) -> Approve request
 # expects: Confirming Approve stores the booking as APPROVED and drops it from the pending list (use-business-bookings.ts: onApprove; bookings/index.tsx: onApprove) -> Approve request
 # expects: approving a request emails the client (use-business-bookings.ts: onApprove) -> Approve request
 # expects: Reject asks for confirmation with the reject message (business-bookings-list.tsx: BusinessBookingsList, confirm) -> Reject request
@@ -125,14 +126,16 @@ status_is "$approve_id" APPROVAL_PENDING
 step "Approve request" "Choose Approve and Confirm; the request leaves the pending list, the booking is APPROVED and the client gets an email."
 mails=$(mail.sh count "$client")
 pw.sh run-code "async page => {
-  const card = id => page.locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
+  const card = id => page.locator('main section').first().locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
   await card($approve_id).getByRole('button', { name: 'Approve' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: 'Confirm' }).click();
   await dialog.waitFor({ state: 'detached' });
   await card($reject_id).waitFor();
   await card($approve_id).waitFor({ state: 'detached' });
-  await page.waitForFunction(() => document.querySelectorAll('article').length === 10);
+  const upcoming = page.locator('main section').filter({ has: page.getByRole('heading', { name: 'Upcoming departures' }) });
+  await upcoming.getByRole('link', { name: '#$approve_id', exact: true }).waitFor();
+  await page.waitForFunction(() => document.querySelector('main section').querySelectorAll('article').length === 10);
 }" > /dev/null
 status_is "$approve_id" APPROVED
 wait_for 20 mail_above "$mails"
@@ -141,7 +144,7 @@ mail.sh text "$client" | tee "$EVIDENCE/approve-mail.txt" | grep -qi 'approved'
 step "Reject request" "Choose Reject on another request; the dialog asks to confirm rejecting; Confirm removes it from the list, the booking is REJECTED and the client gets an email."
 mails=$(mail.sh count "$client")
 pw.sh run-code "async page => {
-  const card = id => page.locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
+  const card = id => page.locator('main section').first().locator('article').filter({ has: page.getByRole('link', { name: '#' + id, exact: true }) });
   await card($reject_id).getByRole('button', { name: 'Reject' }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('heading', { name: 'You are about to reject this book request. If the customer has paid, they get all their money back. Are you sure?' }).waitFor();
@@ -149,7 +152,7 @@ pw.sh run-code "async page => {
   await dialog.waitFor({ state: 'detached' });
   await card($pending_id).waitFor();
   await card($reject_id).waitFor({ state: 'detached' });
-  await page.waitForFunction(() => document.querySelectorAll('article').length === 9);
+  await page.waitForFunction(() => document.querySelector('main section').querySelectorAll('article').length === 9);
 }" > /dev/null
 status_is "$reject_id" REJECTED
 wait_for 20 mail_above "$mails"

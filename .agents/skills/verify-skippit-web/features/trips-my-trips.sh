@@ -1,10 +1,11 @@
 # A traveller reads their trips list, loads more, and opens a booking's details page.
-# touches: src/components/bookings/details/booking-details-content.tsx src/components/bookings/details/booking-details-page.tsx src/hooks/booking/use-user-bookings.ts src/pages/trips/[id].tsx src/pages/trips/index.tsx src/components/public/book/offer-breakdown.tsx
+# touches: src/components/bookings/list/booking-day.tsx src/components/bookings/list/booking-filters.tsx src/components/bookings/list/bookings-status.tsx src/components/bookings/list/user-bookings-list.tsx src/components/bookings/list/user-booking-teaser.tsx src/components/bookings/details/booking-details-content.tsx src/components/bookings/details/booking-details-page.tsx src/hooks/booking/use-user-bookings.ts src/pages/trips/[id].tsx src/pages/trips/index.tsx src/components/public/book/offer-breakdown.tsx
 # covers: /trips, /trips/[id]
 # expects: the trips page shows the Trips title and the traveller's bookings, newest first, ten to a page (trips/index.tsx: UserBookingsPage; use-user-bookings.ts: useUserBookings) -> Open trips
 # expects: a traveller with no bookings sees the empty message and no Show more (user-bookings-list.tsx: UserBookingsList) -> Open empty trips
 # expects: the trips list asks the backend in the browser's time zone (use-user-bookings.ts: fetchInTimezone) -> Open trips
 # expects: each trip shows the product name, the check-in and check-out dates, the guests, the status badges, the total and its #id, and links to its details (user-booking-teaser.tsx: UserBookingTeaser) -> Open trips
+# expects: the trips filters select matching bookings and the All button restores the list (user-bookings-list.tsx: UserBookingsList) -> Show more
 # expects: Show more appears while another page exists, loads it and then disappears (use-user-bookings.ts: useUserBookings; user-bookings-list.tsx: UserBookingsList) -> Open trips, Show more
 # expects: a trip opens its details at /trips/<id> with the Booking #id title and the status badges (trips/[id].tsx: ClientBookingDetailsPage; booking-details-page.tsx: BookingDetailsPage) -> Open skipper trip
 # expects: the details name the skipper with the Skipper role (booking-details-page.tsx: BookingDetailsPage) -> Open skipper trip
@@ -66,7 +67,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-other pw.sh run-code "async page => {
 step "Open trips" "The traveller opens /trips; ten trips show newest first, the list request carries the browser's time zone, and Show more is offered."
 signin.sh "$client" /trips
 pw.sh run-code "async page => {
-  const trips = page.getByRole('main').getByRole('link');
+  const trips = page.locator('main a[href^=\"/trips/\"]');
   await trips.first().waitFor();
   const requested = page.waitForRequest(r => r.url().includes('/api/user/bookings'));
   await page.reload();
@@ -88,7 +89,11 @@ step "Show more" "Choose Show more; the other two trips load, twelve trips show 
 pw.sh run-code "async page => {
   $loaded
   await page.getByRole('button', { name: 'Show more' }).click();
-  await page.waitForFunction(() => document.querySelectorAll('main a').length === 12);
+  await page.waitForFunction(() => document.querySelectorAll('main article').length === 12);
+  await page.getByRole('button', { name: 'Cancelled & declined' }).click();
+  await page.getByText('No trips in this group.', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await page.waitForFunction(() => document.querySelectorAll('main article').length === 12);
   await page.getByRole('button', { name: 'Show more' }).waitFor({ state: 'detached' });
 }" > /dev/null
 
