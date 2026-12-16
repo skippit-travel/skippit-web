@@ -940,6 +940,13 @@ export default {
   'settings.payout.add.bank.account.iban.invalid': 'This IBAN isn’t valid',
   'settings.payout.add.bank.account.ibanConfirm.match': 'The IBANs don’t match',
 
+  'BookRequest.incomplete': 'Go back to choose your dates and number of guests.',
+  'BookRequest.loading': 'Checking the price…',
+  'BookRequest.unavailable': 'We couldn’t confirm availability. Try again or go back to choose other dates.',
+  'BookRequest.retry': 'Try again',
+  'SkipperPicker.failed': 'We couldn’t load the available skippers.',
+  'SkipperPicker.loading': 'Finding available skippers…',
+  'SkipperPicker.profile': 'Meet %{name}',
   'BookRequest.back': 'Back',
   'BookRequest.title': 'Request to book',
   'BookRequest.details.title': 'Your trip',

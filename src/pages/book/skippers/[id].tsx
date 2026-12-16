@@ -12,12 +12,17 @@ import { transformBookSkipperOverview } from 'utils/transform/booking/transform-
 const BookSkipperPage = () => {
   const { id, from, to, guests, departure } = useRouter().query;
   const { locale } = useI18n();
-  const { data } = useSWR<Parameters<typeof transformBookSkipperOverview>[0]>(
+  const { data, mutate, isLoading } = useSWR<Parameters<typeof transformBookSkipperOverview>[0]>(
     id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests, departure, locale } satisfies Query] : null
   );
   return (
     <LayoutDefault>
-      <BookRequest productType={Product.SKIPPER} overview={data && transformBookSkipperOverview(data)} />
+      <BookRequest
+        isLoading={isLoading}
+        onRetry={() => mutate()}
+        productType={Product.SKIPPER}
+        overview={data && transformBookSkipperOverview(data)}
+      />
     </LayoutDefault>
   );
 };

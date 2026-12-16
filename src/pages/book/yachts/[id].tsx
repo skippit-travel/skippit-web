@@ -12,13 +12,15 @@ import { transformBookYachtOverview } from 'utils/transform/booking/transform-bo
 const BookYachtPage = () => {
   const { id, from, to, guests, departure } = useRouter().query;
   const { locale } = useI18n();
-  const { data, mutate } = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
+  const { data, mutate, isLoading } = useSWR<Parameters<typeof transformBookYachtOverview>[0]>(
     id && from && to ? [paths.bookingsOverview, { product: id, from, to, guests, departure, locale } satisfies Query] : null
   );
   return (
     <LayoutDefault>
       <BookRequest
         key={[from, to, guests, departure].join('|')}
+        isLoading={isLoading}
+        onRetry={() => mutate()}
         productType={Product.YACHT}
         overview={data && transformBookYachtOverview(data)}
         onQuoteChanged={() => mutate()}

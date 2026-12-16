@@ -939,6 +939,13 @@ const greek: Record<string, string> = {
   'settings.payout.add.bank.account.iban.invalid': 'Το IBAN δεν είναι έγκυρο',
   'settings.payout.add.bank.account.ibanConfirm.match': 'Τα IBAN δεν ταιριάζουν',
 
+  'BookRequest.incomplete': 'Επιστρέψτε για να επιλέξετε ημερομηνίες και αριθμό ατόμων.',
+  'BookRequest.loading': 'Έλεγχος τιμής…',
+  'BookRequest.unavailable': 'Δεν μπορέσαμε να επιβεβαιώσουμε τη διαθεσιμότητα. Δοκιμάστε ξανά ή επιστρέψτε για να επιλέξετε άλλες ημερομηνίες.',
+  'BookRequest.retry': 'Δοκιμάστε ξανά',
+  'SkipperPicker.failed': 'Δεν ήταν δυνατή η φόρτωση των διαθέσιμων σκίπερ.',
+  'SkipperPicker.loading': 'Αναζήτηση διαθέσιμων σκίπερ…',
+  'SkipperPicker.profile': 'Δείτε το προφίλ του χρήστη %{name}',
   'BookRequest.back': 'Πίσω',
   'BookRequest.title': 'Αίτημα κράτησης',
   'BookRequest.details.title': 'Το ταξίδι σας',
