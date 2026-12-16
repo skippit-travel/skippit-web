@@ -29,7 +29,7 @@ const ProductContainer = ({ children, type, images, portrait }: Props) => {
         {t(type === Product.SKIPPER ? 'home.search.skippers' : 'home.search.yachts')}
       </Link>
       {!!images?.length && <Gallery images={images} portrait={portrait} />}
-      <div className="grid items-start gap-10 pb-24 lg:grid-cols-[minmax(0,1.96fr)_minmax(340px,1fr)] lg:pb-0">{children}</div>
+      <div className="grid items-start gap-10 pb-32 lg:grid-cols-[minmax(0,1.96fr)_minmax(340px,1fr)] lg:pb-0">{children}</div>
     </div>
   );
 };

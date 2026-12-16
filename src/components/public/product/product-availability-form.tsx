@@ -93,7 +93,11 @@ const ProductAvailabilityForm = ({
       <div className="mb-5 flex flex-wrap items-baseline gap-x-2 text-ink" aria-live="polite">
         {offer && <strong className="font-display text-2xl font-bold tracking-tight">{formatCurrency(offer.total)}</strong>}
         <p className={offer ? 'text-sm text-muted' : 'font-display text-lg font-semibold tracking-tight'}>
-          {offer ? t('BusinessProfileCheckAvailability.price.title') : t('BusinessProfileCheckAvailability.add-dates')}
+          {offer
+            ? t('BusinessProfileCheckAvailability.price.title')
+            : from && to
+              ? t('crumb.listings.availability')
+              : t('BusinessProfileCheckAvailability.add-dates')}
         </p>
       </div>
       <div className="overflow-hidden rounded-panel border border-line">

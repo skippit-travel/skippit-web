@@ -2,6 +2,7 @@ import { useState, ReactNode } from 'react';
 import { Field, Form, FormikProvider, useFormik } from 'formik';
 import { ArrowDownUp, CalendarDays, ChevronDown, MapPin, Sailboat, ShipWheel, SlidersHorizontal, X } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import useI18n from 'i18n/use-i18n';
 import { parseDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
@@ -42,6 +43,7 @@ const Choices = ({ title, name, options }: { title: string; name: string; option
 
 const SearchLayout = ({ product, children }: Props) => {
   const { t, formatDate } = useI18n();
+  const { query } = useRouter();
   const onSearch = useSearch(product);
   const filters = useSearchFilters(product);
   const options = useSearchOptions(product);
@@ -82,7 +84,7 @@ const SearchLayout = ({ product, children }: Props) => {
     if (panel) form.setValues(next);
     else onSearch(next);
   };
-  const changeDates = ([from, to]: DateRange) => {
+  const onDatesChange = ([from, to]: DateRange) => {
     if (!!from !== !!to) return setDraftDates([from, to]);
     setDraftDates(null);
     update({ from, to, price: isDatedSearch(from, to) === dated ? values.price : ['', ''] });
@@ -101,10 +103,14 @@ const SearchLayout = ({ product, children }: Props) => {
     },
     { name: 'price', label: t('public.search.filters.price.label'), active: values.price.some(price => price !== ''), show: true },
   ].filter(group => group.show);
-  const togglePanel = (name: string) => {
+  const onTogglePanel = (name: string) => {
     if (panel !== name) return setPanel(name);
     form.resetForm();
     setPanel(null);
+  };
+  const sharedQuery = {
+    ...(filters.from && { from: filters.from, to: filters.to }),
+    ...(filters.place && { place: filters.place }),
   };
   const tabs = [
     { value: Product.YACHT, label: t('home.search.yachts'), Icon: Sailboat },
@@ -122,11 +128,11 @@ const SearchLayout = ({ product, children }: Props) => {
               {tabs.map(({ value, label, Icon }) => (
                 <Link
                   key={value}
-                  href={{ pathname: ROUTES.SEARCH_BY_PRODUCT(value), query: { from: filters.from, to: filters.to, place: filters.place } }}
+                  href={{ pathname: ROUTES.SEARCH_BY_PRODUCT(value), query: product === value ? query : sharedQuery }}
                   aria-current={product === value ? 'page' : undefined}
-                  className="flex items-center gap-2 border-b-2 border-transparent py-2.5 font-bold text-muted hover:text-ink aria-[current=page]:border-primary aria-[current=page]:text-ink"
+                  className="flex items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-[current=page]:border-primary aria-[current=page]:text-ink"
                 >
-                  <Icon size={19} aria-hidden />
+                  <Icon size={20} aria-hidden />
                   {label}
                 </Link>
               ))}
@@ -174,7 +180,7 @@ const SearchLayout = ({ product, children }: Props) => {
               <DateRangePicker
                 singleTrigger
                 value={draftDates ?? [values.from, values.to]}
-                onChange={changeDates}
+                onChange={onDatesChange}
                 open={datesOpen}
                 onOpenChange={open => {
                   setDatesOpen(open);
@@ -182,7 +188,15 @@ const SearchLayout = ({ product, children }: Props) => {
                 }}
                 disablePast
                 renderTrigger={() => (
-                  <button type="button" className={`${chipClass} ${dated ? 'rounded-r-none border-r-0' : ''}`}>
+                  <button
+                    type="button"
+                    className={`${chipClass} ${dated ? 'rounded-r-none border-r-0' : ''}`}
+                    title={
+                      values.from && values.to
+                        ? `${formatDate(values.from, 'd MMM yyyy')} – ${formatDate(values.to, 'd MMM yyyy')}`
+                        : undefined
+                    }
+                  >
                     <CalendarDays size={17} aria-hidden />
                     {dateLabel}
                   </button>
@@ -193,7 +207,7 @@ const SearchLayout = ({ product, children }: Props) => {
                   type="button"
                   className="flex h-11 w-9 cursor-pointer items-center justify-center rounded-r-control border border-line text-muted hover:bg-tint"
                   aria-label={t('public.search.clear.dates')}
-                  onClick={() => changeDates([null, null])}
+                  onClick={() => onDatesChange([null, null])}
                 >
                   <X size={16} aria-hidden />
                 </button>
@@ -205,14 +219,14 @@ const SearchLayout = ({ product, children }: Props) => {
                 type="button"
                 aria-expanded={panel === group.name}
                 className={`${chipClass} hidden lg:flex ${group.active ? 'bg-tint' : ''}`}
-                onClick={() => togglePanel(group.name)}
+                onClick={() => onTogglePanel(group.name)}
               >
                 {group.name === 'guests' && values.guests
                   ? t('yacht.capacity.guests', { smart_count: Number(values.guests) })
                   : group.label}
               </button>
             ))}
-            <button type="button" onClick={() => togglePanel('all')} aria-expanded={panel === 'all'} className={`${chipClass} ml-auto`}>
+            <button type="button" onClick={() => onTogglePanel('all')} aria-expanded={panel === 'all'} className={`${chipClass} ml-auto`}>
               <SlidersHorizontal size={17} aria-hidden />
               <span className="sr-only min-[380px]:not-sr-only">{t('public.search.filters.toggle')}</span>
               {groups.some(group => group.active) && <span className="size-2 rounded-full bg-primary" aria-hidden />}

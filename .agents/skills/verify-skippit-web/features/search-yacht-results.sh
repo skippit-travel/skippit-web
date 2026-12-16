@@ -1,7 +1,7 @@
 # Search yachts by dates, guests and boat type: result tiles with name, photo, boat facts, trip total or a from price and a yacht link, and the empty state.
 # touches: src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search/use-search-results.ts src/pages/search/yachts.tsx src/utils/transform/transform-yacht.ts src/components/public/search/search-layout.tsx src/actions/paths.ts
 # covers: /search/yachts
-# expects: Clear dates switches a dated result back to weekly prices (search-layout.tsx: public search clear dates button) -> Nearby dates
+# expects: Clear dates switches a dated result back to weekly prices (search-layout.tsx: onDatesChange) -> Nearby dates
 # expects: nearby dates lead to matching results with the same filters and users can also browse without dates or a trip budget (yachts.tsx: NoYachts; search-layout.tsx: SearchLayout) -> Nearby dates
 # shares: platform-settings: the commission and VAT behind the total price on each tile
 # expects: a free yacht is a tile with its name, a line with its boat type, guests and matched departure, and the trip total for the dates (yachts.tsx: SearchYachtsPage; result-tile.tsx: ResultTile) -> Open results

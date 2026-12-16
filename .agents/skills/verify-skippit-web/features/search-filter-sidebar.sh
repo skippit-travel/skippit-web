@@ -2,6 +2,7 @@
 # touches: src/components/public/search/search-layout.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx src/hooks/use-place-search.ts
 # covers: /search, /search/yachts
 # expects: Filters opens a panel with Default sort, no dates, Where on Anywhere, no boat type or language ticked and an empty price range headed Price per day (search-layout.tsx: SearchLayout) -> Open filters
+# expects: switching products keeps the dates and place but drops the product filters (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: the sort offers Default, Price cheap first and Price expensive first (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Type of boat lists Sailboat and Motorboat (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Where opens a place search that offers Anywhere first and the places with supply, each with its parent places (place-picker.tsx: PlacePicker; use-place-search.ts: usePlaceSearch) -> Open filters
@@ -13,7 +14,7 @@
 # expects: a single boat type, language and place in the address are read as one-item lists and a lone minimum price leaves the maximum empty (search-hooks.ts: parseSearchFilters, search-hooks.ts: asList, search-hooks.ts: useSearchFilters) -> Single values
 # expects: a minimum alone adds only priceFrom (search-hooks.ts: useSearch) -> Single values
 # expects: a maximum alone adds only priceTo (search-hooks.ts: useSearch) -> Maximum price only
-# expects: with both dates the price range is headed Trip total, choosing dates on an undated search empties the price range so the old limits are not sent, and new dates on a dated search keep the trip total limits (search-layout.tsx: SearchLayout) -> Price basis
+# expects: with both dates the price range is headed Trip total, choosing dates on an undated search empties the price range so the old limits are not sent, and new dates on a dated search keep the trip total limits (search-layout.tsx: SearchLayout, onDatesChange) -> Price basis
 # expects: Clear filters keeps the place and the dates and drops the sort, the price and the other filters (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: on the yacht results Show results stays on the yacht page (search-hooks.ts: useSearch, search-layout.tsx: SearchLayout) -> Yacht results
 # expects: the yacht results offer no Type of boat or Languages filter, which only skippers have (search-layout.tsx: SearchLayout) -> Yacht results
@@ -22,7 +23,7 @@
 # expects: licence types and languages in a yacht results address are dropped by Show results (search-hooks.ts: parseSearchFilters, search-hooks.ts: useSearch) -> Yacht results
 # expects: a place search with no match says No place matches and drops Anywhere (place-picker.tsx: PlacePicker) -> Hide empty options
 # expects: the Languages group is left out when the backend has no languages (search-layout.tsx: SearchLayout) -> Hide empty options
-# expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, filtersOpen) -> Phone filters toggle
+# expects: on a phone the filter form is hidden behind the Filters button (the public search filters toggle button) that opens it (search-layout.tsx: SearchLayout, onTogglePanel) -> Phone filters toggle
 # expects: Show results on a phone closes the filter form (search-layout.tsx: onSubmit) -> Phone filters toggle
 # expects: Clear filters on a phone closes the filter form too (search-layout.tsx: SearchLayout) -> Phone filters toggle
 
@@ -210,6 +211,12 @@ pw.sh run-code "async page => {
   if ((await page.getByRole('combobox', { name: 'Sort by' }).inputValue()) !== 'insertedAt:ASC') throw new Error('sort stays after Clear filters');
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum stays after Clear filters');
   if (await page.getByRole('checkbox', { name: 'Greek' }).isChecked()) throw new Error('Greek stays ticked after Clear filters');
+  await page.getByRole('link', { name: 'Yachts', exact: true }).click();
+  $(at_url "/search/yachts?from=$from&to=$to&place=$lavrio")
+  await page.getByRole('button', { name: 'Clear dates' }).click();
+  $(at_url "/search/yachts?sort=insertedAt:ASC&place=$lavrio")
+  await page.getByRole('link', { name: 'Skippers', exact: true }).click();
+  $(at_url "/search?place=$lavrio")
 }" > /dev/null
 
 step "Hide empty options" "Search Where for a name no place has; it says No place matches. With the backend answering no languages, /search has no Languages group, but still has Type of boat."

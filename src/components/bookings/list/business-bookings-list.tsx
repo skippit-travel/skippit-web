@@ -54,7 +54,9 @@ const BusinessBookingsList = ({
       {data && (
         <section>
           {filter === 'pending' && data.length > 0 && (
-            <h2 className="font-display text-xl font-bold tracking-tight text-ink">{t('BusinessBookingsList.requests')}</h2>
+            <h2 className="border-b border-line pb-4 font-display text-xl font-bold tracking-tight text-ink">
+              {t('BusinessBookingsList.requests')}
+            </h2>
           )}
           {!data.length && !failed && <NoResults label={t('BusinessBookingsList.empty')} />}
           {data.map(bookingRow)}
@@ -63,7 +65,9 @@ const BusinessBookingsList = ({
       )}
       {filter === 'pending' && departures.length > 0 && (
         <section>
-          <h2 className="font-display text-xl font-bold tracking-tight text-ink">{t('BusinessBookingsList.departures')}</h2>
+          <h2 className="border-b border-line pb-4 font-display text-xl font-bold tracking-tight text-ink">
+            {t('BusinessBookingsList.departures')}
+          </h2>
           {departures.map(bookingRow)}
         </section>
       )}

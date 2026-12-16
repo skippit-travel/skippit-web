@@ -28,7 +28,7 @@ const UserBookingTeaser = ({ booking, featured }: { booking: BookingDef; feature
       <div
         className={
           featured
-            ? 'relative grid overflow-hidden rounded-2xl border border-line md:grid-cols-[40%_1fr]'
+            ? `relative grid overflow-hidden rounded-panel border border-line ${product.type === 'SKIPPER' ? 'md:grid-cols-[40%_1fr]' : 'md:grid-cols-2'}`
             : 'relative flex gap-4 border-t border-line pt-6'
         }
       >
@@ -40,7 +40,7 @@ const UserBookingTeaser = ({ booking, featured }: { booking: BookingDef; feature
               src={photo.medium ?? photo.thumbnail}
               alt=""
               fill
-              sizes={featured ? '(min-width: 768px) 410px, 100vw' : '112px'}
+              sizes={featured ? '(min-width: 768px) 512px, 100vw' : '112px'}
               className="object-cover object-[center_35%]"
             />
           ) : (
@@ -49,6 +49,7 @@ const UserBookingTeaser = ({ booking, featured }: { booking: BookingDef; feature
         </div>
         <div className={`flex min-w-0 flex-1 flex-col justify-center wrap-anywhere ${featured ? 'gap-5 p-5 sm:p-8' : 'gap-3'}`}>
           <Link href={`${ROUTES.TRIPS}/${booking.id}`} className="group flex flex-col gap-3 text-ink after:absolute after:inset-0">
+            <span className="sr-only">{t('BookingDetailsContent.trip')}</span>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <BookingBadges
                 bookStatus={booking.bookStatus}
