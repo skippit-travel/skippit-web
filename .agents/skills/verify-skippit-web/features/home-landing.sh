@@ -1,8 +1,8 @@
 # Visit the home page as a stranger: read the hero, pick a departure that opens the skipper or yacht search, and read how booking works.
-# touches: src/pages/index.tsx src/components/public/home/sailing-areas.tsx src/components/public/home/booking-steps.tsx src/hooks/use-place-search.ts
+# touches: src/pages/index.tsx src/components/public/home/sailing-areas.tsx src/components/public/home/booking-steps.tsx src/hooks/use-place-search.ts public/img/destinations/santorini.webp public/img/destinations/corfu.webp public/img/destinations/rhodes.webp public/img/destinations/lavrion.webp public/img/destinations/lefkas.webp
 # covers: /
 # expects: the home page shows the hero title and subtitle (index.tsx: Home) -> Open home
-# expects: All destinations searches the selected product and opens results for the chosen place (sailing-areas.tsx: SailingAreas; place-picker.tsx: PlacePicker) -> Sailing areas
+# expects: All destinations searches the selected product and opens results for the chosen place (sailing-areas.tsx: SailingAreas; sailing-areas.tsx: useSearch; place-picker.tsx: PlacePicker) -> Sailing areas
 # expects: the product tabs change the destination links and each link opens the matching search for its place (index.tsx: Home; search-widget.tsx: SearchWidget; sailing-areas.tsx: SailingAreas) -> Open marina search
 # expects: the page shows up to three photographed destinations from the active product, excluding countries, with credit links (sailing-areas.tsx: SailingAreas; use-place-search.ts: useFeaturedPlaces) -> Three destinations
 # expects: the marina section is left out when no place has skippers (sailing-areas.tsx: SailingAreas) -> No marinas
