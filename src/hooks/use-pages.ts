@@ -15,7 +15,7 @@ export default function usePages<T>(
 ) {
   const { cache } = useSWRConfig();
   const isNextPage = (key: [string, Query]) => !!key[1].page && cache.get(unstable_serialize(key))?.data === undefined;
-  const { data, setSize, mutate } = useSWRInfinite<
+  const { data, error, setSize, mutate } = useSWRInfinite<
     Page<T>,
     Error,
     (index: number, previous: Page<T> | null) => [string, Query] | null
@@ -26,6 +26,7 @@ export default function usePages<T>(
   );
   const last = data?.at(-1);
   return {
+    error,
     items: data?.flatMap(page => page.content),
     hasMore: !!last && !isLastPage(last),
     loadMore: () => setSize((data?.length ?? 0) + 1),

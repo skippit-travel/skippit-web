@@ -9,6 +9,6 @@ async function fetchInTimezone([path, query]: [string, Query]) {
 }
 
 export default function useUserBookings() {
-  const { items, hasMore, loadMore } = usePages<BookingDef>(paths.userBookings, {}, fetchInTimezone);
-  return { bookings: items ?? [], pagination: { hasMore }, loadMore };
+  const { items, hasMore, loadMore, error, mutate } = usePages<BookingDef>(paths.userBookings, {}, fetchInTimezone);
+  return { bookings: items, failed: !!error, retry: mutate, pagination: { hasMore }, loadMore };
 }

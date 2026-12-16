@@ -1,5 +1,5 @@
 # Search skippers for a date range: result tiles, filters read from the URL, the empty state and Show more paging.
-# touches: src/components/general/search/no-results.tsx src/components/general/search/pagination.tsx src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search-hooks.ts src/hooks/search/use-search-results.ts src/hooks/use-pages.ts src/pages/search/index.tsx
+# touches: src/components/general/search/pagination.tsx src/components/general/search/results-grid.tsx src/components/public/search/result-tile.tsx src/hooks/search-hooks.ts src/hooks/search/use-search-results.ts src/hooks/use-pages.ts src/pages/search/index.tsx
 # covers: /search
 # expects: a free skipper is a tile with the public name, the member-since line and the total price for the dates (index.tsx: SearchBusinessAccounts; result-tile.tsx: ResultTile) -> Open results
 # expects: a skipper with no completed trips shows "New member" and one with completed trips shows the trip count (index.tsx: SearchBusinessAccounts) -> Open results
@@ -17,7 +17,7 @@
 # expects: the price filter in euros is sent in cents (use-search-results.ts: useSearchResults) -> Filters reach the API
 # expects: the first request asks for page 0 (use-pages.ts: usePages) -> Filters reach the API
 # expects: with dates the price filter keeps only the skippers whose trip total for those dates is inside the range (use-search-results.ts: useSearchResults) -> Price filter
-# expects: with no free skipper the page says so and shows no tile and no Show more (no-results.tsx: NoResults; index.tsx: SearchBusinessAccounts) -> Empty state
+# expects: with no free skipper the page says so and shows no tile and no Show more (index.tsx: SearchBusinessAccounts) -> Empty state
 # expects: a skipper without a photo shows the placeholder photo (index.tsx: SearchBusinessAccounts) -> Skipper without photo
 # expects: Show more loads the next page below the first one (pagination.tsx: Pagination; use-pages.ts: usePages; results-grid.tsx: ResultsGrid) -> Show more
 # expects: the loading overlay shows while the next page loads (use-pages.ts: usePages) -> Show more
@@ -62,11 +62,11 @@ pw.sh run-code "async page => {
   const linkB = page.getByRole('link', { name: /verify-search-skipper-results-b v[.]/ });
   await linkA.waitFor();
   await linkB.waitFor();
-  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100), cents);
   const textA = await linkA.innerText();
   const textB = await linkB.innerText();
-  const expectA = ['verify-search-skipper-results-a v.', '1 completed trip · Member since $since', await money($total_a), 'total'];
-  const expectB = ['verify-search-skipper-results-b v.', 'New member · Member since $since', await money($total_b), 'total'];
+  const expectA = ['verify-search-skipper-results-a v.', '1 completed trip', 'Member since $since', await money($total_a), 'total'];
+  const expectB = ['verify-search-skipper-results-b v.', 'New member', 'Member since $since', await money($total_b), 'total'];
   for (const part of expectA) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
   for (const part of expectB) if (!textB.includes(part)) throw new Error('tile B lacks ' + part + ': ' + textB);
   if (textA.includes('New member')) throw new Error('tile A shows New member: ' + textA);

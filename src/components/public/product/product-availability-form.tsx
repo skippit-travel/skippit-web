@@ -24,11 +24,24 @@ type Props = {
   onBook: (offer?: OfferDef) => void;
 };
 
-const fieldClass = 'flex h-14 w-full flex-col justify-center border-0 bg-transparent px-3.5 text-left font-sans outline-none focus-visible:bg-tint';
-const fieldLabelClass = 'text-xs font-semibold text-ink';
+const fieldClass =
+  'flex h-14 w-full flex-col justify-center border-0 bg-transparent px-3.5 text-left font-sans outline-none focus-visible:bg-tint';
+const fieldLabelClass = 'text-xs font-bold text-muted';
 
-const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableDates, departures, offer, meInfo, instant, onBook }: Props) => {
-  const { t } = useI18n();
+const ProductAvailabilityForm = ({
+  type,
+  from,
+  to,
+  departure,
+  guests,
+  availableDates,
+  departures,
+  offer,
+  meInfo,
+  instant,
+  onBook,
+}: Props) => {
+  const { t, formatCurrency } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
   const guestsRef = useRef<HTMLInputElement>(null);
@@ -77,10 +90,17 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
 
   return (
     <div className="font-sans text-body">
-      <p className="m-0 mb-4 text-[15px] text-muted">
-        {offer ? t('BusinessProfileCheckAvailability.price.title') : t('BusinessProfileCheckAvailability.add-dates')}
-      </p>
-      <div className="overflow-hidden rounded-control border border-line">
+      <div className="mb-5 flex flex-wrap items-baseline gap-x-2 text-ink" aria-live="polite">
+        {offer && <strong className="font-display text-2xl font-bold tracking-tight">{formatCurrency(offer.total)}</strong>}
+        <p className={offer ? 'text-sm text-muted' : 'font-display text-lg font-semibold tracking-tight'}>
+          {offer
+            ? t('BusinessProfileCheckAvailability.price.title')
+            : from && to
+              ? t('crumb.listings.availability')
+              : t('BusinessProfileCheckAvailability.add-dates')}
+        </p>
+      </div>
+      <div className="overflow-hidden rounded-panel border border-line">
         <DateRangePicker
           value={[from ? parseDateOnly(from) : null, to ? parseDateOnly(to) : null]}
           onChange={onRangeChange}
@@ -107,9 +127,13 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
               onChange={onDepartureChange}
               className="m-0 -ml-1 w-full cursor-pointer border-0 bg-transparent p-0 font-sans text-[15px] text-body outline-none"
             >
-              <option value="" disabled>{t('BusinessProfileCheckAvailability.departure.placeholder')}</option>
+              <option value="" disabled>
+                {t('BusinessProfileCheckAvailability.departure.placeholder')}
+              </option>
               {departures.map(option => (
-                <option key={option.value} value={option.value}>{option.hint ? `${option.label} · ${option.hint}` : option.label}</option>
+                <option key={option.value} value={option.value}>
+                  {option.hint ? `${option.label} · ${option.hint}` : option.label}
+                </option>
               ))}
             </select>
           </label>
@@ -142,7 +166,9 @@ const ProductAvailabilityForm = ({ type, from, to, departure, guests, availableD
       >
         {t(`BusinessProfileCheckAvailability.${instant ? 'instant' : 'request'}`)}
       </button>
-      <p className="m-0 mt-3 text-center text-sm text-muted">{t('BusinessProfileCheckAvailability.no-charge')}</p>
+      <p className="m-0 mt-3 text-center text-sm text-muted">
+        {t(type === Product.SKIPPER ? 'BusinessProfile.skipperOnly' : 'yacht.marinaCharges')}
+      </p>
     </div>
   );
 };

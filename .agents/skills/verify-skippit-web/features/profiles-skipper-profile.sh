@@ -5,7 +5,7 @@
 # expects: the profile shows the skipper's public name, type, New member and the member-since month (business-profile.tsx: BusinessProfile) -> Open profile
 # expects: the avatar is the skipper's own photo (business-profile.tsx: BusinessProfile) -> Open profile
 # expects: the bio shows under About me (business-profile.tsx: BusinessProfile) -> Open profile
-# expects: the gallery photos show under Photos (business-profile.tsx: BusinessProfile) -> Open profile
+# expects: the gallery photos show alongside the portrait (business-profile.tsx: BusinessProfile) -> Open profile
 # expects: Speaks lists the skipper's languages (business-profile.tsx: BusinessProfile, DetailList) -> Open profile
 # expects: Licences lists the skipper's licence types (business-profile.tsx: BusinessProfile, DetailList) -> Open profile
 # expects: Qualifications lists each qualification by its title (business-profile.tsx: BusinessProfile) -> Open profile
@@ -20,9 +20,9 @@
 # expects: the owner of a draft listing sees Edit profile, which opens the first step of the listing wizard (business-profile.tsx: BusinessProfile) -> Open draft as owner
 # expects: the owner of a draft listing can open it, and an account without a photo shows the placeholder avatar (business-profile.tsx: BusinessProfile) -> Open draft as owner
 # expects: the About me section is hidden without a bio (business-profile.tsx: BusinessProfile) -> Open draft as owner
-# expects: the Photos section is hidden without gallery photos (business-profile.tsx: BusinessProfile) -> Open draft as owner
+# expects: no gallery opens without gallery photos (business-profile.tsx: BusinessProfile) -> Open draft as owner
 # expects: the qualifications section is hidden without qualifications and without a CV (business-profile.tsx: BusinessProfile) -> Open draft as owner
-# expects: the sections are separate blocks of the main column and only titled ones have a heading (product-main.tsx: ProductMain, product-section.tsx: ProductSection) -> Check layout
+# expects: the main column has an introduction and two titled sections (product-main.tsx: ProductMain, product-section.tsx: ProductSection) -> Check layout
 # expects: the booking widget sits in a side column to the right of the main column on a wide screen (product-container.tsx: ProductContainer, product-aside.tsx: ProductAside) -> Check layout
 # expects: the offer of the chosen dates comes from the availability check and shows in euros, not cents (use-check-availability.ts: useCheckAvailability) -> Open priced dates
 # expects: a signed-out visit does not ask for me-info (use-skipper-me-info.ts: useSkipperMeInfo) -> Open profile
@@ -60,11 +60,10 @@ step "Open profile" "A signed-out visitor opens the profile; it shows the name, 
 pw.sh run-code "async page => {
   await page.goto('$WEB/profiles/$id');
   await page.getByRole('heading', { level: 1, name: '$name' }).waitFor();
-  const facts = (await page.locator('h1 + p').textContent() ?? '').trim();
-  if (facts !== 'Professional Skipper · New member · Member since $since') throw new Error('facts line is: ' + facts);
+  const intro = page.locator('section').filter({ has: page.locator('h1') });
+  for (const fact of ['Professional Skipper', 'New member', 'Member since $since']) await intro.getByText(fact, { exact: true }).waitFor();
   await page.getByRole('heading', { level: 2, name: 'About me' }).waitFor();
   await page.getByText('$bio', { exact: true }).waitFor();
-  await page.getByRole('heading', { level: 2, name: 'Photos' }).waitFor();
   if (await page.getByRole('button', { name: /^Open photo/ }).count() !== 1) throw new Error('expected one gallery photo');
   if (await page.getByRole('button', { name: /Show all/ }).count()) throw new Error('one photo offers Show all');
   const items = async title => (await page.getByRole('heading', { level: 3, name: title }).locator('xpath=..').getByRole('listitem').allTextContents()).sort().join();
@@ -72,12 +71,12 @@ pw.sh run-code "async page => {
   if (await items('Licences') !== 'Motorboat,Sailboat') throw new Error('Licences is ' + await items('Licences'));
   if (await items('Departs from') !== 'Olympic Marina, Lavrio') throw new Error('Departs from is ' + await items('Departs from'));
   if (await items('Cruises around') !== 'Cyclades, Greece') throw new Error('Cruises around is ' + await items('Cruises around'));
-  await page.getByRole('heading', { level: 2, name: 'Qualifications' }).waitFor();
+  await page.getByRole('heading', { level: 3, name: 'Qualifications', exact: true }).waitFor();
   await page.getByRole('listitem').filter({ hasText: 'International Certificate of Competence' }).waitFor();
   if (await page.getByRole('link', { name: 'Download CV' }).count()) throw new Error('a skipper without a CV shows Download CV');
   if (await page.getByRole('link', { name: 'Edit profile' }).count()) throw new Error('a visitor sees Edit profile');
   const avatar = decodeURIComponent(await page.locator('main img').first().getAttribute('src'));
-  if (!avatar.includes('--320.jpg')) throw new Error('the avatar is not the skipper photo: ' + avatar);
+  if (!avatar.includes('--1440.jpg')) throw new Error('the avatar is not the skipper photo: ' + avatar);
   await page.waitForFunction(() => performance.getEntriesByType('resource').some(entry => entry.name.includes('/api/availability')));
   const meInfo = await page.evaluate(() => performance.getEntriesByType('resource').filter(entry => entry.name.includes('/me-info')).length);
   if (meInfo) throw new Error('a signed-out visit asked for me-info ' + meInfo + ' times');
@@ -93,7 +92,7 @@ pw.sh run-code "async page => {
   await page.getByRole('heading', { level: 3, name: 'Departs from' }).waitFor();
 }" > /dev/null
 
-step "Check layout" "On the open profile, five sections sit in the main column with a heading on three of them, and the booking widget's side column is right of them."
+step "Check layout" "On the open profile, three sections sit in the main column with a visible title on two of them, and the booking widget's side column is right of them."
 pw.sh run-code "async page => {
   const layout = await page.evaluate(() => {
     const main = document.querySelector('main');
@@ -102,13 +101,13 @@ pw.sh run-code "async page => {
     return {
       sections: sections.length,
       titled: sections.filter(section => section.firstElementChild?.tagName === 'H2').length,
-      firstTitled: sections[0].querySelector('h2') !== null,
+      firstTitled: sections[0].firstElementChild?.tagName === 'H2',
       asideLeft: aside.getBoundingClientRect().left,
       sectionsRight: Math.max(...sections.map(section => section.getBoundingClientRect().right)),
       asideHasRequest: [...aside.querySelectorAll('button')].some(button => button.textContent === 'Request to book'),
     };
   });
-  if (layout.sections !== 5 || layout.titled !== 3 || layout.firstTitled) throw new Error('sections: ' + JSON.stringify(layout));
+  if (layout.sections !== 3 || layout.titled !== 2 || layout.firstTitled) throw new Error('sections: ' + JSON.stringify(layout));
   if (!(layout.asideLeft > layout.sectionsRight) || !layout.asideHasRequest) throw new Error('aside: ' + JSON.stringify(layout));
 }" > /dev/null
 
@@ -161,13 +160,13 @@ cv_url=$(jq -r .cv.url <<< "$profile")
 pw.sh run-code "async page => {
   await page.goto('$WEB/profiles/$id');
   await page.getByRole('heading', { level: 1, name: '$name' }).waitFor();
-  const facts = (await page.locator('h1 + p').textContent() ?? '').trim();
-  if (facts !== 'Professional Skipper · 1 completed trip · Member since $since') throw new Error('facts line is: ' + facts);
+  const intro = page.locator('section').filter({ has: page.locator('h1') });
+  for (const fact of ['Professional Skipper', '1 completed trip', 'Member since $since']) await intro.getByText(fact, { exact: true }).waitFor();
   const cvLink = page.getByRole('link', { name: 'Download CV' });
   await cvLink.waitFor();
   if (await cvLink.getAttribute('href') !== '$cv_url') throw new Error('CV link is ' + await cvLink.getAttribute('href'));
   if (await cvLink.getAttribute('target') !== '_blank') throw new Error('the CV link does not open a new tab');
-  const qualifications = (await page.getByRole('heading', { level: 2, name: 'Qualifications' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
+  const qualifications = (await page.getByRole('heading', { level: 3, name: 'Qualifications', exact: true }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
   if (!qualifications.startsWith('International Certificate') || qualifications.includes(',')) throw new Error('qualifications are ' + qualifications);
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/profile-complete.png" > /dev/null
@@ -190,9 +189,10 @@ draft_name=$(api.sh --as "$draft_owner" GET "/api/product/crew/$draft_id" | jq -
 VERIFY_SESSION=$draft_owner_session signin.sh "$draft_owner" "/profiles/$draft_id"
 VERIFY_SESSION=$draft_owner_session pw.sh run-code "async page => {
   await page.getByRole('heading', { level: 1, name: '$draft_name' }).waitFor();
-  const facts = (await page.locator('h1 + p').textContent() ?? '').trim();
-  if (facts !== 'New member · Member since $since') throw new Error('facts line is: ' + facts);
-  for (const title of ['About me', 'Photos', 'Speaks', 'Licences', 'Departs from', 'Cruises around', 'Qualifications']) {
+  const intro = page.locator('section').filter({ has: page.locator('h1') });
+  for (const fact of ['New member', 'Member since $since']) await intro.getByText(fact, { exact: true }).waitFor();
+  if (await page.getByRole('button', { name: /^Open photo/ }).count()) throw new Error('empty profile has a gallery');
+  for (const title of ['About me', 'Speaks', 'Licences', 'Departs from', 'Cruises around', 'Qualifications']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('an empty profile shows ' + title);
   }
   if (await page.getByRole('link', { name: 'Download CV' }).count()) throw new Error('an empty profile shows Download CV');
@@ -211,6 +211,6 @@ pw.sh run-code "async page => {
   page.setDefaultTimeout(10000);
   await page.goto('$WEB/profiles/$id');
   await page.getByRole('heading', { level: 1, name: '$name' }).waitFor();
-  const qualifications = (await page.getByRole('heading', { level: 2, name: 'Qualifications' }).locator('xpath=..').getByRole('listitem').allTextContents()).sort();
+  const qualifications = (await page.getByRole('heading', { level: 3, name: 'Qualifications', exact: true }).locator('xpath=..').getByRole('listitem').allTextContents()).sort();
   if (qualifications.length !== 2 || !qualifications.includes('$skp-sea-rescue')) throw new Error('qualifications are ' + qualifications.join(' | '));
 }" > /dev/null

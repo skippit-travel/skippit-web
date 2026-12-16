@@ -1,7 +1,7 @@
 import { RefObject, useRef, useState } from 'react';
 import type Option from 'utils/types/option';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
-import { Anchor, Check, ChevronDown, Sailboat, Search, Ship } from 'lucide-react';
+import { Anchor, Check, ChevronDown, Sailboat, Search, Ship, ShipWheel } from 'lucide-react';
 import useI18n from 'i18n/use-i18n';
 import Product from 'utils/vars/product';
 import LicenceType from 'utils/vars/commons/licence-type';
@@ -16,9 +16,9 @@ type Props = {
   options: SearchOptions;
 };
 
-const cellClass = 'flex min-w-0 cursor-pointer flex-col items-start gap-0.5 px-4 py-3 text-left font-sans hover:bg-tint/60';
-const labelClass = 'text-xs font-semibold text-ink';
-const valueClass = (filled: boolean) => `w-full truncate text-[15px] ${filled ? 'text-body' : 'text-muted'}`;
+const cellClass = 'flex min-w-0 cursor-pointer flex-col items-start gap-1 px-4 py-2.5 text-left font-sans hover:bg-tint/60';
+const labelClass = 'text-sm font-bold text-ink';
+const valueClass = (filled: boolean) => `w-full truncate text-base ${filled ? 'text-body' : 'text-muted'}`;
 const licenceIcons: Record<string, typeof Anchor> = { [LicenceType.SAILBOAT]: Sailboat, [LicenceType.POWERBOAT]: Ship };
 
 type ChoiceCellProps = {
@@ -59,7 +59,7 @@ const ChoiceCell = ({ label, value, onChange, options, anyLabel, icon, triggerRe
               <DropdownMenu.RadioItem
                 key={option.value}
                 value={option.value}
-                className="group flex cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-[15px] text-body outline-none data-[highlighted]:bg-tint data-[state=checked]:font-semibold data-[state=checked]:text-ink"
+                className="group flex cursor-pointer items-center gap-3 rounded-control px-2.5 py-2 text-base text-body outline-none data-[highlighted]:bg-tint data-[state=checked]:font-semibold data-[state=checked]:text-ink"
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-tint text-muted group-data-[highlighted]:bg-white group-data-[state=checked]:bg-primary group-data-[state=checked]:text-white">
                   <Icon className="size-[18px]" aria-hidden />
@@ -118,7 +118,7 @@ const SearchWidget = ({ options }: Props) => {
 
   const submit = () => {
     const [from, to] = dates;
-    if (searchesSkippers ? !from || !to : !!from !== !!to) return setOpenPanel('dates');
+    if (!!from !== !!to) return setOpenPanel('dates');
     onSearch({
       from,
       to,
@@ -130,36 +130,28 @@ const SearchWidget = ({ options }: Props) => {
   };
 
   const products = [
-    { value: Product.SKIPPER, label: t('home.search.skippers') },
-    { value: Product.YACHT, label: t('home.search.yachts') },
+    { value: Product.SKIPPER, Icon: ShipWheel, label: t('home.search.skippers') },
+    { value: Product.YACHT, Icon: Sailboat, label: t('home.search.yachts') },
   ];
 
   return (
-    <div className="rounded-panel bg-white p-3 shadow-raised sm:p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex rounded-full bg-tint p-1" role="group" aria-label={t('home.search.product')}>
-          {products.map(item => (
-            <button
-              key={item.value}
-              type="button"
-              aria-pressed={product === item.value}
-              onClick={() => setProduct(item.value)}
-              className="cursor-pointer rounded-full px-5 py-2 font-sans text-[15px] font-semibold text-muted transition-colors aria-pressed:bg-white aria-pressed:text-ink aria-pressed:shadow-sm"
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
-        {!searchesSkippers && dates[0] ? (
-          <button type="button" className="cursor-pointer text-sm font-semibold text-primary underline" onClick={() => setDates([null, null])}>
-            {t('public.search.clear.dates')}
+    <div className="relative mt-3 md:-mt-24">
+      <div className="mb-3 flex gap-6 md:mb-4" role="group" aria-label={t('home.search.product')}>
+        {products.map(({ value, label, Icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={product === value}
+            onClick={() => setProduct(value)}
+            className="flex cursor-pointer items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
+          >
+            <Icon className="size-5" aria-hidden />
+            {label}
           </button>
-        ) : (
-          <p className="hidden text-sm text-muted md:block">{t(searchesSkippers ? 'home.search.hint' : 'home.search.yacht.hint')}</p>
-        )}
+        ))}
       </div>
       <div
-        className={`grid grid-cols-2 overflow-hidden rounded-control border border-line ${searchesSkippers ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[1.4fr_1fr_1fr_0.8fr_1.2fr_auto]'}`}
+        className={`grid grid-cols-2 overflow-hidden rounded-2xl bg-white p-2.5 shadow-raised lg:p-3 ${searchesSkippers ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_1.2fr_auto]'}`}
       >
         <PlacePicker
           value={place}
@@ -190,7 +182,7 @@ const SearchWidget = ({ options }: Props) => {
               <span className={labelClass}>
                 {t(position === 'start' ? 'public.search.filters.check-in' : 'public.search.filters.check-out')}
               </span>
-              <span className={valueClass(!!text)}>{text ?? t(searchesSkippers || dates[0] ? 'home.search.date.placeholder' : 'public.search.any.date')}</span>
+              <span className={valueClass(!!text)}>{text ?? t(dates[0] ? 'home.search.date.placeholder' : 'public.search.any.date')}</span>
             </button>
           )}
         />
@@ -203,7 +195,7 @@ const SearchWidget = ({ options }: Props) => {
               value={guests}
               onChange={event => setGuests(event.target.value)}
               placeholder={t('public.search.filters.guests.any')}
-              className="m-0 w-full border-0 bg-transparent p-0 font-sans text-[15px] text-body outline-none placeholder:text-muted"
+              className="m-0 w-full border-0 bg-transparent p-0 font-sans text-base text-body outline-none placeholder:text-muted"
             />
           </label>
         )}
@@ -227,17 +219,22 @@ const SearchWidget = ({ options }: Props) => {
             icon={() => Sailboat}
           />
         )}
-        <div className="col-span-2 p-1.5 lg:col-span-1">
+        <div className="col-span-2 pt-2 lg:col-span-1 lg:pt-0 lg:pl-3">
           <button
             type="button"
             onClick={submit}
-            className="flex h-full min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-control bg-primary px-6 font-sans text-[15px] font-semibold text-white hover:bg-primary-hover"
+            className="flex h-full min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-7 font-sans text-base font-semibold text-white hover:bg-primary-hover"
           >
             <Search className="size-[18px]" aria-hidden />
             {t('mini.search.widget.submit')}
           </button>
         </div>
       </div>
+      {dates[0] && (
+        <button type="button" className="mt-3 cursor-pointer text-sm font-bold text-ink underline underline-offset-4" onClick={() => setDates([null, null])}>
+          {t('public.search.clear.dates')}
+        </button>
+      )}
     </div>
   );
 };

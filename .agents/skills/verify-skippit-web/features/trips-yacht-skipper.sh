@@ -4,6 +4,8 @@
 # shares: platform-settings: the platform's skipPayment flag
 # expects: the yacht request page offers the skippers the server finds eligible for the yacht's marina, dates and guests, five at a time with their trip price, and starts with no skipper (skipper-picker.tsx: SkipperPicker) -> Pick a skipper
 # expects: with a skipper picked the page says that both have to accept, retitles the message, and prices the whole trip; going back to no skipper undoes that (book-request.tsx: BookRequest) -> Pick a skipper
+# expects: the selected skipper links to their profile and the phone action bar updates as the traveller adds and removes a skipper (skipper-picker.tsx: SkipperPicker; book-request.tsx: BookRequest) -> Pick a skipper
+# expects: a failure to load skippers offers a retry without claiming that none are available (skipper-picker.tsx: BookRequest retry button) -> No skipper
 # expects: with no skipper picked, Request to book still asks for the yacht alone (book-request.tsx: onBook) -> Yacht alone
 # expects: a marina without a free skipper says so, and skippers who depart from another marina are not offered (skipper-picker.tsx: SkipperPicker) -> No skipper
 # expects: a trip the server refuses shows an error, the page stays, nothing is booked, and once the server no longer quotes the skipper the choice goes back to No skipper with the list fetched again without the refused skipper (book-request.tsx: onBookTrip, BookRequest) -> Refused
@@ -81,7 +83,15 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --full-page --filename="$EVIDENCE/picked.png" > /dev/null
 pw.sh run-code "async page => {
+  await page.locator('a[href=\"/profiles/$sid\"]').waitFor();
+  await page.setViewportSize({ width: 390, height: 844 });
+  const price = page.getByRole('link', { name: /Price details/ });
+  await price.filter({ hasText: '$(shown $((price + yacht_price)))' }).waitFor();
   await page.getByRole('radio', { name: 'No skipper' }).check();
+  await price.filter({ hasText: '$(shown "$yacht_price")' }).waitFor();
+  const button = await page.getByRole('button', { name: 'Request to book' }).boundingBox();
+  if (!button || button.y < 0 || button.y + button.height > 844) throw new Error('the phone action is out of view');
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.getByRole('heading', { name: 'Message the charter company', exact: true }).waitFor();
   if (await page.getByText('Trip total').count()) throw new Error('the trip total stays');
 }" > /dev/null
@@ -99,6 +109,11 @@ db.sh "delete $mine" > /dev/null
 step "No skipper" "When the search finds no free skipper the page says so, and a yacht at Kos Marina offers none of the Olympic Marina skippers."
 adrift_id=$(yacht.sh create "$adrift" --departure 'Kos Marina' | jq -er .yachtId)
 pw.sh run-code "async page => {
+  await page.route('**/api/product/yachts/*/skippers*', route => route.fulfill({ status: 503 }), { times: 1 });
+  await page.goto('$(request_page 2027-06-08 2027-06-11)');
+  await page.getByText('We couldn’t load the available skippers.').waitFor();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.getByRole('radio', { name: 'No skipper' }).waitFor();
   await page.route('**/api/product/yachts/*/skippers*', route => route.fulfill({ json: { content: [], page: { number: 0, size: 5, totalElements: 0, totalPages: 0 } } }));
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
   await page.getByText('No skipper from Olympic Marina is free on your dates.', { exact: true }).waitFor();

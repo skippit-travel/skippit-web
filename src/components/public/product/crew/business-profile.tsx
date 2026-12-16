@@ -1,9 +1,8 @@
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import useI18n from 'i18n/use-i18n';
 import Product from 'utils/vars/product';
 import Link from 'next/link';
-import { Paperclip, Pencil } from 'lucide-react';
+import { Anchor, Award, CalendarDays, Languages, LucideIcon, Map, Paperclip, Pencil, Sailboat, ShipWheel } from 'lucide-react';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { MeInfoDef } from 'utils/shapes/me-info-shape';
 import SkipperDef from 'utils/shapes/product/skipper-def';
@@ -11,14 +10,13 @@ import { UploadType } from 'utils/vars/commons/file-vars';
 import ProductMain from 'components/public/product/product-main';
 import ProductAside from 'components/public/product/product-aside';
 import ProductSection from 'components/public/product/product-section';
-import ProductContainer from 'components/public/product/product-container';
+import ProductContainer, { ProductHeading } from 'components/public/product/product-container';
 import SkipperReviews from 'components/public/product/crew/skipper-reviews';
 import { getSkipperEditUrl } from 'utils/helpers/listing/crew-helpers';
 import ProductAvailabilityWidget from 'components/public/product/product-availability-widget';
+import { getUserPlaceholderImage } from 'utils/media-utils';
 import { placeLabel } from 'utils/helpers/location-helpers';
 import type * as Api from 'utils/shapes/api-types';
-
-const Gallery = dynamic(import('components/general/photo/gallery'));
 
 type Props = {
   profile?: SkipperDef;
@@ -34,16 +32,21 @@ type Props = {
   onBook: (offer?: OfferDef) => void;
 };
 
-const DetailList = ({ title, items }: { title: string; items: { key: string | number; label?: string }[] }) => {
-  if (!items.length) return null;
+const DetailList = ({ title, items, icon: Icon }: { title: string; items?: string[]; icon: LucideIcon }) => {
+  if (!items?.length) return null;
   return (
-    <div>
-      <h3 className="m-0 mb-3 text-base font-semibold text-ink">{title}</h3>
-      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
-        {items.map(item => (
-          <li key={item.key} className="rounded-control bg-tint px-3 py-1.5 text-sm text-ink">{item.label}</li>
-        ))}
-      </ul>
+    <div className="flex items-start gap-4">
+      <Icon className="mt-0.5 shrink-0 text-ink/80" size={23} strokeWidth={1.6} aria-hidden="true" />
+      <div>
+        <h3 className="font-bold text-ink">{title}</h3>
+        <ul className="mt-1 flex flex-wrap gap-x-2 text-muted">
+          {items.map(item => (
+            <li key={item} className="not-first:before:mr-2 not-first:before:content-['·']">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 };
@@ -54,80 +57,93 @@ const BusinessProfile = ({ profile, reviews, meInfo, from, to, departure, guests
 
   if (!profile) return null;
   const qualifications = profile.qualifications ?? [];
-  const cvUrl = profile.cv && 'url' in profile.cv ? profile.cv.url : undefined;
+  const cvUrl = profile.cv && ('url' in profile.cv ? profile.cv.url : 'original' in profile.cv ? profile.cv.original : undefined);
+  const placeholder = getUserPlaceholderImage();
+  const photo = profile.user.photo ?? placeholder;
+  const portrait = images.length && photo.large !== placeholder.large ? photo.large : undefined;
+  const languages = profile.languages?.map(language => t(language.code ?? '', { _: language.description ?? '' })).filter(Boolean);
+  const locations = new Set(profile.departureAreas?.map(area => area.ancestors[0] ?? area.name));
+  const licences = profile.licenceTypes?.map(type => t(type));
   const facts = [
-    profile.types?.map(type => t(`BusinessProfile.type.${type}`)).join(', '),
-    profile.completedTrips ? t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips }) : t('BusinessProfile.newMember'),
-    t('public.search.tile.member.since', { date: formatDate(new Date(profile.insertedAt), 'MMM yyyy') }),
-  ].filter(Boolean);
+    {
+      icon: Sailboat,
+      label: profile.completedTrips
+        ? t('BusinessProfile.completedTrips', { smart_count: profile.completedTrips })
+        : t('BusinessProfile.newMember'),
+    },
+    { icon: CalendarDays, label: t('public.search.tile.member.since', { date: formatDate(new Date(profile.insertedAt), 'MMM yyyy') }) },
+    { icon: Languages, label: languages?.join(', ') },
+  ];
 
   return (
-    <ProductContainer>
+    <ProductContainer type={Product.SKIPPER} images={images} portrait={portrait}>
       <ProductMain>
         <ProductSection>
-          <div className="flex flex-wrap items-center gap-5">
-            <Image
-              width={112}
-              height={112}
-              alt=""
-              src={profile.user?.photo?.small ?? '/img/user-placeholder.png'}
-              className="size-20 rounded-full object-cover ring-1 ring-line sm:size-28"
-            />
-            <div className="min-w-0 flex-1">
-              <h1 className="m-0 font-display text-4xl font-semibold tracking-tight text-ink lg:text-5xl">{profile.name}</h1>
-              <p className="m-0 mt-2 text-[15px] text-muted">{facts.join(' · ')}</p>
-            </div>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-4 empty:hidden">
+            {!portrait && (
+              <Image
+                width={112}
+                height={112}
+                alt=""
+                src={photo.medium ?? placeholder.medium}
+                className="mb-2 size-24 rounded-full object-cover ring-1 ring-line sm:size-28"
+              />
+            )}
             {meInfo?.isOwner && (
               <Link
                 href={getSkipperEditUrl(profile.id, profile.status)}
-                className="flex h-10 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink no-underline hover:bg-tint"
+                className="flex h-10 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink hover:bg-tint"
               >
                 <Pencil size={16} aria-hidden="true" />
                 {t('BusinessProfile.edit')}
               </Link>
             )}
           </div>
+          <ProductHeading
+            name={profile.name}
+            type={profile.types?.map(type => t(`BusinessProfile.type.${type}`)).join(' / ')}
+            location={[...locations].join(' · ')}
+            facts={facts}
+          />
+          {profile.bio && (
+            <>
+              <h2 className="sr-only">{t('BusinessProfile.about')}</h2>
+              <p className="mt-6 text-base leading-relaxed whitespace-pre-line sm:text-lg">{profile.bio}</p>
+            </>
+          )}
         </ProductSection>
 
-        {profile.bio && (
-          <ProductSection title={t('BusinessProfile.about')}>
-            <p className="m-0 text-base leading-relaxed break-words whitespace-pre-line">{profile.bio}</p>
+        {(!!profile.departureAreas?.length || !!profile.cruisingAreas?.length) && (
+          <ProductSection title={t('BusinessProfile.sailing')}>
+            <div className="grid gap-5 rounded-2xl bg-tint/70 p-5 sm:grid-cols-2 sm:p-6">
+              <DetailList icon={Anchor} title={t('BusinessProfile.departs')} items={profile.departureAreas?.map(placeLabel)} />
+              <DetailList icon={Map} title={t('BusinessProfile.cruises')} items={profile.cruisingAreas?.map(placeLabel)} />
+            </div>
           </ProductSection>
         )}
 
-        {images.length > 0 && (
-          <ProductSection title={t('BusinessProfile.photos')}>
-            <Gallery images={images} />
-          </ProductSection>
-        )}
-
-        <ProductSection>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <DetailList title={t('BusinessProfile.speaks')} items={profile.languages?.map(language => ({ key: language.id ?? '', label: t(language.code ?? '', { _: language.description ?? '' }) })) ?? []} />
-            <DetailList title={t('BusinessProfile.licence-types')} items={profile.licenceTypes?.map(type => ({ key: type, label: t(type) })) ?? []} />
-            <DetailList title={t('BusinessProfile.departs')} items={profile.departureAreas?.map(place => ({ key: place.ref, label: placeLabel(place) })) ?? []} />
-            <DetailList title={t('BusinessProfile.cruises')} items={profile.cruisingAreas?.map(place => ({ key: place.ref, label: placeLabel(place) })) ?? []} />
-          </div>
-        </ProductSection>
-
-        {(qualifications.length > 0 || cvUrl) && (
-          <ProductSection title={qualifications.length > 0 ? t('BusinessProfile.qualifications') : undefined}>
-            {qualifications.length > 0 && (
-              <ul className="m-0 mb-5 flex list-none flex-col gap-2 p-0 text-base">
-                {qualifications.map(assoc => <li key={assoc.id}>{assoc.qualification?.title ?? assoc.other}</li>)}
-              </ul>
-            )}
-            {cvUrl && (
-              <a
-                href={cvUrl}
-                target="_blank"
-                rel="noopener"
-                className="inline-flex h-10 items-center gap-2 rounded-control border border-line px-4 text-[15px] font-semibold text-ink no-underline hover:bg-tint"
-              >
-                <Paperclip size={16} aria-hidden="true" />
-                {t('BusinessProfile.cv')}
-              </a>
-            )}
+        {(!!licences?.length || !!languages?.length || qualifications.length > 0 || cvUrl) && (
+          <ProductSection title={t('BusinessProfile.experience')}>
+            <div className="grid gap-6">
+              <DetailList icon={ShipWheel} title={t('BusinessProfile.licence-types')} items={licences} />
+              <DetailList
+                icon={Award}
+                title={t('BusinessProfile.qualifications')}
+                items={qualifications.map(item => item.qualification?.title ?? item.other ?? '').filter(Boolean)}
+              />
+              <DetailList icon={Languages} title={t('BusinessProfile.speaks')} items={languages} />
+              {cvUrl && (
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex w-fit items-center gap-2 rounded-control border border-line px-4 py-2.5 text-[15px] font-bold text-ink hover:bg-tint"
+                >
+                  <Paperclip size={16} aria-hidden="true" />
+                  {t('BusinessProfile.cv')}
+                </a>
+              )}
+            </div>
           </ProductSection>
         )}
 

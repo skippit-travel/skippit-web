@@ -6,6 +6,7 @@
 # expects: Request to book on the phone bar without a departure or guests opens a dialog with the widget's dates, Departure and Guests fields (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog without a departure keeps the dialog open, focuses Departure and tints its field (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog with dates, a departure and guests opens the booking page with all four (product-availability-form.tsx: onBookLocal) -> Request on phone
+# expects: Trip details reopens the current offer and travel fields even when all selections are complete (product-availability-widget-mobile.tsx: BookingDetailsContent trip button) -> Request on phone with everything
 # expects: Request to book on the phone bar with dates, a departure and guests in the address opens the booking page directly (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone with everything
 # expects: on a yacht with one departure the phone dialog asks for guests without a Departure field and opens the yacht booking page with that departure (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
 # expects: unavailable dates show Not available on the phone bar with a disabled Request to book (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open unavailable on phone
@@ -91,10 +92,17 @@ VERIFY_SESSION=$phone pw.sh run-code "async page => {
 }" > /dev/null
 VERIFY_SESSION=$phone pw.sh screenshot --filename="$EVIDENCE/phone-skipper-request-sent.png" > /dev/null
 
-step "Request on phone with everything" "On the phone-width screen open a profile with dates, a departure and guests in the address; Request to book on the bar opens /book/skippers/<id> with them and no dialog."
+step "Request on phone with everything" "On the phone-width screen open a profile with dates, a departure and guests in the address; review the price and travel fields via Trip details, then Request to book on the bar opens /book/skippers/<id> with them and no dialog."
 VERIFY_SESSION=$phone pw.sh run-code "async page => {
   await page.goto('$WEB/profiles/$id?from=$d3&to=$d4&guests=4&departure=$marina');
   await page.getByRole('button', { name: '$(money total) $(LC_ALL=C date -d "$d3" +'%-d %b') – $(LC_ALL=C date -d "$d4" +'%-d %b')' }).waitFor();
+  await page.getByRole('button', { name: /Trip details/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Request to book' });
+  await dialog.getByText('Price for your dates').waitFor();
+  if (await dialog.getByRole('spinbutton', { name: 'Guests' }).inputValue() !== '4') throw new Error('Trip details lost the guests');
+  if (await dialog.getByRole('combobox', { name: 'Departure' }).inputValue() !== '$marina') throw new Error('Trip details lost the departure');
+  await page.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
   await page.getByRole('button', { name: 'Request to book' }).click();
   await page.waitForURL(/\/book\/skippers\/$id\?/);
   const query = await page.evaluate(() => JSON.stringify(Object.fromEntries([...new URL(location.href).searchParams].sort())));

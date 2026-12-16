@@ -1,219 +1,304 @@
+import { useState, ReactNode } from 'react';
+import { Field, Form, FormikProvider, useFormik } from 'formik';
+import { ArrowDownUp, CalendarDays, ChevronDown, MapPin, Sailboat, ShipWheel, SlidersHorizontal, X } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
 import useI18n from 'i18n/use-i18n';
-import { Field, Form, Formik } from 'formik';
 import { parseDateOnly } from 'utils/date';
 import Product from 'utils/vars/product';
-import { useState, ReactNode } from 'react';
-import { ChevronDown, SlidersHorizontal } from 'lucide-react';
+import ROUTES from 'utils/vars/routes';
+import SortBy from 'utils/vars/commons/sort-by';
 import LayoutDefault from 'components/layout/layout-default';
-import DateRangePicker from 'components/general/inputs/date-range-picker';
+import DateRangePicker, { type DateRange } from 'components/general/inputs/date-range-picker';
 import PlacePicker from 'components/general/places/place-picker';
 import { usePlace } from 'hooks/use-place-search';
-import type { PlaceDef } from 'utils/shapes/commons/location-shapes';
 import { useSearch, useSearchOptions, useSearchFilters } from 'hooks/search-hooks';
 import { isDatedSearch } from 'utils/helpers/search-helpers';
-import type { SearchFormValues } from 'utils/types/search';
-
-type FormValues = Omit<SearchFormValues, 'place'> & { place: PlaceDef | null; priceDated: boolean };
+import type Option from 'utils/types/option';
 
 type Props = {
   product: Product;
   children: ReactNode;
 };
 
-const labelClass = 'mb-1.5 block text-sm font-medium text-ink';
-const controlClass = 'h-11 w-full rounded-control border border-line bg-white px-3 font-sans text-[15px] text-body outline-none focus:border-focus focus:ring-3 focus:ring-focus/20';
-const legendClass = 'mb-2 p-0 text-sm font-medium text-ink';
-const checkboxClass = 'm-0 size-[18px] shrink-0 cursor-pointer accent-primary';
+const chipClass =
+  'flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-control border border-line px-2.5 text-sm font-bold text-ink hover:bg-tint aria-expanded:bg-tint sm:gap-2 sm:px-4 sm:text-[15px]';
+const controlClass =
+  'h-11 w-full rounded-control border border-line bg-white px-3 text-[15px] text-body outline-none focus:border-focus focus:ring-3 focus:ring-focus/20';
+const labelClass = 'mb-2 block font-bold text-ink';
+
+const Choices = ({ title, name, options }: { title: string; name: string; options: Option[] }) => (
+  <fieldset>
+    <legend className={labelClass}>{title}</legend>
+    <div className="flex max-h-44 flex-col gap-2 overflow-y-auto">
+      {options.map(option => (
+        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
+          <Field type="checkbox" name={name} value={option.value} className="size-[18px] shrink-0 cursor-pointer accent-primary" />
+          {option.label}
+        </label>
+      ))}
+    </div>
+  </fieldset>
+);
 
 const SearchLayout = ({ product, children }: Props) => {
-  const { t } = useI18n();
+  const { t, formatDate } = useI18n();
+  const { query } = useRouter();
   const onSearch = useSearch(product);
   const filters = useSearchFilters(product);
   const options = useSearchOptions(product);
-  const currentPlace = usePlace(filters.place);
-  const [datesOpen, setDatesOpen] = useState(false);
   const [placeOpen, setPlaceOpen] = useState(false);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const searchesSkippers = product === Product.SKIPPER;
-
+  const [datesOpen, setDatesOpen] = useState(false);
+  const [draftDates, setDraftDates] = useState<DateRange | null>(null);
+  const [panel, setPanel] = useState<string | null>(null);
+  const skippers = product === Product.SKIPPER;
   const searchedFrom = filters.from ? parseDateOnly(filters.from) : null;
   const searchedTo = filters.to ? parseDateOnly(filters.to) : null;
-
-  const priceBasis = (dated: boolean) => (dated ? 'TRIP' : searchesSkippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK');
-
-  const onSubmit = ({ priceDated, ...values }: FormValues) => {
-    if (!searchesSkippers && !!values.from !== !!values.to) return setDatesOpen(true);
-    setFiltersOpen(false);
-    onSearch({ ...values, place: values.place?.ref, price: isDatedSearch(values.from, values.to) === priceDated ? values.price : ['', ''] });
+  const initialValues = {
+    sort: filters.sort ?? SortBy.DEFAULT,
+    from: searchedFrom,
+    to: searchedTo,
+    licenceTypes: filters.licenceTypes ?? [],
+    place: filters.place,
+    languages: filters.languages ?? [],
+    guests: filters.guests ?? '',
+    categories: filters.categories ?? [],
+    price: [filters.priceFrom ?? '', filters.priceTo ?? ''],
   };
+
+  const form = useFormik({
+    initialValues,
+    enableReinitialize: true,
+    onSubmit: values => {
+      setPanel(null);
+      onSearch(values);
+    },
+  });
+  const { values } = form;
+  const selectedPlace = usePlace(values.place);
+  const currentPlace = usePlace(filters.place);
+  const dated = isDatedSearch(values.from, values.to);
+  const priceBasis = dated ? 'TRIP' : skippers ? 'FROM_PER_DAY' : 'FROM_PER_WEEK';
+  const update = (patch: Partial<typeof initialValues>) => {
+    const next = { ...values, ...patch };
+    if (panel) form.setValues(next);
+    else onSearch(next);
+  };
+  const onDatesChange = ([from, to]: DateRange) => {
+    if (!!from !== !!to) return setDraftDates([from, to]);
+    setDraftDates(null);
+    update({ from, to, price: isDatedSearch(from, to) === dated ? values.price : ['', ''] });
+  };
+
+  const boatTypes = skippers ? options.licenceTypes : options.categories;
+  const typeLabel = t(skippers ? 'public.search.filters.licence-type' : 'public.search.filters.boat-type');
+  const groups = [
+    { name: 'guests', label: t('public.search.filters.guests'), active: !!values.guests, show: !skippers },
+    { name: 'types', label: typeLabel, active: !!(skippers ? values.licenceTypes : values.categories).length, show: !!boatTypes.length },
+    {
+      name: 'languages',
+      label: t('public.search.filters.languages'),
+      active: !!values.languages.length,
+      show: skippers && !!options.languages.length,
+    },
+    { name: 'price', label: t('public.search.filters.price.label'), active: values.price.some(price => price !== ''), show: true },
+  ].filter(group => group.show);
+  const onTogglePanel = (name: string) => {
+    if (panel !== name) return setPanel(name);
+    form.resetForm();
+    setPanel(null);
+  };
+  const sharedQuery = {
+    ...(filters.from && { from: filters.from, to: filters.to }),
+    ...(filters.place && { place: filters.place }),
+  };
+  const tabs = [
+    { value: Product.YACHT, label: t('home.search.yachts'), Icon: Sailboat },
+    { value: Product.SKIPPER, label: t('home.search.skippers'), Icon: ShipWheel },
+  ];
+  const dateLabel =
+    values.from && values.to ? `${formatDate(values.from, 'd MMM')} – ${formatDate(values.to, 'd MMM')}` : t('public.search.any.date');
 
   return (
     <LayoutDefault title={t(`meta.search.${product}.title`)} description={t(`meta.search.${product}.description`)}>
-      <div className="grid items-start gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
-        <aside className="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto">
-          <button
-            type="button"
-            onClick={() => setFiltersOpen(!filtersOpen)}
-            aria-expanded={filtersOpen}
-            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-control border border-line bg-white font-sans text-[15px] font-semibold text-ink hover:bg-tint lg:hidden"
-          >
-            <SlidersHorizontal size={18} aria-hidden="true" />
-            {t('public.search.filters.toggle')}
-          </button>
-          <Formik<FormValues>
-            initialValues={{
-              sort: filters.sort ?? 'insertedAt:ASC',
-              from: searchedFrom,
-              to: searchedTo,
-              licenceTypes: filters.licenceTypes ?? [],
-              place: currentPlace ?? null,
-              languages: filters.languages ?? [],
-              guests: filters.guests ?? '',
-              categories: filters.categories ?? [],
-              price: [filters.priceFrom ?? '', filters.priceTo ?? ''],
-              priceDated: isDatedSearch(searchedFrom, searchedTo),
-            }}
-            onSubmit={onSubmit}
-            enableReinitialize
-          >
-            {({ values, setFieldValue, setValues }) => (
-              <Form className={`mt-4 flex-col gap-5 rounded-panel border border-line p-5 lg:mt-0 lg:flex ${filtersOpen ? 'flex' : 'hidden'}`}>
-                <label>
-                  <span className={labelClass}>{t('public.search.sort.title')}</span>
-                  <Field as="select" name="sort" className={controlClass}>
-                    {options.sortBy.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                  </Field>
-                </label>
-                <DateRangePicker
-                  value={[values.from ?? null, values.to ?? null]}
-                  onChange={([from, to]) => {
-                    if (!from === !to && isDatedSearch(from, to) !== values.priceDated) {
-                      setFieldValue('price', ['', '']);
-                      setFieldValue('priceDated', isDatedSearch(from, to));
-                    }
-                    setFieldValue('from', from);
-                    setFieldValue('to', to);
-                  }}
-                  open={datesOpen}
-                  onOpenChange={setDatesOpen}
-                  disablePast
-                  className="grid grid-cols-2 gap-3"
-                  renderTrigger={(position, text) => (
-                    <button type="button" className="cursor-pointer border-0 bg-transparent p-0 text-left font-sans">
-                      <span className={labelClass}>
-                        {t(position === 'start' ? 'public.search.filters.check-in' : 'public.search.filters.check-out')}
-                      </span>
-                      <span className={`${controlClass} flex items-center ${text ? 'text-body' : 'text-muted'}`}>
-                        {text ?? t('public.search.filters.add-date')}
-                      </span>
-                    </button>
-                  )}
-                />
-                {!searchesSkippers && values.from && (
+      <FormikProvider value={form}>
+        <Form className="mb-6">
+          <div className="flex items-center justify-between gap-3">
+            <nav aria-label={t('home.search.product')} className="flex gap-6">
+              {tabs.map(({ value, label, Icon }) => (
+                <Link
+                  key={value}
+                  href={{ pathname: ROUTES.SEARCH_BY_PRODUCT(value), query: product === value ? query : sharedQuery }}
+                  aria-current={product === value ? 'page' : undefined}
+                  className="flex items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-[current=page]:border-primary aria-[current=page]:text-ink"
+                >
+                  <Icon size={20} aria-hidden />
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <label className="relative flex h-11 items-center gap-2 rounded-control px-2 text-sm text-muted hover:bg-tint focus-within:ring-2 focus-within:ring-focus sm:px-3 sm:text-[15px]">
+              <ArrowDownUp size={18} className="sm:hidden" aria-hidden />
+              <span className="sr-only sm:not-sr-only">{t('public.search.sort.title')}</span>
+              <span aria-hidden className="hidden sm:inline">
+                {options.sortBy.find(option => option.value === values.sort)?.label}
+              </span>
+              <ChevronDown size={16} className="hidden sm:block" aria-hidden />
+              <select
+                className="absolute inset-0 w-full cursor-pointer opacity-0"
+                name="sort"
+                value={values.sort}
+                onChange={event => update({ sort: event.target.value })}
+              >
+                {options.sortBy.map(option => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <h1 className="my-4 font-display text-3xl font-semibold tracking-tight text-ink sm:mt-5 sm:text-4xl">
+            {currentPlace ? t(`public.search.title.${product}.place`, { place: currentPlace.name }) : t(`public.search.title.${product}`)}
+          </h1>
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <PlacePicker
+              value={selectedPlace ?? null}
+              onChange={place => update({ place: place?.ref })}
+              product={product}
+              anywhere
+              open={placeOpen}
+              onOpenChange={setPlaceOpen}
+            >
+              <button type="button" className={`${chipClass} max-w-48`}>
+                <MapPin size={17} className="shrink-0" aria-hidden />
+                <span className="sr-only">{t('public.search.filters.location')}</span>
+                <span className="truncate">{selectedPlace?.name ?? t('places.anywhere')}</span>
+              </button>
+            </PlacePicker>
+            <div className="flex items-center">
+              <DateRangePicker
+                singleTrigger
+                value={draftDates ?? [values.from, values.to]}
+                onChange={onDatesChange}
+                open={datesOpen}
+                onOpenChange={open => {
+                  setDatesOpen(open);
+                  if (!open) setDraftDates(null);
+                }}
+                disablePast
+                renderTrigger={() => (
                   <button
                     type="button"
-                    className="-mt-2 cursor-pointer self-start text-sm font-semibold text-primary underline"
-                    onClick={() => setValues({ ...values, from: null, to: null, price: values.priceDated ? ['', ''] : values.price, priceDated: false })}
+                    className={`${chipClass} ${dated ? 'rounded-r-none border-r-0' : ''}`}
+                    title={
+                      values.from && values.to
+                        ? `${formatDate(values.from, 'd MMM yyyy')} – ${formatDate(values.to, 'd MMM yyyy')}`
+                        : undefined
+                    }
                   >
-                    {t('public.search.clear.dates')}
+                    <CalendarDays size={17} aria-hidden />
+                    {dateLabel}
                   </button>
                 )}
-                <div>
-                  <span className={labelClass}>{t('public.search.filters.location')}</span>
-                  <PlacePicker
-                    value={values.place}
-                    onChange={place => setFieldValue('place', place)}
-                    product={product}
-                    anywhere
-                    open={placeOpen}
-                    onOpenChange={setPlaceOpen}
-                  >
-                    <button type="button" className={`${controlClass} relative flex cursor-pointer items-center pr-10 text-left`}>
-                      <span className="truncate">{values.place?.name ?? t('places.anywhere')}</span>
-                      <ChevronDown className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted" aria-hidden />
-                    </button>
-                  </PlacePicker>
-                </div>
-                {!searchesSkippers && (
+              />
+              {dated && (
+                <button
+                  type="button"
+                  className="flex h-11 w-9 cursor-pointer items-center justify-center rounded-r-control border border-line text-muted hover:bg-tint"
+                  aria-label={t('public.search.clear.dates')}
+                  onClick={() => onDatesChange([null, null])}
+                >
+                  <X size={16} aria-hidden />
+                </button>
+              )}
+            </div>
+            {groups.map(group => (
+              <button
+                key={group.name}
+                type="button"
+                aria-expanded={panel === group.name}
+                className={`${chipClass} hidden lg:flex ${group.active ? 'bg-tint' : ''}`}
+                onClick={() => onTogglePanel(group.name)}
+              >
+                {group.name === 'guests' && values.guests
+                  ? t('yacht.capacity.guests', { smart_count: Number(values.guests) })
+                  : group.label}
+              </button>
+            ))}
+            <button type="button" onClick={() => onTogglePanel('all')} aria-expanded={panel === 'all'} className={`${chipClass} ml-auto`}>
+              <SlidersHorizontal size={17} aria-hidden />
+              <span className={dated ? 'sr-only min-[448px]:not-sr-only' : 'sr-only min-[380px]:not-sr-only'}>{t('public.search.filters.toggle')}</span>
+              {groups.some(group => group.active) && <span className="size-2 rounded-full bg-primary" aria-hidden />}
+            </button>
+          </div>
+          {panel && (
+            <div className="mt-4 rounded-panel border border-line p-5">
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {!skippers && (panel === 'all' || panel === 'guests') && (
                   <label>
                     <span className={labelClass}>{t('public.search.filters.guests')}</span>
-                    <Field type="number" name="guests" min={1} step={1} placeholder={t('public.search.filters.guests.any')} className={controlClass} />
+                    <Field
+                      type="number"
+                      name="guests"
+                      min={1}
+                      step={1}
+                      placeholder={t('public.search.filters.guests.any')}
+                      className={controlClass}
+                    />
                   </label>
                 )}
-                {!searchesSkippers && options.categories.length > 0 && (
-                  <fieldset className="m-0 border-0 p-0">
-                    <legend className={legendClass}>{t('public.search.filters.boat-type')}</legend>
-                    <div className="flex flex-col gap-2">
-                      {options.categories.map(option => (
-                        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
-                          <Field type="checkbox" name="categories" value={option.value} className={checkboxClass} />
-                          {option.label}
+                {!!boatTypes.length && (panel === 'all' || panel === 'types') && (
+                  <Choices name={skippers ? 'licenceTypes' : 'categories'} title={typeLabel} options={boatTypes} />
+                )}
+                {skippers && !!options.languages.length && (panel === 'all' || panel === 'languages') && (
+                  <Choices name="languages" title={t('public.search.filters.languages')} options={options.languages} />
+                )}
+                {(panel === 'all' || panel === 'price') && (
+                  <fieldset>
+                    <legend className={labelClass}>{t(`public.search.filters.price.${priceBasis}`)}</legend>
+                    <div className="grid grid-cols-2 gap-3">
+                      {['SearchLayout.priceFrom', 'SearchLayout.priceTo'].map((key, index) => (
+                        <label key={key}>
+                          <span className="mb-1 block text-sm text-muted">{t(key)}</span>
+                          <Field
+                            type="number"
+                            name={`price.${index}`}
+                            min={0}
+                            step={5}
+                            placeholder={t('public.search.filters.price.any')}
+                            className={controlClass}
+                          />
                         </label>
                       ))}
                     </div>
                   </fieldset>
                 )}
-                {searchesSkippers && (
-                  <fieldset className="m-0 border-0 p-0">
-                    <legend className={legendClass}>{t('public.search.filters.licence-type')}</legend>
-                    <div className="flex flex-col gap-2">
-                      {options.licenceTypes.map(option => (
-                        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
-                          <Field type="checkbox" name="licenceTypes" value={option.value} className={checkboxClass} />
-                          {option.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                )}
-                {searchesSkippers && options.languages.length > 0 && (
-                  <fieldset className="m-0 border-0 p-0">
-                    <legend className={legendClass}>{t('public.search.filters.languages')}</legend>
-                    <div className="flex max-h-48 flex-col gap-2 overflow-y-auto">
-                      {options.languages.map(option => (
-                        <label key={option.value} className="flex cursor-pointer items-center gap-2.5 text-[15px]">
-                          <Field type="checkbox" name="languages" value={option.value} className={checkboxClass} />
-                          {option.label}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                )}
-                <fieldset className="m-0 border-0 p-0">
-                  <legend className={legendClass}>{t(`public.search.filters.price.${priceBasis(values.priceDated)}`)}</legend>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label>
-                      <span className="mb-1 block text-xs text-muted">{t('SearchLayout.priceFrom')}</span>
-                      <Field type="number" name="price.0" min={0} step={5} placeholder={t('public.search.filters.price.any')} className={controlClass} />
-                    </label>
-                    <label>
-                      <span className="mb-1 block text-xs text-muted">{t('SearchLayout.priceTo')}</span>
-                      <Field type="number" name="price.1" min={0} step={5} placeholder={t('public.search.filters.price.any')} className={controlClass} />
-                    </label>
-                  </div>
-                </fieldset>
-                <button
-                  type="submit"
-                  className="h-11 cursor-pointer rounded-control border-0 bg-primary font-sans text-[15px] font-semibold text-white hover:bg-primary-hover"
-                >
-                  {t('search.filters.submit')}
-                </button>
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-end gap-5 border-t border-line pt-4">
                 <button
                   type="button"
                   onClick={() => {
-                    setFiltersOpen(false);
+                    form.resetForm();
+                    setPanel(null);
                     onSearch({ place: filters.place, from: searchedFrom, to: searchedTo });
                   }}
-                  className="cursor-pointer self-center border-0 bg-transparent p-0 font-sans text-[15px] font-semibold text-primary hover:underline"
+                  className="cursor-pointer font-bold text-ink underline"
                 >
                   {t('public.search.filters.reset')}
                 </button>
-              </Form>
-            )}
-          </Formik>
-        </aside>
-        <div className="min-w-0">{children}</div>
-      </div>
+                <button
+                  type="submit"
+                  className="h-11 cursor-pointer rounded-control bg-primary px-6 font-bold text-white hover:bg-primary-hover"
+                >
+                  {t('search.filters.submit')}
+                </button>
+              </div>
+            </div>
+          )}
+        </Form>
+      </FormikProvider>
+      {children}
     </LayoutDefault>
   );
 };

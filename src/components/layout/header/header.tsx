@@ -19,12 +19,12 @@ type Props = {
   isAuthenticated: boolean;
   authorities?: string[];
   isBusinessView?: boolean;
-  tinted?: boolean;
+  initialized: boolean;
 };
 
-const navLinkClass = 'flex items-center font-sans gap-2 rounded-control px-3.5 py-2 text-[15px] font-medium text-ink no-underline hover:bg-ink/5';
+const navLinkClass = 'flex items-center font-sans gap-2 rounded-control px-2 py-2 text-sm font-bold sm:px-3.5 sm:text-[15px] text-ink no-underline hover:bg-ink/5';
 
-const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, tinted = false }: Props) => {
+const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = false, initialized }: Props) => {
   const { t } = useI18n();
   const logout = useLogout();
   const pathname = usePathname() ?? '';
@@ -43,11 +43,11 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
   ];
 
   return (
-    <header className={`font-sans ${tinted ? 'bg-tint' : 'border-b border-line bg-white'}`}>
+    <header className="border-b border-line bg-white font-sans">
       <div className="mx-auto flex h-[76px] max-w-page items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:px-12">
         <Link href={ROUTES.HOME} className="flex shrink-0">
           {showBusinessNav && <Image src="/img/logo-mark.svg" alt="Skippit" width={42} height={32} priority className="sm:hidden" />}
-          <Image src="/img/logo.svg" alt="Skippit" width={143} height={32} priority className={showBusinessNav ? 'hidden sm:block' : undefined} />
+          <Image src="/img/logo.svg" alt="Skippit" width={143} height={32} priority className={showBusinessNav ? 'hidden sm:block' : 'w-28 sm:w-[143px]'} />
         </Link>
         {showBusinessNav && (
           <nav className="flex items-center sm:gap-1">
@@ -70,7 +70,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
         )}
         <div className="flex items-center gap-1.5">
           <LanguageSwitcher className={`${navLinkClass} hidden lg:flex`} />
-          {!isBusiness && (
+          {initialized && !isBusiness && (
             isAuthenticated ? (
               <>
                 <button type="button" onClick={createDraftYacht} className={`${navLinkClass} hidden cursor-pointer lg:flex`}>
@@ -86,7 +86,9 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
               </Link>
             )
           )}
-          {isAuthenticated ? (
+          {!initialized ? (
+            <span className="h-10 w-20" aria-hidden />
+          ) : isAuthenticated ? (
             <UserMenuDropdown authorities={authorities} unreadCount={unreadCount} onLogout={logout} />
           ) : (
             <>
@@ -96,7 +98,7 @@ const Header = ({ isAuthenticated = false, authorities = [], isBusinessView = fa
               <button
                 type="button"
                 onClick={() => setSignUpOpen(true)}
-                className={`${navLinkClass} cursor-pointer bg-ink text-white hover:bg-ink-hover`}
+                className={`${navLinkClass} cursor-pointer border border-line hover:border-ink`}
               >
                 {t('header.register')}
               </button>

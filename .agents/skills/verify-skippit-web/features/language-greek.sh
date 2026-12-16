@@ -21,7 +21,7 @@ boat=verify-language-greek-yacht
 user=verify-language-greek-user@example.com
 fresh=verify-language-greek-$((EPOCHSECONDS % 100000))@example.com
 title='Σκίπερ και ναύλωση σκαφών στην Ελλάδα | Skippit'
-hero='Βρείτε σκίπερ για την εβδομάδα σας στη θάλασσα'
+hero='Σαλπάρετε στα ελληνικά νησιά.'
 
 cleanup() {
   skipper.sh delete "$skp" > /dev/null || true
@@ -63,7 +63,7 @@ pw.sh run-code "async page => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'English' }).click();
   await page.waitForURL('$WEB/');
   await page.goto('$WEB/');
-  await page.getByRole('heading', { name: 'Find a skipper for your week at sea', level: 1 }).waitFor();
+  await page.getByRole('heading', { name: 'Sail the Greek islands.', level: 1 }).waitFor();
   if (page.url() !== '$WEB/') throw new Error('the home page opened ' + page.url());
 }" > /dev/null
 
@@ -100,7 +100,7 @@ has search-yachts ">$boat</h2>"
 test "$(page yacht "/el/yachts/$boat_id")" = 200
 has yacht '| Ναύλωση σκάφους στο Skippit</title>'
 has yacht ">$boat</h1>"
-has yacht '>Επιβίβαση και αποβίβαση</h2>'
+has yacht '>Αναχώρηση και επιστροφή</h2>'
 test "$(page terms /el/legal/terms)" = 200
 has terms '>Όροι και προϋποθέσεις | Skippit</title>'
 has terms '<h2>1. Κράτηση και πληρωμή:</h2>'

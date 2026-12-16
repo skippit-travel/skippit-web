@@ -55,10 +55,10 @@ pw.sh run-code "async page => {
   await paragraph('$text-first').waitFor();
   await paragraph('$text-history-14').waitFor();
   const mine = paragraph('$text-first');
-  if (!(await mine.evaluate(el => el.classList.contains('bg-ink')))) throw new Error('my message is not in my own bubble');
+  if (!(await mine.evaluate(el => el.classList.contains('bg-tint')))) throw new Error('my message is not in my own bubble');
   const mineText = await mine.locator('xpath=..').innerText();
   if (!/[A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2}\s?[AP]M/.test(mineText)) throw new Error('my message shows no time: ' + mineText);
-  const others = page.locator('p.bg-tint');
+  const others = page.locator('p[class~=\"bg-ink/5\"]');
   if (await others.count() < 1) throw new Error('no message of the other participant shows');
   const otherRow = others.first().locator('xpath=../..');
   if (await otherRow.locator('span.rounded-full').count() !== 1) throw new Error('the other participant has no avatar');
@@ -94,7 +94,7 @@ pw.sh run-code "async page => {
   const sent = page.locator('p').filter({ hasText: '$multi_first' });
   await sent.waitFor();
   if (await sent.evaluate(el => el.innerText) !== '$multi_first\n$multi_second') throw new Error('the two lines are not shown as two lines');
-  if (!(await sent.evaluate(el => el.classList.contains('bg-ink')))) throw new Error('the sent message is not in my own bubble');
+  if (!(await sent.evaluate(el => el.classList.contains('bg-tint')))) throw new Error('the sent message is not in my own bubble');
   if (await box.inputValue() !== '') throw new Error('the field kept the sent text');
   if (!(await page.getByRole('button', { name: 'Send' }).isDisabled())) throw new Error('Send stayed enabled after sending');
   await page.getByText(/^(Sent|Delivered|Read)\$/).waitFor();
@@ -111,7 +111,7 @@ owner_pw run-code "async page => {
   await page.getByRole('heading', { name: 'Verify C.', level: 2, exact: true }).waitFor();
   const sent = page.locator('p').filter({ hasText: '$multi_first' });
   await sent.waitFor();
-  if (!(await sent.evaluate(el => el.classList.contains('bg-tint')))) throw new Error('the client message is not in the other bubble');
+  if (!(await sent.evaluate(el => el.classList.contains('bg-ink/5')))) throw new Error('the client message is not in the other bubble');
   if (await sent.count() !== 1) throw new Error('the client message shows more than once for the owner');
 }" > /dev/null
 pw.sh run-code "async page => {
@@ -134,7 +134,7 @@ owner_pw run-code "async page => {
 pw.sh run-code "async page => {
   const reply = page.locator('p').filter({ hasText: '$reply_text' });
   await reply.waitFor();
-  if (!(await reply.evaluate(el => el.classList.contains('bg-tint')))) throw new Error('the reply is not in the other bubble');
+  if (!(await reply.evaluate(el => el.classList.contains('bg-ink/5')))) throw new Error('the reply is not in the other bubble');
   if (!(await page.evaluate(() => window.verifyNoReload === true))) throw new Error('the page reloaded');
   if (await page.getByRole('button', { name: 'New messages' }).count() !== 0) throw new Error('New messages shows while reading the newest messages');
 }" > /dev/null

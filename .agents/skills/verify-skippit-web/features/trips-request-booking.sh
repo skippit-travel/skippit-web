@@ -115,14 +115,14 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Request to book' && b.disabled));
 }" > /dev/null
 
-step "Request without guests" "Open the request page without guests and choose Request to book; nothing is sent, the page stays and no booking exists."
+step "Request without guests" "Open the request page without guests and see a prompt to finish the trip details with booking disabled; nothing is sent, the page stays and no booking exists."
 pw.sh run-code "async page => {
   await page.goto('$WEB/book/skippers/$sid?from=$a&to=$b&departure=$marina');
-  await page.getByRole('heading', { name: 'Price details' }).waitFor();
+  await page.getByText('Go back to choose your dates and number of guests.', { exact: true }).waitFor();
   $loaded
   let posts = 0;
   page.on('request', r => { if (r.method() === 'POST' && r.url().includes('/api/bookings')) posts++; });
-  await page.getByRole('button', { name: 'Request to book' }).click();
+  if (!await page.getByRole('button', { name: 'Request to book' }).isDisabled()) throw new Error('booking is enabled without guests');
   $frames
   if (posts) throw new Error('a request without guests posted ' + posts + ' bookings');
   if (!page.url().includes('/book/skippers/$sid')) throw new Error('page moved to ' + page.url());

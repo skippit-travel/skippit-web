@@ -27,28 +27,33 @@ const MessagesPage = ({ conversationId }: { conversationId?: number }) => {
   );
 
   return (
-    <div className="mx-auto grid min-h-0 w-full max-w-[1600px] flex-1 font-sans text-body lg:grid-cols-[320px_minmax(0,1fr)] xl:grid-cols-[340px_minmax(0,1fr)_360px]">
-      <section className={`min-h-0 overflow-y-auto border-line lg:border-r ${conversationId ? 'max-lg:hidden' : ''}`}>
-        <ConversationsHistory
-          selected={conversationId}
-          conversations={conversations}
-          isEmpty={items?.length === 0}
-          loadConversations={hasMore ? loadMore : undefined}
-        />
-      </section>
-      <section className={`flex min-h-0 flex-col ${conversationId ? '' : 'max-lg:hidden'}`}>
-        {conversation ? (
-          <ChatBox key={conversation.id} conversationId={conversation.id} participant={conversation.participant} details={details} />
-        ) : (
-          !conversationId && (
-            <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted">
-              <MessagesSquare className="size-10" strokeWidth={1.5} aria-hidden />
-              <p className="m-0 text-[15px]">{t('MessagesPage.select')}</p>
-            </div>
-          )
-        )}
-      </section>
-      <aside className={`min-h-0 overflow-y-auto max-xl:hidden ${details ? 'border-l border-line p-6' : ''}`}>{details}</aside>
+    <div className="mx-auto flex min-h-0 w-full max-w-page flex-1 flex-col md:px-6 md:py-6 lg:px-12 lg:py-8">
+      <h1 className={`mb-5 px-4 pt-5 font-display text-3xl font-bold tracking-tight text-ink md:px-0 md:pt-0 lg:mb-7 lg:text-4xl ${conversationId ? 'max-lg:hidden' : ''}`}>
+        {t('ConversationsHistory.title')}
+      </h1>
+      <div className={`grid min-h-0 flex-1 overflow-hidden border-line max-md:border-t md:rounded-2xl md:border lg:grid-cols-[32%_minmax(0,1fr)] ${details ? 'min-[1440px]:grid-cols-[28%_minmax(0,1fr)_310px]' : ''}`}>
+        <section className={`min-h-0 overflow-y-auto border-line lg:border-r ${conversationId ? 'max-lg:hidden' : ''}`}>
+          <ConversationsHistory
+            selected={conversationId}
+            conversations={conversations}
+            isEmpty={items?.length === 0}
+            loadConversations={hasMore ? loadMore : undefined}
+          />
+        </section>
+        <section className={`flex min-h-0 flex-col ${conversationId ? '' : 'max-lg:hidden'}`}>
+          {conversation ? (
+            <ChatBox key={conversation.id} conversationId={conversation.id} participant={conversation.participant} productName={booking?.product.name} details={details} />
+          ) : (
+            !conversationId && (
+              <div className="flex flex-1 flex-col items-center justify-center gap-3 p-8 text-center text-muted">
+                <MessagesSquare className="size-10" strokeWidth={1.5} aria-hidden />
+                <p className="m-0 text-[15px]">{t('MessagesPage.select')}</p>
+              </div>
+            )
+          )}
+        </section>
+        <aside className={`min-h-0 overflow-y-auto max-[1440px]:hidden ${details ? 'border-l border-line p-5' : ''}`}>{details}</aside>
+      </div>
     </div>
   );
 };

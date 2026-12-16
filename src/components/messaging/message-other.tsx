@@ -9,7 +9,7 @@ const MessageOther = ({ message }: { message: MessageDef }) => {
       <Avatar name={message.sender.name} photo={message.sender.photo} className="size-8 text-sm" />
       <div className="flex min-w-0 flex-col items-start gap-1">
         <span className="text-xs text-muted">{formatDate(new Date(message.insertedAt), 'PPp')}</span>
-        <p className="m-0 max-w-full rounded-2xl rounded-bl-md bg-tint px-4 py-2.5 text-[15px] leading-normal break-words whitespace-pre-line text-body">{message.content}</p>
+        <p className="m-0 max-w-full rounded-2xl rounded-bl-md bg-ink/5 px-4 py-3 text-base leading-normal break-words whitespace-pre-line text-body">{message.content}</p>
       </div>
     </div>
   );

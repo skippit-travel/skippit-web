@@ -8,20 +8,27 @@ import 'react-image-lightbox/style.css';
 
 type Props = {
   images: ImageDef[];
+  portrait?: string;
 };
 
-const mosaicLayouts = ['', 'sm:grid-cols-2', 'sm:grid-cols-[2fr_1fr] sm:grid-rows-2', 'sm:grid-cols-[2fr_1fr] sm:grid-rows-2', 'sm:grid-cols-4 sm:grid-rows-2'];
-
-const Gallery = ({ images }: Props) => {
+const Gallery = ({ images, portrait }: Props) => {
   const { t } = useI18n();
   const [index, setIndex] = useState<number>();
-  const shown = images.slice(0, images.length === 4 ? 3 : 5);
+  const shown = images.slice(0, portrait ? 1 : images.length === 4 ? 3 : 5);
   if (!shown.length) return null;
-  const firstTileClass = shown.length > 2 ? `sm:row-span-2 ${shown.length === 5 ? 'sm:col-span-2' : ''}` : '';
+  const layout = portrait
+    ? 'grid-cols-2 sm:grid-cols-[1fr_1.62fr]'
+    : ({ 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-[2.4fr_1fr_1fr]', 5: 'sm:grid-cols-4 sm:grid-rows-2' }[shown.length] ?? '');
+  const firstTileClass = shown.length === 5 ? 'sm:row-span-2 sm:col-span-2' : '';
 
   return (
-    <div className="relative">
-      <div className={`grid h-64 grid-cols-1 gap-2 overflow-hidden rounded-panel sm:h-[420px] ${mosaicLayouts[shown.length - 1]}`}>
+    <div className="relative mb-6 sm:mb-8">
+      <div className={`grid h-56 gap-2 overflow-hidden rounded-2xl sm:h-80 ${layout}`}>
+        {portrait && (
+          <div className="relative bg-tint">
+            <Image src={portrait} alt="" fill priority sizes="(min-width: 1240px) 440px, 42vw" className="object-cover object-[50%_38%]" />
+          </div>
+        )}
         {shown.map((image, i) => (
           <button
             key={image.original}
@@ -30,7 +37,14 @@ const Gallery = ({ images }: Props) => {
             aria-label={t('gallery.open', { index: i + 1 })}
             className={`relative min-h-0 cursor-pointer overflow-hidden border-0 bg-tint p-0 ${i === 0 ? firstTileClass : 'max-sm:hidden'}`}
           >
-            <Image src={i === 0 ? image.large : image.medium} alt="" fill sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '25vw'} className="object-cover transition-opacity hover:opacity-90" />
+            <Image
+              src={i === 0 ? image.large : image.medium}
+              alt={image.alt ?? ''}
+              fill
+              priority={i === 0}
+              sizes={i === 0 ? (shown.length === 1 && !portrait ? '100vw' : '(min-width: 640px) 60vw, 100vw') : '25vw'}
+              className="object-cover transition-opacity hover:opacity-90"
+            />
           </button>
         ))}
       </div>
