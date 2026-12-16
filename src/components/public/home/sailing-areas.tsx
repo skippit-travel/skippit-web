@@ -11,26 +11,23 @@ type FeaturedPlace = ReturnType<typeof useFeaturedPlaces>[number];
 function PlaceLinks({ place, products }: FeaturedPlace) {
   const { t } = useI18n();
   return (
-    <div className="flex items-center justify-between gap-2">
-      <span>{place.name}</span>
-      <span className="flex">
-        {products.map(product => {
-          const label = t(`home.marinas.link.${product}.label`, { place: place.name });
-          const Icon = product === Product.SKIPPER ? ShipWheel : Sailboat;
-          return (
-            <Link
-              key={product}
-              href={{ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query: { place: place.ref } }}
-              aria-label={label}
-              title={label}
-              className="flex items-center gap-1 rounded-control px-2 py-2 text-ink hover:bg-tint hover:text-primary"
-            >
-              <Icon className="size-[18px]" aria-hidden />
-              <ArrowUpRight className="size-3.5" aria-hidden />
-            </Link>
-          );
-        })}
-      </span>
+    <div className="flex items-center gap-1">
+      {products.map((product, index) => {
+        const label = t(`home.marinas.link.${product}.label`, { place: place.name });
+        const Icon = product === Product.SKIPPER ? ShipWheel : Sailboat;
+        return (
+          <Link
+            key={product}
+            href={{ pathname: ROUTES.SEARCH_BY_PRODUCT(product), query: { place: place.ref } }}
+            aria-label={label}
+            title={label}
+            className={`flex min-h-10 items-center rounded-control hover:text-primary ${index ? 'px-2 hover:bg-tint' : 'flex-1 justify-between gap-2 pr-2'}`}
+          >
+            {!index && <span>{place.name}</span>}
+            {products.length > 1 ? <Icon className="size-[18px]" aria-hidden /> : <ArrowUpRight className="size-4" aria-hidden />}
+          </Link>
+        );
+      })}
     </div>
   );
 }

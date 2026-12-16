@@ -52,7 +52,7 @@ export const ProductHeading = ({ name, type, location, facts }: HeadingProps) =>
       </p>
     )}
     {facts.some(fact => fact.label) && (
-      <ul className="mt-6 flex flex-wrap justify-between gap-4 text-sm font-bold text-ink sm:text-base">
+      <ul className={`mt-6 gap-3 text-sm font-bold text-ink sm:text-base ${facts.length === 3 ? 'grid grid-cols-3' : 'flex flex-wrap justify-between'}`}>
         {facts.map(
           ({ icon: Icon, label }) =>
             label && (

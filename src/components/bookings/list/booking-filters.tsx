@@ -5,14 +5,14 @@ type Props = {
 };
 
 const BookingFilters = ({ options, selected, onSelect }: Props) => (
-  <div className="flex gap-5 overflow-x-auto border-b border-line sm:gap-8">
+  <div className="grid grid-cols-2 border-b border-line text-sm sm:flex sm:gap-8 sm:text-base">
     {options.map(({ value, label }) => (
       <button
         key={value}
         type="button"
         aria-pressed={selected === value}
         onClick={() => onSelect(value)}
-        className="shrink-0 cursor-pointer border-b-2 border-transparent py-3 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
+        className="cursor-pointer border-b-2 border-transparent py-2.5 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
       >
         {label}
       </button>

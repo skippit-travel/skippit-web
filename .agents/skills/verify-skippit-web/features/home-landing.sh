@@ -14,7 +14,7 @@ cleanup() { skipper.sh delete "$prefix" > /dev/null || true; yacht.sh delete "$p
 featured() {
   jq -nc --argjson skippers "$(api.sh GET '/api/places?product=SKIPPER&locale=en')" --argjson yachts "$(api.sh GET '/api/places?product=YACHT&locale=en')" '
     def has($list; $ref): any($list[]; .ref == $ref);
-    [([range(0; [($skippers | length), ($yachts | length)] | max) as $i | $skippers[$i], $yachts[$i]] | map(select(. != null))) | reduce .[] as $place ([]; if any(.[]; .ref == $place.ref) then . else . + [$place] end) | .[] | select(.kind != "COUNTRY")] | .
+    [([range(0; [($skippers | length), ($yachts | length)] | max) as $i | $skippers[$i], $yachts[$i]] | map(select(. != null))) | reduce .[] as $place ([]; if any(.[]; .ref == $place.ref) then . else . + [$place] end) | .[] | select(.kind != "COUNTRY")]
     | map(. + {products: ([if has($skippers; .ref) then "SKIPPER" else empty end, if has($yachts; .ref) then "YACHT" else empty end])})'
 }
 mock_places() {

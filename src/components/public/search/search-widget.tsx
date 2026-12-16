@@ -136,21 +136,19 @@ const SearchWidget = ({ options }: Props) => {
 
   return (
     <div className="relative mt-3 md:-mt-24">
-      <div className="mb-3 flex items-center gap-6 md:mb-4">
-        <div className="flex gap-6" role="group" aria-label={t('home.search.product')}>
-          {products.map(({ value, label, Icon }) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={product === value}
-              onClick={() => setProduct(value)}
-              className="flex cursor-pointer items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
-            >
-              <Icon className="size-5" aria-hidden />
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="mb-3 flex gap-6 md:mb-4" role="group" aria-label={t('home.search.product')}>
+        {products.map(({ value, label, Icon }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={product === value}
+            onClick={() => setProduct(value)}
+            className="flex cursor-pointer items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
+          >
+            <Icon className="size-5" aria-hidden />
+            {label}
+          </button>
+        ))}
       </div>
       <div
         className={`grid grid-cols-2 overflow-hidden rounded-2xl bg-white p-2.5 shadow-raised lg:p-3 ${searchesSkippers ? 'lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto]' : 'lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_1.2fr_auto]'}`}

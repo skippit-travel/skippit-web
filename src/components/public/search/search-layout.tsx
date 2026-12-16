@@ -228,7 +228,7 @@ const SearchLayout = ({ product, children }: Props) => {
             ))}
             <button type="button" onClick={() => onTogglePanel('all')} aria-expanded={panel === 'all'} className={`${chipClass} ml-auto`}>
               <SlidersHorizontal size={17} aria-hidden />
-              <span className="sr-only min-[380px]:not-sr-only">{t('public.search.filters.toggle')}</span>
+              <span className={dated ? 'sr-only min-[448px]:not-sr-only' : 'sr-only min-[380px]:not-sr-only'}>{t('public.search.filters.toggle')}</span>
               {groups.some(group => group.active) && <span className="size-2 rounded-full bg-primary" aria-hidden />}
             </button>
           </div>
