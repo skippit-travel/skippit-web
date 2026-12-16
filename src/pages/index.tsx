@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Image from 'next/image';
 import useI18n from 'i18n/use-i18n';
 import { getPublicConfig } from 'utils/public-config';
@@ -16,6 +17,7 @@ import LaunchNewsletterClientPage from 'pages/newsletter/launch/client';
 export default function Home() {
   const { t } = useI18n();
   const options = useSearchOptions();
+  const [product, setProduct] = useState<Product>(Product.SKIPPER);
   const { homeLandingPageMode } = getPublicConfig();
   if (homeLandingPageMode) return <LaunchNewsletterClientPage />;
   return (
@@ -32,9 +34,9 @@ export default function Home() {
             <Image src="/img/home-1920.webp" sizes="(min-width: 1240px) 584px, (min-width: 768px) 50vw, 100vw" fill priority alt="" className="object-cover" />
           </div>
         </div>
-        <SearchWidget options={options} />
+        <SearchWidget options={options} product={product} onProductChange={setProduct} />
       </section>
-      <SailingAreas />
+      <SailingAreas key={product} product={product} />
       <BookingSteps />
       <BecomeSkipperBand />
     </LayoutDefault>

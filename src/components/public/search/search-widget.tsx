@@ -14,6 +14,8 @@ import DateRangePicker, { DateRange } from 'components/general/inputs/date-range
 
 type Props = {
   options: SearchOptions;
+  product: Product;
+  onProductChange: (product: Product) => void;
 };
 
 const cellClass = 'flex min-w-0 cursor-pointer flex-col items-start gap-1 px-4 py-2.5 text-left font-sans hover:bg-tint/60';
@@ -77,10 +79,9 @@ const ChoiceCell = ({ label, value, onChange, options, anyLabel, icon, triggerRe
   </DropdownMenu.Root>
 );
 
-const SearchWidget = ({ options }: Props) => {
+const SearchWidget = ({ options, product, onProductChange }: Props) => {
   const { t } = useI18n();
   const filters = useSearchFilters(Product.SKIPPER);
-  const [product, setProduct] = useState<Product>(Product.SKIPPER);
   const [dates, setDates] = useState<DateRange>([
     filters.from ? parseDateOnly(filters.from) : null,
     filters.to ? parseDateOnly(filters.to) : null,
@@ -142,7 +143,7 @@ const SearchWidget = ({ options }: Props) => {
             key={value}
             type="button"
             aria-pressed={product === value}
-            onClick={() => setProduct(value)}
+            onClick={() => onProductChange(value)}
             className="flex cursor-pointer items-center gap-2 border-b-[3px] border-transparent py-2.5 font-bold text-muted hover:text-ink aria-pressed:border-primary aria-pressed:text-ink"
           >
             <Icon className="size-5" aria-hidden />
