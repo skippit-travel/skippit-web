@@ -16,8 +16,8 @@ const toApiQuery = (query: ParsedUrlQuery, product: Product, locale: string) => 
 export default function useSearchResults<Teaser, T>(product: Product, transform: (teaser: Teaser) => T) {
   const { query } = useRouter();
   const { locale } = useI18n();
-  const { items, hasMore, loadMore } = usePages<Teaser>(searchPath(product), toApiQuery(query, product, locale));
-  return { results: items?.map(transform), pagination: { hasMore }, loadMore };
+  const { items, hasMore, loadMore, error, mutate } = usePages<Teaser>(searchPath(product), toApiQuery(query, product, locale));
+  return { results: items?.map(transform), hasMore, loadMore, error, retry: () => mutate() };
 }
 
 const searchPath = (product: Product) => (product === Product.YACHT ? paths.searchYachts : paths.searchCrew);

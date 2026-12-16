@@ -4,7 +4,7 @@ import ProductAvailabilityWidgetMobile from 'components/public/product/product-a
 
 const ProductAvailabilityWidget = (props: ComponentProps<typeof ProductAvailabilityForm>) => (
   <>
-    <div className="hidden rounded-panel bg-white p-6 shadow-raised lg:block">
+    <div className="hidden rounded-2xl bg-white p-6 shadow-raised lg:block">
       <ProductAvailabilityForm {...props} />
     </div>
     <ProductAvailabilityWidgetMobile {...props} />

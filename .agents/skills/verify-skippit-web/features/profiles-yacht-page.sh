@@ -1,13 +1,13 @@
 # Open a yacht's public page, browse its photos and details, and from it start a booking request.
-# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/pages/yachts/[id].tsx src/components/public/product/product-availability-form.tsx
+# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/components/public/product/yacht/yacht-specifications.tsx src/components/public/product/yacht/yacht-departure.tsx src/pages/yachts/[id].tsx src/components/public/product/product-availability-form.tsx
 # covers: /yachts/[id]
 # expects: an unknown yacht id shows the Not Found image and no yacht (yachts/[id].tsx: BoatPage) -> Open unknown yacht
 # expects: the page shows the yacht's name and its departure point with the places above it (yacht.tsx: Yacht) -> Open yacht page
-# expects: the capacity line joins boat type, charter type, guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
+# expects: the introduction lists boat type, charter type, guests, cabins, berths and bathrooms (yacht.tsx: Yacht) -> Open yacht page
 # expects: equipment is listed under its category (yacht.tsx: Yacht) -> Open yacht page
-# expects: check-in and check-out times show in 12-hour form with their days (yacht.tsx: Yacht) -> Open yacht page
-# expects: a yacht whose departure point has coordinates shows a Location section with a map area (yacht.tsx: Yacht) -> Open yacht page
-# expects: Specifications lists length, beam, draught, main sail type, engine, fuel tank and water tank (yacht.tsx: Yacht) -> Open yacht page
+# expects: check-in and check-out times show in 24-hour form with their days (yacht-departure.tsx: YachtDeparture) -> Open yacht page
+# expects: a yacht whose departure point has coordinates shows a link to its coordinates (yacht-departure.tsx: YachtDeparture) -> Open yacht page
+# expects: Space on board lists length, beam, draught, main sail type, engine, fuel tank and water tank with units (yacht-specifications.tsx: YachtSpecifications) -> Open yacht page
 # expects: the extra services and extra options sections are hidden when the yacht has none (yacht.tsx: Yacht) -> Open yacht page
 # expects: more than four photos show as a mosaic of five tiles with a Show all button counting every photo (gallery.tsx: Gallery) -> Open yacht page
 # expects: a yacht with four photos shows three tiles and a Show all button counting four (gallery.tsx: Gallery) -> Open four-photo yacht
@@ -17,7 +17,7 @@
 # expects: on a phone only the first tile shows next to the Show all button (gallery.tsx: Gallery) -> Open yacht on a phone
 # expects: while the price of the chosen dates loads, the phone booking bar shows the dates, not Add dates (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open yacht on a phone
 # expects: a yacht without photos has no gallery (yacht.tsx: Yacht) -> Open bare yacht
-# expects: a yacht without capacity or equipment hides those parts, and one whose departure point has no coordinates shows no Location section (yacht.tsx: Yacht) -> Open bare yacht
+# expects: a yacht without capacity or equipment hides those parts, and one whose departure point has no coordinates shows no map link (yacht.tsx: Yacht) -> Open bare yacht
 # expects: facts without a value are left out of the check-in and specification lists (yacht.tsx: Yacht) -> Open bare yacht
 # expects: Request to book opens the yacht booking page with the dates and guests of the address and the departure shown on the page (yachts/[id].tsx: BoatPage, onBook) -> Request to book a yacht
 # expects: a yacht with two departures offers a Departure choice and shows the departure of its first season without dates (yachts/[id].tsx: BoatPage; product-availability-form.tsx: ProductAvailabilityForm) -> Two departures
@@ -54,24 +54,24 @@ pw.sh run-code "async page => {
   if (await page.getByRole('heading', { level: 1 }).count()) throw new Error('a missing yacht shows a yacht heading');
 }" > /dev/null
 
-step "Open yacht page" "Open the yacht with six photos at a marina with coordinates; it shows the name, the marina with the places above it, capacity, equipment by category, check-in and check-out facts, a Location section, the specifications and a five-tile gallery with Show all 6 photos."
+step "Open yacht page" "Open the yacht with six photos at a marina with coordinates; it shows the name, the marina with the places above it, capacity, equipment by category, check-in and check-out facts, a map link, the specifications and a five-tile gallery with Show all 6 photos."
 pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$full_id');
   await page.getByRole('heading', { level: 1, name: '$base-full' }).waitFor();
   await page.getByText('$base-marina, Lavrio, Attica, Greece', { exact: true }).waitFor();
-  await page.getByText('Sailing yacht · Bareboat · 8 guests · 3 cabins · 8 berths · 2 bathrooms', { exact: true }).waitFor();
+  for (const label of ['Sailing yacht / Bareboat', '8 guests', '3 cabins', '8 berths', '2 bathrooms']) await page.getByText(label, { exact: true }).waitFor();
   await page.getByRole('heading', { level: 2, name: 'Equipment on board' }).waitFor();
-  const equipment = (await page.getByRole('heading', { level: 3, name: 'Navigation' }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
+  const equipment = (await page.getByText('Navigation', { exact: true }).locator('xpath=..').getByRole('listitem').allTextContents()).join();
   if (equipment !== 'GPS') throw new Error('Navigation lists ' + equipment);
   const fact = async label => (await page.locator('dt').filter({ hasText: new RegExp('^' + label + '\$') }).locator('xpath=following-sibling::dd').innerText()).trim();
-  const expected = { 'Check-in time': '5:00 pm', 'Check-out time': '9:00 am', 'Check-in days': 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday', 'Check-out days': 'Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday', 'Length': '12', 'Beam': '4', 'Draught': '2', 'Main sail type': 'Full batten', 'Engine': '40', 'Fuel tank': '150', 'Water tank': '300' };
+  const expected = { 'Check-in': '17:00 Every day', 'Check-out': '09:00 Every day', 'Length': '12 m', 'Beam': '4 m', 'Draught': '2 m', 'Main sail type': 'Full batten', 'Engine': '40 hp', 'Fuel tank': '150 L', 'Water tank': '300 L' };
   for (const [label, value] of Object.entries(expected)) {
-    const shown = await fact(label);
+    const shown = (await fact(label)).replaceAll(/\\s+/g, ' ');
     if (shown !== value) throw new Error(label + ' shows ' + shown + ', expected ' + value);
   }
-  await page.getByRole('heading', { level: 2, name: 'Location' }).waitFor();
-  const mapHeight = await page.getByRole('heading', { level: 2, name: 'Location' }).locator('xpath=following-sibling::div').evaluate(element => element.getBoundingClientRect().height);
-  if (mapHeight !== 420) throw new Error('the map area is ' + mapHeight + ' px high');
+  const map = page.getByRole('link', { name: 'View map' });
+  await map.waitFor();
+  if (new URL(await map.getAttribute('href')).searchParams.get('query') !== '37.71,24.06') throw new Error('map does not point to the departure');
   for (const title of ['Extra services', 'Extra options']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);
   }
@@ -143,17 +143,18 @@ VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
 }" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh screenshot --filename="$EVIDENCE/yacht-phone.png" > /dev/null
 
-step "Open bare yacht" "Open the yacht with no photos, capacity, equipment or times at a marina without coordinates; it shows only its name, its marina, the check-in heading without facts and three specifications."
+step "Open bare yacht" "Open the yacht with no photos, capacity, equipment or times at a marina without coordinates; it shows the name, marina, departure heading without times and three specifications."
 pw.sh run-code "async page => {
   await page.goto('$WEB/yachts/$bare_id');
   await page.getByRole('heading', { level: 1, name: '$base-bare' }).waitFor();
   await page.getByText('Olympic Marina, Lavrio, Attica, Greece', { exact: true }).waitFor();
   if (await page.getByRole('button', { name: /Open photo|Show all/ }).count()) throw new Error('a yacht without photos shows a gallery');
-  for (const title of ['Equipment on board', 'Location', 'Extra services', 'Extra options']) {
+  if (await page.getByRole('link', { name: 'View map' }).count()) throw new Error('the page shows a map link without coordinates');
+  for (const title of ['Equipment on board', 'Extra services', 'Extra options']) {
     if (await page.getByRole('heading', { name: title }).count()) throw new Error('the page shows ' + title);
   }
   if (await page.getByText(/guests|cabins|berths|bathrooms/).count()) throw new Error('the page shows a capacity line');
-  await page.getByRole('heading', { level: 2, name: 'Check-in and check-out' }).waitFor();
+  await page.getByRole('heading', { level: 2, name: 'Departure & return' }).waitFor();
   const labels = (await page.locator('dt').allTextContents()).sort().join();
   if (labels !== 'Beam,Length,Main sail type') throw new Error('facts shown: ' + labels);
 }" > /dev/null

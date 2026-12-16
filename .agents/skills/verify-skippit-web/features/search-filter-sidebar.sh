@@ -1,7 +1,7 @@
-# Narrow the skipper and yacht results with the filter sidebar: sort, dates, place, licence or boat type, guests, languages and price, and clear them.
+# Narrow the skipper and yacht results with the filter bar: sort, dates, place, licence or boat type, guests, languages and price, and clear them.
 # touches: src/components/public/search/search-layout.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx src/hooks/use-place-search.ts
 # covers: /search, /search/yachts
-# expects: the filter form opens with Default sort, no dates, Where on Anywhere, no boat type or language ticked and an empty price range headed Price per day (search-layout.tsx: SearchLayout) -> Open filters
+# expects: Filters opens a panel with Default sort, no dates, Where on Anywhere, no boat type or language ticked and an empty price range headed Price per day (search-layout.tsx: SearchLayout) -> Open filters
 # expects: the sort offers Default, Price cheap first and Price expensive first (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Type of boat lists Sailboat and Motorboat (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Where opens a place search that offers Anywhere first and the places with supply, each with its parent places (place-picker.tsx: PlacePicker; use-place-search.ts: usePlaceSearch) -> Open filters
@@ -40,15 +40,15 @@ from_label=$(lab 10)
 to_label=$(lab 14)
 from=$(date -d "+10 days" +%F)
 to=$(date -d "+14 days" +%F)
-from_text=$(date -d "+10 days" "+%-d %b %Y")
-to_text=$(date -d "+14 days" "+%-d %b %Y")
+from_text=$(date -d "+10 days" "+%-d %b")
+to_text=$(date -d "+14 days" "+%-d %b")
 
-where="page.getByText('Where', { exact: true }).locator('xpath=..').getByRole('button')"
+where="page.getByRole('button', { name: /^Where/ })"
 choose_lavrio="await $where.click(); await page.getByPlaceholder('Search islands, regions and marinas').fill('Lavr'); await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).click();"
-ready="await $where.waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
+ready="await $where.waitFor(); await page.getByRole('button', { name: 'Filters', exact: true }).click(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
-step "Open filters" "Open /search; the form shows Default sort, empty dates, Where on Anywhere, nothing ticked and an empty price range headed Price per day; Where offers Anywhere first and Lavrio with its region."
+step "Open filters" "Open /search and choose Filters; the form shows Default sort, empty dates, Where on Anywhere, nothing ticked and an empty price range headed Price per day; Where offers Anywhere first and Lavrio with its region."
 cleanup
 skipper.sh create "$prefix" > /dev/null
 yacht.sh create "$prefix-yacht" > /dev/null
@@ -58,9 +58,8 @@ pw.sh run-code "async page => {
   const sort = page.getByRole('combobox', { name: 'Sort by' });
   if ((await sort.locator('option').allInnerTexts()).join('|') !== 'Default|Price cheap first|Price expensive first') throw new Error('sort options are wrong');
   if ((await sort.inputValue()) !== 'insertedAt:ASC') throw new Error('sort does not start on Default');
-  if ((await page.getByRole('button', { name: /^Check-in/ }).innerText()) !== 'Check-in\nAdd date') throw new Error('Check-in is not empty');
-  if ((await page.getByRole('button', { name: /^Check-out/ }).innerText()) !== 'Check-out\nAdd date') throw new Error('Check-out is not empty');
-  if ((await $where.innerText()) !== 'Anywhere') throw new Error('Where starts on ' + await $where.innerText());
+  await page.getByRole('button', { name: 'Any date' }).waitFor();
+  await $where.filter({ hasText: 'Anywhere' }).waitFor();
   await $where.click();
   if ((await page.getByRole('listbox').getByRole('option').first().innerText()) !== 'Anywhere') throw new Error('Anywhere is not the first place');
   if ((await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText()) !== 'Lavrio\nAttica, Greece') throw new Error('Lavrio shows as ' + await page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ }).innerText());
@@ -78,7 +77,7 @@ pw.sh run-code "async page => {
   await page.getByRole('group', { name: 'Price per day' }).waitFor();
   if (await page.getByRole('group', { name: 'Boat type' }).count()) throw new Error('the skipper results offer yacht boat types');
   if (await page.getByRole('spinbutton', { name: 'Guests' }).count()) throw new Error('the skipper results offer Guests');
-  if (await page.getByRole('button', { name: 'Filters', exact: true }).isVisible()) throw new Error('the phone toggle shows on a wide screen');
+  if (await page.getByRole('button', { name: 'Filters', exact: true }).getAttribute('aria-expanded') !== 'true') throw new Error('the filters are not open');
 }" > /dev/null
 
 step "Submit defaults" "Choose Show results without changing anything; the address gains only the default sort."
@@ -89,8 +88,9 @@ pw.sh run-code "async page => {
 
 step "Submit every filter" "Set sort, dates, marina, both boat types, two languages and a price of 50 to 400, then Show results; the address carries each filter."
 pw.sh run-code "async page => {
+  $ready
   await page.getByRole('combobox', { name: 'Sort by' }).selectOption('price:DESC');
-  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: 'Any date' }).click();
   await page.getByRole('button', { name: '$from_label', exact: true }).click();
   await page.getByRole('button', { name: '$to_label', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -112,8 +112,7 @@ pw.sh run-code "async page => {
   const shows = async () => {
     $ready
     if ((await page.getByRole('combobox', { name: 'Sort by' }).inputValue()) !== 'price:DESC') throw new Error('sort is not Expensive first');
-    await page.getByRole('button', { name: /^Check-in/ }).filter({ hasText: '$from_text' }).waitFor();
-    await page.getByRole('button', { name: /^Check-out/ }).filter({ hasText: '$to_text' }).waitFor();
+    await page.getByRole('button', { name: '$from_text – $to_text' }).waitFor();
     await $where.filter({ hasText: 'Lavrio' }).waitFor();
     for (const name of ['Sailboat', 'Motorboat', 'English', 'Greek']) if (!(await page.getByRole('checkbox', { name }).isChecked())) throw new Error(name + ' is not ticked');
     if (await page.getByRole('checkbox', { name: 'Spanish' }).isChecked()) throw new Error('Spanish is ticked');
@@ -178,7 +177,7 @@ pw.sh run-code "async page => {
   await page.goto('$WEB/search?priceFrom=20');
   $ready
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '20') throw new Error('minimum is not 20');
-  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: 'Any date' }).click();
   await page.getByRole('button', { name: '$from_label', exact: true }).click();
   await page.getByRole('button', { name: '$to_label', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -188,7 +187,7 @@ pw.sh run-code "async page => {
   $(at_url "/search?sort=insertedAt:ASC&from=$from&to=$to")
   $ready
   await page.getByRole('spinbutton', { name: 'Min (€)' }).fill('300');
-  await page.getByRole('button', { name: /^Check-in/ }).click();
+  await page.getByRole('button', { name: '$from_text – $to_text' }).click();
   await page.getByRole('button', { name: '$(lab 16)', exact: true }).click();
   await page.getByRole('button', { name: '$(lab 18)', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
@@ -207,7 +206,7 @@ pw.sh run-code "async page => {
   $(at_url "/search?from=$from&to=$to&place=$lavrio")
   $ready
   await $where.filter({ hasText: 'Lavrio' }).waitFor();
-  await page.getByRole('button', { name: /^Check-in/ }).filter({ hasText: '$from_text' }).waitFor();
+  await page.getByRole('button', { name: '$from_text – $to_text' }).waitFor();
   if ((await page.getByRole('combobox', { name: 'Sort by' }).inputValue()) !== 'insertedAt:ASC') throw new Error('sort stays after Clear filters');
   if ((await page.getByRole('spinbutton', { name: 'Min (€)' }).inputValue()) !== '') throw new Error('minimum stays after Clear filters');
   if (await page.getByRole('checkbox', { name: 'Greek' }).isChecked()) throw new Error('Greek stays ticked after Clear filters');
@@ -219,6 +218,7 @@ pw.sh run-code "async page => {
   await page.route('**/api/commons/languages', empty);
   try {
     await page.goto('$WEB/search');
+    $ready
     await page.getByRole('button', { name: 'Show results' }).waitFor();
     await page.getByRole('group', { name: 'Type of boat' }).waitFor();
     await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));

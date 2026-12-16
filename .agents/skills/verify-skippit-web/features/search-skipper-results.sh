@@ -62,11 +62,11 @@ pw.sh run-code "async page => {
   const linkB = page.getByRole('link', { name: /verify-search-skipper-results-b v[.]/ });
   await linkA.waitFor();
   await linkB.waitFor();
-  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100), cents);
   const textA = await linkA.innerText();
   const textB = await linkB.innerText();
-  const expectA = ['verify-search-skipper-results-a v.', '1 completed trip · Member since $since', await money($total_a), 'total'];
-  const expectB = ['verify-search-skipper-results-b v.', 'New member · Member since $since', await money($total_b), 'total'];
+  const expectA = ['verify-search-skipper-results-a v.', '1 completed trip', 'Member since $since', await money($total_a), 'total'];
+  const expectB = ['verify-search-skipper-results-b v.', 'New member', 'Member since $since', await money($total_b), 'total'];
   for (const part of expectA) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
   for (const part of expectB) if (!textB.includes(part)) throw new Error('tile B lacks ' + part + ': ' + textB);
   if (textA.includes('New member')) throw new Error('tile A shows New member: ' + textA);

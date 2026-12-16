@@ -54,12 +54,12 @@ pw.sh run-code "async page => {
   const linkB = page.getByRole('link', { name: '$b', exact: false });
   await linkA.waitFor();
   await linkB.waitFor();
-  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100), cents);
   const textA = await linkA.innerText();
   const textB = await linkB.innerText();
-  for (const part of ['$a', 'Sailing yacht · 8 guests · Olympic Marina', await money($total_a), 'trip total']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
+  for (const part of ['$a', 'Sailing yacht · 8 guests', 'Olympic Marina', await money($total_a), 'trip total']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
   for (const part of ['$b', await money($total_b), 'trip total']) if (!textB.includes(part)) throw new Error('tile B lacks ' + part + ': ' + textB);
-  if (textA.includes('from')) throw new Error('tile A shows a from price for dates: ' + textA);
+  if (textA.includes('From')) throw new Error('tile A shows a from price for dates: ' + textA);
   const hrefA = await linkA.getAttribute('href');
   const hrefB = await linkB.getAttribute('href');
   if (hrefA !== '/yachts/$id_a?from=$from&to=$to&guests=1&departure=$olympic_q') throw new Error('tile A href ' + hrefA);
@@ -100,16 +100,16 @@ case $basis_a in FROM_PER_WEEK) basis_text='per week' ;; FROM_PER_DAY) basis_tex
 pw.sh run-code "async page => {
   await page.route(/[/]api[/]search[/]yachts/, route => route.continue({ url: route.request().url() + '&size=100' }));
   await page.goto('$WEB/search/yachts');
-  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR' }).format(c / 100), cents);
+  const money = cents => page.evaluate(c => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100), cents);
   const linkA = page.getByRole('link', { name: '$a', exact: false });
   await linkA.waitFor();
   const textA = await linkA.innerText();
-  for (const part of ['from', await money($from_a), '$basis_text']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
+  for (const part of ['From', await money($from_a), '$basis_text']) if (!textA.includes(part)) throw new Error('tile A lacks ' + part + ': ' + textA);
   await page.getByRole('link', { name: '$b', exact: false }).waitFor();
   const linkC = page.getByRole('link', { name: '$c', exact: false });
   await linkC.waitFor();
   const textC = await linkC.innerText();
-  for (const part of ['from', await money($week_c), 'per week, as a weekly equivalent', 'Shortest stay: 3 nights for ' + await money($stay_c)]) if (!textC.includes(part)) throw new Error('tile C lacks ' + part + ': ' + textC);
+  for (const part of ['From', await money($week_c), 'per week, as a weekly equivalent', 'Shortest stay: 3 nights for ' + await money($stay_c)]) if (!textC.includes(part)) throw new Error('tile C lacks ' + part + ': ' + textC);
   await linkC.screenshot({ path: '$EVIDENCE/yacht-weekly-equivalent-tile.png' });
   const drift = page.locator('a[href^=\"/yachts/$drift?\"]');
   await drift.waitFor();
@@ -148,6 +148,7 @@ pw.sh run-code "async page => {
   await page.waitForURL(url => url.pathname.startsWith('/yachts/') && url.search.includes('guests=8') && url.search.includes('from=$from'));
   await page.goBack();
   await page.waitForURL(search);
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
   if ((await page.getByRole('spinbutton', { name: 'Guests' }).inputValue()) !== '8') throw new Error('guests lost after back');
   if (!(await page.getByRole('checkbox', { name: 'Sailing yacht' }).isChecked())) throw new Error('boat type lost after back');
   await page.getByRole('link', { name: '$a', exact: false }).first().waitFor();
@@ -155,6 +156,7 @@ pw.sh run-code "async page => {
   await page.reload();
   const url = (await reloaded).url();
   for (const part of ['from=$from', 'to=$to', 'guests=8', 'categories=$category']) if (!url.includes(part)) throw new Error('reloaded search lacks ' + part + ': ' + url);
+  await page.getByRole('button', { name: 'Filters', exact: true }).click();
   if ((await page.getByRole('spinbutton', { name: 'Guests' }).inputValue()) !== '8') throw new Error('guests lost after reload');
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/yacht-back-reload.png" > /dev/null
@@ -183,7 +185,6 @@ pw.sh run-code "async page => {
   for (const part of ['guests=8','place=$olympic_q','categories=$category','priceTo=5000']) if (!page.url().includes(part)) throw new Error('dropped ' + part);
   await page.getByRole('link', {name:'$a',exact:false}).first().waitFor();
   await page.getByRole('button', {name:'Clear dates'}).click();
-  await page.getByRole('button', {name:'Show results'}).click();
   await page.waitForURL(u => !u.searchParams.has('from') && !u.searchParams.has('to') && !u.searchParams.has('priceTo') && u.searchParams.get('guests') === '8');
   await page.getByRole('link', {name:'$a',exact:false}).first().waitFor();
   await page.goBack();

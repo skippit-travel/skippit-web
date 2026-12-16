@@ -37,7 +37,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-3 font-sans text-body sm:px-6 lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-2 border-t border-line bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] font-sans text-body sm:px-6 lg:hidden">
       <DateRangePicker
         value={[from ? parseDateOnly(from) : null, to ? parseDateOnly(to) : null]}
         onChange={onRangeChange}
@@ -49,10 +49,14 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
         renderTrigger={() => (
           <button type="button" className="min-w-0 cursor-pointer border-0 bg-transparent p-0 text-left font-sans">
             {offer === undefined && !(from && to) && (
-              <span className="text-[15px] font-semibold text-primary underline">{t('BusinessProfileCheckAvailabilityMobile.add-dates')}</span>
+              <span className="text-[15px] font-semibold text-primary underline">
+                {t('BusinessProfileCheckAvailabilityMobile.add-dates')}
+              </span>
             )}
-            {offer === null && <span className="text-[15px] font-semibold text-danger">{t('BusinessProfileCheckAvailabilityMobile.not-available')}</span>}
-            {offer && <span className="block text-lg font-semibold text-ink">{formatCurrency(offer.total)}</span>}
+            {offer === null && (
+              <span className="text-[15px] font-semibold text-danger">{t('BusinessProfileCheckAvailabilityMobile.not-available')}</span>
+            )}
+            {offer && <span className="block font-display text-lg font-bold text-ink">{formatCurrency(offer.total)}</span>}
             {offer !== null && from && to && (
               <span className="block text-sm text-muted underline">{`${formatDate(parseDateOnly(from), 'd MMM')} – ${formatDate(parseDateOnly(to), 'd MMM')}`}</span>
             )}
@@ -63,7 +67,7 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
         type="button"
         onClick={onBookLocal}
         disabled={!isBookEnabled}
-        className="h-12 shrink-0 cursor-pointer rounded-control border-0 bg-primary px-5 font-sans text-[15px] font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+        className="min-h-12 max-w-[55%] cursor-pointer rounded-control border-0 bg-primary px-5 font-sans text-[15px] font-semibold text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
       >
         {bookLabel}
       </button>
