@@ -240,16 +240,9 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
-facebook_login="    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
-    await page.locator('input[name=username]').focus();
-    await facebook.focus();
-    await page.getByText('Enter your email', { exact: true }).waitFor();
-    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
-    const [response] = await Promise.all([
-      page.waitForResponse(r => r.request().method() === 'POST' && r.url() === '$PAGE_API/authentication/facebook/login'),
-      facebook.click(),
-    ]);
-    if (response.status() !== 500) throw new Error('Facebook login returned ' + response.status());"
+facebook_login="$(cat "$VERIFY_SKILL/bin/social-button.js")
+  await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+  await clickSocial('Continue with Facebook', '/authentication/facebook/login', 500);"
 
 step "Facebook login fails" "Choose Facebook on the login page while the backend answers 500 to the facebook login; no account is signed in and the form stays."
 pw.sh run-code "async page => {

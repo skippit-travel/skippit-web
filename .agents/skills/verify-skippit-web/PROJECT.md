@@ -236,8 +236,9 @@ No feature waits on a timer the run must shorten:
   (`VERIFY_RUN_ID=<run id>-l1`), so its rows live in that copy's database.
 - Every page shows a loading overlay (`div.fixed.inset-0:has(> svg.animate-spin)`) that swallows clicks until
   the first data arrives: wait for it to detach after `goto`. Forms and the sign-up modal
-  ignore clicks until hydrated, and the first click on a social button is lost: retry the
-  click with the request wait registered before it.
+  ignore clicks until hydrated. On the login page, leaving the empty email field moves the
+  social buttons when its error appears. Use `bin/social-button.js` to move focus first,
+  then click once and wait for the provider request.
 - In a signed-in session, wait for the "Open account menu" button after every `goto` before
   the next one: leaving early aborts the refresh after the backend rotated the token, and the
   session is signed out. Wizard pages (`/listing/crew/<id>/...`) have no account menu: sign in

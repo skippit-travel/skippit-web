@@ -12,12 +12,12 @@
 pw.sh open "$WEB/legal/cookies" > /dev/null
 
 fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();'
-retry='const clickSocial = async (name, part) => { const button = page.getByRole("button", { name }); await button.waitFor(); for (let i = 0; i < 8; i++) { const sent = page.waitForRequest(r => r.url().includes(part), { timeout: 2000 }).then(() => true, () => false); await button.click(); if (await sent) return; } throw new Error("no request to " + part + " after clicking " + name); };'
+social=$(cat "$VERIFY_SKILL/bin/social-button.js")
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
 
 step "Facebook skipper sign-up" "On /auth/register/skipper?redirect=/legal/terms choose Facebook while the backend answers 500, then let it through; the failure keeps the form, the access token is posted with the traveller and business roles and the account lands on /legal/terms."
 facebook=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const bodies = [];
   page.on('request', r => { if (r.method() === 'POST' && r.url().includes('/authentication/facebook/login')) bodies.push(r.postData()); });
   await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
@@ -27,11 +27,8 @@ facebook=$(pw.sh run-code "async page => {
   await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
   await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
   try {
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
-    await answered;
-    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login', 500);
+    await page.getByRole('alert').filter({ hasText: /\S/ }).waitFor();
     await page.locator('input[name=email]').waitFor();
     if (!page.url().includes('/auth/register/skipper')) throw new Error('left the form: ' + page.url());
   } finally {
@@ -47,7 +44,7 @@ jq -e '.body | fromjson | .fbAccessToken == "stub-fb-token" and .roles == ["role
 
 step "Google skipper sign-up" "Sign out and choose Google on /auth/register/skipper?redirect=/legal/terms; the backend is asked for the Google address, the stub returns the browser to the callback page, which posts the code with the traveller and business roles, and the account lands on /legal/terms."
 google=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [];
   page.on('request', r => {
     if (r.method() !== 'POST') return;
@@ -66,7 +63,7 @@ jq -e '(.url | test("context=login")) and (.body | fromjson | .roles == ["role.u
 
 step "Twitter skipper sign-up" "Sign out and choose Twitter on /auth/register/skipper?redirect=/legal/terms; the backend is asked for the Twitter address, the stub returns the browser to the callback page, which posts the traveller and business roles with the request token, secret and verifier, and the account lands on /legal/terms."
 twitter=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [];
   page.on('request', r => {
     if (r.method() !== 'POST') return;
@@ -86,7 +83,7 @@ pw.sh screenshot --filename="$EVIDENCE/skipper-twitter-signed-in.png" > /dev/nul
 
 step "Show readable Facebook failure" "On /auth/register/skipper choose Facebook while the backend answers 500; the alert shows a readable message and not a raw auth.register key."
 pw.sh run-code "async page => {
-  $retry
+  $social
   const alertText = () => page.getByRole('alert').filter({ hasText: /\\S/ }).first().innerText({ timeout: 3000 }).catch(() => '');
   await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
   await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
@@ -95,10 +92,7 @@ pw.sh run-code "async page => {
     await page.goto('$WEB/auth/register/skipper');
     await page.getByRole('button', { name: 'Continue with Facebook' }).waitFor();
     await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
-    await answered;
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login', 500);
     const text = await alertText();
     await page.screenshot({ path: '$EVIDENCE/skipper-facebook-failure.png' });
     if (text === '' || /^auth\\.register\\./.test(text)) throw new Error('a Facebook login 500 shows \"' + text + '\"');
