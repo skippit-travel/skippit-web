@@ -80,10 +80,10 @@ VERIFY_SESSION=$VERIFY_FEATURE-traveller signin.sh "$traveller" /admin/users
 VERIFY_SESSION=$VERIFY_FEATURE-traveller pw.sh run-code "async page => {
   const home = '$WEB/';
   await page.waitForURL(home);
-  await page.getByRole('heading', { name: 'Find a skipper for your week at sea' }).waitFor();
+  await page.getByRole('heading', { name: 'Sail the Greek islands.' }).waitFor();
   await page.goto('$WEB/admin/newsletter');
   await page.waitForURL(home);
-  await page.getByRole('heading', { name: 'Find a skipper for your week at sea' }).waitFor();
+  await page.getByRole('heading', { name: 'Sail the Greek islands.' }).waitFor();
   if (await page.getByRole('columnheader', { name: 'Email' }).count()) throw new Error('the traveller sees the newsletter table');
 }" > /dev/null
 

@@ -19,8 +19,6 @@ export default function usePlaceSearch(query: string, { product, setup, enabled 
 
 export const featuredPlacesKey = (locale: Language, product: Product = Product.SKIPPER) => [paths.places, { product, locale }] as const;
 
-const FEATURED_PLACES = 6;
-
 export function useFeaturedPlaces() {
   const { locale } = useI18n();
   const { data: skipperPlaces = NO_PLACES } = useSWR<PlaceDef[]>(featuredPlacesKey(locale));
@@ -35,7 +33,6 @@ export function useFeaturedPlaces() {
   ]);
   return uniqBy(alternating.flat().filter(Boolean), 'ref')
     .filter(place => place.kind !== 'COUNTRY')
-    .slice(0, FEATURED_PLACES)
     .map(place => ({ place, products: products(place) }));
 }
 

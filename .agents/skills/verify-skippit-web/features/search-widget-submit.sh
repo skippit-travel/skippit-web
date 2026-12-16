@@ -1,13 +1,12 @@
 # Use the home page search widget to choose skippers or yachts, dates, a place and a boat type, and open the matching result page.
 # touches: src/components/public/search/search-widget.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx
 # covers: /
-# expects: Clear dates removes the partial date before searching yachts (search-widget.tsx: public search clear dates button) -> Browse yachts
+# expects: Clear dates removes the partial date before searching yachts (search-widget.tsx: SearchWidget) -> Browse yachts
 # expects: yacht dates are optional, but a single date still needs a return or clearing before browsing (search-widget.tsx: submit, SearchWidget) -> Browse yachts
 # expects: the widget opens with Skippers selected and Yachts not (search-widget.tsx: SearchWidget) -> Open home
-# expects: a hint about searching a week (the home search hint button) sits beside the product switch (search-widget.tsx: SearchWidget, home.search.hint) -> Open home
 # expects: empty fields show their placeholders in the muted style (search-widget.tsx: valueClass) -> Open home
 # expects: the boat type menu offers Any boat, Sailboat and Motorboat and starts on Any boat (search-widget.tsx: SearchWidget) -> Open home
-# expects: Search without dates opens the date calendar and stays on the home page (search-widget.tsx: submit) -> Search without dates
+# expects: Search without dates opens the skipper results without filters (search-widget.tsx: submit) -> Search without dates
 # expects: past days cannot be picked (search-widget.tsx: SearchWidget) -> Search without dates
 # expects: picking only a check-in date keeps the calendar open and does not open the place panel (search-widget.tsx: onDatesChange; date-range-picker.tsx: onSelect) -> Pick check-in only
 # expects: picking the check-out date shows both dates and opens the place panel when no place is chosen (search-widget.tsx: onDatesChange; date-range-picker.tsx: onSelect) -> Pick check-out
@@ -47,10 +46,10 @@ prefix=verify-sws-$((EPOCHSECONDS % 100000))
 lavrio=$(place.sh ref Lavrio)
 cleanup() { skipper.sh delete "$prefix" > /dev/null || true; yacht.sh delete "$prefix-yacht" > /dev/null 2>&1 || true; }
 lavrio_option="page.getByRole('listbox').getByRole('option', { name: /^Lavrio/ })"
-ready="await page.getByRole('heading', { name: 'Where you can sail from', level: 2 }).locator('xpath=../..').getByRole('listitem').getByRole('link').first().waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
+ready="await page.getByRole('heading', { name: 'Where to set sail', level: 2 }).locator('xpath=..').getByRole('listitem').getByRole('link').first().waitFor(); await page.waitForFunction(() => !document.querySelector('div.fixed.inset-0:has(> svg.animate-spin)'));"
 at_url() { echo "await page.waitForFunction(expected => location.pathname + decodeURIComponent(location.search) === expected, '$1');"; }
 
-step "Open home" "Open the home page; Skippers is selected, the hint shows, the fields show placeholders and the boat type menu offers Any boat, Sailboat and Motorboat."
+step "Open home" "Open the home page; Skippers is selected, the fields show placeholders and the boat type menu offers Any boat, Sailboat and Motorboat."
 cleanup
 skipper.sh create "$prefix" > /dev/null
 yacht.sh create "$prefix-yacht" > /dev/null
@@ -59,12 +58,11 @@ pw.sh run-code "async page => {
   $ready
   await page.getByRole('button', { name: 'Skippers', pressed: true }).waitFor();
   await page.getByRole('button', { name: 'Yachts', pressed: false }).waitFor();
-  await page.getByText('Search a week to see who is free and what they charge.').waitFor();
   const whereValue = page.getByRole('button', { name: /^Where/ }).locator('span').nth(1);
-  if ((await whereValue.innerText()) !== 'Anywhere or a place you choose') throw new Error('Where placeholder missing');
+  if ((await whereValue.innerText()) !== 'Anywhere in Greece') throw new Error('Where placeholder missing');
   if (!(await whereValue.getAttribute('class')).includes('text-muted')) throw new Error('empty Where is not muted');
-  if ((await page.getByRole('button', { name: /^Check-in/ }).innerText()) !== 'Check-in\nAdd date') throw new Error('Check-in placeholder missing');
-  if ((await page.getByRole('button', { name: /^Check-out/ }).innerText()) !== 'Check-out\nAdd date') throw new Error('Check-out placeholder missing');
+  if ((await page.getByRole('button', { name: /^Check-in/ }).innerText()) !== 'Check-in\nAny date') throw new Error('Check-in placeholder missing');
+  if ((await page.getByRole('button', { name: /^Check-out/ }).innerText()) !== 'Check-out\nAny date') throw new Error('Check-out placeholder missing');
   const licence = page.getByRole('button', { name: /^Type of boat/ });
   if ((await licence.innerText()) !== 'Type of boat\nAny boat') throw new Error('boat type button shows ' + (await licence.innerText()));
   await licence.click();
@@ -77,9 +75,14 @@ pw.sh run-code "async page => {
   await page.getByRole('menu').waitFor({ state: 'detached' });
 }" > /dev/null
 
-step "Search without dates" "Choose Search with no dates; the calendar opens with past days unavailable and the page stays on the home page."
+step "Search without dates" "Choose Search with no dates to browse skippers, then return and open the calendar."
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
+  await page.waitForURL('$WEB/search');
+  await page.getByRole('heading', { name: 'Skippers in Greece' }).waitFor();
+  await page.goBack();
+  $ready
+  await page.getByRole('button', { name: /^Check-in/ }).click();
   await page.getByRole('grid').first().waitFor();
   await page.getByRole('button', { name: 'Go to the Previous Month' }).waitFor();
   if (!(await page.getByRole('button', { name: 'Go to the Previous Month' }).isDisabled())) throw new Error('past months can be browsed');
@@ -254,5 +257,6 @@ pw.sh screenshot --filename="$EVIDENCE/optional-dates.png" > /dev/null
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Search', exact: true }).click();
   $(at_url "/search/yachts?guests=4")
+  await page.getByRole('button', { name: 'Price', exact: true }).click();
   await page.getByText('Price per week', {exact: false}).first().waitFor();
 }" > /dev/null

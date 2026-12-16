@@ -122,7 +122,7 @@ pw.sh run-code "async page => {
   let holding = true;
   await page.route('$PAGE_API/api/**', route => holding ? held.push(route) : route.continue());
   try {
-    for (const [path, heading] of [['/profiles/$id', '$name'], ['/yachts/$yacht_id', '$yacht'], ['/search?from=$from&to=$(date -d "$from +2 days" +%F)', '$name'], ['/', 'Find a skipper for your week at sea']]) {
+    for (const [path, heading] of [['/profiles/$id', '$name'], ['/yachts/$yacht_id', '$yacht'], ['/search?from=$from&to=$(date -d "$from +2 days" +%F)', '$name'], ['/', 'Sail the Greek islands.']]) {
       holding = true;
       const asked = page.waitForRequest('$PAGE_API/api/**');
       await page.goto('$WEB' + path);
