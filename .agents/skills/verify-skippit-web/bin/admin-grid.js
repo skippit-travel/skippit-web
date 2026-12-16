@@ -1,7 +1,6 @@
 const rowOf = (page, cellText) => page.getByRole("row").filter({ has: page.getByRole("cell", { name: cellText, exact: true }) });
 const rowById = (page, id) => page.locator("tbody tr").filter({ has: page.locator("td:first-child", { hasText: new RegExp("^" + id + "$") }) });
 const texts = async (row) => (await row.locator("td").allInnerTexts()).map(text => text.trim());
-const settle = (page) => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
 const search = (page, text) => page.getByRole("searchbox", { name: "Search" }).fill(text);
 const openDialog = async (page, title) => {
   const dialog = page.getByRole("dialog");

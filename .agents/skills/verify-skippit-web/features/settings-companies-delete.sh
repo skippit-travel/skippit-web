@@ -25,13 +25,17 @@ first=$(api.sh --as "$owner" POST /api/companies "$(company_body "$name_a" "firs
 api.sh --as "$owner" POST /api/companies "$(company_body "$name_b" "second-$stamp@example.com")" > /dev/null
 signin.sh "$owner" /settings/companies
 pw.sh run-code "async page => {
-  await page.getByRole('link', { name: '$name_b', exact: true }).waitFor();
+  const removed = page.getByRole('link', { name: '$name_a', exact: true });
+  const kept = page.getByRole('link', { name: '$name_b', exact: true });
+  await removed.waitFor();
+  await kept.waitFor();
+  const deleted = page.waitForResponse(r => r.request().method() === 'DELETE' && r.url() === '$PAGE_API/api/companies/$first');
   await page.getByRole('button', { name: 'Delete $name_a', exact: true }).click();
+  const status = (await deleted).status();
+  if (status !== 200) throw new Error('company deletion returned ' + status);
+  await kept.waitFor();
+  await removed.waitFor({ state: 'detached' });
+  await kept.waitFor();
+  await page.screenshot({ path: '$EVIDENCE/after-delete.png' });
 }" > /dev/null
-first_is_deleted() { api.sh --as "$owner" GET "/api/companies/$first" | jq -e '.status == "DELETED"'; }
-wait_for 15 first_is_deleted > /dev/null
-pw.sh run-code "async page => {
-  await page.getByRole('link', { name: '$name_b', exact: true }).waitFor();
-  await page.getByRole('link', { name: '$name_a', exact: true }).waitFor({ state: 'detached', timeout: 10000 });
-}" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/after-delete.png" > /dev/null
+api.sh --as "$owner" GET "/api/companies/$first" | jq -e '.status == "DELETED"' > /dev/null

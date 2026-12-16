@@ -110,10 +110,14 @@ pw.sh run-code "async page => { $lib
   const row = rowById(page, '$tag');
   await row.getByRole('button', { name: 'Delete', exact: true }).click();
   await page.getByRole('dialog').getByRole('heading', { name: 'You are about to delete this row. Are you sure?' }).waitFor();
+  const deletes = [];
+  const trackDelete = r => { if (r.method() === 'DELETE' && r.url() === '$PAGE_API/api/admin/tags/$tag') deletes.push(r); };
+  page.on('request', trackDelete);
   await confirmDialog(page, 'Cancel');
-  await settle(page);
   await row.getByRole('cell', { name: '${p}tag-1-edited', exact: true }).waitFor();
   await row.getByRole('cell', { name: 'DISABLED', exact: true }).waitFor();
+  page.off('request', trackDelete);
+  if (deletes.length) throw new Error('Cancel sent a delete request');
 }" > /dev/null
 admin_api GET /api/admin/tags | jq -e --arg t "${p}tag-1-edited" 'map(select(.title == $t)) | length == 1 and .[0].status == "DISABLED"' > /dev/null
 

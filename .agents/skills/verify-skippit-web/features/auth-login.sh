@@ -99,9 +99,13 @@ pw.sh run-code "async page => {
   const gate = new Promise(resolve => { release = resolve; });
   try {
     await page.route('**/authentication/token', async route => { await gate; await route.fulfill({ status: 500, contentType: 'application/json', headers: cors, body: '{}' }); });
+    const held = page.waitForResponse(r => r.request().method() === 'POST' && r.url() === '$PAGE_API/authentication/token');
     await button.click();
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Log in' && b.disabled));
     release();
+    const status = (await held).status();
+    if (status !== 500) throw new Error('held login returned ' + status);
+    await page.getByRole('alert').filter({ hasText: 'Something went wrong. Please try again.' }).waitFor();
     await page.waitForFunction(() => [...document.querySelectorAll('button')].some(b => b.textContent === 'Log in' && !b.disabled));
     await page.unroute('**/authentication/token');
 
@@ -138,13 +142,9 @@ step "Log in and return" "A signed-out visitor opens /settings/personal and is s
 pw.sh run-code "async page => {
   await page.context().clearCookies();
   const origin = '$origin';
-  const seen = [];
-  const urls = [];
-  page.on('request', async r => {
-    const url = r.url();
-    if (!url.includes('/authentication/') && !url.includes('/api/')) return;
-    urls.push(url);
-    seen.push({ method: r.method(), path: url.slice(origin.length), headers: await r.allHeaders() });
+  const requests = [];
+  page.on('request', r => {
+    if (r.url().includes('/authentication/') || r.url().includes('/api/')) requests.push(r);
   });
   await page.goto('$WEB/settings/personal');
   await page.getByRole('heading', { name: 'Welcome back', level: 1 }).waitFor();
@@ -152,8 +152,8 @@ pw.sh run-code "async page => {
   $login_js
   await page.waitForURL('$WEB/settings/personal');
   await page.getByText('Verify Login', { exact: true }).waitFor();
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-  const outside = urls.filter(u => !u.startsWith(origin));
+  const seen = await Promise.all(requests.map(async r => ({ method: r.method(), path: r.url().slice(origin.length), headers: await r.allHeaders() })));
+  const outside = requests.map(r => r.url()).filter(u => !u.startsWith(origin));
   if (outside.length) throw new Error('calls outside ' + origin + ': ' + outside.join(', '));
   const writes = seen.filter(c => c.method === 'POST' && c.path.startsWith('/authentication/'));
   const tokenCalls = writes.filter(c => c.path === '/authentication/token');
@@ -240,6 +240,17 @@ pw.sh run-code "async page => {
   }
 }" > /dev/null
 
+facebook_login="    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
+    await page.locator('input[name=username]').focus();
+    await facebook.focus();
+    await page.getByText('Enter your email', { exact: true }).waitFor();
+    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
+    const [response] = await Promise.all([
+      page.waitForResponse(r => r.request().method() === 'POST' && r.url() === '$PAGE_API/authentication/facebook/login'),
+      facebook.click(),
+    ]);
+    if (response.status() !== 500) throw new Error('Facebook login returned ' + response.status());"
+
 step "Facebook login fails" "Choose Facebook on the login page while the backend answers 500 to the facebook login; no account is signed in and the form stays."
 pw.sh run-code "async page => {
   const cors = $cors;
@@ -249,18 +260,8 @@ pw.sh run-code "async page => {
   try {
     await page.context().clearCookies();
     await page.goto('$WEB/auth/login');
-    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
-    await facebook.waitFor();
-    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    for (let i = 0; i < 8; i++) {
-      const sent = page.waitForRequest(r => r.url().includes('/authentication/facebook/login'), { timeout: 2000 }).then(() => true, () => false);
-      await facebook.click();
-      if (await sent) break;
-    }
-    await answered;
-    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    $facebook_login
+    await page.getByRole('alert').filter({ hasText: /\\S/ }).waitFor();
     await page.getByRole('textbox', { name: 'Email' }).waitFor();
     if (!page.url().includes('/auth/login')) throw new Error('left the login page: ' + page.url());
   } finally {
@@ -283,23 +284,15 @@ pw.sh run-code "async page => {
     await page.context().clearCookies();
     await page.goto('$WEB/auth/login');
     await page.getByRole('textbox', { name: 'Email' }).waitFor();
+    const token = page.waitForResponse(r => r.request().method() === 'POST' && r.url() === '$PAGE_API/authentication/token');
     $login_js
-    await page.waitForResponse(r => r.url().includes('/authentication/token'));
+    const status = (await token).status();
+    if (status !== 500) throw new Error('password login returned ' + status);
     const passwordText = await alertText();
     if (isKey(passwordText)) problems.push('a 500 answer to the password login shows \"' + passwordText + '\"');
 
     await page.goto('$WEB/auth/login');
-    const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
-    await facebook.waitFor();
-    await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    for (let i = 0; i < 8; i++) {
-      const sent = page.waitForRequest(r => r.url().includes('/authentication/facebook/login'), { timeout: 2000 }).then(() => true, () => false);
-      await facebook.click();
-      if (await sent) break;
-    }
-    await answered;
+    $facebook_login
     const facebookText = await alertText();
     if (isKey(facebookText)) problems.push('a 500 answer to the Facebook login shows \"' + facebookText + '\"');
     await page.screenshot({ path: '$EVIDENCE/readable-errors.png' });
