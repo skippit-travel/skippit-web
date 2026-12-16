@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import * as Dialog from '@radix-ui/react-dialog';
-import { ChevronLeft, Info, SendHorizontal, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, SendHorizontal, X } from 'lucide-react';
 import { useRef, useState, KeyboardEvent, FormEvent, ReactNode, UIEvent } from 'react';
 import useI18n from 'i18n/use-i18n';
 import { useIdToken } from 'auth/auth-store';
@@ -17,12 +17,13 @@ import { keepOpenOnToast } from 'components/general/notification';
 type Props = {
   participant: UserDef;
   conversationId: number;
+  productName?: string;
   details?: ReactNode;
 };
 
 const BOTTOM_THRESHOLD = 16;
 
-const ChatBox = ({ conversationId, participant, details }: Props) => {
+const ChatBox = ({ conversationId, participant, productName, details }: Props) => {
   const { t } = useI18n();
   const { id: me } = useIdToken();
   const [message, setMessage] = useState('');
@@ -67,12 +68,15 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
           <ChevronLeft className="size-5" aria-hidden />
         </Link>
         <Avatar name={participant.name} photo={participant.photo} />
-        <h2 className="m-0 min-w-0 flex-1 truncate font-display text-xl font-semibold tracking-tight text-ink">{participant.name}</h2>
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate font-display text-lg font-bold tracking-tight text-ink">{participant.name}</h2>
+          {productName && productName !== participant.name && <p className="truncate text-sm text-muted">{productName}</p>}
+        </div>
         {details && (
           <Dialog.Root>
-            <Dialog.Trigger className="flex h-10 cursor-pointer items-center gap-2 rounded-control border border-line bg-white px-3 font-sans text-sm font-semibold text-ink hover:border-ink xl:hidden">
-              <Info className="size-4" aria-hidden />
+            <Dialog.Trigger className="flex h-10 cursor-pointer items-center gap-1 rounded-control px-2 text-sm font-bold text-ink hover:bg-tint min-[1440px]:hidden">
               {t('ChatBox.details')}
+              <ChevronRight className="size-4" aria-hidden />
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-[1300] bg-ink/40" />
@@ -95,7 +99,7 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
         )}
       </header>
       <div ref={chatRef} onScroll={handleScroll} className="flex min-h-0 flex-1 flex-col-reverse overflow-y-auto px-4 py-6 sm:px-6">
-        <div className="flex flex-col gap-4">
+        <div className="flex min-h-full shrink-0 flex-col gap-4">
           <div ref={topRef} />
           {messages.map((item, index) =>
             me === item.sender.id ? (
@@ -107,7 +111,7 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
         </div>
       </div>
       <ScrollToBottom show={!atBottom} isNew={hasNew} scrollToBottom={scrollToBottom} />
-      <form onSubmit={handleSubmit} className="border-t border-line px-4 py-3 sm:px-6">
+      <form onSubmit={handleSubmit} className="px-4 pb-4 sm:px-6 sm:pb-6">
         <p role="status" className="m-0 text-sm text-danger">
           {connection === 'disconnected' && <span className="block pb-2">{t('ChatBox.offline')}</span>}
         </p>
@@ -118,13 +122,13 @@ const ChatBox = ({ conversationId, participant, details }: Props) => {
             onKeyDown={handleKeyDown}
             onChange={e => setMessage(e.target.value)}
             placeholder={t('ChatBox.input.placeholder')}
-            className="flex-1 self-center"
+            className="min-w-0 flex-1 self-center"
           />
           <button
             type="submit"
             aria-label={t('ChatBox.send')}
             disabled={disableSend}
-            className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-primary text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-tint-strong disabled:text-muted"
+            className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-primary text-white hover:bg-primary-hover disabled:cursor-default disabled:bg-white disabled:text-primary/70"
           >
             <SendHorizontal className="size-5" aria-hidden />
           </button>

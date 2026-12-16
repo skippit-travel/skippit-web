@@ -15,11 +15,8 @@ const ConversationsHistory = ({ selected, conversations, isEmpty, loadConversati
   const sentinelRef = useOnScreen(loadConversations);
   return (
     <div className="flex flex-col">
-      <h1 className="sticky top-0 z-10 m-0 border-b border-line bg-white px-4 py-4 font-display text-2xl font-semibold tracking-tight text-ink sm:px-6">
-        {t('ConversationsHistory.title')}
-      </h1>
       {isEmpty && <p className="m-0 px-4 py-10 text-center text-[15px] text-muted sm:px-6">{t('ConversationsHistory.empty')}</p>}
-      <ul className="m-0 flex list-none flex-col gap-1 p-2">
+      <ul className="m-0 flex list-none flex-col divide-y divide-line">
         {conversations.map((conversation, index) => (
           <ConversationTeaser
             key={conversation.id}
