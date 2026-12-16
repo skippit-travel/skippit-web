@@ -5,7 +5,8 @@
 # run's first call from a detached worktree of origin/<branch> in .cache/backend/<run id>. With VERIFY_APP=build the frontend runs as the
 # stack's production container (--app); with VERIFY_APP=dev it runs as `next dev` on the host, with the stack's values.
 # A second call runs `stack up` again: Docker rebuilds and recreates only the images whose files changed (frontend
-# source, or the backend clone's source), and with VERIFY_APP=dev a running next dev is kept (it reloads by itself).
+# source, or the backend clone's source), and with VERIFY_APP=dev a running next dev is restarted,
+# unless VERIFY_KEEP_APP=1 (every changed file is a recipe or under a line of reloads).
 # Then bin/seed.sh adds the baseline reference data (fixture admin, Greece, Cyclades, Lavrio) when missing.
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
@@ -61,6 +62,12 @@ sed -n 's/^Stack \([^ ]*\) of .*/\1/p' <<< "$backend_status" > "$RUN/backend-pro
 mv "$RUN/stack.env.$$" "$RUN/stack.env"
 source "$RUN/stack.env"
 
+if [[ $VERIFY_APP == dev && -z ${VERIFY_KEEP_APP:-} ]] && dev_alive; then
+  read -r pid _ < "$RUN/dev.pid"
+  kill -TERM -- "-$pid" 2> /dev/null
+  for _ in $(seq 20); do dev_alive || break; sleep 0.5; done
+  dev_alive && { echo "launch: the previous next dev did not stop" >&2; exit 1; }
+fi
 if [[ $VERIFY_APP == dev ]] && ! dev_alive; then
   echo "launch: starting next dev on port $WEB_PORT"
   export "$MARKER=$VERIFY_RUN_ID" # the marker is there from the fork on: detach takes a moment to reach env, and dev_alive reads the marker at once

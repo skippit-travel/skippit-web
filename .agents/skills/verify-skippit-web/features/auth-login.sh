@@ -15,21 +15,21 @@
 # expects: the log-in button is disabled while the request is running (auth-components.tsx: AuthSubmitButton; login.tsx: LoginPage) -> Show other failures
 # expects: a successful login asks /authentication/token for a session and returns to the page the visitor came from (use-login.ts: useLogin; login.tsx: LoginPage) -> Log in and return
 # expects: a token response replaces the session and signs the account in (auth-store.ts: setupAuth, load, endSession) -> Log in and return
-# expects: the return path keeps the other query parameters (test/auth-client.test.mjs: local return paths) -> Keep query on return
-# expects: an external return address sends a successful login to the home page (test/auth-client.test.mjs: local return paths) -> Refuse external return
+# expects: the return path keeps the other query parameters (router-helpers.ts: safeLocalPath) -> Keep query on return
+# expects: an external return address sends a successful login to the home page (router-helpers.ts: safeLocalPath) -> Refuse external return
 # expects: a signed-in visitor is sent from the login page to the home page, or to the local return path (with-redirect-authenticated.tsx: withRedirectAuthenticated) -> Leave login when signed in
-# expects: a local return path with its query is kept (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: a return path with dot segments is normalized (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: absolute, protocol-relative, backslash and javascript: return addresses are refused (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: return addresses with control characters are refused (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: return paths that normalize to a protocol-relative address are refused (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: an empty, relative or repeated return parameter is refused (test/auth-client.test.mjs: local return paths) -> Leave login when signed in
-# expects: every backend call goes to the configured origin (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Log in and return
-# expects: every backend call sends the browser's cookies (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Keep session on reload
-# expects: /authentication writes carry X-Skippit-Request and calls to /api do not (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Log in and return
-# expects: a multipart body is sent as multipart form data (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Upload keeps multipart
-# expects: calls to /api carry the access token as a bearer, the token request does not (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> Log in and return
-# expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (test/auth-client.test.mjs: backend client: origins, credentials, marker, no absolute URLs) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
+# expects: a local return path with its query is kept (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: a return path with dot segments is normalized (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: absolute, protocol-relative, backslash and javascript: return addresses are refused (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: return addresses with control characters are refused (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: return paths that normalize to a protocol-relative address are refused (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: an empty, relative or repeated return parameter is refused (router-helpers.ts: safeLocalPath) -> Leave login when signed in
+# expects: every backend call goes to the configured origin (backend-client.ts: backendClient) -> Log in and return
+# expects: every backend call sends the browser's cookies (backend-client.ts: backendClient) -> Keep session on reload
+# expects: /authentication writes carry X-Skippit-Request and calls to /api do not (backend-client.ts: backendClient) -> Log in and return
+# expects: a multipart body is sent as multipart form data (backend-client.ts: backendClient) -> Upload keeps multipart
+# expects: calls to /api carry the access token as a bearer, the token request does not (auth-store.ts: setupAuth) -> Log in and return
+# expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (backend-client.ts: backendClient) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
 # expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin) -> Facebook login fails
 # expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
 

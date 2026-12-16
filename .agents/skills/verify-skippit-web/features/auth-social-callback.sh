@@ -6,12 +6,12 @@
 # expects: an address with an unknown context is a 404 page (auth/[context]/[provider].tsx: getServerSideProps) -> Unknown provider and context
 # expects: a Google answer with an error shows the failure screen naming Google and does not call the backend (use-social-landing.ts: useSocialLanding; auth/[context]/[provider].tsx: SocialLandingPage) -> Provider cancelled
 # expects: a Twitter answer with denied shows the failure screen naming Twitter and does not call the backend (use-social-landing.ts: useSocialLanding; auth/[context]/[provider].tsx: SocialLandingPage) -> Provider cancelled
-# expects: an attempt stored for another context is not accepted: a link callback finds no link attempt, so it fails without calling the backend and returns to the home page (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation; use-social-landing.ts: fail) -> Other context
-# expects: an attempt stored for another provider is not accepted and stays stored (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Other provider
-# expects: an answer whose state does not match the attempt is refused (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Mismatched attempt
-# expects: a refused answer still consumes the stored attempt (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Mismatched attempt
-# expects: an attempt older than ten minutes is refused (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Expired attempt
-# expects: an attempt stored as broken text is refused (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Malformed attempt
+# expects: an attempt stored for another context is not accepted: a link callback finds no link attempt, so it fails without calling the backend and returns to the home page (social-attempts.ts: consumeAttempt) -> Other context
+# expects: an attempt stored for another provider is not accepted and stays stored (social-attempts.ts: consumeAttempt) -> Other provider
+# expects: an answer whose state does not match the attempt is refused (social-attempts.ts: consumeAttempt) -> Mismatched attempt
+# expects: a refused answer still consumes the stored attempt (social-attempts.ts: consumeAttempt) -> Mismatched attempt
+# expects: an attempt older than ten minutes is refused (social-attempts.ts: consumeAttempt) -> Expired attempt
+# expects: an attempt stored as broken text is refused (social-attempts.ts: consumeAttempt) -> Malformed attempt
 # expects: when the backend refuses the exchange the callback page shows the failure screen and stays on the page (use-social-landing.ts: useSocialLanding; auth-actions.ts: googleLogin) -> Exchange fails
 # expects: a link callback waits for the restored login, posts the code to the google link endpoint and opens the linked accounts page, and the account now holds the Google profile (use-social-landing.ts: useSocialLanding; auth-actions.ts: googleLogin) -> Link account
 # expects: a link refused by the backend because another account holds the Google profile shows the link failure screen and returns to the page the attempt came from (use-social-landing.ts: useSocialLanding, fail) -> Link conflict

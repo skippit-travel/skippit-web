@@ -1,7 +1,7 @@
 # Use the home page search widget to choose skippers or yachts, dates, a place and a boat type, and open the matching result page.
 # touches: src/components/public/search/search-widget.tsx src/hooks/search-hooks.ts src/components/general/places/place-picker.tsx
 # covers: /
-# expects: Clear dates removes the partial date before searching yachts (search-widget.tsx: public search clear dates button) -> Browse yachts
+# expects: Clear dates removes the partial date before searching yachts (search-widget.tsx: SearchWidget) -> Browse yachts
 # expects: yacht dates are optional, but a single date still needs a return or clearing before browsing (search-widget.tsx: submit, SearchWidget) -> Browse yachts
 # expects: the widget opens with Skippers selected and Yachts not (search-widget.tsx: SearchWidget) -> Open home
 # expects: empty fields show their placeholders in the muted style (search-widget.tsx: valueClass) -> Open home

@@ -6,7 +6,7 @@
 # expects: Request to book on the phone bar without a departure or guests opens a dialog with the widget's dates, Departure and Guests fields (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog without a departure keeps the dialog open, focuses Departure and tints its field (product-availability-form.tsx: onBookLocal) -> Request on phone
 # expects: Request to book in the phone dialog with dates, a departure and guests opens the booking page with all four (product-availability-form.tsx: onBookLocal) -> Request on phone
-# expects: Trip details reopens the current offer and travel fields even when all selections are complete (product-availability-widget-mobile.tsx: BookingDetailsContent trip button) -> Request on phone with everything
+# expects: Trip details reopens the current offer and travel fields even when all selections are complete (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Request on phone with everything
 # expects: Request to book on the phone bar with dates, a departure and guests in the address opens the booking page directly (product-availability-widget-mobile.tsx: onBookLocal) -> Request on phone with everything
 # expects: on a yacht with one departure the phone dialog asks for guests without a Departure field and opens the yacht booking page with that departure (product-availability-widget-mobile.tsx: onBookLocal) -> Request yacht on phone
 # expects: unavailable dates show Not available on the phone bar with a disabled Request to book (product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open unavailable on phone

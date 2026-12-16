@@ -10,27 +10,27 @@
 # expects: the skipper page shows the title "Become a skipper", a log-in link, the register form and the social buttons (skipper.tsx: BusinessRegisterPage) -> Choose skipper
 # expects: a valid form registers the account with the traveller and business roles (skipper.tsx: BusinessRegisterPage, onSubmit) -> Register as skipper
 # expects: a created business account gets a draft skipper listing named after it and opens its wizard (use-register.ts: doRegisterRedirect) -> Register as skipper
-# expects: an empty origin stays empty (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: an undefined origin stays empty (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: an HTTPS origin is kept (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: a trailing slash is dropped (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: an uppercase host is lowercased and the port kept (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: plain HTTP is accepted for localhost (test/auth-client.test.mjs: service origins) -> Accept origins
-# expects: an HTTP origin that is not localhost is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin with a path is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin with a query is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin with an empty query is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin with a fragment is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin with credentials is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a protocol-relative origin is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a wss origin is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a ws origin on localhost is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a host without a scheme is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a bare path is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a scheme without slashes is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: a scheme with three slashes is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an ftp origin is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
-# expects: an origin ending in two slashes is refused with the variable name (test/auth-client.test.mjs: service origins) -> Refuse origins
+# expects: an empty origin stays empty (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: an undefined origin stays empty (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: an HTTPS origin is kept (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: a trailing slash is dropped (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: an uppercase host is lowercased and the port kept (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: plain HTTP is accepted for localhost (public-config.ts: readServiceOrigin) -> Accept origins
+# expects: an HTTP origin that is not localhost is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin with a path is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin with a query is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin with an empty query is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin with a fragment is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin with credentials is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a protocol-relative origin is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a wss origin is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a ws origin on localhost is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a host without a scheme is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a bare path is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a scheme without slashes is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: a scheme with three slashes is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an ftp origin is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
+# expects: an origin ending in two slashes is refused with the variable name (public-config.ts: readServiceOrigin) -> Refuse origins
 
 user=verify-auth-register-skipper-$((EPOCHSECONDS % 100000))@example.com
 password=Verify-Pass-1234

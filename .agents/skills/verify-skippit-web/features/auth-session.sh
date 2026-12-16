@@ -1,14 +1,14 @@
 # Stay signed in across reloads and token expiry, and log out here or in another tab.
 # touches: src/auth/auth-store.ts src/auth/jwt-utils.ts src/hooks/auth/use-logout.ts src/auth/with-auth.tsx
 # expects: a reload restores the session through one refresh request that asks for the id token, and the legacy social keys are removed from local storage (auth-store.ts: start, subscribe, useAuthState, refreshToken, load, useAuthenticated, useIdToken; jwt-utils.ts: decodeBase64Url) -> Restore after reload
-# expects: calls made after the access token expired share one refresh request and then carry the new token (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded; auth-store.ts: getAccessToken, setupAuth; jwt-utils.ts: isExpired) -> Refresh once after expiry
-# expects: the refresh request does not trigger another refresh (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded; auth-store.ts: settle) -> Refresh once after expiry
-# expects: an unreachable backend keeps the session for a later retry (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded) -> Keep session when unreachable
-# expects: a proxy 5xx answer is not a refusal and keeps the session (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded) -> Keep session when unreachable
-# expects: a refresh the backend rejects logs the account out (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded; auth-store.ts: logout, endSession) -> Log out on refusal
-# expects: a first restoration that gets no answer settles as logged out (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded) -> Settle when restore is unreachable
-# expects: a refresh answered after logout is ignored and does not sign the account back in (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded) -> Ignore stale refresh
-# expects: a login that completes while the startup refresh is pending survives that refresh failing late (test/auth-client.test.mjs: refresh: one shared request, no recursion, stale results after logout are discarded) -> not driven: the login form renders only after the startup refresh settles, so no screen can complete a login while it is pending
+# expects: calls made after the access token expired share one refresh request and then carry the new token (auth-store.ts: getAccessToken, setupAuth; jwt-utils.ts: isExpired) -> Refresh once after expiry
+# expects: the refresh request does not trigger another refresh (auth-store.ts: settle) -> Refresh once after expiry
+# expects: an unreachable backend keeps the session for a later retry (auth-store.ts: refreshToken) -> Keep session when unreachable
+# expects: a proxy 5xx answer is not a refusal and keeps the session (auth-store.ts: refreshToken) -> Keep session when unreachable
+# expects: a refresh the backend rejects logs the account out (auth-store.ts: logout, endSession) -> Log out on refusal
+# expects: a first restoration that gets no answer settles as logged out (auth-store.ts: refreshToken) -> Settle when restore is unreachable
+# expects: a refresh answered after logout is ignored and does not sign the account back in (auth-store.ts: refreshToken, logout) -> Ignore stale refresh
+# expects: a login that completes while the startup refresh is pending survives that refresh failing late (auth-store.ts: refreshToken) -> not driven: the login form renders only after the startup refresh settles, so no screen can complete a login while it is pending
 # expects: Log out clears the session at once, revokes the refresh token on the backend and sends the visitor from a private page to the home page, not to the login page (use-logout.ts: useLogout; auth-store.ts: logout, isSkipRedirect, clearSkipRedirect) -> Log out from a private page
 # expects: after logging out the private-page redirect to the login page works again (auth-store.ts: clearSkipRedirect, isSkipRedirect; with-auth.tsx: withAuth) -> Log out from a private page
 # expects: logging out in one tab logs out every other tab of the browser (auth-store.ts: start) -> Log out in another tab
