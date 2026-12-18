@@ -166,6 +166,16 @@ commands. Wait until it finishes, then read its output once. Do not poll it or t
 - `verify lint [feature...]`: check the recipe rules the runner enforces. It then lists
   the `# expects:` lines that cite a file or a name the code does not have. A change can
   never select a feature through such a line: give it the function's name in the code.
+- `verify --profile` ranks the last measurement of each feature in this checkout by
+  active time. Each drive prints the top five and saves all measured features to a
+  separate `.cache/profiles/*.tsv`. Compare passing runs on the same inputs.
+  Queue time covers locks and shared queue waits after dispatch. It excludes
+  time waiting for a local job or earlier work in a serial group. Active time includes
+  setup and cleanup. Browser time sums `pw.sh` calls within it, which can overlap.
+  Never add these columns to estimate drive time. Use the summary for elapsed time.
+  In `phases_ms`, the first number is setup, then one per executed step in order,
+  then cleanup if reached. A timeout can cut a phase short. Profiles contain counts,
+  timings, feature names, phase numbers and results. Keep secrets out of feature names.
 - `verify room`: wait until the machine has room for one more browser session or process.
 - `--jobs N` (default: the skill's `jobs` file, else the machine's cores) and
   `--deadline SECONDS` per feature (default 180) go anywhere.
@@ -176,10 +186,18 @@ commands. Wait until it finishes, then read its output once. Do not poll it or t
   the machine, each cgroup above `verify` that sets `memory.max`, and each one above the
   Docker containers the run starts. Each limit keeps that share of itself free, and the
   tightest one decides. Inactive file cache counts as free inside a cgroup. With no cgroup
-  limit, only the machine counts. A feature of a drive with fewer features starts first, so a
-  drive of one feature does not wait behind `verify all`. A summary line with
-  `waiting for room` says how long features waited. The time a pass shows does not include
-  that wait.
+  limit, only the machine counts.
+- The shared CPU limit starts at three quarters of logical CPUs and can fall to three
+  eighths, both rounded down with a minimum of one. On a 32-CPU host that is 24 to 12.
+  While busy, the queue checks Linux CPU pressure (`some avg10`) at most every five
+  seconds when deciding whether to start work. At 30% or higher the limit drops by one.
+  Below 10% it rises by one if at most one slot is free. An empty queue resets the limit.
+  Running features continue. Without pressure data only the memory checks limit capacity.
+- Waiting drives of up to five features go ahead of larger drives. Within a drive,
+  older requests go first, with a 30-second head start for `# alone` and `# shares`
+  work. Requests blocked on memory yield their place while they wait. The summary
+  breaks down waits across features by CPU, memory, priority, locks and order within
+  a drive. Parallel waits overlap and do not count against feature deadlines.
 - Lanes run on the production build. `# alone` features take them from one queue, longest
   first. `verify up --lanes N` keeps exactly N. A drive also starts lanes itself, up to the
   number in the skill's `lanes` file, when both hold:
@@ -226,7 +244,10 @@ pw.sh run-code "async page => {
 }"
 ```
 
-`verify lint` checks the format. The rules below are about what goes in it.
+`verify lint` checks the format. Performance hints flag fixed delays, network idle,
+direct browser launches and consecutive identical opens, navigation or waits. Inspect
+each hint in context. A hint alone never fails a recipe. Keep intentional repetitions
+that prove behavior, such as a second reload to check persistence.
 
 ### Header
 
