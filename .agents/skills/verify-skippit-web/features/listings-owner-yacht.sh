@@ -83,17 +83,20 @@ pw.sh run-code "async page => {
   await page.getByRole('img', { name: 'Photo 2' }).waitFor();
 }" > /dev/null
 read -r first second < <(yacht | jq -r '[.photos[].id] | @tsv')
-pw.sh run-code "async page => {
-  await page.getByRole('button', { name: 'Move earlier' }).nth(1).click();
-}" > /dev/null
-order_is() { yacht | jq -e --argjson a "$1" --argjson b "$2" '[.photos[].id] == [$a, $b]' > /dev/null; }
-wait_for 10 order_is "$second" "$first" > /dev/null
-pw.sh run-code "async page => { await page.getByRole('button', { name: 'Move later' }).first().click(); }" > /dev/null
-wait_for 10 order_is "$first" "$second" > /dev/null
-pw.sh run-code "async page => { await page.getByRole('button', { name: 'Move earlier' }).nth(1).click(); }" > /dev/null
-wait_for 10 order_is "$second" "$first" > /dev/null
+move_photo() {
+  pw.sh run-code "async page => {
+    const src = await page.getByRole('img', { name: 'Photo 2' }).getAttribute('src');
+    await page.getByRole('button', { name: '$1' }).nth($2).click();
+    await page.waitForFunction(src => document.querySelector('img[alt=\"Photo 1\"]')?.getAttribute('src') === src, src);
+  }" > /dev/null
+  yacht | jq -e --argjson a "$3" --argjson b "$4" '[.photos[].id] == [$a, $b]' > /dev/null
+}
+move_photo 'Move earlier' 1 "$second" "$first"
+move_photo 'Move later' 0 "$first" "$second"
+move_photo 'Move earlier' 1 "$second" "$first"
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Delete photo 2' }).click();
+  await page.getByRole('img', { name: 'Photo 1' }).waitFor();
   await page.getByRole('img', { name: 'Photo 2' }).waitFor({ state: 'detached' });
 }" > /dev/null
 yacht | jq -e --argjson b "$second" '[.photos[].id] == [$b]' > /dev/null
@@ -124,7 +127,11 @@ pw.sh run-code "async page => {
   form = page.getByRole('form', { name: 'Trip length' });
   await form.getByRole('spinbutton', { name: 'Shortest trip (days)' }).fill('7');
   await form.getByRole('spinbutton', { name: 'Longest trip (days)' }).fill('14');
+  const limits = page.waitForResponse(r => r.request().method() === 'PUT' && r.url().split('?')[0] === '$PAGE_API/api/business/listings/yachts/$yid/limits');
   await form.getByRole('button', { name: 'Save' }).click();
+  const status = (await limits).status();
+  if (status !== 200) throw new Error('saving trip length returned ' + status);
+  await form.getByRole('button', { name: 'Save', disabled: false }).waitFor();
   await page.getByText('Saved', { exact: true }).first().waitFor();
   form = page.getByRole('form', { name: 'Block dates' });
   $(pick_day from '19th')

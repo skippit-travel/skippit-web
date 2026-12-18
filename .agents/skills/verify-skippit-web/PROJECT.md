@@ -236,8 +236,9 @@ No feature waits on a timer the run must shorten:
   (`VERIFY_RUN_ID=<run id>-l1`), so its rows live in that copy's database.
 - Every page shows a loading overlay (`div.fixed.inset-0:has(> svg.animate-spin)`) that swallows clicks until
   the first data arrives: wait for it to detach after `goto`. Forms and the sign-up modal
-  ignore clicks until hydrated, and the first click on a social button is lost: retry the
-  click with the request wait registered before it.
+  ignore clicks until hydrated. On the login page, leaving the empty email field moves the
+  social buttons when its error appears. Use `bin/social-button.js` to move focus first,
+  then click once and wait for the provider request.
 - In a signed-in session, wait for the "Open account menu" button after every `goto` before
   the next one: leaving early aborts the refresh after the backend rotated the token, and the
   session is signed out. Wizard pages (`/listing/crew/<id>/...`) have no account menu: sign in
@@ -294,8 +295,8 @@ No feature waits on a timer the run must shorten:
     it with `page.clock.runFor`.
   - Under a paused fake clock `waitForFunction` hangs, because it polls on animation frames:
     pass `{ polling: 100 }`.
-  - `verify lint` refuses `waitForTimeout`. To prove that an action changed nothing, wait for
-    two animation frames or one round trip to the server, then check.
+  - `verify lint` refuses `waitForTimeout`. For a refused save, wait for the rejection and
+    the form error, then read the record back with `api.sh` to check it stayed unchanged.
   - Text that a list repeats matches twice, and `getByText` then fails: scope the locator to
     its container, or pass `exact: true`.
   - `pw.sh snapshot --filename` needs an absolute path.

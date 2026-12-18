@@ -64,6 +64,10 @@ names, and report every feature `blocked: no isolation`. Otherwise:
    - `verify up` reuses the run's environment when it is already up. It restarts the
      app, plus any dependency whose files changed: each runs the code it started with.
      Keep the environment up for the whole task.
+   - `verify up` prints `no app restart` when it left the app running, because the app's
+     dev server reloads every file you changed (the skill's `reloads` file lists those
+     folders). It sees only files git tracks or would add. After a change to a file git
+     ignores, such as a local env file, run `verify down` first.
    - The environment also keeps what earlier code did to it, such as the migrations it
      applied. When a change or a rebase alters one of those (edits, renames or renumbers an
      applied migration, or adds one before it), run `verify down` first, so `verify up`
@@ -162,20 +166,38 @@ commands. Wait until it finishes, then read its output once. Do not poll it or t
 - `verify lint [feature...]`: check the recipe rules the runner enforces. It then lists
   the `# expects:` lines that cite a file or a name the code does not have. A change can
   never select a feature through such a line: give it the function's name in the code.
+- `verify --profile` ranks the last measurement of each feature in this checkout by
+  active time. Each drive prints the top five and saves all measured features to a
+  separate `.cache/profiles/*.tsv`. Compare passing runs on the same inputs.
+  Queue time covers locks and shared queue waits after dispatch. It excludes
+  time waiting for a local job or earlier work in a serial group. Active time includes
+  setup and cleanup. Browser time sums `pw.sh` calls within it, which can overlap.
+  Never add these columns to estimate drive time. Use the summary for elapsed time.
+  In `phases_ms`, the first number is setup, then one per executed step in order,
+  then cleanup if reached. A timeout can cut a phase short. Profiles contain counts,
+  timings, feature names, phase numbers and results. Keep secrets out of feature names.
 - `verify room`: wait until the machine has room for one more browser session or process.
 - `--jobs N` (default: the skill's `jobs` file, else the machine's cores) and
   `--deadline SECONDS` per feature (default 180) go anywhere.
-- Every `verify` on the machine, from every project and thread, shares one queue. A feature
+- On Linux, runs sharing a runtime directory use file locks to share one queue. A feature
   starts only while the reserve stays free, which is 20% of memory by default. One feature
   always runs. The user sets another reserve with `VERIFY_RESERVE=<percent>` or the file
   `~/.config/verify/reserve`. The reserve applies to every memory limit the run lives under:
   the machine, each cgroup above `verify` that sets `memory.max`, and each one above the
   Docker containers the run starts. Each limit keeps that share of itself free, and the
   tightest one decides. Inactive file cache counts as free inside a cgroup. With no cgroup
-  limit, only the machine counts. A feature of a drive with fewer features starts first, so a
-  drive of one feature does not wait behind `verify all`. A summary line with
-  `waiting for room` says how long features waited. The time a pass shows does not include
-  that wait.
+  limit, only the machine counts.
+- The shared CPU limit starts at three quarters of logical CPUs and can fall to three
+  eighths, both rounded down with a minimum of one. On a 32-CPU host that is 24 to 12.
+  While busy, the queue checks Linux CPU pressure (`some avg10`) at most every five
+  seconds when deciding whether to start work. At 30% or higher the limit drops by one.
+  Below 10% it rises by one if at most one slot is free. An empty queue resets the limit.
+  Running features continue. Without pressure data only the memory checks limit capacity.
+- Waiting drives of up to five features go ahead of larger drives. Within a drive,
+  older requests go first, with a 30-second head start for `# alone` and `# shares`
+  work. Requests blocked on memory yield their place while they wait. The summary
+  breaks down waits across features by CPU, memory, priority, locks and order within
+  a drive. Parallel waits overlap and do not count against feature deadlines.
 - Lanes run on the production build. `# alone` features take them from one queue, longest
   first. `verify up --lanes N` keeps exactly N. A drive also starts lanes itself, up to the
   number in the skill's `lanes` file, when both hold:
@@ -212,11 +234,20 @@ step "Open editor" "Choose New note; an empty Note editor form opens."
 pw.sh run-code "async page => { await page.getByRole('button', { name: 'New note' }).click(); await page.getByRole('form', { name: 'Note editor' }).waitFor(); }"
 
 step "Save note" "Enter a title and choose Save note; the note is stored with that title."
-pw.sh run-code "async page => { await page.getByRole('textbox', { name: 'Title' }).fill('verify-create-note-1'); await page.getByRole('button', { name: 'Save note' }).click(); }"
-wait_for 10 api GET /notes?title=verify-create-note-1
+pw.sh run-code "async page => {
+  const title = 'verify-create-note-1'
+  await page.getByRole('textbox', { name: 'Title' }).fill(title)
+  await page.getByRole('button', { name: 'Save note' }).click()
+  await page.getByText('Note saved', { exact: true }).waitFor()
+  await page.reload()
+  await page.getByRole('heading', { name: title, exact: true }).waitFor()
+}"
 ```
 
-`verify lint` checks the format. The rules below are about what goes in it.
+`verify lint` checks the format. Performance hints flag fixed delays, network idle,
+direct browser launches and consecutive identical opens, navigation or waits. Inspect
+each hint in context. A hint alone never fails a recipe. Keep intentional repetitions
+that prove behavior, such as a second reload to check persistence.
 
 ### Header
 
@@ -326,15 +357,15 @@ wait_for 10 api GET /notes?title=verify-create-note-1
   entry), not only the required ones, with values unlike the defaults. Then it reloads the
   page or reads the record back and checks each field, not only the success message. A
   field the app forgets to save shows only after a reload, and only when the step set it.
-- A check that something is gone first waits for the dialog or menu that removed it to
-  close. Then it checks that a neighbor the action left alone is visible and the item is
-  absent. While a dialog is open or closing, the page behind it is hidden from role
-  queries, so a wait for `detached` or `hidden` passes at once, while the item is still on
-  screen.
-- Do a multi-step UI action in one driver call (one Playwright `run-code` with several
-  actions and their waits): every call costs about a second. Act through `run-code` only.
-  The Playwright CLI's `click` and `press` wait 6 to 10 s for the network to go quiet, and
-  do not wait for the element.
+- Use Playwright `run-code` for all actions. Keep the action and its waits in one call.
+  `pw.sh` adds no pause. Before reading, reloading or taking a screenshot, wait for a
+  result specific to this action, such as the new row or the destination heading.
+  When waiting for a response, start the wait before the click, match the request and
+  check the expected status. Wait separately for the UI to show the result.
+- To prove absence or no change, establish the starting state and wait for evidence
+  that the action finished, such as a rejection or the updated results count. For a
+  deletion, wait for the dialog to close and a surviving neighbor to be visible before
+  checking absence. A dialog can hide the entire list from role queries.
 - Use stable handles: roles and accessible names, data attributes, routes, prompt strings.
   Never coordinates or tab order. The helper calls and traps of this project are in
   `PROJECT.md`.
@@ -409,8 +440,12 @@ These rules hold for recipes and for every helper in `bin/`.
 ### Size
 
 At most about 15 steps, and a pass in 45 s or less: the runner marks a slower pass `slow`.
-Split a bigger or slower feature in two. The slowest feature sets the end of every
-`verify all`.
+Use the step timestamps in `.cache/drive/<feature>/log` and browser call durations in
+`pw-calls.log` beside it to find where time goes. Remove redundant waits, repeated
+navigation and extra browser launches. Combine related actions and checks in one
+`run-code` call when they belong to the same step. Keep separate sessions for different
+users, reloads that prove persistence and screenshots that show the result.
+Split a feature that is still too big or slow.
 
 ### Done
 
@@ -419,9 +454,9 @@ is done only when it passes in the final `verify all` with no `--jobs`, where ev
 feature runs beside it. A pass in `verify all --failed`, alone or in a small batch, proves
 nothing about its waits. It only saves full drives until the final one.
 
-When you [check a change](#check-a-change), and when the maintain skill proves an upgrade,
-a pass in the features you drive is enough: a full drive per change takes too long. Size
-the recipe's waits for `verify all` anyway.
+When you [check a change](#check-a-change), a pass in the features you drive is enough.
+For upgrades, follow the maintain skill's proof steps. Size recipe waits for `verify all`
+in both cases.
 
 ## When a drive fails
 

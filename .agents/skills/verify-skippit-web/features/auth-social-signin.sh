@@ -19,7 +19,7 @@
 # expects: a callback that already ran is refused with the failure screen, and the exchange is not repeated (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Replay refused
 
 fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();'
-retry='const clickSocial = async (name, part) => { const button = page.getByRole("button", { name }); await button.waitFor(); for (let i = 0; i < 8; i++) { const sent = page.waitForRequest(r => r.url().includes(part), { timeout: 2000 }).then(() => true, () => false); await button.click(); if (await sent) return; } throw new Error("no request to " + part + " after clicking " + name); };'
+social=$(cat "$VERIFY_SKILL/bin/social-button.js")
 frames='const frames = () => page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));'
 
 step "Open login page" "A signed-out visitor opens /auth/login; the form is followed by a divider reading or and the Google, Facebook and Twitter buttons in that order, and the Facebook SDK is loaded and started."
@@ -70,14 +70,11 @@ pw.sh run-code "async page => {
   const posts = [];
   page.on('request', request => { if (request.method() === 'POST' && request.url().includes('/authentication/facebook/')) posts.push(request.url()); });
   await page.goto('$WEB/auth/login?redirect=%2Flegal%2Fterms');
-  const facebook = page.getByRole('button', { name: 'Continue with Facebook' });
-  await facebook.waitFor();
+  $social
+  const facebook = await socialButton('Continue with Facebook');
   await page.evaluate(() => { window.__fbAnswer = {}; });
-  for (let i = 0; i < 8 && !(await page.evaluate(() => !!window.__fbLogin)); i++) {
-    await facebook.click();
-    await page.waitForFunction(() => !!window.__fbLogin, null, { timeout: 2000 }).catch(() => {});
-  }
-  if (!(await page.evaluate(() => !!window.__fbLogin))) throw new Error('FB.login was never called');
+  await facebook.click();
+  await page.waitForFunction(() => !!window.__fbLogin);
   const options = await page.evaluate(() => window.__fbLogin);
   if (options.scope !== 'email') throw new Error('FB.login options: ' + JSON.stringify(options));
   await frames();
@@ -87,7 +84,7 @@ pw.sh run-code "async page => {
 
 step "Facebook login" "Choose Facebook and accept; the access token is posted with the user role, the account is signed in and lands on /legal/terms."
 pw.sh run-code "async page => {
-  $retry
+  $social
   const bodies = [];
   page.on('request', request => { if (request.method() === 'POST' && request.url().includes('/authentication/facebook/login')) bodies.push(request.postData()); });
   await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
@@ -100,7 +97,7 @@ test -n "$(db.sh "select id from skp_user where facebook_id is not null limit 1"
 
 step "Google login" "Choose Google on /auth/login?redirect=/legal/terms; the backend is asked for the Google address with a 43-character state, the stub sends the browser back to the callback page, which stays empty while the code is exchanged, then the account is signed in on /legal/terms."
 google_one=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [];
   page.on('request', request => {
     if (request.method() !== 'POST') return;
@@ -134,7 +131,7 @@ test "$(db.sh "select count(*) from skp_user where google_id = '1000000000000000
 
 step "Unsafe return path" "Sign out and choose Google on /auth/login?redirect=https://evil.test; the redirect is dropped, the account lands on the home page of this site, and the new state differs from the first."
 google_two=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [];
   page.on('request', request => { if (request.method() === 'POST' && request.url().includes('/authentication/google/url')) urls.push(request.url()); });
   await page.context().clearCookies();
@@ -150,7 +147,7 @@ test "$state_two" != "$state_one"
 
 step "Twitter login" "Choose Twitter on /auth/login?redirect=/legal/terms; the backend is asked for the Twitter address, the stub sends the browser back to the callback page, and the exchange posts the roles, request token, secret, OAuth token and verifier; the account lands on /legal/terms."
 twitter=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [], callbacks = [];
   page.on('request', request => {
     if (request.isNavigationRequest() && request.url().includes('/auth/login/twitter')) callbacks.push(request.url());

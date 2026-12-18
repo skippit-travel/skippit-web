@@ -56,8 +56,8 @@ pw.sh run-code "async page => {
     if (actual !== href) throw new Error(label + ' links to ' + actual + ', not ' + href);
   }
   await card.getByRole('button', { name: 'Delete listing' }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/listings-active.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/listings-active.png" > /dev/null
 
 step "Cancel hide" "Switch the active listing off and choose Cancel in the confirmation; the switch stays on and the backend keeps ACTIVE."
 pw.sh run-code "async page => {
@@ -80,8 +80,8 @@ pw.sh run-code "async page => {
   const toggle = page.getByRole('switch', { name: 'Hidden' });
   await toggle.waitFor();
   if ((await toggle.getAttribute('aria-checked')) !== 'false') throw new Error('the Hidden switch is on');
+  await page.screenshot({ path: '$EVIDENCE/listings-hidden.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/listings-hidden.png" > /dev/null
 api.sh --as "$owner" GET "/api/business/listings/skippers/$id/status" | jq -e '. == "HIDDEN"' > /dev/null
 
 step "Show listing" "Switch the hidden listing on and choose Confirm; the switch turns on and is labelled Active, and the backend stores ACTIVE."
@@ -94,6 +94,37 @@ pw.sh run-code "async page => {
   if ((await toggle.getAttribute('aria-checked')) !== 'true') throw new Error('the Active switch is off');
 }" > /dev/null
 api.sh --as "$owner" GET "/api/business/listings/skippers/$id/status" | jq -e '. == "ACTIVE"' > /dev/null
+
+step "Open dashboard" "The business owner opens /business/dashboard; it shows the Bookings page."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/business/dashboard');
+  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
+  await page.getByRole('heading', { name: 'Bookings', level: 1 }).waitFor();
+}" > /dev/null
+
+step "Cancel delete" "Choose Delete listing and then Cancel in the confirmation; the listing stays on the page and in the backend."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/business/listings');
+  const card = page.getByRole('article').filter({ hasText: '$name' });
+  await card.getByRole('button', { name: 'Delete listing' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByText('Are you sure you want to delete this listing?').waitFor();
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
+  await dialog.waitFor({ state: 'detached' });
+  await card.getByRole('heading', { name: '$name' }).waitFor();
+}" > /dev/null
+api.sh --as "$owner" GET /api/business/listings/skippers | jq -e --argjson id "$id" '.content | map(.id) | index($id) != null' > /dev/null
+
+step "Delete listing" "Choose Delete listing and Confirm; the listing disappears from the page, which then says there are no listings, and the backend no longer lists it."
+owner_listings_empty() { api.sh --as "$owner" GET /api/business/listings/skippers | jq -e '.content | length == 0'; }
+pw.sh run-code "async page => {
+  page.setDefaultTimeout(10000);
+  const card = page.getByRole('article').filter({ hasText: '$name' });
+  await card.getByRole('button', { name: 'Delete listing' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
+  await page.getByText('No listings yet.').waitFor();
+}" > /dev/null
+wait_for 10 owner_listings_empty > /dev/null
 
 step "Open draft listing" "A draft listing shows a Draft badge and no switch; its Edit link opens the first wizard step."
 account.sh create "$draft_owner" business "$draft_prefix" Draft > /dev/null
@@ -140,33 +171,3 @@ pw.sh run-code "async page => {
   const text = await card.innerText();
   if (/Draft|Pending|Active|Hidden|Rejected/.test(text)) throw new Error('a disabled listing shows a status: ' + text);
 }" > /dev/null
-
-step "Open dashboard" "The business owner opens /business/dashboard; it shows the Bookings page."
-signin.sh "$owner" /business/dashboard
-pw.sh run-code "async page => {
-  await page.getByRole('heading', { name: 'Bookings', level: 1 }).waitFor();
-}" > /dev/null
-
-step "Cancel delete" "Choose Delete listing and then Cancel in the confirmation; the listing stays on the page and in the backend."
-pw.sh run-code "async page => {
-  await page.goto('$WEB/business/listings');
-  const card = page.getByRole('article').filter({ hasText: '$name' });
-  await card.getByRole('button', { name: 'Delete listing' }).click();
-  const dialog = page.getByRole('dialog');
-  await dialog.getByText('Are you sure you want to delete this listing?').waitFor();
-  await dialog.getByRole('button', { name: 'Cancel' }).click();
-  await dialog.waitFor({ state: 'detached' });
-  await card.getByRole('heading', { name: '$name' }).waitFor();
-}" > /dev/null
-api.sh --as "$owner" GET /api/business/listings/skippers | jq -e --argjson id "$id" '.content | map(.id) | index($id) != null' > /dev/null
-
-step "Delete listing" "Choose Delete listing and Confirm; the listing disappears from the page, which then says there are no listings, and the backend no longer lists it."
-owner_listings_empty() { api.sh --as "$owner" GET /api/business/listings/skippers | jq -e '.content | length == 0'; }
-pw.sh run-code "async page => {
-  page.setDefaultTimeout(10000);
-  const card = page.getByRole('article').filter({ hasText: '$name' });
-  await card.getByRole('button', { name: 'Delete listing' }).click();
-  await page.getByRole('dialog').getByRole('button', { name: 'Confirm' }).click();
-  await page.getByText('No listings yet.').waitFor();
-}" > /dev/null
-wait_for 10 owner_listings_empty > /dev/null

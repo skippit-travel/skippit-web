@@ -40,7 +40,9 @@ errors_session=$VERIFY_FEATURE-errors
 fill_form() {
   printf "%s" "await page.locator('input[name=email]').fill('$1'); await page.locator('input[name=firstName]').fill('$2'); await page.locator('input[name=lastName]').fill('$3'); await page.locator('input[name=password]').fill('$4'); await page.locator('input[name=passwordRepeat]').fill('$5');"
 }
-hydrate="const submit = page.getByRole('button', { name: 'Create account' }); for (let i = 0; i < 40 && !(await page.getByText('Enter your email', { exact: true }).count()); i++) { await submit.click(); await page.evaluate(() => new Promise(r => setTimeout(r, 250))); }"
+submit_empty="const submit = page.getByRole('button', { name: 'Create account' });
+  await submit.click();
+  await page.getByText('Enter your email', { exact: true }).waitFor();"
 
 step "Open form" "Open /auth/register/user with a return path; the page shows the title, a log-in link keeping the path, every field, the terms link, the divider and the social buttons."
 pw.sh open "$WEB/auth/register/user?redirect=%2Fsettings" > /dev/null
@@ -61,7 +63,7 @@ pw.sh run-code "async page => {
 
 step "Validate empty" "Choose Create account on the empty form; each required field and the terms show their message."
 pw.sh run-code "async page => {
-  $hydrate
+  $submit_empty
   for (const text of ['Enter your email', 'Enter your first name', 'Enter your last name', 'Choose a password', 'Enter your password again', 'Accept the terms and conditions to continue']) await page.getByText(text, { exact: true }).waitFor();
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/empty-form.png" > /dev/null
@@ -94,13 +96,20 @@ pw.sh screenshot --filename="$EVIDENCE/too-many-attempts.png" > /dev/null
 
 step "Register" "Fill every field, tick the terms and choose Create account; the button is disabled while the request runs, the pending traveller account is stored, the verification email is sent and the photo step opens with the return path."
 pw.sh run-code "async page => {
-  await page.route('**/authentication/register', async route => { await page.evaluate(() => new Promise(r => setTimeout(r, 1500))); await route.continue(); });
+  const register = '**/authentication/register';
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route(register, async route => { await gate; await route.continue(); });
   $(fill_form "$user" Pia Lee "$password" "$password")
   await page.getByRole('checkbox').check();
-  await page.getByRole('button', { name: 'Create account' }).click();
-  await page.locator('button:disabled', { hasText: 'Create account' }).waitFor();
+  try {
+    await Promise.all([page.waitForRequest(register), page.getByRole('button', { name: 'Create account' }).click()]);
+    await page.getByRole('button', { name: 'Create account', disabled: true }).waitFor();
+  } finally {
+    release();
+  }
   await page.waitForURL('**/register/photo?redirect=%2Fsettings');
-  await page.unroute('**/authentication/register');
+  await page.unroute(register);
   await page.getByRole('heading', { name: 'Add a profile photo' }).waitFor();
   const skip = await page.getByRole('link', { name: 'Skip for now' }).getAttribute('href');
   if (skip !== '/settings') throw new Error('skip link goes to ' + skip);
@@ -112,12 +121,12 @@ test "$roles" = role.user
 mail.sh link "$user" /auth/verify/ | tee "$EVIDENCE/verify-link.txt" | grep -q '/auth/verify/'
 
 fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();'
-retry='const clickSocial = async (name, part) => { const button = page.getByRole("button", { name }); await button.waitFor(); for (let i = 0; i < 8; i++) { const sent = page.waitForRequest(r => r.url().includes(part), { timeout: 2000 }).then(() => true, () => false); await button.click(); if (await sent) return; } throw new Error("no request to " + part + " after clicking " + name); };'
+social=$(cat "$VERIFY_SKILL/bin/social-button.js")
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
 
 step "Facebook sign-up" "On /auth/register/user?redirect=/legal/terms choose Facebook while the backend answers 500, then let it through; the failure keeps the form, the access token is posted with the traveller role and the account lands on /legal/terms."
 facebook=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const bodies = [];
   page.on('request', r => { if (r.method() === 'POST' && r.url().includes('/authentication/facebook/login')) bodies.push(r.postData()); });
   await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
@@ -127,11 +136,8 @@ facebook=$(pw.sh run-code "async page => {
   await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
   await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
   try {
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
-    await answered;
-    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login', 500);
+    await page.getByRole('alert').filter({ hasText: /\S/ }).waitFor();
     await page.locator('input[name=email]').waitFor();
     if (!page.url().includes('/auth/register/user')) throw new Error('left the form: ' + page.url());
   } finally {
@@ -147,7 +153,7 @@ jq -e '.body | fromjson | .fbAccessToken == "stub-fb-token" and .roles == ["role
 
 step "Google sign-up" "Sign out and choose Google on /auth/register/user?redirect=/legal/terms; the backend is asked for the Google address, the stub returns the browser to the callback page, which posts the code with the traveller role, and the account lands on /legal/terms."
 google=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [];
   page.on('request', r => {
     if (r.method() !== 'POST') return;
@@ -166,7 +172,7 @@ jq -e '(.url | test("context=login")) and (.body | fromjson | .roles == ["role.u
 
 step "Twitter sign-up" "Sign out and choose Twitter on /auth/register/user?redirect=/legal/terms; the backend is asked for the Twitter address, the stub returns the browser to the callback page, which posts the traveller role with the request token, secret and verifier, and the account lands on /legal/terms."
 twitter=$(pw.sh run-code "async page => {
-  $retry
+  $social
   const urls = [], bodies = [];
   page.on('request', r => {
     if (r.method() !== 'POST') return;
@@ -188,7 +194,7 @@ step "Show failures" "In a fresh browser, submit a taken email, a malformed emai
 account.sh create "$taken" user Taken Account > /dev/null
 VERIFY_SESSION=$errors_session pw.sh open "$WEB/auth/register/user" > /dev/null
 VERIFY_SESSION=$errors_session pw.sh run-code "async page => {
-  $hydrate
+  $submit_empty
   await page.getByRole('checkbox').check();
   const problems = [];
   const send = async match => {
@@ -196,8 +202,7 @@ VERIFY_SESSION=$errors_session pw.sh run-code "async page => {
     return res.status();
   };
   const usable = async label => {
-    await page.getByRole('button', { name: 'Create account' }).waitFor();
-    if (await submit.isDisabled()) throw new Error(label + ': Create account stays disabled');
+    await page.getByRole('button', { name: 'Create account', disabled: false }).waitFor();
     if (!page.url().includes('/auth/register/user')) throw new Error(label + ': left the form for ' + page.url());
   };
   const alertText = () => page.getByRole('alert').filter({ hasText: /\S/ }).first().innerText({ timeout: 3000 }).catch(() => '');
@@ -231,17 +236,14 @@ VERIFY_SESSION=$errors_session pw.sh run-code "async page => {
   if (isKey(droppedText)) problems.push('a dropped connection shows \"' + droppedText + '\"');
 
   await page.unroute('**/authentication/register');
-  $retry
+  $social
   await page.route('**/connect.facebook.net/**', route => route.fulfill({ contentType: 'application/javascript', body: \"$fb_sdk\" }));
   await page.route('**/authentication/facebook/login', route => route.fulfill({ status: 500, contentType: 'application/json', headers: $cors, body: '{}' }));
   try {
     await page.goto('$WEB/auth/register/user');
     await page.getByRole('button', { name: 'Continue with Facebook' }).waitFor();
     await page.evaluate(() => { window.__fbAnswer = { authResponse: { accessToken: 'stub-fb-token' } }; });
-    const answered = page.waitForResponse(r => r.url().includes('/authentication/facebook/login'));
-    answered.catch(() => {});
-    await clickSocial('Continue with Facebook', '/authentication/facebook/login');
-    await answered;
+    await clickSocial('Continue with Facebook', '/authentication/facebook/login', 500);
     const facebookText = await alertText();
     if (isKey(facebookText)) problems.push('a Facebook login 500 shows \"' + facebookText + '\"');
   } finally {

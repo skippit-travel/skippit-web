@@ -18,8 +18,17 @@
 user=verify-auth-session-1@example.com
 admin=verify-auth-session-admin@example.com
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
-visit_js="await page.clock.fastForward('00:10'); await page.getByRole('link', { name: 'Settings', exact: true }).click(); { const answers = Promise.all([page.waitForResponse(r => r.url().includes('/api/settings/personal')), page.waitForResponse(r => r.url().includes('/api/settings/image'))]); await page.getByRole('link', { name: /Personal & Security/ }).click(); await answers; }"
-expire_js="await page.clock.fastForward('11:00');"
+open_personal="{
+  const answers = Promise.all([
+    page.waitForResponse(r => r.url().includes('/api/settings/personal')),
+    page.waitForResponse(r => r.url().includes('/api/settings/image')),
+  ]);
+  await page.getByRole('link', { name: /Personal & Security/ }).click();
+  await answers;
+}"
+visit_js="await page.clock.fastForward('00:10'); await page.getByRole('link', { name: 'Settings', exact: true }).click(); $open_personal"
+# Expire the token without firing the header's unread-count poll, which would refresh it before the click.
+expire_js="await page.clock.fastForward('00:10'); await page.clock.setSystemTime(await page.evaluate(() => Date.now() + 11 * 60 * 1000));"
 revoked_note="You are logged out on this device, but the server could not end your session. Please try again later."
 
 account.sh create "$user" user Verify Session > /dev/null
@@ -117,15 +126,18 @@ pw.sh run-code "async page => {
   await page.clock.install();
   await page.reload();
   await page.getByText('Verify Session', { exact: true }).waitFor();
-  let refused = 0;
+  await page.getByRole('link', { name: 'Settings', exact: true }).click();
+  await page.getByRole('link', { name: /Personal & Security/ }).waitFor();
+  await page.route('**/authentication/refresh', route => route.fulfill({ status: 404, contentType: 'application/json', headers: cors, body: '{}' }));
   try {
     $expire_js
-    await page.route('**/authentication/refresh', route => { refused += 1; return route.fulfill({ status: 404, contentType: 'application/json', headers: cors, body: '{}' }); });
-    $visit_js
+    const refused = page.waitForResponse(r => r.request().method() === 'POST' && r.url().endsWith('/authentication/refresh'));
+    $open_personal
+    const status = (await refused).status();
+    if (status !== 404) throw new Error('refresh returned ' + status);
   } finally {
     await page.unroute('**/authentication/refresh');
   }
-  if (!refused) throw new Error('the refresh was never tried');
   await page.waitForURL('**/auth/login**');
   await page.getByRole('heading', { name: 'Welcome back', level: 1 }).waitFor();
 }" > /dev/null
@@ -236,6 +248,6 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin signin.sh "$admin" /
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await page.goto('$WEB/admin/tags');
   await page.getByRole('button', { name: 'Open account menu' }).waitFor();
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.getByRole('button', { name: 'Add record', exact: true }).waitFor();
   if (page.url() !== '$WEB/admin/tags') throw new Error('admin went to ' + page.url());
 }" > /dev/null

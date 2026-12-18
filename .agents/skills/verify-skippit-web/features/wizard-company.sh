@@ -29,12 +29,22 @@ cleanup() {
   wizard-draft.sh delete "$pc" || true
   skipper.sh delete "$pd" || true
 }
+create_approved_company() {
+  local prefix=$1 owner=$1-owner@example.com company
+  account.sh create "$owner" business "$prefix" "$prefix-Skipper" > /dev/null
+  company=$(jq -nc --arg p "$prefix" '{
+    registeredName: ($p + " Sailing Ltd"), brandName: ($p + " Sailing"), country: {id: 1}, city: "Athens",
+    zip: "10431", address: "1 Harbour Street", phone: {dialCode: "30", rawValue: "6912345678", value: "306912345678"},
+    email: ($p + "-company@example.com"), vatCode: "EL", vatNumber: "123456789", directorName: ($p + " " + $p + "-Skipper")
+  }')
+  api.sh --as "$owner" POST /api/companies "$company" | jq -e '.status == "ACTIVE"' > /dev/null
+}
+
 company_url() { echo "$WEB/listing/crew/$1/company"; }
 settle="await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));"
 
 step "Loading holds back the step" "Open the company step of an owner with an approved and a draft company while the listing request is held back; no select or form shows. Releasing it shows the select."
-skipper.sh create "$pa" > /dev/null
-skipper.sh delete "$pa"
+create_approved_company "$pa"
 aid=$(api.sh --as "$a" POST /api/business/listings/skippers | jq -er .id)
 body=$(jq -nc --arg n "$draftname" '{step: "STEP_4", company: {registeredName: $n, brandName: "Draft Brand", country: {id: 1}, city: "Piraeus", zip: "18510", address: "2 Quay Road", phone: {dialCode: "+30", rawValue: "6987654321", value: "306987654321"}, email: "draft@example.com", vatCode: "EL", vatNumber: "987654321", directorName: "Dora Draft"}}')
 api.sh --as "$a" PUT "/api/business/listings/skippers/$aid" "$body" > /dev/null
@@ -83,11 +93,12 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Add new company' }).waitFor();
   await page.getByText('or', { exact: true }).waitFor();
   if (await page.getByRole('textbox', { name: 'Registered name' }).count()) throw new Error('the form still shows for an approved company');
+  await page.locator('dt', { hasText: /^Country$/ }).waitFor();
   const facts = await page.locator('dt').evaluateAll(terms => Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
   const expected = $expected;
   if (JSON.stringify(Object.entries(facts)) !== JSON.stringify(Object.entries(expected))) throw new Error('the details are ' + JSON.stringify(facts));
+  await page.screenshot({ path: '$EVIDENCE/company-preview.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/company-preview.png" > /dev/null
 
 step "Start a new company" "Choose Add new company; a New company heading and an empty form show, the select is back on its prompt, and the divider, button and details are gone."
 pw.sh run-code "async page => {
@@ -135,8 +146,7 @@ pw.sh run-code "async page => {
 }" > /dev/null
 
 step "Single approved company" "An owner whose only company is approved opens the company step; the select shows on its prompt above an empty form with no divider and no Add new company button, and choosing the company shows its details."
-skipper.sh create "$pd" > /dev/null
-skipper.sh delete "$pd"
+create_approved_company "$pd"
 did=$(api.sh --as "$d" POST /api/business/listings/skippers | jq -er .id)
 signin.sh "$d" /settings
 pw.sh run-code "async page => {
@@ -160,5 +170,5 @@ pw.sh run-code "async page => {
   const select = page.getByRole('combobox').filter({ has: page.locator('option', { hasText: '$pd Sailing Ltd' }) });
   await select.selectOption({ label: '$pd Sailing Ltd' });
   await page.locator('dt', { hasText: /^Χώρα$/ }).locator('xpath=following-sibling::dd[1]').filter({ hasText: /^Ελλάδα$/ }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/company-preview-greek.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/company-preview-greek.png" > /dev/null
