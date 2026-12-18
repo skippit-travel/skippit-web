@@ -83,11 +83,12 @@ pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Add new company' }).waitFor();
   await page.getByText('or', { exact: true }).waitFor();
   if (await page.getByRole('textbox', { name: 'Registered name' }).count()) throw new Error('the form still shows for an approved company');
+  await page.locator('dt', { hasText: /^Country$/ }).waitFor();
   const facts = await page.locator('dt').evaluateAll(terms => Object.fromEntries(terms.map(term => [term.textContent, term.nextElementSibling.textContent])));
   const expected = $expected;
   if (JSON.stringify(Object.entries(facts)) !== JSON.stringify(Object.entries(expected))) throw new Error('the details are ' + JSON.stringify(facts));
+  await page.screenshot({ path: '$EVIDENCE/company-preview.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/company-preview.png" > /dev/null
 
 step "Start a new company" "Choose Add new company; a New company heading and an empty form show, the select is back on its prompt, and the divider, button and details are gone."
 pw.sh run-code "async page => {
@@ -160,5 +161,5 @@ pw.sh run-code "async page => {
   const select = page.getByRole('combobox').filter({ has: page.locator('option', { hasText: '$pd Sailing Ltd' }) });
   await select.selectOption({ label: '$pd Sailing Ltd' });
   await page.locator('dt', { hasText: /^Χώρα$/ }).locator('xpath=following-sibling::dd[1]').filter({ hasText: /^Ελλάδα$/ }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/company-preview-greek.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/company-preview-greek.png" > /dev/null
