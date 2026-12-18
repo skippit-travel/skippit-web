@@ -43,8 +43,9 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
   `up` after a change runs `stack up` again: Compose rebuilds and recreates the frontend
   container when a file of this repo changed (`.dockerignore` keeps `.agents/`, `.claude/`
   and `local-stack/` out of the build context, so recipe edits never rebuild), and the backend
-  container when a file of the backend clone changed. With `VERIFY_APP=dev`, `next dev`
-  reloads changed source by itself.
+  container when a file of the backend clone changed. With `VERIFY_APP=dev`, a second `up`
+  restarts `next dev` unless every changed file is a recipe or under `src/` or `public/` (the
+  `reloads` file): `next dev` reloads those by itself.
 - `verify all` from no run (images cached) takes about 170 s: about 25 s to bring the run up
   and 145 s to drive the 57 features. At that load the backend used about 1.0 GB of its 1.75 GB
   limit, PostgreSQL 194 MB of its 256 MB and the frontend 118 MB of its 256 MB.

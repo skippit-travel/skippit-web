@@ -10,12 +10,12 @@
 # expects: an approve the backend fails shows "The booking could not be approved. Please try again." and leaves the request pending (use-business-bookings.ts: onApprove; business-bookings-list.tsx: confirm) -> Show failed approve and reject
 # expects: a reject the backend fails shows "The booking could not be rejected. Please try again." and leaves the request pending (use-business-bookings.ts: onReject; business-bookings-list.tsx: confirm) -> Show failed approve and reject
 # expects: approved requests appear in the upcoming departures preview below the pending list (business-bookings-list.tsx: BusinessBookingsList) -> Approve request
-# expects: Confirming Approve stores the booking as APPROVED and drops it from the pending list (use-business-bookings.ts: onApprove; bookings/index.tsx: onApprove) -> Approve request
+# expects: Confirming Approve stores the booking as APPROVED and drops it from the pending list (use-business-bookings.ts: onApprove) -> Approve request
 # expects: approving a request emails the client (use-business-bookings.ts: onApprove) -> Approve request
 # expects: Reject asks for confirmation with the reject message (business-bookings-list.tsx: BusinessBookingsList, confirm) -> Reject request
-# expects: Confirming Reject stores the booking as REJECTED and drops it from the pending list (use-business-bookings.ts: onReject; bookings/index.tsx: onReject) -> Reject request
+# expects: Confirming Reject stores the booking as REJECTED and drops it from the pending list (use-business-bookings.ts: onReject) -> Reject request
 # expects: rejecting a request emails the client (use-business-bookings.ts: onReject) -> Reject request
-# expects: the Upcoming filter lists approved requests that start after today, marks its button pressed and leaves out the rejected one (use-business-bookings.ts: onFilterChange; bookings/index.tsx: onFilterChange) -> Filter upcoming
+# expects: the Upcoming filter lists approved requests that start after today, marks its button pressed and leaves out the rejected one (use-business-bookings.ts: onFilterChange) -> Filter upcoming
 # expects: a filter with no booking shows the Nothing to show empty state and no Show more (business-bookings-list.tsx: BusinessBookingsList) -> Filter current
 # expects: the Currently on trip filter lists an approved booking that checks in today and checks out tomorrow (use-business-bookings.ts: onFilterChange) -> Current trip
 # expects: the All filter lists every booking whatever its status, ten to a page (use-business-bookings.ts: onFilterChange; business-bookings-list.tsx: BusinessBookingsList) -> Filter all

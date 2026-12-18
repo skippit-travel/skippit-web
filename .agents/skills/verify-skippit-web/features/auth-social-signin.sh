@@ -10,13 +10,13 @@
 # expects: a Facebook answer without an access token sends nothing to the backend and keeps the login page (facebook-login.tsx: onClick) -> Facebook cancelled
 # expects: a Facebook access token is posted with the user role to the facebook login endpoint, and the account lands on the page of the redirect in the address (use-social-auth.ts: facebookSuccess, useSocialAuth; auth-actions.ts: facebookLogin; facebook-login.tsx: SocialButtonFacebook) -> Facebook login
 # expects: choosing Google asks the backend for the Google address with context login and a new 43-character state, stores the attempt and leaves for Google (use-social-auth.ts: googleRedirect; login.tsx: googleRedirect) -> Google login
-# expects: Google returns to the callback page, which posts the code with the user role to the google login endpoint and sends the account to the page of the redirect in the address (use-social-landing.ts: useSocialLanding; auth-actions.ts: googleLogin; test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Google login
+# expects: Google returns to the callback page, which posts the code with the user role to the google login endpoint and sends the account to the page of the redirect in the address (use-social-landing.ts: useSocialLanding; auth-actions.ts: googleLogin; social-attempts.ts: startAttempt) -> Google login
 # expects: the callback page shows nothing while the code is being exchanged (auth/[context]/[provider].tsx: SocialLandingPage) -> Google login
-# expects: the state is 43 URL-safe characters and differs from one attempt to the next (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Google login, Unsafe return path
-# expects: a redirect in the address that is not a local path is dropped, so the account lands on the home page (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Unsafe return path
+# expects: the state is 43 URL-safe characters and differs from one attempt to the next (social-attempts.ts: createState) -> Google login, Unsafe return path
+# expects: a redirect in the address that is not a local path is dropped, so the account lands on the home page (router-helpers.ts: safeLocalPath) -> Unsafe return path
 # expects: choosing Twitter asks the backend for the Twitter address with context login, stores the attempt with the request token and secret, and leaves for Twitter (use-social-auth.ts: twitterRedirect; login.tsx: twitterRedirect) -> Twitter login
 # expects: Twitter returns to the callback page, which posts the roles, request token, secret, OAuth token and verifier to the twitter login endpoint and sends the account to the page of the redirect in the address (use-social-landing.ts: useSocialLanding; auth-actions.ts: twitterLogin) -> Twitter login
-# expects: a callback that already ran is refused with the failure screen, and the exchange is not repeated (test/auth-client.test.mjs: social attempts: match, consume once, expiry, context and provider isolation) -> Replay refused
+# expects: a callback that already ran is refused with the failure screen, and the exchange is not repeated (social-attempts.ts: consumeAttempt) -> Replay refused
 
 fb_sdk='window.FB={init:o=>{window.__fbInit=o},login:(cb,o)=>{window.__fbLogin=o;cb(window.__fbAnswer)}};window.fbAsyncInit();'
 social=$(cat "$VERIFY_SKILL/bin/social-button.js")
