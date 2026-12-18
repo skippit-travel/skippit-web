@@ -36,8 +36,8 @@ pw.sh run-code "async page => {
       if (!text.includes(part)) throw new Error(step + ' shows ' + text);
     }
   }
+  await page.screenshot({ path: '$EVIDENCE/wizard-rejected.png' });
 }" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/wizard-rejected.png" > /dev/null
 
 step "Save a change" "On the personal step the owner changes the first name and chooses Next; the profile step opens with the reason still there, and the backend holds the new name, REJECTED and the reason."
 pw.sh run-code "async page => {
@@ -60,6 +60,7 @@ pw.sh run-code "async page => {
 
 step "Correct the company" "On the company step the owner follows Edit in Settings, which opens the company form in a new tab, changes the city and saves; the wizard shows the new city once its tab has the focus again."
 pw.sh run-code "async page => {
+  await page.clock.install();
   await page.goto('$WEB/listing/crew/$id/company');
   const [settings] = await Promise.all([page.waitForEvent('popup'), page.getByRole('link', { name: 'Edit in Settings' }).click()]);
   await settings.waitForFunction(() => document.querySelector('input[name=\"company.city\"]')?.value === 'Athens');
@@ -68,12 +69,10 @@ pw.sh run-code "async page => {
   await settings.getByRole('button', { name: 'Save', exact: true }).click();
   if (!(await saved).ok()) throw new Error('saving the company answered ' + (await saved).status());
   await settings.close();
-  // SWR ignores a focus within five seconds of the page's load
-  for (let i = 0; i < 10; i++) {
-    await page.evaluate(() => window.dispatchEvent(new Event('focus')));
-    if (await page.getByRole('main').getByText('Piraeus', { exact: true }).waitFor({ timeout: 1000 }).then(() => true, () => false)) return;
-  }
-  throw new Error('the wizard kept the old city');
+  // SWR ignores focus for five seconds after mounting the company step.
+  await page.clock.fastForward(6000);
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await page.getByRole('main').getByText('Piraeus', { exact: true }).waitFor();
 }" > /dev/null
 
 step "Submit again" "On the last step the owner chooses Submit for Review and uploads both sides of the identity card; the availability page opens, and neither going Back while the listing is still being fetched nor reloading the wizard shows the rejection; the listing is PENDING with no reason."
