@@ -8,8 +8,9 @@ set -euo pipefail
 source "$VERIFY_SKILL/bin/env.sh"
 usage='usage: nausys-stub.sh post <control path> | get <path> | port'
 command=${1:?$usage}
-file=$(ls "$VERIFY_SKILL/.cache/backend/$VERIFY_RUN_ID"/local-stack/.stack-"$LOCAL_STACK_PROJECT".env 2> /dev/null | head -1)
-[[ -n $file ]] || { echo "nausys-stub.sh: no backend stack file for $LOCAL_STACK_PROJECT" >&2; exit 1; }
+backend=$(cat "$VERIFY_RUN_DIR/backend-dir" 2> /dev/null) backend_stack=$(cat "$VERIFY_RUN_DIR/backend-stack" 2> /dev/null)
+file=$backend/local-stack/.stack-$backend_stack.env
+[[ -n $backend && -f $file ]] || { echo "nausys-stub.sh: no backend stack file for run $VERIFY_RUN_ID" >&2; exit 1; }
 port=$(sed -n 's/^NAUSYS_STUB_PORT=//p' "$file")
 [[ -n $port ]] || { echo "nausys-stub.sh: $file has no NAUSYS_STUB_PORT" >&2; exit 1; }
 case $command in

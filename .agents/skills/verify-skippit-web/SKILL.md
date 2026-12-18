@@ -360,16 +360,15 @@ a cold start. Leave unrelated recipes alone.
   entry), not only the required ones, with values unlike the defaults. Then it reloads the
   page or reads the record back and checks each field, not only the success message. A
   field the app forgets to save shows only after a reload, and only when the step set it.
-- A check that something is gone first waits for the dialog or menu that removed it to
-  close. Then it checks that a neighbor the action left alone is visible and the item is
-  absent. While a dialog is open or closing, the page behind it is hidden from role
-  queries, so a wait for `detached` or `hidden` passes at once, while the item is still on
-  screen.
 - Use Playwright `run-code` for all actions. Keep the action and its waits in one call.
   `pw.sh` adds no pause. Before reading, reloading or taking a screenshot, wait for a
   result specific to this action, such as the new row or the destination heading.
   When waiting for a response, start the wait before the click, match the request and
   check the expected status. Wait separately for the UI to show the result.
+- To prove absence or no change, establish the starting state and wait for evidence
+  that the action finished, such as a rejection or the updated results count. For a
+  deletion, wait for the dialog to close and a surviving neighbor to be visible before
+  checking absence. A dialog can hide the entire list from role queries.
 - Use stable handles: roles and accessible names, data attributes, routes, prompt strings.
   Never coordinates or tab order. The helper calls and traps of this project are in
   `PROJECT.md`.
