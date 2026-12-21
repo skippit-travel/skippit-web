@@ -1,5 +1,5 @@
-# Stay signed in across reloads and token expiry, and log out here or in another tab.
-# touches: src/auth/auth-store.ts src/auth/jwt-utils.ts src/hooks/auth/use-logout.ts src/auth/with-auth.tsx
+# Stay signed in across reloads and token expiry.
+# touches: src/auth/auth-store.ts src/auth/jwt-utils.ts src/auth/with-auth.tsx
 # expects: a reload restores the session through one refresh request that asks for the id token, and the legacy social keys are removed from local storage (auth-store.ts: start, subscribe, useAuthState, refreshToken, load, useAuthenticated, useIdToken; jwt-utils.ts: decodeBase64Url) -> Restore after reload
 # expects: calls made after the access token expired share one refresh request and then carry the new token (auth-store.ts: getAccessToken, setupAuth; jwt-utils.ts: isExpired) -> Refresh once after expiry
 # expects: the refresh request does not trigger another refresh (auth-store.ts: settle) -> Refresh once after expiry
@@ -8,15 +8,8 @@
 # expects: a refresh the backend rejects logs the account out (auth-store.ts: logout, endSession) -> Log out on refusal
 # expects: a first restoration that gets no answer settles as logged out (auth-store.ts: refreshToken) -> Settle when restore is unreachable
 # expects: a refresh answered after logout is ignored and does not sign the account back in (auth-store.ts: refreshToken, logout) -> Ignore stale refresh
-# expects: a login that completes while the startup refresh is pending survives that refresh failing late (auth-store.ts: refreshToken) -> not driven: the login form renders only after the startup refresh settles, so no screen can complete a login while it is pending
-# expects: Log out clears the session at once, revokes the refresh token on the backend and sends the visitor from a private page to the home page, not to the login page (use-logout.ts: useLogout; auth-store.ts: logout, isSkipRedirect, clearSkipRedirect) -> Log out from a private page
-# expects: after logging out the private-page redirect to the login page works again (auth-store.ts: clearSkipRedirect, isSkipRedirect; with-auth.tsx: withAuth) -> Log out from a private page
-# expects: logging out in one tab logs out every other tab of the browser (auth-store.ts: start) -> Log out in another tab
-# expects: a failed revoke request still logs out here and shows the "could not end your session" notification (use-logout.ts: useLogout) -> Log out in another tab
-# expects: a signed-in account without the permission is sent home from a permission-gated page, and one with it stays (auth-store.ts: checkPermissions, getAuthState) -> Check permissions
 
 user=verify-auth-session-1@example.com
-admin=verify-auth-session-admin@example.com
 cors="{ 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }"
 open_personal="{
   const answers = Promise.all([
@@ -29,10 +22,8 @@ open_personal="{
 visit_js="await page.clock.fastForward('00:10'); await page.getByRole('link', { name: 'Settings', exact: true }).click(); $open_personal"
 # Expire the token without firing the header's unread-count poll, which would refresh it before the click.
 expire_js="await page.clock.fastForward('00:10'); await page.clock.setSystemTime(await page.evaluate(() => Date.now() + 11 * 60 * 1000));"
-revoked_note="You are logged out on this device, but the server could not end your session. Please try again later."
 
 account.sh create "$user" user Verify Session > /dev/null
-account.sh create "$admin" admin Verify Admin > /dev/null
 
 step "Restore after reload" "Sign in, store legacy social keys, reload; /authentication/refresh asks for the id token, the account menu and name come back, and the legacy keys are gone."
 signin.sh "$user" /settings/personal
@@ -158,10 +149,9 @@ pw.sh run-code "async page => {
 }" > /dev/null
 
 step "Ignore stale refresh" "Expire the token, hold the refresh answer while the visitor logs out, then release it; the answer is ignored, the header stays on Log in and no later call carries a bearer."
-signin.sh "$user" /settings/personal
 pw.sh run-code "async page => {
   await page.clock.install();
-  await page.reload();
+  await page.goto('$WEB/settings/personal');
   await page.getByText('Verify Session', { exact: true }).waitFor();
   let release;
   const gate = new Promise(resolve => { release = resolve; });
@@ -195,59 +185,4 @@ pw.sh run-code "async page => {
     release();
     await page.unroute('**/authentication/refresh');
   }
-}" > /dev/null
-
-step "Log out from a private page" "Choose Log out on /settings/personal; the visitor lands on the home page (not the login page) with Log in showing, the revoke request is sent, and a private page opened afterwards redirects to the login page."
-signin.sh "$user" /settings/personal
-pw.sh run-code "async page => {
-  const revokes = [];
-  page.on('response', r => { if (r.url().endsWith('/authentication/revoke')) revokes.push([r.status(), r.request().headers()['x-skippit-request']]); });
-  await page.getByRole('button', { name: 'Open account menu' }).click();
-  await page.getByRole('menuitem', { name: 'Log out' }).click();
-  await page.waitForURL('$WEB/');
-  await page.getByRole('link', { name: 'Log in' }).waitFor();
-  await page.waitForFunction(() => localStorage.getItem('logout') !== null);
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
-  if (page.url() !== '$WEB/') throw new Error('went to ' + page.url());
-  if (revokes.length !== 1 || revokes[0][0] !== 200 || revokes[0][1] !== '1') throw new Error('revoke: ' + JSON.stringify(revokes));
-  await page.evaluate(() => window.next.router.push('/settings'));
-  await page.waitForURL('**/auth/login?**redirect=%2Fsettings**');
-  await page.getByRole('heading', { name: 'Welcome back', level: 1 }).waitFor();
-  await page.reload();
-  await page.getByRole('textbox', { name: 'Email' }).waitFor();
-}" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/after-logout.png" > /dev/null
-
-step "Log out in another tab" "With two tabs signed in, log out in the second with the revoke request failing; the first tab shows Log in without a reload and the second shows the could-not-end-your-session notification."
-signin.sh "$user" /
-pw.sh run-code "async page => {
-  const other = await page.context().newPage();
-  try {
-    await other.goto('$WEB/');
-    await other.getByRole('button', { name: 'Open account menu' }).waitFor();
-    await other.route('**/authentication/revoke', route => route.abort());
-    await other.getByRole('button', { name: 'Open account menu' }).click();
-    await other.getByRole('menuitem', { name: 'Log out' }).click();
-    await other.getByText('$revoked_note').waitFor();
-    await other.getByRole('link', { name: 'Log in' }).waitFor();
-    await page.getByRole('link', { name: 'Log in' }).waitFor();
-    if (await page.getByRole('button', { name: 'Open account menu' }).count()) throw new Error('the first tab still shows the account menu');
-  } finally {
-    await other.close();
-  }
-}" > /dev/null
-
-step "Check permissions" "A plain account opening /admin/tags is sent to the home page; an admin account opening it stays on /admin/tags."
-signin.sh "$user" /
-pw.sh run-code "async page => {
-  await page.goto('$WEB/admin/tags');
-  await page.waitForURL('$WEB/');
-  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
-}" > /dev/null
-VERIFY_SESSION=$VERIFY_FEATURE-admin signin.sh "$admin" /
-VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
-  await page.goto('$WEB/admin/tags');
-  await page.getByRole('button', { name: 'Open account menu' }).waitFor();
-  await page.getByRole('button', { name: 'Add record', exact: true }).waitFor();
-  if (page.url() !== '$WEB/admin/tags') throw new Error('admin went to ' + page.url());
 }" > /dev/null

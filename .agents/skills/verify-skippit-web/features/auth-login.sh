@@ -29,7 +29,6 @@
 # expects: /authentication writes carry X-Skippit-Request and calls to /api do not (backend-client.ts: backendClient) -> Log in and return
 # expects: a multipart body is sent as multipart form data (backend-client.ts: backendClient) -> Upload keeps multipart
 # expects: calls to /api carry the access token as a bearer, the token request does not (auth-store.ts: setupAuth) -> Log in and return
-# expects: absolute, protocol-relative, backslash and unprefixed endpoint paths are refused before anything is sent (backend-client.ts: backendClient) -> not driven: no screen hands the backend client a URL the visitor or the server chooses; every call site builds a fixed relative path
 # expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin) -> Facebook login fails
 # expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
 
