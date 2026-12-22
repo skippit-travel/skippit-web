@@ -55,7 +55,10 @@ const SupplierProgress = ({ booking }: { booking: AdminBookingDef }) => {
 const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAcknowledgeCancellation }: Props) => {
   const { t, formatCurrency, formatDate } = useI18n();
   const [pendingOnly, setPendingOnly] = useState(true);
-  const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
+  const payment = (booking: AdminBookingDef) => {
+    if (booking.paymentDueAt) return t('admin.bookings.payment.due', { date: formatDate(new Date(booking.paymentDueAt), 'd MMM yyyy HH:mm') });
+    return t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
+  };
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
   const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (allows(booking, 'ACKNOWLEDGE_CANCELLATION') || !isOver(booking));
   const isOpenAndUnpaid = (booking: AdminBookingDef) => hasFailedPayment(booking) && isOpen(booking) && !isOver(booking);

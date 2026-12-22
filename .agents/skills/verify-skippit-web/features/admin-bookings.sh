@@ -280,8 +280,12 @@ on_page "
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
   if (posts) throw new Error('cancelling sent a check');
   await press($supplied, 'Check with supplier');
+  const checked = page.waitForResponse(response => response.url().endsWith('/supplier-check'));
+  const reloaded = checked.then(() => page.waitForResponse(response => response.url().endsWith('/api/admin/bookings')));
   await confirmDialog(page, 'Confirm');
+  await reloaded;
   await rowById(page, $supplied).getByText(/^Last checked /).waitFor();
+  await page.locator('div.fixed.inset-0:has(> svg.animate-spin)').waitFor({ state: 'detached' });
 " > /dev/null
 nausys-stub.sh post "approve/$(jq -r .supplier.reference "$EVIDENCE/supplier-row.json")" > /dev/null
 on_page "
