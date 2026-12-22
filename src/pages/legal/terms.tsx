@@ -9,8 +9,11 @@ const TermsEnglish = () => (
     <h2>1. Reservation and Payment:</h2>
     <ul>
       <li>Reservations must be made in advance and are subject to availability.</li>
-      <li>A deposit is required to secure your reservation. The deposit amount will be communicated to you during the booking process.</li>
-      <li>Full payment is due before the commencement of the rental period.</li>
+      <li>You pay the full price of your booking by card through Skippit. There is no booking deposit.</li>
+      <li>If you pay before your booking is accepted, we place a hold on your card for the full price and charge it only once the booking is accepted. If your request is declined, cancelled before it is accepted, or not answered within 24 hours, we release the hold and you are not charged.</li>
+      <li>If you book a yacht and a skipper together, you make one payment for the whole trip. We hold the total on your card once and charge it only when both the charter company and the skipper have accepted. If either of them declines, or the request expires, neither is booked and we release the whole hold.</li>
+      <li>An instant booking needs no acceptance: we charge your card when you pay, and the booking is then confirmed.</li>
+      <li>Some charter companies ask for extras or a refundable security deposit at the marina. We show these before you book. You pay them directly to the charter company, and they are not part of the price you pay through Skippit.</li>
     </ul>
 
     <h2>2. Rental Requirements:</h2>
@@ -35,14 +38,20 @@ const TermsEnglish = () => (
 
     <h2>5. Cancellation Policy:</h2>
     <ul>
-      <li>Cancellations made within [X] days of the scheduled rental may result in a partial or full loss of the deposit.</li>
-      <li>The Company reserves the right to cancel a rental due to unforeseen circumstances. In such cases, a full refund will be provided.</li>
+      <li>You can cancel a booking on Skippit until the day before it starts.</li>
+      <li>If you cancel before your card is charged, you pay nothing.</li>
+      <li>If you cancel after your card is charged, your refund depends on the day you cancel. Each booking has its own two refund dates and its own partial refund percentage. We show them before you book and in your booking’s details. The dates follow the time in Greece.</li>
+      <li>Up to and including the first date, you get a full refund. After that, up to and including the second date, you get the partial refund percentage. After the second date, you get no refund.</li>
+      <li>If you booked a yacht and a skipper together, cancelling before both have accepted ends the whole trip. Once both have accepted, you cancel each of them separately: the other stays booked, and your refund is worked out only on the price of the one you cancel.</li>
+      <li>If the charter company, the skipper or Skippit has to cancel your booking, you get back everything you paid through Skippit for that booking, whatever the date. If the charter company cannot confirm the yacht, we cancel the whole trip, including a skipper booked with it, and you get back everything you paid through Skippit.</li>
     </ul>
 
     <h2>6. Refund Policy:</h2>
     <ul>
-      <li>Refunds for cancellations or early returns are subject to the Company&apos;s discretion.</li>
-      <li>No refunds will be provided for rentals terminated early by the renter.</li>
+      <li>Refunds follow the cancellation policy above. We start them automatically when a booking is cancelled, so you do not need to ask for one.</li>
+      <li>We send the refund to the card you paid with. It can take a few days to show up there.</li>
+      <li>A partial refund is a percentage of the full price you paid through Skippit for the booking, including Skippit fees and VAT.</li>
+      <li>There is no refund if you end the rental or return the boat early.</li>
     </ul>
 
     <h2>7. Alcohol and Substance Abuse:</h2>

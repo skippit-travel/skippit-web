@@ -9,6 +9,7 @@
 # expects: a first visit with a Greek browser opens the Greek home page, any other browser the English one, and other pages never redirect (next.config.js: nextConfig) -> First visit
 # expects: the server sends Greek pages in Greek: title, description, dates and featured places (use-i18n.ts: getI18n; server-render.ts: serverRender) -> Greek HTML
 # expects: the terms and the privacy policy are in Greek (terms.tsx: TermsAndConditionsPage; privacy.tsx: PrivacyPolicyPage) -> Greek HTML
+# expects: the Greek terms give the same payment, cancellation and refund rules as the English ones (terms-greek.tsx: TermsGreek) -> Greek HTML
 # expects: a text that has no Greek shows in English (use-i18n.ts: createI18n) -> Greek HTML
 # expects: prices and the date picker follow the language (use-i18n.ts: createI18n) -> Dates and prices
 # expects: an account registered in Greek gets its confirmation email in Greek, linking to the Greek site (use-register.ts: onSubmit) -> Register in Greek
@@ -104,6 +105,10 @@ has yacht '>Αναχώρηση και επιστροφή</h2>'
 test "$(page terms /el/legal/terms)" = 200
 has terms '>Όροι και προϋποθέσεις | Skippit</title>'
 has terms '<h2>1. Κράτηση και πληρωμή:</h2>'
+has terms 'κάνετε μία πληρωμή για όλο το ταξίδι'
+has terms 'Έως και την πρώτη ημερομηνία, σας επιστρέφεται ολόκληρο το ποσό.'
+has terms 'Ξεκινούν αυτόματα'
+test "$(grep -cF '[X]' "$EVIDENCE/terms.html")" = 0
 test "$(page privacy /el/legal/privacy)" = 200
 has privacy '>Πολιτική απορρήτου | Skippit</title>'
 has privacy '<h2>1. Συλλογή και χρήση δεδομένων</h2>'
