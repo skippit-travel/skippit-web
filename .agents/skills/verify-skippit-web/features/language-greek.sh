@@ -1,5 +1,5 @@
 # Read and use the website in Greek: switch language, get Greek dates, prices and emails, and let search engines find both languages.
-# touches: src/i18n/use-i18n.ts src/i18n/lang/i18n.el.ts src/components/layout/language-switcher.tsx src/actions/save-language.ts src/pages/_app.tsx src/components/legal/terms-greek.tsx src/components/legal/privacy-greek.tsx src/hooks/auth/use-login.ts src/hooks/auth/use-register.ts src/hooks/auth/use-social-landing.ts src/components/auth/social/social-attempts.ts next.config.js
+# touches: src/i18n/use-i18n.ts src/i18n/lang/i18n.el.ts src/components/layout/language-switcher.tsx src/actions/save-language.ts src/pages/_app.tsx src/components/legal/terms-greek.tsx src/components/legal/privacy-greek.tsx src/components/legal/cookies-greek.tsx src/hooks/auth/use-login.ts src/hooks/auth/use-register.ts src/hooks/auth/use-social-landing.ts src/components/auth/social/social-attempts.ts next.config.js
 # covers: src/components/layout/language-switcher.tsx onSwitch
 # shares: social-stub: the one Google, Facebook and X stub profile every social sign-in and link uses
 # expects: the English page links to the same page in Greek, and the Greek one back to English (language-switcher.tsx: LanguageSwitcher) -> Switch language
@@ -8,9 +8,8 @@
 # expects: the chosen language is remembered for the next visit to the home page (language-switcher.tsx: onSwitch) -> Remember language
 # expects: a first visit with a Greek browser opens the Greek home page, any other browser the English one, and other pages never redirect (next.config.js: nextConfig) -> First visit
 # expects: the server sends Greek pages in Greek: title, description, dates and featured places (use-i18n.ts: getI18n; server-render.ts: serverRender) -> Greek HTML
-# expects: the terms and the privacy policy are in Greek (terms.tsx: TermsAndConditionsPage; privacy.tsx: PrivacyPolicyPage) -> Greek HTML
+# expects: the terms, the privacy policy and the cookie policy are in Greek (terms.tsx: TermsAndConditionsPage; privacy.tsx: PrivacyPolicyPage; cookies.tsx: CookiesPage) -> Greek HTML
 # expects: the Greek terms give the same payment, cancellation and refund rules as the English ones (terms-greek.tsx: TermsGreek) -> Greek HTML
-# expects: a text that has no Greek shows in English (use-i18n.ts: createI18n) -> Greek HTML
 # expects: prices and the date picker follow the language (use-i18n.ts: createI18n) -> Dates and prices
 # expects: an account registered in Greek gets its confirmation email in Greek, linking to the Greek site (use-register.ts: onSubmit) -> Register in Greek
 # expects: logging in saves the language of the site for emails (use-login.ts: useLogin) -> Log in saves language
@@ -77,7 +76,7 @@ test "$(page plain /)" = 200
 test "$(page search /search -H 'Accept-Language: el')" = 200
 has search 'Find a skipper in Greece | Skippit</title>'
 
-step "Greek HTML" "The HTML of the Greek home page, both searches, a skipper, a yacht, the terms and the privacy policy is Greek; the cookie policy, whose text has no Greek, shows the English text."
+step "Greek HTML" "The HTML of the Greek home page, both searches, a skipper, a yacht, the terms, the privacy policy and the cookie policy is Greek."
 info=$(skipper.sh create "$skp" --from "$(date -u +%F)" --to "$(date -d '+60 days' +%F)" --amount 1250)
 id=$(jq -r .skipperId <<< "$info")
 boat_id=$(yacht.sh create "$boat" --images 5 | jq -er .yachtId)
@@ -107,6 +106,7 @@ has terms '>Όροι και προϋποθέσεις | Skippit</title>'
 has terms '<h2>1. Κράτηση και πληρωμή:</h2>'
 has terms 'κάνετε μία πληρωμή για όλο το ταξίδι'
 has terms 'Έως και την πρώτη ημερομηνία, σας επιστρέφεται ολόκληρο το ποσό.'
+has terms 'και ακυρώσετε πριν χρεωθεί η κάρτα σας, ακυρώνεται ολόκληρο το ταξίδι'
 has terms 'Ξεκινούν αυτόματα'
 has terms 'Ενοικιάζοντας σκάφος και σκίπερ από το Skippit, δηλώνετε'
 test "$(grep -cE '\[X\]|Your Company Name|χωρίς επιστροφή χρημάτων' "$EVIDENCE/terms.html")" = 0
@@ -115,7 +115,8 @@ has privacy '>Πολιτική απορρήτου | Skippit</title>'
 has privacy '<h2>1. Συλλογή και χρήση δεδομένων</h2>'
 test "$(page cookies /el/legal/cookies)" = 200
 has cookies '>Πολιτική cookies | Skippit</title>'
-has cookies 'Lorem Ipsum is simply dummy text'
+has cookies '<h2>2. Cookies που χρειάζεται ο ιστότοπος</h2>'
+test "$(grep -ci 'lorem ipsum' "$EVIDENCE/cookies.html")" = 0
 
 step "Dates and prices" "On the skipper's Greek page with dates, the price reads 1.250,00 € and more, and the calendar names the month in Greek; a yacht's price reads 400,00 €."
 from=$(date -d '+20 days' +%F) to=$(date -d '+22 days' +%F)
