@@ -126,12 +126,8 @@ const BookRequest = ({ productType, overview, onQuoteChanged, isLoading, onRetry
   const onBookTrip = (skipperId: number) => {
     const trip = { yacht: id, skipper: skipperId, from, to, guests, departure, quote: quoted?.quote?.id, message };
     trackLoading(api.post<Api.CreatedTripResponse>(paths.trips, trip)).then(
-      ({ data: { skipPayment, yachtBookingId, skipperBookingId } }) => {
-        router.push(
-          skipPayment
-            ? { pathname: ROUTES.BOOK_SUCCESS, query: { bookingId: yachtBookingId } }
-            : { pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: yachtBookingId, skipperBookingId } }
-        );
+      ({ data: { skipPayment, yachtBookingId } }) => {
+        router.push({ pathname: skipPayment ? ROUTES.BOOK_SUCCESS : ROUTES.PAYMENTS_BANK, query: { bookingId: yachtBookingId } });
       },
       error => {
         if (isAxiosError(error) && error.response && error.response.status < 500 && error.response.status !== HttpResponseCode.CONFLICT) {

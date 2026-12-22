@@ -8,6 +8,8 @@ import { paths } from 'actions/paths';
 import useI18n from 'i18n/use-i18n';
 import ROUTES from 'utils/vars/routes';
 import { HttpResponseCode } from 'utils/vars/commons/http';
+import { paysForTrip } from 'utils/helpers/booking-helpers';
+import type BookingDef from 'utils/shapes/booking-def';
 import Alert from 'components/general/alert';
 import LayoutDefault from 'components/layout/layout-default';
 import LayoutTitle from 'components/layout/layout-title';
@@ -27,23 +29,16 @@ const BankPage = () => {
 };
 
 const BankForm = () => {
-  const { t, locale } = useI18n();
+  const { t, locale, formatCurrency } = useI18n();
   const router = useRouter();
-  const { bookingId, skipperBookingId, yachtBookingId } = router.query;
+  const { bookingId } = router.query;
+  const { data: booking } = useSWR<BookingDef>(typeof bookingId === 'string' ? paths.booking(bookingId) : null);
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
   const [failure, setFailure] = useState<PaymentFailure>();
   const [paying, setPaying] = useState(false);
 
-  const onPaid = () =>
-    skipperBookingId
-      ? router.replace({ pathname: ROUTES.PAYMENTS_BANK, query: { bookingId: skipperBookingId, yachtBookingId: bookingId } })
-      : router.push({ pathname: ROUTES.BOOK_SUCCESS, query: { ...router.query, bookingId: yachtBookingId ?? bookingId } });
-
-  const title = () => {
-    if (skipperBookingId) return 'BankPage.title.yacht';
-    return yachtBookingId ? 'BankPage.title.skipper' : 'BankPage.title';
-  };
+  const onPaid = () => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query });
 
   const onBuy = () => {
     if (!instance || paying) return;
@@ -67,7 +62,16 @@ const BankForm = () => {
 
   return (
     <div className="mx-auto w-full max-w-lg">
-      <LayoutTitle title={t(title())} />
+      <LayoutTitle title={t('BankPage.title')} />
+      {booking && (
+        <div className="mb-6 rounded-panel bg-tint p-5 text-[15px]">
+          <dl className="m-0 flex justify-between gap-4">
+            <dt className="text-muted">{t(paysForTrip(booking) ? 'BookTrip.total' : 'BookSuccess.amount')}</dt>
+            <dd className="m-0 font-semibold text-ink">{formatCurrency((booking.paymentTotal ?? booking.offer.total) / 100)}</dd>
+          </dl>
+          {paysForTrip(booking) && <p className="m-0 mt-2 text-muted">{t(booking.paymentDueAt ? 'BankPage.trip.charged' : 'BankPage.trip.held')}</p>}
+        </div>
+      )}
       {tokenError && <Alert tone="error">{t('BankPage.unavailable')}</Alert>}
       {clientToken && (
         <>

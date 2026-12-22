@@ -1,4 +1,4 @@
-# A traveller asks for a yacht and a skipper as one trip, gives a card for each, and everyone sees that the two belong together.
+# A traveller asks for a yacht and a skipper as one trip, gives one card for both, and everyone sees that the two belong together.
 # touches: src/components/public/book/skipper-picker.tsx src/components/public/book/book-request.tsx src/pages/payments/bank.tsx src/pages/book/success.tsx src/components/bookings/details/companion-booking.tsx src/components/bookings/details/booking-details-page.tsx src/components/bookings/details/booking-details-content.tsx src/hooks/booking/use-cancel-booking.ts src/hooks/cms/use-admin-bookings.ts src/components/cms/bookings-table.tsx src/utils/transform/booking/transform-booking.ts src/components/public/book/skipper-picker.tsx
 # covers: /book/yachts/[id], /payments/bank, /book/success, /trips/[id], /business/bookings/[id], /admin/bookings
 # shares: platform-settings: the platform's skipPayment flag
@@ -13,12 +13,14 @@
 # expects: a trip request with no answer keeps the chosen skipper, so trying again cannot book the yacht alone (book-request.tsx: onBookTrip) -> Refused
 # expects: a skipper quote with no answer keeps the skipper chosen with Request to book disabled, and the quote is fetched again (book-request.tsx: BookRequest, isRefused) -> Refused
 # expects: a refusal while the chosen skipper is still free keeps that skipper chosen (book-request.tsx: BookRequest) -> Refused
-# expects: Request to book sends one trip with the message, and the payment page asks for a card for the yacht, then one for the skipper, then the request sent page shows both booking numbers (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; success.tsx: PaymentSuccessPage) -> Request and pay
+# expects: Request to book sends one trip with the message, and the payment page asks for one card, shows the trip's total and says it covers both and is held until both accept, then the request sent page shows both booking numbers and that total (book-request.tsx: onBookTrip; bank.tsx: BankPage, BankForm, onPaid; booking-helpers.ts: paysForTrip; success.tsx: PaymentSuccessPage) -> Request and pay
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
 # expects: the admin's list names the other booking of a trip with its status, Reject that the other booking is canceled too, and Approve whether the customer is charged now or once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
 # expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
-# expects: a side of a trip both accepted that is not paid yet offers Pay now, and one that waits for the other side does not (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip, Pay later
+# expects: a side that waits for the other one offers no Pay now (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip
+# expects: when the card of a trip both accepted cannot be charged, either side's page says until when to pay before the whole trip is canceled, shows the total of the one payment and offers Pay now; the skipper and the admin's list see that the customer still has to pay (booking-details-page.tsx: BookingDetailsPage, paymentDueText; bookings-table.tsx: BookingsTable) -> Card refused
+# expects: paying again from the skipper's side pays for both, says the card is charged now, and neither side offers Pay now afterwards (bank.tsx: BankForm; success.tsx: PaymentSuccessPage) -> Card refused
 # expects: with a skipper picked the page prices the yacht and the skipper from one server quote for both, and the trip total adds those two (book-request.tsx: BookRequest; transform-booking.ts: transformBookYachtOverview) -> Pick a skipper, Price changes
 # expects: when the skipper's price changes after the page quoted it, Request to book is refused, nothing is booked, and the page shows the old and new trip totals and the skipper's new price in their row; a quote refreshed in the background with a new yacht price shows them before any request; booking again books at the new price (book-request.tsx: BookRequest, onFailed; skipper-picker.tsx: SkipperPicker) -> Price changes
 # expects: when the platform skips payment the request sent page opens at once (book-request.tsx: onBookTrip) -> Skip payment
@@ -167,31 +169,31 @@ pw.sh run-code "async page => {
 test "$(db.sh "select count(*) $mine")" = 0
 skipper.sh create "$skipper" --from 2027-06-05 --to 2027-06-20 --amount 151 > /dev/null
 
-step "Request and pay" "The traveller picks the skipper, writes a message and requests the trip. The payment page asks for a card for the yacht, then for the skipper, and the request sent page shows both booking numbers."
+step "Request and pay" "The traveller picks the skipper, writes a message and requests the trip. The payment page asks for one card, shows the trip's total and says it covers both, and the request sent page shows both booking numbers and the total."
 pw.sh run-code "async page => {
   await page.goto('$(request_page 2027-06-08 2027-06-11)');
   $pick
   $loaded
   await page.getByRole('textbox').fill('$prefix hello both');
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
+  await page.getByRole('heading', { name: 'Payment', level: 1, exact: true }).waitFor();
+  await page.getByText('One payment covers the yacht and the skipper. We hold it on your card now and charge it only when both accept.', { exact: true }).waitFor();
+  await page.getByText('$(shown $((price + yacht_price)))', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Pay now' }).waitFor();
   return page.evaluate(() => Object.fromEntries(new URL(location.href).searchParams));
 }" > "$EVIDENCE/bookings.json"
-y=$(jq -er .bookingId "$EVIDENCE/bookings.json")
-s=$(jq -er .skipperBookingId "$EVIDENCE/bookings.json")
-pw.sh run-code "async page => {
-  $pay
-  await page.getByRole('heading', { name: 'Payment 2 of 2: the skipper', level: 1 }).waitFor();
-  await page.getByRole('button', { name: 'Pay now', disabled: true }).waitFor();
-}" > /dev/null
-pw.sh screenshot --filename="$EVIDENCE/second-payment.png" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/payment.png" > /dev/null
+y=$(jq -er 'if keys == ["bookingId"] then .bookingId else error("the link names more than one booking") end' "$EVIDENCE/bookings.json")
+s=$(db.sh "select companion_fk from skp_booking where id = $y")
 pw.sh run-code "async page => {
   $pay
   await page.getByRole('heading', { name: 'Request sent', level: 1 }).waitFor();
   await page.getByText('The charter company and the skipper will reply within 24 hours. We’ll email you as soon as both have accepted.', { exact: true }).waitFor();
   await page.getByText('#$y, #$s', { exact: true }).waitFor();
+  await page.getByText('$(shown $((price + yacht_price)))', { exact: true }).waitFor();
 }" > /dev/null
 pw.sh screenshot --filename="$EVIDENCE/sent.png" > /dev/null
+test "$(db.sh "select count(distinct braintree_id) from skp_booking where id in ($y, $s)")" = 1
 test "$(db.sh "select count(*) from skp_booking where id in ($y, $s) and braintree_id is not null and payment_status = 'PAYMENT_PENDING' and companion_fk in ($y, $s)")" = 2
 test "$(db.sh "select distinct message from skp_booking where id in ($y, $s)")" = "$prefix hello both"
 
@@ -201,7 +203,7 @@ pw.sh run-code "async page => {
   await page.getByRole('link', { name: 'View your trip' }).click();
   await page.getByRole('heading', { name: 'Booking #$y', level: 1 }).waitFor();
   await page.getByRole('heading', { name: 'Also on this trip' }).waitFor();
-  await page.getByText(/^Nothing is charged until both the charter company and the skipper accept/).waitFor();
+  await page.getByText(/^The trip is one payment, charged only when both the charter company and the skipper accept/).waitFor();
 }" > /dev/null
 pw.sh screenshot --full-page --filename="$EVIDENCE/trip.png" > /dev/null
 pw.sh run-code "async page => {
@@ -218,7 +220,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
   if (await page.getByRole('link', { name: 'Yacht: $yacht_name' }).count()) throw new Error('the skipper gets a link to the customer’s trip');
 }" > /dev/null
 
-step "The admin accepts" "The admin finds the yacht's request, which names the skipper's booking. Reject says that the skipper's is canceled too, and Approve that the customer is charged once both are approved. After it nothing is charged, and Approve of the skipper's booking says that both cards are charged now."
+step "The admin accepts" "The admin finds the yacht's request, which names the skipper's booking. Reject says that the skipper's is canceled too, and Approve that the customer is charged once both are approved. After it nothing is charged, and Approve of the skipper's booking says that the customer is charged now."
 VERIFY_SESSION=$VERIFY_FEATURE-admin signin.sh "$admin" /admin/bookings
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   $lib
@@ -230,7 +232,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
   await page.getByRole('dialog').waitFor({ state: 'detached' });
   await row.getByRole('button', { name: 'Approve', exact: true }).click();
-  await page.getByRole('dialog').getByText('Approve booking #$y? It is one trip with booking #$s: no card is charged until that is approved too.').waitFor();
+  await page.getByRole('dialog').getByText('Approve booking #$y? It is one trip with booking #$s: the customer is not charged until that is approved too.').waitFor();
 }" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh screenshot --filename="$EVIDENCE/admin.png" > /dev/null
 VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
@@ -239,7 +241,7 @@ VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
   await rowById(page, $y).waitFor({ state: 'detached' });
   await search(page, '$skipper');
   await rowById(page, $s).getByRole('button', { name: 'Approve', exact: true }).click();
-  await page.getByRole('dialog').getByText('Approve booking #$s? Booking #$y of the same trip is already approved, so any card the customer gave for either one is charged now.').waitFor();
+  await page.getByRole('dialog').getByText('Approve booking #$s? Booking #$y of the same trip is already approved, so the customer is now charged for the trip. If there is no card to charge, they get 24 hours to pay.').waitFor();
   await page.getByRole('dialog').getByRole('button', { name: 'Cancel', exact: true }).click();
 }" > /dev/null
 test "$(db.sh "select book_status || '|' || payment_status from skp_booking where id = $y")" = "APPROVED|PAYMENT_PENDING"
@@ -252,29 +254,54 @@ pw.sh run-code "async page => {
   $loaded
   if (await page.getByRole('link', { name: 'Pay now' }).count()) throw new Error('a side that waits for the other one offers Pay now');
   await cancel.click();
-  await page.getByRole('dialog').getByText('Cancel the whole trip, both the yacht and the skipper? Your cards will not be charged.').waitFor();
+  await page.getByRole('dialog').getByText('Cancel the whole trip, both the yacht and the skipper? Your card will not be charged.').waitFor();
   await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click();
   await cancel.waitFor({ state: 'detached' });
 }" > /dev/null
 test "$(db.sh "select string_agg(book_status, ' ') from skp_booking where id in ($y, $s)")" = "CANCELED CANCELED"
 
-step "Pay later" "Both sides accept a trip without a card. The skipper's trip page offers Pay now until it is paid, and the yacht's still does."
+step "Card refused" "Both sides accept a trip whose card cannot be charged. The yacht's trip page says until when to pay and what the one payment comes to, the skipper's page and the admin's list say that the customer still has to pay. Paying from the skipper's side pays for both."
 trip=$(api.sh --as "$client" POST /api/bookings/trips "{\"yacht\": $yacht, \"skipper\": $sid, \"from\": \"2027-06-12\", \"to\": \"2027-06-14\", \"guests\": 4, \"quote\": \"$(yacht.sh quote "$client" "$yacht" 2027-06-12 2027-06-14 4 "$sid")\"}")
 y=$(jq -er .yachtBookingId <<< "$trip")
 s=$(jq -er .skipperBookingId <<< "$trip")
+api.sh --as "$client" POST "/api/payments/braintree/checkout?bookingId=$y&nonce=stub-tx-stubnosettle-$prefix" > /dev/null
 api.sh --as "$admin" PUT "/api/bookings/$y/approve" > /dev/null
 api.sh --as "$owner" PUT "/api/bookings/$s/approve" > /dev/null
+trip_sum=$(shown "$(db.sh "select sum(total) from skp_booking where id in ($y, $s)")")
+pw.sh run-code "async page => {
+  await page.goto('$WEB/trips/$y');
+  await page.getByText(/^The yacht and the skipper are both accepted, but the trip is not paid yet\. Pay by .+, \d\d:\d\d, or the whole trip is canceled\.\$/).waitFor();
+  await page.getByText('One payment covers the yacht and the skipper: $trip_sum', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Pay now' }).waitFor();
+}" > /dev/null
+pw.sh screenshot --full-page --filename="$EVIDENCE/card-refused.png" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh run-code "async page => {
+  await page.goto('$WEB/business/bookings/$s');
+  await page.getByText(/^The customer has not paid yet\. If they do not pay by .+, this booking is canceled\.\$/).waitFor();
+  if (await page.getByText('$trip_sum').count()) throw new Error('the skipper sees what the whole trip costs');
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-owner pw.sh screenshot --full-page --filename="$EVIDENCE/card-refused-skipper.png" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-admin pw.sh run-code "async page => {
+  $lib
+  await page.goto('$WEB/admin/bookings');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await search(page, '$yacht_name');
+  await rowById(page, $y).getByText(/^Customer must pay by /).waitFor();
+}" > /dev/null
 pw.sh run-code "async page => {
   await page.goto('$WEB/trips/$s');
   await page.getByRole('link', { name: 'Pay now' }).click();
   await page.waitForURL('**/payments/bank?bookingId=$s');
+  await page.getByText('One payment covers the yacht and the skipper. Both have accepted, so your card is charged now.', { exact: true }).waitFor();
   $pay
   await page.getByRole('heading', { name: 'Booking confirmed', level: 1 }).waitFor();
-  await page.goto('$WEB/trips/$s');
-  await page.getByText('Payment confirmed', { exact: true }).waitFor();
-  if (await page.getByRole('link', { name: 'Pay now' }).count()) throw new Error('a paid side offers Pay now');
-  await page.goto('$WEB/trips/$y');
-  await page.getByRole('link', { name: 'Pay now' }).waitFor();
+  await page.getByText('$trip_sum', { exact: true }).waitFor();
+  for (const id of [$y, $s]) {
+    await page.goto('$WEB/trips/' + id);
+    await page.getByText('Payment confirmed', { exact: true }).waitFor();
+    if (await page.getByRole('link', { name: 'Pay now' }).count()) throw new Error('a paid side offers Pay now');
+    if (await page.getByText(/is not paid yet/).count()) throw new Error('a paid side still asks for a payment');
+  }
 }" > /dev/null
 
 step "Price changes" "The traveller picks the skipper for 15-17 June. The skipper raises those days by 20 €: Request to book is refused, nothing is booked, and the page shows the trip total going up by the new price, with the skipper's new price in their row. Requesting again books the trip at it. On 18-20 June the yacht's owner raises its nights while the page is open; when the browser comes back online the page refreshes the quote and shows the new total before they request, and the request books it."
@@ -306,7 +333,7 @@ test "$(db.sh "select count(*) $mine and date_from = '2027-06-15'")" = 0
 pw.sh run-code "async page => {
   $loaded
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
+  await page.getByRole('heading', { name: 'Payment', level: 1, exact: true }).waitFor();
 }" > /dev/null
 test "$(db.sh "select sum(total) $mine and date_from = '2027-06-15'")" = "$after"
 before=$(trip_total 2027-06-18 2027-06-20)
@@ -330,7 +357,7 @@ pw.sh run-code "async page => {
 pw.sh screenshot --full-page --filename="$EVIDENCE/price-notice.png" > /dev/null
 pw.sh run-code "async page => {
   await page.getByRole('button', { name: 'Request to book' }).click();
-  await page.getByRole('heading', { name: 'Payment 1 of 2: the yacht', level: 1 }).waitFor();
+  await page.getByRole('heading', { name: 'Payment', level: 1, exact: true }).waitFor();
 }" > /dev/null
 pw.sh screenshot --full-page --filename="$EVIDENCE/price-refreshed.png" > /dev/null
 test "$(db.sh "select sum(total) $mine and date_from = '2027-06-18'")" = "$after"

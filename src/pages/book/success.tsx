@@ -8,6 +8,7 @@ import { paths } from 'actions/paths';
 import ROUTES from 'utils/vars/routes';
 import type BookingDef from 'utils/shapes/booking-def';
 import BookingStatus from 'utils/vars/bookings/booking-status';
+import { paysForTrip } from 'utils/helpers/booking-helpers';
 import LayoutDefault from 'components/layout/layout-default';
 import NotFoundComponent from 'components/general/not-found-component';
 
@@ -25,12 +26,12 @@ const PaymentSuccessPage = () => {
     );
   }
   const { companion } = booking;
-  const isUndecidedTrip = companion?.endsWithThisBooking;
+  const isUndecidedTrip = companion?.endsWithThisBooking && [booking, companion].some(side => side.bookStatus === BookingStatus.APPROVAL_PENDING);
   const failed = booking.confirmation === 'FAILED' || booking.confirmation === 'CANCELED';
   const successTexts = () => {
     if (failed) return 'BookSuccess.failed';
     if (booking.bookStatus !== BookingStatus.APPROVED || isUndecidedTrip) return 'BookSuccess';
-    return booking.confirmation === 'PENDING' ? 'BookSuccess.pending' : 'BookSuccess.confirmed';
+    return booking.confirmation === 'PENDING' || companion?.endsWithThisBooking ? 'BookSuccess.pending' : 'BookSuccess.confirmed';
   };
   const texts = successTexts();
   const Icon = failed ? CircleAlert : CircleCheck;
@@ -44,14 +45,12 @@ const PaymentSuccessPage = () => {
         <dl className="m-0 mt-8 w-full rounded-panel bg-tint p-5 text-[15px]">
           <div className="flex justify-between gap-4 py-1">
             <dt className="text-muted">{t('BookSuccess.booking')}</dt>
-            <dd className="m-0 font-semibold text-ink">{isUndecidedTrip ? `#${booking.id}, #${companion.id}` : `#${booking.id}`}</dd>
+            <dd className="m-0 font-semibold text-ink">{companion && paysForTrip(booking) ? `#${booking.id}, #${companion.id}` : `#${booking.id}`}</dd>
           </div>
-          {!isUndecidedTrip && (
-            <div className="flex justify-between gap-4 py-1">
-              <dt className="text-muted">{t('BookSuccess.amount')}</dt>
-              <dd className="m-0 font-semibold text-ink">{formatCurrency(booking.offer.total / 100)}</dd>
-            </div>
-          )}
+          <div className="flex justify-between gap-4 py-1">
+            <dt className="text-muted">{t('BookSuccess.amount')}</dt>
+            <dd className="m-0 font-semibold text-ink">{formatCurrency((booking.paymentTotal ?? booking.offer.total) / 100)}</dd>
+          </div>
         </dl>
         <Link
           href={`${ROUTES.TRIPS}/${booking.id}`}

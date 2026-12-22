@@ -47,4 +47,7 @@ export function formatStayDay(formatDate: FormatDate, date: string, time?: strin
   return formatDate(day, 'EEE, d MMM yyyy, HH:mm');
 }
 
+export const paysForTrip = (booking: { paymentTotal?: number; offer: { total: number } }) =>
+  booking.paymentTotal !== undefined && booking.paymentTotal !== booking.offer.total;
+
 export const allows = (booking: { actions?: Api.BookingAction[] }, action: Api.BookingAction) => !!booking.actions?.includes(action);
