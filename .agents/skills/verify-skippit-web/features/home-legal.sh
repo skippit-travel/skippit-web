@@ -16,7 +16,7 @@ pw.sh run-code "async page => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy policy' }).click();
   await page.waitForURL('**/legal/privacy');
   await page.getByRole('heading', { name: 'Privacy Policy', level: 1 }).waitFor();
-  const titles = ['1. Data Collection and Usage', '2. Data Retention', '3. Data Security', '4. Sharing Personal Data', '5. Cookies and Analytics', '6. Your Rights', '7. Contact Information', '8. Changes to this Privacy Policy'];
+  const titles = ['1. Data Collection and Usage', '2. Data Retention', '3. Data Security', '4. Sharing Personal Data', '5. Cookies', '6. Your Rights', '7. Contact Information', '8. Changes to this Privacy Policy'];
   for (const title of titles) await page.getByText(title, { exact: true }).waitFor();
   await page.getByText('please contact us at support@skippitravel.com.').waitFor();
   const title = await page.title();
@@ -50,17 +50,18 @@ pw.sh run-code "async page => {
 }" > /dev/null
 pw.sh screenshot --full-page --filename="$EVIDENCE/terms.png" > /dev/null
 
-step "Open cookie policy" "From the terms, choose Cookie policy in the footer; /legal/cookies shows the Cookie Policy with its six sections and the cookies the site uses."
+step "Open cookie policy" "From the terms, choose Cookie policy in the footer; /legal/cookies shows the Cookie Policy with its five sections and the cookies the site uses."
 pw.sh run-code "async page => {
   await page.getByRole('contentinfo').getByRole('link', { name: 'Cookie policy' }).click();
   await page.waitForURL('**/legal/cookies');
   await page.getByRole('heading', { name: 'Cookie Policy', level: 1 }).waitFor();
-  const titles = ['1. What cookies are', '2. Cookies the website needs', '3. Analytics cookies', '4. Services from other companies', '5. Your choices', '6. Contact'];
+  const titles = ['1. What cookies are', '2. Cookies the website needs', '3. Services from other companies', '4. Your choices', '5. Contact'];
   for (const title of titles) await page.getByRole('heading', { name: title, exact: true }).waitFor();
   const text = await page.getByRole('main').innerText();
-  for (const phrase of ['refresh_token', '7 days after you last used Skippit', 'NEXT_LOCALE', 'stays for one year', '_ga', 'Braintree', 'Google Maps', 'Facebook']) {
+  for (const phrase of ['refresh_token', '7 days after you last used Skippit', 'NEXT_LOCALE', 'stays for one year', 'Braintree', 'Google Maps', 'Facebook']) {
     if (!text.includes(phrase)) throw new Error('the cookie policy does not say: ' + phrase);
   }
+  if (/analytics/i.test(text)) throw new Error('the cookie policy still mentions analytics');
   if (/lorem ipsum/i.test(text)) throw new Error('the cookie policy still has filler text');
   const title = await page.title();
   if (title !== 'Cookie Policy | Skippit') throw new Error('document title is ' + title);

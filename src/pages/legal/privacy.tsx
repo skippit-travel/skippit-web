@@ -37,8 +37,8 @@ const PrivacyEnglish = () => (
       <li>Service providers who assist us with payment processing, customer support, and website management.</li>
     </ul>
 
-    <h2>5. Cookies and Analytics</h2>
-    <p>Our website may use cookies to improve user experience and collect data for analytics. You can manage cookie preferences in your browser settings.</p>
+    <h2>5. Cookies</h2>
+    <p>Our website uses cookies, for example to keep you logged in. Our Cookie Policy lists each one, what it is for and how long it stays. You can block or delete cookies in your browser settings.</p>
 
     <h2>6. Your Rights</h2>
     <p>You have the following rights regarding your personal data:</p>
