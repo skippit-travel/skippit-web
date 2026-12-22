@@ -82,7 +82,7 @@ on_page "
   return { row: await texts(rowById(page, $charged)), noCard: (await texts(rowById(page, $no_card)))[5], ids: await shown() };
 " > "$EVIDENCE/pending.json"
 pw.sh screenshot --filename="$EVIDENCE/pending.png" > /dev/null
-jq -e --arg id "$charged" --arg customer "$customer" --arg yacht "$prefix" --arg total "$(total "$charged")" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
+jq -e --arg id "$charged" --arg customer "$customer" --arg yacht "$prefix" --arg total "$(total "$charged")" --arg ids "$charged,$no_card,$later,$paid,$rejected,$failed" '
   def lines: split("\n") | map(select(. != ""));
   .row[0] == $id and (.row[1] | lines) == ["Verify Sailor", $customer] and .row[2] == ($yacht + ", Olympic Marina") and (.row[3] | lines) == ["5 Jun – 7 Jun 2027", "3 guests"]
   and .row[4] == $total and (.row[5] | lines) == ["Pending approval", "Card authorised"] and (.row[6] | test("Approve\\s+Reject"))
@@ -243,7 +243,7 @@ on_page "
   return { rows, ids: await shown() };
 " > "$EVIDENCE/all.json"
 pw.sh screenshot --filename="$EVIDENCE/all.png" > /dev/null
-jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
+jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected,$failed" '
   .ids == $ids and .rows == {($a): ["Approved, Payment confirmed", ""], ($b): ["Approved, Pending payment", ""], ($c): ["Rejected, Pending payment", ""]}' "$EVIDENCE/all.json" > /dev/null
 
 step "Supplier progress" "A paid request for Stub Gale, whose charter company approves every option, is approved: the pending list shows its row with Waiting for the operator to approve the hold, the staff task naming Stub Fleet, its deadline and Check with supplier, and no button books it with the supplier."
