@@ -32,13 +32,13 @@ const BankForm = () => {
   const { t, locale, formatCurrency } = useI18n();
   const router = useRouter();
   const { bookingId } = router.query;
-  const { data: booking } = useSWR<BookingDef>(typeof bookingId === 'string' ? paths.booking(bookingId) : null);
+  const { data: booking, mutate: refreshBooking } = useSWR<BookingDef>(typeof bookingId === 'string' ? paths.booking(bookingId) : null);
   const { data: clientToken, error: tokenError } = useSWR<string>(paths.braintreeClientToken);
   const [instance, setInstance] = useState<DropinInstance>();
   const [failure, setFailure] = useState<PaymentFailure>();
   const [paying, setPaying] = useState(false);
 
-  const onPaid = () => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query });
+  const onPaid = () => refreshBooking().finally(() => router.push({ pathname: ROUTES.BOOK_SUCCESS, query: router.query }));
 
   const onBuy = () => {
     if (!instance || paying) return;
