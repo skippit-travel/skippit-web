@@ -1,5 +1,6 @@
 const PaymentStatus = {
   PAYMENT_PENDING: 'PAYMENT_PENDING',
   PAYMENT_CONFIRMED: 'PAYMENT_CONFIRMED',
+  PAYMENT_FAILED: 'PAYMENT_FAILED',
 };
 export default PaymentStatus;

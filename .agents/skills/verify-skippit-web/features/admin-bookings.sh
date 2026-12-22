@@ -21,6 +21,7 @@
 # expects: a booking the supplier shows as booked or released offers no check (bookings-table.tsx: allows) -> Check with supplier, Operator canceled
 # expects: a canceled booking the operator must cancel at the supplier offers Operator canceled, which asks for confirmation and records the acknowledgement, after which the status is no longer marked for staff (bookings-table.tsx: allows, waitsForStaff; use-admin-bookings.ts: onAcknowledgeCancellation) -> Operator canceled
 # expects: each row offers only the buttons of the actions the server lists for it, whatever its status (bookings-table.tsx: allows, BookingsTable) -> Server actions
+# expects: an open booking whose payment failed at settlement is on the pending list, marked Payment failed, and once canceled only under All (bookings-table.tsx: hasFailedPayment, isOpen, BookingsTable) -> Payment failed
 # shares: nausys: the Nausys stub's reservations and the days of Stub Gale; the platform high season dates, set when missing
 
 prefix=verify-adm-book-$((EPOCHSECONDS % 100000))
@@ -170,6 +171,27 @@ on_page "
 " > /dev/null
 test "$(stored "$paid")" = "APPROVAL_PENDING PAYMENT_CONFIRMED"
 
+step "Payment failed" "The bank refuses the payment of an approved booking; the pending list shows it as Payment failed in the error color. Once it is canceled, only All shows it."
+failed=$(book 2027-06-15 2027-06-17)
+db.sh "update skp_booking set book_status = 'APPROVED', payment_status = 'PAYMENT_FAILED' where id = $failed" > /dev/null
+on_page "
+  await page.reload();
+  await search(page, '$prefix');
+  const label = rowById(page, $failed).getByText('Payment failed', { exact: true });
+  await label.waitFor();
+  if (!/text-danger/.test(await label.getAttribute('class'))) throw new Error('a failed payment is not marked');
+" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/admin-bookings-payment-failed.png" > /dev/null
+db.sh "update skp_booking set book_status = 'CANCELED' where id = $failed" > /dev/null
+on_page "
+  await page.reload();
+  await search(page, '$prefix');
+  await rowById(page, $paid).waitFor();
+  if (await rowById(page, $failed).count()) throw new Error('a canceled booking still needs action');
+  await page.getByRole('button', { name: 'All', exact: true }).click();
+  await rowById(page, $failed).getByText('Payment failed', { exact: true }).waitFor();
+" > /dev/null
+
 step "Server actions" "The server lists Approve and Reject for the pending paid booking. With the list answered as if the server allowed only Reject on it, the All view shows its row with only Reject though it is still pending; with the real answer both are back."
 api.sh --as "$admin" GET /api/admin/bookings | jq -e --argjson id "$paid" '.[] | select(.id == $id) | .bookStatus == "APPROVAL_PENDING" and .actions == ["APPROVE", "REJECT"]' > /dev/null
 on_page "
@@ -221,7 +243,7 @@ on_page "
   return { rows, ids: await shown() };
 " > "$EVIDENCE/all.json"
 pw.sh screenshot --filename="$EVIDENCE/all.png" > /dev/null
-jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected" '
+jq -e --arg a "$charged" --arg b "$no_card" --arg c "$rejected" --arg ids "$charged,$no_card,$later,$paid,$rejected,$failed" '
   .ids == $ids and .rows == {($a): ["Approved, Payment confirmed", ""], ($b): ["Approved, Pending payment", ""], ($c): ["Rejected, Pending payment", ""]}' "$EVIDENCE/all.json" > /dev/null
 
 step "Supplier progress" "A paid request for Stub Gale, whose charter company approves every option, is approved: the pending list shows its row with Waiting for the operator to approve the hold, the staff task naming Stub Fleet, its deadline and Check with supplier, and no button books it with the supplier."

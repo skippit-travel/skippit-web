@@ -24,6 +24,7 @@ export function getClassForBookingStatus(status: string) {
 export function getClassForPaymentStatus(status: string) {
   if (PaymentStatus.PAYMENT_PENDING === status) return 'warning';
   if (PaymentStatus.PAYMENT_CONFIRMED === status) return 'success';
+  if (PaymentStatus.PAYMENT_FAILED === status) return 'error';
   return 'primary';
 }
 
