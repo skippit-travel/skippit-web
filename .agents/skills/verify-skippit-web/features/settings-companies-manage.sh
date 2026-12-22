@@ -20,6 +20,7 @@
 # expects: the edit page titles itself with the company name, shows the Edit breadcrumb and fills every field with the stored values (companies/[id].tsx: CompanyEditPage; use-company-form.ts: useCompanyForm; company-form-page.tsx: CompanyFormPage) -> Open edit page
 # expects: Back returns to the companies list without saving (form-actions.tsx: FormActions) -> Back from edit
 # expects: Save on an existing company updates it with every changed field (use-company-form.ts: onSubmit) -> Save edit
+# expects: a company reopened from the list right after a save shows the saved values before its details are fetched again (use-company-form.ts: useCompanyForm, use-company-form.ts: onSubmit) -> Reopen after save
 # expects: a logo upload the backend fails shows "The upload failed. Please try again." and no Delete button (use-upload-company-logo.ts: onUpload) -> Upload logo
 # expects: choosing a logo on an existing company uploads it at once and shows Delete (use-upload-company-logo.ts: useUploadCompanyLogo, onUpload) -> Upload logo
 # expects: a logo delete the backend fails shows "The image could not be deleted. Please try again." and keeps the logo and the fields (use-upload-company-logo.ts: onDelete) -> Delete logo
@@ -164,6 +165,31 @@ pw.sh run-code "async page => {
   await page.getByRole('link', { name: '$name_a', exact: true }).waitFor({ state: 'detached' });
 }" > /dev/null
 api.sh --as "$owner" GET "/api/companies/$id" | tee "$EVIDENCE/company-edited.json" | jq -e --arg n "$n" --arg r "$name_b" --arg e "edited-$stamp@example.com" '.registeredName == $r and .brandName == ($n + "-brand-2") and .state == "Cyclades" and .city == "Syros" and .zip == "84100" and .address == "2 Quay Street" and .address2 == "Berth 9" and .phone.value == "306987654321" and .email == $e and .website == "https://edited.example.com" and .vatCode == "GR" and .vatNumber == "987654321" and .directorName == "Bob Director" and .country.iso == "GR"' > /dev/null
+
+step "Reopen after save" "Choose the saved company while its details request is held back; the form shows every saved value at once. Change the brand name and choose Save; the backend stores it and keeps the other saved values."
+pw.sh run-code "async page => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  const details = url => url.pathname.endsWith('/api/companies/$id');
+  await page.route(details, async route => { await gate; await route.continue(); });
+  try {
+    await page.getByRole('link', { name: '$name_b', exact: true }).click();
+    await page.waitForURL('**/settings/companies/$id');
+    await page.waitForFunction(() => document.querySelector('input[name=\"company.vatNumber\"]')?.value);
+    const values = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('input[name^=\"company.\"]')].map(input => [input.name, input.value])));
+    const expected = { 'company.registeredName': '$name_b', 'company.brandName': '$n-brand-2', 'company.state': 'Cyclades', 'company.city': 'Syros', 'company.zip': '84100', 'company.address': '2 Quay Street', 'company.address2': 'Berth 9', 'company.email': 'edited-$stamp@example.com', 'company.website': 'https://edited.example.com', 'company.vatCode': 'GR', 'company.vatNumber': '987654321', 'company.directorName': 'Bob Director' };
+    for (const [name, value] of Object.entries(expected)) if (values[name] !== value) throw new Error('the reopened form shows ' + name + ' ' + values[name] + ', expected ' + value);
+    if (values['company.phone'].replace(/\\D/g, '') !== '306987654321') throw new Error('the reopened form shows phone ' + values['company.phone']);
+    await page.getByRole('heading', { name: '$name_b', level: 1 }).waitFor();
+    await page.screenshot({ path: '$EVIDENCE/company-reopened.png' });
+  } finally {
+    release();
+    await page.unroute(details);
+  }
+  await page.locator('input[name=\"company.brandName\"]').fill('$n-brand-3');
+}" > /dev/null
+save_to_list
+api.sh --as "$owner" GET "/api/companies/$id" | jq -e --arg n "$n" --arg r "$name_b" '.registeredName == $r and .brandName == ($n + "-brand-3") and .city == "Syros" and .vatNumber == "987654321" and .directorName == "Bob Director"' > /dev/null
 
 step "Upload logo" "Open the company and choose a logo while the upload fails; an error toast shows and no Delete button. Choose it again; the Delete button shows and the backend holds the logo before any Save."
 pw.sh run-code "async page => {

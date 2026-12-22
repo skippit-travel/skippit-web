@@ -14,7 +14,7 @@ import type * as Api from 'utils/shapes/api-types';
 export default function useCompanyForm(id?: string) {
   const router = useRouter();
   const { countries } = useCountries();
-  const { data: companyData } = useSWR<Api.CompanyDetailsResponse>(id ? paths.company(id) : null);
+  const { data: companyData, mutate: refreshCompany } = useSWR<Api.CompanyDetailsResponse>(id ? paths.company(id) : null);
   const company = companyData ? transformCompanyDetails(companyData) : CompanyInitialValues;
   const { onUpload: onUploadLogo, onDelete: onDeleteLogo } = useUploadCompanyLogo();
   const { notifyError } = useNotification();
@@ -27,7 +27,7 @@ export default function useCompanyForm(id?: string) {
       notifyError('settings.company.save.failed');
       return;
     }
-    await mutate(paths.companies);
+    await Promise.all([refreshCompany(), mutate(paths.companies)]);
     router.push(ROUTES.SETTINGS_COMPANIES);
   };
 

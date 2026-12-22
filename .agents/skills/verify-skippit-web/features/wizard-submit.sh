@@ -1,5 +1,5 @@
 # Submit a finished skipper listing for review from the last wizard step, uploading both sides of the identity card.
-# touches: src/components/business/profile/crew-listing-identity-card-modal.tsx src/hooks/listings/use-crew-listing.ts src/hooks/listings/use-listing.ts src/pages/listing/crew/[id]/[step].tsx
+# touches: src/components/business/profile/crew-listing-company-details.tsx src/components/business/profile/crew-listing-identity-card-modal.tsx src/hooks/listings/use-crew-listing.ts src/hooks/listings/use-listing.ts src/pages/listing/crew/[id]/[step].tsx src/utils/helpers/listing/crew-helpers.ts
 # covers: /listing/crew/[id]/[step]
 # expects: Submit for Review saves the listing at the last step and opens the identity card dialog (use-listing.ts: onSubmit, [step].tsx: onSubmit, use-crew-listing.ts: submit) -> Submit opens dialog
 # expects: Submit with no image shows both required messages and uploads nothing (use-crew-listing.ts: onUploadIdentityCard, crew-listing-identity-card-modal.tsx: CrewListingIdentityCardModal) -> Identity card required
@@ -13,15 +13,18 @@
 # expects: a listing the backend no longer accepts for editing opens no dialog on Submit and shows "Your listing could not be saved. Please try again." (use-crew-listing.ts: submit; use-listing.ts: onSubmit) -> Resubmit is refused
 # expects: a refused upload (406) keeps the dialog open, uploads nothing and marks the failing steps (use-crew-listing.ts: onUploadIdentityCard) -> Upload refused
 # expects: when saving returns validation errors Submit opens no dialog and marks the failing steps (use-crew-listing.ts: submit) -> Save refused
+# expects: a listing switched to another approved company is submitted for review with that company (crew-helpers.ts: getValidate, crew-listing-company-details.tsx: onCompanySelect) -> Submit with another approved company
 
 owner=verify-wizard-submit-owner@example.com
 refused=verify-wizard-submit-refused-owner@example.com
+switched=verify-wizard-submit-company-owner@example.com
 front=$(png.sh wizard-id-front d9d9d9)
 back=$(png.sh wizard-id-back a0a0a0)
 
 cleanup() {
   wizard-draft.sh delete verify-wizard-submit || true
   wizard-draft.sh delete verify-wizard-submit-refused || true
+  wizard-draft.sh delete verify-wizard-submit-company || true
 }
 
 step "Submit opens dialog" "A business owner with a complete draft opens the last step and chooses Submit for Review; the Upload Identity Card image dialog opens and the listing is saved at STEP_4."
@@ -151,3 +154,33 @@ VERIFY_SESSION=$VERIFY_FEATURE-refused pw.sh run-code "async page => {
   if (await page.getByRole('dialog').count()) throw new Error('a save with validation errors opened the identity card dialog');
   await page.getByRole('navigation', { name: 'Listing steps' }).getByRole('button', { name: /Profile.*This step has errors/ }).waitFor();
 }" > /dev/null
+
+step "Submit with another approved company" "Open the last step of a complete draft whose owner has two approved companies, choose one and then the other, and choose Submit for Review; the identity card dialog opens. Upload both sides; the listing is PENDING with the second company."
+switched_id=$(wizard-draft.sh create verify-wizard-submit-company | jq -er .listingId)
+create_approved_company() {
+  api.sh --as "$switched" POST /api/companies "$(jq -nc --arg n "$1" '{
+    registeredName: $n, brandName: $n, country: {id: 1}, city: "Athens", zip: "10431", address: "1 Harbour Street",
+    phone: {dialCode: "30", rawValue: "6912345678", value: "306912345678"}, email: "verify-wizard-submit-company@example.com",
+    vatCode: "EL", vatNumber: "123456789", directorName: "Ann Director"
+  }')" | jq -er 'select(.status == "ACTIVE") | .id'
+}
+first_company=$(create_approved_company "First Approved Ltd")
+second_company=$(create_approved_company "Second Approved Ltd")
+VERIFY_SESSION=$VERIFY_FEATURE-company signin.sh "$switched" /settings
+VERIFY_SESSION=$VERIFY_FEATURE-company pw.sh run-code "async page => {
+  await page.goto('$WEB/listing/crew/$switched_id/company');
+  const select = page.getByRole('combobox', { name: 'Company', exact: true });
+  for (const [company, name] of [['$first_company', 'First Approved Ltd'], ['$second_company', 'Second Approved Ltd']]) {
+    await select.selectOption(company);
+    await page.locator('dd').filter({ hasText: name }).first().waitFor();
+  }
+  await page.getByRole('button', { name: 'Submit for Review' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByRole('heading', { name: 'Upload Identity Card image' }).waitFor({ timeout: 10000 });
+  await page.screenshot({ path: '$EVIDENCE/submit-approved-company.png' });
+  await dialog.locator('input[type=file]').nth(0).setInputFiles('$front');
+  await dialog.locator('input[type=file]').nth(1).setInputFiles('$back');
+  await dialog.getByRole('button', { name: 'Submit', exact: true }).click();
+  await page.waitForURL('**/business/listings/skippers/$switched_id/availability');
+}" > /dev/null
+api.sh --as "$switched" GET /api/business/listings/skippers/$switched_id | tee "$EVIDENCE/submitted-approved-company.json" | jq -e --argjson c "$second_company" '.values.status == "PENDING" and .values.company.id == $c and .values.company.registeredName == "Second Approved Ltd"' > /dev/null
