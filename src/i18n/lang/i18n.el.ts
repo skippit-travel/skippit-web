@@ -27,6 +27,7 @@ const greek: Record<string, string> = {
   [BookingStatus.CANCELED]: 'Ακυρώθηκε',
   [PaymentStatus.PAYMENT_PENDING]: 'Εκκρεμεί πληρωμή',
   [PaymentStatus.PAYMENT_CONFIRMED]: 'Η πληρωμή επιβεβαιώθηκε',
+  [PaymentStatus.PAYMENT_FAILED]: 'Η πληρωμή απέτυχε',
   [Status.DRAFT]: 'Πρόχειρη',
   [Status.ACTIVE]: 'Ενεργή',
   [Status.HIDDEN]: 'Κρυφή',

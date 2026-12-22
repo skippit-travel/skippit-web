@@ -28,6 +28,7 @@ export default {
   [BookingStatus.CANCELED]: 'Cancelled',
   [PaymentStatus.PAYMENT_PENDING]: 'Pending payment',
   [PaymentStatus.PAYMENT_CONFIRMED]: 'Payment confirmed',
+  [PaymentStatus.PAYMENT_FAILED]: 'Payment failed',
   [Status.DRAFT]: 'Draft',
   [Status.ACTIVE]: 'Active',
   [Status.HIDDEN]: 'Hidden',

@@ -3,6 +3,8 @@ import useI18n from 'i18n/use-i18n';
 import { parseDateOnly } from 'utils/date';
 import type AdminBookingDef from 'utils/shapes/cms/admin-booking-def';
 import { isUnpaidInstant } from 'utils/helpers/booking-helpers';
+import BookingStatus from 'utils/vars/bookings/booking-status';
+import PaymentStatus from 'utils/vars/bookings/payment-status';
 import type * as Api from 'utils/shapes/api-types';
 import BookingBadges from 'components/bookings/booking-badges';
 import RefundStatus from 'components/bookings/refund-status';
@@ -26,6 +28,10 @@ const waitsForStaff = (booking: AdminBookingDef) => {
   if (booking.supplierProgress === 'CANCELLATION_REQUESTED') return allows(booking, 'ACKNOWLEDGE_CANCELLATION');
   return NEEDS_STAFF.includes(booking.supplierProgress);
 };
+
+const hasFailedPayment = (booking: AdminBookingDef) => booking.paymentStatus === PaymentStatus.PAYMENT_FAILED;
+
+const isOpen = (booking: AdminBookingDef) => booking.bookStatus === BookingStatus.APPROVAL_PENDING || booking.bookStatus === BookingStatus.APPROVED;
 
 const SupplierProgress = ({ booking }: { booking: AdminBookingDef }) => {
   const { t, formatDate } = useI18n();
@@ -52,7 +58,8 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
   const payment = (booking: AdminBookingDef) => t(booking.cardAuthorized ? 'admin.bookings.payment.authorized' : booking.paymentStatus);
   const isOver = (booking: AdminBookingDef) => parseDateOnly(booking.to) < new Date();
   const needsStaff = (booking: AdminBookingDef) => waitsForStaff(booking) && (allows(booking, 'ACKNOWLEDGE_CANCELLATION') || !isOver(booking));
-  const rows = pendingOnly ? bookings.filter(booking => allows(booking, 'APPROVE') || needsStaff(booking)) : bookings;
+  const isOpenAndUnpaid = (booking: AdminBookingDef) => hasFailedPayment(booking) && isOpen(booking) && !isOver(booking);
+  const rows = pendingOnly ? bookings.filter(booking => allows(booking, 'APPROVE') || needsStaff(booking) || isOpenAndUnpaid(booking)) : bookings;
 
   const column = createColumns<AdminBookingDef>();
   const columns = column.columns([
@@ -108,7 +115,7 @@ const BookingsTable = ({ bookings, onApprove, onReject, onCheckSupplier, onAckno
       cell: ({ row: { original } }) => (
         <span className="flex flex-col items-start gap-1 whitespace-nowrap">
           <BookingBadges bookStatus={original.bookStatus} requireApproval={original.requireApproval} />
-          <span className="text-sm text-muted">{payment(original)}</span>
+          <span className={`text-sm ${hasFailedPayment(original) ? 'font-semibold text-danger' : 'text-muted'}`}>{payment(original)}</span>
           <RefundStatus refundAmount={original.refundAmount} refundedAt={original.refundedAt} />
           <SupplierProgress booking={original} />
         </span>
