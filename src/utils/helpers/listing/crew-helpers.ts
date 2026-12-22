@@ -145,6 +145,7 @@ export function getValidate(step: CrewStep | undefined) {
   }
   if (CrewStep.STEP_4 === step) {
     return (values: CrewFormValues) => {
+      if (values.company.status === Status.ACTIVE) return {};
       const errors: { company: Errors } = { company: {} };
       if (!values.company.registeredName) errors['company']['registeredName'] = 'listing.crew.STEP_4.company.registeredName.null';
       if (!values.company.brandName) errors['company']['brandName'] = 'listing.crew.STEP_4.company.brandName.null';

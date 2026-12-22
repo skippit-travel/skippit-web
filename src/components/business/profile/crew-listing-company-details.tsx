@@ -41,7 +41,7 @@ const CrewListingCompanyDetails = ({ companies, countries, onUploadLogo, onDelet
     const selected = companies.find(company => company.id === value);
     if (!selected) return;
     setIsNew(false);
-    setFieldValue('company', selected.status === Status.ACTIVE ? { id: value } : { ...CompanyInitialValues, ...selected });
+    setFieldValue('company', selected.status === Status.ACTIVE ? { id: value, status: selected.status } : { ...CompanyInitialValues, ...selected });
   };
 
   if (!values.id) return null;
