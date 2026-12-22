@@ -15,8 +15,7 @@ const AdminListingsSkipperPage = () => {
   const { data: skipper, mutate } = useSWR<ListingSkipperDef>(typeof params?.id === 'string' ? paths.adminListingsSkipper(params.id) : null);
 
   const changeStatus = async (id: number, status: string) => {
-    await api.put(paths.adminListingsSkipperStatus(id), null, { params: { status } });
-    await mutate();
+    await api.put(paths.adminListingsSkipperStatus(id), null, { params: { status } }).finally(() => mutate());
   };
 
   const reject = async (id: number, reason: string) => {

@@ -1,8 +1,11 @@
 import { placeLabel } from 'utils/helpers/location-helpers';
 import { ReactNode, useState } from 'react';
+import { isAxiosError } from 'actions/api';
 import useI18n from 'i18n/use-i18n';
 import useCountries from 'hooks/settings/use-countries';
 import Status from 'utils/vars/commons/status';
+import { HttpResponseCode } from 'utils/vars/commons/http';
+import { useNotification } from 'components/general/notification';
 import FactList from 'components/general/fact-list';
 import { ListingSkipperDef } from 'utils/shapes/product/skipper-def';
 import PhotoStrip from 'components/cms/listings/photo-strip';
@@ -14,7 +17,7 @@ import 'react-image-lightbox/style.css';
 
 type Props = {
   skipper: ListingSkipperDef;
-  changeStatus: (id: number, status: string) => void;
+  changeStatus: (id: number, status: string) => Promise<void>;
   reject: (id: number, reason: string) => Promise<void>;
 };
 
@@ -27,12 +30,22 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 const AdminSkipperListing = ({ skipper, changeStatus, reject }: Props) => {
   const { t } = useI18n();
+  const { notifyError } = useNotification();
   const { countryName } = useCountries();
   const [isRejecting, setIsRejecting] = useState(false);
   const { company } = skipper;
 
+  const saveApproval = async () => {
+    try {
+      await changeStatus(skipper.id, Status.ACTIVE);
+    } catch (error) {
+      const isConflict = isAxiosError(error) && error.response?.status === HttpResponseCode.CONFLICT;
+      notifyError(`AdminSkipperListing.approve.${isConflict ? 'conflict' : 'failed'}`);
+    }
+  };
+
   const approve = () => showConfirmationModal({ message: t('AdminSkipperListing.confirm.message') })
-    .then(() => changeStatus(skipper.id, Status.ACTIVE), () => {});
+    .then(saveApproval, () => {});
 
   return (
     <div className="flex flex-col">
