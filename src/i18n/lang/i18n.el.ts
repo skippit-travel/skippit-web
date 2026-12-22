@@ -1143,6 +1143,7 @@ const greek: Record<string, string> = {
   'BusinessProfileCheckAvailability.departure': 'Αναχώρηση',
   'BusinessProfileCheckAvailability.departure.placeholder': 'Επιλέξτε μαρίνα αναχώρησης',
   'BusinessProfileCheckAvailability.guests': 'Άτομα',
+  'BusinessProfileCheckAvailability.guests.max': 'Έως %{smart_count} άτομο |||| Έως %{smart_count} άτομα',
   'BusinessProfileCheckAvailability.not-available': 'Μη διαθέσιμο',
   'BusinessProfileCheckAvailability.book': 'Κράτηση',
   'BusinessProfileCheckAvailability.request': 'Αίτημα κράτησης',

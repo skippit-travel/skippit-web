@@ -4,13 +4,13 @@ import { ChevronRight } from 'lucide-react';
 import { useRouter } from 'next/router';
 import Product from 'utils/vars/product';
 import { equalDateNoTime, formatDateOnly, parseDateOnly } from 'utils/date';
-import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import { exceedsCapacity, getBookEnabled } from 'utils/helpers/booking-helpers';
 import Modal from 'components/layout/modal/modal';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
 import ProductAvailabilityForm from 'components/public/product/product-availability-form';
 
 const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAvailabilityForm>) => {
-  const { type, from, to, departure, guests, availableDates, offer, meInfo, instant, onBook } = props;
+  const { type, from, to, departure, guests, maxGuests, availableDates, offer, meInfo, instant, onBook } = props;
   const { t, formatCurrency, formatDate } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
@@ -69,7 +69,11 @@ const ProductAvailabilityWidgetMobile = (props: ComponentProps<typeof ProductAva
                 </span>
               )}
               {offer === null && (
-                <span className="text-[15px] font-semibold text-danger">{t('BusinessProfileCheckAvailabilityMobile.not-available')}</span>
+                <span className="text-[15px] font-semibold text-danger">
+                  {exceedsCapacity(guests, maxGuests)
+                    ? t('BusinessProfileCheckAvailability.guests.max', { smart_count: maxGuests })
+                    : t('BusinessProfileCheckAvailabilityMobile.not-available')}
+                </span>
               )}
               {offer && <span className="block font-display text-lg font-bold text-ink">{formatCurrency(offer.total)}</span>}
               {offer !== null && from && to && (

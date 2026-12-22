@@ -5,7 +5,7 @@ import Product from 'utils/vars/product';
 import { OfferDef } from 'utils/shapes/offer-shape';
 import { MeInfoDef } from 'utils/shapes/me-info-shape';
 import { useState, ChangeEvent, useRef } from 'react';
-import { getBookEnabled } from 'utils/helpers/booking-helpers';
+import { exceedsCapacity, getBookEnabled } from 'utils/helpers/booking-helpers';
 import { equalDateNoTime, formatDateOnly, parseDateOnly } from 'utils/date';
 import DateRangePicker, { DateRange } from 'components/general/inputs/date-range-picker';
 import OfferBreakdown from 'components/public/book/offer-breakdown';
@@ -16,6 +16,7 @@ type Props = {
   to?: string;
   departure?: string;
   guests: number | '';
+  maxGuests?: number;
   availableDates: Date[];
   departures?: { label: string; value: string; hint?: string }[];
   offer?: OfferDef | null;
@@ -34,6 +35,7 @@ const ProductAvailabilityForm = ({
   to,
   departure,
   guests,
+  maxGuests,
   availableDates,
   departures,
   offer,
@@ -44,6 +46,7 @@ const ProductAvailabilityForm = ({
   const { t, formatCurrency } = useI18n();
   const router = useRouter();
   const isBookEnabled = getBookEnabled(!!offer, meInfo?.isOwner);
+  const tooManyGuests = exceedsCapacity(guests, maxGuests);
   const guestsRef = useRef<HTMLInputElement>(null);
   const departureRef = useRef<HTMLSelectElement>(null);
   const [datesOpen, setDatesOpen] = useState(false);
@@ -145,6 +148,8 @@ const ProductAvailabilityForm = ({
             type="number"
             name="guests"
             min={1}
+            max={maxGuests}
+            aria-invalid={tooManyGuests}
             value={guests}
             onChange={onGuestsChange}
             placeholder={t('BusinessProfileCheckAvailability.guests.placeholder')}
@@ -152,7 +157,13 @@ const ProductAvailabilityForm = ({
           />
         </label>
       </div>
-      {offer === null && <p className="m-0 mt-4 font-semibold text-danger">{t('BusinessProfileCheckAvailability.not-available')}</p>}
+      {(tooManyGuests || offer === null) && (
+        <p className="m-0 mt-4 font-semibold text-danger">
+          {tooManyGuests
+            ? t('BusinessProfileCheckAvailability.guests.max', { smart_count: maxGuests })
+            : t('BusinessProfileCheckAvailability.not-available')}
+        </p>
+      )}
       {offer && from && to && (
         <div className="mt-5">
           <OfferBreakdown from={from} to={to} offer={offer} />
