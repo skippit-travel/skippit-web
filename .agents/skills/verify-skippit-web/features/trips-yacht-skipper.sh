@@ -17,7 +17,7 @@
 # expects: each trip page names the other booking with its status, links it and says that the two end together (companion-booking.tsx: CompanionBooking; booking-details-content.tsx: BookingDetailsContent) -> View the trip
 # expects: the skipper sees the yacht of the trip without a link (companion-booking.tsx: CompanionBooking) -> The skipper's view
 # expects: the admin's list names the other booking of a trip with its status, Reject that the other booking is canceled too, and Approve whether the customer is charged now or once both are approved (bookings-table.tsx: BookingsTable; use-admin-bookings.ts: useAdminBookings) -> The admin accepts
-# expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking) -> Cancel the trip
+# expects: Cancel booking asks to cancel the whole trip, and both sides are canceled (use-cancel-booking.ts: useCancelBooking; booking-details-page.tsx: useCancelBooking) -> Cancel the trip
 # expects: a side that waits for the other one offers no Pay now (booking-details-page.tsx: BookingDetailsPage; booking-helpers.ts: allows) -> Cancel the trip
 # expects: when the card of a trip both accepted cannot be charged, either side's page says until when to pay before the whole trip is canceled, shows the total of the one payment and offers Pay now; the skipper and the admin's list see that the customer still has to pay (booking-details-page.tsx: BookingDetailsPage, paymentDueText; bookings-table.tsx: BookingsTable) -> Card refused
 # expects: paying again from the skipper's side pays for both, says the card is charged now, and neither side offers Pay now afterwards (bank.tsx: BankForm; success.tsx: PaymentSuccessPage) -> Card refused
