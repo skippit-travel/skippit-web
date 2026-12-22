@@ -75,7 +75,7 @@ const TermsEnglish = () => (
       <li>If any provision of these terms and conditions is found to be invalid or unenforceable, the remaining provisions shall remain in full force and effect.</li>
     </ul>
 
-    <p>By renting a skipper and boat from [Your Company Name], you acknowledge that you have read, understood, and agreed to these terms and conditions. Failure to comply with these terms may result in the cancellation of your rental without a refund. If you have any questions or concerns, please contact us before making a reservation.</p>
+    <p>By renting a skipper and boat from Skippit, you acknowledge that you have read, understood, and agreed to these terms and conditions. Failure to comply with these terms may result in the cancellation of your rental. If you have any questions or concerns, please contact us before making a reservation.</p>
   </>
 );
 

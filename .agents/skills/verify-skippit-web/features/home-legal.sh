@@ -6,6 +6,7 @@
 # expects: the footer's Terms & conditions link opens the terms page (footer.tsx: Footer) -> Open terms
 # expects: the terms page shows its title and its ten numbered sections (terms.tsx: TermsAndConditionsPage) -> Open terms
 # expects: the terms describe the full payment held until acceptance, the refund dates of each booking and automatic refunds, with no deposit or [X] placeholder (terms.tsx: TermsEnglish) -> Open terms
+# expects: the closing paragraph names Skippit and does not deny the refund section 5 promises when Skippit cancels (terms.tsx: TermsEnglish) -> Open terms
 # expects: the footer's Cookie policy link opens the cookie policy page (footer.tsx: Footer) -> Open cookie policy
 # expects: the cookie policy page shows its title and its two paragraphs (cookies.tsx: CookiesPage) -> Open cookie policy
 
@@ -42,6 +43,8 @@ pw.sh run-code "async page => {
     for (const phrase of phrases) if (!text.includes(phrase)) throw new Error(heading + ' does not say: ' + phrase);
     if (/\[X\]|discretion|deposit is required/.test(text)) throw new Error(heading + ' still has the old text');
   }
+  const closing = await page.getByText('By renting a skipper and boat from Skippit, you acknowledge').innerText();
+  if (closing.includes('without a refund')) throw new Error('the closing paragraph contradicts the full refund when Skippit cancels');
   const title = await page.title();
   if (title !== 'Terms & Conditions | Skippit') throw new Error('document title is ' + title);
 }" > /dev/null

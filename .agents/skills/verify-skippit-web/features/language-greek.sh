@@ -108,7 +108,8 @@ has terms '<h2>1. Κράτηση και πληρωμή:</h2>'
 has terms 'κάνετε μία πληρωμή για όλο το ταξίδι'
 has terms 'Έως και την πρώτη ημερομηνία, σας επιστρέφεται ολόκληρο το ποσό.'
 has terms 'Ξεκινούν αυτόματα'
-test "$(grep -cF '[X]' "$EVIDENCE/terms.html")" = 0
+has terms 'Ενοικιάζοντας σκάφος και σκίπερ από το Skippit, δηλώνετε'
+test "$(grep -cE '\[X\]|Your Company Name|χωρίς επιστροφή χρημάτων' "$EVIDENCE/terms.html")" = 0
 test "$(page privacy /el/legal/privacy)" = 200
 has privacy '>Πολιτική απορρήτου | Skippit</title>'
 has privacy '<h2>1. Συλλογή και χρήση δεδομένων</h2>'
