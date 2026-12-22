@@ -42,7 +42,7 @@ const TermsEnglish = () => (
       <li>If you cancel before your card is charged, you pay nothing.</li>
       <li>If you cancel after your card is charged, your refund depends on the day you cancel. Each booking has its own two refund dates and its own partial refund percentage. We show them before you book and in your booking’s details. The dates follow the time in Greece.</li>
       <li>Up to and including the first date, you get a full refund. After that, up to and including the second date, you get the partial refund percentage. After the second date, you get no refund.</li>
-      <li>If you booked a yacht and a skipper together, cancelling before both have accepted ends the whole trip. Once both have accepted, you cancel each of them separately: the other stays booked, and your refund is worked out only on the price of the one you cancel.</li>
+      <li>If you booked a yacht and a skipper together, cancelling before your card is charged ends the whole trip. Once your card is charged, you cancel each of them separately: the other stays booked, and your refund is worked out only on the price of the one you cancel.</li>
       <li>If the charter company, the skipper or Skippit has to cancel your booking, you get back everything you paid through Skippit for that booking, whatever the date. If the charter company cannot confirm the yacht, we cancel the whole trip, including a skipper booked with it, and you get back everything you paid through Skippit.</li>
     </ul>
 
