@@ -19,6 +19,10 @@
 # expects: a rejection the backend fails shows an error and keeps the dialog open with the reason (reject-listing-modal.tsx: save) -> Reject fails
 # expects: rejecting a listing that is no longer pending says so, closes the dialog and shows the new status (reject-listing-modal.tsx: save; skippers/[id].tsx: reject) -> Reject too late
 # expects: rejecting sends the reason, sets the status REJECTED and the page shows both without Reject and Approve (reject-listing-modal.tsx: save; skippers/[id].tsx: reject) -> Reject
+# expects: an approval the backend fails shows an error and keeps the listing pending (admin-skipper-listing.tsx: saveApproval) -> Approve fails
+# expects: approving a listing that another admin already rejected says so and shows the new status with its reason (admin-skipper-listing.tsx: saveApproval; skippers/[id].tsx: changeStatus) -> Approve too late
+# expects: Set ACTIVE on a row that is not pending says the listing is not waiting for review and keeps its status (skippers/index.tsx: onStatus) -> Set active refused
+# expects: a status change the backend fails shows an error and keeps the row's status (skippers/index.tsx: onStatus) -> Set active refused
 # expects: confirming Approve sets the status ACTIVE and the page shows it without Reject and Approve (admin-skipper-listing.tsx: approve; skippers/[id].tsx: changeStatus) -> Approve
 # expects: the profile photo opens in a lightbox that closes (photo-strip.tsx: PhotoStrip) -> Open photos
 # expects: a gallery photo opens in a lightbox that closes (photo-strip.tsx: PhotoStrip) -> Open photos
@@ -195,6 +199,58 @@ pw.sh run-code "async page => {
   await page.getByRole('main').getByText('ACTIVE', { exact: true }).waitFor();
 }" > /dev/null
 status_is ACTIVE
+
+step "Approve fails" "On the pending listing choose Approve and Confirm while the backend answers 500; an error shows and the page keeps PENDING and Approve."
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=PENDING" > /dev/null
+pw.sh run-code "async page => {
+  await page.reload();
+  await page.route('**/api/admin/listings/skippers/$id/status?*', route => route.request().method() === 'PUT' ? route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }) : route.continue());
+  try {
+    await page.getByRole('button', { name: 'Approve' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click();
+    await page.getByRole('alert').filter({ hasText: 'The listing could not be approved. Please try again.' }).waitFor();
+  } finally {
+    await page.unroute('**/api/admin/listings/skippers/$id/status?*');
+  }
+  await page.getByRole('main').getByText('PENDING', { exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Approve' }).waitFor();
+}" > /dev/null
+status_is PENDING
+
+step "Approve too late" "Another admin rejects the listing while the page still shows it pending; choose Approve and Confirm; a message says it is not waiting for review, and the page shows REJECTED and the other admin's reason."
+api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/reject" '{"reason":"Rejected by a colleague."}' > /dev/null
+pw.sh run-code "async page => {
+  await page.getByRole('button', { name: 'Approve' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Confirm', exact: true }).click();
+  await page.getByRole('alert').filter({ hasText: 'it is not waiting for review' }).waitFor();
+  await page.getByRole('main').getByText('REJECTED', { exact: true }).waitFor();
+  await page.getByText('Rejected by a colleague.', { exact: true }).waitFor();
+  if (await page.getByRole('button', { name: 'Approve' }).count()) throw new Error('Approve shows for a rejected listing');
+  await page.screenshot({ path: '$EVIDENCE/approve-too-late.png' });
+}" > /dev/null
+status_is REJECTED
+
+step "Set active refused" "In the table choose Set ACTIVE on the rejected row; a message says it is not waiting for review. Choose Set DRAFT while the backend answers 500; an error shows. The row keeps REJECTED."
+pw.sh run-code "async page => {
+  await page.goto('$list_url');
+  await page.getByRole('banner').getByRole('button', { name: 'Open account menu' }).waitFor();
+  await page.getByRole('searchbox').fill('$owner');
+  const row = page.getByRole('row').filter({ has: page.getByRole('cell', { name: '$owner', exact: true }) });
+  await row.getByRole('button', { name: 'Set ACTIVE' }).click();
+  await page.getByRole('alert').filter({ hasText: 'it is not waiting for review' }).waitFor();
+  await page.screenshot({ path: '$EVIDENCE/set-active-refused.png' });
+  await page.route('**/api/admin/listings/skippers/$id/status?*', route => route.request().method() === 'PUT' ? route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '$WEB', 'access-control-allow-credentials': 'true' }, body: '' }) : route.continue());
+  try {
+    await row.getByRole('button', { name: 'Set DRAFT' }).click();
+    await page.getByRole('alert').filter({ hasText: 'The status could not be changed. Please try again.' }).waitFor();
+  } finally {
+    await page.unroute('**/api/admin/listings/skippers/$id/status?*');
+  }
+  await row.getByRole('cell', { name: 'REJECTED', exact: true }).waitFor();
+  await page.goto('$list_url/$id');
+  await page.getByRole('main').getByText('REJECTED', { exact: true }).waitFor();
+}" > /dev/null
+status_is REJECTED
 
 step "Reject" "On the pending listing choose Reject, write a reason of two lines and send it; the page shows the status REJECTED and the reason without Reject and Approve, and the backend holds both."
 api.sh --as "$admin" PUT "/api/admin/listings/skippers/$id/status?status=PENDING" > /dev/null
