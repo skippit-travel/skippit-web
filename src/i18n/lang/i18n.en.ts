@@ -1141,6 +1141,7 @@ export default {
   'BusinessProfileCheckAvailability.departure': 'Departure',
   'BusinessProfileCheckAvailability.departure.placeholder': 'Choose a departure marina',
   'BusinessProfileCheckAvailability.guests': 'Guests',
+  'BusinessProfileCheckAvailability.guests.max': 'Up to %{smart_count} guest |||| Up to %{smart_count} guests',
   'BusinessProfileCheckAvailability.not-available': 'Not available',
   'BusinessProfileCheckAvailability.book': 'Book',
   'BusinessProfileCheckAvailability.request': 'Request to book',

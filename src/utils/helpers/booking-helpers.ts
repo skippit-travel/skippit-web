@@ -34,6 +34,10 @@ export function getBookEnabled(hasOffer: boolean, isOwner?: boolean) {
   return hasOffer;
 }
 
+export function exceedsCapacity(guests: number | '', maxGuests?: number) {
+  return !!maxGuests && Number(guests) > maxGuests;
+}
+
 export function formatStayDay(formatDate: FormatDate, date: string, time?: string) {
   const day = parseDateOnly(date);
   if (!time) return formatDate(day, 'EEE, d MMM yyyy');

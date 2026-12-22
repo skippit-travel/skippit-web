@@ -1,5 +1,5 @@
 # Open a yacht's public page, browse its photos and details, and from it start a booking request.
-# touches: src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/components/public/product/yacht/yacht-specifications.tsx src/components/public/product/yacht/yacht-departure.tsx src/pages/yachts/[id].tsx src/components/public/product/product-availability-form.tsx
+# touches: src/components/public/product/product-availability-widget-mobile.tsx src/utils/helpers/booking-helpers.ts src/components/general/photo/gallery.tsx src/components/public/product/yacht/yacht.tsx src/components/public/product/yacht/yacht-specifications.tsx src/components/public/product/yacht/yacht-departure.tsx src/pages/yachts/[id].tsx src/components/public/product/product-availability-form.tsx
 # covers: /yachts/[id]
 # expects: an unknown yacht id shows the Not Found image and no yacht (yachts/[id].tsx: BoatPage) -> Open unknown yacht
 # expects: the page shows the yacht's name and its departure point with the places above it (yacht.tsx: Yacht) -> Open yacht page
@@ -26,6 +26,9 @@
 # expects: the date picker offers only the arrival days of the chosen departure (yachts/[id].tsx: BoatPage) -> Two departures
 # expects: dates with a trip from another departure show Not available, and dates in the chosen departure's season show its price (yachts/[id].tsx: BoatPage) -> Two departures
 # expects: dates without a departure in the address show the departure of the matching trip (yachts/[id].tsx: BoatPage) -> Two departures
+# expects: the Guests field takes at most the yacht's capacity; more guests show Up to 8 guests and leave Request to book disabled, with or without dates, also on the phone bar (product-availability-form.tsx: ProductAvailabilityForm; product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile; booking-helpers.ts: exceedsCapacity) -> Too many guests
+# expects: a yacht without a guest limit takes any number in the Guests field (product-availability-form.tsx: ProductAvailabilityForm) -> Too many guests
+# expects: a yacht handed over on Saturdays only offers Saturdays as arrivals and, after one is chosen, Saturdays as returns (yachts/[id].tsx: BoatPage) -> Saturday yacht
 # expects: the booking page summarises the yacht with a link back to it (product-summary.tsx: ProductSummary) -> Request to book a yacht
 # shares: platform-settings: the platform high season dates, set when missing
 
@@ -212,3 +215,46 @@ pw.sh run-code "async page => {
 pw.sh run-code "async page => { await page.goto('$WEB/yachts/$drift?departure=$alimos'); await page.getByText(/^Alimos Marina, /).waitFor(); }" > /dev/null
 pick-dates.sh check '^Check-in' 2027-07-01 2027-06-30
 pw.sh screenshot --filename="$EVIDENCE/yacht-two-departures.png" > /dev/null
+
+step "Too many guests" "Type 9 guests on the six-photo yacht, which takes 8; Up to 8 guests shows and Request to book stays disabled, without dates and with dates. Changing to 8 shows the price and enables it. The phone bar says the same, and the bare yacht, without a guest limit, takes 40."
+pw.sh run-code "async page => {
+  await page.goto('$WEB/yachts/$full_id');
+  const widget = page.getByRole('complementary');
+  const guests = widget.getByRole('spinbutton', { name: 'Guests' });
+  const book = widget.getByRole('button', { name: 'Request to book' });
+  const limit = widget.getByText('Up to 8 guests', { exact: true });
+  if (await guests.getAttribute('max') !== '8') throw new Error('the Guests field allows up to ' + await guests.getAttribute('max'));
+  await guests.fill('9');
+  await limit.waitFor();
+  if (!await book.isDisabled()) throw new Error('nine guests can request without dates');
+  await page.goto('$WEB/yachts/$full_id?from=2027-06-10&to=2027-06-13&guests=9');
+  await limit.waitFor();
+  if (await widget.getByText('Not available', { exact: true }).count()) throw new Error('nine guests show Not available');
+  if (!await book.isDisabled()) throw new Error('nine guests can request');
+}" > /dev/null
+pw.sh run-code "async page => { await page.getByRole('complementary').getByRole('button', { name: 'Request to book' }).scrollIntoViewIfNeeded(); }" > /dev/null
+pw.sh screenshot --filename="$EVIDENCE/yacht-too-many-guests.png" > /dev/null
+pw.sh run-code "async page => {
+  const widget = page.getByRole('complementary');
+  await widget.getByRole('spinbutton', { name: 'Guests' }).fill('8');
+  await widget.getByText('Price for your dates').waitFor();
+  await widget.getByText('Up to 8 guests', { exact: true }).waitFor({ state: 'detached' });
+  if (!await widget.getByRole('button', { name: 'Request to book' }).isEnabled()) throw new Error('eight guests cannot request');
+  await page.goto('$WEB/yachts/$bare_id?guests=40');
+  const guests = widget.getByRole('spinbutton', { name: 'Guests' });
+  await guests.waitFor();
+  if (await guests.getAttribute('max') !== null || await widget.getByText(/^Up to/).count()) throw new Error('a yacht without a limit shows one');
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh run-code "async page => {
+  await page.unrouteAll();
+  await page.goto('$WEB/yachts/$full_id?from=2027-06-10&to=2027-06-13&guests=9');
+  await page.getByRole('button', { name: /^Up to 8 guests/ }).waitFor();
+}" > /dev/null
+VERIFY_SESSION=$VERIFY_FEATURE-phone pw.sh screenshot --filename="$EVIDENCE/yacht-phone-too-many-guests.png" > /dev/null
+
+step "Saturday yacht" "Stub Gale is handed over on Saturdays: its picker offers Saturday 5 June and not Sunday 6 June as arrival and, after 5 June, Saturday 12 June and not Friday 11 June as return."
+gale=$(yacht.sh id 'Stub Gale')
+pw.sh run-code "async page => { await page.goto('$WEB/yachts/$gale'); await page.getByRole('heading', { level: 1, name: 'Stub Gale' }).waitFor(); }" > /dev/null
+pick-dates.sh check '^Check-in' 2027-06-06 2027-06-05
+pw.sh run-code "async page => { await page.goto('$WEB/yachts/$gale?from=2027-06-05'); await page.getByRole('heading', { level: 1, name: 'Stub Gale' }).waitFor(); }" > /dev/null
+pick-dates.sh check '^Check-in' 2027-06-11 2027-06-12

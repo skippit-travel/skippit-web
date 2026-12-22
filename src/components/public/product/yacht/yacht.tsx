@@ -124,6 +124,7 @@ const Yacht = ({ data, point, points, from, to, guests, availableDates, offer, o
           from={from}
           to={to}
           guests={guests}
+          maxGuests={data.maxPersons}
           departure={point.ref}
           departures={points.map(item => ({ label: item.name, value: item.ref, hint: placeHint(item) }))}
           availableDates={availableDates}
