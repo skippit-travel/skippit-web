@@ -8,7 +8,7 @@
 # expects: the stars are radio buttons the keyboard can move between (rating-field.tsx: RatingField) -> Refuse empty review
 # expects: the text takes at most 1000 characters (review-form.tsx: ReviewForm) -> Refuse empty review
 # expects: when the backend refuses, a message says so and the trip no longer offers the form (use-create-review.ts: useCreateReview) -> Refused
-# expects: a posted review is stored with its rating and text, and replaces the form on the trip page (use-create-review.ts: useCreateReview; review-form.tsx: ReviewForm) -> Post review
+# expects: a posted review is stored with its rating and text, and replaces the form on the trip page (use-create-review.ts: useCreateReview; review-form.tsx: ReviewForm, useCreateReview) -> Post review
 # expects: a review shows its stars, its text, the reviewer's first name and last initial, and the month (review.tsx: Review; star-rating.tsx: StarRating) -> Post review
 # expects: the skipper sees the review on their view of the booking (booking-details-content.tsx: BookingDetailsContent) -> Skipper's view
 # expects: the skipper's profile shows signed-out visitors every review, newest first, with the average rating (skipper-reviews.tsx: SkipperReviews) -> Public profile

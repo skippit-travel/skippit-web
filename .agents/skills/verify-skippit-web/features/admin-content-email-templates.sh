@@ -8,7 +8,7 @@
 # expects: the event link of a row opens the template form with its event, status, language tabs, subject, body and a Go to test link (email-templates.tsx: EmailTemplates; [id].tsx: EmailTemplateFormPage; email-template-form.tsx: EmailTemplateForm; use-email-template-form.ts: useEmailTemplateForm) -> Open template
 # expects: Back links to the template list (email-template-form.tsx: EmailTemplateForm) -> Open template
 # expects: Delete asks for confirmation, then removes the template from the backend and its row from the list (index.tsx: onDelete, EmailTemplatesPage; email-templates.tsx: EmailTemplates) -> Delete template
-# expects: Save on an existing template updates it and returns to the list with the new subject (use-email-template-form.ts: onSubmit; [id].tsx: EmailTemplateFormPage) -> Edit template
+# expects: Save on an existing template updates it and returns to the list with the new subject (use-email-template-form.ts: onSubmit; [id].tsx: EmailTemplateFormPage, onSubmit) -> Edit template
 # expects: deleting a language (the admin email template language delete button) of an existing template and saving removes its translation (email-template-form.tsx: deleteLanguage; use-email-template-form.ts: onSubmit) -> Remove language
 # expects: the New template menu lists only events without a template, each linking to the create form of that event (email-templates.tsx: EmailTemplates) -> New Template after delete
 

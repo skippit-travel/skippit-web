@@ -1,12 +1,12 @@
 # Curate the market's countries and its places in the admin: open a country for business, build a region, destination and departure point, and see what a change would hide before it is made.
 # touches: src/components/cms/table/translation-fields.tsx src/components/cms/table/crud-table.tsx src/pages/admin/countries.tsx src/pages/admin/places.tsx src/hooks/cms/use-impact-text.ts src/components/general/fields/lines-field.tsx
 # covers: /admin/countries, /admin/places
-# expects: the countries table lists each country with its ID, status, ISO, English name, market, what uses it and its company addresses (countries.tsx: AdminCountriesPage) -> Open countries
+# expects: the countries table lists each country with its ID, status, ISO, English name, market, what uses it and its company addresses (countries.tsx: AdminCountriesPage, useImpactText) -> Open countries
 # expects: the record dialog has a name field for each of the 13 languages, English first (translation-fields.tsx: TranslationFields) -> Add and cancel country
 # expects: Cancel in the dialog closes it and stores nothing (countries.tsx: AdminCountriesPage) -> Add and cancel country
 # expects: Save stores the country's status, ISO, code, closed market and all 13 name translations (countries.tsx: AdminCountriesPage; translation-fields.tsx: TranslationFields) -> Add country
 # expects: Edit opens the country's stored values, and Save stores an opened market, a new status and a changed name translation without a warning (countries.tsx: AdminCountriesPage) -> Open the market
-# expects: the places table lists each place with its ID, status, kind, name, the places above it, whether it is open and what uses it (places.tsx: AdminPlacesPage; use-impact-text.ts: useImpactText) -> Open places
+# expects: the places table lists each place with its ID, status, kind, name, the places above it, whether it is open and what uses it (places.tsx: AdminPlacesPage, useImpactText; use-impact-text.ts: useImpactText) -> Open places
 # expects: a region goes under a country, a destination under a region and a departure point under a destination, chosen from the Parent select (places.tsx: AdminPlacesPage) -> Build places
 # expects: Save stores a departure point's other names one per line and its coordinates, and the public place search finds it by another name (places.tsx: AdminPlacesPage; lines-field.tsx: LinesField) -> Build places
 # expects: a place saved with no parent is refused with the save error notification and the dialog stays open (places.tsx: AdminPlacesPage; crud-table.tsx: onSubmit) -> Place without parent

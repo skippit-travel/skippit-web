@@ -10,7 +10,7 @@
 # expects: Delete language (the admin email template language delete button) removes the selected tab and selects a remaining one (email-template-form.tsx: deleteLanguage) -> Add and delete languages
 # expects: saving without an English translation is refused and shows "An English translation is required" (email-template-form.tsx: validate) -> English is mandatory
 # expects: Delete language (the admin email template language delete button) on the only language empties it and keeps its tab (email-template-form.tsx: deleteLanguage) -> Delete the last language
-# expects: Save stores status, subject and body of every language and returns to the list (create.tsx: EmailTemplateFormPage; use-email-template-form.ts: onSubmit) -> Create template
+# expects: Save stores status, subject and body of every language and returns to the list (create.tsx: EmailTemplateFormPage, onSubmit; use-email-template-form.ts: onSubmit) -> Create template
 # expects: the create form of an event shows that event and saves the template for it (email-template-form.tsx: EmailTemplateForm; use-email-template-form.ts: useEmailTemplateForm) -> Create template
 
 admin=verify-admin-content-email-templates@example.com

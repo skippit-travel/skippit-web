@@ -5,7 +5,7 @@
 # expects: the page lists each open review with the supplier's name and kind, its source, the reason and detail, the affected yachts, its candidate matches with Link, the Create form and Exclude from sale (place-reviews.tsx: AdminPlaceReviewsPage, Review) -> Open reviews
 # expects: the dashboard's open place reviews fact and the aside link open the page, titled Place reviews (the admin nav placeReviews button) (connection-health.tsx: ConnectionHealth; aside-cms.tsx: AsideCms; place-reviews.tsx: AdminPlaceReviewsPage) -> Open reviews
 # expects: Create stays disabled until a parent is chosen and while the name is blank, and the name starts as the supplier's name (place-reviews.tsx: Review) -> Open reviews, Create the place
-# expects: Exclude from sale closes the review and keeps its yachts off sale (place-reviews.tsx: Review; use-place-reviews.ts: decide) -> Exclude from sale
+# expects: Exclude from sale closes the review and keeps its yachts off sale (place-reviews.tsx: Review, decide; use-place-reviews.ts: decide) -> Exclude from sale
 # expects: a decision the backend refuses shows the server's message as an error toast and keeps the review open (use-place-reviews.ts: decide) -> Refused decision
 # expects: creating a place applies the stored copy without a new download, closes the review and puts the affected yacht on sale (place-reviews.tsx: Review; use-place-reviews.ts: decide) -> Create the place
 # expects: the Open filter hides resolved reviews and All lists them with their resolution and no decision buttons (place-reviews.tsx: AdminPlaceReviewsPage, filterButton) -> Create the place

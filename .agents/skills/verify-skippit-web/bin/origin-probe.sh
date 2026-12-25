@@ -31,7 +31,7 @@ for v in "$@"; do
     const [port, value, log] = process.argv.slice(1);
     const fs = require(\"fs\");
     (async () => {
-      const until = Date.now() + 40000;
+      const until = Date.now() + 30000;
       for (;;) {
         try {
           const r = await fetch(\"http://127.0.0.1:\" + port + \"/legal/cookies\");
@@ -40,8 +40,13 @@ for v in "$@"; do
             const m = body.match(/\"apiUrl\":\"([^\"]*)\"/);
             console.log(value + \" -> ok \" + (m ? m[1] : \"?\"));
           } else {
-            await new Promise(r => setTimeout(r, 300));
-            const line = fs.readFileSync(log, \"utf8\").split(\"\\n\").find(l => l.includes(\"SKIPPIT_PUBLIC_API_URL\")) || \"\";
+            const readError = () => fs.readFileSync(log, \"utf8\").split(\"\\n\").find(l => l.includes(\"SKIPPIT_PUBLIC_API_URL\")) || \"\";
+            let line = readError();
+            while (!line && Date.now() < until) {
+              await new Promise(r => setTimeout(r, 100));
+              line = readError();
+            }
+            if (!line) throw new Error(\"no SKIPPIT_PUBLIC_API_URL error in the server log\");
             console.log(value + \" -> refused \" + r.status + \" \" + line.trim());
           }
           return;

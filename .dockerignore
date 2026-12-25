@@ -3,6 +3,7 @@ node_modules/
 .git/
 .idea/
 .plans/
+.scratch/
 docker_images/
 .env
 .env.*

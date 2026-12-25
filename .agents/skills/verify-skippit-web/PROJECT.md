@@ -37,11 +37,11 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
 - `bin/launch.sh`: `stack up` (see Isolation), then with `VERIFY_APP=dev` starts `next dev`
   on the stack's `WEB_PORT` with the stack's values (it forwards `/api`, `/authentication`,
   `/oauth`, `/chat` to the backend). It waits until the home page and the backend's
-  `/api/commons/languages` answer, then runs `bin/seed.sh`.
+  `/api/commons/languages` answer, then runs `bin/seed.sh` and checks the account menu on the signed-in admin settings page.
 - A first `VERIFY_APP=build bin/verify up` took 89 s (Docker build cache warm; a cold build of
-  both images takes several minutes). A second `up` with nothing changed took 2 s. A second
+  both images takes several minutes). With no changes, a second `up` reused all 13 containers in 5 s. A second
   `up` after a change runs `stack up` again: Compose rebuilds and recreates the frontend
-  container when a file of this repo changed (`.dockerignore` keeps `.agents/`, `.claude/`
+  container when a file of this repo changed (`.dockerignore` keeps `.agents/`, `.scratch/`, `.claude/`
   and `local-stack/` out of the build context, so recipe edits never rebuild), and the backend
   container when a file of the backend clone changed. With `VERIFY_APP=dev`, a second `up`
   restarts `next dev` unless every changed file is a recipe or under `src/` or `public/` (the
@@ -61,6 +61,20 @@ Isolation level: full. `local-stack/stack` gives each run its own named, disposa
 - Memory limits come from the two stacks' compose files: frontend 256 MB, backend Spring
   1792 MB (heap 50%), PostgreSQL 256 MB, MinIO 512 MB, Mailpit and each stub 256 MB. After a
   sign-in and a few API calls Spring used 633 MB, the frontend 96 MB.
+
+## Quick look
+
+From the repository root after `verify up`, open the seeded admin's settings (1 s).
+Change the path, locator and screenshot name for another screen. Each browser context
+needs its own refresh cookie, so `signin.sh` signs the existing account in directly.
+
+```bash
+.agents/skills/verify-skippit-web/bin/verify look <<'EOF'
+signin.sh verify-fixture-admin@example.com /admin/settings
+pw.sh run-code "async page => { await page.getByRole('spinbutton', { name: 'VAT', exact: true }).waitFor(); }"
+pw.sh screenshot --filename="$EVIDENCE/settings.png"
+EOF
+```
 
 ## Sign-in and data
 
@@ -165,6 +179,7 @@ No feature waits on a timer the run must shorten:
 - `trips-settings.sh seasons` and `trips-settings.sh skip-payment true|false` set the platform
   settings (declare `# shares: platform-settings`).
 - `png.sh <name> <rrggbb>` prints the path of a 64x64 PNG for uploads.
+- Start with `VERIFY_APP=build` for `public-api-origins`. Its probes run the frontend image.
 - `origin-probe.sh <value|--unset>...` starts the run's frontend image once per
   `SKIPPIT_PUBLIC_API_URL` value and prints whether the server accepts it.
 - `admin-grid.js` holds helpers for the admin `DataTable`/`CrudTable` pages in `run-code`:

@@ -18,7 +18,7 @@
 # expects: the widget sends no sort, language or price filter to the results address (search-hooks.ts: useSearch) -> Search skippers
 # expects: dates in the home address fill the Check-in and Check-out buttons (search-widget.tsx: SearchWidget, search-hooks.ts: useSearchFilters) -> Open home with dates
 # expects: Search with dates and no place searches anywhere: the skipper results open with the dates only (search-widget.tsx: submit) -> Search anywhere
-# expects: choosing Anywhere shows Anywhere in the filled style (search-widget.tsx: SearchWidget; place-picker.tsx: PlacePicker) -> Search anywhere
+# expects: choosing Anywhere shows Anywhere in the filled style (search-widget.tsx: SearchWidget; place-picker.tsx: PlacePicker, onSelect) -> Search anywhere
 # expects: choosing a boat type closes the menu, shows it on the boat type button and marks it checked when the menu opens again (search-widget.tsx: SearchWidget) -> Boat type before place
 # expects: choosing a place after a boat type was chosen leaves focus on the Where button (search-widget.tsx: onPlaceChange, search-widget.tsx: onWhereClosed) -> Boat type before place
 # expects: the Yachts button switches the product, hides the licence type menu, which only skippers have, and shows Guests and a Boat type menu of the backend's yacht categories starting on Any type (search-widget.tsx: SearchWidget, search-widget.tsx: ChoiceCell) -> Search yachts

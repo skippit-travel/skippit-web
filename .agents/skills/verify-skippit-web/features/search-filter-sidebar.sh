@@ -5,9 +5,9 @@
 # expects: switching products keeps the dates and place but drops the product filters (search-layout.tsx: SearchLayout) -> Clear filters
 # expects: the sort offers Default, Price cheap first and Price expensive first (search-hooks.ts: useSearchOptions) -> Open filters
 # expects: Type of boat lists Sailboat and Motorboat (search-hooks.ts: useSearchOptions) -> Open filters
-# expects: Where opens a place search that offers Anywhere first and the places with supply, each with its parent places (place-picker.tsx: PlacePicker; use-place-search.ts: usePlaceSearch) -> Open filters
+# expects: Where opens a place search that offers Anywhere first and the places with supply, each with its parent places (place-picker.tsx: PlacePicker, onOpen; use-place-search.ts: usePlaceSearch) -> Open filters
 # expects: Languages lists the backend's languages (search-hooks.ts: useSearchOptions, search-layout.tsx: SearchLayout) -> Open filters
-# expects: Show results with untouched filters pushes only the default sort (search-layout.tsx: onSubmit, search-hooks.ts: useSearch) -> Submit defaults
+# expects: Show results with untouched filters pushes only the default sort (search-layout.tsx: onSubmit, useSearch, search-hooks.ts: useSearch) -> Submit defaults
 # expects: empty prices, no dates, Anywhere and empty lists are left out of the address (search-hooks.ts: useSearch) -> Submit defaults
 # expects: Show results pushes the chosen sort, dates as yyyy-MM-dd, the place ref, every ticked boat type and language, and a minimum and maximum price into the address (search-layout.tsx: onSubmit, search-hooks.ts: useSearch) -> Submit every filter
 # expects: after the address changes the form shows the same filters, with the place's name read from its ref (search-layout.tsx: SearchLayout, search-hooks.ts: useSearchFilters, search-hooks.ts: parseSearchFilters; use-place-search.ts: usePlace) -> Filters from the address
