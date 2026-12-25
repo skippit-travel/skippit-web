@@ -13,7 +13,7 @@
 # expects: any other refusal status shows a readable message, never its raw auth.login.<status> key (login.tsx: onSubmit) -> Show readable server errors
 # expects: a request that gets no response shows no message and leaves the form usable (login.tsx: onSubmit) -> Show other failures
 # expects: the log-in button is disabled while the request is running (auth-components.tsx: AuthSubmitButton; login.tsx: LoginPage) -> Show other failures
-# expects: a successful login asks /authentication/token for a session and returns to the page the visitor came from (use-login.ts: useLogin; login.tsx: LoginPage) -> Log in and return
+# expects: a successful login asks /authentication/token for a session and returns to the page the visitor came from (use-login.ts: useLogin; login.tsx: LoginPage, useLogin) -> Log in and return
 # expects: a token response replaces the session and signs the account in (auth-store.ts: setupAuth, load, endSession) -> Log in and return
 # expects: the return path keeps the other query parameters (router-helpers.ts: safeLocalPath) -> Keep query on return
 # expects: an external return address sends a successful login to the home page (router-helpers.ts: safeLocalPath) -> Refuse external return
@@ -29,7 +29,7 @@
 # expects: /authentication writes carry X-Skippit-Request and calls to /api do not (backend-client.ts: backendClient) -> Log in and return
 # expects: a multipart body is sent as multipart form data (backend-client.ts: backendClient) -> Upload keeps multipart
 # expects: calls to /api carry the access token as a bearer, the token request does not (auth-store.ts: setupAuth) -> Log in and return
-# expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin) -> Facebook login fails
+# expects: a failing Facebook login signs no one in and keeps the form (login.tsx: onFacebookLogin, facebookSuccess) -> Facebook login fails
 # expects: a failing Facebook login shows a readable message, never its raw auth.login.<status> key (login.tsx: onFacebookLogin) -> Show readable server errors
 
 user=verify-auth-login-1@example.com

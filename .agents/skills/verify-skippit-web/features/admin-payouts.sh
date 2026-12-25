@@ -6,8 +6,8 @@
 # expects: Upcoming lists the payouts of trips that have not ended, without buttons (payouts-table.tsx: PayoutsTable) -> Upcoming
 # expects: an owner without a bank account shows as No bank account (payouts-table.tsx: PayoutsTable) -> No bank account
 # expects: Mark as paid asks for confirmation and names the amount and the booking; Cancel leaves the payout due (use-admin-payouts.ts: useAdminPayouts, act) -> Cancel paying
-# expects: confirming moves the payout to Paid with the day it was paid and its bank account (use-admin-payouts.ts: useAdminPayouts; payouts.tsx: onPay) -> Mark as paid
-# expects: Undo asks for confirmation and makes the payout due again (use-admin-payouts.ts: useAdminPayouts; payouts.tsx: onUndo) -> Undo
+# expects: confirming moves the payout to Paid with the day it was paid and its bank account (use-admin-payouts.ts: useAdminPayouts, onPay; payouts.tsx: onPay) -> Mark as paid
+# expects: Undo asks for confirmation and makes the payout due again (use-admin-payouts.ts: useAdminPayouts, onUndo; payouts.tsx: onUndo) -> Undo
 # expects: marking a payout someone else marked meanwhile says so (use-admin-payouts.ts: useAdminPayouts) -> Paid meanwhile
 # expects: marking a payout whose owner changed their bank account meanwhile says so, shows the new account and leaves the payout due (use-admin-payouts.ts: act) -> Account changed
 # expects: a change the backend fails says to try again (use-admin-payouts.ts: useAdminPayouts) -> Backend failure

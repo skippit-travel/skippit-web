@@ -1,8 +1,4 @@
 #!/usr/bin/env bash
-# actions.sh: print every user action as <name><TAB><file>: each handle*/on* function a component or page declares, each
-# function a hook in src/hooks declares and returns (also listed under every screen file that takes it from the hook),
-# each hook that returns a single action function (useLogin), and each inline click, submit, select or confirm handler
-# that does more than call one of those, named after its element's translated label or aria-label.
 set -euo pipefail
 cd "$(dirname "$0")/../../../.."
 exec python3 - <<'PY'
@@ -57,7 +53,7 @@ for path in files("src/hooks"):
             out.append((hook.group(1), path))
             action_hooks.add(hook.group(1))
 
-label = re.compile(r"aria-label=\{t\('([^']+)'\)\}|\bt\('([^']+)'\)")
+component = re.compile(r"^(?:export (?:default )?)?(?:function|const) ([A-Z]\w*)\b", re.M)
 inline = re.compile(r"\bon(?:Click|Submit|Select|Confirm|Delete)=\{(?:\([^)]*\)|\w+)\s*=>\s*(\{?)")
 calls_handler = re.compile(r"\b(?:on|handle|do)[A-Z]\w*\s*\(")
 for top in ("src/components", "src/pages"):
@@ -93,10 +89,9 @@ for top in ("src/components", "src/pages"):
                 body = text[start:text.find("\n", start)]
             if calls_handler.search(body) or any(re.search(r"\b%s\b" % re.escape(name), body) for name in own):
                 continue
-            element_start = text.rfind("<", 0, match.start())
-            found = label.search(text[element_start:element_start + 600])
-            if found:
-                out.append(("%s button" % (found.group(1) or found.group(2)).replace(".", " ").replace("-", " "), path))
+            owners = component.findall(text, 0, match.start())
+            if owners:
+                out.append((owners[-1], path))
 
 seen = set()
 for name, path in out:

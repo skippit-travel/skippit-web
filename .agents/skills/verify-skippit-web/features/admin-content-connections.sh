@@ -18,7 +18,7 @@
 # expects: Import once shows for a connection that can import (connection-health.tsx: ConnectionHealth) -> Open dashboard
 # expects: Delete availabilities asks for confirmation, and cancelling it deletes nothing (index.tsx: onDeleteAvailabilities) -> Cancel delete availabilities
 # expects: Delete availabilities shows once on the dashboard, outside the connection cards, while a Nausys connection exists (index.tsx: CmsDashboard) -> Open dashboard
-# expects: confirming Delete availabilities removes the availability dates of Nausys yachts and reloads the connection health (index.tsx: onDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
+# expects: confirming Delete availabilities removes the availability dates of Nausys yachts and reloads the connection health (index.tsx: onDeleteAvailabilities, useNausysDeleteAvailabilities; use-nausys-delete-availabilities.ts: useNausysDeleteAvailabilities) -> Delete availabilities
 # expects: choosing an aside link opens that page and marks the link as the current page (aside-cms.tsx: AsideCms) -> Aside navigation
 
 admin=verify-admin-content-connections-admin@example.com

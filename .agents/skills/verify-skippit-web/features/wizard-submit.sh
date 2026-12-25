@@ -1,7 +1,7 @@
 # Submit a finished skipper listing for review from the last wizard step, uploading both sides of the identity card.
 # touches: src/components/business/profile/crew-listing-company-details.tsx src/components/business/profile/crew-listing-identity-card-modal.tsx src/hooks/listings/use-crew-listing.ts src/hooks/listings/use-listing.ts src/pages/listing/crew/[id]/[step].tsx src/utils/helpers/listing/crew-helpers.ts
 # covers: /listing/crew/[id]/[step]
-# expects: Submit for Review saves the listing at the last step and opens the identity card dialog (use-listing.ts: onSubmit, [step].tsx: onSubmit, use-crew-listing.ts: submit) -> Submit opens dialog
+# expects: Submit for Review saves the listing at the last step and opens the identity card dialog (use-listing.ts: onSubmit, [step].tsx: onSubmit, submit, use-crew-listing.ts: submit) -> Submit opens dialog
 # expects: Submit with no image shows both required messages and uploads nothing (use-crew-listing.ts: onUploadIdentityCard, crew-listing-identity-card-modal.tsx: CrewListingIdentityCardModal) -> Identity card required
 # expects: choosing an image clears the message of its side only (use-crew-listing.ts: updateIdentityCardErrors, crew-listing-identity-card-modal.tsx: CrewListingIdentityCardModal) -> Choosing a side clears its message
 # expects: Submit with only one side shows the other side's message and uploads nothing (use-crew-listing.ts: onUploadIdentityCard) -> Choosing a side clears its message

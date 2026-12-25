@@ -1,5 +1,5 @@
 # Use the availability widget of a skipper profile and a yacht page on a wide screen: pick dates, departure and guests, see the price, and request to book.
-# touches: src/components/public/product/product-availability-widget-mobile.tsx src/components/public/product/product-availability-widget.tsx src/components/public/product/product-availability-form.tsx
+# touches: src/components/public/product/product-availability-widget-mobile.tsx src/components/public/product/product-availability-widget.tsx src/components/public/product/product-availability-form.tsx src/pages/profiles/[id].tsx
 # expects: without an offer the widget asks for dates, shows empty check-in and check-out fields, a Departure field with the marina placeholder and an empty Guests field (product-availability-form.tsx: ProductAvailabilityForm) -> Open without dates
 # expects: Request to book is disabled while there is no offer (product-availability-form.tsx: ProductAvailabilityForm) -> Open without dates
 # expects: only days the listing is available on can be picked (product-availability-form.tsx: ProductAvailabilityForm; use-check-availability.ts: useCheckAvailability) -> Pick dates
@@ -11,7 +11,7 @@
 # expects: a skipper that departs from a single marina has it chosen already (profiles/[id].tsx: SkipperPage) -> Open single departure
 # expects: Request to book without a departure focuses the Departure field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without departure
 # expects: Request to book without guests focuses the Guests field and stays on the page (product-availability-form.tsx: onBookLocal) -> Request without guests
-# expects: Request to book with departure, guests and dates opens the booking page of the skipper (product-availability-form.tsx: onBookLocal) -> Request with everything
+# expects: Request to book with departure, guests and dates opens the booking page of the skipper (product-availability-form.tsx: onBookLocal; profiles/[id].tsx: onBook) -> Request with everything
 # expects: dates the listing is not available on show Not available, no offer and a disabled Request to book (product-availability-form.tsx: ProductAvailabilityForm) -> Open unavailable dates
 # expects: the owner of the listing sees the offer but cannot request to book it, on the wide widget and on the phone bar (product-availability-form.tsx: ProductAvailabilityForm; product-availability-widget-mobile.tsx: ProductAvailabilityWidgetMobile) -> Open as owner
 # expects: a yacht widget has no Departure field (product-availability-form.tsx: ProductAvailabilityForm) -> Open yacht widget

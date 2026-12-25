@@ -89,4 +89,7 @@ until page_ready 2> /dev/null; do # slow: next dev compiles the home page on its
   sleep 0.5
 done
 "$VERIFY_SKILL/bin/seed.sh"
+export VERIFY_SESSION=readiness VERIFY_DIR="$RUN/readiness"
+"$VERIFY_SKILL/bin/signin.sh" verify-fixture-admin@example.com /admin/settings
+"$VERIFY_SKILL/bin/pw-close" feature
 echo "launch: run $VERIFY_RUN_ID ready ($VERIFY_APP): $SKIPPIT_WEB_URL, backend $BACKEND_SKIPPIT_API_URL"

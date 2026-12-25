@@ -1,5 +1,5 @@
 # Edit a skipper listing's description, languages, departure and cruising areas, phone and birth date in place on its profile page.
-# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx src/components/general/inputs/date-picker-input.tsx src/components/general/places/places-input.tsx
+# touches: src/components/business/listing/listing-section.tsx src/components/business/profile/edit/business-profile-edit.tsx src/pages/business/listings/skippers/[id]/index.tsx src/components/general/inputs/date-picker-input.tsx src/components/general/places/places-input.tsx src/components/general/inputs/multi-select-input.tsx
 # covers: /business/listings/skippers/[id]
 # expects: the page shows the listing's name, breadcrumbs and a View profile link to its public profile (index.tsx: BusinessListingsSkippersPage) -> Open profile
 # expects: each row shows its current value: description, languages, departure and cruising areas with their parent place, phone, birth date, licence types and qualifications (business-profile-edit.tsx: BusinessProfileEdit, labelsOf) -> Open profile
@@ -7,8 +7,8 @@
 # expects: the description accepts at most 1500 characters (business-profile-edit.tsx: BusinessProfileEdit) -> Limit description length
 # expects: Cancel closes an editor and restores the stored value (business-profile-edit.tsx: BusinessProfileEdit, cancel, EditForm) -> Cancel description edit, Save languages, Save areas, Save phone, Save birth date
 # expects: Save stores the description and shows it with its line breaks (index.tsx: onBioSubmit, save; business-profile-edit.tsx: EditForm) -> Save description
-# expects: Save stores the chosen languages and shows their names (index.tsx: onLanguagesSubmit, save) -> Save languages
-# expects: Save stores the chosen departure and cruising areas and shows them with their parent place (index.tsx: onDepartureAreasSubmit, onCruisingAreasSubmit, save; places-input.tsx: PlacesInput) -> Save areas
+# expects: Save stores the chosen languages and shows their names (index.tsx: onLanguagesSubmit, save; multi-select-input.tsx: MultiSelectInput, toggle) -> Save languages
+# expects: Save stores the chosen departure and cruising areas and shows them with their parent place (index.tsx: onDepartureAreasSubmit, onCruisingAreasSubmit, save; places-input.tsx: PlacesInput, onAdd) -> Save areas
 # expects: departure areas cannot be left empty: an error shows and Save stores nothing (business-profile-edit.tsx: BusinessProfileEdit) -> Save areas
 # expects: a region added to the departure areas makes every marina in it a departure of the skipper (index.tsx: onDepartureAreasSubmit) -> Save areas
 # expects: Save stores the phone number with its dial code and shows it as +<dial code> <number> (index.tsx: onPhoneSubmit, save) -> Save phone
